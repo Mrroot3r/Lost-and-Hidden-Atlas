@@ -66,7 +66,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={rawTrack:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -273,11 +273,13 @@ function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q=
    would be, y a source names them and nobody has seen which kind, n none. tg: triglyphs are there. A reader's own mark, U.lego[id] =
    {k:'p'|'h'|'n', t:0|1, x: a line more, d: the day}, is kept on the device and stands in for the Atlas's answer there
    (tools/legorule.py holds the rules for the Atlas's own; legoSection() is where a reader says so). */
-function legoOf(s){ const m=s.id&&U.lego?U.lego[s.id]:null; return m?{k:m.k,t:m.t||(s.tg?1:0)}:{k:s.lg||'',t:s.tg?1:0}; }
-function legoWords(s){ const g=legoOf(s), a=g.k==='p'?'Legos (mutules with pegs)':g.k==='h'?'Legos with holes (mutules)':g.k==='y'?'Legos (mutules)':'';
+/* n: how many pegs on one block, rows by pegs in a row ('2x7'), when somebody counted */
+const legoN=n=>{ const m=/^([1-9])x([1-9][0-9]?)$/.exec(n||''); return m?m[1]+' row'+(m[1]==='1'?'':'s')+' of '+m[2]:''; };
+function legoOf(s){ const m=s.id&&U.lego?U.lego[s.id]:null; return m?{k:m.k,t:m.t||(s.tg?1:0),n:m.k==='n'?'':(m.n||s.ln||'')}:{k:s.lg||'',t:s.tg?1:0,n:s.ln||''}; }
+function legoWords(s){ const g=legoOf(s), c=legoN(g.n)?', '+legoN(g.n):'', a=g.k==='p'?'Legos (mutules with pegs'+c+')':g.k==='h'?'Legos with holes (mutules'+c+')':g.k==='y'?'Legos (mutules'+c+')':'';
   return [a,g.t?'Triglyphs':''].filter(Boolean).join(' · '); }
 function hasLego(s){ const g=legoOf(s); return g.k==='p'||g.k==='h'||g.k==='y'||!!g.t; }
-function legoExport(){ return Object.keys(U.lego||{}).map(id=>{ const m=U.lego[id], s=byId(id); return {id:id,place:s?s.name+(s.town?', '+s.town:''):'',lego:{p:'pegs',h:'holes',n:'no'}[m.k]||'',trig:m.t?'yes':'',note:m.x||'',t:m.d||''}; }); }
+function legoExport(){ return Object.keys(U.lego||{}).map(id=>{ const m=U.lego[id], s=byId(id); return {id:id,place:s?s.name+(s.town?', '+s.town:''):'',lego:{p:'pegs',h:'holes',n:'no'}[m.k]||'',trig:m.t?'yes':'',count:m.k!=='n'&&legoN(m.n)?m.n:'',note:m.x||'',t:m.d||''}; }); }
 /* Who designed or built a place (the owner, November 27, 2026: "tap on a building and see all buildings made by this architect").
    ar: the architects, bb: the builders, each name in one spelling (tools/archrule.py). A name that is on more than one place is a
    button on the place page: it clears the filters, lists that name's places and says so in a chip above the list (F.arch). */
@@ -933,7 +935,7 @@ function syncBar(){ BAR.forEach(b=>{ const n=document.getElementById('lb-'+b[0])
 let sheetMode='map';
 function drawScale(){ if(!map) return; if(drawScale.c) map.removeControl(drawScale.c); drawScale.c=L.control.scale({position:'bottomleft',imperial:!KM(),metric:KM()}).addTo(map); }
 /* send the recorder's settings to the phone; it reads them when a recording starts and when a mark is dropped */
-function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz')}).catch(()=>{}); }
+function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz'),blend:!!pref('blend')}).catch(()=>{}); }
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; saveNow(); applyTheme(); drawScale(); pushPrefs();
   if(k==='cluster'||k==='heat') syncMarkers();
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
@@ -992,6 +994,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     H('Field log'),
     pick('detail','Track detail',[['fine','Fine: a point every 2 m'],['normal','Normal: every 4 m'],['coarse','Coarse: every 10 m']],NATIVE?'Coarse also checks GPS less often, which saves some battery on long days. Takes effect on the next recording.':'Takes effect on the next recording.'),
     tog('rawTrack','Show tracks as recorded','Off: a finished log is drawn tidied. Where the track tangled in one small area for minutes, as it does indoors, there is one dot with the time spent, and a jump out and back is left out. Nothing is thrown away: on shows every point as it was saved.'),
+    NATIVE?tog('blend','Record with the phone\u2019s blended position','Off: GPS alone, as before. On: Android mixes GPS with Wi-Fi and mobile masts, which often wanders less indoors and between tall buildings. Takes effect on the next recording. Try it on one walk and compare.'):null,
     NATIVE?tog('buzz','Vibrate on "Mark here"','A short buzz so you know the pin was dropped without looking.'):null,
     NATIVE?tog('autoPhotos','Find photos and video when a log ends'):null,
     NATIVE?pick('near','A photo joins a note within',[[10,'10 m'],[25,'25 m'],[50,'50 m']],'After changing this, use "Look again for photos" on a log. Photos you placed by hand stay put.'):null,
@@ -2910,7 +2913,7 @@ const SHARE={gh:'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/issues/new',
   ent:{kind:'entry.1512318193',place:'entry.1603685238',where:'entry.1784127289',text:'entry.245411565',source:'entry.1131631114',access:'entry.2120312031'}};
 const cut=(t,n)=>{ t=String(t||''); return t.length>n?t.slice(0,n-1)+'…':t; };
 /* f: {place, where, text, source, access} for a lead; for a visit also {id, when, found, spot} */
-function legoLine(f){ return 'Legos seen: '+({p:'pegs',h:'holes',n:'none'})[f.k]+(f.t?'; triglyphs too':''); }
+function legoLine(f){ return 'Legos seen: '+({p:'pegs',h:'holes',n:'none'})[f.k]+(f.t?'; triglyphs too':'')+(f.k!=='n'&&legoN(f.n)?'; '+legoN(f.n):''); }
 function stoneSent(f){ return 'Building says: "'+String(f.x||'').replace(/"/g,"'")+'"'+(f.w?' ('+f.w+')':''); }
 function shareText(kind,f){ if(kind==='stone') return ['Words on a building on the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),stoneSent(f)].join('\n');
   if(kind==='lego') return ['Legos on a place on the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),legoLine(f),'More: '+(f.text||'')].join('\n');
@@ -2970,15 +2973,18 @@ function legoSection(s){ if(!U.lego) U.lego={}; const d=el('details',{class:'sec
   const mine=()=>U.lego[s.id]||null, has=s.lg||s.tg, base=Object.assign({},s,{id:''});
   const note=el('input',{type:'text',id:'lego-note',placeholder:'One line more, if you like (which side, how many pegs)',maxlength:'300','aria-label':'More about the Legos',value:(mine()||{}).x||''});
   const trig=el('input',{type:'checkbox',id:'lego-t',checked:!!(mine()||{}).t});
+  const pickN=(id,lab,max,v)=>{ const x=el('select',{id:id,'aria-label':lab},el('option',{value:'',text:'\u2013'}),...Array.from({length:max},(_,i)=>el('option',{value:String(i+1),text:String(i+1)}))); x.value=v||''; return x; };
+  const n0=/^(\d)x(\d+)$/.exec((mine()||{}).n||'')||[], rows=pickN('lego-r','Rows of pegs on one block',6,n0[1]), pegs=pickN('lego-p','Pegs in a row',12,n0[2]);
   const clr=el('button',{class:'btn sm',type:'button',id:'lego-clear'},'Clear my answer');
   const show=()=>{ const m=mine(), sub=document.querySelector('#v-detail .sub2'); if(sub) sub.textContent=[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ');
-    out.replaceChildren(); clr.hidden=!m; if(m) out.append(shareBox('lego',{place:s.name+(s.town?', '+s.town:''),id:s.id,k:m.k,t:m.t,text:m.x||''})); };
-  const sync=()=>{ const w=d.querySelector('input[name=lego-k]:checked'); if(!w) return; U.lego[s.id]={k:w.value,t:trig.checked&&w.value!=='n'?1:0,x:note.value.trim(),d:new Date().toISOString().slice(0,10)}; saveNow(); HAY.delete(s.id); show(); };
-  clr.addEventListener('click',()=>{ delete U.lego[s.id]; saveNow(); HAY.delete(s.id); d.querySelectorAll('input[name=lego-k]').forEach(i=>{ i.checked=false; }); trig.checked=false; note.value=''; show(); });
+    out.replaceChildren(); clr.hidden=!m; if(m) out.append(shareBox('lego',{place:s.name+(s.town?', '+s.town:''),id:s.id,k:m.k,t:m.t,n:m.n||'',text:m.x||''})); };
+  const sync=()=>{ const w=d.querySelector('input[name=lego-k]:checked'); if(!w) return; U.lego[s.id]={k:w.value,t:trig.checked&&w.value!=='n'?1:0,x:note.value.trim(),d:new Date().toISOString().slice(0,10)}; if(w.value!=='n'&&rows.value&&pegs.value) U.lego[s.id].n=rows.value+'x'+pegs.value; saveNow(); HAY.delete(s.id); show(); };
+  clr.addEventListener('click',()=>{ delete U.lego[s.id]; saveNow(); HAY.delete(s.id); d.querySelectorAll('input[name=lego-k]').forEach(i=>{ i.checked=false; }); trig.checked=false; note.value=''; rows.value=''; pegs.value=''; show(); });
   d.append(el('p',{class:'snote',style:'display:block',text:'"Legos" are the flat blocks studded with pegs under the eaves of some old buildings, often three rows of six. Their proper name is mutules, and the pegs are guttae. The grooved blocks in the band below them are triglyphs.'+(has?' The Atlas has this place as: '+legoWords(base)+'.':'')}),
     el('div',{class:'probwhy'},...[['p','Pegs'],['h','Holes where the pegs would be'],['n','None, and I looked closely']].map(o=>{ const i=el('input',{type:'radio',name:'lego-k',value:o[0],checked:(mine()||{}).k===o[0]}); i.addEventListener('change',sync); return el('label',null,i,' '+o[1]); }),
-      el('label',null,trig,' The grooved blocks below them too (triglyphs)')),note,out,clr);
-  trig.addEventListener('change',sync); note.addEventListener('input',debounce(sync,200)); show(); return d; }
+      el('label',null,trig,' The grooved blocks below them too (triglyphs)')),
+    el('p',{class:'snote legocount',style:'display:block'},'If you counted the pegs on one block: ',rows,' rows of ',pegs,' (three rows of six is the usual)'),note,out,clr);
+  trig.addEventListener('change',sync); rows.addEventListener('change',sync); pegs.addEventListener('change',sync); note.addEventListener('input',debounce(sync,200)); show(); return d; }
 function problemSection(s){ const d=el('details',{class:'sec pad prob',id:'prob'},el('summary',{text:'Report a problem with this place'})), out=el('div',{id:'prob-out'});
   const note=el('input',{type:'text',id:'prob-note',placeholder:'One line more, if you like',maxlength:'300','aria-label':'More about the problem'});
   const sync=()=>{ const w=d.querySelector('input[name=prob-why]:checked'); out.replaceChildren(); if(w) out.append(shareBox('problem',{place:s.name+(s.town?', '+s.town:''),id:s.id,reason:w.value,text:note.value.trim()})); };
