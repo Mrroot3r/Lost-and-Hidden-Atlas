@@ -66,9 +66,20 @@ const { chromium } = require('playwright');
   await dragBar(0,200); const g5=await geom(); await p.waitForTimeout(400);
   await p.reload(); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(600); const g6=await geom();
   ok('upright: the map opens at the size it was left at',Math.abs(g6.stage-g5.stage)<=2,[g5.stage,g6.stage].join(' '));
+  // the map itself has to know: it used to go on believing the size it was made at, so a place flown to sat off-centre (found November 28, 2026)
+  ok('upright: reopened at that size, the map knows its own height',Math.abs(g6.map-(g6.stage-await p.evaluate(()=>document.querySelector('#lbar').getBoundingClientRect().height)))<=3,JSON.stringify(g6));
   await p.evaluate(()=>document.getElementById('lb-opt').click()); await p.waitForTimeout(400);
   ok('upright: a plain tap on the bar still works',await p.evaluate(()=>!!document.querySelector('#lb-opt')&&[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Done'&&b.offsetParent!==null)));
   await p.evaluate(()=>{ const d=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Done'&&b.offsetParent!==null); d&&d.click(); }); await p.waitForTimeout(300);
+  // ---- the tabs are a handle too (the owner, November 28, 2026: with the bar slimmer, "make the whole bar, including like trip and log
+  // and stuff, you should be able to grab there as well")
+  { const dragTab=async dy=>{ const bb=await (await p.$('#tab-trip')).boundingBox(); const x=bb.x+bb.width/2, y=bb.y+bb.height/2; await p.mouse.move(x,y); await p.mouse.down(); await p.mouse.move(x,y+dy/2,{steps:4}); await p.mouse.move(x,y+dy,{steps:4}); await p.mouse.up(); await p.waitForTimeout(450); };
+    const h0=await geom(); await dragTab(120); const h1=await geom();
+    ok('upright: dragging down by a tab gives the map that much more room',Math.abs(h1.stage-h0.stage-120)<=3&&Math.abs(h1.map-h0.map-120)<=3,JSON.stringify([h0,h1]));
+    ok('upright: letting go on a tab after a drag does not open that tab',await p.evaluate(()=>document.querySelector('.tabs [aria-selected=true]').id==='tab-list'&&document.querySelector('#v-trip').hidden));
+    await dragTab(-120); const h2=await geom(); ok('upright: and dragged back up by a tab, it is as it was',Math.abs(h2.stage-h0.stage)<=3,[h0.stage,h2.stage].join(' '));
+    await p.waitForTimeout(450); await p.evaluate(()=>document.querySelector('#tab-trip').click()); await p.waitForTimeout(300);
+    ok('upright: a plain tap on a tab still opens it',await p.evaluate(()=>!document.querySelector('#v-trip').hidden)); await p.evaluate(()=>document.querySelector('#tab-list').click()); await p.waitForTimeout(300); }
   // ---- a place open, and the bar dragged up to read its page: the place's pin must not slide out under the bar (found November 28, 2026:
   // on the shortest map it sat on the bottom edge, behind the scale)
   { const id=await p.evaluate(()=>{ const S=window.__atlasNM.sites(); return S.find(s=>s.id==='state-education-building-albany')?'state-education-building-albany':S[40].id; });
