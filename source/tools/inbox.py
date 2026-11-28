@@ -123,7 +123,7 @@ for n,x in enumerate(items,1):
     if _lg:          # "Legos here?" on a place page (tools/legorule.py). By the owner's word (November 27, 2026) a person on the ground is how these are known:
         print('    THIS IS A LEGOS REPORT: the peg blocks under the eaves (mutules), which most photographs do not show. Record it as a')    # the one fact a reader's report may settle
         print('    reader\'s report, unless the place is plainly not a building that could have them or a close picture shows otherwise:')
-        print('      '+(legorule.report_cmd(x['atlas_id'],_lg[0],_lg[1],_lg[2],'a reader',x.get('when') or 'date not given') if x.get('atlas_id') else 'no Atlas place id was sent with it: find the place first, then  python3 tools/legos.py set <id> %s "Seen on the ground by a reader, <date>"'%_lg[0]))
+        print('      '+(legorule.report_cmd(x['atlas_id'],_lg[0],_lg[1],_lg[2],'a reader',x.get('when') or 'date not given',_lg[3]) if x.get('atlas_id') else 'no Atlas place id was sent with it: find the place first, then  python3 tools/legos.py set <id> %s "Seen on the ground by a reader, <date>"'%_lg[0]))
     _st=stonerule.read_line(x.get('found') or '') or stonerule.read_line(x.get('text') or '')
     if _st:          # "What does the building say?" on a place page (tools/stonerule.py). Like the Legos, a person on the ground is how these are known.
         print('    THIS IS A READING OF THE WORDS ON THE BUILDING (a cornerstone or datestone). Record it as a reader\'s report, unless a')

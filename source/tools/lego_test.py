@@ -31,7 +31,7 @@ ok('words: the sentence that says it is given back',L.sentence('Built in 1831. A
 ok('what a text supports: triglyphs said, Legos not',L.from_text('Doric columns, triglyphs in the cornice and pediment.')==('', 'yes') and L.from_text('mutules with guttae under the cornice')==('yes','') and L.from_text('a plain cornice')==('',''))
 
 # a report from the ground, as the app sends it ("Legos seen: holes; triglyphs too"), becomes the command that records it
-ok('a sent line is read: kind and triglyphs',L.read_line('Legos seen: holes; triglyphs too. Under the tower cornice')==('holes','yes','Under the tower cornice') and L.read_line('Legos seen: pegs')==('pegs','','') and L.read_line('Legos seen: none')==('no','','') and L.read_line('Found it. A mill.') is None,L.read_line('Legos seen: holes; triglyphs too. Under the tower cornice'))
+ok('a sent line is read: kind and triglyphs',L.read_line('Legos seen: holes; triglyphs too. Under the tower cornice')==('holes','yes','Under the tower cornice','') and L.read_line('Legos seen: pegs')==('pegs','','','') and L.read_line('Legos seen: none')==('no','','','') and L.read_line('Found it. A mill.') is None,L.read_line('Legos seen: holes; triglyphs too. Under the tower cornice'))
 c=L.report_cmd('a-church','holes','yes','Under the tower cornice',"the Atlas's keeper",'2026-11-28')
 ok('the command to record it says who saw it, when, and their words',c=="python3 tools/legos.py set a-church holes \"Seen on the ground by the Atlas's keeper, 2026-11-28: Under the tower cornice\" --trig yes",c)
 ok('and what it writes passes the rules',L.row_problem(('holes','yes',"Seen on the ground by a reader, 2026-11-28")) is None)
@@ -54,6 +54,19 @@ r=run('set','a-church','pegs','it is Greek Revival so it must'); ok('set refuses
 r=run('set','no-such-place','pegs',HOW); ok('set refuses an id that is not a place',r.returncode!=0)
 r=run('set','b-house','no','Looked at every side on the ground, November 2026'); r2=run('list')
 ok('list shows what is recorded',r2.returncode==0 and 'a-church' in r2.stdout and 'holes' in r2.stdout and 'b-house' in r2.stdout,r2.stdout[-200:])
+# ---- the count of pegs on one block (the owner, November 28, 2026: usually three rows of six or two of six; two rows of seven round a dome
+# was new to him, so the count is worth keeping "for its own sake"). Rows by pegs in a row, written 2x7.
+ok('a count is read however it is written',[L.count(x) for x in('2x7','2 x 7','2\u00d77','3 rows of 6','2 Rows Of 7','',None,'lots','0x6','2x')]==['2x7','2x7','2x7','3x6','2x7','','','','',''])
+ok('a place may give the count with its pegs or holes',L.place_problem(dict(lego='pegs',legow=HOW,legon='2x7')) is None and L.place_problem(dict(lego='holes',legow=HOW,legon='3 rows of 6')) is None)
+ok('a count that cannot be read is refused',bool(L.place_problem(dict(lego='pegs',legow=HOW,legon='many'))))
+ok('a count with no Legos is refused',bool(L.place_problem(dict(lego='no',legon='2x7'))) and bool(L.place_problem(dict(legon='2x7'))))
+ok('a row may carry the count as a fourth value, or go without',L.row_problem(('pegs','',HOW,'2x7')) is None and L.row_problem(('pegs','',HOW)) is None and bool(L.row_problem(('pegs','',HOW,'seven'))) and bool(L.row_problem(('no','','Looked at every side on the ground, November 2026','2x7'))))
+ok('a sent report may say the count',L.read_line('Legos seen: pegs; 2 rows of 7. Round the dome')==('pegs','','Round the dome','2x7') and L.read_line('Legos seen: holes; triglyphs too; 3 rows of 6.')==('holes','yes','','3x6') and L.read_line('Legos seen: pegs; triglyphs too. On the porch')==('pegs','yes','On the porch',''),repr(L.read_line('Legos seen: pegs; 2 rows of 7. Round the dome')))
+ok('the command for a report carries the count',L.report_cmd('a-church','pegs','','Round the dome','a reader','November 28, 2026','2x7').endswith(' --count 2x7') and '--count' not in L.report_cmd('a-church','pegs','','x','a reader','today'))
+r=run('set','a-church','pegs','Seen on the ground and photographed, November 2026: under the porch','--count','2 rows of 7'); r2=run('list')
+ok('set records the count, and list shows it',r.returncode==0 and '2x7' in r2.stdout,(r.stdout+r.stderr)[-200:]+r2.stdout[-200:])
+r=run('set','a-church','pegs','Seen on the ground and photographed, November 2026: under the porch','--count','plenty')
+ok('set refuses a count it cannot read',r.returncode!=0,(r.stdout+r.stderr)[-160:])
 r=run('words'); ok('words lists the places whose own text names the feature, and not the ones already answered',('a-church' not in r.stdout) and ('b-house' not in r.stdout),r.stdout[-300:])
 shutil.rmtree(d)
 print(f'{len(fails)} FAILED' if fails else f'lego test: {n[0]} checks passed'); sys.exit(1 if fails else 0)

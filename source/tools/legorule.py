@@ -26,6 +26,12 @@ ANS=('pegs','holes','yes','no','?'); YES=('pegs','holes','yes')
 _CODE={'pegs':'p','holes':'h','yes':'y','no':'n'}
 def code(a): return _CODE.get(a or '','')
 _GUESS=re.compile(r'\b(so it|therefore|must have|will have|probabl|likely|presum|typical|usually|should have|style says)',re.I)
+# the count of pegs on one block: rows by pegs in a row, kept as '2x7'. Usually three rows of six or two of six; the odd ones are the find.
+def count(v):
+    m=re.match(r'\s*([1-9])\s*(?:x|\u00d7|rows?\s+of)\s*([1-9][0-9]?)\s*$',str(v or ''),re.I)
+    return '%sx%s'%(m.group(1),m.group(2)) if m else ''
+def count_words(v):
+    c=count(v); return '%s row%s of %s'%(c.split('x')[0],'' if c.startswith('1x') else 's',c.split('x')[1]) if c else ''
 def _how_problem(how):
     how=str(how or '').strip()
     if len(how)<15: return "say how it is known (legow): the words of a source that names mutules, guttae or triglyphs, or that it was seen on the ground, or the address of a close picture"
@@ -38,10 +44,14 @@ def _fit(lego,trig,how):
     return None
 def place_problem(p):
     """what is wrong with a place's own lego, trig and legow, or None"""
+    n=p.get('legon')
+    if n and not count(n): return "legon='%s' is not a count: rows by pegs in a row, as '2x7' or '3 rows of 6'"%str(n)[:30]
+    if n and (p.get('lego') or '') not in YES: return "legon gives a count of pegs, so lego must be pegs, holes or yes"
     return _fit(p.get('lego') or '',p.get('trig') or '',p.get('legow') or '')
 def row_problem(v):
     """what is wrong with one row of a legos_*.py file, or None"""
-    if not isinstance(v,(list,tuple)) or len(v)!=3: return "must be ('pegs'|'holes'|'yes'|'no', 'yes'|'no'|'', 'how it is known')"
+    if not isinstance(v,(list,tuple)) or len(v) not in (3,4): return "must be ('pegs'|'holes'|'yes'|'no', 'yes'|'no'|'', 'how it is known') with, if known, the count of pegs as a fourth value ('2x7')"
+    if len(v)==4 and v[3] and (count(v[3])!=v[3] or v[0] not in YES): return "the fourth value is the count of pegs, rows by pegs in a row as '2x7', and only for pegs, holes or yes"
     if v[0] not in ANS: return "the first value must be pegs, holes, yes, no, or ? when only the triglyphs are known"
     if v[0]=='?' and v[1] not in ('yes','no'): return "a row of '?' says nothing: give it only when the triglyphs are known (yes or no)"
     return _fit(v[0],v[1] or '',v[2]) or _how_problem(v[2])
@@ -61,10 +71,10 @@ def from_text(text):
 # ---- a report from the ground, as the app sends it: "Legos seen: holes; triglyphs too. <a line more>"
 def read_line(text):
     """(lego, trig, the rest of what they wrote) from a sent report, or None when it is not a Legos report"""
-    m=re.match(r'\s*Legos seen:\s*(pegs|holes|none)(;\s*triglyphs too)?\.?\s*(.*)$',text or '',re.I|re.S)
+    m=re.match(r'\s*Legos seen:\s*(pegs|holes|none)(;\s*triglyphs too)?(?:;\s*([1-9]\s*rows?\s+of\s*[1-9][0-9]?))?\.?\s*(.*)$',text or '',re.I|re.S)
     if not m: return None
-    return ({'pegs':'pegs','holes':'holes','none':'no'}[m.group(1).lower()],'yes' if m.group(2) else '',m.group(3).strip())
-def report_cmd(pid,lego,trig,note,who,when):
+    return ({'pegs':'pegs','holes':'holes','none':'no'}[m.group(1).lower()],'yes' if m.group(2) else '',m.group(4).strip(),count(m.group(3)))
+def report_cmd(pid,lego,trig,note,who,when,n=''):
     """the command that records a report from the ground (tools/legos.py)"""
     how='Seen on the ground by %s, %s'%(who,when)+((': '+note.replace('"',"'")) if note else '')
-    return 'python3 tools/legos.py set %s %s "%s"'%(pid,lego,how)+(' --trig '+trig if trig else '')
+    return 'python3 tools/legos.py set %s %s "%s"'%(pid,lego,how)+(' --trig '+trig if trig else '')+(' --count '+count(n) if count(n) else '')

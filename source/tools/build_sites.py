@@ -62,6 +62,7 @@ for b in B+C:
     if archrule.names(b.get('arch')): s['ar']=archrule.names(b['arch'])        # the architect or architects, one spelling each (tools/archrule.py)
     if archrule.names(b.get('builder')): s['bb']=archrule.names(b['builder'])  # who built it, when a source says so and it is not the architect
     if (b.get('stone') or '').strip(): s['sx']=b['stone'].strip()            # the words cut on the building, as cut (tools/stonerule.py)
+    if legorule.count(b.get('legon')): s['ln']=legorule.count(b['legon'])   # how many pegs on one block, rows by pegs in a row ('2x7')
     if b.get('trig')=='yes': s['tg']=1                                     # the grooved blocks that go with them (triglyphs)
     if (b.get('fireb') or '').strip(): s['fb']=1                          # a source says fire brick is there
     if b.get('tip'): s['tip']=b['tip']                                   # the day a reader sent it in; left out for every other place
@@ -114,6 +115,7 @@ for s in sites:
     v=LEGOS.get(s['id'])
     if v and 'lg' not in s and legorule.code(v[0]): s['lg']=legorule.code(v[0])
     if v and 'tg' not in s and v[1]=='yes': s['tg']=1
+    if v and len(v)>3 and 'ln' not in s and legorule.count(v[3]): s['ln']=legorule.count(v[3])
 # Who designed or built a place, found out after it was written: tools/archs_*.py, each ARCH={id:(architects, builder, how it is known)}
 # (tools/archs.py writes them). A place's own arch= and builder= win, field by field; among these files the later name wins.
 ARCHS={}

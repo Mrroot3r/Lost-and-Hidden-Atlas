@@ -187,7 +187,7 @@ public class FieldLogPlugin extends Plugin {
         call.resolve(o);
     }
 
-    /** configure({units, step, every, buzz}): the recorder's settings. Read when a recording starts and when a mark is dropped. */
+    /** configure({units, step, every, buzz, blend}): the recorder's settings. Read when a recording starts and when a mark is dropped. */
     @PluginMethod
     public void configure(PluginCall call) {
         SharedPreferences.Editor e = prefs().edit();
@@ -199,6 +199,8 @@ public class FieldLogPlugin extends Plugin {
         if (every != null) e.putLong("every", every.longValue());
         Boolean buzz = call.getBoolean("buzz");
         if (buzz != null) e.putBoolean("buzz", buzz);
+        Boolean blend = call.getBoolean("blend"); // Settings, "Record with the phone's blended position"
+        if (blend != null) e.putBoolean("blend", blend);
         e.apply();
         call.resolve();
     }
