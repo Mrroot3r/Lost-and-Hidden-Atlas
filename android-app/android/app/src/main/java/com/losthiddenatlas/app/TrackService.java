@@ -140,7 +140,17 @@ public class TrackService extends Service implements LocationListener {
             SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
             minStep = Math.max(1f, Math.min(50f, p.getFloat("step", 4f)));
             long every = Math.max(1000L, Math.min(30000L, p.getLong("every", 2000L)));
-            locations.requestLocationUpdates(LocationManager.GPS_PROVIDER, every, 0f, this, Looper.getMainLooper());
+            // Android's own blended position (GPS with Wi-Fi and mobile masts) wanders less indoors than GPS alone.
+            // It is asked for only when Settings say so and the phone has it (Android 12 on); anything else is GPS, as before.
+            String provider = LocationManager.GPS_PROVIDER;
+            try {
+                if (p.getBoolean("blend", false) && Build.VERSION.SDK_INT >= 31 && locations.getAllProviders().contains("fused")) provider = "fused";
+            } catch (Exception ignored) {}
+            try {
+                locations.requestLocationUpdates(provider, every, 0f, this, Looper.getMainLooper());
+            } catch (IllegalArgumentException noSuchProvider) {
+                locations.requestLocationUpdates(LocationManager.GPS_PROVIDER, every, 0f, this, Looper.getMainLooper());
+            }
         } catch (SecurityException | IllegalArgumentException e) {
             lastError = "requestLocationUpdates: " + e;
             running = false;
@@ -168,7 +178,9 @@ public class TrackService extends Service implements LocationListener {
         checkNear(p[0], p[1]); // before the "have we moved" test: a list the page has just sent must not wait for the next step
         if (haveLast) {
             double d = dist(lastLat, lastLon, p[0], p[1]);
-            if (d < minStep) return;
+            // a step no bigger than the phone's own doubt is not a step: when it says it is unsure by more than 10 m
+            // (indoors, mostly) the point has to be 0.6 of that doubt away before it is saved
+            if (d < (acc > 10f ? Math.max(minStep, 0.6 * acc) : minStep)) return;
             meters += d;
         }
         TrackStore.append(this, logId, p[0], p[1], t / 1000L);

@@ -496,6 +496,7 @@ const { chromium } = require('playwright');
       ok('brick: fire brick is added when a source says so',await W({bk:'n',bc:'b',fb:1})==='Buff or yellow brick · Fire brick'&&await W({bk:'n',fb:1})==='Fire brick',await W({bk:'n',bc:'b',fb:1})); }
     // ---- "Legos" (November 27, 2026): the peg blocks under the eaves (mutules, guttae) and the grooved blocks (triglyphs)
     { const W=o=>p.evaluate(o=>window.__atlasGo.lego(o),o);
+      ok('legos: the count of pegs on a block is said with them, when it is known',await W({lg:'p',ln:'2x7'})==='Legos (mutules with pegs, 2 rows of 7)'&&await W({lg:'h',ln:'3x6',tg:1})==='Legos with holes (mutules, 3 rows of 6) · Triglyphs'&&await W({lg:'p'})==='Legos (mutules with pegs)'&&await W({lg:'y',ln:'1x6'})==='Legos (mutules, 1 row of 6)',await W({lg:'p',ln:'2x7'}));
       ok('legos: pegs, holes and a yes of unseen kind are named in the owner\'s word with the proper one after it',await W({lg:'p'})==='Legos (mutules with pegs)'&&await W({lg:'h'})==='Legos with holes (mutules)'&&await W({lg:'y'})==='Legos (mutules)',await W({lg:'h'}));
       ok('legos: triglyphs are added, or stand alone',await W({lg:'p',tg:1})==='Legos (mutules with pegs) · Triglyphs'&&await W({tg:1})==='Triglyphs');
       ok('legos: none, or not looked at, says nothing',await W({lg:'n'})===''&&await W({})==='');

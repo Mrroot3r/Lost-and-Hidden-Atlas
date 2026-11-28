@@ -36,7 +36,7 @@ if lg:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import legorule
     print('LEGOS: %d place(s) the owner marked. Run each line from the workspace after build_sites.py; the legos file goes out with the pull request.'%len(lg))
     for x in lg:
-        if x.get('lego') in ('pegs','holes','no'): print('  '+legorule.report_cmd(x.get('id'),x['lego'],x.get('trig') or '',str(x.get('note') or '').strip(),"the Atlas's keeper",x.get('t') or 'date not given')+'      # '+str(x.get('place') or ''))
+        if x.get('lego') in ('pegs','holes','no'): print('  '+legorule.report_cmd(x.get('id'),x['lego'],x.get('trig') or '',str(x.get('note') or '').strip(),"the Atlas's keeper",x.get('t') or 'date not given',x.get('count') or '')+'      # '+str(x.get('place') or ''))
     print()
 # The words cut on a building, as the owner read them ("What does the building say?" on a place page; tools/stonerule.py).
 st=(j.get('stones') if isinstance(j,dict) else None) or []

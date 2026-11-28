@@ -74,6 +74,12 @@ const { chromium, devices } = require('playwright'); const fs=require('fs'), pat
     ok('legos: "Copy my additions" carries them',Array.isArray(ex)&&ex.length===1&&ex[0].id==='joliet-iron-works'&&ex[0].lego==='holes'&&ex[0].trig==='yes'&&ex[0].note==='Under the tower cornice',JSON.stringify(ex));
     await p.click('#lego-clear'); await p.waitForTimeout(250);
     ok('legos: the mark can be taken back',await p.evaluate(()=>!/Legos/.test((document.querySelector('#v-detail .sub2')||{}).textContent||'')&&window.__atlasLegoExport().length===0)); }
+    // the count of pegs on one block, rows by pegs in a row (the owner, November 28, 2026: two rows of seven was new to him)
+    { await p.check('#lego input[value="p"]'); await p.selectOption('#lego-r','2'); await p.selectOption('#lego-p','7'); await p.waitForTimeout(350);
+      const c=await p.evaluate(()=>({ex:window.__atlasLegoExport()[0]||{},sub:(document.querySelector('#v-detail .sub2')||{}).textContent||'',out:decodeURIComponent((document.querySelector('#lego-out')||{}).outerHTML||'')}));
+      ok('legos: rows and pegs in a row can be given, and go with the mark, the page and what is sent',c.ex.count==='2x7'&&/2 rows of 7/.test(c.sub)&&/Legos seen: pegs; 2 rows of 7/.test(c.out.replace(/\+/g,' ')),JSON.stringify([c.ex,c.sub.slice(-60)]));
+      await p.selectOption('#lego-r',''); await p.waitForTimeout(350); ok('legos: the count is only kept when both are given',await p.evaluate(()=>!window.__atlasLegoExport()[0].count));
+      await p.click('#lego-clear'); await p.waitForTimeout(250); }
   // ---- "What does the building say?" (the owner, November 28, 2026): the words on a cornerstone or datestone, read on the ground
   { const sg=await p.evaluate(()=>{ const d=document.querySelector('#stone'); if(!d) return null; return {open:d.open,sum:d.querySelector('summary').textContent.trim(),links:d.querySelectorAll('a').length}; });
     ok('stone: every place page offers it, folded away, with nothing to send until words are written',!!sg&&!sg.open&&/What does the building say/.test(sg.sum)&&sg.links===0,JSON.stringify(sg));

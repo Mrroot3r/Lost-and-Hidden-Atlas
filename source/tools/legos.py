@@ -4,7 +4,7 @@ Run from the workspace after tools/build_sites.py. tools/legorule.py says what t
    python3 tools/legos.py words                 places whose own text names mutules, guttae or triglyphs and that have no
                                                 answer yet, with the sentence; and the Register forms kept in research/forms
                                                 that name them. A sentence that names them is how it is known.
-   python3 tools/legos.py set <id> pegs|holes|yes|no "<how it is known>" [--trig yes|no]
+   python3 tools/legos.py set <id> pegs|holes|yes|no "<how it is known>" [--trig yes|no] [--count 2x7]
                                                 record it in tools/legos_<four letters>.py (this workspace's own file, so
                                                 sessions side by side do not collide); it goes out with tools/publish.sh
    python3 tools/legos.py list                  everything recorded in the legos files
@@ -31,8 +31,11 @@ a=sys.argv[1:]
 if a[:1]==['set']:
     trig=''
     if '--trig' in a: i=a.index('--trig'); trig=a[i+1] if i+1<len(a) else ''; a=a[:i]+a[i+2:]
-    if len(a)!=4: sys.exit('python3 tools/legos.py set <id> pegs|holes|yes|no "<how it is known>" [--trig yes|no]')
-    pid,ans,how=a[1],a[2],a[3].strip(); row=(ans,trig,how)
+    cnt=None
+    if '--count' in a: i=a.index('--count'); cnt=a[i+1] if i+1<len(a) else ''; a=a[:i]+a[i+2:]
+    if len(a)!=4: sys.exit('python3 tools/legos.py set <id> pegs|holes|yes|no "<how it is known>" [--trig yes|no] [--count 2x7]')
+    if cnt is not None and not L.count(cnt): sys.exit("Not recorded: --count '%s' is not a count. Give rows by pegs in a row, as 2x7."%cnt)
+    pid,ans,how=a[1],a[2],a[3].strip(); row=(ans,trig,how,L.count(cnt)) if cnt else (ans,trig,how)
     if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id (run tools/build_sites.py first if it is new)'%pid)
     p=L.row_problem(row)
     if p: sys.exit('Not recorded: '+p)
@@ -40,7 +43,7 @@ if a[:1]==['set']:
     print('Recorded in %s: %s  %s%s. It goes out with your pull request (tools/publish.sh).'%(f,pid,ans,', triglyphs '+trig if trig else '')); sys.exit(0)
 if a[:1]==['list']:
     d=allrows()
-    for k in sorted(d): print('%-52s %-6s trig=%-3s  %s'%(k,d[k][0],d[k][1] or '-',d[k][2][:90]))
+    for k in sorted(d): print('%-52s %-6s trig=%-3s %-5s %s'%(k,d[k][0],d[k][1] or '-',d[k][3] if len(d[k])>3 else '',d[k][2][:90]))
     print('%d place(s) recorded in the legos files.'%len(d)); sys.exit(0)
 if a[:1]==['words']:
     d=allrows(); n=0

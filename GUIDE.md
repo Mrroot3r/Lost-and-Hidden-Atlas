@@ -756,6 +756,15 @@ Every US state and Canadian province was set up this way in November 2026, so th
 
 The repository and site are public. Do not commit anything personal about the owner or about private landowners: no email addresses, no mailing addresses, no notes exported from someone's browser. The owner lookup deliberately shows owner names from public parcel files but not mailing addresses. `check.py` fails if it finds an email address in the repository.
 
+**The count of pegs, and two changes to the phone's recorder (November 28, 2026).**
+
+- *The count.* The owner usually finds three rows of six pegs on a block, or two of six; two rows of seven round a dome was new to him, so the count is kept "for its own sake". A place may say `legon='2x7'` (rows by pegs in a row; `'3 rows of 6'` is read too), only with `lego` of pegs, holes or yes. A row of a `legos_*.py` file may carry it as a fourth value, `tools/legos.py set … --count 2x7` records it, and the site record has it as `ln`. The place page says "Legos (mutules with pegs, 2 rows of 7)"; "Legos here?" has two small pickers for it, and a sent report reads "Legos seen: pegs; 2 rows of 7." (`legorule.count`, `read_line`, `report_cmd`). There is no filter for it.
+- *A step no bigger than the phone's doubt.* In the Android recorder (`TrackService.java`), when the phone says it is unsure by more than 10 m, a point is saved only when it is 0.6 of that doubt from the last one. With a good fix nothing changes.
+- *The phone's blended position.* Settings, Field log, "Record with the phone's blended position" (`blend`, off by default, shown only in the app): the recorder asks Android's "fused" provider (GPS with Wi-Fi and mobile masts, Android 12 on) in place of GPS alone, and falls back to GPS when the phone has none. A wrist tracker carried on the same walk wandered less indoors than our GPS-only track, which is the reason to try it. It stays off until the owner has compared a walk both ways on his phone.
+- *Not built: the step sensor.* He films on a gimbal, which smooths away the motion a step counter listens for, and it needs a permission of its own.
+
+None of the Java can be run from a session: GitHub compiles it, and only the owner can try it on a phone.
+
 **A steadier track, and a bigger handle (November 28, 2026).** The owner recorded a field log through a large building and back out: indoors the track "looks kind of bad", a tangle 150 m across with two jumps 200 m south and back, though he had stood in a few rooms. He sent the walk; it was used to tune the rules and is not kept in the repository (the test's walk is made up).
 
 - *What is drawn.* A finished log is drawn tidied by `cleanTrack()`; the saved points are never changed, and Settings, "Show tracks as recorded" (`rawTrack`), draws them as they are. A log still recording is drawn raw.
