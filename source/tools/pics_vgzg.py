@@ -1,0 +1,12 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'anthony-block-muncie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Anthony_Block%2C_127-125_South_Walnut_Street%2C_1987_%28Muncie%2C_Ind.%29_-_DPLA_-_076fdaba57f0abb1ea8c38ab5f17fdb8.jpg/960px-Anthony_Block%2C_127-125_South_Walnut_Street%2C_1987_%28Muncie%2C_Ind.%29_-_DPLA_-_076fdaba57f0abb1ea8c38ab5f17fdb8.jpg', 900, 578, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Anthony_Block,_127-125_South_Walnut_Street,_1987_(Muncie,_Ind.)_-_DPLA_-_076fdaba57f0abb1ea8c38ab5f17fdb8.jpg', '2026-11-28', 'name'),
+ 'ball-gymnasium-bsu':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/BSUBallGym.JPG/960px-BSUBallGym.JPG', 900, 1200, 'Rapierce', 'Public domain', 'https://commons.wikimedia.org/wiki/File:BSUBallGym.JPG', '2026-11-28', 'name'),
+ 'bracken-administration-building-bsu':('', '2026-11-28', 'the only picture shows the Fine Arts Building across the Quad', 3),
+ 'high-street-umc-muncie':('', '2026-11-28', 'nearby street views, the Roberts Hotel and the new courthouse; none shows the church', 3),
+ 'muncie-friends-church':('', '2026-11-28', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-post-office-muncie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Federal_Building%2C_401_South_High_Street%2C_1976_%28Muncie%2C_Ind.%29_-_DPLA_-_ebc991d4251a8ced1daefc8b1ebf3069.jpg/960px-Federal_Building%2C_401_South_High_Street%2C_1976_%28Muncie%2C_Ind.%29_-_DPLA_-_ebc991d4251a8ced1daefc8b1ebf3069.jpg', 900, 596, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Federal_Building,_401_South_High_Street,_1976_(Muncie,_Ind.)_-_DPLA_-_ebc991d4251a8ced1daefc8b1ebf3069.jpg', '2026-11-28', 'name'),
+ 'thomas-kirby-house-muncie':('', '2026-11-28', 'houses on Main Street and unrelated people named Kirby', 3),
+ 'wysor-street-depot-muncie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/CR%26M_Depot_in_Muncie.jpg/960px-CR%26M_Depot_in_Muncie.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:CR%26M_Depot_in_Muncie.jpg', '2026-11-28', 'pin+name'),
+}
