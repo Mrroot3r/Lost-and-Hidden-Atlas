@@ -66,7 +66,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -204,7 +204,7 @@ async function fetchDT(){
    map is, and is never hidden as "nothing to see". Filters has "My favourites" to list them. */
 const isFav=id=>Array.isArray(U.fav)&&U.fav.indexOf(id)>=0;
 function favToggle(s){ if(!Array.isArray(U.fav)) U.fav=[]; const i=U.fav.indexOf(s.id); if(i>=0) U.fav.splice(i,1); else U.fav.push(s.id); save(); refresh(); return i<0; }
-const F={fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
+const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
 /* Searching. Each place's words are gathered once, lower-cased and with accents removed: its names, its town, and the
    rest (years, kind, what is left, region, the texts, the access note, series tags). Every word typed must be found
    somewhere. In the list, places with all the words in their name come first, then name or town, then the rest. */
@@ -242,6 +242,7 @@ function match0(s){
   if(F.oldmap&&!s.tm) return false;
   if(F.y0||F.y1){ const y=yearOf(s); if(y<0){ if(F.y0||!F.y1||-y>F.y1) return false; } else if(!y||(F.y0&&y<F.y0)||(F.y1&&y>F.y1)) return false; }      /* the year it dates from, within the range asked for; a place with no year is left out, not guessed */
   if(F.fav&&!isFav(s.id)) return false;
+  if(F.mv&&!(s.mv&&!U.moved[s.id])) return false;      /* a pin made from pictures, still where the camera stood */
   if(F.tip&&!s.tip) return false;      /* a place that began as a reader's tip carries the day it was sent */
   if(F.lego&&!hasLego(s)) return false;       /* "Legos": the peg blocks under the eaves, or the grooved blocks that go with them */
   if(F.brick&&s.bk!=='y'&&s.bk!=='s') return false;      /* red brick: bk is y (mostly), s (some), n (none); absent when nobody has looked */
@@ -264,9 +265,9 @@ function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.y
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }
   YEAR.set(s.id,y); return y; }
-function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.lego?1:0)+(F.tip?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
+function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.lego?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
 function syncFcount(){ const n=activeCount()-(F.q?1:0), b=$('#filt-btn'); { const fc=$('#fclear'), ct=$('#f-clear-top'); if(fc) fc.hidden=!activeCount(); if(ct) ct.hidden=!activeCount(); } $('#fcount').textContent=n?String(n):''; b.classList.toggle('on',n>0); b.setAttribute('aria-expanded',String($('#filters').open)); b.setAttribute('aria-label',n?'Filters, '+n+' on':'Filters'); }
-function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.lego=false;F.tip=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
+function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.lego=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
 /* batches of places, oldest first; each data file names its own, so a new state needs no change here */
 /* "Legos" (the owner's word, November 27, 2026): the flat blocks studded with pegs under the eaves of a building in the Doric order,
    properly mutules with their guttae, and the grooved blocks in the frieze below them, triglyphs. lg: p pegs, h holes where the pegs
@@ -379,7 +380,7 @@ function buildFilters(){
   fb.append(el('div',{class:'field'},el('span',{text:'Dates from (years)'}),el('div',{class:'yrow'},yBox('f-y0','y0','from'),el('span',{text:'to'}),yBox('f-y1','y1','to'),age)));
   if(BATCHES.length){ const bs=el('select',{id:'f-batch',onchange:e=>{F.fresh=e.target.value;refresh();}},el('option',{value:'',text:'Any time'}),BATCHES.slice().reverse().map(b=>el('option',{value:b.key,text:b.label+' ('+b.n+')'}))); bs.value=F.fresh; fb.append(el('label',{class:'field'},el('span',{text:'Added in'}),bs)); }
   const tog=(label,key)=>el('button',{class:'chip',type:'button','aria-pressed':F[key]?'true':'false',onclick:()=>{F[key]=!F[key];refresh();}},label);
-  fb.append(el('div',{class:'fgrp'},el('span',{class:'lbl',text:'Only show'}),el('div',{class:'chips'},tog('My favourites','fav'),tog('Changing right now','now'),tog('Leads and rough pins','lead'),tog('Has an old map overlay','oldmap'),tog('Red brick to see','brick'),tog('Legos to see','lego'),tog('Words on the building','stone'),tog('Sent in by readers','tip'),tog('On open public land','pub'),tog('Hide filmed and skipped','hideDone'))));
+  fb.append(el('div',{class:'fgrp'},el('span',{class:'lbl',text:'Only show'}),el('div',{class:'chips'},tog('My favourites','fav'),tog('Changing right now','now'),tog('Leads and rough pins','lead'),tog('Has an old map overlay','oldmap'),tog('Red brick to see','brick'),tog('Legos to see','lego'),tog('Words on the building','stone'),tog('Sent in by readers','tip'),tog('Pins to move','mv'),tog('On open public land','pub'),tog('Hide filmed and skipped','hideDone'))));
   /* the way out of a long panel: close it and go to the list */
   fb.append(el('div',{class:'row fdone'},el('button',{class:'btn pri',type:'button',id:'f-done',onclick:()=>{ $('#filters').open=false; syncFcount(); const t=$('#v-list'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'start'}); }},'Show '+visible.length+(visible.length===1?' place':' places')),
     el('button',{class:'btn sm',type:'button',onclick:()=>{clearF();$('#q').value='';refresh();}},'Clear all filters')));
@@ -996,6 +997,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     tog('rawTrack','Show tracks as recorded','Off: a finished log is drawn tidied. Where the track tangled in one small area for minutes, as it does indoors, there is one dot with the time spent, and a jump out and back is left out. Nothing is thrown away: on shows every point as it was saved.'),
     NATIVE?tog('blend','Record with the phone\u2019s blended position','Off: GPS alone, as before. On: Android mixes GPS with Wi-Fi and mobile masts, which often wanders less indoors and between tall buildings. Takes effect on the next recording. Try it on one walk and compare.'):null,
     NATIVE?tog('buzz','Vibrate on "Mark here"','A short buzz so you know the pin was dropped without looking.'):null,
+    NATIVE?tog('photoPins','Pictures taken on a walk make pins','When a log\u2019s photos are found, the ones taken at one spot get a pin of your own with the pictures on its page. A pin stands where the camera stood until you move it. Off: pictures stay on the track.'):null,
     NATIVE?tog('autoPhotos','Find photos and video when a log ends'):null,
     NATIVE?pick('near','A photo joins a note within',[[10,'10 m'],[25,'25 m'],[50,'50 m']],'After changing this, use "Look again for photos" on a log. Photos you placed by hand stay put.'):null,
     H('Episode kit'),
@@ -1905,7 +1907,7 @@ const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
 const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
 /* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
 function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
-try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t)}; }catch(e){}
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id)}; }catch(e){}
 function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
@@ -1921,18 +1923,48 @@ function placeMedia(l,raw){ const t0=l.t0, t1=l.t1||Math.round(Date.now()/1000),
       if(!end||!inWalk(start,end)){ if(tk&&inWalk(tk-d,tk)){ end=tk; start=tk-d; } else if(tk&&inWalk(tk,tk+d)){ start=tk; end=tk+d; } else return; }
       const p=trackPos(l,Math.min(Math.max(start,t0),t1)); out.push({k:'v',id:r.id,n:r.name||'video',t:start,d:d,la:p?p[0]:null,lo:p?p[1]:null}); }
     else { const t=tk&&inWalk(tk,tk)?tk:(r.modified&&inWalk(r.modified,r.modified)?r.modified:0); if(!t) return;
-      const p=trackPos(l,t), m={k:'i',id:r.id,n:r.name||'photo',t:t,la:p?p[0]:null,lo:p?p[1]:null}, was=old['i'+r.id];
+      const p=trackPos(l,t), m={k:'i',id:r.id,n:r.name||'photo',t:t,la:p?p[0]:null,lo:p?p[1]:null}, was=old['i'+r.id]; if(was&&was.pp) m.pp=was.pp;      /* the pin it is on (photoPins) */
       if(was&&was.fx){ m.fx=1; if(was.nt!=null) m.nt=was.nt; } else { const nt=noteFor(l,m); if(nt!=null) m.nt=nt; }
       out.push(m); } });
   out.sort((a,b)=>a.t-b.t); l.media=out; return out; }
 function scanMedia(l,ask){ if(!NATIVE) return Promise.reject(new Error('Photos can only be matched in the Android app.'));
-  return AT.call('media',{from:l.t0-60,to:(l.t1||Math.round(Date.now()/1000))+60,ask:!!ask}).then(r=>{ placeMedia(l,(r&&r.items)||[]); l.mscan=Math.round(Date.now()/1000); l.macc=(r&&r.access)||'all'; saveNow();
+  return AT.call('media',{from:l.t0-60,to:(l.t1||Math.round(Date.now()/1000))+60,ask:!!ask}).then(r=>{ placeMedia(l,(r&&r.items)||[]); photoPins(l); l.mscan=Math.round(Date.now()/1000); l.macc=(r&&r.access)||'all'; saveNow();
     if(shownLog===l.id) showLog(l,false); if(view==='log') renderLog(); return l.media; }); }
 const thumbs=new Map();
 function thumb(m,size){ if(m.th) return Promise.resolve(m.th); if(m.x||!NATIVE) return Promise.reject(new Error('no preview')); const k=m.k+m.id+':'+size; if(!thumbs.has(k)) thumbs.set(k,AT.call('thumb',{id:m.id,kind:m.k==='v'?'video':'image',size:size}).then(r=>r.data,e=>{ thumbs.delete(k); throw e; })); return thumbs.get(k); }
 function thumbBtn(l,m){ const b=el('button',{class:'ph'+(m.k==='v'?' vid':''),type:'button','aria-label':(m.k==='v'?'Video ':'Photo ')+m.n});
   thumb(m,256).then(d=>{ b.append(el('img',{src:d,alt:''})); },()=>{ b.classList.add('gone'); });
   b.addEventListener('click',e=>{ e.stopPropagation(); goMedia(l,m); }); return b; }
+/* ---- pictures make pins (the owner, November 28, 2026) ----
+   The loose photos of a finished log (the ones no note claimed) are grouped in the order they were taken: one group while they stay
+   within 25 m of the group's first picture, or within one stay, and a new group after a "Next place" mark (l.cuts). Each group gets
+   a place of the reader's own: where the first picture was taken (the camera's spot, so prec 'area' and mv, "move me", until it is
+   moved or confirmed), Standing until said otherwise, auto until it has been named. A photo remembers its pin in m.pp, so looking
+   again for photos never regroups what the reader has split or joined. Videos make no pins. */
+const pinPhotos=(l,id)=>(l.media||[]).filter(m=>m.k==='i'&&m.pp===id).sort((a,b)=>a.t-b.t);
+const pinsOf=l=>U.custom.filter(x=>x.from&&x.from.ph&&x.from.log===l.id);
+function photoPinNew(l,m0){ const at=mPos(l,m0)||[0,0], tm=new Date(m0.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit'});
+  const o={id:'my-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mine:true,auto:1,mv:1,name:'Photo spot \u00b7 '+tm,name2:'',town:'',years:'',reg:'',cat:'landmark',st:'standing',prec:'area',acc:'view',eff:'walk',conf:'lead',lat:at[0],lon:at[1],tags:[],story:'',look:'',hook:'',accn:'',links:[],now:false,from:{log:l.id,ph:1}};
+  U.custom.push(o); return o; }
+function photoPins(l){ if(!l||l.imp||l===rec||!pref('photoPins')) return 0; const live=new Set(U.custom.map(x=>x.id)), cuts=l.cuts||[]; let made=0, g=null;
+  loosePhotos(l).slice().sort((a,b)=>a.t-b.t).forEach(m=>{ if(m.pp&&live.has(m.pp)){ g=null; return; } const at=mPos(l,m); if(!at) return; const stay=stayAt(l,m.t);
+    const same=g&&!cuts.some(c=>c>g.t&&c<=m.t)&&(stay?g.stay===stay:(!g.stay&&hav(g.at[0],g.at[1],at[0],at[1])*1609.34<=25));
+    if(!same){ g={id:photoPinNew(l,m).id,at:at,stay:stay}; made++; } m.pp=g.id; g.t=m.t; });
+  if(made){ save(); refresh(); } return made; }
+function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}), again=x=>{ saveNow(); HAY.delete(s.id); refresh(); const y=byId((x||s).id); if(y) select(y,null); else deselect(); };
+  if(s.mv&&!U.moved[s.id]) box.append(el('div',{class:'phmove'},el('p',{class:'snote',style:'display:block',text:'This pin is where you stood to take the picture'+(ph.length>1?'s':'')+'. Move it onto the building.'}),
+    el('div',{class:'row'},map?el('button',{class:'btn sm pri',id:'ph-move',type:'button',onclick:()=>{ const m=markers.get(s.id); if(m){ m.dragging.enable(); banner('Drag the pin onto the building, then let go.',false,6000); } }},'Move the pin'):null,
+      el('button',{class:'btn sm',id:'ph-here',type:'button',onclick:()=>{ s.mv=0; s.prec='exact'; again(); }},'It is right here'))));
+  if(s.auto){ const nm=el('input',{type:'text',id:'ph-name',placeholder:'Name, if you know it',maxLength:80,autocomplete:'off','aria-label':'Name of this place'}), q=el('div',{id:'ph-quick',class:'row',style:'margin-top:6px'});
+    QWHAT.filter(w=>w[0]!=='curio').forEach(w=>q.append(el('button',{class:'btn sm',type:'button','data-st':w[0],onclick:()=>{ if(nm.value.trim()) s.name=nm.value.trim(); s.st=w[0]; s.auto=0; again(); banner('Saved: '+s.name+'.',false,3000); }},w[1])));
+    q.append(el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'));
+    box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and what is left of it are enough.'}),nm,q); }
+  const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
+  box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
+  const t0=ph.length?ph[0].t:0, before=pinsOf(l).filter(x=>x.id!==s.id).map(x=>({x:x,t:(pinPhotos(l,x.id)[0]||{}).t||0})).filter(o=>o.t&&o.t<t0).sort((a,b)=>b.t-a.t)[0];
+  box.append(el('div',{class:'row',style:'margin-top:6px'},before?el('button',{class:'btn sm',id:'ph-join',type:'button',title:'These pictures go onto the pin made just before this one, and this pin is taken away',onclick:()=>{ ph.forEach(x=>{ x.pp=before.x.id; }); U.custom=U.custom.filter(x=>x.id!==s.id); delete U.moved[s.id]; again(before.x); banner('Joined with '+before.x.name+'.',false,4000); }},'Join with the pin before'):null,
+    map?el('button',{class:'btn sm',type:'button',onclick:()=>{ showLog(l,true); }},'Show the walk on the map'):null));
+  return box; }
 function mediaStrip(l,list){ const d=el('div',{class:'phs'}); list.forEach(m=>d.append(thumbBtn(l,m))); return d; }
 /* go to one photo or video on the map and open a card for it */
 function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,false); if(view==='log') renderLog(); }
@@ -2708,6 +2740,7 @@ function renderDetail(s){
   const gd='https://www.google.com/maps/dir/?api=1'+(nearAt||!homePicked()?'':'&origin='+H.lat+','+H.lon)+'&destination='+dst.lat+','+dst.lon+'&travelmode=driving';
   const cbtn=el('button',{class:'btn sm',type:'button'},'Copy'); cbtn.addEventListener('click',()=>copy(ll(p),cbtn));
   const hrs=hoursDd(s);
+  { const fl=s.from&&s.from.ph&&logById(s.from.log); if(fl) v.append(el('div',{class:'sec pad'},photoPinBox(s,fl))); }      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
   v.append(el('div',{class:'sec pad'},el('h3',{text:'Getting there'}),times,
     el('dl',{class:'kv',style:'margin-top:8px'},
       el('dt',{text:'Access'}),el('dd',{text:ACC[s.acc]||''}),
@@ -3338,6 +3371,7 @@ $('#add-centre').addEventListener('click',()=>{ if(!map) return; const c=map.get
 $('#add-many').addEventListener('click',spotStart);
 $('#spot-undo').addEventListener('click',()=>{ if(U.spots&&U.spots.length){ U.spots.pop(); saveNow(); drawSpots(); addBar(); } });
 $('#add-place').addEventListener('click',()=>{ if(!map) return; asking=false; spotting=false; adding=true; stage.classList.add('adding'); $('#addbar').hidden=false; addBar(); });
+$('#rec-next').addEventListener('click',()=>{ if(!rec) return; (rec.cuts=rec.cuts||[]).push(Math.round(Date.now()/1000)); saveNow(); banner('Next place: pictures from now on get a pin of their own.',false,3500); });
 $('#rec-note').addEventListener('click',()=>{ const f=$('#rec-form'); f.hidden=!f.hidden; if(!f.hidden){ $('#rec-text').value=''; try{ $('#rec-text').focus(); }catch(e){} } });
 $('#rec-form').addEventListener('submit',e=>{ e.preventDefault(); addNote($('#rec-text').value); $('#rec-form').hidden=true; });
 { const b=$('#rec-stop'); let armed=false; b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Tap again to stop'; setTimeout(()=>{ armed=false; b.textContent='Stop'; },3500); return; } armed=false; b.textContent='Stop'; stopLog(); }); }
