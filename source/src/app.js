@@ -66,7 +66,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={rawTrack:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -827,12 +827,15 @@ function vvFit(){ const v=window.visualViewport, a=$('#app'); if(!v||!a) return;
   if((on||was)&&map){ clearTimeout(vvFit.t); vvFit.t=setTimeout(()=>map.invalidateSize({pan:false}),80); } }
 if(window.visualViewport){ visualViewport.addEventListener('resize',vvFit); visualViewport.addEventListener('scroll',vvFit); }
 function setupSplit(){
-  splitApply(); const bar=$('#lbar'), app=$('#app'); let st=null, quiet=0;
+  splitApply(); if(map) map.invalidateSize({pan:false});      /* the map was made before the saved height was applied */
+  const bar=$('#lbar'), app=$('#app'); let st=null, quiet=0;
   const stacked=()=>stage.getBoundingClientRect().bottom<=$('#side').getBoundingClientRect().top+1;      /* not side by side, as a wide window and a phone on its side are */
-  bar.addEventListener('pointerdown',e=>{ if((e.pointerType==='mouse'&&e.button!==0)||app.classList.contains('mapbig')||!stacked()) return; st={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,h0:stage.getBoundingClientRect().height,raf:0}; });
+  /* the tabs under the bar are a handle too (the owner, November 28, 2026: with the bar slimmer, "make the grab area bigger") */
+  const grabs=[bar,document.querySelector('.tabs')].filter(Boolean);
+  grabs.forEach(g=>g.addEventListener('pointerdown',e=>{ if((e.pointerType==='mouse'&&e.button!==0)||app.classList.contains('mapbig')||!stacked()) return; st={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,h0:stage.getBoundingClientRect().height,raf:0,el:g}; }));
   /* moves and the lift are heard on the window: a finger stays with the bar it touched, but a mouse that leaves the bar would be lost */
   window.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x, dy=e.clientY-st.y;
-    if(!st.on){ if(Math.abs(dy)<10||Math.abs(dy)<Math.abs(dx)*1.5) return; st.on=true; try{bar.setPointerCapture(e.pointerId);}catch(x){} bar.classList.add('dragging'); }
+    if(!st.on){ if(Math.abs(dy)<10||Math.abs(dy)<Math.abs(dx)*1.5) return; st.on=true; try{st.el.setPointerCapture(e.pointerId);}catch(x){} bar.classList.add('dragging'); }
     const H=app.getBoundingClientRect().height; U.ui.split=splitClamp((st.h0+dy)/H,H); splitApply(); e.preventDefault();
     if(!st.raf){ const s0=st; s0.raf=requestAnimationFrame(()=>{ s0.raf=0; if(map) map.invalidateSize({pan:false}); }); } });
   const end=e=>{ if(!st||e.pointerId!==st.id) return; const was=st.on; st=null; bar.classList.remove('dragging'); if(!was) return;
@@ -841,7 +844,7 @@ function setupSplit(){
       if(view==='detail'&&sel){ const q=pos(sel), pt=map.latLngToContainerPoint([q.lat,q.lon]), z=map.getSize(), my=Math.min(45,z.y/4), mx=30;
         if(pt.y<my||pt.y>z.y-my||pt.x<mx||pt.x>z.x-mx) map.panTo([q.lat,q.lon],{animate:true,duration:0.3}); } } };
   window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
-  bar.addEventListener('click',e=>{ if(Date.now()<quiet){ e.stopPropagation(); e.preventDefault(); } },true);      /* letting go over a button after a drag is not a tap on it */
+  grabs.forEach(g=>g.addEventListener('click',e=>{ if(Date.now()<quiet){ e.stopPropagation(); e.preventDefault(); } },true));      /* letting go over a button after a drag is not a tap on it */
 }
 function setupSwipe(){
   const g=$('#swipe .grip'); let drag=false;
@@ -935,6 +938,7 @@ function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; saveNow(); applyTheme();
   if(k==='cluster'||k==='heat') syncMarkers();
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
   if(k==='hideGone'||k==='quietGone'||k==='buzzVanished'){ NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(k==='hideGone') refresh(); if(view==='near') nmDraw(true); }
+  if(k==='rawTrack'){ const sl=shownLog&&logById(shownLog); if(sl) showLog(sl,false); if(view==='log') renderLog(); }
   if(k==='trk'){ if(rec) drawRec(); if(NM.ring&&NM.ring._icon) NM.ring._icon.style.setProperty('--trk',v); if(NM.line) NM.line.setStyle({color:v}); const sl=shownLog&&logById(shownLog); if(sl) showLog(sl,false); }
   if(k==='units'){ const nv=$('#v-near'); if(nv) nv.textContent=''; if(view==='near') renderNear(); nmPush(true); }
   if(k==='units'||k==='clock'){ renderList(); if(sel&&view==='detail') renderDetail(sel); if(view==='log') renderLog(); if(view==='trip') renderTrip(); syncRec(); } }
@@ -987,6 +991,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     el('div',{class:'field setrow'},el('span',{id:'set-muted',text:(U.mute&&U.mute.length?U.mute.length+(U.mute.length===1?' place is':' places are')+' silenced: listed in the Near tab, never buzzing.':'No single place is silenced. To silence one (the one by your house, say), tap it in the Near tab, then "Never buzz here".')}),U.mute&&U.mute.length?el('button',{class:'btn sm',id:'set-unmute',type:'button',onclick:()=>{ U.mute=[]; saveNow(); NM.ver++; NM.in.clear(); nmPush(true); showSettings(true); }},'Let them all buzz again'):null),
     H('Field log'),
     pick('detail','Track detail',[['fine','Fine: a point every 2 m'],['normal','Normal: every 4 m'],['coarse','Coarse: every 10 m']],NATIVE?'Coarse also checks GPS less often, which saves some battery on long days. Takes effect on the next recording.':'Takes effect on the next recording.'),
+    tog('rawTrack','Show tracks as recorded','Off: a finished log is drawn tidied. Where the track tangled in one small area for minutes, as it does indoors, there is one dot with the time spent, and a jump out and back is left out. Nothing is thrown away: on shows every point as it was saved.'),
     NATIVE?tog('buzz','Vibrate on "Mark here"','A short buzz so you know the pin was dropped without looking.'):null,
     NATIVE?tog('autoPhotos','Find photos and video when a log ends'):null,
     NATIVE?pick('near','A photo joins a note within',[[10,'10 m'],[25,'25 m'],[50,'50 m']],'After changing this, use "Look again for photos" on a log. Photos you placed by hand stay put.'):null,
@@ -1789,7 +1794,7 @@ let rec=null, recLine=null, recMarks=[], shownLog=null, shownLayers=[], wake=nul
 const logById=id=>(U.logs||[]).find(l=>l.id===id);
 const trackMi=pts=>{ let m=0; for(let i=1;i<pts.length;i++) m+=hav(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]); return m; };
 const hms=s=>{ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60; return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(x).padStart(2,'0'); };
-const logSummary=l=>fmtMi(trackMi(l.pts),2)+' · '+hms((l.t1||Math.round(Date.now()/1000))-l.t0)+' · '+l.notes.length+(l.notes.length===1?' note':' notes');
+const logSummary=l=>fmtMi(trackMi(ptsOf(l)),2)+' · '+hms((l.t1||Math.round(Date.now()/1000))-l.t0)+' · '+l.notes.length+(l.notes.length===1?' note':' notes');
 async function keepAwake(){ try{ if(navigator.wakeLock&&!document.hidden) wake=await navigator.wakeLock.request('screen'); }catch(e){ wake=null; } }
 function dropAwake(){ try{ if(wake) wake.release(); }catch(e){} wake=null; }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) saveNow(); else if(rec){ if(NATIVE) natSync().then(()=>syncRec()); else keepAwake(); } });
@@ -1863,7 +1868,42 @@ function goNote(l,n,row){
    metres of that place (photo first, then the note), else the note before it; otherwise it stays on the track by itself.
    A video is a stretch of time, so it is the part of the track walked while it ran. */
 
-function trackPos(l,t){ const p=l.pts, n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
+/* ---- a steadier track (the owner, November 28, 2026, after a walk through a large building: indoors the track "looks kind of bad") ----
+   A finished log is drawn tidied; the points as saved are never changed (Settings, "Show tracks as recorded", shows them).
+   1. A spike: a jump no walker could make from the last good point, that is back near it within three minutes, is left out.
+      A jump that keeps going (a drive) is kept.
+   2. A stay: every point within 40 m of the first for four minutes or more. Stays close together in time or joined by a slow way
+      are one, and it runs on until the walk takes up again at walking pace. Its points become one, where the time was spent
+      (the time-weighted middle), so the line comes in, holds still and goes out. GPS cannot say where indoors you were. */
+function cleanTrack(P){ const n=P.length, none={pts:P,stays:[],cut:0}; if(n<8) return none;
+  const D=(a,b)=>hav(a[0],a[1],b[0],b[1])*1609.34, sp=[];
+  for(let i=1;i<n;i++){ const dt=P[i][2]-P[i-1][2]; if(dt>0&&dt<=8) sp.push(D(P[i-1],P[i])/dt); } sp.sort((a,b)=>a-b);
+  const pace=sp.length?sp[sp.length>>1]:1.3, vmax=Math.max(2.5,2.2*pace), slow=Math.max(0.35,0.55*pace), G=[P[0]];      /* slow: well under this walker's own pace */
+  for(let i=1;i<n;i++){ const a=G[G.length-1], p=P[i], d=D(a,p);
+    if(d>25&&d/Math.max(1,p[2]-a[2])>vmax){ let far=d, back=-1;
+      for(let j=i+1;j<n&&P[j][2]-a[2]<=180;j++){ const e=D(a,P[j]); if(e>far) far=e; if(e<=Math.max(40,0.35*far)){ back=j; break; } }
+      if(back>0){ i=back-1; continue; } }
+    G.push(p); }
+  const m=G.length, S=[]; for(let i=0;i<m;){ let j=i+1; while(j<m&&D(G[i],G[j])<=40) j++; if(G[j-1][2]-G[i][2]>=240){ S.push([i,j-1]); i=j; } else i++; }
+  if(!S.length) return m===n?none:{pts:G,stays:[],cut:n-m};
+  const J=[]; S.forEach(x=>{ const a=J[J.length-1]; if(a&&D(G[a[0]],G[x[0]])<=200){ const dt=G[x[0]][2]-G[a[1]][2]; let path=0; for(let k=a[1];k<x[0];k++) path+=D(G[k],G[k+1]); if(dt<=300||path/Math.max(1,dt)<=slow){ a[1]=x[1]; return; } } J.push([x[0],x[1]]); });
+  const out=[], stays=[]; let k=0;
+  J.forEach(x=>{ const a=Math.max(x[0],k), b=x[1]; if(a>=b) return; const w=[]; let tot=0;
+    for(let q=a;q<=b;q++){ const t=Math.max(1,((q<b?G[q+1][2]:G[q][2])-(q>a?G[q-1][2]:G[q][2]))/2); w.push([G[q][0],G[q][1],t]); tot+=t; }
+    const med=ix=>{ const v=w.slice().sort((r,u)=>r[ix]-u[ix]); let acc=0; for(let q=0;q<v.length;q++){ acc+=v[q][2]; if(acc>=tot/2) return v[q][ix]; } return v[v.length-1][ix]; };
+    const c=[+med(0).toFixed(6),+med(1).toFixed(6)]; let e=b;
+    while(e+1<m&&D(G[b],G[e+1])<=150){      /* not far from where the stay was last seen: a long slow stroll away is not part of it */ const dt=G[e+1][2]-G[e][2]; if(dt>=45||D(G[e],G[e+1])/Math.max(1,dt)<slow) e++; else break; }
+    for(let q=k;q<a;q++) out.push(G[q]); out.push([c[0],c[1],G[a][2]],[c[0],c[1],G[e][2]]); stays.push({la:c[0],lo:c[1],t0:G[a][2],t1:G[e][2]}); k=e+1; });
+  for(let q=k;q<m;q++) out.push(G[q]); return {pts:out,stays:stays,cut:n-out.length}; }
+const TIDY=new WeakMap();
+function tidyOf(l){ const p=l.pts||[]; if(pref('rawTrack')||l===rec||p.length<8) return {pts:p,stays:[],cut:0};
+  let c=TIDY.get(l); const key=p.length+':'+p[p.length-1][2]; if(!c||c.key!==key){ c=cleanTrack(p); c.key=key; TIDY.set(l,c); } return c; }
+const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
+const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
+/* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
+function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t)}; }catch(e){}
+function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
   const f=p[b][2]>p[a][2]?(t-p[a][2])/(p[b][2]-p[a][2]):0; return [+(p[a][0]+(p[b][0]-p[a][0])*f).toFixed(6),+(p[a][1]+(p[b][1]-p[a][1])*f).toFixed(6)]; }
@@ -1902,18 +1942,21 @@ function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,
   if(m.k==='i'&&l.notes.length){ const sl=el('select',{'aria-label':'Attach this photo to a note'},el('option',{value:''},'Not attached to a note')); l.notes.forEach((x,i)=>sl.append(el('option',{value:String(x.t)},(i+1)+'. '+x.x)));
     sl.value=l.notes.some(x=>x.t===m.nt)?String(m.nt):''; sl.addEventListener('change',()=>{ if(sl.value) m.nt=+sl.value; else delete m.nt; m.fx=1; saveNow(); map.closePopup(); if(shownLog===l.id) showLog(l,false); if(view==='log') renderLog(); });
     box.append(el('label',{class:'mx'},'Belongs to ',sl)); }
-  let at=m.la!=null?[m.la,m.lo]:map.getCenter();
-  if(m.k==='v'){ const seg=l.pts.filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]); if(seg.length>1){ at=seg.reduce((a,b)=>b[0]>a[0]?b:a);   /* the card hangs above the stretch's northern end, and the map leaves room for it, so the card never covers the stretch */
+  let at=mPos(l,m)||map.getCenter();
+  if(m.k==='v'){ const seg=ptsOf(l).filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]); if(seg.length>1){ at=seg.reduce((a,b)=>b[0]>a[0]?b:a);   /* the card hangs above the stretch's northern end, and the map leaves room for it, so the card never covers the stretch */
       map.fitBounds(L.latLngBounds(seg),{paddingTopLeft:[24,Math.min(200,Math.round(map.getSize().y*0.55))],paddingBottomRight:[24,24],maxZoom:18,animate:false}); } else if(m.la!=null) map.setView(at,Math.max(map.getZoom(),17)); }
   else if(m.la!=null) map.setView(at,Math.max(map.getZoom(),18));
   pop=L.popup({maxWidth:250,autoPan:m.k!=='v',autoPanPaddingTopLeft:[10,10]}).setLatLng(at).setContent(box).openOn(map); }
 function hideLog(){ shownLayers.forEach(x=>map&&map.removeLayer(x)); shownLayers=[]; shownLog=null; }
-function showLog(l,fit){ hideLog(); if(!map) return; shownLog=l.id; const ll2=l.pts.map(p=>[p[0],p[1]]);
+function showLog(l,fit){ hideLog(); if(!map) return; shownLog=l.id; const ll2=ptsOf(l).map(p=>[p[0],p[1]]), inStay=new Map(), nth=m=>{ const x=stayAt(l,m.t); if(!x) return -1; const k=(m.k==='v'?'v':'i')+x.t0, i=inStay.get(k)||0; inStay.set(k,i+1); return i; };
   if(ll2.length>1) shownLayers.push(L.polyline(ll2,{color:'#ffffff',weight:6,opacity:0.8,interactive:false}).addTo(map),L.polyline(ll2,{color:pref('trk'),weight:3.5,opacity:0.95,interactive:false}).addTo(map));
-  vids(l).forEach((m,i)=>{ const seg=l.pts.filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]), a=trackPos(l,Math.max(m.t,l.t0)), b=trackPos(l,Math.min(m.t+m.d,l.t1||m.t+m.d)); if(a) seg.unshift(a); if(b) seg.push(b);
+  /* a stay: one dot, with how long. What was filmed or photographed during it is set out round the dot, not piled on it. */
+  staysOf(l).forEach(x=>{ const mins=Math.round((x.t1-x.t0)/60); shownLayers.push(L.circleMarker([x.la,x.lo],{radius:8,color:pref('trk'),weight:3.5,fillColor:'#ffffff',fillOpacity:1,interactive:false}).addTo(map));
+    if(mins>=5) shownLayers.push(L.marker([x.la,x.lo],{interactive:false,keyboard:false,zIndexOffset:-300,icon:L.divIcon({className:'staylab',html:'<span>here '+fmtMin(mins)+'</span>',iconSize:[0,0],iconAnchor:[0,0]})}).addTo(map)); });
+  vids(l).forEach((m,i)=>{ const seg=ptsOf(l).filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]), a=trackPos(l,Math.max(m.t,l.t0)), b=trackPos(l,Math.min(m.t+m.d,l.t1||m.t+m.d)); if(a) seg.unshift(a); if(b) seg.push(b);
     if(seg.length>1) shownLayers.push(L.polyline(seg,{color:'#f5a524',weight:13,opacity:0.75,interactive:false}).addTo(map).bringToBack());   /* the stretch walked while filming */
-    if(m.la!=null){ const k=L.marker([m.la,m.lo],{keyboard:false,zIndexOffset:-100,icon:L.divIcon({className:'vidpin',html:'\u25B6 '+(i+1),iconSize:[34,20],iconAnchor:[17,30]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); } });
-  loosePhotos(l).forEach(m=>{ if(m.la==null) return; const k=L.marker([m.la,m.lo],{keyboard:false,zIndexOffset:-200,icon:L.divIcon({className:'phpin',html:'',iconSize:[14,14],iconAnchor:[7,7]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); });
+    const at=mPos(l,m); if(at){ const q=nth(m), k=L.marker(at,{keyboard:false,zIndexOffset:-100,icon:L.divIcon({className:'vidpin',html:'\u25B6 '+(i+1),iconSize:[34,20],iconAnchor:q<0?[17,30]:[17-((q%4)-1.5)*38,34+Math.floor(q/4)*24]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); } });
+  loosePhotos(l).forEach(m=>{ const at=mPos(l,m); if(!at) return; const q=nth(m), k=L.marker(at,{keyboard:false,zIndexOffset:-200,icon:L.divIcon({className:'phpin',html:'',iconSize:[14,14],iconAnchor:q<0?[7,7]:[7-((q%6)-2.5)*17,-(38+Math.floor(q/6)*17)]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); });
   l.notes.forEach(n=>{ if(n.la!=null){ shownLayers.push(noteMark(n,l).addTo(map)); ll2.push([n.la,n.lo]); } });
   if(fit&&ll2.length) map.fitBounds(L.latLngBounds(ll2).pad(0.25),{maxZoom:18}); }
 function syncRec(){ const bar=$('#recbar'); if(!bar) return; clearInterval(recTick);
@@ -1923,14 +1966,14 @@ function syncRec(){ const bar=$('#recbar'); if(!bar) return; clearInterval(recTi
 function gpx(l){ const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]), iso=t=>new Date(t*1000).toISOString();
   return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Lost &amp; Hidden Atlas" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+esc(l.name)+'</name><time>'+iso(l.t0)+'</time></metadata>\n'+
     l.notes.filter(n=>n.la!=null).map(n=>'<wpt lat="'+n.la+'" lon="'+n.lo+'"><time>'+iso(n.t)+'</time><name>'+esc(n.x)+'</name></wpt>\n').join('')+
-    '<trk><name>'+esc(l.name)+'</name><trkseg>\n'+l.pts.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'"><time>'+iso(p[2])+'</time></trkpt>\n').join('')+'</trkseg></trk>\n</gpx>\n'; }
+    '<trk><name>'+esc(l.name)+'</name><trkseg>\n'+ptsOf(l).map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'"><time>'+iso(p[2])+'</time></trkpt>\n').join('')+'</trkseg></trk>\n</gpx>\n'; }
 function notesText(l){ const tm=t=>new Date(t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit',second:'2-digit'});
   return l.name+'\nStarted '+new Date(l.t0*1000).toLocaleString([],{hour12:H12()})+' · '+logSummary(l)+'\n\n'+(l.notes.length?l.notes.map(n=>hms(n.t-l.t0)+'  '+tm(n.t)+'  '+n.x+(n.la!=null?'  ('+n.la+', '+n.lo+')':'')+(c=>c?'  [video '+c.n+' at '+hms(c.at)+']':'')(clipAt(l,n.t))+(p=>p.length?'  [photos: '+p.map(m=>m.n).join(', ')+']':'')(photosOf(l,n))).join('\n'):'No notes.')+'\n'+
     (vids(l).length?'\nVideos\n'+vids(l).map((m,i)=>(i+1)+'  '+m.n+'  starts '+hms(m.t-l.t0)+' into the log ('+tm(m.t)+'), '+hms(m.d)+' long').join('\n')+'\n':'')+
     (loosePhotos(l).length?'\nPhotos not attached to a note\n'+loosePhotos(l).map(m=>hms(m.t-l.t0)+'  '+tm(m.t)+'  '+m.n+(m.la!=null?'  ('+m.la+', '+m.lo+')':'')+(c=>c?'  [video '+c.n+' at '+hms(c.at)+']':'')(clipAt(l,m.t))).join('\n')+'\n':''); }
 /* A walk as one file another person can open in the Atlas: track, notes, where each video ran, and small previews of the photos. */
 /* For sharing: the walk with its first and last stretch cut off (Settings, "Trim the ends"), so a file does not show where it began. null = too short to trim. */
-function trimmed(l){ const cut=+pref('trim')||0, p=l.pts; if(!cut||l.imp||p.length<2) return l;
+function trimmed(l){ const cut=+pref('trim')||0, p=ptsOf(l); if(p!==l.pts) l=Object.assign({},l,{pts:p}); if(!cut||l.imp||p.length<2) return l;
   let a=-1,b=-1,d=0; for(let i=1;i<p.length;i++){ d+=hav(p[i-1][0],p[i-1][1],p[i][0],p[i][1])*1609.34; if(d>=cut){ a=i; break; } }
   d=0; for(let i=p.length-2;i>=0;i--){ d+=hav(p[i+1][0],p[i+1][1],p[i][0],p[i][1])*1609.34; if(d>=cut){ b=i; break; } }
   if(a<0||b<0||b-a<2) return null; const ta=p[a][2], tb=p[b][2];
