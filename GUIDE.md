@@ -756,6 +756,16 @@ Every US state and Canadian province was set up this way in November 2026, so th
 
 The repository and site are public. Do not commit anything personal about the owner or about private landowners: no email addresses, no mailing addresses, no notes exported from someone's browser. The owner lookup deliberately shows owner names from public parcel files but not mailing addresses. `check.py` fails if it finds an email address in the repository.
 
+**Pictures make pins, the first half (November 28, 2026).** The owner, on the way to a tour: "I would want the pictures taken during a track to automatically place a pin ... Videos don't have to." His answers to four questions shaped it: the pin is a spot that asks only for a name and what is left, with more on request; several pictures of one place share a pin, with an easy way to split neighbours; a pin made that way reminds him to move it onto the building.
+
+- *Grouping* (`photoPins()`). When a finished log's photos are found, the loose ones (no note claimed them) are taken in order: one group while they stay within 25 m of the group's first picture, or within one stay of the tidied track; a new group after a "Next place" mark (`l.cuts`, the button beside "+ Note" while recording). A photo remembers its pin in `m.pp`, so looking again never regroups what was split or joined.
+- *The pin.* A place of the reader's own (`U.custom`) with `from:{log,ph:1}`, named "Photo spot · 1:28 PM", Standing, `prec='area'` and `mv` ("move me"), because it stands where the camera stood. Its page begins with the reminder (Move the pin, or "It is right here", which makes it exact), then a name box and Standing / Ruin / Trace (`auto`, until answered) with "More details" for the full form, then the pictures.
+- *Split and join.* Scissors between two pictures put that picture and the later ones on a new pin where it was taken; "Join with the pin before" puts them back and takes the spare pin away.
+- *Finding them.* Filters, "Pins to move" (`F.mv`). Settings, Field log, "Pictures taken on a walk make pins" (`photoPins`, on) switches the whole thing off.
+- *Not yet.* Photos are found only by the Android app. Bringing pictures in by picking them, on the website and for a walk with no log, with a picture that carries no location asking to be placed, is the second half.
+
+Run `tools/pins_test.js` after changing any of it.
+
 **The count of pegs, and two changes to the phone's recorder (November 28, 2026).**
 
 - *The count.* The owner usually finds three rows of six pegs on a block, or two of six; two rows of seven round a dome was new to him, so the count is kept "for its own sake". A place may say `legon='2x7'` (rows by pegs in a row; `'3 rows of 6'` is read too), only with `lego` of pegs, holes or yes. A row of a `legos_*.py` file may carry it as a fourth value, `tools/legos.py set … --count 2x7` records it, and the site record has it as `ln`. The place page says "Legos (mutules with pegs, 2 rows of 7)"; "Legos here?" has two small pickers for it, and a sent report reads "Legos seen: pegs; 2 rows of 7." (`legorule.count`, `read_line`, `report_cmd`). There is no filter for it.
