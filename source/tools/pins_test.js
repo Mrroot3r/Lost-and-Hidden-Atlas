@@ -1,0 +1,67 @@
+// Pictures make pins (the owner, November 28, 2026): the pictures found in a finished field log are grouped by where they were taken, and
+// each group gets a pin of the reader's own with the pictures on its page. A pin asks only for a name and what is left, reminds the reader
+// to move it onto the building (it stands where the camera stood), and neighbours can be split apart and joined again.
+//   node tools/pins_test.js http://localhost:8766/index.html      (serve the built site first, as for smoke.js)
+// Run it after changing photoPins(), photoPinBox(), how a pin is split or joined, the "Next place" button, or the "Pins to move" filter.
+// Every walk here is made up.
+const { chromium } = require('playwright');
+(async()=>{
+  const url=process.argv[2]||'http://localhost:8766/index.html';
+  const fails=[]; const ok=(name,cond,extra)=>{ console.log((cond?'ok   ':'FAIL ')+name+(extra!==undefined?'  ['+extra+']':'')); if(!cond) fails.push(name); };
+  const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY||'http://x',bypass:'localhost,127.0.0.1'}});
+  const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  const T0=1700000000, LAT=40, LON=-75, ll=(x,y)=>[+(LAT+y/111320).toFixed(6),+(LON+x/(111320*Math.cos(LAT*Math.PI/180))).toFixed(6)];
+  // a walk east along a street, 5 m every 4 s, with twenty minutes standing still at x=400 (one point a minute, a few metres of drift)
+  const pts=[]; let t=T0; for(let x=0;x<400;x+=5){ pts.push([...ll(x,0),t]); t+=4; } const tStay=t; for(let k=0;k<20;k++){ t+=60; pts.push([...ll(400+(k%3)*4,(k%2)*5),t]); } t+=60; for(let x=400;x<=600;x+=5){ pts.push([...ll(x,0),t]); t+=4; }
+  const at=x=>T0+Math.round(x/5)*4, ph=(n,tt,x,y)=>({k:'i',id:n,n:n+'.jpg',t:tt,la:ll(x,y)[0],lo:ll(x,y)[1],th:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});
+  const media=[ph('a1',at(100),100,0),ph('a2',at(110),110,0),ph('b1',at(200),200,0),ph('n1',at(300),300,0),ph('s1',tStay+200,404,5),ph('s2',tStay+800,408,0),{k:'v',id:'v1',n:'v1.mp4',t:at(50),d:10,la:ll(50,0)[0],lo:ll(50,0)[1]}];
+  media[3].nt=at(300);      // this one belongs to a note the walker wrote: it stays with the note
+  const log=(id,extra)=>Object.assign({id:id,name:'Made-up walk '+id,site:null,t0:T0,t1:pts[pts.length-1][2],pts:pts,notes:[{t:at(300),x:'A note',la:ll(300,0)[0],lo:ll(300,0)[1]}],media:JSON.parse(JSON.stringify(media))},extra||{});
+  await c.addInitScript(([logs])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injP')) return; sessionStorage.setItem('injP','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[[log('logA'),log('logB',{cuts:[at(105)]}),log('logC')]]);
+  await p.goto(url); await p.waitForFunction(()=>window.__atlasMap&&window.__atlasTrack); await p.waitForTimeout(600);
+  const mine=()=>p.evaluate(()=>window.__atlasNM.custom().filter(x=>x.from&&x.from.ph).map(x=>({id:x.id,log:x.from.log,name:x.name,st:x.st,prec:x.prec,mv:x.mv,auto:x.auto,lat:x.lat,lon:x.lon,n:(JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}').logs||[]).length})));
+  const photosOf=(logId)=>p.evaluate(logId=>{ const l=window.__atlasTrack.log(logId), o={}; (l.media||[]).forEach(m=>{ if(m.pp) (o[m.pp]=o[m.pp]||[]).push(m.id); }); return o; },logId);
+  const made=await p.evaluate(()=>window.__atlasTrack.pins('logA')); await p.waitForTimeout(400);
+  let P=await mine(), G=await photosOf('logA'); const groups=Object.values(G).map(x=>x.join('+')).sort().join(' ');
+  ok('the pictures of one walk make three pins: two taken ten metres apart share one, one 100 m on has its own, and the two taken during a stay share one',made===3&&P.length===3&&groups==='a1+a2 b1 s1+s2',made+' made: '+groups);
+  ok('the picture that belongs to a note, and the video, make no pin',!/n1|v1/.test(groups));
+  ok('each pin is a place of the reader\'s own, standing until said otherwise, marked approximate and to be moved',P.every(x=>/^Photo spot/.test(x.name)&&x.st==='standing'&&x.prec==='area'&&x.mv===1&&x.auto===1),JSON.stringify(P[0]));
+  const m=(a,b)=>Math.hypot((a[0]-b[0])*111320,(a[1]-b[1])*111320*Math.cos(LAT*Math.PI/180));
+  { const sid=Object.keys(G).find(k=>G[k].join('+')==='s1+s2'), sp=P.find(x=>x.id===sid), aid=Object.keys(G).find(k=>G[k].join('+')==='a1+a2'), ap=P.find(x=>x.id===aid);
+    ok('a pin stands where the first picture was taken; the stay\'s pin stands at the stay\'s dot',m([ap.lat,ap.lon],ll(100,0))<=3&&m([sp.lat,sp.lon],ll(404,2))<=12,[Math.round(m([ap.lat,ap.lon],ll(100,0))),Math.round(m([sp.lat,sp.lon],ll(404,2)))].join(' m, ')+' m'); }
+  ok('looking again makes no second set',await p.evaluate(()=>window.__atlasTrack.pins('logA'))===0&&(await mine()).length===3);
+  // ---- "Next place": a mark between two pictures taken side by side gives each its own pin
+  await p.evaluate(()=>window.__atlasTrack.pins('logB')); const GB=Object.values(await photosOf('logB')).map(x=>x.join('+')).sort().join(' ');
+  ok('a "Next place" mark between two pictures ten metres apart puts them on two pins',GB==='a1 a2 b1 s1+s2',GB);
+  // ---- the pin's page
+  const aid=Object.keys(G).find(k=>G[k].join('+')==='a1+a2');
+  await p.evaluate(id=>{ location.hash='#'+id; },aid); await p.waitForTimeout(900);
+  const box=()=>p.evaluate(()=>{ const b=document.querySelector('#phpin'); if(!b) return null; return {thumbs:b.querySelectorAll('.phs .ph').length,split:b.querySelectorAll('.phsplit').length,move:!!b.querySelector('#ph-move'),here:!!b.querySelector('#ph-here'),name:!!b.querySelector('#ph-name'),st:[...b.querySelectorAll('#ph-quick [data-st]')].map(x=>x.textContent).join('|'),more:!!b.querySelector('#ph-more'),join:!!b.querySelector('#ph-join'),text:b.innerText.replace(/\n+/g,' ')}; });
+  let B=await box(); await p.screenshot({path:'/tmp/pins_page.png'});
+  ok('its page shows its two pictures, asks only for a name and Standing, Ruin or Trace, and offers more',!!B&&B.thumbs===2&&B.name&&B.st==='Standing|Ruin|Trace'&&B.more,JSON.stringify(B));
+  ok('it reminds the reader that the pin is where the camera stood, with a button to move it',!!B&&B.move&&B.here&&/where you stood/.test(B.text));
+  await p.fill('#ph-name','Brick mill by the creek'); await p.click('#ph-quick [data-st="ruins"]'); await p.waitForTimeout(500);
+  P=await mine(); ok('a name and one tap on Ruin are saved, and the short questions go away',(P.find(x=>x.id===aid)||{}).name==='Brick mill by the creek'&&P.find(x=>x.id===aid).st==='ruins'&&!P.find(x=>x.id===aid).auto&&!(await box()).name,JSON.stringify(P.find(x=>x.id===aid)));
+  // ---- split and join
+  await p.click('#phpin .phsplit'); await p.waitForTimeout(600); P=await mine(); let GA=await photosOf('logA');
+  ok('"Split here" between the two pictures gives the second its own pin, where it was taken',P.filter(x=>x.log==='logA').length===4&&GA[aid].join()==='a1'&&Object.values(GA).some(x=>x.join()==='a2')&&(()=>{ const id=Object.keys(GA).find(k=>GA[k].join()==='a2'), q=P.find(x=>x.id===id); return m([q.lat,q.lon],ll(110,0))<=3; })(),JSON.stringify(Object.values(GA)));
+  const a2=Object.keys(GA).find(k=>GA[k].join()==='a2'); await p.evaluate(id=>{ location.hash='#'+id; },a2); await p.waitForTimeout(800);
+  ok('the new pin offers to join the pin before it',(await box()).join);
+  await p.click('#ph-join'); await p.waitForTimeout(700); P=await mine(); GA=await photosOf('logA');
+  ok('"Join with the pin before" puts the pictures back on one pin and takes the spare pin away',P.filter(x=>x.log==='logA').length===3&&GA[aid].join('+')==='a1+a2'&&!P.some(x=>x.id===a2),JSON.stringify(Object.values(GA)));
+  // ---- the reminder and the filter
+  const count=()=>p.evaluate(()=>parseInt(document.querySelector('#count').textContent,10));
+  await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); await p.click('#filt-btn'); await p.waitForTimeout(300);
+  await p.evaluate(()=>{ const c=[...document.querySelectorAll('#fbody .chip, #fbody button')].find(x=>x.textContent.trim()==='Pins to move'); c&&c.click(); }); await p.waitForTimeout(500);
+  const n0=await count(); ok('"Pins to move" in Filters lists the pins still standing where the camera stood',n0===(await mine()).length&&n0>=7,n0+' of '+(await mine()).length);
+  await p.evaluate(id=>{ location.hash='#'+id; },aid); await p.waitForTimeout(700); await p.click('#ph-here'); await p.waitForTimeout(500);
+  await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(400);
+  ok('"It is right here" ends the reminder: the pin is exact and leaves that list',(await count())===n0-1&&(await mine()).find(x=>x.id===aid).prec==='exact',String(await count()));
+  // ---- switched off in Settings, a walk's pictures make no pins
+  await p.evaluate(()=>window.__atlasSet('photoPins',false)); const off=await p.evaluate(()=>window.__atlasTrack.pins('logC'));
+  ok('with "Pictures taken on a walk make pins" off, none are made',off===0&&!(await mine()).some(x=>x.log==='logC'),String(off));
+  ok('no script errors',errs.length===0,errs.join(' | '));
+  await b.close();
+  if(fails.length){ console.log('\n'+fails.length+' FAILED'); process.exit(1); } console.log('\npins test passed');
+})();
