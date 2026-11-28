@@ -1,0 +1,8 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bartlett-house-port-townsend':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Frank_Bartlett_House_Port_Townsend.jpg/960px-Frank_Bartlett_House_Port_Townsend.jpg', 900, 602, 'Adbar', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Frank_Bartlett_House_Port_Townsend.jpg', '2026-11-28', 'pin+name'),
+ 'clam-cannery-port-townsend':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Port_Townsend_-_Clam_Cannery_Hotel_pano_01.jpg/960px-Port_Townsend_-_Clam_Cannery_Hotel_pano_01.jpg', 900, 636, 'Joe Mabel', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Port_Townsend_-_Clam_Cannery_Hotel_pano_01.jpg', '2026-11-28', 'name'),
+ 'haller-fountain-port-townsend':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Port_Townsend%2C_WA_-_Port_Townsend_Historic_District_-_Downtown_-_Haller_Fountain_%282%29.jpg/960px-Port_Townsend%2C_WA_-_Port_Townsend_Historic_District_-_Downtown_-_Haller_Fountain_%282%29.jpg', 900, 600, 'Jrozwado', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Port_Townsend,_WA_-_Port_Townsend_Historic_District_-_Downtown_-_Haller_Fountain_(2).jpg', '2026-11-28', 'name'),
+ 'port-townsend-historic-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Port_Townsend_and_Admiralty_Inlet.jpg/960px-Port_Townsend_and_Admiralty_Inlet.jpg', 900, 602, 'Adbar', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Port_Townsend_and_Admiralty_Inlet.jpg', '2026-11-28', 'far'),
+}
