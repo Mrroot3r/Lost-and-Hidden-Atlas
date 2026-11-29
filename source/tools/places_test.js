@@ -1,6 +1,6 @@
 // The Places tab's header: one row (search, Filters, Add), the filter panel, and the single drive time on a place.
 //   node tools/places_test.js http://localhost:8766/index.html      (serve the built site first, as for smoke.js)
-// Run it after changing the Places header in app.body.html, buildFilters(), the chips' styles, or "Getting there" in renderDetail().
+// Run it after changing the Places header in app.body.html, buildFilters(), the chips' styles, or the drive time and the Hours line in renderDetail().
 // What it holds the app to: the list starts high on a phone; a filter that is switched on looks different from one that is
 // off, in dark and light; the Filters button shows how many are on; the start place is chosen under the gear only.
 // And the first visit: the map opens on the whole country, nothing is measured from a city the reader never chose, and a card
@@ -39,11 +39,11 @@ const { chromium } = require('playwright');
     await p.fill('#q',''); await p.waitForTimeout(400); await p.click('#filt-btn'); await p.click('#fbody .fdone .btn.sm'); await p.waitForTimeout(250);
     ok(name+': "Clear all filters" brings every place back',await p.evaluate(n=>+document.querySelector('#count').textContent.split(' ')[0]===n&&document.querySelector('#fcount').textContent===''&&!document.querySelector('#filt-btn').classList.contains('on'),total));
     await p.click('#filt-btn'); await p.click('#list li button'); await p.waitForTimeout(400);
-    ok(name+': a place shows one drive time, from the start place',await p.evaluate(()=>document.querySelectorAll('.times .time').length===1&&/from /.test(document.querySelector('.times .time').textContent)));
-    await p.click('#dt-change'); await p.waitForTimeout(350);
-    ok(name+': "Change start place" opens Settings at the start place',await vis('#set-home'));
+    ok(name+': a place shows one drive time, from the start place, on the line under its name',await p.evaluate(()=>document.querySelectorAll('#v-detail .sub2 #d-time').length===1&&/from /.test(document.querySelector('#v-detail #d-time').textContent)&&!document.querySelector('#v-detail .times')));
+    await p.click('#d-more'); await p.waitForTimeout(200); await p.evaluate(()=>{ [...document.querySelectorAll('#d-menu button')].find(x=>x.textContent.trim()==='Change start place').click(); }); await p.waitForTimeout(350);
+    ok(name+': "Change start place", under the page\'s "..." button, opens Settings at the start place',await vis('#set-home'));
     await p.selectOption('#set-home','bost'); await p.waitForTimeout(400);
-    ok(name+': choosing a start city there changes the drive time',await p.evaluate(()=>/from Boston/.test(document.querySelector('.times .time').textContent)));
+    ok(name+': choosing a start city there changes the drive time',await p.evaluate(()=>/from Boston/.test(document.querySelector('#v-detail #d-time').textContent)));
     // standing places are stars on the map and in the list; the layer bar ends in an arrow, not a cut-off button
     { const r=await p.evaluate(()=>{ const D=JSON.parse(document.getElementById('d-sites').textContent).sites, by={}; D.forEach(x=>{ by[x.id]=x; });
         const pins=[...document.querySelectorAll('.leaflet-marker-pane .pin')], st=pins.filter(n=>n.classList.contains('sq')), bad=st.filter(n=>n.tagName.toLowerCase()!=='svg').length;
@@ -180,11 +180,11 @@ const { chromium } = require('playwright');
     ok('that filter lists the open-to-visitors places and no others',v.length>=open.length-8&&v.length<=open.length&&v.every(a=>a==='open'),v.length+' of '+open.length);
     await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .chip')].find(x=>x.textContent.trim()==='Open to visitors, check hours').click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(250);
     const row=async id=>{ await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(550);
-      return p.evaluate(()=>{ const kv=document.querySelector('#v-detail dl.kv'), dts=[...kv.querySelectorAll('dt')], g=t=>{ const d=dts.find(x=>x.textContent===t); return d?d.nextElementSibling:null; }, h=g('Hours'), a=h&&h.querySelector('a');
-        return {acc:(g('Access')||{}).textContent,order:dts.map(x=>x.textContent).join(),has:!!h,txt:h?((h.querySelector('span')||{}).textContent||''):'',when:h?((h.querySelector('small')||{}).textContent||''):'',link:a?a.textContent:'',href:a?a.href:'',target:a?a.target:'',fits:h?h.getBoundingClientRect().right<=innerWidth:true}; }); };
+      return p.evaluate(()=>{ const kv=document.querySelector('#v-detail dl.kv'), dts=[...kv.querySelectorAll('dt')], g=t=>{ const d=dts.find(x=>x.textContent===t); return d?d.nextElementSibling:null; }, h=document.querySelector('#v-detail #d-hours'), a=h&&h.querySelector('a');
+        return {acc:(g('Access')||{}).textContent,order:dts.map(x=>x.textContent).join(),badge:(document.querySelector('#v-detail .dmeta .tag.acc')||{}).textContent||'',after:!!h&&h.previousElementSibling.classList.contains('dmeta')&&h.nextElementSibling.id==='d-go',has:!!h,txt:h?((h.querySelector('span')||{}).textContent||''):'',when:h?((h.querySelector('small')||{}).textContent||''):'',link:a?a.textContent:'',href:a?a.href:'',target:a?a.target:'',fits:h?h.getBoundingClientRect().right<=innerWidth:true}; }); };
     const noh=open.find(x=>!x.hrs&&x.st==='standing'); let r=await row(noh.id);
-    ok('an open-to-visitors place says so beside Access',r.acc==='Open to visitors, check hours',noh.id+': '+r.acc);
-    ok('Hours comes straight after Access',/^Access,Hours,/.test(r.order),r.order);
+    ok('an open-to-visitors place says so with a badge, and in full beside Access in the getting-there details',r.acc==='Open to visitors, check hours'&&r.badge==='Open to visitors',noh.id+': '+r.badge+' | '+r.acc);
+    ok('Hours is its own line, straight after the badges and above Directions',r.after&&/^Access,Effort/.test(r.order),r.order);
     ok('with no hours on record it offers a look-up of today’s by the place’s name, in a new tab',r.has&&r.txt===''&&r.link==='Today’s hours in Google Maps'&&r.href.indexOf('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(noh.name))===0&&r.target==='_blank',r.link+' | '+r.href.slice(0,110));
     const wh=S.find(x=>x.hrs&&x.nw);
     if(!wh) ok('some place has its hours on record',false);
@@ -194,7 +194,7 @@ const { chromium } = require('playwright');
       ok('and still links to today’s',r.link==='Today’s hours in Google Maps'&&r.fits,r.link); }
     { const lk=await p.evaluate(()=>{ const s=JSON.parse(document.getElementById('d-sites').textContent).sites.find(x=>x.hrs&&x.hrd&&x.hru); return s?{id:s.id,hrd:s.hrd,hru:s.hru}:null; });
       if(lk){ await p.evaluate(id=>{ location.hash='#'+id; },lk.id); await p.waitForTimeout(550);
-        const g=await p.evaluate(()=>{ const h=[...document.querySelectorAll('#v-detail dl.kv dt')].find(x=>x.textContent==='Hours').nextElementSibling, a=h.querySelector('a.hsrc'); return {when:h.querySelector('small').textContent,src:a?a.href:'',txt:a?a.textContent:''}; });
+        const g=await p.evaluate(()=>{ const h=document.querySelector('#v-detail #d-hours'), a=h.querySelector('a.hsrc'); return {when:h.querySelector('small').textContent,src:a?a.href:'',txt:a?a.textContent:''}; });
         const mon=new Date(+lk.hrd.slice(0,4),+lk.hrd.slice(5,7)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
         ok('hours looked up later carry their own month and a link to the page they were read on',g.when==='As read '+mon+', '&&g.src.replace(/\/$/,'')===lk.hru.replace(/\/$/,'')&&g.txt==='on this page',lk.id+': '+g.when+g.txt); } }
     ok('recorded hours are short enough to be a row, not a paragraph',S.every(x=>x.hrs.length<=180),S.filter(x=>x.hrs.length>180).map(x=>x.id).join());
@@ -263,7 +263,7 @@ const { chromium } = require('playwright');
     ok('first visit: no drive time is shown from a city nobody chose, and no start pin',s.rows>0&&s.mins===0&&s.home===0&&s.label==='Nearest first',s.mins+' times on '+s.rows+' rows; "'+s.label+'"');
     ok('first visit: with the card, the first place still starts within 250 points of the tabs',s.gap>0&&s.gap<=250,s.gap);
     await A.p.click('#list .item'); await A.p.waitForTimeout(400);
-    ok('first visit: a place page shows no time from anywhere, and offers to set a start place',await A.p.evaluate(()=>document.querySelectorAll('.times .time').length===0&&/Set a start place/.test(document.querySelector('#dt-change').textContent)));
+    ok('first visit: a place page shows no time from anywhere, and its "..." menu offers to set a start place',await A.p.evaluate(()=>!document.querySelector('#v-detail #d-time')&&!document.querySelector('#v-detail .times')&&[...document.querySelectorAll('#d-menu button')].some(x=>/^Set a start place/.test(x.textContent))));
     ok('first visit: directions do not start from a city nobody chose',await A.p.evaluate(()=>{ const a=[...document.querySelectorAll('#v-detail a')].find(x=>/Directions/.test(x.textContent)); return !!a&&!/origin=/.test(a.href); }));
     await A.p.click('#tab-list'); await A.p.waitForTimeout(250); await A.p.click('#sc-pick'); await A.p.waitForTimeout(400);
     ok('"Choose a place" opens Settings at the start place, which reads "Not chosen yet"',await A.p.evaluate(()=>{ const n=document.querySelector('#set-home'); return !!n&&n.offsetParent!==null&&n.options[n.selectedIndex].textContent==='Not chosen yet'; }));
@@ -298,7 +298,7 @@ const { chromium } = require('playwright');
     await p.click('#lb-loc'); await p.waitForFunction(()=>document.querySelector('#sort').options[0].textContent==='Nearest to you',null,{timeout:8000}).catch(()=>{});
     t=await top(); ok('location on (in Buffalo): the list counts from where you are',t.label==='Nearest to you'&&/Buffalo/.test(t.town)&&/^~/.test(t.mins),t.label+' | '+t.town+' | '+t.mins);
     await p.click('#list li button'); await p.waitForTimeout(400);
-    ok('location on: a place shows the time from where you are first, then from the start place',await p.evaluate(()=>{ const n=[...document.querySelectorAll('.times .time')].map(x=>x.textContent); return n.length===2&&/from where you are/.test(n[0])&&/from Boston/.test(n[1]); }));
+    ok('location on: a place shows one time, from where you are',await p.evaluate(()=>{ const n=[...document.querySelectorAll('#v-detail #d-time')].map(x=>x.textContent); return n.length===1&&/^~.* from you$/.test(n[0])&&!/Boston/.test(document.querySelector('#v-detail .sub2').textContent); }));
     ok('location on: directions start from the phone, not the start place',await p.evaluate(()=>{ const a=[...document.querySelectorAll('#v-detail a')].find(x=>/Directions/.test(x.textContent)); return !!a&&!/origin=/.test(a.href); }));
     await p.click('#lb-loc'); await p.waitForTimeout(500); await p.click('#tab-list'); await p.waitForTimeout(300);
     t=await top(); ok('location switched off again: back to the start place',t.label==='Nearest to Boston'&&!/Buffalo/.test(t.town),t.label+' | '+t.town);
