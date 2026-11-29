@@ -1,0 +1,14 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'argentia-battery-282':('', '2026-11-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'boyds-cove-beothuk-site':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/BoydsCoveNL_SiteView.jpg/960px-BoydsCoveNL_SiteView.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:BoydsCoveNL_SiteView.jpg', '2026-11-29', 'name'),
+ 'cape-pine-lighthouse':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cape_Pine.jpg/960px-Cape_Pine.jpg', 900, 1188, 'JMPLTNP2012', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Cape_Pine.jpg', '2026-11-29', 'pin+name'),
+ 'grates-cove-walled-landscape':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Stone_Walls_of_Grates_Cove.JPG/960px-Stone_Walls_of_Grates_Cove.JPG', 900, 675, 'Robthepiper', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Stone_Walls_of_Grates_Cove.JPG', '2026-11-29', 'pin+name'),
+ 'grenfell-house-st-anthony':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/StAnthonyNL_GrenfellHouse_01.JPG/960px-StAnthonyNL_GrenfellHouse_01.JPG', 900, 598, 'Magicpiano', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:StAnthonyNL_GrenfellHouse_01.JPG', '2026-11-29', 'name'),
+ 'harmsworth-hall-grand-falls':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Harmsworth_Hall.jpg/960px-Harmsworth_Hall.jpg', 900, 474, 'Highstreet5', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Harmsworth_Hall.jpg', '2026-11-29', 'name'),
+ 'point-amour-lighthouse':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Point_Amour_Lighthouse.JPG/960px-Point_Amour_Lighthouse.JPG', 900, 600, 'Acunsolo', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Point_Amour_Lighthouse.JPG', '2026-11-29', 'category'),
+ 'port-au-choix-nhs':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/PortAuChoix_PhilipsGarden.JPG/960px-PortAuChoix_PhilipsGarden.JPG', 900, 598, 'Magicpiano', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:PortAuChoix_PhilipsGarden.JPG', '2026-11-29', 'name'),
+ 'red-bay-basque-whaling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pile_of_red_clay_roof_tiles_from_Basque_Whalers.JPG/960px-Pile_of_red_clay_roof_tiles_from_Basque_Whalers.JPG', 900, 600, 'Acunsolo', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pile_of_red_clay_roof_tiles_from_Basque_Whalers.JPG', '2026-11-29', 'pin+name'),
+ 'thorndyke-grand-bank':('', '2026-11-29', 'only breakwater and sea photographs near the pin; no picture of the house', 3),
+}
