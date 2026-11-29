@@ -12,7 +12,7 @@ Eleven places in Spartanburg County, drawn from the National Register listings t
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | McMakin's Tavern (Morgan-Stewart House) | Lyman, SC (34.97328, -82.15171) | Clapboard stagecoach stop of c.1790 with Adam-style carved parlours; Register listing 74001876 | The Register point now falls inside a housing development on the aerial: find whether the house stands or was moved or demolished |
-| Walter Scott Montgomery House, Bon Haven site | Spartanburg, SC | Bon Haven (Cleveland House, c.1884 brick Second Empire) is described by Wikipedia in the past tense, "was" | Whether it is gone |
+| Bon Haven (Cleveland House) | Spartanburg, SC | Bon Haven (Cleveland House, c.1884 brick Second Empire) is described by Wikipedia in the past tense, "was" | Whether it is gone |
 | Arcadia Mill No. 2, Pacolet Mills Cloth Room, Marysville School | Spartanburg County | Register listings, mills of 1923 and later | Not read beyond the form's first page |
 | Hotel Oregon, Church of the Advent, Palmetto Theater | Spartanburg, SC | Downtown Register listings (Hotel Oregon is 1909 brick) | Not researched |
 | Chester County | SC | 18 Register listings left, not touched | Everything |
