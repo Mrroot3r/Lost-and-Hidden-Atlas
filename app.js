@@ -18,7 +18,7 @@ function topoWarm(list){ if(!HOSTED) return; list.forEach(x=>{ if(AT){ topoSrc(x
 const CAT={amuse:['Amusement & trolley parks','#d6338a'],hotel:['Hotels & resorts','#c8322b'],canal:['Canal works','#2f8fd0'],rail:['Railroads & trolleys','#4b4f54'],industry:['Mills, iron, brick & ice','#b4691f'],worship:['Places of worship','#9b1b45'],burial:['Burial grounds','#6b4fa0'],town:['Ghost, drowned & historic towns','#2e9e4a'],civic:['Civic & downtown buildings','#5c6bc0'],fort:['Forts & depots','#7a6a1e'],water:['Water works & buried creeks','#19a3b3'],inst:['Estates, institutions & parks','#1f4e79'],light:['Lighthouses','#f08a24'],landmark:['Houses, bridges & landmarks','#f2b705'],curio:['Curiosities & relics','#8db600'],lidar:['LiDAR finds, unverified','#00a88f']};
 const ST={ruins:'Ruins you can see',traces:'Traces: grades, piers, earthworks',standing:'Still standing',marker:'Marker only',gone:'Nothing visible',water:'Under water'};
 const STS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker only',gone:'Nothing visible',water:'Under water'};
-const STRANK={ruins:0,standing:1,traces:2,marker:3,gone:4,water:5};
+const STRANK={standing:0,ruins:1,traces:2,marker:3,gone:4,water:5};      /* "Most to see": a building still standing has the most left (the owner, November 28, 2026; ruins came first until then) */
 const PREC={exact:['Pin on the spot','On the structure or marker itself, within about 30 m.',30],site:['Pin within the site','Inside the documented footprint, within about 150 m.',150],area:['Pin approximate','Right vicinity, but the exact spot is not established. Scout it with the old map and LiDAR first.',500]};
 /* How you get to see it. 'open' is a place you go into, at set times: a museum, a house shown by tour, a working inn or shop, a church that opens.
    tools/check.py and tools/export.py read this list from here. */
@@ -309,24 +309,24 @@ function stoneLine(s){ const m=s.id&&U.stone?U.stone[s.id]:null; if(m&&m.x) retu
     note?el('br'):null,note?el('span',{class:'differs',text:note}):null); }
 function stoneExport(){ return Object.keys(U.stone||{}).map(id=>{ const m=U.stone[id], s=byId(id); return {id:id,place:s?s.name+(s.town?', '+s.town:''):'',says:m.x||'',where:m.w||'',note:'',t:m.d||''}; }); }
 const BATCHES=D.batches||[];
-/* Five shortcuts (the owner, November 24, 2026: the row had become clutter). Gone: ruins you can walk to and within 30 minutes (the Near
-   tab does that), standing from before 1800 (the year range does), and the two that only repeated a chip under Kind of place. */
-const PRESETS=(BATCHES.length?[['Newest: '+BATCHES[BATCHES.length-1].label,()=>{ F.fresh=BATCHES[BATCHES.length-1].key; }]]:[]).concat([
-  ['My favourites',()=>{ F.fav=true; }],
-  ['Red brick',()=>{ F.brick=true; }],
-  ['Changing now',()=>{ F.now=true; }],
-  ['Pins to confirm',()=>{ F.lead=true; }]
-]);
-function chipGroup(label,map,set,colors){
-  const g=el('div',{class:'fgrp'},el('span',{class:'lbl',text:label}));
-  const box=el('div',{class:'chips'});
-  Object.keys(map).forEach(k=>{
+/* Short words for the filter buttons only (the owner, November 28, 2026: "some of those names could be simplified a little bit. Maybe even
+   just for display ... a lot of the wording is too long, and we could definitely squeeze more buttons together side by side on the phone").
+   CAT, ACC, STS and EFF stay the one list of each: the place page, the data and the research rules use their words, and a button's hint
+   (title) gives the full one. A key missing here falls back to the full word. */
+const CATS={amuse:'Amusement parks',hotel:'Hotels',canal:'Canals',rail:'Railroads',industry:'Mills & industry',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',fort:'Forts',water:'Water works',inst:'Estates & institutions',light:'Lighthouses',landmark:'Houses & bridges',curio:'Curiosities',lidar:'LiDAR finds'};
+const ACCS={public:'Public',open:'Visitors',view:'From street',ask:'Ask first',permit:'Permit',boat:'Water'};
+const STSS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker',gone:'Gone',water:'Underwater'};
+const EFFS={drive:'Drive-up',walk:'Short walk',hike:'Hike',boat:'Boat'};
+/* One group of buttons: the group's word leads the row and the buttons wrap after it, so a group costs no line of its own.
+   short is the map of short words; order is the order of the keys when it is not the map's own. */
+function chipGroup(id,label,map,set,colors,short,order){
+  const box=el('div',{class:'chips'},el('span',{class:'lbl',text:label}));
+  (order||Object.keys(map)).forEach(k=>{
     const name=Array.isArray(map[k])?map[k][0]:map[k];
-    const b=el('button',{class:'chip',type:'button','aria-pressed':set.has(k)?'true':'false',onclick:()=>{ set.has(k)?set.delete(k):set.add(k); refresh(); }},
-      colors?el('span',{class:'dot',style:'--c:'+map[k][1]}):null,name);
-    box.append(b);
+    box.append(el('button',{class:'chip',type:'button',title:name,'aria-label':name,'aria-pressed':set.has(k)?'true':'false',onclick:()=>{ set.has(k)?set.delete(k):set.add(k); refresh(); }},
+      colors?el('span',{class:'dot',style:'--c:'+map[k][1]}):null,(short&&short[k])||name));
   });
-  g.append(box); return g;
+  return el('div',{class:'fgrp',id:id},box);
 }
 /* The bar of years (the owner, November 24, 2026): shut until asked for, behind one word on the count line, so it adds no clutter.
    Open, it is one bar a span of years for whatever is listed: 50 years across centuries, 25 across a couple, a decade across about
@@ -334,8 +334,12 @@ function chipGroup(label,map,set,colors){
    the bars then show that span more finely: 50 years, then decades, then years, which is how to see what one town built in one year.
    Places with no year, or only "before ...", are in no bar and are counted in the caption. */
 function yearSpan(lo,hi){ const d=hi-lo+1; return d<=12?1:d<=130?10:d<=300?25:50; }
-function yearsBar(){ const box=$('#yrs'), btn=$('#yrs-btn'); if(!box||!btn) return; const open=!!U.ui.yrs; btn.setAttribute('aria-expanded',String(open)); box.hidden=!open; box.replaceChildren(); if(!open) return;
+function yearsBar(){ const box=$('#yrs'), btn=$('#yrs-btn'); if(!box||!btn) return; const open=!!U.ui.yrs; btn.setAttribute('aria-expanded',String(open)); box.hidden=!open; box.replaceChildren();
   const ys=[]; let none=0; visible.forEach(s=>{ const y=yearOf(s); if(y>0) ys.push(y); else none++; }); box.dataset.none=String(none);
+  /* the button says the span of years of what is listed, or the span chosen: it is the row's one big button (the owner, November 28, 2026:
+     "Years needs to be bigger and more obviously something to click ... it kind of looks like a hyperlink") */
+  { const r=$('#yrs-range'), a=F.y0||(ys.length?ys.reduce((m,y)=>y<m?y:m,9999):0), z=F.y1||(ys.length?ys.reduce((m,y)=>y>m?y:m,0):0); if(r) r.textContent=a&&z?(a===z?String(a):a+' to '+z):''; btn.classList.toggle('on',!!(F.y0||F.y1)); }
+  if(!open) return;
   const on=!!(F.y0||F.y1), all=el('button',{class:'linkbtn yall',type:'button',hidden:on?null:'',onclick:()=>{ F.y0=0; F.y1=0; refresh(); }},'All years');
   if(!ys.length){ box.append(el('p',{class:'ycap'},'None of these places has a year. ',all)); return; }
   let lo=Math.min(...ys), hi=Math.max(...ys); if(F.y0) lo=Math.min(lo,F.y0); if(F.y1) hi=Math.max(hi,F.y1);
@@ -347,26 +351,32 @@ function yearsBar(){ const box=$('#yrs'), btn=$('#yrs-btn'); if(!box||!btn) retu
       el('span',{class:'ynum',text:b.n?String(b.n):''}),el('span',{class:'yfill',style:'height:'+(b.n?Math.max(3,Math.round(46*b.n/max)):0)+'px'}),el('span',{class:'ylab',text:lab}))); });
   box.append(row,el('p',{class:'ycap'},(on?(F.y0&&F.y1?(F.y0===F.y1?String(F.y0):F.y0+' to '+F.y1):F.y0?'From '+F.y0:'Up to '+F.y1)+'. ':'')+'Tap a bar to narrow to it.'+(none?' '+none+(none===1?' place has':' places have')+' no year.':'')+' ',all)); }
 /* after a change to the year range: the list, the map and the counts, without rebuilding the panel the reader is typing in */
-function yearApply(){ renderList(); syncMarkers(); syncFcount(); const d=$('#f-done'); if(d) d.textContent='Show '+visible.length+(visible.length===1?' place':' places'); const c=$('#f-clear-top'); if(c) c.hidden=!activeCount(); }
+function yearApply(){ renderList(); syncMarkers(); syncFcount(); const d=$('#f-done'); if(d) d.textContent=doneText(); const c=$('#f-clear-top'); if(c) c.hidden=!activeCount(); }
+/* The Filters panel (the owner, November 28, 2026: "it's like 2 full pages"; it was about 1,490 points tall on a phone and is about half).
+   Top to bottom: Sort and "Clear all filters"; the quick picks; the kinds; what is left; access; effort; region and drive time; the
+   years; what is seldom used under "More filters"; and the way out. Shortcuts and "Only show" were two groups that said the same four
+   things twice: they are one group of switches now, and a switch adds to whatever else is on instead of clearing it first. The words on
+   the buttons are the short ones (CATS, ACCS, STSS, EFFS). After changing any of it run tools/places_test.js. */
+let moreOpen=false;
+const doneText=()=>visible.length===sites().length?'Show all '+visible.length.toLocaleString()+' places':'Show '+visible.length.toLocaleString()+' of '+sites().length.toLocaleString()+' places';
 function buildFilters(){
-  const fb=$('#fbody'); fb.textContent='';
-  /* the way back, first: on a phone the panel is several screens long and its own Clear button is at the foot */
-  fb.append(el('div',{class:'row fclear-top'},el('button',{class:'btn sm',type:'button',id:'f-clear-top',hidden:activeCount()?null:'',onclick:()=>{clearF();$('#q').value='';goSync('');refresh();}},'Clear all filters')));
-  /* shortcuts: each clears the filters and sets one common combination */
-  fb.append(el('div',{class:'fgrp'},el('span',{class:'lbl',text:'Shortcuts'}),el('div',{class:'chips',id:'presets'},PRESETS.map(p=>el('button',{class:'chip',type:'button',onclick:()=>{clearF();$('#q').value='';p[1]();refresh();}},p[0])))));
-  fb.append(chipGroup("What's left to see",STS,F.st));
-  fb.append(chipGroup('Kind of place',CAT,F.cat,true));
-  const reg=el('select',{id:'f-reg',onchange:e=>{F.reg=e.target.value;refresh();}},el('option',{value:'',text:'All regions'}),STATES.map(st=>{ const used=st.regions.filter(r=>BASE.some(x=>x.reg===r[0])); return used.length?el('optgroup',{label:st.name},used.map(r=>el('option',{value:r[0],text:r[1]}))):null; }));
+  const fb=$('#fbody'), sortw=$('#sortwrap'); if(sortw) sortw.remove(); fb.textContent='';
+  fb.append(el('div',{class:'ftop'},sortw,el('button',{class:'btn sm',type:'button',id:'f-clear-top',hidden:activeCount()?null:'',onclick:()=>{clearF();$('#q').value='';goSync('');refresh();}},'Clear all filters')));
+  const tog=(label,key,title)=>el('button',{class:'chip',type:'button',title:title||null,'aria-pressed':F[key]?'true':'false',onclick:()=>{F[key]=!F[key];refresh();}},label);
+  /* the newest batch: one line, however long its name */
+  const last=BATCHES.length?BATCHES[BATCHES.length-1]:null;
+  const newest=last?el('button',{class:'chip newest',type:'button',title:'Only the newest places: '+last.label,'aria-pressed':F.fresh===last.key?'true':'false',onclick:()=>{ F.fresh=F.fresh===last.key?'':last.key; refresh(); }},el('span',{class:'cut',text:'Newest: '+last.label})):null;
+  fb.append(el('div',{class:'fgrp',id:'fg-quick'},el('div',{class:'chips',id:'presets'},newest,tog('Favourites','fav','My favourites'),tog('Red brick','brick','Red brick to see'),tog('Legos','lego','Legos to see'),tog('Changing now','now','Changing right now'),tog('Pins to confirm','lead','Leads and rough pins'),tog('Old map','oldmap','Has an old map to lay over'))));
+  fb.append(chipGroup('fg-cat','Kind',CAT,F.cat,true,CATS));
+  fb.append(chipGroup('fg-st','Left',STS,F.st,false,STSS,['standing','ruins','traces','marker','gone','water']));
+  fb.append(chipGroup('fg-acc','Access',ACC,F.acc,false,ACCS));
+  fb.append(chipGroup('fg-eff','Effort',EFF,F.eff,false,EFFS));
+  const reg=el('select',{id:'f-reg','aria-label':'Region',onchange:e=>{F.reg=e.target.value;refresh();}},el('option',{value:'',text:'All regions'}),STATES.map(st=>{ const used=st.regions.filter(r=>BASE.some(x=>x.reg===r[0])); return used.length?el('optgroup',{label:st.name},used.map(r=>el('option',{value:r[0],text:r[1]}))):null; }));
   reg.value=F.reg;
-  const max=el('select',{id:'f-max',onchange:e=>{ /* with no start place there is nothing to count minutes from: it used to switch on, show "Filters 1" and leave every place in the list */
+  const max=el('select',{id:'f-max','aria-label':'Drive time',onchange:e=>{ /* with no start place there is nothing to count minutes from: it used to switch on, show "Filters 1" and leave every place in the list */
       if(+e.target.value&&!fromOK()){ e.target.value='0'; banner('Say where you start first: "Use my location" or "Choose a place" on the Places tab. Drive times count from there.',true,8000); return; } F.max=+e.target.value;refresh();}},[[0,'Any drive'],[15,'15 min or less'],[30,'30 min or less'],[45,'45 min or less'],[60,'1 hour or less'],[90,'1½ hours or less'],[120,'2 hours or less']].map(o=>el('option',{value:String(o[0]),text:o[1]})));
   max.value=String(F.max);
-  fb.append(el('div',{class:'row'},el('label',{class:'field'},el('span',{text:'Region'}),reg),el('label',{class:'field'},el('span',{text:'Drive time'}),max)));
-  fb.append(chipGroup('Access',ACC,F.acc));
-  fb.append(chipGroup('Effort',EFF,F.eff));
-  const my=el('select',{id:'f-my',onchange:e=>{F.my=e.target.value;refresh();}},el('option',{value:'any',text:'Any'}),Object.keys(MY).map(k=>el('option',{value:k,text:MY[k]})),el('option',{value:'mine',text:'Places I added'}));
-  my.value=F.my;
-  fb.append(el('div',{class:'row'},el('label',{class:'field'},el('span',{text:'My progress'}),my)));
+  fb.append(el('div',{class:'frow'},reg,max));
   /* the year a place dates from (yearOf: the first year in its dates), as a range: either end may be left empty. The quick picks only
      fill the two boxes. Typing waits a moment before the list is made again, and the panel is not rebuilt under the fingers. */
   const AGES=[['','Any age'],['0-1699','Before 1700'],['0-1799','Before 1800'],['1800-1849','1800 to 1849'],['1850-1899','1850 to 1899'],['1900-1919','1900 to 1919'],['1920-1945','1920 to 1945'],['1946-0','After 1945']];
@@ -377,12 +387,19 @@ function buildFilters(){
   const own=el('option',{value:'own',text:'The years typed',hidden:''}); age.append(own);
   const ageSync=()=>{ const k=(F.y0||0)+'-'+(F.y1||0), hit=AGES.some(a=>a[0]===k); own.hidden=hit||!(F.y0||F.y1); age.value=!(F.y0||F.y1)?'':hit?k:'own'; };
   ageSync();
-  fb.append(el('div',{class:'field'},el('span',{text:'Dates from (years)'}),el('div',{class:'yrow'},yBox('f-y0','y0','from'),el('span',{text:'to'}),yBox('f-y1','y1','to'),age)));
-  if(BATCHES.length){ const bs=el('select',{id:'f-batch',onchange:e=>{F.fresh=e.target.value;refresh();}},el('option',{value:'',text:'Any time'}),BATCHES.slice().reverse().map(b=>el('option',{value:b.key,text:b.label+' ('+b.n+')'}))); bs.value=F.fresh; fb.append(el('label',{class:'field'},el('span',{text:'Added in'}),bs)); }
-  const tog=(label,key)=>el('button',{class:'chip',type:'button','aria-pressed':F[key]?'true':'false',onclick:()=>{F[key]=!F[key];refresh();}},label);
-  fb.append(el('div',{class:'fgrp'},el('span',{class:'lbl',text:'Only show'}),el('div',{class:'chips'},tog('My favourites','fav'),tog('Changing right now','now'),tog('Leads and rough pins','lead'),tog('Has an old map overlay','oldmap'),tog('Red brick to see','brick'),tog('Legos to see','lego'),tog('Words on the building','stone'),tog('Sent in by readers','tip'),tog('Pins to move','mv'),tog('On open public land','pub'),tog('Hide filmed and skipped','hideDone'))));
-  /* the way out of a long panel: close it and go to the list */
-  fb.append(el('div',{class:'row fdone'},el('button',{class:'btn pri',type:'button',id:'f-done',onclick:()=>{ $('#filters').open=false; syncFcount(); const t=$('#v-list'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'start'}); }},'Show '+visible.length+(visible.length===1?' place':' places')),
+  fb.append(el('div',{class:'yrow'},el('span',{class:'lbl',text:'Years'}),yBox('f-y0','y0','from'),el('span',{text:'to'}),yBox('f-y1','y1','to'),age));
+  /* seldom used: folded, and open by itself while one of them is on */
+  const my=el('select',{id:'f-my','aria-label':'My progress',onchange:e=>{F.my=e.target.value;refresh();}},el('option',{value:'any',text:'Any progress'}),Object.keys(MY).map(k=>el('option',{value:k,text:MY[k]})),el('option',{value:'mine',text:'Places I added'}));
+  my.value=F.my;
+  let bs=null; if(BATCHES.length){ bs=el('select',{id:'f-batch','aria-label':'Added in',onchange:e=>{F.fresh=e.target.value;refresh();}},el('option',{value:'',text:'Added any time'}),BATCHES.slice().reverse().map(b=>el('option',{value:b.key,text:b.label+' ('+b.n+')'}))); bs.value=F.fresh; }
+  const moreOn=!!(F.stone||F.tip||F.mv||F.pub||F.hideDone||F.my!=='any'||(F.fresh&&!(last&&F.fresh===last.key)));
+  const more=el('details',{class:'fmore',id:'f-more'},el('summary',{text:'More filters'}),
+    el('div',{class:'chips'},tog('Words on the building','stone'),tog('From readers','tip','Sent in by readers'),tog('Pins to move','mv'),tog('Public land','pub','On open public land'),tog('Hide filmed & skipped','hideDone')),
+    el('div',{class:'frow'},my,bs));
+  more.open=moreOn||moreOpen; more.querySelector('summary').addEventListener('click',()=>setTimeout(()=>{ moreOpen=more.open; },0));
+  fb.append(more);
+  /* the way out of the panel: close it and go to the list. It also says how many places there are, which the line above the list did */
+  fb.append(el('div',{class:'row fdone'},el('button',{class:'btn pri',type:'button',id:'f-done',onclick:()=>{ $('#filters').open=false; syncFcount(); const t=$('#v-list'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'start'}); }},doneText()),
     el('button',{class:'btn sm',type:'button',onclick:()=>{clearF();$('#q').value='';refresh();}},'Clear all filters')));
 }
 
@@ -417,8 +434,8 @@ function renderList(){
   visible=sortSites(sites().filter(match));
   const ul=$('#list'); ul.textContent='';
   syncFcount();
-  $('#count').textContent=visible.length+' of '+sites().length+' places';
-  { const fd=$('#f-done'); if(fd) fd.textContent='Show '+visible.length+(visible.length===1?' place':' places'); }
+  { const c=$('#count'), on=activeCount()>0; c.hidden=!on; c.textContent=on?visible.length+' match':visible.length+' places'; }      /* with nothing on there is no count above the list: the Filters panel's way out says how many places there are */
+  { const fd=$('#f-done'); if(fd) fd.textContent=doneText(); }
   yearsBar();
   const lc=$('#linechip'); lc.textContent=''; lc.hidden=!F.line; if(F.line){ lc.append(el('span',{class:'chip','aria-pressed':'true'},el('span',{class:'sw',style:'--c:'+LK[F.line.k][1]}),'Along '+F.line.label,el('button',{type:'button',class:'x','aria-label':'Stop following this line',onclick:()=>{setLine(null);refresh();}},'✕'))); }
   if(F.arch){ lc.hidden=false; lc.append(el('span',{class:'chip','aria-pressed':'true'},'By '+F.arch,el('button',{type:'button',class:'x','aria-label':'Stop showing only this name',onclick:()=>{F.arch='';refresh();}},'✕'))); }
