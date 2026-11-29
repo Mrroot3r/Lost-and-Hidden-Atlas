@@ -1,0 +1,122 @@
+# November 29, 2026: Paducah, Kentucky, and Terre Haute, Indiana. A "videos" session (PROMPTS.md job 9): the names came
+# from one video's look at the two towns (the record is source/videos/20240712_BdndNf2SYCw.md); the video is a tip and
+# nothing here rests on it. Sources read: National Register records and forms (NPGallery text) for the Paducah Market
+# House District, the Hotel Irvin Cobb, St. Francis de Sales, St. Mary Academy, the Paducah Downtown Commercial District,
+# the Vigo County Courthouse, the Indiana Theatre, the State Normal Library, the Terre Haute Masonic Temple and the
+# Saint Mary-of-the-Woods Historic District; Wikipedia (each article named in the links); the Kentucky Historical
+# Society's marker for Broadway Methodist; WKMS (2022) and Louisville Public Media (2024) on the Columbia Theatre; the
+# City of Paducah's and the National Park Service's pages on the Market House museum; Indiana Landmarks (2016) on Normal
+# Hall; the Sisters of Providence's page for the Church of the Immaculate Conception; Visit Terre Haute's page on the
+# Indiana Theatre. Pins are Register list points, Wikipedia points or address lookups, each looked at on the aerial.
+from data_b import N
+from data_ma import W
+BATCH={'key':'paducah_rkvn','label':'Paducah, Kentucky, and Terre Haute, Indiana: downtown landmarks','added':'2026-11-29 08:44'}
+
+NRA='https://npgallery.nps.gov/AssetDetail/NRIS/'
+def NR(t,n): return ['National Register record: '+t,NRA+n]
+PDT=' Downtown Paducah has street parking and public lots close by; their hours and fees were not checked.'
+THD=' Downtown Terre Haute has street parking and public lots close by; their hours and fees were not checked.'
+
+PLACES=[
+N('market-house-paducah','Paducah Market House (William Clark Market House)','Paducah','ky','civic','standing',37.08722,-88.59528,'site','open','walk','','1905',
+  'A market hall 350 feet long and 36 feet wide standing in the middle of Second Street between Broadway and Kentucky Avenue. Its Register form says it is the third market house on the spot, erected in 1905 to designs by W. L. Brainerd of Boston. In the 1930s the blind arches of the centre section were opened into windows and doors, and a wooden lantern on the roof was taken off. The building now holds the William Clark Market House Museum, on Paducah\'s history.',
+  'Brick with stone, wood and cast-iron parts: a two-and-a-half-storey centre with round arches framed in stone and stone roundels between them, and long wings running north and south down the middle of the street. The museum is inside (121 South 2nd Street); what of the old market interior survives was not checked.',
+  'A market built down the middle of the street, a block long.',
+  'Owned by the City of Paducah and run as a museum. The city\'s museums page gives the address and says to contact the museum for hours and admission; the hours were not checked.'+PDT,
+  [NR('Paducah Market House District',"78003066"),NR('Market House','73002255'),['City of Paducah: museums','https://paducahky.gov/museums'],['National Park Service: William Clark Market House Museum','https://www.nps.gov/places/william-clark-market-house-museum.htm']],
+  brick='yes',bcol='red',hours='?',arch='W. L. Brainerd',archw='National Register form for the Paducah Market House District: "designed by W. L. Brainerd (1862-1941) of Boston"'),
+N('st-francis-de-sales-paducah','St. Francis de Sales Church','Paducah','ky','worship','standing',37.08529,-88.60009,'site','view','walk','','1899–1900',
+  'A Catholic church on the northeast corner of Sixth Street and Broadway, built in 1899 and 1900 and listed on the National Register with its 1927 rectory in 1979. Its Register form calls it an imposing tan-brick basilica in the classical revival manner. It faces the Hotel Irvin Cobb across Sixth Street.',
+  'A symmetrical front on a stone base: a projecting pedimented centre between two square bell towers, sandstone quoins at the corners, an arched door framed by fluted Corinthian columns, and a statue of St. Francis de Sales in the central niche. The church\'s name is in the frieze. Interior not checked.',
+  '',
+  'An active parish church at 116 South 6th Street. The parish\'s own Mass times page could not be opened when this was written, so the service times were not checked.'+PDT,
+  [W('St. Francis de Sales Catholic Church (Paducah, Kentucky)'),NR('St. Francis DeSales Roman Catholic Church','79003119')],
+  brick='no',bcol='buff',hours='?'),
+N('hotel-irvin-cobb-paducah','Hotel Irvin Cobb','Paducah','ky','hotel','standing',37.08532,-88.60062,'site','view','walk','','1927–1929',
+  'A nine-storey L-shaped hotel on the southwest corner of Broadway and Sixth Street, built from 1927 to 1929 for about $400,000 for the Paducah businessman Adolph Weil and named after the writer Irvin S. Cobb. The Chicago hotel architect Walter Alschlager designed it, a Memphis firm built it, and a Paducah firm of painters, Sanderson and Hancock, decorated the inside. Its 1978 Register form calls it the most dominant building downtown. Apartment listings now give it as the Irvin Cobb Apartments; that was not checked further.',
+  'Warm-toned brick with the first three floors of both street fronts faced in smooth limestone, a tower on the west side, and on the Broadway side projecting sections that imitate half-timbering. The form describes an elaborately painted interior; what survives inside was not checked.',
+  '',
+  'Private residential building at Sixth and Broadway: look from the sidewalks.'+PDT,
+  [NR('Hotel Irvin Cobb','78003065')],
+  brick='?',arch='Walter Alschlager',archw='National Register record and form for the Hotel Irvin Cobb: "Walter Alschlager, a noted hotel architect from Chicago"'),
+N('st-mary-academy-paducah','St. Mary Academy','Paducah','ky','civic','standing',37.08792,-88.60000,'site','view','walk','','1891–1939',
+  'A half-block of joined school buildings between Fourth and Fifth streets and Jefferson and Monroe streets. The oldest is the two-storey brick convent and classroom building of 1891, which its 1987 Register form calls the only nineteenth-century school building left in Paducah. A classical revival grade school followed in 1908, a front addition with a domed chapel in 1925, and a high school and gymnasium in 1932. The Register form for the downtown district gives 1858 as the year three Sisters of Mercy founded the academy. What the buildings are used for now was not checked.',
+  'At Fifth and Monroe: the 1891 building\'s pair of Queen Anne parapet gables with stone trim and round-arched windows, and its steep standing-seam metal roof; the 1925 front addition in red masonry built to match. Next to it on Fifth Street, the 1908 grade school with its round-arched entrance. The form says the 1891 building kept its Queen Anne woodwork and staircases inside; not checked since.',
+  '',
+  'View from the streets round the block. Who owns it now and whether it is open to visitors were not checked.'+PDT,
+  [NR('Saint Mary Academy Complex','87000449'),NR('Paducah Downtown Commercial District','82002737')],
+  brick='yes',bcol='red'),
+N('columbia-theatre-paducah','Columbia Theatre (Columbia Art House)','Paducah','ky','civic','standing',37.08597,-88.59955,'exact','view','walk','','1927',
+  'A downtown movie palace at 504 Broadway that opened in 1927 and shut about sixty years later, in the late 1980s. The Paducah downtown district\'s Register form singles out its blue and white tiled front, a mixture of Moorish and classical design. A volunteer board renamed it the Columbia Art House in 2022 while raising money to restore it, and in February 2024 the city pledged $500,000 toward stabilizing and restoring the deteriorating front, on condition the group raised $1 million by June 30, 2026. Whether that was raised was not checked.',
+  'The tiled front on Broadway. The theatre is closed and under restoration; the inside cannot be visited.',
+  'A 1927 movie palace with a tiled Moorish front, closed since the 1980s and waiting to be saved.',
+  'Closed building owned and being restored by the nonprofit Columbia Art House: look from the Broadway sidewalk only.'+PDT,
+  [NR('Paducah Downtown Commercial District','82002737'),['WKMS (2022): Columbia Theater renamed Columbia Art House','https://www.wkms.org/arts-culture/2022-06-29/paducahs-columbia-theater-renamed-columbia-art-house-amid-restoration'],['Louisville Public Media (2024): funding for the Columbia','https://lpm.org/news/2024-02-21/historic-theater-in-western-kentucky-gets-a-funding-boost']],
+  brick='?'),
+N('broadway-methodist-paducah','Broadway United Methodist Church','Paducah','ky','worship','standing',37.08509,-88.60242,'exact','view','walk','','1896; rebuilt 1930',
+  'The Kentucky Historical Society\'s marker calls Broadway Methodist Paducah\'s oldest institution, founded in 1832. The congregation built its first church in 1842 at Broadway and Fourth, moved to Broadway and Seventh in 1875 and to this corner in 1896. The church burned in 1929 and was rebuilt in 1930. Alben W. Barkley, later Vice President, was a member.',
+  'The church at 701 Broadway, listed among the buildings of the Paducah Downtown Commercial District. Interior not checked.',
+  '',
+  'An active church: look from Broadway. Service times were not checked.'+PDT,
+  [['Kentucky Historical Society: Broadway Methodist marker','https://history.ky.gov/markers/broadway-methodist'],NR('Paducah Downtown Commercial District','82002737')],
+  brick='?',hours='?'),
+N('vigo-county-courthouse','Vigo County Courthouse','Terre Haute','in','civic','standing',39.46583,-87.41444,'exact','public','walk','','1884–1888',
+  'Vigo County\'s second courthouse, on the courthouse square. The first, of brick, was begun in 1818 and finished in 1822. Work on this one began when a 10,000-pound cornerstone was laid on August 28, 1884; it was designed by the Cincinnati architect Samuel Hannaford in the Second Empire style, built by the Terre Haute Stone Company for $443,000 and dedicated on June 7, 1888. It is still the seat of the county\'s government.',
+  'Indiana limestone from the Stinesville quarries, under a dome; the cast iron of the roof, dome, windows and cresting came from the Phoenix Foundry and Machine Works. Interior not checked.',
+  '',
+  'Vigo County\'s working courthouse, the seat of its government (Wikipedia): look from the square and the streets round it. Whether and when the public may go in was not checked.'+THD,
+  [W('Vigo County Courthouse'),NR('Vigo County Courthouse','83000160')],
+  brick='no',bcol='none',arch='Samuel Hannaford',builder='Terre Haute Stone Company',archw='Wikipedia, Vigo County Courthouse: "Designed by Cincinnati architect Samuel Hannaford, the building was constructed by the Terre Haute Stone Company"'),
+N('indiana-theatre-terre-haute','Indiana Theatre','Terre Haute','in','civic','standing',39.46528,-87.40722,'exact','view','walk','','1921–1922',
+  'A movie palace at 683 Ohio Street that opened on January 28, 1922, built by the Terre Haute man T. W. Barhydt and designed by John Eberson, who first tried here the "atmospheric" design he later became known for. It has shown films and staged vaudeville, plays and community events. Restoration began in May 2013, and Visit Terre Haute\'s page describes free limited public tours and programs on its history.',
+  'The theatre front on Ohio Street in the Wabash Avenue-East Historic District. Interior not checked.',
+  'Where John Eberson first tried the atmospheric movie palace.',
+  'Look from Ohio Street. It opens for events and occasional tours; dates were not checked.'+THD,
+  [W('Indiana Theatre (Terre Haute, Indiana)'),NR('Indiana Theatre','83004578'),['Visit Terre Haute: the Indiana Theatre','https://www.terrehaute.com/indiana-theatre/']],
+  brick='?',hours='?',arch='John Eberson',archw='Wikipedia and the National Register record for the Indiana Theatre'),
+N('normal-hall-terre-haute','Normal Hall (State Normal Library)','Terre Haute','in','civic','standing',39.46960,-87.40747,'exact','view','walk','','1907–1909',
+  'The library of the Indiana State Normal School, the teachers\' college that became Indiana State University, built from 1907 to 1909 to designs by the Lafayette architect James F. Alexander, with a limestone addition of 1957. Its Register form calls it the original library of the Normal School. Indiana Landmarks wrote in 2016 that it had stood largely empty, its dome hidden by a dropped ceiling and its stained glass broken, until a $16 million restoration returned it to use as the university\'s Center for Student Success and University College.',
+  'A three-storey neoclassical building of brick faced in limestone at the northeast corner of the university quadrangle, 626 Eagle Street. The restoration uncovered the reading room\'s skylit dome with art glass by Louis J. Millet of Chicago and rebuilt a long-missing outside staircase (Indiana Landmarks). Whether visitors may go in was not checked.',
+  '',
+  'On the Indiana State University campus: look from the quadrangle and the campus walks. Campus parking rules were not checked.',
+  [NR('State Normal Library','02000690'),['Indiana Landmarks (2016): Normal Hall Inspires Again','https://www.indianalandmarks.org/2016/09/normal-hall/']],
+  brick='no',arch='James F. Alexander',archw='National Register record for the State Normal Library; Indiana Landmarks: "Lafayette architect James Alexander designed Normal Hall"'),
+N('masonic-temple-terre-haute','Terre Haute Masonic Temple','Terre Haute','in','civic','standing',39.46917,-87.40611,'exact','view','walk','','1915–1917',
+  'A classical revival Masonic temple at 224 North Eighth Street. Ground was broken in 1915, the cornerstone laid in 1916 and the building opened in 1917, built for the Terre Haute Masonic Temple Association by A. W. Stoolman to plans by the architect Archie H. Hubbard. It was listed on the National Register in 1995, and Wikipedia lists several lodges and other Masonic bodies that still meet there.',
+  'Brick and limestone walls on a concrete foundation (Register form). Interior not checked.',
+  '',
+  'A private lodge building: look from Eighth Street.'+THD,
+  [W('Terre Haute Masonic Temple'),NR('Terre Haute Masonic Temple','95000705')],
+  brick='?',arch='Archie H. Hubbard',builder='A. W. Stoolman',archw='Wikipedia: "The Temple was built by A.W. Stoolman with Archie H. Hubbard serving as architect"; the National Register record names both'),
+N('immaculate-conception-saint-mary-of-the-woods','Church of the Immaculate Conception, Saint Mary-of-the-Woods','Saint Mary-of-the-Woods','in','worship','standing',39.5106,-87.4606,'exact','open','drive','','1886–1907',
+  'The church of the Sisters of Providence at their motherhouse west of Terre Haute, their fourth church since they arrived in 1840. Building began in 1886; the outside, of Indiana limestone, was finished in 1891 to designs by D. A. Bohlen and Son of Indianapolis, and the inside in 1907, when the church was consecrated on October 23. It holds the shrine and tomb of Saint Mother Théodore Guérin, who founded the order, and the Our Lady of Sorrows chapel of 1905 in the crypt.',
+  'A Renaissance Revival church on a Latin-cross plan with a central front tower, at the end of the Avenue on the motherhouse grounds. Inside, though renovated in 1986, the sanctuary keeps marble columns and walls, a painted semi-dome, stained glass, the Stations of the Cross and paintings by Tadeusz Zukotynski (Wikipedia; the Sisters of Providence).',
+  'A cathedral-sized limestone church in the woods, with a saint\'s tomb.',
+  'Owned by the Sisters of Providence, who say all are welcome at Mass and Communion services; tours are arranged through them (812-535-2946, from their page). Park in the Providence Hall lot off Providence Place.',
+  [W('Church of the Immaculate Conception (Saint Mary-of-the-Woods, Indiana)'),['Sisters of Providence: Church of the Immaculate Conception','https://spsmw.org/visit/must-sees/church-of-the-immaculate-conception/'],NR('Saint Mary-of-the-Woods Historic District','100001616')],
+  th=[39.51010,-87.45954],thn='Providence Hall lot',
+  brick='no',bcol='none',hours='Mass Sunday 11 a.m.; Tuesday to Thursday 11:30 a.m.; Communion service Friday 11:30 a.m.',arch='D. A. Bohlen and Son',archw='Sisters of Providence: "D.A. Bohlen and Son of Indianapolis, architects, completed the exterior"; the Saint Mary-of-the-Woods Register form'),
+N('memorial-stadium-arch-terre-haute','Memorial Stadium arch','Terre Haute','in','landmark','ruins',39.47491,-87.36699,'area','view','drive','','1923–1925',
+  'Terre Haute\'s Memorial Stadium was built by the city in 1923 and 1924 to seat about 16,000 and dedicated on May 4, 1925, when Wikipedia says it was hailed as the finest minor league ballpark in the country. Baseball, football, boxing and circuses were held there. In 1968 and 1969 everything but the outside wall and the memorial arch was torn down and the ground rebuilt as Indiana State University\'s football stadium. Wikipedia says the arch is the last part of the original stadium, and that it would be kept if the stadium were replaced.',
+  'The memorial arch and the old outside wall of the 1920s ballpark, at the stadium by Deming Park. Where on the stadium the arch stands was not checked on the ground.',
+  'A 1925 ballpark gate standing in front of a 1960s football field.',
+  'The stadium is used by Indiana State University: look from the streets and the public lots round it. Parking on the Brown Avenue lot or by Deming Park on Wabash Avenue; rules were not checked.',
+  [W('Memorial Stadium (Terre Haute, Indiana)')],
+  th=[39.47523,-87.36822],thn='Lot off Brown Avenue',
+  brick='?'),
+]
+
+PIN_NOTES={
+ 'market-house-paducah':'The point in Wikipedia\'s list of Register listings for McCracken County, on Second Street where the market hall stands down the middle of the street; looked at on the aerial.',
+ 'st-francis-de-sales-paducah':'Address lookup for 116 South 6th Street; on the aerial the corner buildings could not be told apart with certainty, so the pin marks the site.',
+ 'hotel-irvin-cobb-paducah':'Address lookup for 600 Broadway; on the aerial the corner buildings could not be told apart with certainty, so the pin marks the site.',
+ 'st-mary-academy-paducah':'The point in Wikipedia\'s list of Register listings; the complex fills half a block, so the pin marks the site.',
+ 'columbia-theatre-paducah':'Address lookup for 504 Broadway; looked at on the aerial.',
+ 'broadway-methodist-paducah':'Address lookup for 701 Broadway; looked at on the aerial.',
+ 'vigo-county-courthouse':'Wikipedia\'s coordinates for the courthouse; looked at on the aerial.',
+ 'indiana-theatre-terre-haute':'Wikipedia\'s coordinates for the theatre; looked at on the aerial.',
+ 'normal-hall-terre-haute':'Address lookup for 626 Eagle Street; looked at on the aerial.',
+ 'masonic-temple-terre-haute':'Wikipedia\'s coordinates for the temple; looked at on the aerial.',
+ 'immaculate-conception-saint-mary-of-the-woods':'Wikipedia\'s coordinates for the church; looked at on the aerial.',
+ 'memorial-stadium-arch-terre-haute':'OpenStreetMap\'s point for the stadium; on the aerial it falls on the playing field; the arch itself could not be picked out, so the pin marks the stadium.',
+}
