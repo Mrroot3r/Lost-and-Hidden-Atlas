@@ -69,9 +69,9 @@
   "conf": "Verified",
   "sec": "Albany: downtown, waterfront and the Empire State Plaza footprint",
   "sub": null,
-  "story": "The fort sat in the middle of State Street just west of Lodge, opposite St. Peter's Church, rebuilt in stone between 1702 and 1735. Its stones went into street widening and church buildings. The 1886 tablet adds \"Gallows Hill to the South, Fort Burial Ground to the North.\"",
+  "story": "The fort sat in the middle of State Street just west of Lodge, opposite St. Peter's Church, rebuilt in stone between 1702 and 1735. Its stones went into street widening and church buildings. The 1886 tablet adds \"Gallows Hill to the South, Fort Burial Ground to the North.\" The stone fort, reported finished in 1738, was 200 feet square with a bastion at each corner, and the bell tower of St. Peter's stands on the site of its north-east bastion. The markers do not agree on when it went: the one on the State Street median says 1784, the tablet says 1789.",
   "notes": {
-   "Look for": "three markers, including one at the base of the clock in the State Street median at Eagle.",
+   "Look for": "St. Peter's bell tower at State and Lodge streets, which stands on one corner of the fort; the rest was in the roadway to its south-west. A block uphill at State and Eagle are three markers: one at the base of the clock in the State Street median, a tablet in the ground by the curb, and a 1940 state sign on the Capitol's lawn that points back \"to the East\".",
    "Hook": "a fort under four lanes of traffic."
   },
   "links": [
@@ -82,6 +82,22 @@
    [
     "HMDB",
     "https://www.hmdb.org/m.asp?m=5280"
+   ],
+   [
+    "New York State Military Museum: Fort Frederick",
+    "https://museum.dmna.ny.gov/forts/frederick"
+   ],
+   [
+    "Wikipedia: Fort Frederick (Albany)",
+    "https://en.wikipedia.org/wiki/Fort_Frederick_(Albany)"
+   ],
+   [
+    "HMDB: the marker on the State Street median",
+    "https://www.hmdb.org/m.asp?m=5248"
+   ],
+   [
+    "HMDB: the tablet by the curb",
+    "https://www.hmdb.org/m.asp?m=5405"
    ]
   ]
  },

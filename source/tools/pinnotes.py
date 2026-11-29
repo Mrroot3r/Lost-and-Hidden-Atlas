@@ -40,6 +40,7 @@ PN={
 'the-hill':'Approximate: pinned between the county hockey rink and the jail. No map of the burials is known.',
 'coxsackie-light':'Pinned at the Coast Guard\'s rounded position (42°22.5′ N, 73°47.4′ W), which is only good to a few hundred metres. The station stood at the north tip of Rattlesnake Island.',
 'fort-orange':'Pinned at the documented site under the highway ramps, not at the marker.',
+'fort-frederick':'Pinned in State Street just west of Lodge Street, where the markers and the fort histories put it, about 30 m south-west of the bell tower of St. Peter\'s. The pin was at the markers at Eagle Street, a block uphill, until November 29, 2026.',
 }
 EXTRA_LOOK={
 'al-tro-park':' Dates conflict between sources: the trail marker gives Al-Tro as 1906–1909, followed on the same site by Maple Beach Park (1910–1912) and Midway Beach Park (1915–1921); another source has it opening as Al-Tro Island Park on Memorial Day 1907. Check which park the 1913 fire belongs to before you say it on camera.',
