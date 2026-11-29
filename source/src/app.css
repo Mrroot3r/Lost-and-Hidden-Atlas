@@ -182,7 +182,7 @@ details.filters>summary{cursor:pointer;padding:7px 10px;font-family:var(--fc);fo
 details.filters>summary::-webkit-details-marker{display:none}
 details.filters>summary::after{content:"+";font-family:var(--fm)}
 details.filters[open]>summary::after{content:"\2212"}
-.fbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.fbody{padding:8px 8px 10px;display:flex;flex-direction:column;gap:8px}
 .fgrp{display:flex;flex-direction:column;gap:4px}
 .count{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12.5px}
 /* the Years button: the row's one big button, with the span of years on it */
@@ -196,7 +196,7 @@ details.filters[open]>summary::after{content:"\2212"}
 .sortwrap{display:flex;align-items:center;gap:6px;min-width:0} .sortwrap select{width:auto;min-width:0;padding:4px 6px}
 details.filters>.sortwrap{display:none}      /* until buildFilters() has moved it into the panel */
 .fgrp .chips{align-items:center} .fgrp .chips>.lbl{margin-right:2px}
-.fbody .chip{padding:4px 9px}
+.fbody .chip{padding:4px 8px;gap:5px} .fbody .chips{gap:5px 4px}      /* two points off each button and one off each gap puts three kinds on most rows of a phone */
 .chip.newest{max-width:100%;min-width:0} .chip.newest .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .frow{display:flex;gap:6px} .frow>select{flex:1 1 0;min-width:0}
 .yrow>.lbl{flex:none}
@@ -711,4 +711,4 @@ button.tag.acc.a-open,button.tag.acc.a-public{background:color-mix(in srgb,var(-
 }
 @media (min-width:821px){ #histf{top:calc(72px + env(safe-area-inset-top,0px));bottom:auto;right:calc(10px + env(safe-area-inset-right,0px))} }      /* a wide screen has the layer bar at the top right: the control hangs under it, clear of the zoom buttons */
 @media (orientation:landscape) and (min-width:560px) and (max-height:540px){ #histf{top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px))} #histf:not([hidden])~#banner{bottom:66px} }
-@media (max-width:820px),(orientation:landscape) and (min-width:560px) and (max-height:540px){ .fbody .chip{padding:6px 9px} }      /* a thumb's height, but no wider than the words need */
+@media (max-width:820px),(orientation:landscape) and (min-width:560px) and (max-height:540px){ .fbody .chip{padding:6px 8px} }      /* a thumb's height, but no wider than the words need */
