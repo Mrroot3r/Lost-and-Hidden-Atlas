@@ -219,7 +219,7 @@ details.filters[open]>summary::after{content:"\2212"}
 .hook{border-left:3px solid var(--accent);padding-left:10px;font-style:italic}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
 .kv dt{color:var(--mute);font-size:12.5px}.kv dd{margin:0}
-.kv dd.hrs span{display:block}.kv dd.hrs small{color:var(--mute);font-size:12.5px}.kv dd.hrs a{display:inline-block}.kv dd.hrs a.hsrc{font-size:12.5px;margin-right:4px}
+#d-hours{margin-top:8px} #d-hours .lbl2{font-family:var(--fc);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:7px} #d-hours small{color:var(--mute);font-size:12.5px} #d-hours div{font-size:12.5px} #d-hours a{display:inline-block} #d-hours a.hsrc{margin-right:4px}
 .scout{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px}
 .scout .btn{justify-content:flex-start}
 .times{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -650,3 +650,44 @@ details>.phs{margin:8px 0 0}
   .dtop .btn.sm{padding:5px 9px} .dphoto img{max-height:150px}
 }
 .which{margin:6px 0 0;font-size:11.5px;line-height:1.35;color:#5b6660;max-width:240px}
+
+/* ---- The place page, trimmed and reordered (the owner, November 28, 2026). After changing any of it run tools/page_test.js. ---- */
+.dtitle .moreb{flex:none;min-width:36px;padding-inline:8px;font-size:18px;line-height:1}
+.dmenu{position:absolute;z-index:6;top:calc(100% - 4px);right:max(16px,env(safe-area-inset-right,0px));min-width:220px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:4px;display:flex;flex-direction:column}
+.dmenu[hidden]{display:none}
+.dmenu button{background:none;border:0;border-radius:6px;padding:0 12px;min-height:42px;text-align:left;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.dmenu button:hover,.dmenu button:focus-visible{background:var(--chip)}
+.dtime{white-space:nowrap;color:var(--ink);font-weight:600}      /* no dot before it: bold sets it apart, and a line that wraps does not end in a dot */
+/* More photos: a small label on the picture's corner when there is a picture, a plain button when there is none */
+.dphotow{position:relative}
+.dphoto:not([hidden])+.dmore{position:absolute;top:16px;right:6px;margin:0}
+.dphoto:not([hidden])+.dmore .btn{background:rgba(0,0,0,.62);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none;padding:3px 8px;font-size:12px}
+.story{margin-top:10px} .story p{margin:0 0 8px;max-width:65ch} .story .stbody>p:last-child{margin-bottom:0}
+.story.cut .stbody{max-height:8.7em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.story .stmore{display:inline-block;padding:6px 12px 4px 0;font-weight:600} .story .stmore[hidden]{display:none}
+.dintro .archline{margin-top:8px}
+button.tag.acc{border:0;cursor:pointer;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--mute);line-height:inherit}
+button.tag.acc.a-ask,button.tag.acc.a-permit{background:var(--warn-soft);color:var(--warn);box-shadow:none}
+button.tag.acc.a-open,button.tag.acc.a-public{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);box-shadow:none}
+.gorow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} .gorow .btn{justify-content:center;text-align:center;min-width:0;white-space:nowrap}
+.near li[hidden]{display:none}
+.near button .dot{display:inline-block;vertical-align:-1px;margin-right:3px}      /* the dot never showed here: a bare inline span has no size */
+.nearmore{display:inline-block;padding:6px 12px 2px 0}
+.fold>summary{cursor:pointer;font-family:var(--fc);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:3px 0}
+.fold[open]>summary{margin-bottom:8px}
+.offmsg:empty{display:none}
+#d-off .offl .btn{align-self:stretch;justify-content:center}
+/* the old map's strength, just above the layer bar while the old map is on (histFloat) */
+#histf{right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(var(--barh) + 22px + env(safe-area-inset-bottom,0px));padding:4px 5px 4px 10px;display:flex;gap:8px;align-items:center;font-family:var(--fc);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+#histf[hidden]{display:none}
+#histf input{width:min(120px,30vw);accent-color:var(--accent);margin:0}
+#histf .btn{padding:6px 9px;min-width:46px;justify-content:center;font-size:12px}
+#histf .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#histf:not([hidden])~#banner{bottom:calc(var(--barh) + 74px)}
+@media (max-width:820px),(orientation:landscape) and (min-width:560px) and (max-height:540px){
+  .sec{padding-block:9px} .dintro{padding-block:6px 10px} .sec h3{margin-bottom:4px}
+  .near li{padding:5px 0}
+  details.sec{padding-block:5px}      /* a shut fold is one short row */
+}
+@media (min-width:821px){ #histf{top:calc(72px + env(safe-area-inset-top,0px));bottom:auto;right:calc(10px + env(safe-area-inset-right,0px))} }      /* a wide screen has the layer bar at the top right: the control hangs under it, clear of the zoom buttons */
+@media (orientation:landscape) and (min-width:560px) and (max-height:540px){ #histf{top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px))} #histf:not([hidden])~#banner{bottom:66px} }

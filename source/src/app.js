@@ -665,7 +665,7 @@ function viewBox(){ const box=el('div',{id:'view-box'}); if(!map||schematic) ret
     if(!r.cancel||r.done>0){ U.saved[id]={at:Date.now(),label:label,mb:mb(r.bytes),n:r.done-r.fail,miss:r.fail+(r.n-r.done),y:U.ui.year,pts:[[+c.lat.toFixed(5),+c.lng.toFixed(5)]]}; saveNow(); }
     show(); if(r.cancel) msg.textContent='Stopped. '+(r.done-r.fail)+' tiles kept.'; else if(r.fail) msg.textContent+=' Some tiles failed; try Save again on better wifi.'; });
   box.append(el('div',{class:'row'},btn),bar,msg); show(); return box; }
-function offlineBox(id,pts,label){
+function offlineBox(id,pts,label,bare){
   const info=U.saved[id], urls=offlineUrls(pts), est=urls.length*(PXQ()>256?62000:21000);
   const msg=el('p',{class:'offmsg'}), btn=el('button',{class:'btn sm',type:'button'});
   const bar=el('div',{class:'bar',hidden:true},el('span'));
@@ -682,7 +682,9 @@ function offlineBox(id,pts,label){
     show(); if(r.cancel) msg.textContent='Stopped. '+(r.done-r.fail)+' tiles kept.'; else if(r.fail) msg.textContent+=' Some tiles failed; try Save again on better wifi.'; });
   if(saving&&saving.id===id) saving.render=show;
   show();
-  return el('div',{class:'offl'},el('p',{style:'font-size:12.5px;color:var(--mute);margin:0 0 6px',text:'Downloads the leaf-off aerial ('+(U.ui.year==='Latest'?'latest flight':U.ui.year==='napp'?'1990s infrared':U.ui.year+' flight')+'), sharp LiDAR ('+(LIGHT[U.ui.light]||LIGHT.nw)[0].toLowerCase()+') and USGS topo for about 500 m around '+(pts.length>1?'each stop':'the pin')+', so you can scout with no signal. Use wifi. Streets and satellite are not saved.'}),btn,bar,msg); }
+  const why='Downloads the leaf-off aerial ('+(U.ui.year==='Latest'?'latest flight':U.ui.year==='napp'?'1990s infrared':U.ui.year+' flight')+'), sharp LiDAR ('+(LIGHT[U.ui.light]||LIGHT.nw)[0].toLowerCase()+') and USGS topo for about 500 m around '+(pts.length>1?'each stop':'the pin')+', so you can scout with no signal. Use wifi. Streets and satellite are not saved.';
+  if(bare) btn.title=why;      /* a place page has the button alone (the owner, November 28, 2026); the Trip tab keeps the words */
+  return el('div',{class:'offl'},bare?null:el('p',{style:'font-size:12.5px;color:var(--mute);margin:0 0 6px',text:why}),btn,bar,msg); }
 
 function banner(msg,warn,ms){ const b=$('#banner'); if(!msg){ b.hidden=true; return; } b.textContent=msg; b.className='float'+(warn?' warn':''); b.hidden=false; b.title='Click to dismiss'; b.onclick=()=>{b.hidden=true;}; clearTimeout(banner.t); if(ms) banner.t=setTimeout(()=>b.hidden=true,ms); }
 
@@ -898,7 +900,7 @@ function barTap(k){
   else if(k==='hist'){ U.ui.hist=!U.ui.hist; save(); showHist();
     if(U.ui.hist&&!sel) banner('Old map is on. Pick a place to see its old survey sheet laid over the map.',false,6000);
     else if(U.ui.hist&&!sel.tm) banner('No old survey sheet is stored for this place.',false,5000);
-    if(sel&&view==='detail'){ const c=document.getElementById('d-hist'); if(c) c.checked=!!U.ui.hist; } }
+    if(!U.ui.hist) histFloat(false); }
   else if(k==='land'){ U.ui.land=!U.ui.land; save(); drawLand(); if(U.ui.land) banner(map.getZoom()<11?'Public land is on. Zoom in to see it.':'Green is open to the public, amber is restricted, red is closed. Purple has no access on record.',false,7000); }
   else if(k==='lots'){ U.ui.lots=!U.ui.lots; save(); drawLots(); if(U.ui.lots) banner(map.getZoom()<15?'Lot lines are on. Zoom in close to see them. New York and Massachusetts.':'Orange lines are property lines. Tap Owner? and then a lot to see who owns it.',false,7000); }
   else if(k==='leads'){ U.ui.leads=!U.ui.leads; save(); drawLeads(); if(U.ui.leads) banner(map.getZoom()<LEADZ?'Leads are on. Zoom in to see them: yellow dots, unchecked ruins and old sites from OpenStreetMap.':'Yellow dots are unchecked ruins, mines, kilns and quarries from OpenStreetMap. Tap one.',false,7000); }
@@ -1036,7 +1038,7 @@ function buildSheet(){
     }
   }
   lb.append(H('Old survey map'));
-  lb.append(ck('hist-on',U.ui.hist,'Lay it over the selected place','1890s–1930s USGS sheets, where one exists',v=>{ U.ui.hist=v; save(); showHist(); syncBar(); if(sel&&view==='detail') renderDetail(sel); }));
+  lb.append(ck('hist-on',U.ui.hist,'Lay it over the selected place','1890s–1930s USGS sheets, where one exists',v=>{ U.ui.hist=v; save(); showHist(); syncBar(); if(!v) histFloat(false); }));
   lb.append(el('div',{class:'lsub'},el('span',{text:'Strength'}),el('input',{type:'range',id:'hist-op',min:'0.1',max:'1',step:'0.05',value:String(U.ui.histOp),'aria-label':'Old map strength',oninput:e=>{U.ui.histOp=+e.target.value;save();if(histLayer)histLayer.setOpacity(U.ui.histOp);}})));
   lb.append(H('Lines'));
   Object.keys(LGRP).forEach(g=>{ lb.append(ck('ln-'+g,U.ui.lines[g],LGRP[g][0],null,v=>{ U.ui.lines[g]=v; save(); drawLines(); syncBar(); }));
@@ -2478,13 +2480,28 @@ function drawSel(){
     const tm=L.marker([sel.th[0],sel.th[1]],{keyboard:false,icon:L.divIcon({className:'pinwrap',html:'<span class="thpin">P</span>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map);
     tm.bindTooltip(el('span',{text:'Park: '+(sel.thn||'trailhead')}),{direction:'top',offset:[0,-8]}); selShapes.push(tm); }
 }
+/* The old map's strength, floating just above the layer bar (the owner, November 28, 2026: "maybe we could have that slider show up ... right
+   above the little grab bar ... an option to change the opacity and maybe even an option to toggle it on and off that disappears after like
+   10 seconds of not using it"). It comes up when a place's old sheet is laid over the map and goes ten seconds after the last touch; its
+   switch takes the sheet off and puts it back without the control going away. Map options keeps a Strength slider for good. */
+const HISTF_MS=10000; let histfT=null;
+function histFloat(show){ const f=$('#histf'); if(!f) return; clearTimeout(histfT);
+  if(!show||!sel||!sel.tm){ f.hidden=true; return; }
+  f.querySelector('.hl').textContent=sel.tm.y+' map'; $('#histf-op').value=String(U.ui.histOp);
+  const b=$('#histf-on'); b.setAttribute('aria-pressed',String(!!U.ui.hist)); b.textContent=U.ui.hist?'On':'Off'; b.title=U.ui.hist?'Take the old map off':'Lay the old map over the map';
+  f.hidden=false; histfT=setTimeout(()=>{ f.hidden=true; },HISTF_MS); }
+{ const f=$('#histf'); if(f){
+  $('#histf-op').addEventListener('input',e=>{ U.ui.histOp=Math.min(1,Math.max(0.1,+e.target.value||0.8)); save(); if(histLayer) histLayer.setOpacity(U.ui.histOp); const o=document.getElementById('hist-op'); if(o) o.value=String(U.ui.histOp); histFloat(true); });
+  $('#histf-on').addEventListener('click',()=>{ U.ui.hist=!U.ui.hist; save(); showHist(); syncBar(); const c=document.getElementById('hist-on'); if(c) c.checked=!!U.ui.hist; histFloat(true); });
+  f.addEventListener('pointerdown',()=>{ if(!f.hidden) histFloat(true); }); } }
 function showHist(){
   if(!map) return; if(histLayer){ map.removeLayer(histLayer); histLayer=null; }
+  if(!sel||!sel.tm) histFloat(false);
   if(!sel||!U.ui.hist||!sel.tm) return; const who=sel, b=sel.tm.b;
   topoSrc(who).then(src=>{ if(sel!==who||!U.ui.hist) return;
     if(!src){ if(AT) banner(navigator.onLine===false?'This place\'s old map is not on the phone yet. It needs a signal the first time.':'The old map for this place could not be loaded.',true,6000); return; }
     if(histLayer) map.removeLayer(histLayer);
-    histLayer=L.imageOverlay(src,[[b[0],b[1]],[b[2],b[3]]],{pane:'hist',opacity:U.ui.histOp,interactive:false}).addTo(map); });
+    histLayer=L.imageOverlay(src,[[b[0],b[1]],[b[2],b[3]]],{pane:'hist',opacity:U.ui.histOp,interactive:false}).addTo(map); histFloat(true); });
 }
 function onMapClick(e){
   if(spotting){ if(finePointer()) spotDrop(e.latlng.lat,e.latlng.lng); return; }      /* on a phone only the Drop button drops: a slip of the thumb is not a spot */
@@ -2683,7 +2700,7 @@ function nameParts(n){ n=String(n||''); let m=n.match(/^(.{3,}?)\s*\(([^()]+)\)\
 function nameFit(){ const v=$('#v-detail'), h=v&&v.querySelector('.dhead h2'), d=v&&v.querySelector('.dhead .dsub'), intro=v&&v.querySelector('.dintro'); if(!h||!intro) return;
   const cut=h.scrollHeight>h.clientHeight+2||(!!d&&d.scrollHeight>d.clientHeight+2), old=intro.querySelector('.fullname');
   if(cut&&!old) intro.prepend(el('p',{class:'fullname',text:h.dataset.full||h.textContent})); else if(!cut&&old) old.remove(); }
-window.addEventListener('resize',debounce(()=>{ if(view==='detail') nameFit(); },150));
+window.addEventListener('resize',debounce(()=>{ if(view==='detail'){ nameFit(); storyFit(); } },150));
 /* "on November 18, 2026" for a place that began as a reader's tip (s.tip is that day), or nothing */
 /* When it is open. s.hrs is what a source said when the place was written up, so the row says which month that was (the batch's own date):
    hours change. A place that takes visitors also gets a search for it by name, where Google Maps shows today's hours; so does a standing
@@ -2691,7 +2708,7 @@ window.addEventListener('resize',debounce(()=>{ if(view==='detail') nameFit(); }
 const takesVisitors=s=>s.acc==='open'||(s.cat==='worship'&&s.st==='standing'&&s.acc!=='ask'&&!s.mine);
 function hoursAsOf(s){ const b=s.new&&BATCHES.find(x=>x.key===s.new), m=/^(\d{4})-(\d\d)/.exec(s.hrd||'')||(b&&/^(\d{4})-(\d\d)/.exec(b.added||'')); return m?new Date(+m[1],+m[2]-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}):''; }
 function hoursDd(s){ if(!s.hrs&&!takesVisitors(s)) return null;
-  const dd=el('dd',{class:'hrs'}), when=s.hrs?hoursAsOf(s):'';
+  const dd=el('div',{class:'hrs',id:'d-hours'},el('b',{class:'lbl2',text:'Hours'})), when=s.hrs?hoursAsOf(s):'';
   if(s.hrs) dd.append(el('span',{text:s.hrs}));
   dd.append(el('div',null,when?el('small',{text:'As read '+when+(s.hru?', ':'.')}):null,when&&s.hru?ext(s.hru,'on this page','hsrc'):null,when?' ':'',ext('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.town,STATE[REG_STATE[s.reg]]].filter(Boolean).join(', ')),'Today\u2019s hours in Google Maps')));
   return dd; }
@@ -2712,124 +2729,141 @@ function twinNote(s){ if(s.mine) return null; const T=twinsOf(s.id); if(!T.lengt
     el('div',{class:'row',style:'margin-top:6px'},
       el('button',{class:'btn sm',type:'button',id:'twin-show',onclick:()=>{ if(!U.keep) U.keep={}; U.keep[m.id]=1; save(); refresh(); renderDetail(s); }},'Show my copy'),
       el('button',{class:'btn sm',type:'button',id:'twin-del',onclick:()=>{ U.custom=U.custom.filter(x=>x.id!==m.id); if(Array.isArray(U.fav)) U.fav=U.fav.filter(i=>i!==m.id); U.trip=U.trip.filter(i=>i!==m.id); save(); refresh(); renderDetail(s); }},'Delete my copy'))); }
+/* ---------- the place page ----------
+   Trimmed and put in a new order (the owner, November 28, 2026: "there is so much clutter in there ... it needs to get reordered", and "we
+   need to really focus on keeping the verticality in check, especially on the phone"). What a visitor wants is first: the name, one line
+   under it that ends with the drive time, the photo, the story (cut to a few lines, with More), the architect and the words on the building,
+   the badges with access among them, the hours where a place keeps them, and Directions beside Open pin. Then the old lines, three places
+   close by, the reports. The rest is folded and at the bottom: My notes, the getting-there details, Whose land is it?, the outside maps and
+   links, the offline button, the sources. Rare actions are under the "..." button beside the heart (pageMenu). The old map's strength
+   is not on the page: it floats above the layer bar while the old map is on (histFloat). After changing any of it run tools/page_test.js. */
+const wideScreen=()=>{ try{ return matchMedia('(min-width:821px)').matches&&!matchMedia('(orientation:landscape) and (max-height:540px)').matches; }catch(e){ return false; } };
+/* A folded part of the page. Shut on a phone and open on a wide screen until the reader opens or shuts one; that choice is kept for every
+   place (U.ui.folds), because somebody who wants the outside links wants them on the next place too. */
+function pageFold(key,title,kids,force){ if(!U.ui.folds) U.ui.folds={}; const k=U.ui.folds[key], sum=el('summary',{text:title});
+  const d=el('details',{class:'sec pad fold',id:'d-'+key},sum,kids); d.open=!!force||(k===undefined?wideScreen():!!k);
+  sum.addEventListener('click',()=>setTimeout(()=>{ U.ui.folds[key]=d.open?1:0; save(); },0));
+  return d; }
+/* The story, right under the photo. A long one is cut to about six lines with a More button; one that is only a line or two longer than
+   that is shown whole (storyFit measures it once it is on the page). */
+function storyBox(s){ if(!(s.story||s.look||s.hook||s.fr)) return null;
+  const body=el('div',{class:'stbody'},s.fr?el('p',{class:'fr',text:s.fr}):null,s.story?el('p',{text:s.story}):null,s.look?el('p',null,el('b',{text:'Look for: '}),s.look):null,s.hook?el('p',{class:'hook',text:s.hook}):null);
+  const more=el('button',{class:'linkbtn stmore',type:'button',id:'d-story-more','aria-expanded':'false',hidden:true},'More');
+  const box=el('div',{class:'story',id:'d-story'},body,more);
+  more.addEventListener('click',()=>{ const open=more.getAttribute('aria-expanded')!=='true'; box.classList.toggle('cut',!open); more.setAttribute('aria-expanded',String(open)); more.textContent=open?'Less':'More'; if(!open){ const v=$('#v-detail'); if(v) v.scrollTop=0; } });
+  return box; }
+function storyFit(){ const box=$('#d-story'); if(!box) return; const body=box.querySelector('.stbody'), more=box.querySelector('#d-story-more'); if(more.getAttribute('aria-expanded')==='true') return;
+  box.classList.add('cut'); if(body.scrollHeight-body.clientHeight<44){ box.classList.remove('cut'); more.hidden=true; } else more.hidden=false; }
+/* The "..." button beside the heart: what is wanted once in a while, kept off the page. */
+function menuShut(){ const m=$('#d-menu'), b=$('#d-more'); if(m) m.hidden=true; if(b) b.setAttribute('aria-expanded','false'); }
+function pageMenu(s,p){ const m=el('div',{class:'dmenu',id:'d-menu',role:'menu',hidden:true});
+  const it=(label,fn)=>{ const b=el('button',{type:'button',role:'menuitem'},label); b.addEventListener('click',()=>fn(b)); return b; };
+  if(map) m.append(it('Move the pin',()=>{ menuShut(); const k=markers.get(s.id); if(k){ k.dragging.enable(); banner('Drag the pin to the right spot, then let go.',false,6000); } }));
+  if(U.moved[s.id]) m.append(it('Put pin back',()=>{ menuShut(); delete U.moved[s.id]; save(); refresh(); select(s,true); }));
+  m.append(it('Copy coordinates',b=>{ copy(ll(p),b); setTimeout(menuShut,900); }));
+  m.append(it(homePicked()?'Change start place':'Set a start place for drive times',()=>{ menuShut(); openSettings(); setTimeout(()=>{ const n=$('#set-home'); if(n){ n.scrollIntoView({block:'center'}); n.focus(); } },80); }));
+  if(s.mine){ m.append(it('Edit',()=>{ menuShut(); openForm(s); })); const d=delBtn(s); d.className=''; d.setAttribute('role','menuitem'); m.append(d); }
+  return m; }
+document.addEventListener('pointerdown',e=>{ const m=$('#d-menu'); if(!m||m.hidden) return; const t=e.target; if(t&&t.closest&&(t.closest('#d-menu')||t.closest('#d-more'))) return; menuShut(); },true);
 function renderDetail(s){
   const v=$('#v-detail'); v.textContent=''; v.scrollTop=0;
   const p=pos(s), d=dt(s), H=homeObj(), dst=dest(s), cat=CAT[s.cat]||CAT.landmark, pr=PREC[s.prec]||PREC.site;
   const inTrip=U.trip.indexOf(s.id)>=0;
-  /* head */
+  /* the badges: what it is, what is left, how you get to see it. The pin's accuracy is a badge only when the pin is approximate; the
+     words for the other two are with the outside links. A tap on the access badge opens the getting-there details. */
+  const accTag=ACC[s.acc]?el('button',{class:'tag acc a-'+s.acc,type:'button',title:ACC[s.acc]+'. Tap for parking, the walk and the rest.',onclick:()=>{ const f=$('#d-there'); if(f){ f.open=true; f.scrollIntoView({block:'start',behavior:'smooth'}); } }},ACC[s.acc].split(',')[0]):null;
   const tags=el('div',{class:'dmeta'},
     el('span',{class:'chip'},dot(s),s.mine?'My place · '+cat[0]:cat[0]),
     el('span',{class:'tag stag',title:ST[s.st]},dot(s),STS[s.st]),
-    el('span',{class:'tag p-'+s.prec,text:pr[0],title:pr[1]}),
+    accTag,
+    s.prec==='area'?el('span',{class:'tag p-'+s.prec,text:pr[0],title:pr[1]}):null,
     s.conf==='lead'?el('span',{class:'tag lead',text:'Lead: confirm first',title:'From published local history but not re-checked against a source.'}):null,
     s.conf==='mixed'?el('span',{class:'tag lead',text:'Partly verified',title:'The outline is checked; some details are still leads.'}):null,
     s.now?el('span',{class:'tag now',text:'Changing now'}):null,
     s.tip?el('span',{class:'tag tipd',text:'Sent in by a reader',title:'A reader told the Atlas about this place'+tipDay(s)+'. Whatever could be checked against sources is in the text.'}):null);
-  /* the head that stays put while the page scrolls is one row of buttons and the name, nothing more: on a phone on its
-     side the column is short, and the photo, the line under the name and the badges scroll away with the rest */
+  /* The head that stays put while the page scrolls (the owner, November 28, 2026, with a drawing): no row of buttons. The name, a little
+     smaller, with the "..." menu and the favourite heart at its right; Add to trip beside the line under the name; Back floats on the
+     map above the scale (#mapback); Zoom in is gone, since a double tap on the map does the same. */
+  const moreB=el('button',{class:'btn sm moreb',type:'button',id:'d-more','aria-label':'More: move the pin, copy coordinates, start place','aria-haspopup':'menu','aria-expanded':'false',title:'More'},'⋯');
+  moreB.addEventListener('click',()=>{ const m=$('#d-menu'), open=m.hidden; m.hidden=!open; moreB.setAttribute('aria-expanded',String(open)); });
   v.append(el('div',{class:'dhead pad'},
-    /* The head (the owner, November 28, 2026, with a drawing): no row of buttons. The name, a little smaller, with the favourite heart at its
-       right; Add to trip beside the line under the name; Back floats on the map above the scale (#mapback); Zoom in is gone, since a
-       double tap on the map does the same. */
     el('div',{class:'dtitle'},(()=>{ const np=nameParts(s.name); return el('div',{class:'dname'},el('h2',{text:np[0],'data-full':s.name}),np[1]?el('p',{class:'dsub',text:np[1]}):null); })(),
-      el('button',{class:'btn sm favb'+(isFav(s.id)?' on':''),type:'button',id:'d-fav','aria-pressed':String(isFav(s.id)),'aria-label':isFav(s.id)?'Remove from my favourites':'Add to my favourites',title:isFav(s.id)?'In my favourites: tap to remove':'Add to my favourites: its pin stays on the map at every zoom',onclick:()=>{ const on=favToggle(s); banner(on?'Added to your favourites. Its pin now shows at every zoom; Filters has "My favourites".':'Removed from your favourites.',false,on?5000:2500); renderDetail(s); }},isFav(s.id)?'\u2665':'\u2661'))),
-    el('div',{class:'dintro pad'},
-    el('div',{class:'subrow'},el('p',{class:'sub2',text:[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ')}),
-      el('button',{class:'btn sm tripb'+(inTrip?' on':''),id:'d-trip',type:'button',onclick:()=>{ const i=U.trip.indexOf(s.id); if(i>=0) U.trip.splice(i,1); else U.trip.push(s.id); save(); $('#trip-n').textContent=U.trip.length; renderDetail(s); }},inTrip?'✓ In trip':'+ Add to trip')),archLine(s),stoneLine(s),
-    tags,
-    s.mine?sendRow(s):null, twinNote(s),
-    photoBox(s),
-    s.mine?null:(()=>{ const a=morePhotos(s); a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; return el('p',{class:'dmore'},a); })()));
-  nameFit();
-  /* getting there */
-  const times=el('div',{class:'times'});
-  if(nearFrom()){ const l=dtl(s); times.append(el('div',{class:'time home',id:'dt-live'},el('b',{text:'~'+fmtMin(l.min)}),'from where you are · '+miTxt(l.mi))); }
-  if(homePicked()) times.append(el('div',{class:'time'+(nearAt?'':' home')},el('b',{text:(d.est?'~':'')+fmtMin(d.min)}),'from '+H.name+' · '+miTxt(d.mi)));
-  /* one time, from the reader's own start place; other cities' times were noise to anyone who does not live there */
-  times.append(el('button',{class:'btn sm',type:'button',id:'dt-change',onclick:()=>{ openSettings(); setTimeout(()=>{ const n=$('#set-home'); if(n){ n.scrollIntoView({block:'center'}); n.focus(); } },80); }},homePicked()?'Change start place':'Set a start place to see the drive time'));
+      moreB,
+      el('button',{class:'btn sm favb'+(isFav(s.id)?' on':''),type:'button',id:'d-fav','aria-pressed':String(isFav(s.id)),'aria-label':isFav(s.id)?'Remove from my favourites':'Add to my favourites',title:isFav(s.id)?'In my favourites: tap to remove':'Add to my favourites: its pin stays on the map at every zoom',onclick:()=>{ const on=favToggle(s); banner(on?'Added to your favourites. Its pin now shows at every zoom; Filters has "My favourites".':'Removed from your favourites.',false,on?5000:2500); renderDetail(s); }},isFav(s.id)?'♥':'♡')),
+    pageMenu(s,p)));
+  /* one drive time, at the end of the line under the name: from where the reader is while the position is on, otherwise from the start
+     place, and none for a reader who has not said where they start (the menu offers to set one) */
+  const live=!!nearFrom(), tm=live?dtl(s):(homePicked()?d:null);
+  const tEl=tm?el('span',{class:'dtime',id:'d-time',title:miTxt(tm.mi)+(live?' from where you are':' from '+H.name),text:(live||tm.est?'~':'')+fmtMin(tm.min)+(live?' from you':' from '+H.name)}):null;
+  const bits=[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ');
   /* with the position on, leave the origin out: Google Maps then starts from where the phone is */
   const gd='https://www.google.com/maps/dir/?api=1'+(nearAt||!homePicked()?'':'&origin='+H.lat+','+H.lon)+'&destination='+dst.lat+','+dst.lon+'&travelmode=driving';
-  const cbtn=el('button',{class:'btn sm',type:'button'},'Copy'); cbtn.addEventListener('click',()=>copy(ll(p),cbtn));
-  const hrs=hoursDd(s);
-  { const fl=s.from&&s.from.ph&&logById(s.from.log); if(fl) v.append(el('div',{class:'sec pad'},photoPinBox(s,fl))); }      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
-  v.append(el('div',{class:'sec pad'},el('h3',{text:'Getting there'}),times,
-    el('dl',{class:'kv',style:'margin-top:8px'},
-      el('dt',{text:'Access'}),el('dd',{text:ACC[s.acc]||''}),
-      hrs?el('dt',{text:'Hours'}):null,hrs,
-      el('dt',{text:'Effort'}),el('dd',{text:(EFF[s.eff]||'')+(s.th?' from '+(s.thn||'the trailhead'):'')}),
-      s.pl?el('dt',{text:'Land'}):null,s.pl?el('dd',null,el('span',{class:'sw',style:'--c:'+(PADC[s.pl[2]]||PADC.UK)[1]}),' '+s.pl[0]+' · '+(PADC[s.pl[2]]||PADC.UK)[0]):null,
-      el('dt',{text:'Pin'}),el('dd',null,el('span',{class:'mono',text:ll(p)}),' ',cbtn)),
-    s.accn?el('p',{style:'margin-top:8px',text:s.accn}):null,
-    s.th?el('p',{style:'color:var(--mute);font-size:12.5px',text:'Drive times and directions go to the parking spot (blue P on the map), not the pin.'}):null,
-    el('div',{class:'row',style:'margin-top:8px'},ext(gd,'Directions in Google Maps','btn pri'),ext('https://www.google.com/maps/search/?api=1&query='+dst.lat+','+dst.lon,s.th?'Parking in Google Maps':'Open pin: hours, photos','btn'))));
-  /* whose land */
-  { const who=el('div',{class:'who'}), moved=!!U.moved[s.id];
-    const line=s.mine||moved?'Check the spot before you go.':s.pl?'The pin falls on '+s.pl[0]+(s.pl[1]?' ('+s.pl[1]+')':'')+', mapped as "'+(PADC[s.pl[2]]||PADC.UK)[0].toLowerCase()+'."':(s.acc==='open'?'This place takes visitors: see Access above. The pin is not on mapped public land, so keep to where visitors are let in.':'The pin is not on mapped public land, so treat it as private until you have checked.');
-    v.append(el('div',{class:'sec pad'},el('h3',{text:'Whose land is it?'}),
-      el('p',{style:'font-size:12.5px;color:var(--mute)',text:line+(s.prec==='area'?' This pin is approximate, so look up the actual spot on the map too.':'')}),
-      schematic?null:el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>lookup(p,who)},'Look up the owner at the pin')),who,letterBox(s))); }
-  /* scout */
-  const sc=el('div',{class:'sec pad'},el('h3',{text:'Scout it from your desk'}));
-  sc.append(el('p',{style:'font-size:12.5px;color:var(--mute)',text:pr[1]+' The dashed ring on the map shows that margin.'}));
-  if(s.pn) sc.append(el('p',{class:'pn',text:s.pn}));
-  if(map&&!schematic){
-    const look=(base,ck,zoom,hist)=>()=>{ U.ui.hist=!!hist; if(base==='streets'&&navigator.onLine===false) base='topo'; setBase(base); cmp.on=!!ck; cmp.lap=0; if(ck){cmp.key=ck;cmp.mode='swipe';cmp.x=0.5;} setCmp(); syncBar(); showHist(); const hc=document.getElementById('d-hist'); if(hc) hc.checked=!!hist; map.flyTo([p.lat,p.lon],zoom,{duration:0.7}); };
-    sc.append(el('div',{class:'row',style:'margin-bottom:8px'},
-      s.tm?el('button',{class:'btn sm',type:'button',onclick:look('streets',null,15,true)},s.tm.y+' map'):null,
-      el('button',{class:'btn sm',type:'button',onclick:look('leaf',null,18,false)},'Leaf-off aerial'),
-      el('button',{class:'btn sm',type:'button',onclick:look('lidar',null,17,false)},'LiDAR'),
-      el('button',{class:'btn sm',type:'button',onclick:look('leaf','lidar',17,false)},'Swipe aerial ↔ LiDAR'),
-      el('button',{class:'btn sm',type:'button',onclick:look('streets',null,15,false)},'Streets')));
-  }
-  if(s.tm){
-    const pic=el('img',{alt:s.tm.y+' USGS map around '+s.name}); topoSrc(s).then(u=>{ if(u) pic.src=u; else pic.remove(); });
-    const ck=el('input',{type:'checkbox',id:'d-hist',checked:!!U.ui.hist,onchange:e=>{U.ui.hist=e.target.checked;save();showHist();syncBar();}});
-    sc.append(el('div',{class:'hist'},
-      el('label',{class:'lopt',for:'d-hist'},ck,el('span',null,'Lay the '+s.tm.y+' USGS map over whatever layer is showing',el('small',{text:s.tm.q+' sheet, 1:'+Number(s.tm.sc).toLocaleString([],{hour12:H12()})+'. Old surveys can sit 50–100 m off; match roads and streams.'}))),
-      el('input',{type:'range',id:'d-hist-op',min:'0.1',max:'1',step:'0.05',value:String(U.ui.histOp),'aria-label':'Old map strength',oninput:e=>{U.ui.histOp=+e.target.value;save();if(histLayer)histLayer.setOpacity(U.ui.histOp);}}),
-      pic));
-  }
-  const grid=el('div',{class:'scout',style:'margin-top:8px'}); scoutLinks(p,s.town).forEach(l=>grid.append(ext(l[1],l[0],'btn sm'))); sc.append(grid);
-  if(map&&!schematic) sc.append(el('h3',{text:'Take it offline',style:'margin-top:14px'}),offlineBox(s.id,[p],s.name));
-  v.append(sc);
-  /* story */
-  const st=el('div',{class:'sec pad'},el('h3',{text:'What was here'}));
-  if(s.fr) st.append(el('p',{class:'fr',text:s.fr}));
-  if(s.story) st.append(el('p',{text:s.story}));
-  if(s.look) st.append(el('p',null,el('b',{text:'Look for: '}),s.look));
-  if(s.hook) st.append(el('p',{class:'hook',text:s.hook}));
-  if(s.story||s.look||s.hook||s.fr) v.append(st);
+  const dir=ext(gd,'Directions','btn pri'); dir.setAttribute('aria-label','Directions in Google Maps'); dir.title='Directions in Google Maps'+(s.th?', to the parking spot':'');
+  const fl=s.from&&s.from.ph&&logById(s.from.log);
+  v.append(el('div',{class:'dintro pad'},
+    el('div',{class:'subrow'},el('p',{class:'sub2'},el('span',{class:'subw',text:bits}),tEl?[' ',tEl]:null),
+      el('button',{class:'btn sm tripb'+(inTrip?' on':''),id:'d-trip',type:'button',onclick:()=>{ const i=U.trip.indexOf(s.id); if(i>=0) U.trip.splice(i,1); else U.trip.push(s.id); save(); $('#trip-n').textContent=U.trip.length; renderDetail(s); }},inTrip?'✓ In trip':'+ Add to trip')),
+    s.mine?sendRow(s):null, twinNote(s),
+    el('div',{class:'dphotow'},photoBox(s),
+      s.mine?null:(()=>{ const a=morePhotos(s); a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; return el('p',{class:'dmore'},a); })()),
+    fl?photoPinBox(s,fl):null,      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
+    storyBox(s),
+    archLine(s),stoneLine(s),
+    tags,
+    hoursDd(s),
+    el('div',{class:'gorow',id:'d-go'},dir,ext('https://www.google.com/maps/search/?api=1&query='+dst.lat+','+dst.lon,s.th?'Parking in Maps':'Pin: hours, photos','btn'))));
+  { const a=v.querySelector('#d-go a:last-child'); a.title=a.textContent==='Parking in Maps'?'Open the parking spot in Google Maps':'Open the pin in Google Maps: hours, photos, reviews'; a.setAttribute('aria-label',a.title); }
+  nameFit(); storyFit();
+  /* old lines, and what is close by */
+  const nl=nearLines(p);
+  if(nl.length){ const ul=el('ul',{class:'near'}); nl.forEach(x=>ul.append(el('li',null,el('button',{type:'button',onclick:()=>setLine(x.parts?{f:x.f,parts:x.parts}:{f:x.f})},el('span',{class:'sw'+(LK[x.f.k][2]?' dash':''),style:'--c:'+LK[x.f.k][1]}),' '+(x.f.n||('Unnamed '+LK[x.f.k][0].toLowerCase()))+(x.f.y?' ('+x.f.y+')':'')),el('span',{text:x.d<30?'on it':Math.round(x.d)+' m'}))));
+    v.append(el('div',{class:'sec pad',id:'d-lines'},el('h3',{text:'Old lines passing here'}),ul)); }
+  const near=sites().filter(o=>o.id!==s.id).map(o=>{ const q=pos(o); return [o,hav(p.lat,p.lon,q.lat,q.lon)]; }).filter(x=>x[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,10);
+  if(near.length){ const ul=el('ul',{class:'near'}), NEAR3=3; near.forEach((x,i)=>ul.append(el('li',{hidden:i>=NEAR3},el('button',{type:'button',onclick:()=>select(x[0],true)},dot(x[0]),' '+x[0].name),el('span',{text:x[1]<0.1?(KM()?Math.round(x[1]*1609.34)+' m':Math.round(x[1]*5280)+' ft'):fmtMi(x[1],1)}))));
+    const mb=near.length>NEAR3?el('button',{class:'linkbtn nearmore',type:'button',id:'d-near-more',onclick:()=>{ ul.querySelectorAll('li').forEach(li=>{ li.hidden=false; }); mb.remove(); }},(near.length-NEAR3)+' more close by'):null;
+    v.append(el('div',{class:'sec pad',id:'d-near'},el('h3',{text:'Close by, as the crow flies'}),ul,mb)); }
   v.append(visitSection(s)); if(!s.mine){ v.append(stoneSection(s)); v.append(legoSection(s)); v.append(problemSection(s)); }
-  /* mine */
+  /* my notes: folded, but open on a place the reader has already written about */
   const sv=el('span',{class:'note-saved',text:''});
   const stSel=el('select',{id:'my-status',onchange:e=>{ if(e.target.value) U.status[s.id]=e.target.value; else delete U.status[s.id]; save(); syncMarkers(); sv.textContent='Saved'; }},Object.keys(MY).map(k=>el('option',{value:k,text:MY[k]})));
   stSel.value=U.status[s.id]||'';
   const ta=el('textarea',{id:'my-notes',placeholder:'Parking, who to call, shot ideas, what you found…',oninput:debounce(e=>{ if(e.target.value.trim()) U.notes[s.id]=e.target.value; else delete U.notes[s.id]; save(); sv.textContent='Saved'; },300)});
   ta.value=U.notes[s.id]||'';
-  const mine=el('div',{class:'sec pad'},el('h3',{text:'My notes'}),
-    el('div',{class:'row'},el('label',{class:'field'},el('span',{text:'Progress'}),stSel)),
+  const fnote=(()=>{ const f2=s.from&&logById(s.from.log), fn=f2&&f2.notes.find(x=>x.t===s.from.t); if(!fn) return null; const ph=photosOf(f2,fn);   /* a place made from a field-log note keeps its photos and its walk */
+      return el('div',{style:'margin-top:10px'},el('p',{class:'snote',text:'From your field log "'+f2.name+'", note "'+fn.x+'".'}),ph.length?mediaStrip(f2,ph):null,
+        el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',type:'button',onclick:()=>{ showLog(f2,true); banner('Showing the walk that found it.',false,4000); }},'Show the walk on the map'))); })();
+  v.append(pageFold('notes','My notes',[
+    el('div',{class:'row'},el('label',{class:'field'},el('span',{text:'Progress'}),stSel),sv),
     el('label',{class:'field',style:'margin-top:8px'},el('span',{text:'Notes'}),ta),
-    el('div',{class:'row',style:'margin-top:8px'},
-      map?el('button',{class:'btn sm',type:'button',onclick:()=>{ if(rec) showView('log'); else startLog(s); }},rec?'Field log is recording':'Start a field log here'):null,
-      map?el('button',{class:'btn sm',type:'button',onclick:()=>{ const m=markers.get(s.id); if(m){ m.dragging.enable(); banner('Drag the pin to the right spot, then let go.',false,6000); } }},'Move the pin'):null,
-      U.moved[s.id]?el('button',{class:'btn sm',type:'button',onclick:()=>{ delete U.moved[s.id]; save(); refresh(); select(s,true); }},'Put pin back'):null,
-      s.mine?el('button',{class:'btn sm',type:'button',onclick:()=>openForm(s)},'Edit'):null,
-      s.mine?delBtn(s):null,
-      sv),
-    (()=>{ const fl=s.from&&logById(s.from.log), fn=fl&&fl.notes.find(x=>x.t===s.from.t); if(!fn) return null; const ph=photosOf(fl,fn);   /* a place made from a field-log note keeps its photos and its walk */
-      return el('div',{style:'margin-top:10px'},el('p',{class:'snote',text:'From your field log "'+fl.name+'", note "'+fn.x+'".'}),ph.length?mediaStrip(fl,ph):null,
-        el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',type:'button',onclick:()=>{ showLog(fl,true); banner('Showing the walk that found it.',false,4000); }},'Show the walk on the map'))); })(),
-    storeOK?null:el('p',{style:'color:var(--warn);font-size:12.5px;margin-top:8px',text:'This browser is not saving data right now, so notes will be lost when you close the page.'}));
-  v.append(mine);
-  /* nearby */
-  const near=sites().filter(o=>o.id!==s.id).map(o=>{ const q=pos(o); return [o,hav(p.lat,p.lon,q.lat,q.lon)]; }).filter(x=>x[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,10);
-  if(near.length){ const ul=el('ul',{class:'near'}); near.forEach(x=>ul.append(el('li',null,el('button',{type:'button',onclick:()=>select(x[0],true)},dot(x[0]),' '+x[0].name),el('span',{text:x[1]<0.1?(KM()?Math.round(x[1]*1609.34)+' m':Math.round(x[1]*5280)+' ft'):fmtMi(x[1],1)}))));
-    v.append(el('div',{class:'sec pad'},el('h3',{text:'Close by, as the crow flies'}),ul)); }
-  const nl=nearLines(p);
-  if(nl.length){ const ul=el('ul',{class:'near'}); nl.forEach(x=>ul.append(el('li',null,el('button',{type:'button',onclick:()=>setLine(x.parts?{f:x.f,parts:x.parts}:{f:x.f})},el('span',{class:'sw'+(LK[x.f.k][2]?' dash':''),style:'--c:'+LK[x.f.k][1]}),' '+(x.f.n||('Unnamed '+LK[x.f.k][0].toLowerCase()))+(x.f.y?' ('+x.f.y+')':'')),el('span',{text:x.d<30?'on it':Math.round(x.d)+' m'}))));
-    v.append(el('div',{class:'sec pad'},el('h3',{text:'Old lines passing here'}),ul,el('p',{style:'color:var(--mute);font-size:12.5px;margin-top:6px',text:'Pick one to follow it and see every Atlas place along the way.'}))); }
+    fnote,
+    storeOK?null:el('p',{style:'color:var(--warn);font-size:12.5px;margin-top:8px',text:'This browser is not saving data right now, so notes will be lost when you close the page.'})],
+    !!(U.notes[s.id]||U.status[s.id]||fnote)));
+  /* getting there: the details behind the access badge */
+  const cbtn=el('button',{class:'btn sm',type:'button'},'Copy'); cbtn.addEventListener('click',()=>copy(ll(p),cbtn));
+  v.append(pageFold('there','Getting there: access and parking',[
+    el('dl',{class:'kv'},
+      el('dt',{text:'Access'}),el('dd',{text:ACC[s.acc]||''}),
+      el('dt',{text:'Effort'}),el('dd',{text:(EFF[s.eff]||'')+(s.th?' from '+(s.thn||'the trailhead'):'')}),
+      s.pl?el('dt',{text:'Land'}):null,s.pl?el('dd',null,el('span',{class:'sw',style:'--c:'+(PADC[s.pl[2]]||PADC.UK)[1]}),' '+s.pl[0]+' · '+(PADC[s.pl[2]]||PADC.UK)[0]):null,
+      el('dt',{text:'Pin'}),el('dd',null,el('span',{class:'mono',text:ll(p)}),' ',cbtn)),
+    s.accn?el('p',{style:'margin-top:8px',text:s.accn}):null,
+    s.th?el('p',{style:'color:var(--mute);font-size:12.5px',text:'Drive times and directions go to the parking spot (blue P on the map), not the pin.'}):null]));
+  /* whose land */
+  { const who=el('div',{class:'who'}), moved=!!U.moved[s.id];
+    const line=s.mine||moved?'Check the spot before you go.':s.pl?'The pin falls on '+s.pl[0]+(s.pl[1]?' ('+s.pl[1]+')':'')+', mapped as "'+(PADC[s.pl[2]]||PADC.UK)[0].toLowerCase()+'."':(s.acc==='open'?'This place takes visitors: see Access above. The pin is not on mapped public land, so keep to where visitors are let in.':'The pin is not on mapped public land, so treat it as private until you have checked.');
+    v.append(pageFold('land','Whose land is it?',[
+      el('p',{style:'font-size:12.5px;color:var(--mute)',text:line+(s.prec==='area'?' This pin is approximate, so look up the actual spot on the map too.':'')}),
+      schematic?null:el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>lookup(p,who)},'Look up the owner at the pin')),who,letterBox(s)])); }
+  /* the outside maps and links, with how exact the pin is and the old map's picture. The layer buttons that were here are on the bar. */
+  { const grid=el('div',{class:'scout',style:'margin-top:8px'}); scoutLinks(p,s.town).forEach(l=>grid.append(ext(l[1],l[0],'btn sm')));
+    let old=null; if(s.tm){ const pic=el('img',{alt:s.tm.y+' USGS map around '+s.name}); topoSrc(s).then(u=>{ if(u) pic.src=u; else pic.remove(); });
+      old=el('div',{class:'hist'},el('small',{class:'snote',text:s.tm.q+' sheet, 1:'+Number(s.tm.sc).toLocaleString([],{hour12:H12()})+'. "Old map" on the layer bar lays it over the map. Old surveys can sit 50–100 m off; match roads and streams.'}),pic); }
+    v.append(pageFold('links','Other maps and links',[
+      el('p',{style:'font-size:12.5px;color:var(--mute)',text:pr[1]+' The dashed ring on the map shows that margin.'}),
+      s.pn?el('p',{class:'pn',text:s.pn}):null,grid,old])); }
+  if(map&&!schematic) v.append(el('div',{class:'sec pad',id:'d-off'},offlineBox(s.id,[p],s.name,true)));
   /* sources */
-  if(s.links&&s.links.length){ const ul=el('ul',{class:'links'}); s.links.forEach(l=>ul.append(el('li',null,ext(l[1],l[0])))); v.append(el('div',{class:'sec pad'},el('h3',{text:'Sources'}),ul)); }
+  if(s.links&&s.links.length){ const ul=el('ul',{class:'links'}); s.links.forEach(l=>ul.append(el('li',null,ext(l[1],l[0])))); v.append(el('div',{class:'sec pad',id:'d-src'},el('h3',{text:'Sources'}),ul)); }
 }
 function delBtn(s){ const b=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false;
   b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Really delete?'; setTimeout(()=>{armed=false;b.textContent='Delete';},4000); return; }
@@ -3004,7 +3038,7 @@ function stoneSection(s){ if(!U.stone) U.stone={}; const d=el('details',{class:'
   const x=el('input',{type:'text',id:'stone-x',placeholder:'The words exactly, e.g. ERECTED 1892',maxlength:'240','aria-label':'The words on the building',value:(mine()||{}).x||''});
   const w=el('select',{id:'stone-w','aria-label':'Where the words are'},...[['','Where is it? (optional)'],['cornerstone','Cornerstone'],['datestone','Datestone'],['over the door','Over the door'],['gable','In the gable'],['tablet in the wall','Tablet in the wall'],['somewhere else','Somewhere else']].map(o=>el('option',{value:o[0],selected:(mine()||{}).w===o[0]},o[1])));
   const clr=el('button',{class:'btn sm',type:'button',id:'stone-clear'},'Clear my reading');
-  const show=()=>{ const m=mine(), old=document.querySelector('#v-detail .stoneline'), neu=stoneLine(s); if(old) old.remove(); const sub=document.querySelector('#v-detail .archline')||document.querySelector('#v-detail .subrow'); if(neu&&sub) sub.after(neu);
+  const show=()=>{ const m=mine(), old=document.querySelector('#v-detail .stoneline'), neu=stoneLine(s); if(old) old.remove(); const sub=document.querySelector('#v-detail .archline')||document.querySelector('#v-detail #d-story')||document.querySelector('#v-detail .dphotow'); if(neu&&sub) sub.after(neu);
     out.replaceChildren(); clr.hidden=!m; if(m) out.append(shareBox('stone',{place:s.name+(s.town?', '+s.town:''),id:s.id,x:m.x,w:m.w})); };
   const sync=()=>{ const t=x.value.trim(); if(t.length<3){ if(mine()){ delete U.stone[s.id]; saveNow(); show(); } return; } U.stone[s.id]={x:t,w:w.value,d:new Date().toISOString().slice(0,10)}; saveNow(); show(); };
   clr.addEventListener('click',()=>{ delete U.stone[s.id]; saveNow(); x.value=''; w.value=''; show(); });
@@ -3020,7 +3054,7 @@ function legoSection(s){ if(!U.lego) U.lego={}; const d=el('details',{class:'sec
   const pickN=(id,lab,max,v)=>{ const x=el('select',{id:id,'aria-label':lab},el('option',{value:'',text:'\u2013'}),...Array.from({length:max},(_,i)=>el('option',{value:String(i+1),text:String(i+1)}))); x.value=v||''; return x; };
   const n0=/^(\d)x(\d+)$/.exec((mine()||{}).n||'')||[], rows=pickN('lego-r','Rows of pegs on one block',6,n0[1]), pegs=pickN('lego-p','Pegs in a row',12,n0[2]);
   const clr=el('button',{class:'btn sm',type:'button',id:'lego-clear'},'Clear my answer');
-  const show=()=>{ const m=mine(), sub=document.querySelector('#v-detail .sub2'); if(sub) sub.textContent=[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ');
+  const show=()=>{ const m=mine(), sub=document.querySelector('#v-detail .sub2 .subw'); if(sub) sub.textContent=[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ');
     out.replaceChildren(); clr.hidden=!m; if(m) out.append(shareBox('lego',{place:s.name+(s.town?', '+s.town:''),id:s.id,k:m.k,t:m.t,n:m.n||'',text:m.x||''})); };
   const sync=()=>{ const w=d.querySelector('input[name=lego-k]:checked'); if(!w) return; U.lego[s.id]={k:w.value,t:trig.checked&&w.value!=='n'?1:0,x:note.value.trim(),d:new Date().toISOString().slice(0,10)}; if(w.value!=='n'&&rows.value&&pegs.value) U.lego[s.id].n=rows.value+'x'+pegs.value; saveNow(); HAY.delete(s.id); show(); };
   clr.addEventListener('click',()=>{ delete U.lego[s.id]; saveNow(); HAY.delete(s.id); d.querySelectorAll('input[name=lego-k]').forEach(i=>{ i.checked=false; }); trig.checked=false; note.value=''; rows.value=''; pegs.value=''; show(); });
@@ -3035,7 +3069,7 @@ function problemSection(s){ const d=el('details',{class:'sec pad prob',id:'prob'
   d.append(el('p',{class:'snote',style:'display:block',text:'Tell whoever keeps the map. You need not have been there.'}),
     el('div',{class:'probwhy'},...PROBLEMS.map(t=>{ const i=el('input',{type:'radio',name:'prob-why',value:t}); i.addEventListener('change',sync); return el('label',null,i,' '+t); })),note,out);
   note.addEventListener('input',debounce(sync,200)); return d; }
-function visitSection(s){ if(!U.visits) U.visits={}; const list=U.visits[s.id]||[], pin=pos(s), sec=el('div',{class:'sec pad',id:'visits'},el('h3',{text:'Visit reports'}));
+function visitSection(s){ if(!U.visits) U.visits={}; const list=U.visits[s.id]||[], pin=pos(s), sec=el('div',{class:'sec pad',id:'visits'},list.length||(visitOpen&&visitOpen.id===s.id)?el('h3',{text:'Visit reports'}):null);
   const dist=at=>hav(pin.lat,pin.lon,at[0],at[1])*1609.344, far=m=>KM()?Math.round(m)+' m':Math.round(m*3.28084)+' ft';
   list.forEach((r,i)=>{ if(visitOpen&&visitOpen.id===s.id&&visitOpen.i===i) return;
     sec.append(el('div',{class:'visit-item'},el('b',{text:new Date(r.t+'T12:00:00').toLocaleDateString([],{dateStyle:'medium'})+' · '+(VISIT[r.v]||r.v)}),r.at?el('small',{text:' · true spot '+far(dist(r.at))+' from the Atlas pin'}):null,
@@ -3044,8 +3078,7 @@ function visitSection(s){ if(!U.visits) U.visits={}; const list=U.visits[s.id]||
           const b0=BASE.find(x=>x.id===s.id)||s; it.append(shareBox('visit',{place:s.name+(s.town?', '+s.town:''),id:s.mine?'':s.id,when:r.t,found:VISIT[r.v]||r.v,text:r.x,access:r.a,spot:r.at?r.at[0]+', '+r.at[1]:(s.mine?b0.lat+', '+b0.lon:'')})); e.target.setAttribute('aria-expanded','true'); }},'Send to the public Atlas'),
         el('button',{class:'btn sm visit-edit',type:'button',onclick:()=>{ visitOpen={id:s.id,i:i}; renderDetail(s); const n=$('#visit-form'); if(n) n.scrollIntoView({block:'nearest'}); }},'Edit'),
         el('button',{class:'btn sm visit-del',type:'button',onclick:()=>{ if(!confirm('Delete this visit report?')) return; list.splice(i,1); if(!list.length) delete U.visits[s.id]; save(); renderDetail(s); }},'Delete')))); });
-  if(!(visitOpen&&visitOpen.id===s.id)){ sec.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'visit-add',onclick:()=>{ visitOpen={id:s.id,i:-1}; renderDetail(s); const n=$('#visit-form'); if(n) n.scrollIntoView({block:'nearest'}); }},list.length?'+ Another visit':'+ I was here')),
-      list.length?null:el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Been there? Say what you found and where it really is, then tap "Send to the public Atlas" on the report so the pin and the text get corrected for everyone.'}));
+  if(!(visitOpen&&visitOpen.id===s.id)){ sec.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'visit-add',onclick:()=>{ visitOpen={id:s.id,i:-1}; renderDetail(s); const n=$('#visit-form'); if(n) n.scrollIntoView({block:'nearest'}); }},list.length?'+ Another visit':'+ I was here')));
     return sec; }
   const old=visitOpen.i>=0?list[visitOpen.i]:null, d0=new Date(), today=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
   let verdict=old?old.v:'';
@@ -3227,13 +3260,13 @@ function renderGuide(){
   v.append(sec('How to find a ruin with this',true,[
     P('Every pin carries an honest rating. "Pin on the spot" means it sits on the structure or marker. "Pin within the site" means it is inside the footprint. "Pin approximate" means the right vicinity only, and the dashed ring on the map shows how far off it could be.'),
     el('ul',null,
-      el('li',{text:'Pick a place, then tick "Lay the old USGS map over the pin." Sheets from the 1890s to 1930s draw the hotels, trolley spurs and villages that are gone.'}),
+      el('li',{text:'Pick a place, then tap "Old map" on the layer bar to lay its old USGS sheet over the map; a small slider beside the bar sets how strongly it shows. Sheets from the 1890s to 1930s draw the hotels, trolley spurs and villages that are gone.'}),
       el('li',{text:'Switch the map to Leaf-off aerial. Where a state flies in early spring, foundations and cellar holes show through bare trees.'}),
       el('li',{text:'Switch to LiDAR, zoom in, and change the light direction under More. Walls, canal prisms, rail grades and coaster footings stand out as straight lines no forest makes.'}),
       el('li',{text:'Tap Compare to swipe aerial against LiDAR. Turn on Public land and tap Owner? to see whose ground it is before you go.'}),
       el('li',{text:'Follow the lines. Old railroads, trolley lines and canals are drawn on the map; stations, mills, hotels and locks sat right beside them. Click a line to list the Atlas places along it in order, then walk the rest of it on LiDAR looking for platforms and foundations.'}),
       el('li',{text:'On site, open the Log tab and start a field log. It draws where you walk and lets you drop timed notes, then exports the track (GPX) and a note list with times to match against your footage.'}),
-      el('li',{text:'Found the real spot? Open My notes, choose "Move the pin," and drag it. Right-click (or long-press) anywhere on the map for coordinates and links.'}),
+      el('li',{text:'Found the real spot? Tap the "\u22ef" button beside the place\u2019s name, choose "Move the pin," and drag it. Right-click (or long-press) anywhere on the map for coordinates and links.'}),
       el('li',{text:'Been to a place? Open it and tap "I was here": say what you found, how you got in, and mark the true spot from where you stand. Then tap "Send to the public Atlas" on the report and the map gets corrected for everyone.'}),
       el('li',{text:'Know a place that is not on the map? Tap "+ Add", put the cross on it, tap what it is, then open its pin and tap "Send to the public Atlas". You do not need to research it: the spot is enough, and it is looked into later. A place that began this way carries the badge "Sent in by a reader", and Filters can show only those. No name is ever shown.'})),
     el('div',{id:'share-blank'},el('p',{class:'snote',style:'display:block;margin-top:8px',text:'Or send a place without a pin:'}),shareBox('lead',{place:'',where:'',text:'',source:'',access:''})),
@@ -3253,7 +3286,7 @@ function renderGuide(){
       el('li',{text:'A route map picture, 1920 by 1080, with the stops numbered. It is drawn on the USGS base map, which is in the public domain, so it is safe to put in a video.'})),
     P('The picture and the distance respect "Trim the ends of a shared walk" in Settings, so they need not show where you parked. Clips and photos are matched to a walk only in the Android app.')]));
   const air=el('div',{class:'tk'}); D.aerial.forEach(t=>air.append(el('div',null,ext(t[2],t[0]),el('span',{text:t[1]}))));
-  v.append(sec('Old air photos and maps',false,[P('No free service streams 1940s–50s air photos for this region as a map layer, so the Atlas builds in what can be streamed (state flights back to the 1990s, LiDAR, and scanned USGS sheets) and links out for the rest. Every place page has an "Old air photos" button that opens the spot in Historic Aerials.'),air]));
+  v.append(sec('Old air photos and maps',false,[P('No free service streams 1940s–50s air photos for this region as a map layer, so the Atlas builds in what can be streamed (state flights back to the 1990s, LiDAR, and scanned USGS sheets) and links out for the rest. Every place page has an "Old air photos" link, under "Other maps and links", that opens the spot in Historic Aerials.'),air]));
   const tk=el('div',{class:'tk'}); D.toolkit.forEach(t=>tk.append(el('div',null,ext(t[2],t[0]),el('span',{text:t[1]}))));
   v.append(sec('Research toolkit',false,[tk,el('p',{style:'margin-top:10px'},el('b',{text:'Five tells of a lost building: '}),D.tells.join(' '))]));
   const rules=el('ul'); D.rules.forEach(r=>rules.append(el('li',{text:r})));
@@ -3279,10 +3312,10 @@ function renderGuide(){
       'State parks and historic sites need a Photography/Film Permit for commercial or publicity filming; allow about 14 days.',
       'Drones: a monetized channel flies under FAA Part 107 with Remote ID. DEC allows hobby flights over Wild Forest and State Forest, bans drones in Wilderness, Primitive and Canoe areas, and wants a permit for commercial flights. State parks need written approval for any launch or landing.',
       'Respect closures and "do not enter the ruins" notices; DEC has asked visitors to stay out of the Overlook Mountain House shell.']),
-    P('Check the unit\'s own page before each trip. The Public land layer and the "Land" line on a place page tell you which unit you are on.')]));
+    P('Check the unit\'s own page before each trip. The Public land layer and the "Land" line under "Getting there" on a place page tell you which unit you are on.')]));
   v.append(sec('Safety checklist',false,[
     UL(['Never go alone. Leave a written plan with the site, the parking spot and a check-in time.',
-      'Expect no signal in the mountains and deep woods. Save the area offline from the place page and carry a satellite messenger.',
+      'Expect no signal in the mountains and deep woods. Save the area offline from the bottom of the place page and carry a satellite messenger.',
       'Stay out of mines, adits, tanks and other confined spaces.',
       'Indoors, with permission: test floors near the walls, stay off roofs and stairs, and assume asbestos, lead paint, mold and guano. Wear a P100 half-face respirator, not a dust mask.',
       'Check DEC remediation listings before visiting old industrial sites.',
@@ -3388,7 +3421,7 @@ $('#rec-form').addEventListener('submit',e=>{ e.preventDefault(); addNote($('#re
 { const b=$('#rec-stop'); let armed=false; b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Tap again to stop'; setTimeout(()=>{ armed=false; b.textContent='Stop'; },3500); return; } armed=false; b.textContent='Stop'; stopLog(); }); }
 $('#add-cancel').addEventListener('click',()=>{ adding=false; spotting=false; pickingHome=false; asking=false; stage.classList.remove('adding'); $('#addbar').hidden=true; addBar(); syncBar(); });
 $('#sheet-x').addEventListener('click',closeSheet); $('#sheet-set').addEventListener('click',()=>showSettings(sheetMode!=='set')); $('#scrim').addEventListener('click',closeSheet);
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('#sheet').hidden){ closeSheet(); } else if(adding||spotting||pickingHome||asking){ $('#add-cancel').click(); } else if(view==='detail'&&sel&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))) backFromPlace(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('#sheet').hidden){ closeSheet(); } else if(adding||spotting||pickingHome||asking){ $('#add-cancel').click(); } else if($('#d-menu')&&!$('#d-menu').hidden){ menuShut(); } else if(view==='detail'&&sel&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))) backFromPlace(); } });
 if(window.matchMedia('(min-width:821px)').matches) $('#filters').open=false;
 
 buildHome(); buildFilters(); renderList(); $('#trip-n').textContent=U.trip.length;
