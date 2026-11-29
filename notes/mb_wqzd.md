@@ -11,7 +11,7 @@ Twelve standing places spread across Manitoba (84 before, 96 after), all Provinc
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| La Riviere CPR station | Manitou, MB (49.2285, -98.5303 not checked) | Provincial site 081; the Historical Society says the station moved from La Riviere to the Manitou area after the Archibald museum closed in 2014 | Its present location and whether visitors can see it |
+| La Riviere CPR station | Manitou, MB | Provincial site 081; the Historical Society says the station moved from La Riviere to the Manitou area after the Archibald museum closed in 2014 | Its present location and whether visitors can see it |
 | Notre-Dame-du-Bon-Secours chapel | St. Norbert, Winnipeg | Province site 039, an open-air chapel of 1870 built by Father Ritchot | The Society's page address, coordinate and access |
 | St. John the Baptist Ukrainian Catholic Church | Dolyny district, near Menzie | Province site 066: domed church of 1904–1907 by Ivan and Petro Koltusky, hand-carved iconostasis | Coordinate (Province gives only a land location) |
 | Dauphin Canadian Northern station | Dauphin | Province site 100, built 1912, divisional point | Society page not found by guessing |
