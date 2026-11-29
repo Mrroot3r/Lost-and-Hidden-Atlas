@@ -1,0 +1,23 @@
+# Hours, looked up after the places were written (tools/hours.py set). id: (hours or ?, day read, page, [opens to visitors])
+HOURS={
+ 'broadway-methodist-paducah':('?', '2026-11-29', 'https://broadwayumc.org/'),
+ 'buffalo-township-library-polo':('?', '2026-11-29', 'https://www.poloil.gov/page/polo-public-library'),
+ 'christ-episcopal-church-springfield-il':('?', '2026-11-29', 'https://christepiscopalchurch.com/'),
+ 'el-paso-carnegie-library-il':('Monday to Friday 9 a.m. to 6 p.m., Saturday 9 a.m. to 1 p.m., closed Sunday', '2026-11-29', 'https://www.elpasodistrictlibrary.org/', True),
+ 'galena-carnegie-library':('Library Monday to Thursday 10 a.m. to 7 p.m., Friday and Saturday 10 a.m. to 5 p.m.; historical room Tuesday to Saturday noon to 5 p.m.', '2026-11-29', 'https://www.galenalibrary.org/', True),
+ 'greenville-carnegie-library-il':('?', '2026-11-29', 'https://greenville-publiclibrary.org/services'),
+ 'jerseyville-carnegie-library':('Monday to Thursday 8:30 a.m. to 8 p.m., Friday and Saturday 8:30 a.m. to 5 p.m., Sunday 1 to 4 p.m.', '2026-11-29', 'https://site-lcls-bva.ploud.net/about-us/contact-info-1', True),
+ 'monastere-des-ursulines-quebec':('Museum Oct 2026 to Apr 2027: Tuesday to Friday 1 to 5 p.m., Saturday and Sunday 10 a.m. to 5 p.m.; chapel Saturday and Sunday 10 a.m. to 5 p.m.', '2026-11-29', 'https://www.polecultureldesursulines.ca/en/?p=9278', True),
+ 'mount-vernon-carnegie-library-il':('Monday to Thursday 9 a.m. to 8 p.m., Friday 9 a.m. to 5 p.m., Saturday 10 a.m. to 4 p.m., Sunday 1 to 5 p.m.', '2026-11-29', 'https://mtvbrehm.org/?p=91', True),
+ 'notre-dame-des-victoires-quebec':('Oct 12, 2026 to June 4, 2027: open Sunday only, 10 a.m. to 4 p.m.; Mass Sunday 11 a.m.', '2026-11-29', 'https://www.notre-dame-de-quebec.org/home', True),
+ 'oregon-carnegie-library-il':('?', '2026-11-29', 'https://www.oregonpubliclibrary.com/'),
+ 'savanna-carnegie-library':('?', '2026-11-29', 'https://savanna-il.us/living_in_savanna/public_library.php'),
+ 'spring-valley-carnegie-library':('?', '2026-11-29', 'https://library.springvalleyil.us'),
+ 'st-francis-de-sales-paducah':('Mass Saturday 5 p.m., Sunday 8:30 and 11 a.m., Tuesday 8 a.m.; confession Saturday 3:30 to 4:30 p.m.', '2026-11-29', 'https://owensborodiocese.org/listing/saint-francis-de-sales-parish/', True),
+ 'st-john-baptist-chapel-naknek':('?', '2026-11-29', 'https://www.oca.org/parishes/oca-ak-naksjb'),
+ 'st-john-baptist-church-angoon':('?', '2026-11-29', 'https://www.oca.org/parishes/oca-ak-angsjb'),
+ 'st-peters-episcopal-church-seward':('Sunday 10 a.m.: Holy Eucharist May to August; Holy Eucharist or Morning Prayer September to April', '2026-11-29', 'https://stpeters-seward.org/index.htm', True),
+ 'sterling-carnegie-library-il':('?', '2026-11-29', 'https://www.sterlinglibrary.org/Pages/Index/214515/hours-and-directions'),
+ 'sts-sergius-herman-church-nanwalek':('?', '2026-11-29', 'https://www.oca.org/parishes/oca-ak-egcssh'),
+ 'sycamore-carnegie-library':('Monday to Thursday 9 a.m. to 8 p.m., Friday 9 a.m. to 6 p.m., Saturday 9 a.m. to 5 p.m., Sunday 1 to 5 p.m.', '2026-11-29', 'https://www.sycamorelibrary.org/', True),
+}
