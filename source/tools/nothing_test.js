@@ -70,11 +70,11 @@ const { chromium } = require('playwright');
   const nl=await p.evaluate(id=>{ const {sites,nmFix,nmCollect,nmBuzzes,NM,XL,xlLoad,syncMarkers}=window.__atlasNM; const s=sites().find(x=>x.id===id); return nmCollect([s.lat,s.lon],1).some(x=>x.id==='p:'+id); },pick.gone);
   ok('and none in the Near tab',!nl);
   await p.evaluate(()=>{ document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
-  await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>b.textContent.trim()==='Nothing visible').click(); }); await p.waitForTimeout(300);
+  await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>b.title==='Nothing visible').click(); }); await p.waitForTimeout(300);
   const ch=await p.evaluate(()=>({n:+document.querySelector('#count').textContent.split(' ')[0],gone:window.__atlasNM.visible().filter(s=>s.st==='gone').length}));
   ok('choosing "Nothing visible" in Filters still shows them',ch.gone===pick.n.gone&&ch.n===pick.n.gone,JSON.stringify(ch));
   // 3b. the list says how many it is hiding, a search for a hidden place says so, and a stop on the trip is not hidden
-  await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>b.textContent.trim()==='Nothing visible').click(); }); await p.waitForTimeout(300);      /* the chip off again */
+  await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>b.title==='Nothing visible').click(); }); await p.waitForTimeout(300);      /* the chip off again */
   await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); });
   const gname=await p.evaluate(id=>window.__atlasNM.sites().find(x=>x.id===id).name,pick.gone);
   await p.fill('#q',gname); await p.waitForTimeout(450);

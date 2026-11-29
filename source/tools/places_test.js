@@ -19,12 +19,22 @@ const { chromium } = require('playwright');
     if(mobile){ const g=await p.evaluate(()=>{ const t=document.querySelector('.tabs').getBoundingClientRect(), l=document.querySelector('#list li').getBoundingClientRect(); return Math.round(l.top-t.bottom); });
       ok(name+': the first place starts within 130 points of the tabs',g>0&&g<=130,g); }
     ok(name+': search, Filters and Add share one row',await p.evaluate(()=>{ const r=['#q','#filt-btn','#add-place'].map(s=>document.querySelector(s).getBoundingClientRect()); return Math.abs(r[0].top-r[1].top)<8&&Math.abs(r[1].top-r[2].top)<4&&r[0].right<=r[1].left+1&&r[1].right<=r[2].left+1&&r[2].right<=innerWidth; }));
+    { const h=await p.evaluate(()=>{ const cs=q=>getComputedStyle(document.querySelector(q)), acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), probe=document.createElement('i'); probe.style.color=acc; document.body.append(probe); const A=getComputedStyle(probe).color; probe.remove();
+        const y=document.querySelector('#yrs-btn'), yr=y.getBoundingClientRect(), row=y.closest('.count').getBoundingClientRect(), c=document.querySelector('#count'), so=document.querySelector('#sort');
+        return {filt:cs('#filt-btn').backgroundColor===A,addB:cs('#add-place').borderTopColor===A,addC:cs('#add-place').color===A,addBg:cs('#add-place').backgroundColor!==A,
+          yTag:y.tagName,yBtn:y.classList.contains('btn'),yDeco:cs('#yrs-btn').textDecorationLine,yH:Math.round(yr.height),yShare:+(yr.width/row.width).toFixed(2),yText:y.textContent.replace(/\s+/g,' ').trim(),yIcon:!!y.querySelector('svg'),
+          count:!!c&&c.offsetParent!==null,sort:!!so&&so.offsetParent!==null,rowH:Math.round(row.height)}; });
+      ok(name+': Filters is a filled button in the scheme\'s accent colour, and + Add is outlined in it',h.filt&&h.addB&&h.addC&&h.addBg,JSON.stringify([h.filt,h.addB,h.addC,h.addBg]));
+      ok(name+': Years is a real button, not a link: a bar-chart mark, the word and the span of years, across the row',h.yTag==='BUTTON'&&h.yBtn&&h.yDeco==='none'&&h.yIcon&&h.yH>=32&&h.yShare>=0.9&&/^Years ?\d{3,4} to \d{4}$/.test(h.yText),JSON.stringify([h.yText,h.yH,h.yShare,h.yDeco]));
+      ok(name+': with no filter on there is no count and no Sort box above the list',!h.count&&!h.sort&&h.rowH<=48,JSON.stringify([h.count,h.sort,h.rowH])); }
     ok(name+': no start-city box and no shortcut chips above the list',!(await vis('#home'))&&!(await vis('#presets')));
     ok(name+': the filter panel is shut to begin with',!(await vis('#fbody')));
     await p.click('#filt-btn'); ok(name+': Filters opens the panel',await vis('#fbody')&&await p.evaluate(()=>document.querySelector('#filt-btn').getAttribute('aria-expanded')==='true'));
     ok(name+': the shortcuts are inside it',await vis('#presets')&&await p.evaluate(()=>document.querySelectorAll('#presets .chip').length>=4));
+    ok(name+': Sort is the first thing in the panel',await p.evaluate(()=>{ const so=document.querySelector('#sort'), fb=document.querySelector('#fbody'); return so.offsetParent!==null&&fb.contains(so)&&so.getBoundingClientRect().top-fb.getBoundingClientRect().top<50&&[...so.options].map(o=>o.value).join()==='time,name,reg,left'&&so.options[3].textContent==='Most to see'; }));
+    if(mobile){ const fh=await p.evaluate(()=>document.querySelector('#fbody').scrollHeight); ok(name+': the whole panel is about two screens of the list, not four (it was 1,489 points)',fh<=850,fh); }
     const look=sel=>p.evaluate(sel=>{ const n=document.querySelector(sel), s=getComputedStyle(n); return s.backgroundColor+'|'+s.color+'|'+s.fontWeight; },sel);
-    const chip='#fbody .fgrp:nth-child(3) .chip:nth-child(1)', off=await look(chip); await p.click(chip); await p.waitForTimeout(250); const on=await look(chip);
+    const chip='#fbody #fg-cat .chip', off=await look(chip); await p.click(chip); await p.waitForTimeout(250); const on=await look(chip);
     const lum=c=>{ const m=c.match(/\d+(\.\d+)?/g).map(Number).slice(0,3).map(v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*m[0]+0.7152*m[1]+0.0722*m[2]; };
     const cr=(a,b)=>{ const x=lum(a),y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
     ok(name+': a switched-on filter is plainly different from one that is off',cr(on.split('|')[0],off.split('|')[0])>=3,'fill contrast '+cr(on.split('|')[0],off.split('|')[0]).toFixed(1));
@@ -32,7 +42,8 @@ const { chromium } = require('playwright');
     ok(name+': it carries a tick as well as the colour',await p.evaluate(sel=>getComputedStyle(document.querySelector(sel),'::before').content.length>2,chip));
     const n1=await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0]);
     ok(name+': the list is filtered and the button counts the filter',n1>0&&n1<total&&await p.evaluate(()=>document.querySelector('#fcount').textContent==='1'&&document.querySelector('#filt-btn').classList.contains('on')),n1+' of '+total);
-    ok(name+': "Show N places" names the same number',await p.evaluate(n=>document.querySelector('#f-done').textContent==='Show '+n+' places',n1));
+    ok(name+': with a filter on, the row says how many match, with Clear beside it and Years still a button',await p.evaluate(n=>{ const c=document.querySelector('#count'); return c.textContent===n+' match'&&!c.hidden; },n1));
+    ok(name+': "Show N of M places" names the same number, and the number of places there are',await p.evaluate(a=>{ const m=/^Show ([\d,.\s]+) of ([\d,.\s]+) places$/.exec(document.querySelector('#f-done').textContent); return !!m&&+m[1].replace(/\D/g,'')===a[0]&&+m[2].replace(/\D/g,'')===a[1]; },[n1,total]),await p.evaluate(()=>document.querySelector('#f-done').textContent));
     await p.click('#f-done'); await p.waitForTimeout(200);
     ok(name+': it shuts the panel; the filter stays on and the button still says so',!(await vis('#fbody'))&&await p.evaluate(()=>document.querySelector('#filt-btn').classList.contains('on')));
     await p.fill('#q','mill'); await p.waitForTimeout(400); ok(name+': typing in the search box narrows the list and is not counted as a filter',await p.evaluate(n=>+document.querySelector('#count').textContent.split(' ')[0]<n&&document.querySelector('#fcount').textContent==='1',n1));
@@ -94,9 +105,9 @@ const { chromium } = require('playwright');
     const tips=await p.evaluate(()=>JSON.parse(document.getElementById('d-sites').textContent).sites.filter(x=>x.tip).map(x=>[x.id,x.tip]));
     ok('some places carry the day a reader sent them in',tips.length>=2&&tips.every(t=>/^20\d\d-\d\d-\d\d$/.test(t[1])),tips.length+' places');
     await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
-    await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(x=>x.textContent.trim()==='Sent in by readers').click(); }); await p.waitForTimeout(350);
+    await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(x=>x.textContent.trim()==='From readers').click(); }); await p.waitForTimeout(350);
     const r=await p.evaluate(()=>({n:+document.querySelector('#count').textContent.split(' ')[0],vis:window.__atlasNM.visible().map(s=>s.id).sort().join(),fc:(document.querySelector('#fcount')||{}).textContent||''}));
-    ok('"Sent in by readers" in Filters lists those places and no others, and counts as one filter',r.n===tips.length&&r.vis===tips.map(t=>t[0]).sort().join()&&/1/.test(r.fc),r.n+' listed; filters on: '+r.fc);
+    ok('"From readers" in Filters lists those places and no others, and counts as one filter',r.n===tips.length&&r.vis===tips.map(t=>t[0]).sort().join()&&/1/.test(r.fc),r.n+' listed; filters on: '+r.fc);
     await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
     ok('the list says "from a reader" on each',await p.evaluate(()=>[...document.querySelectorAll('#list li button[data-id]')].every(x=>/from a reader/.test(x.textContent))));
     await p.evaluate(id=>{ location.hash='#'+id; },tips[0][0]); await p.waitForTimeout(600);
@@ -150,11 +161,11 @@ const { chromium } = require('playwright');
     await p.evaluate(x=>window.__atlasMap.setView([x.lat,x.lon],5,{animate:false}),two[0]); v=await seen();
     ok('and at the scale of half a continent it is still there',!!v.a&&v.a.fav,'zoom '+v.zoom);
     await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(250);
-    ok('Filters has "My favourites" among the shortcuts and under Only show',await p.evaluate(()=>[...document.querySelectorAll('#presets .chip')].some(x=>x.textContent.trim()==='My favourites')&&[...document.querySelectorAll('#fbody .fgrp .chip')].some(x=>x.textContent.trim()==='My favourites')));
-    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .fgrp .chip')].find(x=>x.textContent.trim()==='My favourites').click(); }); await p.waitForTimeout(400);
+    ok('Filters has "Favourites" once, among the quick picks (it was there twice)',await p.evaluate(()=>[...document.querySelectorAll('#presets .chip')].filter(x=>x.textContent.trim()==='Favourites').length===1&&[...document.querySelectorAll('#fbody .chip')].filter(x=>/favourites/i.test(x.textContent)).length===1));
+    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .fgrp .chip')].find(x=>x.textContent.trim()==='Favourites').click(); }); await p.waitForTimeout(400);
     let r=await p.evaluate(()=>({ids:window.__atlasNM.visible().map(s=>s.id).join(),fc:(document.querySelector('#fcount')||{}).textContent||'',row:(document.querySelector('#list li')||{}).textContent||''}));
     ok('it lists the favourite and nothing else, counts as one filter, and the row says so',r.ids===two[0].id&&r.fc==='1'&&/favourite/.test(r.row),r.ids+' | '+r.fc);
-    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .fgrp .chip')].find(x=>x.textContent.trim()==='My favourites').click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);
+    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .fgrp .chip')].find(x=>x.textContent.trim()==='Favourites').click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);
     await p.reload(); await p.waitForFunction(()=>window.__atlasNM); await p.waitForTimeout(600);
     await p.evaluate(x=>window.__atlasMap.setView([x.lat,x.lon],9,{animate:false}),two[0]); v=await seen();
     ok('the page opened again: it is still a favourite, still on the map zoomed out',!!v.a&&v.a.fav&&await p.evaluate(id=>JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).fav.join()===id,two[0].id));
@@ -173,12 +184,12 @@ const { chromium } = require('playwright');
     ok('several hundred places are "Open to visitors"',open.length>=300,open.length);
     ok('the old landmark pins that are museums or theatres are among them',['lm-schuyler-mansion','lm-proctors','lm-olana'].every(i=>!S.find(x=>x.id===i)||S.find(x=>x.id===i).acc==='open'));
     await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
-    const chips=await p.evaluate(()=>{ const g=[...document.querySelectorAll('#fbody .fgrp')].find(x=>/^Access/.test(x.textContent.trim())); return g?[...g.querySelectorAll('.chip')].map(x=>x.textContent.trim()):[]; });
-    ok('Filters, Access: "Open to visitors" comes second, after public land',chips[0]==='Public land or street'&&chips[1]==='Open to visitors, check hours'&&chips.length===6,chips.join(' | '));
-    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .chip')].find(x=>x.textContent.trim()==='Open to visitors, check hours').click(); }); await p.waitForTimeout(350);
+    const chips=await p.evaluate(()=>{ const g=document.querySelector('#fbody #fg-acc'); return g?[...g.querySelectorAll('.chip')].map(x=>x.textContent.trim()+'='+x.title):[]; });
+    ok('Filters, Access: short words on the buttons, the full ones in their hints; visitors second, after public land',chips.map(x=>x.split('=')[0]).join('|')==='Public|Visitors|From street|Ask first|Permit|Water'&&chips[0].split('=')[1]==='Public land or street'&&chips[1].split('=')[1]==='Open to visitors, check hours',chips.join(' | '));
+    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody #fg-acc .chip')].find(x=>x.textContent.trim()==='Visitors').click(); }); await p.waitForTimeout(350);
     const v=await p.evaluate(()=>window.__atlasNM.visible().map(s=>s.acc));
     ok('that filter lists the open-to-visitors places and no others',v.length>=open.length-8&&v.length<=open.length&&v.every(a=>a==='open'),v.length+' of '+open.length);
-    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .chip')].find(x=>x.textContent.trim()==='Open to visitors, check hours').click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(250);
+    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody #fg-acc .chip')].find(x=>x.textContent.trim()==='Visitors').click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(250);
     const row=async id=>{ await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(550);
       return p.evaluate(()=>{ const kv=document.querySelector('#v-detail dl.kv'), dts=[...kv.querySelectorAll('dt')], g=t=>{ const d=dts.find(x=>x.textContent===t); return d?d.nextElementSibling:null; }, h=document.querySelector('#v-detail #d-hours'), a=h&&h.querySelector('a');
         return {acc:(g('Access')||{}).textContent,order:dts.map(x=>x.textContent).join(),badge:(document.querySelector('#v-detail .dmeta .tag.acc')||{}).textContent||'',after:!!h&&h.previousElementSibling.classList.contains('dmeta')&&h.nextElementSibling.id==='d-go',has:!!h,txt:h?((h.querySelector('span')||{}).textContent||''):'',when:h?((h.querySelector('small')||{}).textContent||''):'',link:a?a.textContent:'',href:a?a.href:'',target:a?a.target:'',fits:h?h.getBoundingClientRect().right<=innerWidth:true}; }); };
@@ -210,15 +221,26 @@ const { chromium } = require('playwright');
     await p.addInitScript(()=>{ localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify({v:1,home:{id:'alb',by:1}})); });
     await p.goto(url); await p.waitForFunction(()=>window.__atlasNM); await p.waitForTimeout(400);
     await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
-    const k=await p.evaluate(()=>{ const D=JSON.parse(document.getElementById('d-sites').textContent).sites, grp=[...document.querySelectorAll('#filters .fgrp')].find(g=>/Kind of place/.test(g.textContent)), chips=[...grp.querySelectorAll('.chip')];
-      const names=chips.map(x=>x.textContent.trim()), cols=chips.map(x=>x.querySelector('.dot').style.getPropertyValue('--c'));
-      return {names,dupCol:cols.length-new Set(cols).size,kinds:[...new Set(D.map(x=>x.cat))].length,worship:D.filter(x=>x.cat==='worship').length,churchElsewhere:D.filter(x=>x.cat==='civic'&&/\b(church|meeting ?house|synagogue)\b/i.test(x.name)).map(x=>x.name)}; });
+    const k=await p.evaluate(()=>{ const D=JSON.parse(document.getElementById('d-sites').textContent).sites, grp=document.querySelector('#filters #fg-cat'), chips=[...grp.querySelectorAll('.chip')];
+      const names=chips.map(x=>x.title), short=chips.map(x=>x.textContent.trim()), cols=chips.map(x=>x.querySelector('.dot').style.getPropertyValue('--c'));
+      return {names,short,dupCol:cols.length-new Set(cols).size,kinds:[...new Set(D.map(x=>x.cat))].length,worship:D.filter(x=>x.cat==='worship').length,churchElsewhere:D.filter(x=>x.cat==='civic'&&/\b(church|meeting ?house|synagogue)\b/i.test(x.name)).map(x=>x.name)}; });
+    ok('the kinds have short names on their buttons (the owner, November 28, 2026), the full ones in their hints',k.short.join('|')==='Amusement parks|Hotels|Canals|Railroads|Mills & industry|Churches|Cemeteries|Towns|Civic|Forts|Water works|Estates & institutions|Lighthouses|Houses & bridges|Curiosities|LiDAR finds',k.short.join('|'));
     ok('Filters lists every kind of place, each in a colour of its own',k.names.length===k.kinds&&k.dupCol===0&&k.names.indexOf('Places of worship')>=0&&k.names.indexOf('Downtown losses')<0,k.names.join(' | '));
     ok('churches and meeting houses are filed under Places of worship, not under civic buildings',k.worship>150&&k.churchElsewhere.length<=Math.max(8,k.worship*0.05),k.worship+' places of worship; '+k.churchElsewhere.length+' with church in the name are civic (a church park, a civic centre in an old church): '+k.churchElsewhere.slice(0,3).join('; '));      /* a few are right to stay; many would mean sessions are not using the kind */
-    ok('the shortcuts are the five kept (the owner, November 24, 2026): newest, favourites, red brick, changing now, pins to confirm',await p.evaluate(()=>{ const t=[...document.querySelectorAll('#presets .chip')].map(x=>x.textContent.trim()); return t.length===5&&/^Newest: /.test(t[0])&&t.slice(1).join('|')==='My favourites|Red brick|Changing now|Pins to confirm'; }));
-    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .fgrp')].find(g=>/Kind of place/.test(g.textContent)).querySelectorAll('.chip').forEach(x=>{ if(x.textContent.trim()==='Places of worship') x.click(); }); }); await p.waitForTimeout(350);
+    ok('the quick picks are seven switches that add up, each there once: newest, favourites, red brick, Legos, changing now, pins to confirm, old map',await p.evaluate(()=>{ const t=[...document.querySelectorAll('#presets .chip')].map(x=>x.textContent.trim()); return t.length===7&&/^Newest: /.test(t[0])&&t.slice(1).join('|')==='Favourites|Red brick|Legos|Changing now|Pins to confirm|Old map'&&!document.querySelector('#fbody').textContent.includes('Only show'); }),await p.evaluate(()=>[...document.querySelectorAll('#presets .chip')].map(x=>x.textContent.trim()).join('|')));
+    ok('the newest batch is one line however long its name',await p.evaluate(()=>{ const c=document.querySelector('#presets .chip'), r=c.getBoundingClientRect(), f=document.querySelector('#fbody').getBoundingClientRect(); return r.height<=40&&r.right<=f.right; }));
+    { const m=await p.evaluate(()=>{ const d=document.querySelector('#fbody #f-more'); return d?{open:d.open,sum:d.querySelector('summary').textContent,has:['#f-my','#f-batch'].every(q=>!!d.querySelector(q)),chips:[...d.querySelectorAll('.chip')].map(x=>x.textContent.trim()).join('|')}:null; });
+      ok('what is seldom used is folded under "More filters": my progress, added in and five switches',!!m&&!m.open&&/More filters/.test(m.sum)&&m.has&&m.chips==='Words on the building|From readers|Pins to move|Public land|Hide filmed & skipped',JSON.stringify(m)); }
+    { await p.selectOption('#sort','left'); await p.waitForTimeout(500);
+      const o=await p.evaluate(()=>{ const R={standing:0,ruins:1,traces:2,marker:3,gone:4,water:5}, v=window.__atlasNM.visible().map(s=>R[s.st]); let sorted=true; for(let i=1;i<v.length;i++) if(v[i]<v[i-1]){ sorted=false; break; } return {first:v[0],sorted,kinds:new Set(v).size}; });
+      ok('"Most to see" puts what is still standing first, then ruins, traces, markers, nothing visible, under water',o.first===0&&o.sorted&&o.kinds>=4,JSON.stringify(o));
+      await p.selectOption('#sort','time'); await p.waitForTimeout(400);
+      await p.evaluate(()=>{ [...document.querySelectorAll('#f-more .chip')].find(x=>x.textContent.trim()==='Public land').click(); }); await p.waitForTimeout(350);
+      ok('"More filters" opens by itself while one of its filters is on',await p.evaluate(()=>{ const d=document.querySelector('#fbody #f-more'); return d.open&&[...d.querySelectorAll('.chip')].find(x=>x.textContent.trim()==='Public land').getAttribute('aria-pressed')==='true'; }));
+      await p.evaluate(()=>{ [...document.querySelectorAll('#f-more .chip')].find(x=>x.textContent.trim()==='Public land').click(); }); await p.waitForTimeout(300); }
+    await p.evaluate(()=>{ document.querySelectorAll('#fbody #fg-cat .chip').forEach(x=>{ if(x.textContent.trim()==='Churches') x.click(); }); }); await p.waitForTimeout(350);
     const w=await p.evaluate(()=>{ const v=window.__atlasNM.visible(); return {n:v.length,other:v.filter(s=>s.cat!=='worship').length}; });
-    ok('the "Places of worship" chip under Kind of place lists them and nothing else',w.n===k.worship&&w.other===0,w.n+' listed');
+    ok('the "Churches" button among the kinds lists the places of worship and nothing else',w.n===k.worship&&w.other===0,w.n+' listed');
     ok('kinds of place: no script errors',errs.length===0,errs.join(' | ').slice(0,200)); await c.close(); }
   // ---- an older thin pin that a full entry replaced (was=): the pin is gone, a reader's notes moved, and an old link opens the new entry
   { const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
@@ -405,7 +427,7 @@ const { chromium } = require('playwright');
     const all=await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0]);
     ok('clear: with no filter on there is nothing to clear by the count',!(await p.evaluate(()=>{ const n=document.querySelector('#fclear'); return !!n&&!n.hidden; })));
     await p.click('#filt-btn'); await p.waitForTimeout(250);
-    await p.evaluate(()=>{ [...document.querySelectorAll('#fbody .fgrp')].find(g=>/Kind of place/.test(g.textContent)).querySelector('.chip').click(); }); await p.waitForTimeout(350);
+    await p.evaluate(()=>{ document.querySelector('#fbody #fg-cat .chip').click(); }); await p.waitForTimeout(350);
     const top=await p.evaluate(()=>{ const n=document.querySelector('#f-clear-top'), f=document.querySelector('#fbody'); if(!n||n.hidden) return null; return Math.round(n.getBoundingClientRect().top-f.getBoundingClientRect().top); });
     ok('clear: with a filter on, "Clear all filters" is at the very top of the panel',top!==null&&top<60,top);
     await p.click('#filt-btn'); await p.waitForTimeout(250);
@@ -505,8 +527,7 @@ const { chromium } = require('playwright');
       await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
       const chip=await p.evaluate(()=>{ const c=[...document.querySelectorAll('#filters .chip')].find(b=>/^Legos/.test(b.textContent)); if(!c) return null; const all=[...c.parentNode.children].map(x=>x.textContent); c.click(); return {after:all[all.indexOf(c.textContent)-1]}; }); await p.waitForTimeout(350);
       const got=await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0]);
-      ok('legos: the filter sits beside Red brick under "Only show" and lists the places marked, and only those',!!chip&&/Red brick/.test(chip.after)&&want>=3&&got===want,JSON.stringify(chip)+' '+got+' listed, '+want+' marked');
-      ok('legos: it is not one more shortcut in the row of five',await p.evaluate(()=>document.querySelectorAll('#presets .chip').length)===5);
+      ok('legos: the filter sits beside Red brick among the quick picks and lists the places marked, and only those',!!chip&&/Red brick/.test(chip.after)&&want>=3&&got===want,JSON.stringify(chip)+' '+got+' listed, '+want+' marked');
       await p.fill('#q','mutules'); await p.waitForTimeout(400);
       ok('legos: the proper name finds them in the search box too',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])>=1); await p.fill('#q',''); }
     // ---- architects (the owner, November 27, 2026): tap a building's architect and see the others by the same hand
@@ -541,7 +562,7 @@ const { chromium } = require('playwright');
       await p.evaluate(()=>document.querySelector('#linechip button.x').click()); await p.waitForTimeout(400);
       await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
       await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>/^Words on the building/.test(b.textContent)).click(); }); await p.waitForTimeout(350);
-      ok('stones: "Words on the building" under Only show lists every place that has them',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])===pick.all);
+      ok('stones: "Words on the building" under More filters lists every place that has them',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])===pick.all);
       await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>/^Words on the building/.test(b.textContent)).click(); document.querySelector('#filt-btn').click(); });
       const W=o=>p.evaluate(o=>window.__atlasGo.stoneNote(o),o);
       ok('stones: a year on the stone that the write-up does not give is said, both ways round',/1887/.test(await W({sy:1887,sd:1,years:'1890–1892'}))&&/1890–1892/.test(await W({sy:1887,sd:1,years:'1890–1892'}))&&await W({sy:1892,years:'1890–1892'})==='',await W({sy:1887,sd:1,years:'1890–1892'})); }

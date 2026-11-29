@@ -28,16 +28,17 @@
         <select id="home" hidden aria-hidden="true" tabindex="-1"></select>   <!-- the start place is chosen under the gear (Settings); this holds the list -->
         <details class="filters" id="filters">
           <summary hidden>Filters</summary>
+          <label class="sortwrap" id="sortwrap"><span class="lbl">Sort</span>   <!-- buildFilters() puts this at the top of the panel; it was above the list until November 28, 2026 -->
+            <select id="sort"><option value="time">Nearest first</option><option value="name">Name</option><option value="reg">Region</option><option value="left">Most to see</option></select></label>
           <div class="fbody" id="fbody"></div>
         </details>
       </div>
       <div id="startslot"></div>
       <div id="spotcard" hidden></div>   <!-- spots waiting to be sent for research (spotCard in app.js) -->   <!-- asks a new reader where they start from (startCard in app.js) -->
       <div class="pad">
-        <div class="count" style="padding-block:8px 4px">
-          <span><span id="count"></span> <button class="linkbtn" type="button" id="fclear" hidden>Clear filters</button> <button class="linkbtn" type="button" id="yrs-btn" aria-expanded="false" aria-controls="yrs" title="A bar chart of the years these places date from">Years</button></span>
-          <label class="row" style="gap:5px;flex-wrap:nowrap"><span class="lbl">Sort</span>
-            <select id="sort"><option value="time">Nearest first</option><option value="name">Name</option><option value="reg">Region</option><option value="left">Most left to see</option></select></label>
+        <div class="count" style="padding-block:8px 4px">   <!-- the Years button across the row; how many match, and Clear, only while a filter is on -->
+          <button class="btn" type="button" id="yrs-btn" aria-expanded="false" aria-controls="yrs" title="A bar chart of the years these places date from: tap a bar to narrow to it"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 15V9h3v6zM6 15V4h3v11zM11 15V7h3v8zM16 15V1h3v14z" fill="currentColor"/></svg><span class="yt">Years</span><span class="yr" id="yrs-range"></span><span class="ych" aria-hidden="true"></span></button>
+          <span class="cnt"><span id="count" hidden></span><button class="linkbtn" type="button" id="fclear" hidden>Clear</button></span>
         </div>
         <div id="yrs" hidden></div>
       </div>
