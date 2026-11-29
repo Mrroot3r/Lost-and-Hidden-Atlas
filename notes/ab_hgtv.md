@@ -12,7 +12,7 @@ Fourteen places in Alberta (70 before, 84 after; the thinnest region when the se
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Stirling: LDS church and school | Stirling, AB | The Register names a school and a Mormon church inside the village | which buildings, and a pin |
-| Strathcona CPR Station, Strathcona Hotel, Old Strathcona Fire Hall | Edmonton, AB | Each has a Register page (ids 5061, 3194, 8225) | not read |
+| Old Strathcona Fire Hall (Strathcona Fire Hall No. 1) | Edmonton, AB | Register id 8225: red brick, 1909–10, 10322 83 Avenue | not read |
 | Medicine Hat Clay Industries / Hycroft China | Medicine Hat, AB | Register ids 12133, 11505 | not read; Medalta is already on the map |
 | Many Ukrainian churches of Lamont County | Lamont County, AB | Register ids 7918 to 7924 (Muskalik, Star, Spasa, etc.) | not read |
 | Peace River: St. Augustine's Mission, Fort Fork | near Peace River, AB | ids 11611, 17661 | not read; may be sites with nothing standing |
