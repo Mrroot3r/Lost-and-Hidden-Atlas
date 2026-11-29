@@ -1,0 +1,11 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'camp-naco-az':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Camp_Naco_West_Quadrangle_LR-0584.jpg/960px-Camp_Naco_West_Quadrangle_LR-0584.jpg', 900, 600, 'Steve Pauken', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Camp_Naco_West_Quadrangle_LR-0584.jpg', '2026-11-29', 'pin+name'),
+ 'ep-sw-depot-douglas':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG/960px-El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG', 900, 596, 'Jeff Henley', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG', '2026-11-29', 'pin+name'),
+ 'hereford-bridge-cochise':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/IMAG1306_1.jpg/960px-IMAG1306_1.jpg', 900, 1200, 'Jeff Henley', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:IMAG1306_1.jpg', '2026-11-29', 'pin+name'),
+ 'muheim-house-bisbee':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Bisbee_-_Muheim_house_-_1.jpg/960px-Bisbee_-_Muheim_house_-_1.jpg', 900, 675, 'Peter Potrowl', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bisbee_-_Muheim_house_-_1.jpg', '2026-11-29', 'pin+name'),
+ 'oasis-court-benson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Oasis_Court_%28Benson%29_NE_bldg_1.JPG/960px-Oasis_Court_%28Benson%29_NE_bldg_1.JPG', 900, 314, 'Ammodramus', 'CC0', 'https://commons.wikimedia.org/wiki/File:Oasis_Court_(Benson)_NE_bldg_1.JPG', '2026-11-29', 'name'),
+ 'st-patricks-church-bisbee':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/St._Patrick%27s%2C_Bisbee%2C_AZ.jpg/960px-St._Patrick%27s%2C_Bisbee%2C_AZ.jpg', 900, 1200, 'Jeff Henley', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:St._Patrick%27s,_Bisbee,_AZ.jpg', '2026-11-29', 'pin+name'),
+ 'willcox-commercial-company-willcox':('', '2026-11-29', 'candidates showed a museum and a ranch garage', 3),
+}
