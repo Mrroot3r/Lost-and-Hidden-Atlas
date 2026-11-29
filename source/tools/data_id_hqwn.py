@@ -1,0 +1,81 @@
+# November 29, 2026: a first scatter across Idaho outside the Boise and Silver Valley batches: Latah, Custer, Idaho, Valley and Bear Lake counties.
+# Sources read in this session: National Register records and nomination forms (NPGallery, read with tools/form.py) and Wikipedia
+# articles (tools/wiki_raw.py); current-use facts come from search results quoting the Idaho Heritage Trust and cinema listings.
+# No interior was seen by any source opened unless the entry says so.
+from data_b import N
+from data_ma import W
+BATCH={'key':'id_hqwn','label':'Idaho: a scatter of Register buildings across the state','added':'2026-11-29 20:37'}
+
+def NR(ref,label):
+    return [label+' (National Register record)','https://npgallery.nps.gov/AssetDetail/NRIS/'+ref]
+
+PLACES=[
+N('clayton-store-id','Idaho Mining and Smelter Company Store (Clayton Store), Clayton','Clayton','id','industry','standing',44.2595,-114.39723,'site','open','drive','','1880–',
+  'The company store of the Idaho Mining and Smelter Company in the Salmon River mining town of Clayton. The Register nomination says it was built and opened in 1880 and was the only general store in town from 1890 to 1910, also housing the post office. It is a one-storey wooden false-front building, 29 by 96 feet, on a stone foundation.',
+  'When the nomination was written the doors and windows were boarded over and the walls covered in corrugated tin, with five paired brackets under a flat cornice and a brick chimney through the ridge. Search results quoting the Idaho Heritage Trust say it has since been restored by the Clayton Area Historical Association and is a museum and meeting place; this was not confirmed on a page of the association.',
+  accn='Clayton is a small village on Kinnikinic Creek; park on the village road by the store (One Ford Street). Whether the museum is open, and when, is not confirmed: ask the Clayton Area Historical Association before a long drive.',
+  hours='?',links=[NR('05001601','Idaho Mining and Smelter Company Store'),W('Idaho Mining and Smelter Company Store'),['Idaho Heritage Trust project page','https://www.idahoheritagetrust.org/projects-grants/idaho-mining-and-smelting-company-store/']],
+  conf='mixed',brick='some',th=[44.2595,-114.39723],thn='Village road beside the store'),
+N('gold-point-mill-id','Gold Point Mill, near Elk City','Elk City','id','industry','ruins',45.78204,-115.3935,'site','view','hike','','1936–',
+  'A gold-ore mill of 1936 on a wooded hillside by Red River. Gold Point Mines owned it from 1934 to 1957; it ran only briefly before the company ran out of cash and ore. The Register nomination calls its interior extraordinarily well preserved: jaw crusher, ball mill, rake classifier, bucket elevator, shaker tables, drive shafts, pipes and launders all remain, so the flow of ore can be followed from the top bin to the bottom.',
+  'A four-level shed-roofed timber mill stepping down the slope. When the nomination was written (1999-2000) it was in private hands and used for storage; look from the Forest Service road and do not go in. Its present condition and owner are not checked.',
+  accn='Reached from United States Forest Service Road 222 near Elk City (Wikipedia). The land and mill were private (Floyd Patrin until 1996); present ownership is not checked, so view only from the public road. Do not enter the building.',
+  links=[NR('00000792','Gold Point Mill'),W('Gold Point Mill')],conf='mixed',brick='no',bcol='none'),
+N('blue-fox-theatre-grangeville','Blue Fox Theatre, Grangeville','Grangeville','id','civic','standing',45.92548,-116.12025,'exact','open','drive','','1929–',
+  'A Spanish Colonial Revival movie theatre at 116 West Main Street, built in 1929 for Al Wagner and opened on May 2, 1930, with Gold Diggers of Broadway. The name won a town naming contest ($10 and three tickets). A fire in 1942 gutted the interior, which was rebuilt and reopened in 1945; the neon marquee dates from 1940. Wikipedia says it still shows films and is still owned by the Wagner family.',
+  'A two-storey building with brick walls under applied stucco, a barrel-tile roof, a neon tower and marquee and a double arch outlined in brick above the entry, flanked by two shop fronts (Register nomination). Seeing a film is the way in; interior fabric after the 1942 fire not checked.',
+  accn='Private, family-owned; on the main street of Grangeville with street parking. Showtimes were not found on a page of the theatre itself, so check before going.',
+  hours='?',arch='J. R. Adkinson',archw='National Register record lists J. R. Adkinson as architect',
+  links=[NR('99001412','Blue Fox Theatre'),W('Blue Fox Theatre')],brick='?',th=[45.9255,-116.1198],thn='Main Street, Grangeville'),
+N('long-valley-finnish-church-id','Long Valley Finnish Church, Lake Fork','Lake Fork','id','worship','standing',44.81786,-116.04702,'exact','view','drive','','1917–',
+  'A white frame church of 1917 built for the Finnish immigrants of Long Valley; the Finnish Ladies\' Aid Society raised the money and kept it up. The builders were John Ruuska and John Heikkila. The nomination (1980) calls it the best-preserved building of the Long Valley Finnish community.',
+  'A gabled building on a hilltop, with an 8-by-8-foot entry porch and a 26-by-48-foot hall of four bays with tall double-hung windows. The 1980 form describes a balustraded sanctuary, a pump organ about a hundred years old, a Finnish Bible and a painting of Christ given by the Ladies\' Aid, and says the interior was unaltered but for paint and carpet. A Finnish cemetery lies beside it. Search results say it is no longer in regular use but kept up; opening times not checked.',
+  accn='East side of Farm to Market Road, south-east of Lake Fork; roadside parking. Ownership and any open days are not checked; look from the road.',
+  arch='',builder='John Ruuska; John Heikkila',archw='National Register record lists them as builders',
+  links=[NR('80001336','Long Valley Finnish Church'),W('Long Valley Finnish Church')],brick='no',bcol='none'),
+N('georgetown-relief-society-hall-id','Georgetown Relief Society Hall, Georgetown','Georgetown','id','civic','standing',42.47403,-111.37022,'site','view','drive','','1872–',
+  'A one-room timber-frame hall built in 1872 and moved about a block and a half to its present lot in 1896. The Register nomination ties it to the Georgetown Relief Society, the Latter-day Saints women\'s welfare society that was central to community life in this small isolated Mormon settlement. It has also been called the First Public Building, the D.U.P. Hall and the First LDS Chapel.',
+  'A single-cell building on log sills over unmortared rubble stone, clad in drop siding, with a metal gable roof, a four-panel door under a small pediment and three two-over-two windows down each side (nomination). Interior not checked.',
+  accn='161 3rd North West Street, half a block west of Main Street; park on the street. Ownership and any open times are not checked: view from the street.',
+  links=[NR('98001171','Georgetown Relief Society Hall'),W('Georgetown Relief Society Hall')],brick='no',bcol='none'),
+N('carey-dome-lookout-id','Carey Dome Fire Lookout, near Burgdorf','Burgdorf','id','landmark','standing',45.40256,-115.90441,'exact','public','hike','','1934–',
+  'A Forest Service fire lookout on Carey Dome in the Payette National Forest: an 85-foot Aermotor steel tower with a 7-foot-square cab put up in 1934, a Rocky Mountain style log cabin added in 1943, and a weather station. Listed in 1994 (Wikipedia and the Register nomination).',
+  'The tower and a one-room lodgepole-pine cabin with a covered porch and wood-shingle roof (nomination). Whether the lookout is still staffed or can be climbed is not checked.',
+  accn='National Forest land, about nine miles north of the Burgdorf Guard Station; the way in and the season were not checked. Ask the Payette National Forest before setting out.',
+  links=[NR('94000268','Carey Dome Fire Lookout'),W('Carey Dome Fire Lookout')],conf='mixed',brick='no',bcol='none'),
+N('bank-of-juliaetta-id','Bank of Juliaetta, Juliaetta','Juliaetta','id','civic','standing',46.57794,-116.70708,'site','view','drive','','1910–',
+  'A one-storey commercial building of red pressed brick laid in common bond, built in 1910 at the corner of 3rd and Main streets when the town\'s rural economy was growing. The nomination (1997) says it was a bank and then served as a restaurant.',
+  'Three bays on Main and four on 3rd, brick pilasters, a concrete belt course, and an angled corner entry that keeps its half-glazed door and tile floor; graffiti is etched into the brick pillar in the entry (nomination). A photograph on Wikimedia Commons shows it with a pizza restaurant\'s sign, but no page of the business was read.',
+  accn='301 Main Street at 3rd, in the village centre; street parking. Present use and hours not checked: view from the street.',
+  arch='James H. Nave; Bun Penland',archw='National Register record lists both under architects',
+  links=[NR('97001649','Bank of Juliaetta')],brick='yes',bcol='red'),
+N('custer-county-jail-challis','Custer County Jail, Challis','Challis','id','civic','standing',44.50488,-114.23119,'site','view','drive','','1922–',
+  'A small stone county jail of 1922 on Main Avenue. The 1980 nomination praises its stone work: three faces of coursed rock-faced rhyolite and a rubble rear wall, and says it is the only all-rhyolite building in Challis, where builders preferred the softer tuff.',
+  'Plain stone walls stepping down behind a concrete cap to hide a shallow lean-to roof, original barred side windows and heavy stone lintels (nomination). Present use not checked.',
+  accn='In the old town of Challis; park on the street and look from outside. Ownership and use not checked.',
+  links=[NR('80001309','Custer County Jail')],brick='no',bcol='none'),
+N('mackay-episcopal-church-id','Mackay Episcopal Church, Mackay','Mackay','id','worship','standing',43.91099,-113.61396,'site','view','drive','','1902–',
+  'A one-storey frame church of 1902 designed by the Boise architects John E. Tourtellotte and Company, at Park Avenue and College Street. Wikipedia describes a rectangular plan with a small gabled vestry at the rear, a square belfry and shiplap siding. The Methodist Episcopal church of 1901 is also listed.',
+  'A small shiplap church with a bell tower. Whether it is still a church and whether its interior survives is not checked.',
+  accn='Corner of Park Avenue and College Street; park on the street and look from outside. Services and ownership not checked.',
+  arch='John E. Tourtellotte & Company',archw='National Register record and Wikipedia',
+  links=[NR('82000336','Mackay Episcopal Church'),W('Mackay Episcopal Church')],brick='no',bcol='none'),
+N('rice-meetinghouse-mccall','Rice Meetinghouse, Payette Lake','McCall','id','worship','standing',44.92928,-116.06488,'exact','view','drive','','1928–',
+  'A one-room log meeting house on the east shore of Payette Lake, built in 1928 by volunteers for the Idaho Conference of Congregational Churches under the Finnish carpenter Gus Gustafson. About 60 by 35 feet, it is built of hand-hewn saddle-notched logs fitted with a vara tool so no chinking was needed (Wikipedia).',
+  'Squared, interlocked logs and hand-whittled pegs among evergreens; Wikipedia calls it one of the better crafted and preserved log buildings in southwest Idaho. Present use and interior not checked.',
+  accn='Pilgrim Cove, north-east of McCall. Whether the site is a camp or private land, and any open days, are not checked: ask before going.',
+  builder='Gus Gustafson',archw='Wikipedia and the National Register record name him as carpenter who supervised',
+  links=[NR('80001337','Rice Meetinghouse'),W('Rice Meetinghouse')],conf='mixed',brick='no',bcol='none'),
+]
+PIN_NOTES={
+'clayton-store-id':'The Register point. On the aerial it sits in the narrow valley beside the road and the river and no building could be picked out with certainty, so the pin marks the site.',
+'gold-point-mill-id':'The Register point; the mill is on a wooded hillside by Red River, checked on the aerial.',
+'blue-fox-theatre-grangeville':'The Register point on West Main Street, checked on the aerial.',
+'long-valley-finnish-church-id':'The Register point; the church is on a hilltop by Farm to Market Road.',
+'georgetown-relief-society-hall-id':'The Register point at 161 3rd North West Street; the aerial shows a yard with small buildings and the hall could not be told apart, so the pin marks the site.',
+'carey-dome-lookout-id':'The Register point; the tower on the dome, checked on the aerial.',
+'bank-of-juliaetta-id':'The Register point at 3rd and Main; the aerial shows the street corner but the building was not picked out, so the pin marks the site.',
+'custer-county-jail-challis':'The Register point on Main Avenue; on the aerial it is beside the school gym, so the pin marks the site.',
+'mackay-episcopal-church-id':'The Register point at Park Avenue and College; the aerial shows a yard at that corner, so the pin marks the site.',
+'rice-meetinghouse-mccall':'The Register point; the building is among trees on the lakeshore.',
+}
