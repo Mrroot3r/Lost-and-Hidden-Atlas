@@ -158,10 +158,10 @@ button.chip[aria-pressed="true"]:hover{border-color:var(--ink)}
 .ybar:hover .yfill,.ybar[aria-pressed=true] .yfill{background:var(--accent);opacity:1} .ybar[aria-pressed=true]{color:var(--accent);font-weight:700}
 .ybar .ynum,.ybar .ylab{display:block;white-space:nowrap;overflow:hidden}
 .ycap{margin:5px 0 0;font-size:11.5px;line-height:1.35;color:var(--mute)}
-#yrs-btn[aria-expanded=true]{font-weight:700}
+
 .archline{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.5} .archline .archbtn{padding:0;color:var(--accent)} .archline .more{white-space:nowrap} .archline .differs{color:var(--ink)} #stone input,#stone select{width:100%;margin:4px 0}
 .linkbtn{background:none;border:0;padding:0 0 0 6px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
-.fclear-top{justify-content:flex-end;margin-bottom:2px} .fclear-top:has(#f-clear-top[hidden]){display:none}
+
 .yrow{display:flex;align-items:center;gap:6px} .yrow input{flex:0 0 76px;width:76px;text-align:center} .yrow select{flex:1 1 auto;min-width:0} .yrow span{color:var(--mute);font-size:13px}
 /* under the search box: go to a spot on the map (goSync) */
 #goto{display:flex;flex-direction:column;gap:4px;margin-top:6px}
@@ -173,18 +173,34 @@ button.chip[aria-pressed="true"]:hover{border-color:var(--ink)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #filt-btn .mono{background:var(--accent-ink);color:var(--accent);border-radius:9px;padding:0 6px;font-size:11.5px;font-weight:700}
 #filt-btn .mono:empty{display:none}
-#filt-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-#filt-btn[aria-expanded="true"]{border-color:var(--accent)}
+#filt-btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}      /* always filled (the owner, November 28, 2026: "it doesn't pop, considering it's such a useful thing"); the count beside the word says a filter is on */
+#add-place{border-color:var(--accent);color:var(--accent);font-weight:600}
+#filt-btn[aria-expanded="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
 details.filters{border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 details.filters:not([open]){display:none}
 details.filters>summary{cursor:pointer;padding:7px 10px;font-family:var(--fc);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;list-style:none}
 details.filters>summary::-webkit-details-marker{display:none}
 details.filters>summary::after{content:"+";font-family:var(--fm)}
 details.filters[open]>summary::after{content:"\2212"}
-.fbody{padding:4px 10px 10px;display:flex;flex-direction:column;gap:9px}
+.fbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
 .fgrp{display:flex;flex-direction:column;gap:4px}
-.count{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:12.5px}
-.count select{width:auto;padding:3px 6px}
+.count{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12.5px}
+/* the Years button: the row's one big button, with the span of years on it */
+#yrs-btn{flex:1 1 auto;min-width:0;justify-content:flex-start;gap:8px;padding-block:7px;text-decoration:none}
+#yrs-btn svg{flex:none;color:var(--accent)} #yrs-btn .yt{font-weight:700} #yrs-btn .yr{font-weight:500;color:var(--mute);font-family:var(--fm);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yrs-btn .ych{margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);flex:none} #yrs-btn[aria-expanded=true] .ych{transform:rotate(45deg) translate(-2px,-2px)}
+#yrs-btn.on{border-color:var(--accent)} #yrs-btn.on .yr{color:var(--accent);font-weight:700}
+.count .cnt{flex:none;white-space:nowrap} .count .cnt:has(#count[hidden]){display:none} #count{font-weight:600;color:var(--ink)}
+/* the Filters panel, shorter (November 28, 2026) */
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sortwrap{display:flex;align-items:center;gap:6px;min-width:0} .sortwrap select{width:auto;min-width:0;padding:4px 6px}
+details.filters>.sortwrap{display:none}      /* until buildFilters() has moved it into the panel */
+.fgrp .chips{align-items:center} .fgrp .chips>.lbl{margin-right:2px}
+.fbody .chip{padding:4px 9px}
+.chip.newest{max-width:100%;min-width:0} .chip.newest .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.frow{display:flex;gap:6px} .frow>select{flex:1 1 0;min-width:0}
+.yrow>.lbl{flex:none}
+.fmore>summary{cursor:pointer;font-family:var(--fc);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:3px 0} .fmore[open]>summary{margin-bottom:6px} .fmore .frow{margin-top:8px}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-bottom:1px solid var(--line)}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;padding-block:9px}
@@ -695,3 +711,4 @@ button.tag.acc.a-open,button.tag.acc.a-public{background:color-mix(in srgb,var(-
 }
 @media (min-width:821px){ #histf{top:calc(72px + env(safe-area-inset-top,0px));bottom:auto;right:calc(10px + env(safe-area-inset-right,0px))} }      /* a wide screen has the layer bar at the top right: the control hangs under it, clear of the zoom buttons */
 @media (orientation:landscape) and (min-width:560px) and (max-height:540px){ #histf{top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px))} #histf:not([hidden])~#banner{bottom:66px} }
+@media (max-width:820px),(orientation:landscape) and (min-width:560px) and (max-height:540px){ .fbody .chip{padding:6px 9px} }      /* a thumb's height, but no wider than the words need */

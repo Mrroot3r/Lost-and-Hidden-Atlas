@@ -41,7 +41,9 @@ if [ -n "$SC" ] && git cat-file -e "$SC^{commit}" 2>/dev/null && git rev-parse -
     # and stopping for each one cost a session about four minutes a time (the sessions' notes, November 2026). The site this
     # workspace built does not show those places, which does not matter: the branch carries sources, GitHub builds the site,
     # and check.py below reads all of them together. Anything else that changed (the app, a tool) still stops.
-    if echo "$f" | grep -q -E '^source/tools/((data|pics|hours|bricks|legos|archs|stones)_[a-z0-9_]+\.py|checked_ok\.json)$' && { [ ! -e "$w" ] || { git cat-file -e "$SC:$f" 2>/dev/null && git show "$SC:$f" | cmp -s - "$w"; }; }; then
+    # The photo list (src/photos.json) is the same kind of file: the pictures job and research sessions add to it all day, and a
+    # session that changed only the app was stopped by it at almost every publish (the maintainer, November 28, 2026).
+    if echo "$f" | grep -q -E '^source/(tools/((data|pics|hours|bricks|legos|archs|stones)_[a-z0-9_]+\.py|checked_ok\.json)|src/photos\.json)$' && { [ ! -e "$w" ] || { git cat-file -e "$SC:$f" 2>/dev/null && git show "$SC:$f" | cmp -s - "$w"; }; }; then
       git show "$BASE:$f" > "$w"; CAUGHT=$((CAUGHT+1)); continue
     fi
     STALE="$STALE $f"
