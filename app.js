@@ -312,8 +312,9 @@ const BATCHES=D.batches||[];
 /* Short words for the filter buttons only (the owner, November 28, 2026: "some of those names could be simplified a little bit. Maybe even
    just for display ... a lot of the wording is too long, and we could definitely squeeze more buttons together side by side on the phone").
    CAT, ACC, STS and EFF stay the one list of each: the place page, the data and the research rules use their words, and a button's hint
-   (title) gives the full one. A key missing here falls back to the full word. */
-const CATS={amuse:'Amusement parks',hotel:'Hotels',canal:'Canals',rail:'Railroads',industry:'Mills & industry',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',fort:'Forts',water:'Water works',inst:'Estates & institutions',light:'Lighthouses',landmark:'Houses & bridges',curio:'Curiosities',lidar:'LiDAR finds'};
+   (title) gives the full one. A key missing here falls back to the full word. "Institutions" for estates, institutions and parks: of its
+   564 places about 210 are hospitals and asylums, 150 schools and 60 estates, so the owner took the word that fits most of them. */
+const CATS={amuse:'Amusement parks',hotel:'Hotels',canal:'Canals',rail:'Railroads',industry:'Industry',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',fort:'Forts',water:'Water works',inst:'Institutions',light:'Lighthouses',landmark:'Houses & bridges',curio:'Curiosities',lidar:'LiDAR finds'};
 const ACCS={public:'Public',open:'Visitors',view:'From street',ask:'Ask first',permit:'Permit',boat:'Water'};
 const STSS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker',gone:'Gone',water:'Underwater'};
 const EFFS={drive:'Drive-up',walk:'Short walk',hike:'Hike',boat:'Boat'};
