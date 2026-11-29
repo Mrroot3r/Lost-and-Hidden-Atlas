@@ -756,6 +756,16 @@ Every US state and Canadian province was set up this way in November 2026, so th
 
 The repository and site are public. Do not commit anything personal about the owner or about private landowners: no email addresses, no mailing addresses, no notes exported from someone's browser. The owner lookup deliberately shows owner names from public parcel files but not mailing addresses. `check.py` fails if it finds an email address in the repository.
 
+**What was shot on a walk, on the map: a viewer in place of dots and badges (November 28, 2026).** The first evening with the tidied track, the owner's log showed 17 photo dots in a grid and 11 video badges set out round one stay: "that big grid of dots is not working ... way too small ... especially once it starts getting cold, that's going to be impossible to do on the field ... I'm not sure what it's trying to convey." He was offered three ways and chose this one.
+
+- *At a stay* nothing shot there is set out on the map. The label under the stay's dot is one button, "here 1 h 25 · 17 photos · 11 videos", and it opens the viewer at the first of them.
+- *The viewer* is the photo card (`goMedia()`) with an arrow a thumb wide on each side of the picture, a swipe left or right, and "3 of 28": everything shot on the walk in the order it was shot. The map moves only to bring the spot into view; it no longer zooms in on every picture.
+- *Along the track* a loose photo keeps a dot where it was taken, now 28 px to tap, and it opens the viewer at that photo. He wanted to still "see photos along the tracks".
+- *Videos* have no numbered badges anywhere: he starts and stops filming often, and the badges buried the map. The orange stretch of track still shows where each was filmed; a video filmed during a stay is counted on the stay's label.
+- The log's card has "Photos and videos", the viewer from the first of the walk.
+
+Run `tools/track_test.js` after changing any of it.
+
 **Pictures make pins, the first half (November 28, 2026).** The owner, on the way to a tour: "I would want the pictures taken during a track to automatically place a pin ... Videos don't have to." His answers to four questions shaped it: the pin is a spot that asks only for a name and what is left, with more on request; several pictures of one place share a pin, with an easy way to split neighbours; a pin made that way reminds him to move it onto the building.
 
 - *Grouping* (`photoPins()`). When a finished log's photos are found, the loose ones (no note claimed them) are taken in order: one group while they stay within 25 m of the group's first picture, or within one stay of the tidied track; a new group after a "Next place" mark (`l.cuts`, the button beside "+ Note" while recording). A photo remembers its pin in `m.pp`, so looking again never regroups what was split or joined.

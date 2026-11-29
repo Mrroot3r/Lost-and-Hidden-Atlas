@@ -1969,7 +1969,14 @@ function mediaStrip(l,list){ const d=el('div',{class:'phs'}); list.forEach(m=>d.
 /* go to one photo or video on the map and open a card for it */
 function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,false); if(view==='log') renderLog(); }
   const tm=new Date(m.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit',second:'2-digit'}), box=el('div',{class:'ctx mpop'}); let pop=null;
-  const im=el('img',{alt:''}); box.append(im); thumb(m,640).then(d=>{ im.src=d; im.onload=()=>pop&&pop.update(); },()=>im.remove());
+  /* a viewer, not a card for one thing (the owner, November 28, 2026: dots are "way too small ... especially once it starts getting cold";
+     "arrows on top of the photos", and a swipe): everything shot on the walk in the order it was shot, with where each one was */
+  const all=(l.media||[]).slice().sort((a,b)=>a.t-b.t), ix=all.indexOf(m), to=d=>{ const n=all[ix+d]; if(n) goMedia(l,n); };
+  const im=el('img',{alt:'',draggable:'false'}), sw=el('div',{class:'mswipe'},im); box.append(sw); thumb(m,640).then(d=>{ im.src=d; im.onload=()=>pop&&pop.update(); },()=>im.remove());
+  if(all.length>1){ if(ix>0) sw.append(el('button',{class:'mnav prev',type:'button','aria-label':'The one before',onclick:()=>to(-1)},'\u2039')); if(ix<all.length-1) sw.append(el('button',{class:'mnav next',type:'button','aria-label':'The next one',onclick:()=>to(1)},'\u203a'));
+    let x0=null; sw.addEventListener('pointerdown',e=>{ if(e.target.closest('.mnav')) return; x0=e.clientX; }); const up=e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>=45) to(dx<0?1:-1); }; sw.addEventListener('pointerup',up); sw.addEventListener('pointercancel',()=>{ x0=null; });
+    box.append(el('span',{class:'mcount',text:(ix+1)+' of '+all.length})); }
+  try{ L.DomEvent.disableClickPropagation(box); }catch(e){}
   if(m.k==='v'){ const n=vids(l).indexOf(m)+1; box.append(el('b',{text:'Video '+n+' · '+hms(m.d)+' long'}),el('span',{class:'mx',text:m.n}),el('span',{class:'mx',text:'Starts '+hms(m.t-l.t0)+' into the log · '+tm}));
     const inside=l.notes.filter(x=>x.t>=m.t&&x.t<=m.t+m.d); if(inside.length) box.append(el('span',{class:'mx',text:'Notes in it: '+inside.map(x=>hms(x.t-m.t)+' '+x.x).join(' · ')})); }
   else { const c=clipAt(l,m.t); box.append(el('b',{text:'Photo · '+tm}),el('span',{class:'mx',text:m.n+' · '+hms(m.t-l.t0)+' into the log'+(c?' · video '+c.n+' at '+hms(c.at):'')})); }
@@ -1977,21 +1984,25 @@ function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,
   if(m.k==='i'&&l.notes.length){ const sl=el('select',{'aria-label':'Attach this photo to a note'},el('option',{value:''},'Not attached to a note')); l.notes.forEach((x,i)=>sl.append(el('option',{value:String(x.t)},(i+1)+'. '+x.x)));
     sl.value=l.notes.some(x=>x.t===m.nt)?String(m.nt):''; sl.addEventListener('change',()=>{ if(sl.value) m.nt=+sl.value; else delete m.nt; m.fx=1; saveNow(); map.closePopup(); if(shownLog===l.id) showLog(l,false); if(view==='log') renderLog(); });
     box.append(el('label',{class:'mx'},'Belongs to ',sl)); }
-  let at=mPos(l,m)||map.getCenter();
-  if(m.k==='v'){ const seg=ptsOf(l).filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]); if(seg.length>1){ at=seg.reduce((a,b)=>b[0]>a[0]?b:a);   /* the card hangs above the stretch's northern end, and the map leaves room for it, so the card never covers the stretch */
-      map.fitBounds(L.latLngBounds(seg),{paddingTopLeft:[24,Math.min(200,Math.round(map.getSize().y*0.55))],paddingBottomRight:[24,24],maxZoom:18,animate:false}); } else if(m.la!=null) map.setView(at,Math.max(map.getZoom(),17)); }
-  else if(m.la!=null) map.setView(at,Math.max(map.getZoom(),18));
-  pop=L.popup({maxWidth:250,autoPan:m.k!=='v',autoPanPaddingTopLeft:[10,10]}).setLatLng(at).setContent(box).openOn(map); }
+  let at=mPos(l,m)||map.getCenter(); const seen=()=>map.getBounds().pad(-0.12).contains(at);      /* flicking through must not throw the map about: it moves only to bring the spot into view */
+  if(m.k==='v'&&!stayAt(l,m.t)){ const seg=ptsOf(l).filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]); if(seg.length>1){ at=seg.reduce((a,b)=>b[0]>a[0]?b:a);   /* the card hangs above the stretch's northern end, and the map leaves room for it, so the card never covers the stretch */
+      map.fitBounds(L.latLngBounds(seg),{paddingTopLeft:[24,Math.min(200,Math.round(map.getSize().y*0.55))],paddingBottomRight:[24,24],maxZoom:18,animate:false}); } else if(m.la!=null&&!seen()) map.setView(at,Math.max(map.getZoom(),17)); }
+  else if(mPos(l,m)&&(!seen()||map.getZoom()<15)) map.setView(at,Math.max(map.getZoom(),17),{animate:false});
+  pop=L.popup({maxWidth:270,autoPan:m.k!=='v'||!!stayAt(l,m.t),autoPanPaddingTopLeft:[10,10]}).setLatLng(at).setContent(box).openOn(map); }
 function hideLog(){ shownLayers.forEach(x=>map&&map.removeLayer(x)); shownLayers=[]; shownLog=null; }
-function showLog(l,fit){ hideLog(); if(!map) return; shownLog=l.id; const ll2=ptsOf(l).map(p=>[p[0],p[1]]), inStay=new Map(), nth=m=>{ const x=stayAt(l,m.t); if(!x) return -1; const k=(m.k==='v'?'v':'i')+x.t0, i=inStay.get(k)||0; inStay.set(k,i+1); return i; };
+function showLog(l,fit){ hideLog(); if(!map) return; shownLog=l.id; const ll2=ptsOf(l).map(p=>[p[0],p[1]]);
   if(ll2.length>1) shownLayers.push(L.polyline(ll2,{color:'#ffffff',weight:6,opacity:0.8,interactive:false}).addTo(map),L.polyline(ll2,{color:pref('trk'),weight:3.5,opacity:0.95,interactive:false}).addTo(map));
-  /* a stay: one dot, with how long. What was filmed or photographed during it is set out round the dot, not piled on it. */
-  staysOf(l).forEach(x=>{ const mins=Math.round((x.t1-x.t0)/60); shownLayers.push(L.circleMarker([x.la,x.lo],{radius:8,color:pref('trk'),weight:3.5,fillColor:'#ffffff',fillOpacity:1,interactive:false}).addTo(map));
-    if(mins>=5) shownLayers.push(L.marker([x.la,x.lo],{interactive:false,keyboard:false,zIndexOffset:-300,icon:L.divIcon({className:'staylab',html:'<span>here '+fmtMin(mins)+'</span>',iconSize:[0,0],iconAnchor:[0,0]})}).addTo(map)); });
-  vids(l).forEach((m,i)=>{ const seg=ptsOf(l).filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]), a=trackPos(l,Math.max(m.t,l.t0)), b=trackPos(l,Math.min(m.t+m.d,l.t1||m.t+m.d)); if(a) seg.unshift(a); if(b) seg.push(b);
+  /* a stay: one dot, and under it one label a thumb can hit: how long, and how much was shot there. It opens the viewer at the first of
+     them. Nothing shot during a stay is set out on the map: a grid of dots and badges round the building said nothing and could not be tapped. */
+  staysOf(l).forEach(x=>{ const mins=Math.round((x.t1-x.t0)/60), here=(l.media||[]).filter(m=>stayAt(l,m.t)===x).sort((a,b)=>a.t-b.t), np=here.filter(m=>m.k==='i').length, nv=here.length-np;
+    shownLayers.push(L.circleMarker([x.la,x.lo],{radius:8,color:pref('trk'),weight:3.5,fillColor:'#ffffff',fillOpacity:1,interactive:false}).addTo(map));
+    if(mins<5&&!here.length) return; const txt=['here '+fmtMin(mins),np?np+' photo'+(np===1?'':'s'):'',nv?nv+' video'+(nv===1?'':'s'):''].filter(Boolean).join(' \u00b7 ');
+    const k=L.marker([x.la,x.lo],{interactive:!!here.length,keyboard:false,zIndexOffset:here.length?300:-300,icon:L.divIcon({className:'staylab'+(here.length?' tap':''),html:'<span>'+txt+'</span>',iconSize:[0,0],iconAnchor:[0,0]})}); if(here.length) k.on('click',()=>goMedia(l,here[0])); shownLayers.push(k.addTo(map)); });
+  vids(l).forEach((m,i)=>{ const x0=stayAt(l,m.t); if(x0&&x0===stayAt(l,m.t+m.d)) return;      /* filmed during a stay: it is counted on the stay's label */
+    const seg=ptsOf(l).filter(p=>p[2]>=m.t&&p[2]<=m.t+m.d).map(p=>[p[0],p[1]]), a=trackPos(l,Math.max(m.t,l.t0)), b=trackPos(l,Math.min(m.t+m.d,l.t1||m.t+m.d)); if(a) seg.unshift(a); if(b) seg.push(b);
     if(seg.length>1) shownLayers.push(L.polyline(seg,{color:'#f5a524',weight:13,opacity:0.75,interactive:false}).addTo(map).bringToBack());   /* the stretch walked while filming */
-    const at=mPos(l,m); if(at){ const q=nth(m), k=L.marker(at,{keyboard:false,zIndexOffset:-100,icon:L.divIcon({className:'vidpin',html:'\u25B6 '+(i+1),iconSize:[34,20],iconAnchor:q<0?[17,30]:[17-((q%4)-1.5)*38,34+Math.floor(q/4)*24]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); } });
-  loosePhotos(l).forEach(m=>{ const at=mPos(l,m); if(!at) return; const q=nth(m), k=L.marker(at,{keyboard:false,zIndexOffset:-200,icon:L.divIcon({className:'phpin',html:'',iconSize:[14,14],iconAnchor:q<0?[7,7]:[7-((q%6)-2.5)*17,-(38+Math.floor(q/6)*17)]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); });
+    /* no numbered badge: he starts and stops filming often, and the badges buried the map. The video is in the viewer and in the log's list. */ });
+  loosePhotos(l).forEach(m=>{ if(stayAt(l,m.t)||m.la==null) return; const k=L.marker([m.la,m.lo],{keyboard:false,zIndexOffset:-200,icon:L.divIcon({className:'phpin',html:'',iconSize:[28,28],iconAnchor:[14,14]})}); k.on('click',()=>goMedia(l,m)); shownLayers.push(k.addTo(map)); });      /* out on the track a photo keeps its dot where it was taken, a thumb wide */
   l.notes.forEach(n=>{ if(n.la!=null){ shownLayers.push(noteMark(n,l).addTo(map)); ll2.push([n.la,n.lo]); } });
   if(fit&&ll2.length) map.fitBounds(L.latLngBounds(ll2).pad(0.25),{maxZoom:18}); }
 function syncRec(){ const bar=$('#recbar'); if(!bar) return; clearInterval(recTick);
@@ -2206,7 +2217,7 @@ function renderLog(){
     const del=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false; del.addEventListener('click',()=>{ if(!armed){ armed=true; del.textContent='Really delete?'; setTimeout(()=>{ armed=false; del.textContent='Delete'; },4000); return; } if(shownLog===l.id) hideLog(); U.logs=U.logs.filter(x=>x!==l); saveNow(); if(NATIVE) AT.call('remove',{logId:l.id}).catch(()=>{}); renderLog(); });
     const site=l.site&&byId(l.site);
     const box=el('div',{class:'sec pad logitem'},title,el('p',{class:'sub2',text:new Date(l.t0*1000).toLocaleString([],{hour12:H12(),dateStyle:'medium',timeStyle:'short'})+' · '+logSummary(l)}),
-      el('div',{class:'row',style:'margin-top:6px'},map?el('button',{class:'btn sm'+(shown?' on':''),type:'button',onclick:()=>{ if(shown) hideLog(); else showLog(l,true); renderLog(); }},shown?'Hide on map':'Show on map'):null,sw,gx,cp,es,ek,ren,del),
+      el('div',{class:'row',style:'margin-top:6px'},map?el('button',{class:'btn sm'+(shown?' on':''),type:'button',onclick:()=>{ if(shown) hideLog(); else showLog(l,true); renderLog(); }},shown?'Hide on map':'Show on map'):null,map&&(l.media||[]).length?el('button',{class:'btn sm',type:'button',onclick:()=>{ goMedia(l,(l.media||[]).slice().sort((a,b)=>a.t-b.t)[0]); }},'Photos and videos'):null,sw,gx,cp,es,ek,ren,del),
       site?el('p',{style:'margin-top:6px'},el('button',{class:'btn sm',type:'button',onclick:()=>select(site,true)},'Open '+site.name)):null);
     if(l.notes.length){ const ul=el('ul',{class:'lognotes'}); l.notes.forEach((n,i)=>{ const k=l.id+':'+i, li=el('li',{role:'button',tabindex:'0','data-k':k,class:(goNote.at===k?'on':'')+(n.la==null?' nopin':'')},el('span',{class:'num',text:String(i+1)}),el('span',{class:'mono',text:hms(n.t-l.t0)}),el('span',{class:'nx',text:n.x})); const cl=clipAt(l,n.t), ph=photosOf(l,n); if(cl) li.append(el('span',{class:'clip',title:'Position in video '+cl.n,text:'\u25B6'+cl.n+' '+hms(cl.at)})); if(ph.length) li.append(mediaStrip(l,ph)); const go=()=>goNote(l,n,li); li.addEventListener('click',go); li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); ul.append(li); });
       box.append(el('details',{open:shown},el('summary',{text:l.notes.length+(l.notes.length===1?' note':' notes')}),ul)); }
