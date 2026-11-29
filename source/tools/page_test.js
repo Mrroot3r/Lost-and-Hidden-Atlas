@@ -1,12 +1,14 @@
 // The place page, trimmed and put in a new order (the owner, November 28, 2026: "there is so much clutter in there ... it needs to get
 // reordered"; "we need to really focus on keeping the verticality in check, especially on the phone"). What a visitor wants comes first:
 // the name, one line under it with the drive time, the photo, the story (cut short, with "more"), the badges with access among them, the
-// hours where a place keeps them, and Directions beside Open pin. The rest is folded and at the bottom: My notes, the getting-there details,
-// Whose land is it?, the outside maps and links, the offline button, the sources. Rare actions (Move the pin, Copy coordinates, Change
+// hours where a place keeps them, and Directions beside the pin button. The rest is one block of small buttons under that (pageTabs): a tap
+// opens that one thing below the buttons and shuts the one that was open (the owner, the same evening: "could it be like a list of buttons
+// that open a thing below them? Like tabs, instead of all showing at the same time ... ideally, it would be like one screen total"). They
+// are: + I was here, Getting there, My notes, Building says, Legos, Maps & links, Whose land?, Offline, Sources, Problem?. Rare actions (Move the pin, Copy coordinates, Change
 // start place, Edit and Delete for a place of your own) are under a "..." button beside the heart. The old map's strength slider is not on
-// the page: it floats just above the layer bar while the old map is on, with an on/off switch, and goes away after ten seconds unused.
+// the page: it floats just above the layer bar while the old map is on, with an on/off switch, and goes away after six seconds unused.
 //   node tools/page_test.js http://localhost:8766/index.html      (serve the built site first, as for smoke.js)
-// Run it after changing renderDetail(), a fold on the place page (pageFold(), U.ui.folds), the "..." menu (pageMenu), the story's "more"
+// Run it after changing renderDetail(), the block of buttons (pageTabs(), U.ui.tab), the "..." menu (pageMenu), the story's "more"
 // (storyBox), the Close by list, or the floating old-map control (histFloat).
 const { chromium } = require('playwright');
 (async()=>{
@@ -25,10 +27,11 @@ const { chromium } = require('playwright');
   // ---- the order, on a phone
   await go(p,EDU);
   const tops=sel=>p.evaluate(sel=>sel.map(q=>{ const n=document.querySelector('#v-detail '+q); if(!n) return null; const v=document.querySelector('#v-detail'); return Math.round(n.getBoundingClientRect().top-v.getBoundingClientRect().top+v.scrollTop); }),sel);
-  const ORDER=['.dhead','.sub2','#d-story','.dmeta','#d-hours','#d-go','#d-near','#visits','#stone','#lego','#prob','#d-notes','#d-there','#d-land','#d-links','#d-off','#d-src'];
+  const ORDER=['.dhead','.sub2','#d-story','.dmeta','#d-hours','#d-go','#d-tabs','#d-panels','#d-near'];
+  const PANELS=['#d-there','#d-notes','#stone','#lego','#d-links','#d-land','#d-off','#d-src','#prob'];
   { const t=await tops(ORDER), miss=ORDER.filter((q,i)=>t[i]===null), sorted=t.every((x,i)=>i===0||x===null||t[i-1]===null||x>=t[i-1]);
     ok('every part of the page is there',miss.length===0,miss.join(' ')||'all '+ORDER.length);
-    ok('in the new order: name, line, story, badges, hours, directions, close by, reports, then the folds, offline, sources',miss.length===0&&sorted,ORDER.map((q,i)=>q+' '+t[i]).join(', ')); }
+    ok('in the new order: name, line, story, badges, hours, directions, the block of buttons, then close by',miss.length===0&&sorted,ORDER.map((q,i)=>q+' '+t[i]).join(', ')); }
   ok('the story starts on the first screen, right under the line below the name',await p.evaluate(()=>{ const s=document.querySelector('#d-story'), v=document.querySelector('#v-detail'); if(!s) return false; const prev=s.previousElementSibling; return s.getBoundingClientRect().top<innerHeight&&!!prev&&!/sec/.test(prev.className)&&!s.querySelector('h3'); }));
   { const g=await p.evaluate(()=>{ const r=document.querySelector('#d-go'); if(!r) return null; const a=[...r.querySelectorAll('a')].map(x=>({t:x.textContent,r:x.getBoundingClientRect()})), w=r.getBoundingClientRect().width; return {n:a.length,t:a.map(x=>x.t).join(' | '),same:a.length===2&&Math.abs(a[0].r.top-a[1].r.top)<2,wide:a.every(x=>x.r.width>=w*0.4),h:Math.round(Math.max(...a.map(x=>x.r.height)))}; });
     ok('Directions and Open pin are side by side, half the row each',!!g&&g.n===2&&g.same&&g.wide&&/^Directions/.test(g.t)&&/Pin: hours|Parking/.test(g.t)&&g.h<=44,JSON.stringify(g)); }
@@ -37,16 +40,22 @@ const { chromium } = require('playwright');
       return {change:!!v.querySelector('#dt-change'),times:v.querySelectorAll('.times .time').length,hist:!!v.querySelector('#d-hist'),histop:!!v.querySelector('#d-hist-op'),leaf:btn('Leaf-off aerial'),lidar:btn('LiDAR'),swipe:[...v.querySelectorAll('button')].some(x=>/^Swipe aerial/.test(x.textContent)),log:btn('Start a field log here'),
         pick:/Pick one to follow it/.test(txt),been:/Been there\? Say what you found/.test(txt),dl:/Downloads the leaf-off aerial/.test(txt),scout:/Scout it from your desk/i.test(txt),take:/Take it offline/i.test(txt),what:[...v.querySelectorAll('h3')].some(h=>h.textContent==='What was here'),gt:[...v.querySelectorAll('h3')].some(h=>h.textContent==='Getting there')}; });
     ok('gone from the page: the start-place button, the layer buttons, the old-map tick box and slider, "Start a field log here", three paragraphs and four headings',Object.values(gone).every(x=>!x),JSON.stringify(gone)); }
-  { const h=await p.evaluate(()=>document.querySelector('#v-detail').scrollHeight);
-    ok('with the folds shut the whole page is under two screens on a phone (it was close to four)',h<=2*844,h+' px'); }
+  { const h=await p.evaluate(()=>{ const ph=document.querySelector('#v-detail .dphoto'); return document.querySelector('#v-detail').scrollHeight-(ph&&!ph.hidden?Math.round(ph.getBoundingClientRect().height)+10:0); });
+    ok('with nothing opened the whole page, without its photo, is about one screen on a phone (it was close to four)',h<=900,h+' px'); }
+  { const t=await p.evaluate(P=>{ const r=document.querySelector('#d-tabs'), bs=[...r.querySelectorAll('button')]; return {labels:bs.map(b=>b.textContent.trim()).join(' | '),h:Math.round(r.getBoundingClientRect().height),rows:new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top))).size,small:Math.min(...bs.map(b=>Math.round(b.getBoundingClientRect().height))),sel:bs.filter(b=>b.getAttribute('aria-expanded')==='true').length,
+      shown:P.filter(q=>{ const n=document.querySelector('#v-detail '+q); return n&&n.offsetParent!==null; }).join(),there:P.filter(q=>document.querySelector('#v-detail '+q)).length,sum:[...document.querySelectorAll('#d-panels summary')].filter(x=>x.offsetParent!==null).length}; },PANELS);
+    ok('under Directions the rest is one block of buttons: ten of them',t.labels==='+ I was here | Getting there | My notes | Building says | Legos | Maps & links | Whose land? | Offline | Sources (2) | Problem?',t.labels);
+    ok('three rows at most on a phone, each button tall enough for a thumb',t.rows<=3&&t.h<=130&&t.small>=32,JSON.stringify([t.rows,t.h,t.small]));
+    ok('nothing is open at first, and every panel is in the page waiting',t.sel===0&&t.shown===''&&t.there===PANELS.length&&t.sum===0,JSON.stringify(t)); }
 
   // ---- badges: access is one of them; the pin's accuracy only when it is approximate
   { const a=await p.evaluate(()=>{ const m=document.querySelector('#v-detail .dmeta'), acc=m.querySelector('.tag.acc'); return {acc:acc?acc.textContent:null,prec:!!m.querySelector('[class*=" p-"]'),btn:acc?acc.tagName:''}; });
     ok('access is a badge beside the kind and the status',/Open to visitors/.test(a.acc||''),JSON.stringify(a));
     ok('a pin on the spot has no accuracy badge',!a.prec);
     await p.click('#v-detail .dmeta .tag.acc'); await p.waitForTimeout(500);
-    ok('tapping the access badge opens the getting-there details and brings them into view',await p.evaluate(()=>{ const d=document.querySelector('#d-there'); const r=d.getBoundingClientRect(), v=document.querySelector('#v-detail').getBoundingClientRect(); return d.open&&r.top>=v.top-2&&r.top<v.bottom-40&&/Short walk/.test(d.textContent)&&/89 Washington Avenue/.test(d.textContent)&&!!d.querySelector('.mono'); }));
-    await p.evaluate(()=>{ document.querySelector('#d-there summary').click(); }); await p.waitForTimeout(200);
+    ok('tapping the access badge opens Getting there and brings it into view',await p.evaluate(()=>{ const d=document.querySelector('#d-there'); const r=d.getBoundingClientRect(), v=document.querySelector('#v-detail').getBoundingClientRect(); return d.offsetParent!==null&&document.querySelector('#t-there').getAttribute('aria-expanded')==='true'&&r.top>=v.top-2&&r.top<v.bottom-40&&/Short walk/.test(d.textContent)&&/89 Washington Avenue/.test(d.textContent)&&!!d.querySelector('.mono'); }));
+    await p.click('#t-there'); await p.waitForTimeout(200);
+    ok('a tap on the open button shuts it again',await p.evaluate(()=>document.querySelector('#d-there').offsetParent===null&&document.querySelector('#t-there').getAttribute('aria-expanded')==='false'));
     await go(p,AREA);
     ok('an approximate pin says so with a badge',await p.evaluate(()=>{ const t=document.querySelector('#v-detail .dmeta .p-area'); return !!t&&/approximate/i.test(t.textContent); })); }
 
@@ -60,25 +69,40 @@ const { chromium } = require('playwright');
   await go(p,SHORT);
   ok('a short story is shown whole, with no button',await p.evaluate(()=>{ const body=document.querySelector('#d-story .stbody'), m=document.querySelector('#d-story-more'); return !!body&&body.scrollHeight<=body.clientHeight+2&&(!m||m.hidden); }));
 
-  // ---- the folds: shut on a phone, and a fold you opened stays open on the next place and after a reload
+  // ---- the block of buttons: one thing open at a time; the one you opened is open on the next place and after a reload
   await go(p,EDU);
-  const folds=()=>p.evaluate(()=>['#d-notes','#d-there','#d-land','#d-links'].map(q=>{ const d=document.querySelector(q); return d&&d.tagName==='DETAILS'?(d.open?1:0):-1; }).join(''));
-  ok('on a phone My notes, the getting-there details, Whose land is it? and the outside links are folded shut',(await folds())==='0000',await folds());
-  ok('no stray words on the page',await p.evaluate(()=>!/null|undefined/.test(document.querySelector('#visits').textContent)&&!/\bnull\b|\bundefined\b/.test(document.querySelector('#v-detail').textContent)));
-  ok('the folds say what is in them',await p.evaluate(()=>{ const t=q=>document.querySelector(q+' summary').textContent; return /^My notes/.test(t('#d-notes'))&&/Getting there/.test(t('#d-there'))&&/Whose land is it\?/.test(t('#d-land'))&&/Other maps and links/.test(t('#d-links')); }));
-  await p.evaluate(()=>{ document.querySelector('#d-links summary').click(); }); await p.waitForTimeout(250);
-  ok('the outside links fold holds the outside maps, the pin note and the old map\'s picture',await p.evaluate(()=>{ const d=document.querySelector('#d-links'); return d.open&&d.querySelectorAll('.scout a').length>=4&&!!d.querySelector('.pn')&&/within about/.test(d.textContent); }));
-  await go(p,LONG); ok('a fold opened on one place is open on the next',(await folds())==='0001',await folds());
+  const openNow=()=>p.evaluate(P=>P.filter(q=>{ const n=document.querySelector('#v-detail '+q); return n&&n.offsetParent!==null; }).join()+' / '+[...document.querySelectorAll('#d-tabs button')].filter(b=>b.getAttribute('aria-expanded')==='true').map(b=>b.id).join(),PANELS);
+  ok('no stray words on the page',await p.evaluate(()=>!/null|undefined/.test(document.querySelector('#d-tabs').textContent)&&!/\bnull\b|\bundefined\b/.test(document.querySelector('#v-detail').textContent)));
+  await p.click('#t-links'); await p.waitForTimeout(250);
+  ok('Maps & links opens under the buttons: the outside maps, the pin note and the old map\'s picture',(await openNow())==='#d-links / t-links'&&await p.evaluate(()=>{ const d=document.querySelector('#d-links'), row=document.querySelector('#d-tabs').getBoundingClientRect(); return d.getBoundingClientRect().top>=row.bottom-1&&d.querySelectorAll('.scout a').length>=4&&!!d.querySelector('.pn')&&/within about/.test(d.textContent); }),await openNow());
+  await p.click('#t-land'); await p.waitForTimeout(250);
+  ok('opening another shuts the first: Whose land? with its owner lookup',(await openNow())==='#d-land / t-land'&&await p.evaluate(()=>[...document.querySelectorAll('#d-land button')].some(x=>x.textContent==='Look up the owner at the pin')),await openNow());
+  await p.click('#t-links'); await p.waitForTimeout(200);
+  await go(p,LONG); ok('the one you opened is open on the next place',(await openNow())==='#d-links / t-links',await openNow());
   await p.reload(); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(700); await go(p,EDU);
-  ok('and after the page is loaded again',(await folds())==='0001',await folds());
-  await p.evaluate(()=>{ document.querySelector('#d-links summary').click(); }); await p.waitForTimeout(200);
-  await p.evaluate(()=>{ document.querySelector('#d-notes summary').click(); }); await p.waitForTimeout(200);
+  ok('and after the page is loaded again',(await openNow())==='#d-links / t-links',await openNow());
+  await p.click('#t-links'); await p.waitForTimeout(200); await go(p,LONG);
+  ok('shut it and the next place has nothing open',(await openNow())===' / ',await openNow());
+  await go(p,EDU); await p.click('#t-notes'); await p.waitForTimeout(200);
+  ok('My notes has the progress box and the note, and no field-log button',(await openNow())==='#d-notes / t-notes'&&await p.evaluate(()=>{ const d=document.querySelector('#d-notes'); return !!d.querySelector('#my-status')&&!!d.querySelector('#my-notes')&&![...d.querySelectorAll('button')].some(x=>/field log/i.test(x.textContent)); }));
   await p.fill('#my-notes','Ask at the desk about the rotunda.'); await p.waitForTimeout(500);
-  await p.evaluate(()=>{ document.querySelector('#d-notes summary').click(); }); await p.waitForTimeout(200); await go(p,LONG); await go(p,EDU);
-  ok('a place you wrote a note about shows its notes open, whatever the fold was left at',await p.evaluate(()=>document.querySelector('#d-notes').open&&document.querySelector('#my-notes').value.indexOf('rotunda')>0));
-  ok('My notes has the progress box and the note, and no field-log button',await p.evaluate(()=>{ const d=document.querySelector('#d-notes'); return !!d.querySelector('#my-status')&&!!d.querySelector('#my-notes')&&![...d.querySelectorAll('button')].some(x=>/field log/i.test(x.textContent)); }));
-  ok('Whose land is it? keeps the owner lookup',await p.evaluate(()=>{ const d=document.querySelector('#d-land'); return [...d.querySelectorAll('button')].some(x=>x.textContent==='Look up the owner at the pin'); }));
-  ok('the offline button is at the bottom with no paragraph over it',await p.evaluate(()=>{ const d=document.querySelector('#d-off'); const b=d&&d.querySelector('button'); return !!b&&/^Save for offline/.test(b.textContent)&&!d.querySelector('h3')&&d.getBoundingClientRect().height<=70; }),await p.evaluate(()=>Math.round((document.querySelector('#d-off')||document.body).getBoundingClientRect().height)));
+  await p.click('#t-notes'); await p.waitForTimeout(200); await go(p,LONG); await go(p,EDU);
+  ok('a place you wrote a note about opens with its notes showing, and the button is marked',(await openNow())==='#d-notes / t-notes'&&await p.evaluate(()=>document.querySelector('#my-notes').value.indexOf('rotunda')>0&&document.querySelector('#t-notes').classList.contains('has')),await openNow());
+  await p.click('#t-notes'); await p.waitForTimeout(150); await p.click('#d-fav'); await p.waitForTimeout(400);
+  ok('shut on this place it stays shut when the page is drawn again (the heart was tapped)',(await openNow())===' / ',await openNow());
+  await p.click('#d-fav'); await p.waitForTimeout(300);
+  await p.click('#t-lego'); await p.waitForTimeout(200);
+  ok('Legos opens the form itself, with no second row to tap',(await openNow())==='#lego / t-lego'&&await p.evaluate(()=>{ const d=document.querySelector('#lego'); return d.querySelectorAll('input[name=lego-k]').length===3&&[...d.querySelectorAll('input[name=lego-k]')].every(i=>i.offsetParent!==null)&&d.querySelector('summary').offsetParent===null; }),await openNow());
+  await p.click('#t-off'); await p.waitForTimeout(200);
+  ok('Offline holds the save button and no paragraph',(await openNow())==='#d-off / t-off'&&await p.evaluate(()=>{ const d=document.querySelector('#d-off'), b=d.querySelector('button'); return !!b&&/^Save for offline/.test(b.textContent)&&!d.querySelector('h3')&&d.getBoundingClientRect().height<=70; }),await openNow());
+  await p.click('#t-src'); await p.waitForTimeout(200);
+  ok('Sources holds the links the write-up came from',(await openNow())==='#d-src / t-src'&&await p.evaluate(()=>document.querySelectorAll('#d-src a').length===2));
+  await p.click('#t-src'); await p.waitForTimeout(150);
+  await p.click('#visit-add'); await p.waitForTimeout(300);
+  ok('"+ I was here" is one of the buttons and opens the report form straight away',await p.evaluate(()=>{ const f=document.querySelector('#visit-form'), row=document.querySelector('#d-tabs'); return !!f&&f.offsetParent!==null&&f.getBoundingClientRect().top>=row.getBoundingClientRect().bottom-1; }));
+  await p.click('.visit-v[data-v="found"]'); await p.fill('#visit-x','Made-up report for the test.'); await p.click('#visit-save'); await p.waitForTimeout(1300);
+  ok('a saved report stays in view, and the button now counts the reports',await p.evaluate(()=>{ const it=document.querySelector('#visits .visit-item'), b=document.querySelector('#t-visits'); return !!it&&it.offsetParent!==null&&!!b&&/^Visits \(1\)$/.test(b.textContent.trim())&&b.getAttribute('aria-expanded')==='true'&&!!document.querySelector('#visits #visit-add'); }),await p.evaluate(()=>document.querySelector('#d-tabs').textContent.slice(0,40)));
+  await p.evaluate(()=>{ window.confirm=()=>true; document.querySelector('#visits .visit-del').click(); }); await p.waitForTimeout(300);
 
   // ---- close by: three, and the rest behind a button
   { const n=await p.evaluate(()=>{ const d=document.querySelector('#d-near'); const li=[...d.querySelectorAll('li')], m=d.querySelector('#d-near-more'); return {all:li.length,seen:li.filter(x=>x.offsetParent!==null).length,more:m?m.textContent:null}; });
@@ -118,11 +142,11 @@ const { chromium } = require('playwright');
     ok('the switch takes the old map off and stays where it is',await p.evaluate(()=>{ const f=document.querySelector('#histf'); return !document.querySelector('.leaflet-hist-pane img')&&!f.hidden&&f.querySelector('#histf-on').getAttribute('aria-pressed')==='false'&&document.querySelector('#lb-hist').getAttribute('aria-pressed')==='false'; }));
     await p.click('#histf-on'); await p.waitForFunction(()=>!!document.querySelector('.leaflet-hist-pane img'),null,{timeout:8000}).catch(()=>{});
     ok('and puts it back',await p.evaluate(()=>!!document.querySelector('.leaflet-hist-pane img')&&document.querySelector('#lb-hist').getAttribute('aria-pressed')==='true'));
-    await p.waitForTimeout(6000); await p.evaluate(()=>{ const s=document.querySelector('#histf-op'); s.value='0.5'; s.dispatchEvent(new Event('input',{bubbles:true})); });
-    await p.waitForTimeout(6000);
-    ok('using it keeps it up: six seconds after a touch it is still there',await p.evaluate(()=>!document.querySelector('#histf').hidden));
-    await p.waitForTimeout(5000);
-    ok('ten seconds after the last touch it is gone; the old map stays on',await p.evaluate(()=>document.querySelector('#histf').hidden&&!!document.querySelector('.leaflet-hist-pane img')));
+    await p.waitForTimeout(4000); await p.evaluate(()=>{ const s=document.querySelector('#histf-op'); s.value='0.5'; s.dispatchEvent(new Event('input',{bubbles:true})); });
+    await p.waitForTimeout(4000);
+    ok('using it keeps it up: four seconds after a touch it is still there',await p.evaluate(()=>!document.querySelector('#histf').hidden));
+    await p.waitForTimeout(3000);
+    ok('six seconds after the last touch it is gone; the old map stays on',await p.evaluate(()=>document.querySelector('#histf').hidden&&!!document.querySelector('.leaflet-hist-pane img')));
     await p.evaluate(()=>{ document.querySelector('#lb-hist').click(); }); await p.waitForTimeout(300); }
 
   // ---- a first visit: no start place, so no drive time, and the menu offers to set one
@@ -143,11 +167,11 @@ const { chromium } = require('playwright');
     await M.c.close(); }
   await c.close();
 
-  // ---- a wide screen: the same order, the folds open
+  // ---- a wide screen: the same order and the same block of buttons
   { const W=await open({width:1280,height:800},HOME); await go(W.p,EDU);
     const t=await W.p.evaluate(sel=>sel.map(q=>{ const n=document.querySelector('#v-detail '+q); return n?Math.round(n.getBoundingClientRect().top+document.querySelector('#v-detail').scrollTop):null; }),ORDER);
     ok('a wide screen has the same order',t.every((x,i)=>x!==null&&(i===0||x>=t[i-1])),t.join(','));
-    ok('and its folds start open',await W.p.evaluate(()=>['#d-notes','#d-there','#d-land','#d-links'].every(q=>document.querySelector(q).open)));
+    ok('and the same buttons, with nothing open at first',await W.p.evaluate(()=>document.querySelectorAll('#d-tabs button').length===10&&![...document.querySelectorAll('#d-tabs button')].some(b=>b.getAttribute('aria-expanded')==='true')));
     await W.p.evaluate(()=>{ document.querySelector('#lb-hist').click(); }); await W.p.waitForFunction(()=>!!document.querySelector('.leaflet-hist-pane img'),null,{timeout:8000}).catch(()=>{}); await W.p.waitForTimeout(300);
     ok('the floating old-map control shows there too, inside the map',await W.p.evaluate(()=>{ const f=document.querySelector('#histf'); if(!f||f.hidden) return false; const r=f.getBoundingClientRect(), st=document.querySelector('#stage').getBoundingClientRect(), bar=document.querySelector('#lbar').getBoundingClientRect(); return r.left>=st.left&&r.right<=st.right&&r.top>=st.top&&r.bottom<=st.bottom&&(r.top>=bar.bottom||r.bottom<=bar.top||r.right<=bar.left||r.left>=bar.right); }));
     ok('and covers neither the zoom buttons nor the scale',await W.p.evaluate(()=>{ const r=document.querySelector('#histf').getBoundingClientRect(); return ['.leaflet-control-zoom','.leaflet-control-scale','#mapback'].every(q=>{ const n=document.querySelector(q); if(!n||n.offsetParent===null) return true; const z=n.getBoundingClientRect(); return r.top>=z.bottom||r.bottom<=z.top||r.right<=z.left||r.left>=z.right; }); }));

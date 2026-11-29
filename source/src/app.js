@@ -2482,9 +2482,9 @@ function drawSel(){
 }
 /* The old map's strength, floating just above the layer bar (the owner, November 28, 2026: "maybe we could have that slider show up ... right
    above the little grab bar ... an option to change the opacity and maybe even an option to toggle it on and off that disappears after like
-   10 seconds of not using it"). It comes up when a place's old sheet is laid over the map and goes ten seconds after the last touch; its
+   10 seconds of not using it"). It comes up when a place's old sheet is laid over the map and goes six seconds after the last touch; its
    switch takes the sheet off and puts it back without the control going away. Map options keeps a Strength slider for good. */
-const HISTF_MS=10000; let histfT=null;
+const HISTF_MS=6000; let histfT=null;      /* ten seconds at first; the owner, the same evening: "I think it could be lowered to 6" */
 function histFloat(show){ const f=$('#histf'); if(!f) return; clearTimeout(histfT);
   if(!show||!sel||!sel.tm){ f.hidden=true; return; }
   f.querySelector('.hl').textContent=sel.tm.y+' map'; $('#histf-op').value=String(U.ui.histOp);
@@ -2733,17 +2733,32 @@ function twinNote(s){ if(s.mine) return null; const T=twinsOf(s.id); if(!T.lengt
    Trimmed and put in a new order (the owner, November 28, 2026: "there is so much clutter in there ... it needs to get reordered", and "we
    need to really focus on keeping the verticality in check, especially on the phone"). What a visitor wants is first: the name, one line
    under it that ends with the drive time, the photo, the story (cut to a few lines, with More), the architect and the words on the building,
-   the badges with access among them, the hours where a place keeps them, and Directions beside Open pin. Then the old lines, three places
-   close by, the reports. The rest is folded and at the bottom: My notes, the getting-there details, Whose land is it?, the outside maps and
-   links, the offline button, the sources. Rare actions are under the "..." button beside the heart (pageMenu). The old map's strength
-   is not on the page: it floats above the layer bar while the old map is on (histFloat). After changing any of it run tools/page_test.js. */
-const wideScreen=()=>{ try{ return matchMedia('(min-width:821px)').matches&&!matchMedia('(orientation:landscape) and (max-height:540px)').matches; }catch(e){ return false; } };
-/* A folded part of the page. Shut on a phone and open on a wide screen until the reader opens or shuts one; that choice is kept for every
-   place (U.ui.folds), because somebody who wants the outside links wants them on the next place too. */
-function pageFold(key,title,kids,force){ if(!U.ui.folds) U.ui.folds={}; const k=U.ui.folds[key], sum=el('summary',{text:title});
-  const d=el('details',{class:'sec pad fold',id:'d-'+key},sum,kids); d.open=!!force||(k===undefined?wideScreen():!!k);
-  sum.addEventListener('click',()=>setTimeout(()=>{ U.ui.folds[key]=d.open?1:0; save(); },0));
-  return d; }
+   the badges with access among them, the hours where a place keeps them, and Directions beside the pin button. Under that is one block
+   of small buttons, each opening one thing below it (pageTabs): the visit reports, getting there, my notes, the building's words, Legos,
+   the outside maps and links, whose land, offline, sources, a problem. Then the old lines and three places close by. Rare actions are
+   under the "..." button beside the heart (pageMenu). The old map's strength is not on the page: it floats above the layer bar while the
+   old map is on (histFloat). After changing any of it run tools/page_test.js. */
+/* Everything under Directions is one block of small buttons, and a tap opens that one thing below them (the owner, November 28, 2026, an
+   hour after the page was first trimmed into folds: "could it be like a list of buttons that open a thing below them? Like tabs, instead of
+   all showing at the same time ... ideally, it would be like one screen total"). One is open at a time; a tap on the open one shuts it.
+   What the reader opened is open on the next place too (U.ui.tab), because somebody who wants the outside links wants them there as well;
+   the report form and the problem form are not carried over. With nothing carried over, a place the reader has written a note about
+   opens with its notes. tabNow is what was opened or shut on the place now showing, so a redraw of the same page (the heart, a saved
+   report) leaves it as it was. T is a list of {k, label, node, has, act}: node is the panel, has puts a dot on the button (there is
+   something of the reader's own in it), act makes a button that does a thing instead of opening a panel ("+ I was here"). */
+let tabNow=null;
+const TABOWN={visits:1,prob:1};      /* opened for one place, never carried to the next */
+function pageTabs(s,T){ const row=el('div',{class:'ptabs',id:'d-tabs'}), sec=el('div',{class:'sec pad ptabsec'},row), box=el('div',{id:'d-panels'}), has=k=>T.some(t=>t.k===k&&t.node);
+  const set=k=>{ T.forEach(t=>{ if(!t.node) return; const on=t.k===k; t.btn.setAttribute('aria-expanded',String(on)); t.node.hidden=!on; if(on&&t.node.tagName==='DETAILS') t.node.open=true; }); sec.classList.toggle('open',!!k); };
+  T.forEach(t=>{ t.btn=el('button',{class:'ptab'+(t.has?' has':''),type:'button',id:t.act?t.id:'t-'+t.k},t.label); row.append(t.btn);
+    if(t.act){ t.btn.addEventListener('click',t.act); return; }
+    t.node.classList.add('ppanel'); t.node.hidden=true; box.append(t.node); t.btn.setAttribute('aria-expanded','false'); if(t.node.id) t.btn.setAttribute('aria-controls',t.node.id);
+    t.btn.addEventListener('click',()=>{ const open=t.btn.getAttribute('aria-expanded')!=='true';
+      if(t.shut&&!open){ t.shut(); return; }
+      tabNow={id:s.id,k:open?t.k:''}; if(open&&!TABOWN[t.k]) U.ui.tab=t.k; else if(!open&&U.ui.tab===t.k) U.ui.tab=''; save();
+      set(open?t.k:''); if(open) t.node.scrollIntoView({block:'nearest'}); }); });
+  let k=''; if(visitOpen&&visitOpen.id===s.id){ k='visits'; tabNow={id:s.id,k:k}; } else if(tabNow&&tabNow.id===s.id) k=tabNow.k; else { tabNow=null; k=U.ui.tab&&has(U.ui.tab)?U.ui.tab:(T.some(t=>t.k==='notes'&&t.has)?'notes':''); }
+  set(has(k)?k:''); return [sec,box]; }
 /* The story, right under the photo. A long one is cut to about six lines with a More button; one that is only a line or two longer than
    that is shown whole (storyFit measures it once it is on the page). */
 function storyBox(s){ if(!(s.story||s.look||s.hook||s.fr)) return null;
@@ -2770,8 +2785,8 @@ function renderDetail(s){
   const p=pos(s), d=dt(s), H=homeObj(), dst=dest(s), cat=CAT[s.cat]||CAT.landmark, pr=PREC[s.prec]||PREC.site;
   const inTrip=U.trip.indexOf(s.id)>=0;
   /* the badges: what it is, what is left, how you get to see it. The pin's accuracy is a badge only when the pin is approximate; the
-     words for the other two are with the outside links. A tap on the access badge opens the getting-there details. */
-  const accTag=ACC[s.acc]?el('button',{class:'tag acc a-'+s.acc,type:'button',title:ACC[s.acc]+'. Tap for parking, the walk and the rest.',onclick:()=>{ const f=$('#d-there'); if(f){ f.open=true; f.scrollIntoView({block:'start',behavior:'smooth'}); } }},ACC[s.acc].split(',')[0]):null;
+     words for the other two are with the outside links. A tap on the access badge opens Getting there. */
+  const accTag=ACC[s.acc]?el('button',{class:'tag acc a-'+s.acc,type:'button',title:ACC[s.acc]+'. Tap for parking, the walk and the rest.',onclick:()=>{ const b=$('#t-there'), f=$('#d-there'); if(!b||!f) return; if(b.getAttribute('aria-expanded')!=='true') b.click(); f.scrollIntoView({block:'start',behavior:'smooth'}); }},ACC[s.acc].split(',')[0]):null;
   const tags=el('div',{class:'dmeta'},
     el('span',{class:'chip'},dot(s),s.mine?'My place · '+cat[0]:cat[0]),
     el('span',{class:'tag stag',title:ST[s.st]},dot(s),STS[s.st]),
@@ -2814,16 +2829,20 @@ function renderDetail(s){
     el('div',{class:'gorow',id:'d-go'},dir,ext('https://www.google.com/maps/search/?api=1&query='+dst.lat+','+dst.lon,s.th?'Parking in Maps':'Pin: hours, photos','btn'))));
   { const a=v.querySelector('#d-go a:last-child'); a.title=a.textContent==='Parking in Maps'?'Open the parking spot in Google Maps':'Open the pin in Google Maps: hours, photos, reviews'; a.setAttribute('aria-label',a.title); }
   nameFit(); storyFit();
-  /* old lines, and what is close by */
-  const nl=nearLines(p);
-  if(nl.length){ const ul=el('ul',{class:'near'}); nl.forEach(x=>ul.append(el('li',null,el('button',{type:'button',onclick:()=>setLine(x.parts?{f:x.f,parts:x.parts}:{f:x.f})},el('span',{class:'sw'+(LK[x.f.k][2]?' dash':''),style:'--c:'+LK[x.f.k][1]}),' '+(x.f.n||('Unnamed '+LK[x.f.k][0].toLowerCase()))+(x.f.y?' ('+x.f.y+')':'')),el('span',{text:x.d<30?'on it':Math.round(x.d)+' m'}))));
-    v.append(el('div',{class:'sec pad',id:'d-lines'},el('h3',{text:'Old lines passing here'}),ul)); }
-  const near=sites().filter(o=>o.id!==s.id).map(o=>{ const q=pos(o); return [o,hav(p.lat,p.lon,q.lat,q.lon)]; }).filter(x=>x[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,10);
-  if(near.length){ const ul=el('ul',{class:'near'}), NEAR3=3; near.forEach((x,i)=>ul.append(el('li',{hidden:i>=NEAR3},el('button',{type:'button',onclick:()=>select(x[0],true)},dot(x[0]),' '+x[0].name),el('span',{text:x[1]<0.1?(KM()?Math.round(x[1]*1609.34)+' m':Math.round(x[1]*5280)+' ft'):fmtMi(x[1],1)}))));
-    const mb=near.length>NEAR3?el('button',{class:'linkbtn nearmore',type:'button',id:'d-near-more',onclick:()=>{ ul.querySelectorAll('li').forEach(li=>{ li.hidden=false; }); mb.remove(); }},(near.length-NEAR3)+' more close by'):null;
-    v.append(el('div',{class:'sec pad',id:'d-near'},el('h3',{text:'Close by, as the crow flies'}),ul,mb)); }
-  v.append(visitSection(s)); if(!s.mine){ v.append(stoneSection(s)); v.append(legoSection(s)); v.append(problemSection(s)); }
-  /* my notes: folded, but open on a place the reader has already written about */
+  /* the block of buttons (pageTabs): each panel is built here and shown when its button is tapped */
+  const T=[];
+  { const list=(U.visits||{})[s.id]||[], form=!!(visitOpen&&visitOpen.id===s.id);
+    if(!list.length&&!form) T.push({k:'visits',id:'visit-add',label:'+ I was here',act:()=>{ visitOpen={id:s.id,i:-1}; renderDetail(s); const n=$('#visit-form'); if(n) n.scrollIntoView({block:'nearest'}); }});
+    else T.push({k:'visits',label:list.length?'Visits ('+list.length+')':'+ I was here',node:visitSection(s),shut:form?()=>{ visitOpen=null; tabNow={id:s.id,k:''}; renderDetail(s); }:null}); }
+  const cbtn=el('button',{class:'btn sm',type:'button'},'Copy'); cbtn.addEventListener('click',()=>copy(ll(p),cbtn));
+  T.push({k:'there',label:'Getting there',node:el('div',{class:'sec pad',id:'d-there'},[
+    el('dl',{class:'kv'},
+      el('dt',{text:'Access'}),el('dd',{text:ACC[s.acc]||''}),
+      el('dt',{text:'Effort'}),el('dd',{text:(EFF[s.eff]||'')+(s.th?' from '+(s.thn||'the trailhead'):'')}),
+      s.pl?el('dt',{text:'Land'}):null,s.pl?el('dd',null,el('span',{class:'sw',style:'--c:'+(PADC[s.pl[2]]||PADC.UK)[1]}),' '+s.pl[0]+' · '+(PADC[s.pl[2]]||PADC.UK)[0]):null,
+      el('dt',{text:'Pin'}),el('dd',null,el('span',{class:'mono',text:ll(p)}),' ',cbtn)),
+    s.accn?el('p',{style:'margin-top:8px',text:s.accn}):null,
+    s.th?el('p',{style:'color:var(--mute);font-size:12.5px',text:'Drive times and directions go to the parking spot (blue P on the map), not the pin.'}):null])});
   const sv=el('span',{class:'note-saved',text:''});
   const stSel=el('select',{id:'my-status',onchange:e=>{ if(e.target.value) U.status[s.id]=e.target.value; else delete U.status[s.id]; save(); syncMarkers(); sv.textContent='Saved'; }},Object.keys(MY).map(k=>el('option',{value:k,text:MY[k]})));
   stSel.value=U.status[s.id]||'';
@@ -2832,38 +2851,36 @@ function renderDetail(s){
   const fnote=(()=>{ const f2=s.from&&logById(s.from.log), fn=f2&&f2.notes.find(x=>x.t===s.from.t); if(!fn) return null; const ph=photosOf(f2,fn);   /* a place made from a field-log note keeps its photos and its walk */
       return el('div',{style:'margin-top:10px'},el('p',{class:'snote',text:'From your field log "'+f2.name+'", note "'+fn.x+'".'}),ph.length?mediaStrip(f2,ph):null,
         el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',type:'button',onclick:()=>{ showLog(f2,true); banner('Showing the walk that found it.',false,4000); }},'Show the walk on the map'))); })();
-  v.append(pageFold('notes','My notes',[
+  T.push({k:'notes',label:'My notes',has:!!(U.notes[s.id]||U.status[s.id]||fnote),node:el('div',{class:'sec pad',id:'d-notes'},[
     el('div',{class:'row'},el('label',{class:'field'},el('span',{text:'Progress'}),stSel),sv),
     el('label',{class:'field',style:'margin-top:8px'},el('span',{text:'Notes'}),ta),
     fnote,
-    storeOK?null:el('p',{style:'color:var(--warn);font-size:12.5px;margin-top:8px',text:'This browser is not saving data right now, so notes will be lost when you close the page.'})],
-    !!(U.notes[s.id]||U.status[s.id]||fnote)));
-  /* getting there: the details behind the access badge */
-  const cbtn=el('button',{class:'btn sm',type:'button'},'Copy'); cbtn.addEventListener('click',()=>copy(ll(p),cbtn));
-  v.append(pageFold('there','Getting there: access and parking',[
-    el('dl',{class:'kv'},
-      el('dt',{text:'Access'}),el('dd',{text:ACC[s.acc]||''}),
-      el('dt',{text:'Effort'}),el('dd',{text:(EFF[s.eff]||'')+(s.th?' from '+(s.thn||'the trailhead'):'')}),
-      s.pl?el('dt',{text:'Land'}):null,s.pl?el('dd',null,el('span',{class:'sw',style:'--c:'+(PADC[s.pl[2]]||PADC.UK)[1]}),' '+s.pl[0]+' · '+(PADC[s.pl[2]]||PADC.UK)[0]):null,
-      el('dt',{text:'Pin'}),el('dd',null,el('span',{class:'mono',text:ll(p)}),' ',cbtn)),
-    s.accn?el('p',{style:'margin-top:8px',text:s.accn}):null,
-    s.th?el('p',{style:'color:var(--mute);font-size:12.5px',text:'Drive times and directions go to the parking spot (blue P on the map), not the pin.'}):null]));
-  /* whose land */
-  { const who=el('div',{class:'who'}), moved=!!U.moved[s.id];
-    const line=s.mine||moved?'Check the spot before you go.':s.pl?'The pin falls on '+s.pl[0]+(s.pl[1]?' ('+s.pl[1]+')':'')+', mapped as "'+(PADC[s.pl[2]]||PADC.UK)[0].toLowerCase()+'."':(s.acc==='open'?'This place takes visitors: see Access above. The pin is not on mapped public land, so keep to where visitors are let in.':'The pin is not on mapped public land, so treat it as private until you have checked.');
-    v.append(pageFold('land','Whose land is it?',[
-      el('p',{style:'font-size:12.5px;color:var(--mute)',text:line+(s.prec==='area'?' This pin is approximate, so look up the actual spot on the map too.':'')}),
-      schematic?null:el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>lookup(p,who)},'Look up the owner at the pin')),who,letterBox(s)])); }
+    storeOK?null:el('p',{style:'color:var(--warn);font-size:12.5px;margin-top:8px',text:'This browser is not saving data right now, so notes will be lost when you close the page.'})])});
+  if(!s.mine){ T.push({k:'stone',label:'Building says',has:!!(U.stone&&U.stone[s.id]),node:stoneSection(s)}); T.push({k:'lego',label:'Legos',has:!!(U.lego&&U.lego[s.id]),node:legoSection(s)}); }
   /* the outside maps and links, with how exact the pin is and the old map's picture. The layer buttons that were here are on the bar. */
   { const grid=el('div',{class:'scout',style:'margin-top:8px'}); scoutLinks(p,s.town).forEach(l=>grid.append(ext(l[1],l[0],'btn sm')));
     let old=null; if(s.tm){ const pic=el('img',{alt:s.tm.y+' USGS map around '+s.name}); topoSrc(s).then(u=>{ if(u) pic.src=u; else pic.remove(); });
       old=el('div',{class:'hist'},el('small',{class:'snote',text:s.tm.q+' sheet, 1:'+Number(s.tm.sc).toLocaleString([],{hour12:H12()})+'. "Old map" on the layer bar lays it over the map. Old surveys can sit 50–100 m off; match roads and streams.'}),pic); }
-    v.append(pageFold('links','Other maps and links',[
+    T.push({k:'links',label:'Maps & links',node:el('div',{class:'sec pad',id:'d-links'},[
       el('p',{style:'font-size:12.5px;color:var(--mute)',text:pr[1]+' The dashed ring on the map shows that margin.'}),
-      s.pn?el('p',{class:'pn',text:s.pn}):null,grid,old])); }
-  if(map&&!schematic) v.append(el('div',{class:'sec pad',id:'d-off'},offlineBox(s.id,[p],s.name,true)));
-  /* sources */
-  if(s.links&&s.links.length){ const ul=el('ul',{class:'links'}); s.links.forEach(l=>ul.append(el('li',null,ext(l[1],l[0])))); v.append(el('div',{class:'sec pad',id:'d-src'},el('h3',{text:'Sources'}),ul)); }
+      s.pn?el('p',{class:'pn',text:s.pn}):null,grid,old])}); }
+  { const who=el('div',{class:'who'}), moved=!!U.moved[s.id];
+    const line=s.mine||moved?'Check the spot before you go.':s.pl?'The pin falls on '+s.pl[0]+(s.pl[1]?' ('+s.pl[1]+')':'')+', mapped as "'+(PADC[s.pl[2]]||PADC.UK)[0].toLowerCase()+'."':(s.acc==='open'?'This place takes visitors: see Access above. The pin is not on mapped public land, so keep to where visitors are let in.':'The pin is not on mapped public land, so treat it as private until you have checked.');
+    T.push({k:'land',label:'Whose land?',node:el('div',{class:'sec pad',id:'d-land'},[
+      el('p',{style:'font-size:12.5px;color:var(--mute)',text:line+(s.prec==='area'?' This pin is approximate, so look up the actual spot on the map too.':'')}),
+      schematic?null:el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>lookup(p,who)},'Look up the owner at the pin')),who,letterBox(s)])}); }
+  if(map&&!schematic) T.push({k:'off',label:'Offline',has:!!U.saved[s.id],node:el('div',{class:'sec pad',id:'d-off'},offlineBox(s.id,[p],s.name,true))});
+  if(s.links&&s.links.length){ const ul=el('ul',{class:'links'}); s.links.forEach(l=>ul.append(el('li',null,ext(l[1],l[0])))); T.push({k:'src',label:'Sources ('+s.links.length+')',node:el('div',{class:'sec pad',id:'d-src'},ul)}); }
+  if(!s.mine) T.push({k:'prob',label:'Problem?',node:problemSection(s)});
+  pageTabs(s,T).forEach(n=>v.append(n));
+  /* old lines, and what is close by */
+  const nl=nearLines(p);
+  if(nl.length){ const ul=el('ul',{class:'near'}); nl.forEach(x=>ul.append(el('li',null,el('button',{type:'button',onclick:()=>setLine(x.parts?{f:x.f,parts:x.parts}:{f:x.f})},el('span',{class:'sw'+(LK[x.f.k][2]?' dash':''),style:'--c:'+LK[x.f.k][1]}),' '+(x.f.n||('Unnamed '+LK[x.f.k][0].toLowerCase()))+(x.f.y?' ('+x.f.y+')':'')),el('span',{text:x.d<30?'on it':Math.round(x.d)+' m'}))));
+    v.append(el('div',{class:'sec pad',id:'d-lines'},el('h3',{text:'Old lines passing here'}),ul)); }
+  const near=sites().filter(o=>o.id!==s.id).map(o=>{ const q=pos(o); return [o,hav(p.lat,p.lon,q.lat,q.lon)]; }).filter(x=>x[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,10);
+  if(near.length){ const ul=el('ul',{class:'near'}), NEAR3=3; near.forEach((x,i)=>ul.append(el('li',{hidden:i>=NEAR3},el('button',{type:'button',onclick:()=>select(x[0],true)},dot(x[0]),' '+x[0].name),el('span',{text:x[1]<0.1?(KM()?Math.round(x[1]*1609.34)+' m':Math.round(x[1]*5280)+' ft'):fmtMi(x[1],1)}))));
+    const mb=near.length>NEAR3?el('button',{class:'linkbtn nearmore',type:'button',id:'d-near-more',onclick:()=>{ ul.querySelectorAll('li').forEach(li=>{ li.hidden=false; }); mb.remove(); }},(near.length-NEAR3)+' more close by'):null;
+    v.append(el('div',{class:'sec pad',id:'d-near'},el('h3',{text:'Close by, as the crow flies'}),ul,mb)); }
 }
 function delBtn(s){ const b=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false;
   b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Really delete?'; setTimeout(()=>{armed=false;b.textContent='Delete';},4000); return; }
