@@ -1,5 +1,5 @@
 # When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
-# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree)
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
 BUILT={
  'adas-israel-synagogue-dc':('', '', '1876-06-09', 'dedicated', 'Wikipedia, Lillian & Albert Small Capital Jewish Museum: the synagogue was built in 1876, and President Grant attended its dedication on June 9, 1876.', ''),
  'alexander-mcnish-house-salem':('', '', '', '', 'Looked: Wikipedia, Alexander McNish House: gives only the year 1794, no date for a start or a finish.', ''),
@@ -22,7 +22,7 @@ BUILT={
  'healy-hall-georgetown':('1877-04', '', '', '', 'Wikipedia, Healy Hall: in April 1877 ground was broken on the foundation, which was completed in October.', 'Wikipedia says the building was constructed from 1877 to 1879, with no day or month for the finish, and that Gaston Hall inside could not be completed until 1909.'),
  'independence-hall-philadelphia':('1733', '', '1753', 'completed', 'Wikipedia, Independence Hall: on August 14, 1733 the assembly gave Andrew Hamilton full authority over the project and the site, and ground was broken soon after; the building was completed in 1753.', 'The same Wikipedia article also says the State House was built between 1732 and 1753 and, paid for as money came in, was finished piecemeal.'),
  'joseph-brown-house-providence':('', '', '', '', 'Looked: Wikipedia, Joseph Brown House (Providence, Rhode Island): gives only the year 1774, no date for a start or a finish.', ''),
- 'kankakee-state-hospital-il':('', '', '1879-09-04', 'opened', 'Wikipedia, Kankakee State Hospital: the hospital opened on September 4, 1879.', 'Asylum Projects says work was begun in 1878 and the first patients were received in December 1879.'),
+ 'kankakee-state-hospital-il':('', '', '1879-09-04', 'opened', 'Wikipedia, Kankakee State Hospital: the hospital opened on September 4, 1879. Asylum Projects says work was begun in 1878.', 'Asylum Projects says the first patients were received in December 1879.', '1878'),
  'lightship-overfalls-lewes':('', '', '', '', "Looked: Wikipedia, United States lightship Overfalls (LV-118), and the Overfalls Foundation's front page: a ship, launched June 4, 1938 and commissioned September 11, 1938 by Wikipedia; no laying-down date, and none of the kinds of finish fits a launching.", ''),
  'louisiana-carnegie-library-mo':('', '', '', '', "Looked: Wikipedia, Louisiana Public Library (built in 1905), the City of Louisiana's library page (established in 1904) and the library's own page: years only, no date for a cornerstone or an opening.", ''),
  'mcculloch-house-pictou':('', '', '', '', 'Looked: Canadian Register of Historic Places, McCulloch House: gives the house as built about 1805 to 1806, with no date for a start or a finish.', ''),

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Record when a building was begun and finished. Run from the workspace after tools/build_sites.py. tools/builtrule.py
 says what counts and holds the rules (the build time and the "Seems impossible" mark are worked out, never typed).
-   python3 tools/built.py set <id> [--ground D] [--stone D] [--done D --kind opened|dedicated|completed|occupied|consecrated]
+   python3 tools/built.py set <id> [--ground D] [--stone D] [--begun D] [--done D --kind opened|dedicated|completed|occupied|consecrated]
                               --how "<the source and what it says>" [--note "<another source's version, and whose>"]
-                              D is 1892, 1892-06 or 1892-06-14. A place that has a row keeps it in the same file; a new
+                              D is 1892, 1892-06 or 1892-06-14. --begun is the day a source says work or construction began,
+                              for a source that names no cornerstone and no groundbreaking (a looser date; the page says so).
+                              A place that has a row keeps it in the same file; a new
                               one goes in this workspace's own tools/built_<four letters>.py, which goes out with publish.sh
    python3 tools/built.py next [N]  the dates job (PROMPTS.md, job 10): N places (20) that wait, in a different order each time, those
                               built within a year or three first, each with what its write-up says and its sources to read
@@ -15,7 +17,7 @@ Every date comes from a source opened in the session. Where sources disagree, re
 import sys,os,re,json,glob,ast,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
 import builtrule as R, normals as NM
-HEAD='# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).\n# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree)\n'
+HEAD='# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).\n# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])\n'
 def read(f):
     s=open(f,encoding='utf-8').read(); return ast.literal_eval(s[s.index('BUILT=')+6:])
 def files(): return sorted(glob.glob('tools/built_*.py'))
@@ -38,11 +40,11 @@ def mark(row,s,N):
 if __name__=='__main__':
     a=sys.argv[1:]
     if a[:1]==['set'] and len(a)>=2:
-        pid=a[1]; o={'--ground':'','--stone':'','--done':'','--kind':'','--how':'','--note':''}; i=2
+        pid=a[1]; o={'--ground':'','--stone':'','--done':'','--kind':'','--how':'','--note':'','--begun':''}; i=2
         while i<len(a):
             if a[i] not in o or i+1>=len(a): sys.exit(__doc__)
             o[a[i]]=a[i+1].strip(); i+=2
-        row=(o['--ground'],o['--stone'],o['--done'],o['--kind'] if o['--done'] else '',o['--how'],o['--note'])
+        row=(o['--ground'],o['--stone'],o['--done'],o['--kind'] if o['--done'] else '',o['--how'],o['--note'])+((o['--begun'],) if o['--begun'] else ())
         S={s['id']:s for s in sites()}
         if pid not in S: sys.exit('%s is not a place id (run tools/build_sites.py first if it is new)'%pid)
         p=R.row_problem(row)

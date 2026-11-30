@@ -1,7 +1,7 @@
 # When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
-# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree)
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
 BUILT={
- 'beaumont-hotel-ouray':('', '', '1886-12-15', 'completed', 'Wikipedia, Beaumont Hotel (Ouray, Colorado): the Ouray Real Estate and Building Association finished the hotel on December 15, 1886.', 'The same article says construction started on 5 July 1886 (it does not say ground was broken) and that the grand opening was on July 25, 1887.'),
+ 'beaumont-hotel-ouray':('', '', '1886-12-15', 'completed', 'Wikipedia, Beaumont Hotel (Ouray, Colorado): the Ouray Real Estate and Building Association started construction on July 5, 1886 and finished the hotel on December 15, 1886.', 'The same article puts the grand opening on July 25, 1887. It says construction started; it names no cornerstone and no groundbreaking.', '1886-07-05'),
  'colliersville-dam':('', '', '', '', "Looked: Wikipedia on Goodyear Lake, HMdb's marker page and Michigan Tech's archive: 1907 on the marker, 1906 in the archive; years only.", ''),
  'copake-grange-hall':('', '', '', '', 'Looked: Wikipedia: built in 1902-1903; years only.', ''),
  'craigflower-schoolhouse':('', '', '', '', "Looked: Wikipedia, Craigflower Manor and Schoolhouse: no start or finish date for the schoolhouse in the text (the 1853 foundation and May 1856 finish are the manor's); a category gives 1854.", ''),

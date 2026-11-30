@@ -1,10 +1,10 @@
 # When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
-# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree)
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
 BUILT={
  'alexander-campbell-mansion-bethany':('', '', '', '', "Looked: Wikipedia, Alexander Campbell Mansion, and the Disciples of Christ Historical Society's Bethany tour page: no start or finish date", ''),
  'bancroft-hotel':('', '', '1913-09-01', 'opened', 'Wikipedia, Bancroft Hotel: says the hotel opened on September 1, 1913. It gives no start date.', "The Park Service's Register form for the hotel says only that it was built between 1912 and 1913, with planning from 1910."),
  'banneker-school-parkville-mo':('', '', '', '', "Looked: the Banneker School Foundation's history page and Wikipedia: the foundation says construction commenced in 1885 and that it is uncertain when the structure was completed; a year only. The Park Service has only its record for the listing, which gives 1885", ''),
- 'central-congregational-church-worcester':('', '', '', '', 'Looked: Lost New England and the College of the Holy Cross page on the church: both say construction began in 1884; the first says it was completed the following year, the second in 1886. Years only, and the two disagree on the finish', ''),
+ 'central-congregational-church-worcester':('', '', '1885', 'completed', "Lost New England's page on the church says construction began in 1884 and was completed the following year.", 'The College of the Holy Cross page on the church also says construction began in 1884, but that it was completed in 1886.', '1884'),
  'church-of-our-lord-victoria':('', '', '', '', "Looked: the Canadian Register of Historic Places page and the church's own front page: constructed in 1875; a year only", ''),
  'crawford-depot-ga':('', '', '', '', "Looked: Wikipedia (Crawford station, Georgia) and the Park Service's Register form: neither gives a date for the building of the depot beyond the year about 1848", ''),
  'dubuque-county-jail':('', '', '', '', "Looked: Wikipedia, Dubuque County Jail, and the Park Service's record and form (72000473): voters approved the building on April 1, 1856 and the contract was awarded on April 17, but no groundbreaking or cornerstone date is given, and the finish is only the year 1858 (the 'completed that December' in the article is the 1874 addition)", ''),
