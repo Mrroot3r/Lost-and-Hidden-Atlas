@@ -14,11 +14,12 @@ const { chromium } = require('playwright');
   const T0=1700000000, LAT=40, LON=-75, ll=(x,y)=>[+(LAT+y/111320).toFixed(6),+(LON+x/(111320*Math.cos(LAT*Math.PI/180))).toFixed(6)];
   // a walk east along a street, 5 m every 4 s, with twenty minutes standing still at x=400 (one point a minute, a few metres of drift)
   const pts=[]; let t=T0; for(let x=0;x<400;x+=5){ pts.push([...ll(x,0),t]); t+=4; } const tStay=t; for(let k=0;k<20;k++){ t+=60; pts.push([...ll(400+(k%3)*4,(k%2)*5),t]); } t+=60; for(let x=400;x<=600;x+=5){ pts.push([...ll(x,0),t]); t+=4; }
+  const tAfter=tStay+21*60;      // the first second of walking on after the long stop
   const at=x=>T0+Math.round(x/5)*4, ph=(n,tt,x,y)=>({k:'i',id:n,n:n+'.jpg',t:tt,la:ll(x,y)[0],lo:ll(x,y)[1],th:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});
   const media=[ph('a1',at(100),100,0),ph('a2',at(110),110,0),ph('b1',at(200),200,0),ph('n1',at(300),300,0),ph('s1',tStay+200,404,5),ph('s2',tStay+800,408,0),{k:'v',id:'v1',n:'v1.mp4',t:at(50),d:10,la:ll(50,0)[0],lo:ll(50,0)[1]}];
   media[3].nt=at(300);      // this one belongs to a note the walker wrote: it stays with the note
   const log=(id,extra)=>Object.assign({id:id,name:'Made-up walk '+id,site:null,t0:T0,t1:pts[pts.length-1][2],pts:pts,notes:[{t:at(300),x:'A note',la:ll(300,0)[0],lo:ll(300,0)[1]}],media:JSON.parse(JSON.stringify(media))},extra||{});
-  await c.addInitScript(([logs])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injP')) return; sessionStorage.setItem('injP','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[[log('logA'),log('logB',{cuts:[at(105)]}),log('logC')]]);
+  await c.addInitScript(([logs])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injP')) return; sessionStorage.setItem('injP','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[[log('logA'),log('logB',{cuts:[at(105)]}),log('logC'),log('logD',{media:[ph('d1',tStay+200,404,5),ph('d2',tAfter+20,420,0)]})]]);
   await p.goto(url); await p.waitForFunction(()=>window.__atlasMap&&window.__atlasTrack); await p.waitForTimeout(600);
   const mine=()=>p.evaluate(()=>window.__atlasNM.custom().filter(x=>x.from&&x.from.ph).map(x=>({id:x.id,log:x.from.log,name:x.name,st:x.st,cat:x.cat,prec:x.prec,mv:x.mv,auto:x.auto,lat:x.lat,lon:x.lon,n:(JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}').logs||[]).length})));
   const photosOf=(logId)=>p.evaluate(logId=>{ const l=window.__atlasTrack.log(logId), o={}; (l.media||[]).forEach(m=>{ if(m.pp) (o[m.pp]=o[m.pp]||[]).push(m.id); }); return o; },logId);
@@ -34,6 +35,10 @@ const { chromium } = require('playwright');
   // ---- "Next place": a mark between two pictures taken side by side gives each its own pin
   await p.evaluate(()=>window.__atlasTrack.pins('logB')); const GB=Object.values(await photosOf('logB')).map(x=>x.join('+')).sort().join(' ');
   ok('a "Next place" mark between two pictures ten metres apart puts them on two pins',GB==='a1 a2 b1 s1+s2',GB);
+  // ---- one picture while standing, the next a few steps on once moving again: the same place (the owner, November 29, 2026: two pictures
+  //      of one house, a loop walked between them, "and they did not join")
+  await p.evaluate(()=>window.__atlasTrack.pins('logD')); const GD=Object.values(await photosOf('logD')).map(x=>x.join('+')).sort().join(' ');
+  ok('a picture taken standing still and the next one taken 16 m away after moving on share one pin',GD==='d1+d2',GD);
   // ---- the pin's page
   const aid=Object.keys(G).find(k=>G[k].join('+')==='a1+a2');
   await p.evaluate(id=>{ location.hash='#'+id; },aid); await p.waitForTimeout(900);
