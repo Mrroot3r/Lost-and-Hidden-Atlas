@@ -101,9 +101,17 @@ ok('none records that somebody looked, in this workspace\'s own file',_r.returnc
 _r=_run('set','a-library','--begun','1903-04-02','--done','1904-01','--kind','opened','--how','The library history page says construction began on April 2, 1903 and it opened in January 1904')
 _txt=open(os.path.join(_T,_fs[0])).read() if _fs else ''
 ok('set takes --begun and writes it as the seventh part',_r.returncode==0 and "'1903-04-02')" in _txt and 'work begun April 2, 1903' in _r.stdout,(_r.stdout+_r.stderr)[-300:])
+_r=_run('none','b-mill','Looked: looked: the page gives 1850 for the first mill and nothing closer'); _txt=open(os.path.join(_T,_fs[0])).read() if _fs else ''
+ok('a session that types "Looked:" itself does not get it twice',_r.returncode==0 and "'Looked: the page gives 1850" in _txt and 'Looked: Looked' not in _txt and 'Looked: looked' not in _txt,_txt[-260:])
 _r=_run('next','5'); ok('a place somebody looked at, or that has dates now, is not handed out again',_r.returncode==0 and 'b-mill' not in _r.stdout and 'a-library' not in _r.stdout,_r.stdout[-200:])
 _r=_run('none','no-such-place','nothing found anywhere at all'); ok('none refuses an id that is not a place',_r.returncode!=0)
 shutil.rmtree(_d)
+# ---- the weather station: none is better than one far away (the owner, November 30, 2026: "60 miles seems about good")
+import normals as NMt
+_N=[['Near Ap',42.0,-73.0,ALB],['Far Ap',45.0,-67.0,ALB]]
+ok('the nearest station is used when it is within 60 miles',(NMt.nearest(_N,42.3,-73.2) or [''])[0]=='Near Ap')
+ok('a place more than 60 miles from every station gets none, so no cold months and no mark are worked out for it',NMt.nearest(_N,45.6,-62.0) is None and NMt.nearest(_N,43.8,-66.1) is None,NMt.nearest(_N,45.6,-62.0))
+ok('with no station a fast winter build has its build time and no mark',(lambda b:b.get('q')==1 and 'cm' not in b and b.get('i') is None)(R.site(row(c='1892-06',f='1893-02'),None,'')))
 # ---- the words
 ok('months in words',R.words(row('1892-04','1892-06-14','1893-02'))=='Built in 8 months: cornerstone June 14, 1892, dedicated February 1893',R.words(row('1892-04','1892-06-14','1893-02')))
 ok('from the groundbreaking',R.words(row(g='1892-04',f='1893-02',k='opened'))=='Built in 10 months: ground broken April 1892, opened February 1893',R.words(row(g='1892-04',f='1893-02',k='opened')))

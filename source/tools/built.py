@@ -53,7 +53,7 @@ if __name__=='__main__':
         print('Recorded in %s: %s  %s%s%s. It goes out with your pull request (tools/publish.sh).'%(f,pid,b['t'],'  [fast]' if b.get('q') else '','  [SEEMS IMPOSSIBLE: cold months %s at %s]'%(b['cm'],b['st']) if b.get('i') else '')); sys.exit(0)
     if a[:1]==['none']:
         if len(a)!=3: sys.exit('python3 tools/built.py none <id> "<what you read, and that it gives no date>"')
-        pid=a[1]; row=('','','','',R.LOOKED+a[2].strip(),'')
+        pid=a[1]; row=('','','','',R.LOOKED+re.sub(r'^(?:\s*looked\s*:\s*)+','',a[2].strip(),flags=re.I),'')      # a session that types "Looked:" itself does not get it twice
         if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
         p=R.row_problem(row)
         if p: sys.exit('Not recorded: '+p)

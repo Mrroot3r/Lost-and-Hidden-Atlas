@@ -69,7 +69,7 @@ if a[:1]==['rows']:      # many at once, from a file: {"<id>": ["<architects>", 
     print('%d row(s) recorded in %s; %d refused.'%(len(rows),', '.join(by) or 'no file',len(bad))); sys.exit(0)
 if a[:1]==['none']:
     if len(a)!=3: sys.exit('python3 tools/archs.py none <id> "<what you read, and that it names nobody>"')
-    pid=a[1]; row=('','',A.LOOKED+a[2].strip())
+    pid=a[1]; row=('','',A.LOOKED+re.sub(r'^(?:\s*looked\s*:\s*)+','',a[2].strip(),flags=re.I))      # a session that types "Looked:" itself does not get it twice
     if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
     p=A.row_problem(row)
     if p: sys.exit('Not recorded: '+p)
