@@ -1,0 +1,26 @@
+# Architects run, November 30, 2026 (archs_mznm)
+
+Scheduled architects job (job 11). 30 places were handed out by `archs.py next 30` and all 30 were looked at. Where the Atlas's own write-up names the person or firm, that is the source and the row quotes it; for the others the place's own sources were read with page.py, and nine National Register listings with form.py.
+
+- Got a name: 19.
+  - An architect (14): logan-library-carnegie (John T. Windrim), everett-carnegie-library (Heide and deNeuf), split-rock-lighthouse (Ralph Russell Tinkham), south-bend-carnegie-library-wa (James T. Walsh; built by Willapa Construction), north-dakota-state-capitol (Joseph Bell DeRemer; William F. Kurke; Holabird and Root), niagara-mohawk-building-syracuse (Melvin L. King; Bley and Lyman), arkansas-city-carnegie-library-ks (Smith and Shenck), gillis-orphans-home-kc (Van Brunt and Howe), praha-painted-church (O. Kramer), flavel-house-astoria (Carl W. Leick), hobart-carnegie-library-ok (Wm. McCanse; built by J. R. Creasey), riordan-mansion-flagstaff (Charles Whittlesey), malone-post-office (Louis A. Simon), oil-city-carnegie-library (Charles Weber Bolton).
+  - A builder only (5): st-patricks-church-atchison-county-ks (Edward McCourt), old-rock-school-dodgeville (Thomas Carkeek), tredegar-iron-works (Rhys Davies), wapsipinicon-mill (Samuel Sherwood), old-cape-henry-lighthouse (John McComb Jr.).
+- Recorded as looked, nobody named: 11 (appoquinimink-friends-meetinghouse, berne-town-hall-upper-hotel, consolidated-barb-wire-building-lawrence-ks, beauvoir-biloxi, rothesay-railway-station, fort-quappelle-gtp-station, grates-cove-walled-landscape, phoenixville-carnegie-library, russell-majors-waddell-house-nebraska-city, granby-carnegie-library, travelers-rest-toccoa).
+
+Places where I hesitated:
+- flavel-house-astoria: the one a person should look at. The Park Service's record lists C. W. Leick as architect with no doubt, but the nomination form says the design "has been attributed to Carl W. Leick", on the basis of original drawings and plans in private hands, and its own line reads "Draftsman-Architect (attributed)". He is recorded because the record names him and the attribution rests on drawings; the row gives the form's hedge in full. If an attribution is not wanted, change the row to a "Looked:" one.
+- berne-town-hall-upper-hotel: the Helderberg Hilltowns pages would not open from here this time, so nothing was read beyond the Atlas's own write-up, which says (from that page) that Charles Wolford was hired to rebuild after the 1914 fire and that the page does not settle whether the standing building is the 1824 hotel or the rebuilding. Recorded as looked; the row says the pages did not open.
+- st-patricks-church-atchison-county-ks: the Register record lists "McCourt, Edward" and "Wallace, Thomas" together under architects. The write-up, from the state's summary, says McCourt, a stone mason, built it. McCourt is the builder; what Wallace did was not found, so he is left out and the row says so.
+- old-cape-henry-lighthouse: Wikipedia says John McComb Jr. built it and elsewhere calls him an architect, but gives the lighthouse's architect as the federal government and does not say who drew it. Recorded as builder.
+- tredegar-iron-works: Rhys Davies, an engineer, was hired "to construct" the works. Recorded as builder, not architect.
+- split-rock-lighthouse: Tinkham is the designer. The Lighthouse Service, which the write-up says built it, is the owner whose station it was, so no builder is recorded.
+- russell-majors-waddell-house-nebraska-city: the marker says the U.S. Army built it for its quartermaster. The Army reads as the owner that had it built, so nobody is recorded. The Register listing form.py found under "Majors" in Nebraska (78001707) is another house and was ignored.
+- appoquinimink-friends-meetinghouse, beauvoir-biloxi, travelers-rest-toccoa: "built by" David Wilson, James Brown and James R. Wyly in the sources, each the person who had it built and first owned it; the Register record gives the architect as unknown for all three.
+- rothesay-railway-station and fort-quappelle-gtp-station: both are a railway's standard plan; no person or firm is named.
+- gillis-orphans-home-kc: the Register record lists Henry Van Brunt and Frank M. Howe as two people; the form's list of drawings calls them the Van Brunt and Howe firm, so the firm is the name.
+- hobart-carnegie-library-ok: the form's scan reads the contractor as "J. JR. Creasey"; the write-up's "J. R. Creasey" is recorded. The form gives the architect only as "Wm. McCanse".
+- praha-painted-church: the form gives only the initial, "O. Kramer".
+
+Not checked: rows that quote the Atlas's write-up were not read again against the original sources, except Malone, Praha, Hobart, Old Rock School, St. Patrick's, Cape Henry and Wapsipinicon. Pages that would not open: albanyhilltowns.com (no connection).
+
+Tips for the next session: `form.py <state> "<part of the name>"` finds a listing's number when the place's links do not give one, and the Park Service's record then says "Unknown" or a name in a few seconds; check the listing's name before trusting it. The record's architect field mixes architects and builders, so read the form or the write-up to tell which.
