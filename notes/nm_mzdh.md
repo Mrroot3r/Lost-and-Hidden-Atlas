@@ -16,7 +16,7 @@ Places read about and not finished. Socorro County still has about 20 Register l
 | Magdalena houses and commercial buildings | Magdalena, NM (34.1175, -107.2395) | Aragon, Gutierrez, Hilton, Lewellen, MacTavish and Magdaline houses, the Main Street commercial building, the MacDonald Merchandise Building and the Salome warehouse are all listed (1982 forms read for Aragon only) | Current condition and a source for each beyond the 1982 form |
 | Socorro historic district houses | Socorro, NM (34.0553, -106.8950) | Seven houses on Eaton Avenue, Park Street and Church Street listed 1991 (Vigil, Cooney, Eaton, Fitch, Cortesy, Hilton and 405 Park) | Forms not read |
 | Fitch Hall and Brown Hall | New Mexico Tech, Socorro | Mission Revival halls of 1937 by Brittelle & Ginner, listed 1989 | Hours and current use |
-| Biavaschi Saloon-Capitol Bar | Socorro, NM (34.0571, -106.8925) | Listed 2024-ish (100009669) | No form or record page read |
+| Biavaschi Saloon-Capitol Bar | Socorro, NM (34.0571, -106.8925) | National Register number 100009669 (listed recently) | No form or record page read |
 
 ## Tips
 - Magdalena's Register points (1982) were 45 to 70 m off two buildings; OpenStreetMap's historic building points and Commons photographs of the same building settled both.
