@@ -5,7 +5,7 @@
 That is for a branch that carries sources alone; GitHub builds the site and runs the full check (tools/ci_build.sh).
 Exit code 1 on any error. Warnings are for a person to read."""
 import sys,os,re,json,glob,importlib,math
-import brickrule, dupes, legorule, archrule, stonerule
+import brickrule, dupes, legorule, archrule, stonerule, builtrule
 SRC_ONLY='--sources' in sys.argv; _args=[a for a in sys.argv[1:] if not a.startswith('--')]
 REPO=os.path.abspath(_args[0] if _args else os.path.join(os.path.dirname(__file__),'..','..'))
 T=os.path.join(REPO,'source','tools'); sys.path.insert(0,T); sys.dont_write_bytecode=True
@@ -232,6 +232,14 @@ for f in sorted(glob.glob(os.path.join(T,'stones_*.py'))):
     for i,v in SN.items():
         if i not in ids: err.append(f'{nm}: {i} is not a place id')
         elif stonerule.row_problem(v): err.append(f"{nm}: {i}: {stonerule.row_problem(v)}")
+# ---- when a building was begun and finished (tools/built_*.py, written by tools/built.py) ----
+for f in sorted(glob.glob(os.path.join(T,'built_*.py'))):
+    nm=os.path.basename(f)[:-3]
+    try: BN=importlib.import_module(nm).BUILT
+    except Exception as ex: err.append(f'{nm}: cannot be read ({str(ex)[:60]})'); continue
+    for i,v in BN.items():
+        if i not in ids: err.append(f'{nm}: {i} is not a place id')
+        elif builtrule.row_problem(v): err.append(f"{nm}: {i}: {builtrule.row_problem(v)}")
 # ---- who designed or built a place, found out later (tools/archs_*.py, written by tools/archs.py) ----
 for f in sorted(glob.glob(os.path.join(T,'archs_*.py'))):
     nm=os.path.basename(f)[:-3]

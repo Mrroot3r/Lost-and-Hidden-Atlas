@@ -204,7 +204,7 @@ async function fetchDT(){
    map is, and is never hidden as "nothing to see". Filters has "My favourites" to list them. */
 const isFav=id=>Array.isArray(U.fav)&&U.fav.indexOf(id)>=0;
 function favToggle(s){ if(!Array.isArray(U.fav)) U.fav=[]; const i=U.fav.indexOf(s.id); if(i>=0) U.fav.splice(i,1); else U.fav.push(s.id); save(); refresh(); return i<0; }
-const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
+const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
 /* Searching. Each place's words are gathered once, lower-cased and with accents removed: its names, its town, and the
    rest (years, kind, what is left, region, the texts, the access note, series tags). Every word typed must be found
    somewhere. In the list, places with all the words in their name come first, then name or town, then the rest. */
@@ -244,6 +244,8 @@ function match0(s){
   if(F.fav&&!isFav(s.id)) return false;
   if(F.mv&&!(s.mv&&!U.moved[s.id])) return false;      /* a pin made from pictures, still where the camera stood */
   if(F.tip&&!s.tip) return false;      /* a place that began as a reader's tip carries the day it was sent */
+  if(F.fast&&!(s.bd&&s.bd.q)) return false;   /* "Built fast": a year or less by the recorded dates (tools/builtrule.py) */
+  if(F.imp&&!(s.bd&&s.bd.i)) return false;    /* "Seems impossible": fast, through two or more cold months */
   if(F.lego&&!hasLego(s)) return false;       /* "Legos": the peg blocks under the eaves, or the grooved blocks that go with them */
   if(F.brick&&s.bk!=='y'&&s.bk!=='s') return false;      /* red brick: bk is y (mostly), s (some), n (none); absent when nobody has looked */
   if(F.pub&&!(s.pl&&s.pl[2]==='OA')) return false;
@@ -265,9 +267,9 @@ function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.y
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }
   YEAR.set(s.id,y); return y; }
-function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.lego?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
+function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
 function syncFcount(){ const n=activeCount()-(F.q?1:0), b=$('#filt-btn'); { const fc=$('#fclear'), ct=$('#f-clear-top'); if(fc) fc.hidden=!activeCount(); if(ct) ct.hidden=!activeCount(); } $('#fcount').textContent=n?String(n):''; b.classList.toggle('on',n>0); b.setAttribute('aria-expanded',String($('#filters').open)); b.setAttribute('aria-label',n?'Filters, '+n+' on':'Filters'); }
-function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.lego=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
+function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
 /* batches of places, oldest first; each data file names its own, so a new state needs no change here */
 /* "Legos" (the owner's word, November 27, 2026): the flat blocks studded with pegs under the eaves of a building in the Doric order,
    properly mutules with their guttae, and the grooved blocks in the frieze below them, triglyphs. lg: p pegs, h holes where the pegs
@@ -302,6 +304,22 @@ let STONEN=null;
 function stoneCount(k){ if(!STONEN){ STONEN=new Map(); sites().forEach(s=>{ if(s.sx) STONEN.set(s.sk,(STONEN.get(s.sk)||0)+1); }); } return STONEN.get(k)||0; }
 function stoneShow(k){ clearF(); F.says=k; const q=$('#q'); if(q) q.value=''; deselect(); refresh(); }
 function stoneNote(s){ return s.sd&&s.sy?'The stone says '+s.sy+'; the write-up gives '+s.years+'.':''; }
+/* When it was built (the owner, November 29, 2026: "some buildings really have extremely, extremely fast build times ... I'd sort of
+   like a way to see those kinds of buildings"). s.bd is made by tools/builtrule.py from dates each taken from a source: t is the line,
+   q marks a year or less, i marks "Seems impossible" (fast, through two or more months that average under 40 F at the nearest weather
+   station, st; cm are those months). The mark is a judgement and always says "seems"; a tap gives the rule and how the dates are known.
+   Nothing here explains the mark away: the owner wants the facts laid out and the reader left to judge. */
+const MONTHN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function builtLine(s){ const b=s.bd; if(!b||!b.t) return null;
+  const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  const why=el('div',{class:'snote bwhy',id:'d-built-why',hidden:true});
+  if(b.i) why.append(el('p',{text:'Why it is marked: finished in a year or less, and '+list((b.cm||[]).map(m=>MONTHN[m-1]))+' average under 40\u00b0F at '+b.st+', the nearest weather station. Under 40\u00b0F is where the masonry trade itself begins to call the weather too cold for mortar. Those are today\'s averages, not a record of that winter. The dates come from the sources; the mark is the Atlas\'s judgement, for you to weigh.'}));
+  why.append(el('p',{text:'How the dates are known: '+b.w}));
+  if(b.n) why.append(el('p',{text:'Also on record: '+b.n}));
+  const flip=()=>{ why.hidden=!why.hidden; how.setAttribute('aria-expanded',String(!why.hidden)); };
+  const how=el('button',{class:'linkbtn bhow',type:'button','aria-expanded':'false','aria-controls':'d-built-why',onclick:flip},'how we know');
+  const imp=b.i?el('button',{class:'tag imp',type:'button',id:'d-imp',title:'Tap for the reasons',onclick:flip},'Seems impossible'):null;
+  return el('div',{class:'builtline',id:'d-built'},el('p',{class:'archline'},el('span',{class:'bt',text:b.t}),' ',imp,how),why); }
 function stoneLine(s){ const m=s.id&&U.stone?U.stone[s.id]:null; if(m&&m.x) return el('p',{class:'archline stoneline'},el('span',{class:'lbl2',text:'On the building: '}),'“'+m.x+'”',el('span',{class:'more',text:' · as you read it'}));
   if(!s.sx) return null; const c=stoneCount(s.sk), lab=STONEK[s.sk]||'Other words', note=stoneNote(s);
   return el('p',{class:'archline stoneline'},el('span',{class:'lbl2',text:'On the building: '}),'“'+s.sx+'” · ',
@@ -367,7 +385,7 @@ function buildFilters(){
   /* the newest batch: one line, however long its name */
   const last=BATCHES.length?BATCHES[BATCHES.length-1]:null;
   const newest=last?el('button',{class:'chip newest',type:'button',title:'Only the newest places: '+last.label,'aria-pressed':F.fresh===last.key?'true':'false',onclick:()=>{ F.fresh=F.fresh===last.key?'':last.key; refresh(); }},el('span',{class:'cut',text:'Newest: '+last.label})):null;
-  fb.append(el('div',{class:'fgrp',id:'fg-quick'},el('div',{class:'chips',id:'presets'},newest,tog('Favourites','fav','My favourites'),tog('Red brick','brick','Red brick to see'),tog('Legos','lego','Legos to see'),tog('Changing now','now','Changing right now'),tog('Pins to confirm','lead','Leads and rough pins'),tog('Old map','oldmap','Has an old map to lay over'))));
+  fb.append(el('div',{class:'fgrp',id:'fg-quick'},el('div',{class:'chips',id:'presets'},newest,tog('Favourites','fav','My favourites'),tog('Red brick','brick','Red brick to see'),tog('Legos','lego','Legos to see'),tog('Built fast','fast','Built in a year or less, by the dates on record'),tog('Seems impossible','imp','Built in a year or less through months that average under 40\u00b0F there'),tog('Changing now','now','Changing right now'),tog('Pins to confirm','lead','Leads and rough pins'),tog('Old map','oldmap','Has an old map to lay over'))));
   fb.append(chipGroup('fg-cat','Kind',CAT,F.cat,true,CATS));
   fb.append(chipGroup('fg-st','Left',STS,F.st,false,STSS,['standing','ruins','traces','marker','gone','water']));
   fb.append(chipGroup('fg-acc','Access',ACC,F.acc,false,ACCS));
@@ -2841,7 +2859,7 @@ function renderDetail(s){
       s.mine?null:(()=>{ const a=morePhotos(s); a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; return el('p',{class:'dmore'},a); })()),
     fl?photoPinBox(s,fl):null,      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
     storyBox(s),
-    archLine(s),stoneLine(s),
+    builtLine(s),archLine(s),stoneLine(s),
     tags,
     hoursDd(s),
     el('div',{class:'gorow',id:'d-go'},dir,ext('https://www.google.com/maps/search/?api=1&query='+dst.lat+','+dst.lon,s.th?'Parking in Maps':'Pin: hours, photos','btn'))));

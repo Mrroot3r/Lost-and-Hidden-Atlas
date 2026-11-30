@@ -149,6 +149,24 @@ const { chromium } = require('playwright');
     ok('six seconds after the last touch it is gone; the old map stays on',await p.evaluate(()=>document.querySelector('#histf').hidden&&!!document.querySelector('.leaflet-hist-pane img')));
     await p.evaluate(()=>{ document.querySelector('#lb-hist').click(); }); await p.waitForTimeout(300); }
 
+  // ---- when it was built (the owner, November 29, 2026): one line from the recorded dates, and "Seems impossible" for a fast build through a winter
+  { const B=await open({width:390,height:844},HOME), q=B.p; await go(q,'grace-methodist-church-speculator');
+    const b=await q.evaluate(()=>{ const n=document.querySelector('#v-detail #d-built'); if(!n) return null; const st=document.querySelector('#d-story'), m=document.querySelector('#v-detail .dmeta'), r=n.getBoundingClientRect(); return {t:n.querySelector('.bt').textContent,imp:(n.querySelector('#d-imp')||{}).textContent||'',why:!!document.querySelector('#d-built-why:not([hidden])'),after:!st||r.top>=st.getBoundingClientRect().bottom-1,before:r.bottom<=m.getBoundingClientRect().top+1,h:Math.round(r.height)}; });
+    ok('a place with recorded dates says how long it took to build, between the story and the badges',!!b&&b.t==='Built in 11 months: cornerstone November 15, 1908, dedicated October 1909'&&b.after&&b.before,JSON.stringify(b));
+    ok('a year or less through cold months carries the mark "Seems impossible", with its reasons folded away',!!b&&b.imp==='Seems impossible'&&!b.why&&b.h<=80,JSON.stringify(b));
+    await q.click('#d-imp'); await q.waitForTimeout(200);
+    const w=await q.evaluate(()=>{ const n=document.querySelector('#d-built-why'); return n&&!n.hidden?n.textContent:''; });
+    ok('a tap gives the rule behind it: a year or less, the cold months by name, the weather station, and that the temperatures are today\'s',/a year or less/.test(w)&&/November, December, January, February and March/.test(w)&&/under 40/.test(w)&&/Glens Falls/.test(w)&&/today/.test(w)&&/not a record of that winter/.test(w),w.slice(0,330));
+    ok('and says the mark is a judgement and how the dates are known, in the source\'s words',/judgement/.test(w)&&/historical society/.test(w),w.slice(-260));
+    ok('nothing on the page explains the mark away',!/heated|enclosure|winter measures/i.test(w));
+    await go(q,'union-springs-carnegie-library-al');
+    ok('a fast build where it is warm has the line and no mark',await q.evaluate(()=>{ const n=document.querySelector('#v-detail #d-built'); return !!n&&/^Built in 11 months/.test(n.querySelector('.bt').textContent)&&!n.querySelector('#d-imp'); }));
+    await go(q,'st-peters-by-the-sea-sitka');
+    ok('where a second source adds something, the note shows with the reasons',await q.evaluate(()=>{ document.querySelector('#d-built .bhow').click(); return /first service was held on November 26, 1899/.test(document.querySelector('#d-built-why').textContent); }));
+    await go(q,EDU);
+    ok('a place with no dates recorded has no such line',await q.evaluate(()=>!document.querySelector('#v-detail #d-built')));
+    await B.c.close(); }
+
   // ---- a first visit: no start place, so no drive time, and the menu offers to set one
   { const A=await open({width:390,height:844},{v:1,ui:{base:'streets',view:[42.6526,-73.7562,14],hist:false}}); await go(A.p,EDU);
     ok('with no start place there is no drive time on the page',await A.p.evaluate(()=>!document.querySelector('#v-detail #d-time')&&!/from /.test(document.querySelector('#v-detail .sub2').textContent)));

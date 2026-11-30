@@ -138,6 +138,18 @@ for s in sites:
         s['sk']=stonerule.kind(s['sx']); _y=stonerule.year(s['sx'])
         if _y: s['sy']=_y
         if stonerule.differs(_y,s.get('years')): s['sd']=1
+# When a building was begun and finished: tools/built_*.py, each BUILT={id:(ground, stone, done, donek, how, note)} (tools/built.py
+# writes them; tools/builtrule.py holds the rules). 'bd' carries the dates, the line the page shows, the build time, 'q' for a
+# build of a year or less and 'i' for "Seems impossible" (fast, through two or more months that average under 40 F at the nearest
+# weather station in src/normals.json: today's normals, so an estimate, and the app says so).
+import builtrule, normals as _normals
+_NORM=_normals.load(); _BUILT={}
+for f in sorted(glob.glob('tools/built_*.py')):
+    _BUILT.update(importlib.import_module(os.path.basename(f)[:-3]).BUILT)
+for s in sites:
+    v=_BUILT.get(s['id'])
+    if v and not builtrule.row_problem(v):
+        _st=_normals.nearest(_NORM,s['lat'],s['lon']); s['bd']=builtrule.site(v,_st[3] if _st else None,_st[0] if _st else '')
 _one=archrule.unify([s.get('ar',[])+s.get('bb',[]) for s in sites])      # one spelling for one name across the whole map, so a tap on it finds every place
 for s in sites:
     for _k in ('ar','bb'):
