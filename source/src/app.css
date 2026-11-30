@@ -718,3 +718,7 @@ button.tag.acc.a-open,button.tag.acc.a-public{background:color-mix(in srgb,var(-
   #fade:not([hidden])~#banner{bottom:calc(var(--barh) + 66px)} #histf:not([hidden])~#fade:not([hidden])~#banner{bottom:calc(var(--barh) + 108px)}
 }
 @media (orientation:landscape) and (min-width:560px) and (max-height:540px){ #fade{bottom:calc(22px + env(safe-area-inset-bottom,0px))} #histf:not([hidden])~#fade{bottom:66px} #fade:not([hidden])~#banner{bottom:66px} #histf:not([hidden])~#fade:not([hidden])~#banner{bottom:108px} }
+/* when it was built, and the "Seems impossible" mark (builtLine) */
+.builtline .archline{margin-top:8px;color:var(--ink)} .builtline .bhow{font-size:12.5px;white-space:nowrap}
+button.tag.imp{border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);line-height:inherit;margin-right:2px}
+.bwhy{display:block;margin-top:6px;padding:8px 10px;background:var(--accent-soft);border-radius:6px;color:var(--ink)} .bwhy[hidden]{display:none} .bwhy p{margin:0 0 6px} .bwhy p:last-child{margin:0}

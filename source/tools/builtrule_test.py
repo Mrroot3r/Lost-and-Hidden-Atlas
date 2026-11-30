@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Checks tools/builtrule.py: the dates a building was begun and finished, how long it took, and the "Seems impossible" mark.
+   python3 tools/builtrule_test.py
+Run it after changing builtrule.py, built.py or how build_sites.py builds 'bd'. Every place here is made up."""
+import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
+import builtrule as R
+fails=[]
+def ok(name,cond,extra=''):
+    print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(extra)+']') if extra!='' else ''))
+    if not cond: fails.append(name)
+ALB=[24.4,26.8,35.7,48.1,59.6,68.4,73.1,71.4,63.5,51.4,40.5,30.4]      # Albany's normals, January first
+HOW='The county history, page 212, gives both dates.'
+row=lambda g='',c='',f='',k='dedicated',how=HOW,note='':(g,c,f,k,how,note)
+# ---- what a date may be
+ok('a date is a year, a year and month, or a day',all(R.date_ok(d) for d in ('1892','1892-06','1892-06-14')))
+ok('and nothing else',not any(R.date_ok(d) for d in ('June 1892','92','1892-13','1892-02-31','1892-6','18920614','c.1892')))
+# ---- a row
+ok('a full row is accepted',R.row_problem(row('1892-04','1892-06-14','1893-02'))is None,R.row_problem(row('1892-04','1892-06-14','1893-02')))
+ok('one date alone is accepted',R.row_problem(row(c='1892-06-14'))is None)
+ok('no date at all is refused',bool(R.row_problem(row())))
+ok('dates that run backwards are refused',bool(R.row_problem(row(c='1893-06',f='1892-02'))) and bool(R.row_problem(row(g='1892-08',c='1892-06'))))
+ok('a bare year at one end and a month at the other in the same year is not "backwards"',R.row_problem(row(c='1892',f='1892-11'))is None)
+ok('it must say how the dates are known',bool(R.row_problem(row(c='1892-06',f='1893-02',how='a book'))))
+ok('the finish must be one of the known kinds',bool(R.row_problem(row(c='1892-06',f='1893-02',k='ended'))) and R.row_problem(row(c='1892-06',f='1893-02',k='opened'))is None)
+ok('a guess is refused',bool(R.row_problem(row(c='1892-06',f='1893-02',how='Probably about then, judging by the style of it.'))))
+# ---- how long
+s=R.span(row('1892-04','1892-06-14','1893-02'))
+ok('the clock runs from the cornerstone when there is one',s['from']=='stone' and s['lo']==8 and s['hi']==8,s)
+s=R.span(row(g='1892-04',f='1893-02'))
+ok('and from the groundbreaking when there is not, and says so',s['from']=='ground' and s['lo']==10 and s['hi']==10,s)
+s=R.span(row(c='1892',f='1893'))
+ok('bare years give a range, not a false number',s['lo']==1 and s['hi']==23,s)
+s=R.span(row(c='1892-06',f='1893'))
+ok('a month at one end narrows it',s['lo']==7 and s['hi']==18,s)
+ok('with no finish, or no start, there is no build time',R.span(row(c='1892-06'))is None and R.span(row(f='1893-02'))is None)
+ok('the same month is under a month, counted as one',R.span(row(c='1892-06-01',f='1892-06-28'))['hi']==1)
+# ---- fast
+ok('eight months is fast',R.fast(row(c='1892-06',f='1893-02')))
+ok('twelve months is fast; thirteen is not',R.fast(row(c='1892-06',f='1893-06')) and not R.fast(row(c='1892-06',f='1893-07')))
+ok('two bare years in a row are not surely fast',not R.fast(row(c='1892',f='1893')))
+ok('a bare year at both ends, the same year, is fast',R.fast(row(c='1892',f='1892')))
+# ---- cold months and the mark
+ok('June to February in Albany crosses three cold months: December, January, February',R.cold(row(c='1892-06',f='1893-02'),ALB)==[12,1,2],R.cold(row(c='1892-06',f='1893-02'),ALB))
+ok('April to November crosses none (November is 40.5)',R.cold(row(c='1892-04',f='1892-11'),ALB)==[])
+ok('March to October has one, at its start',R.cold(row(c='1892-03',f='1892-10'),ALB)==[3])
+ok('without months at both ends the cold months are not known',R.cold(row(c='1892',f='1893-02'),ALB) is None)
+ok('"Seems impossible": fast, with two or more cold building months',R.seems(row(c='1892-06',f='1893-02'),ALB))
+ok('not for one cold month at the edge',not R.seems(row(c='1892-03',f='1892-10'),ALB))
+ok('not for a slow build, however cold',not R.seems(row(c='1892-06',f='1894-02'),ALB))
+ok('not where it is warm',not R.seems(row(c='1892-06',f='1893-02'),[60]*12))
+ok('and not with no station to go by',not R.seems(row(c='1892-06',f='1893-02'),None))
+# ---- what the site carries
+b=R.site(row('1892-04','1892-06-14','1893-02',note='A marker gives 1894.'),ALB,'Albany Ap, NY')
+ok('the site record has the dates, the finish word, how it is known and the note',b['g']=='1892-04' and b['c']=='1892-06-14' and b['f']=='1893-02' and b['k']=='dedicated' and b['w']==HOW and b['n']=='A marker gives 1894.',b)
+ok('and the build time, the mark, the cold months and the station',b['lo']==8 and b['hi']==8 and b['s']=='stone' and b['q']==1 and b['i']==1 and b['cm']==[12,1,2] and b['st']=='Albany Ap, NY',b)
+b=R.site(row(c='1892',f='1893'),ALB,'Albany Ap, NY')
+ok('a build that is not surely fast carries no mark',b.get('q') is None and b.get('i') is None and b['lo']==1 and b['hi']==23,b)
+# ---- the words
+ok('months in words',R.words(row('1892-04','1892-06-14','1893-02'))=='Built in 8 months: cornerstone June 14, 1892, dedicated February 1893',R.words(row('1892-04','1892-06-14','1893-02')))
+ok('from the groundbreaking',R.words(row(g='1892-04',f='1893-02',k='opened'))=='Built in 10 months: ground broken April 1892, opened February 1893',R.words(row(g='1892-04',f='1893-02',k='opened')))
+ok('bare years',R.words(row(c='1892',f='1893',k='completed'))=='Built in under 2 years: cornerstone 1892, completed 1893',R.words(row(c='1892',f='1893',k='completed')))
+ok('one date only',R.words(row(c='1892-06-14'))=='Cornerstone June 14, 1892')
+ok('over a year',R.words(row(c='1892-06',f='1894-09'))=='Built in 2 years 3 months: cornerstone June 1892, dedicated September 1894',R.words(row(c='1892-06',f='1894-09')))
+print('\n%d FAILED'%len(fails) if fails else '\nbuilt test passed'); sys.exit(1 if fails else 0)
