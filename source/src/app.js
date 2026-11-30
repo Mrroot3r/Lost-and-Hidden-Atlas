@@ -1994,9 +1994,12 @@ function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}
     el('div',{class:'row'},map?el('button',{class:'btn sm pri',id:'ph-move',type:'button',onclick:()=>{ const m=markers.get(s.id); if(m){ m.dragging.enable(); banner('Drag the pin onto the building, then let go.',false,6000); } }},'Move the pin'):null,
       el('button',{class:'btn sm',id:'ph-here',type:'button',onclick:()=>{ s.mv=0; s.prec='exact'; again(); }},'It is right here'))));
   if(s.auto){ const nm=el('input',{type:'text',id:'ph-name',placeholder:'Name, if you know it',maxLength:80,autocomplete:'off','aria-label':'Name of this place'}), q=el('div',{id:'ph-quick',class:'row',style:'margin-top:6px'});
-    QWHAT.filter(w=>w[0]!=='curio').forEach(w=>q.append(el('button',{class:'btn sm',type:'button','data-st':w[0],onclick:()=>{ if(nm.value.trim()) s.name=nm.value.trim(); s.st=w[0]; s.auto=0; again(); banner('Saved: '+s.name+'.',false,3000); }},w[1])));
-    q.append(el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'));
-    box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and what is left of it are enough.'}),nm,q); }
+    /* Odd find too (the owner, November 29, 2026: "a good way to list like statues outside a building"): it is a kind, not a state,
+       so it files the pin under curiosities and leaves it Standing, as the same tap does on a new place (quickAdd). More details
+       has its own line under the four, so the row a cold thumb aims at holds only the answers. */
+    QWHAT.forEach(w=>q.append(el('button',{class:'btn sm',type:'button','data-st':w[0],onclick:()=>{ if(nm.value.trim()) s.name=nm.value.trim(); if(w[0]==='curio'){ s.cat='curio'; s.st='standing'; } else s.st=w[0]; s.auto=0; again(); banner('Saved: '+s.name+'.',false,3000); }},w[1])));
+    box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and one tap are enough.'}),nm,q,
+      el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'))); }
   const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
   box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
   const t0=ph.length?ph[0].t:0, before=pinsOf(l).filter(x=>x.id!==s.id).map(x=>({x:x,t:(pinPhotos(l,x.id)[0]||{}).t||0})).filter(o=>o.t&&o.t<t0).sort((a,b)=>b.t-a.t)[0];

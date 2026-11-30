@@ -170,6 +170,9 @@ const { chromium, devices } = require('playwright');
         const a=document.querySelector('#fade').getBoundingClientRect(), h=document.querySelector('#histf'), b=h.getBoundingClientRect(), bk=document.querySelector('#mapback').getBoundingClientRect(), clear=(x,y)=>x.top>=y.bottom||x.bottom<=y.top||x.right<=y.left||x.left>=y.right; const out={shown:!h.hidden,apart:clear(a,b),back:clear(a,bk)&&clear(b,bk)}; document.querySelector('#lb-hist').click(); document.querySelector('#mapback').click(); return out; });
       ok('with the old map\'s control up too, the two do not cover each other or the Back button',two.shown&&two.apart&&two.back,JSON.stringify(two)); await p.waitForTimeout(400); }
     await p.evaluate(()=>{ const i=document.querySelector('#fade-op'); i.value='0.35'; i.dispatchEvent(new Event('input',{bubbles:true})); }); await p.waitForTimeout(500); s=await st();
+    /* the choice is written 250 ms after the LAST save anywhere on the page, and the map is still settling from the step above
+       (its own saves put the write off): wait for the write, up to 4 s, not for a fixed half second (failed 2 runs in 4, November 29, 2026) */
+    for(let i=0;i<20&&!(s.kept&&Math.abs(s.kept.op-0.35)<0.01);i++){ await p.waitForTimeout(200); s=await st(); }
     ok('sliding it fades the layer on top',Math.abs(+s.op-0.35)<0.01,s.op);
     ok('what was chosen is kept: on, Overlay, the layer and the strength',!!s.kept&&s.kept.on===true&&s.kept.mode==='fade'&&Math.abs(s.kept.op-0.35)<0.01&&!!s.kept.key,JSON.stringify(s.kept));
     await p.reload(); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(900); s=await st();

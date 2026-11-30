@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
   const log=(id,extra)=>Object.assign({id:id,name:'Made-up walk '+id,site:null,t0:T0,t1:pts[pts.length-1][2],pts:pts,notes:[{t:at(300),x:'A note',la:ll(300,0)[0],lo:ll(300,0)[1]}],media:JSON.parse(JSON.stringify(media))},extra||{});
   await c.addInitScript(([logs])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injP')) return; sessionStorage.setItem('injP','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[[log('logA'),log('logB',{cuts:[at(105)]}),log('logC')]]);
   await p.goto(url); await p.waitForFunction(()=>window.__atlasMap&&window.__atlasTrack); await p.waitForTimeout(600);
-  const mine=()=>p.evaluate(()=>window.__atlasNM.custom().filter(x=>x.from&&x.from.ph).map(x=>({id:x.id,log:x.from.log,name:x.name,st:x.st,prec:x.prec,mv:x.mv,auto:x.auto,lat:x.lat,lon:x.lon,n:(JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}').logs||[]).length})));
+  const mine=()=>p.evaluate(()=>window.__atlasNM.custom().filter(x=>x.from&&x.from.ph).map(x=>({id:x.id,log:x.from.log,name:x.name,st:x.st,cat:x.cat,prec:x.prec,mv:x.mv,auto:x.auto,lat:x.lat,lon:x.lon,n:(JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}').logs||[]).length})));
   const photosOf=(logId)=>p.evaluate(logId=>{ const l=window.__atlasTrack.log(logId), o={}; (l.media||[]).forEach(m=>{ if(m.pp) (o[m.pp]=o[m.pp]||[]).push(m.id); }); return o; },logId);
   const made=await p.evaluate(()=>window.__atlasTrack.pins('logA')); await p.waitForTimeout(400);
   let P=await mine(), G=await photosOf('logA'); const groups=Object.values(G).map(x=>x.join('+')).sort().join(' ');
@@ -37,9 +37,10 @@ const { chromium } = require('playwright');
   // ---- the pin's page
   const aid=Object.keys(G).find(k=>G[k].join('+')==='a1+a2');
   await p.evaluate(id=>{ location.hash='#'+id; },aid); await p.waitForTimeout(900);
-  const box=()=>p.evaluate(()=>{ const b=document.querySelector('#phpin'); if(!b) return null; return {thumbs:b.querySelectorAll('.phs .ph').length,split:b.querySelectorAll('.phsplit').length,move:!!b.querySelector('#ph-move'),here:!!b.querySelector('#ph-here'),name:!!b.querySelector('#ph-name'),st:[...b.querySelectorAll('#ph-quick [data-st]')].map(x=>x.textContent).join('|'),more:!!b.querySelector('#ph-more'),join:!!b.querySelector('#ph-join'),text:b.innerText.replace(/\n+/g,' ')}; });
+  const box=()=>p.evaluate(()=>{ const b=document.querySelector('#phpin'); if(!b) return null; return {thumbs:b.querySelectorAll('.phs .ph').length,split:b.querySelectorAll('.phsplit').length,move:!!b.querySelector('#ph-move'),here:!!b.querySelector('#ph-here'),name:!!b.querySelector('#ph-name'),st:[...b.querySelectorAll('#ph-quick [data-st]')].map(x=>x.textContent).join('|'),more:!!b.querySelector('#ph-more'),oneRow:(()=>{ const r=[...b.querySelectorAll('#ph-quick [data-st]')].map(x=>Math.round(x.getBoundingClientRect().top)); return r.length>0&&r.every(t=>Math.abs(t-r[0])<=2); })(),moreBelow:(()=>{ const q=b.querySelector('#ph-quick'), m=b.querySelector('#ph-more'); return !!q&&!!m&&!q.contains(m)&&m.getBoundingClientRect().top>=q.getBoundingClientRect().bottom-1; })(),fits:[...b.querySelectorAll('#ph-quick [data-st]')].every(x=>{ const r=x.getBoundingClientRect(); return r.left>=0&&r.right<=innerWidth; }),join:!!b.querySelector('#ph-join'),text:b.innerText.replace(/\n+/g,' ')}; });
   let B=await box(); await p.screenshot({path:'/tmp/pins_page.png'});
-  ok('its page shows its two pictures, asks only for a name and Standing, Ruin or Trace, and offers more',!!B&&B.thumbs===2&&B.name&&B.st==='Standing|Ruin|Trace'&&B.more,JSON.stringify(B));
+  ok('its page shows its two pictures, asks only for a name and Standing, Ruin, Trace or Odd find, and offers more',!!B&&B.thumbs===2&&B.name&&B.st==='Standing|Ruin|Trace|Odd find'&&B.more,JSON.stringify(B));
+  ok('the four choices sit in one row on a phone, with More details on its own line under them',!!B&&B.oneRow&&B.fits&&B.moreBelow,JSON.stringify([B&&B.oneRow,B&&B.fits,B&&B.moreBelow]));
   ok('it reminds the reader that the pin is where the camera stood, with a button to move it',!!B&&B.move&&B.here&&/where you stood/.test(B.text));
   await p.fill('#ph-name','Brick mill by the creek'); await p.click('#ph-quick [data-st="ruins"]'); await p.waitForTimeout(500);
   P=await mine(); ok('a name and one tap on Ruin are saved, and the short questions go away',(P.find(x=>x.id===aid)||{}).name==='Brick mill by the creek'&&P.find(x=>x.id===aid).st==='ruins'&&!P.find(x=>x.id===aid).auto&&!(await box()).name,JSON.stringify(P.find(x=>x.id===aid)));
@@ -50,6 +51,12 @@ const { chromium } = require('playwright');
   ok('the new pin offers to join the pin before it',(await box()).join);
   await p.click('#ph-join'); await p.waitForTimeout(700); P=await mine(); GA=await photosOf('logA');
   ok('"Join with the pin before" puts the pictures back on one pin and takes the spare pin away',P.filter(x=>x.log==='logA').length===3&&GA[aid].join('+')==='a1+a2'&&!P.some(x=>x.id===a2),JSON.stringify(Object.values(GA)));
+  // ---- Odd find: a statue outside a building is a curiosity, not a ruin (the owner, November 29, 2026)
+  { const GB2=await photosOf('logB'), bid=Object.keys(GB2).find(k=>GB2[k].join()==='b1');
+    await p.evaluate(id=>{ location.hash='#'+id; },bid); await p.waitForTimeout(800);
+    await p.fill('#ph-name','Stone lion by the steps'); await p.click('#ph-quick [data-st="curio"]'); await p.waitForTimeout(500);
+    const od=(await mine()).find(x=>x.id===bid)||{};
+    ok('Odd find on a picture pin files it under curiosities, standing, with its name, and the short questions go away',od.cat==='curio'&&od.st==='standing'&&od.name==='Stone lion by the steps'&&!od.auto&&!(await box()).name,JSON.stringify(od)); }
   // ---- the reminder and the filter
   const count=()=>p.evaluate(()=>parseInt(document.querySelector('#count').textContent,10));
   await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); await p.click('#filt-btn'); await p.waitForTimeout(300);
