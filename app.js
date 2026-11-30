@@ -1986,7 +1986,9 @@ function photoPinNew(l,m0){ const at=mPos(l,m0)||[0,0], tm=new Date(m0.t*1000).t
   U.custom.push(o); return o; }
 function photoPins(l){ if(!l||l.imp||l===rec||!pref('photoPins')) return 0; const live=new Set(U.custom.map(x=>x.id)), cuts=l.cuts||[]; let made=0, g=null;
   loosePhotos(l).slice().sort((a,b)=>a.t-b.t).forEach(m=>{ if(m.pp&&live.has(m.pp)){ g=null; return; } const at=mPos(l,m); if(!at) return; const stay=stayAt(l,m.t);
-    const same=g&&!cuts.some(c=>c>g.t&&c<=m.t)&&(stay?g.stay===stay:(!g.stay&&hav(g.at[0],g.at[1],at[0],at[1])*1609.34<=25));
+    /* one stay, OR within 25 m of the group's first picture. It used to be one or the other by whether THIS picture was in a stay, so a
+       picture taken standing and the next taken at the same spot after a loop never joined (the owner's walk, November 29, 2026). */
+    const same=g&&!cuts.some(c=>c>g.t&&c<=m.t)&&((!!stay&&g.stay===stay)||hav(g.at[0],g.at[1],at[0],at[1])*1609.34<=25);
     if(!same){ g={id:photoPinNew(l,m).id,at:at,stay:stay}; made++; } m.pp=g.id; g.t=m.t; });
   if(made){ save(); refresh(); } return made; }
 function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}), again=x=>{ saveNow(); HAY.delete(s.id); refresh(); const y=byId((x||s).id); if(y) select(y,null); else deselect(); };
