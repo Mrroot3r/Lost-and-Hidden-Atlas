@@ -1,0 +1,21 @@
+# Hours, looked up after the places were written (tools/hours.py set). id: (hours or ?, day read, page, [opens to visitors])
+HOURS={
+ 'anacortes-carnegie-library':('Museum: Wed-Sat 11am-4pm', '2026-11-30', 'https://museum.cityofanacortes.org/', True),
+ 'berlin-carnegie-library-wi':('Library: Mon-Thu 9am-8pm, Fri 9am-6pm, Sat 9am-5pm', '2026-11-30', 'https://berlinlibrary.org/aboutus', True),
+ 'brookings-carnegie-library-sd':('Gallery: Thu-Fri 12-5pm, Sat-Sun 2-5pm', '2026-11-30', 'https://www.brookingsartscouncil.org/', True),
+ 'brush-carnegie-library-co':('Library: Mon-Thu 9am-8pm, Fri-Sat 10am-5pm; closed Sun and major holidays', '2026-11-30', 'https://emcld.specialdistrict.org/contact-us', True),
+ 'cordele-carnegie-library-ga':('Library: Mon-Wed 10am-6pm, Thu-Fri 10am-4pm, Sat 10am-2pm', '2026-11-30', 'https://lbrls.org/', True),
+ 'desert-view-watchtower':('Ground floor and park store daily 9am-5pm; upper floors 9am-5pm when staffed, last entry 4pm, free timed tickets, 25 at a time', '2026-11-30', 'https://www.nps.gov/grca/planyourvisit/desert-view.htm', True),
+ 'detroit-lakes-carnegie-library-mn':('?', '2026-11-30', 'https://larl.org/detroitlakes'),
+ 'eatonton-carnegie-library-ga':('Library: Mon-Wed and Fri 9am-6pm, Thu 9am-8pm, Sat 10am-4pm, Sun 2-6pm', '2026-11-30', 'https://www.azalealibraries.org/member-libraries', True),
+ 'enterprise-carnegie-library-or':('Library: Mon-Fri 10am-6pm', '2026-11-30', 'https://www.enterpriseoregon.gov/public-library/page/library-home', True),
+ 'jefferson-carnegie-library-tx':('Library: Mon-Fri 10am-5pm, Sat 10am-3pm; closed Sun', '2026-11-30', 'http://jeffersoncarnegielibrary.org/', True),
+ 'jemison-carnegie-heritage-hall-talladega':('Museum: Tue-Fri 10am-4pm', '2026-11-30', 'https://www.heritagehallmuseum.org/', True),
+ 'lavonia-carnegie-library-ga':('Library: Mon and Wed 10am-8pm, Tue and Fri 10am-6pm, Sat 10am-2pm; closed Thu and Sun', '2026-11-30', 'https://athenslibrary.org/location/lavonia-carnegie-library/', True),
+ 'mcminnville-carnegie-library-or':('Library: Tue-Wed 10am-7pm, Thu-Sat 10am-5pm; closed Sun-Mon', '2026-11-30', 'https://www.mcminnvilleoregon.gov/library', True),
+ 'meridian-carnegie-library-ms':('Museum: Tue-Sat 11am-4pm', '2026-11-30', 'https://www.meridianmuseum.org/', True),
+ 'pelham-carnegie-library-ga':('?', '2026-11-30', 'https://desototrail.org/hours--locations.html'),
+ 'redfield-carnegie-library-sd':('Library: Mon, Wed, Fri noon-5pm; Tue and Thu 10am-noon and 1-8pm; Sat 10am-4pm', '2026-11-30', 'https://www.city.redfield-sd.com/departments/carnegie-library', True),
+ 'st-landry-catholic-church':('Mass: Sat 4pm; Sun 8am, 10am, 5pm; Mon, Wed-Fri 12:05pm; first Sat 8am. Confession 30 min before weekday Mass, Sat 3-3:45pm, Sun 4:15-4:45pm', '2026-11-30', 'http://stlandrycatholicchurch.com/', True),
+ 'union-carnegie-library-or':('Library: Mon 10am-6pm, Tue-Thu 10am-5pm, Fri 10am-4pm; closed Sat-Sun', '2026-11-30', 'https://www.cityofunionor.gov/pages/union-carnegie-public-library', True),
+}
