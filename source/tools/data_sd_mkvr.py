@@ -1,0 +1,70 @@
+# November 30, 2026: Custer County, South Dakota (Custer, Custer State Park, Buffalo Gap).
+# First pass at the Black Hills end of the county: the log buildings of the 1920s (a community hall built for a
+# President's visit, a poet's cabin, a governor's summer house), a log schoolhouse of 1887, a pattern-book school of 1914,
+# a CCC officers' cabin, and a false-front railroad town.
+# Facts come from the National Register records and nomination forms (read with tools/form.py), the South Dakota Game,
+# Fish and Parks page for Custer State Park, and Wikipedia (read with tools/wiki_raw.py). Where a source did not say, the entry says "not checked".
+from data_b import N
+from data_ma import W
+BATCH={'key':'sd_mkvr','label':'Custer County, South Dakota: log buildings, schools and a prairie railroad town','added':'2026-11-30 00:39'}
+def NR(n,label='National Register record'): return [label,'https://npgallery.nps.gov/AssetDetail/NRIS/%s'%n]
+GFP=['SD Game, Fish and Parks: Custer State Park','https://gfp.sd.gov/parks/detail/custer-state-park/']
+PLACES=[
+N('badger-hole-custer-state-park','Badger Hole (Badger Clark\'s cabin)','Custer State Park','sd','landmark','standing',43.75748,-103.45825,'site','open','walk','','1910–',
+  'The home of Charles Badger Clark (1883–1957), the cowboy poet, who became South Dakota\'s first poet laureate. After recovering from tuberculosis on an Arizona ranch he came back to the Black Hills and leased a cabin site in what is now Custer State Park in 1910. He built a small cabin first and lived in it while he built the larger house, the "Badger Hole". The State took it from his heirs on the condition that it be kept as a museum.',
+  'A 30-foot-square building with a lower part and a big fireplace of native stone (the fireplace is white feldspar set in dark cement) and a shingled upper part stained brown, under tall ponderosa pines. The nomination form of 1973 says it holds Clark\'s books, pictures and furniture as he left them, with a kitchen and a plain bedroom; he had no electricity and carried water from a spring. A path with pole rails climbs from the parking area.',
+  'A poet\'s one-man log-and-stone cabin, left as he lived.',
+  accn='In Custer State Park, owned by the State of South Dakota (Game, Fish and Parks). The park charges an entrance fee, $25 per vehicle for 1 to 7 days on the park\'s page. Park guides of different years give different seasons and hours for the cabin (one: Memorial Day to August 31, 10 a.m. to 5 p.m.; a later one: 9 a.m. to 4 p.m.), so the hours below are not confirmed: call the park, 605-394-2693. Parking is at a small lot at the end of Badger Hole Cabin Road, about half a mile south of US 16A. Pets are not allowed in park buildings.',
+  links=[W('Custer State Park'),NR('73001740'),GFP],
+  conf='mixed',th=[43.75749,-103.45766],thn='Lot at the end of Badger Hole Cabin Road',brick='no',hours='?'),
+N('cold-springs-schoolhouse-custer','Cold Springs Schoolhouse','Custer','sd','civic','standing',43.62331,-103.50715,'site','view','drive','','1887–',
+  'A one-room log school built in 1887 that, for 63 years, was also the community\'s meeting house, church and dance hall. The Register nomination calls it one of the last log schoolhouses in the state, and says a Senior Citizens group had restored it to its original condition. One man was educated there, married, celebrated his fiftieth wedding anniversary at the school, and is buried in the cemetery nearby.',
+  'A 28-by-30-foot building of flush-notched logs chinked with mortar, six windows and one door, cedar-shingle roof, a small chimney at the back and a stone foundation (1973 form). Whether it can be entered, and its present condition, were not checked.',
+  accn='The record places it southeast of Custer off State Route 336 in the Black Hills National Forest. Ownership today and whether it is open were not checked: look from the road and do not enter unless it is open. The nearest mapped parking is a lot on State Highway 87 about a mile and a quarter east, which is not at the school.',
+  links=[NR('73001741')],
+  conf='mixed',brick='no'),
+N('norbeck-summer-house-valhalla','Peter Norbeck Summer House (Valhalla)','Custer State Park','sd','landmark','standing',43.80188,-103.4513,'area','view','drive','','1927–',
+  'Built in 1927 in Custer State Park by Peter Norbeck (1870–1936), the first South Dakotan born in the state to be elected governor and later a U.S. senator and a leader in conservation. He named the log house Valhalla, the Norse heaven, after his Swedish parents\' homeland. The Register form lists C. C. Gideon as architect or builder and credits it with showing how sophisticated log building can be.',
+  'A large one-and-a-half-story house of rounded logs with saddle-notched corners, a porch built wholly of logs, three dormers, a big chimney of irregular stone, and a one-story log wing added in the 1930s. It stands halfway up a hillside above Grace Coolidge Creek. Interior not checked.',
+  accn='In Custer State Park, State of South Dakota. Whether the building can be visited, and the way to it, were not checked: the park charges an entrance fee ($25 per vehicle for 1 to 7 days on the park\'s page). Ask at the park visitor center before going to look.',
+  links=[W('Peter Norbeck Summer House'),NR('77001241'),GFP],
+  arch='C. C. Gideon',archw='National Register nomination (1976): "Builder/Architect: C.C. Gideon"',
+  conf='mixed',brick='no'),
+N('grace-coolidge-memorial-log-building-custer','Grace Coolidge Memorial Log Building','Custer','sd','civic','standing',43.76774,-103.59823,'exact','view','walk','','1926–',
+  'A community hall of Black Hills logs built in 1926 by the Custer Women\'s Civic Club, which raised the money with dinners and rummage sales and bought the logs for $70 through the Forest Service. Berge Bergeland, an expert in log construction, prepared them for a fee of $1,500. It was finished for the 1927 Gold Discovery Days, and Mrs. Grace Coolidge, there with the President for his summer in the Black Hills, accepted an invitation to tea at its dedication. It later held the county library, a western museum, a toy factory and Black Hills Playhouse shows.',
+  'One of the largest surviving log buildings in South Dakota: 50 by 100 feet, one big room under a gambrel roof that looks two storeys from outside, with an arched window over the door, diagonal braces under the eaves, a stone chimney on the west side and log buttresses added in 1986 to hold it up. Many windows were covered over to stop vandalism. Present use and interior not checked.',
+  accn='On the corner of Seventh and Crook Streets in Custer; the women gave it to the city in the 1950s, so it is probably city property (not checked). Look from the street. Whether it is open to visitors was not checked.',
+  links=[NR('01000680')],
+  arch='Berge Bergeland',archw='National Register nomination (2000): "Berge Bergland, an expert in log construction, was then hired to prepare the logs"; listed as architect/builder Berge Bergeland',
+  conf='mixed',brick='no'),
+N('fourmile-school-no-21','Fourmile School No. 21','Custer','sd','civic','standing',43.72834,-103.67557,'exact','view','drive','','1914–1979',
+  'A rural school built in 1914 from a pattern-book plan bought from the Smith Heating Company, which also supplied a hot-air furnace; neighbours did the work under a Mr. Wilkenson. It replaced a log school of the 1890s that burned in 1927. It taught the children of one Black Hills district until 1979; one family had pupils there for more than eighty years. Seventh Day Adventists bought it and held church school there until 1989.',
+  'A nearly square wood-frame building with clapboard siding, a hipped roof with flared eaves, a large classroom, two cloakrooms and a vestibule, with a band of windows along one side, on concrete footings. Present condition and interior not checked.',
+  accn='A quarter mile south of Fourmile Junction on US 16, on Pleasant Valley Road. Private in 1990 (nomination); present owner not checked. Look from the road.',
+  links=[NR('90002208')],
+  builder='Smith Heating Company (plan); local residents under a Mr. Wilkenson',archw='National Register nomination (1990): "Architect/Builder: Smith Heating Co. Wilkenson, Mr."',
+  conf='mixed',brick='no'),
+N('ccc-camp-custer-officers-cabin','CCC Camp Custer Officers\' Cabin','Custer','sd','inst','standing',43.80724,-103.71697,'site','view','drive','','1934–',
+  'A log cabin built in 1934 by workers of the Civilian Conservation Corps at Camp Custer, one of the camps that put young men to work in the Black Hills during the Depression. The Register form (1992) picked it as a good example of the plain "rustic" style the Corps used there; a second officers\' cabin a few yards south, once identical, has been altered and was left out.',
+  'A rectangular cabin of horizontal pine logs with saddle-notched corners, the log ends cut in staggered lengths so they flare out at the corners, a low gable roof and a huge chimney of rough native stone at the north end. Inside: knotty pine, log handrails, a stone fireplace with a pine mantel, and a split-level plan. Two privies and a worn barn stand nearby.',
+  'A cabin that outlived its camp.',
+  accn='About eight miles northwest of Custer on Custer County 292. Private land in 1992 (nomination); owner not checked. Look from the public road only. The point is placed from the listing\'s position and the track of the road.',
+  links=[NR('92000684')],
+  builder='Civilian Conservation Corps',archw='National Register record: architect given as Civilian Conservation Corps; nomination says it was built by CCC workers',
+  conf='mixed',brick='no'),
+N('buffalo-gap-historic-commercial-district','Buffalo Gap Historic Commercial District','Buffalo Gap','sd','town','standing',43.49192,-103.31194,'area','public','walk','','1885–1939',
+  'A railroad town at the eastern foot of the Black Hills, begun as the Boland brothers\' stage station of 1874 or 1875 on the Sidney-Deadwood trail, where the post office was a pigeon-holed beer case. The town was platted in 1885 when the Fremont, Elkhorn and Missouri Valley railroad came, with Main Street laid out square to the tracks. The nomination (1995) says the district kept the look of an early twentieth-century frontier town.',
+  'About five blocks of Main, Walnut and Second Streets: modest false-front stores, banks, a former land office, two hotels, a church, a gas station, community buildings and a grain elevator, with cottonwoods, cement sidewalks and, in 1995, unpaved streets. About half the nearby houses were empty then. Which buildings survive today was not checked: a boundary decrease was approved in January 2024.',
+  accn='The streets are the town of Buffalo Gap\'s public roads (the aerial shows the district\'s dirt streets); the pin is on Main Street. Individual buildings are private or town-owned; look from the street. Hours and what is open were not checked.',
+  links=[W('Buffalo Gap Historic Commercial District'),NR('95000774')],
+  conf='mixed',brick='?'),
+]
+PIN_NOTES={
+ 'badger-hole-custer-state-park':'The listing\'s coordinate, with the 1973 form\'s latitude and longitude, put the pin at the cabin; the mapped lot 47 m east is the parking.',
+ 'cold-springs-schoolhouse-custer':'The Register point, which agrees with the form\'s degrees and minutes; not seen on the aerial in the field.',
+ 'norbeck-summer-house-valhalla':'The Register point, which Wikipedia also gives; the aerial shows only dark forest there, so the pin marks the area.',
+ 'grace-coolidge-memorial-log-building-custer':'The Register point on the corner of Seventh and Crook Streets.',
+ 'fourmile-school-no-21':'The Register point, quarter mile south of Fourmile Junction.',
+ 'ccc-camp-custer-officers-cabin':'The Register point only; the aerial was checked for a building at the spot.',
+ 'buffalo-gap-historic-commercial-district':'The middle of the district as the Register gives it.',
+}
