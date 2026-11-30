@@ -7,6 +7,10 @@ tools/archrule.py holds the rules and the list of spellings.
                                       tools/archs_<four letters>.py, which goes out with tools/publish.sh
    python3 tools/archs.py rows <file.json>   many at once: {"<id>": ["<architects>", "<builder>", "<how it is known>"]}; a place that
                                       names somebody already is left alone
+   python3 tools/archs.py next [N]     the architects job (PROMPTS.md, job 11): N places (20) that name nobody, in a different order
+                                      each time, those whose write-up speaks of an architect or a builder first, with their sources
+   python3 tools/archs.py none <id> "<what you read, and that it names nobody>"
+                                      record that you looked and no source names anybody, so the place is not handed out again
    python3 tools/archs.py list [name]  everything recorded in the archs files, or the rows that name somebody
    python3 tools/archs.py count        how many places each name is on, most first (from build/sites.json)
    python3 tools/archs.py wikidata     fill in from Wikidata, in one question: every National Register listing's
@@ -63,6 +67,26 @@ if a[:1]==['rows']:      # many at once, from a file: {"<id>": ["<architects>", 
     by=put(rows) if rows else {}
     for b in bad[:40]: print('  refused  '+b)
     print('%d row(s) recorded in %s; %d refused.'%(len(rows),', '.join(by) or 'no file',len(bad))); sys.exit(0)
+if a[:1]==['none']:
+    if len(a)!=3: sys.exit('python3 tools/archs.py none <id> "<what you read, and that it names nobody>"')
+    pid=a[1]; row=('','',A.LOOKED+a[2].strip())
+    if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
+    p=A.row_problem(row)
+    if p: sys.exit('Not recorded: '+p)
+    was=allrows().get(pid)
+    if was and not A.looked(was): sys.exit('%s already names somebody on record; left as it is.'%pid)
+    by=put({pid:row}); print('Recorded in %s: %s  looked, nobody named. It will not be handed out again.'%(list(by)[0],pid)); sys.exit(0)
+if a[:1]==['next']:
+    n=int(a[1]) if len(a)>1 and a[1].isdigit() else 20
+    d=allrows(); W=[s for s in sites() if A.wants(s) and s['id'] not in d]; random.shuffle(W); W.sort(key=A.rank)      # the sort keeps the shuffle inside each rank
+    print('%d place(s) name no architect or builder; the write-up of %d of them speaks of one. Here are %d:'%(len(W),sum(1 for s in W if A.rank(s)==0),min(n,len(W))))
+    for s in W[:n]:
+        print('\n%s\n    %s, %s (%s; %s)'%(s['id'],s.get('name',''),s.get('town',''),s.get('years','') or 'no years',s.get('cat','')))
+        if A.speaks(s): print('    the write-up: "%s"'%A.speaks(s)[:260])
+        for l in (s.get('links') or [])[:6]:
+            if isinstance(l,(list,tuple)) and len(l)>1: print('    - %s: %s'%(str(l[0])[:60],l[1]))
+    if not W: print('Nothing waits.')
+    sys.exit(0)
 if a[:1]==['list']:
     d=allrows(); q=A.key(a[1]) if len(a)>1 else ''; n=0
     for k in sorted(d):

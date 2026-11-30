@@ -14,6 +14,8 @@ Recorded, each from a source, in tools/built_*.py as a row (ground, stone, done,
   donek   which kind of finish the source means     opened, dedicated, completed, occupied or consecrated
   how     HOW THE DATES ARE KNOWN                   the source and what it says; never worked out from the style or guessed
   note    where sources disagree, the other version and who gives it (both are shown; neither is picked)
+A row may instead hold no date at all and a 'how' that begins "Looked: " and says what was read (built.py none): the record
+that somebody looked and no source gives a date. It puts nothing on the place; it only keeps the hourly job from asking again.
 Worked out here, never typed:
   the build time (span): from the cornerstone to the finish; with no cornerstone date, from the groundbreaking, and the
     page says which. A bare year at either end gives a range, not a number.
@@ -45,7 +47,10 @@ def _start(row):
 def row_problem(row):
     if not isinstance(row,(tuple,list)) or len(row)!=6: return 'a row is (ground, stone, done, donek, how, note)'
     g,c,f,k,how,note=[str(x or '').strip() for x in row]
-    if not (g or c or f): return 'give a date: when ground was broken, when the cornerstone was laid or when it was finished'
+    if not (g or c or f):
+        # no date at all is allowed for one thing only: the record that somebody read the sources and found none (built.py none)
+        if how.startswith(LOOKED): return None if len(how)>=len(LOOKED)+12 else 'say what you read and that it gives no date (a dozen characters at least)'
+        return 'give a date: when ground was broken, when the cornerstone was laid or when it was finished'
     for nm,d in (('ground',g),('stone',c),('done',f)):
         if d and not date_ok(d): return "%s '%s' is not a date: write 1892, 1892-06 or 1892-06-14"%(nm,d)
     if f and k not in DONE: return "say which finish the source means (donek): "+', '.join(DONE)
@@ -56,6 +61,21 @@ def row_problem(row):
     if re.search(r'\b(probably|perhaps|presumably|likely|i think|guess|judging by|from the style|about then|must have)\b',how,re.I): return 'how the dates are known reads as a guess: give the source, or leave the date out'
     if len(note)>300: return 'the note is too long (300 characters at most)'
     return None
+LOOKED='Looked: '      # how a row begins that records only that somebody looked: the hourly job does not hand that place out again
+NOT_ASKED=('town','lidar','burial','canal')      # kinds the job does not ask about: not one building with a first stone and a finish
+def looked(row):
+    """a row with no date, written by built.py none: the sources were read and give no date"""
+    if not isinstance(row,(tuple,list)) or len(row)!=6: return False
+    g,c,f,k,how,note=[str(x or '').strip() for x in row]
+    return not (g or c or f) and how.startswith(LOOKED)
+def wants(s):
+    """is this place one the dates job asks about? A building that stands or is a ruin, with no dates yet"""
+    return not str(s.get('id','')).startswith('lm-') and s.get('st') in ('standing','ruins') and s.get('cat') not in NOT_ASKED and not s.get('bd')
+def rank(s):
+    """0 first: built within one to three calendar years by its 'years', with a source to read; then others with a source; last, none"""
+    y=re.findall(r'(?<!\d)(1[5-9]\d\d|20[0-2]\d)(?!\d)',str(s.get('years') or '')[:40]); link=bool(s.get('links'))
+    short=bool(y) and 0<=(int(y[1]) if len(y)>1 else int(y[0]))-int(y[0])<=2
+    return 0 if short and link else (1 if link else 2)
 def span(row):
     """{'from': 'stone' or 'ground', 'lo': the fewest months it can have taken, 'hi': the most}, or None with an end missing"""
     kind,st=_start(row); f=str(row[2] or '').strip()
@@ -107,6 +127,7 @@ def words(row):
 def site(row,normals,station):
     """what build_sites.py puts on a place as 'bd' (the app shows it and filters by it)"""
     g,c,f,k,how,note=[str(x or '').strip() for x in row]
+    if not (g or c or f): return None      # somebody looked and found no date: nothing goes on the place
     b={'t':words(row),'w':how}
     for key,v in (('g',g),('c',c),('f',f),('n',note)):
         if v: b[key]=v

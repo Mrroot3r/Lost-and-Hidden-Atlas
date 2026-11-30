@@ -62,6 +62,33 @@ ok('the site record has the dates, the finish word, how it is known and the note
 ok('and the build time, the mark, the cold months and the station',b['lo']==8 and b['hi']==8 and b['s']=='stone' and b['q']==1 and b['i']==1 and b['cm']==[12,1,2] and b['st']=='Albany Ap, NY',b)
 b=R.site(row(c='1892',f='1893'),ALB,'Albany Ap, NY')
 ok('a build that is not surely fast carries no mark',b.get('q') is None and b.get('i') is None and b['lo']==1 and b['hi']==23,b)
+# ---- a place somebody looked at and found no date for (so the hourly job does not look again), and which places the job asks about
+LK=('','','','','Looked: Wikipedia and the Register form give only the year 1904','')
+ok('a row with no date that says what was read is a record that somebody looked',R.row_problem(LK) is None and R.looked(LK) and not R.looked(row(c='1892-06',f='1893-02')))
+ok('no date and no "Looked:" is still refused',bool(R.row_problem(('','','','','Wikipedia gives only the year 1904',''))) and bool(R.row_problem(('','','','','Looked: x',''))))
+ok('a looked row puts nothing on the place',R.site(LK,ALB,'Albany Ap, NY') is None)
+ok('the job asks about buildings that stand or are ruins, not thin landmark pins, towns, LiDAR finds or places that are gone',
+   R.wants(dict(id='a',st='standing',cat='civic')) and R.wants(dict(id='b',st='ruins',cat='industry')) and not R.wants(dict(id='lm-x',st='standing',cat='landmark'))
+   and not R.wants(dict(id='c',st='standing',cat='town')) and not R.wants(dict(id='d',st='traces',cat='lidar')) and not R.wants(dict(id='e',st='gone',cat='civic')) and not R.wants(dict(id='f',st='standing',cat='civic',bd={'t':'x'})))
+ok('built over one to three calendar years, with a source to read, comes first',R.rank(dict(years='1903–1904',links=[['w','u']]))==0 and R.rank(dict(years='1904',links=[['w','u']]))==0
+   and R.rank(dict(years='1888–1897',links=[['w','u']]))==1 and R.rank(dict(years='1904',links=[]))==2,[R.rank(dict(years='1903–1904',links=[['w','u']])),R.rank(dict(years='1888–1897',links=[['w','u']])),R.rank(dict(years='1904',links=[]))])
+# ---- the tool's two commands for the hourly job, in a scratch copy
+import tempfile,shutil,subprocess,json,re as _re
+_d=tempfile.mkdtemp(); _T=os.path.join(_d,'tools'); os.makedirs(_T); os.makedirs(os.path.join(_d,'build')); os.makedirs(os.path.join(_d,'src'))
+for _f in('built.py','builtrule.py','normals.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
+json.dump([],open(os.path.join(_d,'src','normals.json'),'w'))
+json.dump([dict(id='a-library',name='A Library',town='X',st='standing',cat='civic',years='1903–1904',lat=42,lon=-73,links=[['Wikipedia: A Library','https://example.org/a']],story='The cornerstone was laid in 1903.'),
+           dict(id='b-mill',name='B Mill',town='X',st='ruins',cat='industry',years='1850–1890',lat=42,lon=-73,links=[['A page','https://example.org/b']]),
+           dict(id='c-town',name='C Town',town='X',st='gone',cat='town',years='1800',lat=42,lon=-73,links=[]),
+           dict(id='d-hall',name='D Hall',town='X',st='standing',cat='civic',years='1910',lat=42,lon=-73,links=[['p','https://example.org/d']],bd={'t':'Cornerstone 1910'})],open(os.path.join(_d,'build','sites.json'),'w'))
+def _run(*a): return subprocess.run([sys.executable,os.path.join(_T,'built.py')]+list(a),capture_output=True,text=True,cwd=_d)
+_r=_run('next','5'); _o=_r.stdout
+ok('next lists the places that wait, short builds first, with their sources, and leaves out towns and places that have dates',_r.returncode==0 and _o.find('a-library')>=0 and _o.find('b-mill')>_o.find('a-library') and 'c-town' not in _o and 'd-hall' not in _o and 'https://example.org/a' in _o,(_o+_r.stderr)[-300:])
+_r=_run('none','b-mill','The page gives 1850 for the first mill and nothing closer'); _fs=[f for f in os.listdir(_T) if _re.fullmatch(r'built_[a-z]{4}\.py',f)]
+ok('none records that somebody looked, in this workspace\'s own file',_r.returncode==0 and len(_fs)==1 and 'Looked: The page gives 1850' in open(os.path.join(_T,_fs[0])).read() if _fs else False,(_r.stdout+_r.stderr)[-200:])
+_r=_run('next','5'); ok('a place somebody looked at is not handed out again',_r.returncode==0 and 'b-mill' not in _r.stdout and 'a-library' in _r.stdout,_r.stdout[-200:])
+_r=_run('none','no-such-place','nothing found anywhere at all'); ok('none refuses an id that is not a place',_r.returncode!=0)
+shutil.rmtree(_d)
 # ---- the words
 ok('months in words',R.words(row('1892-04','1892-06-14','1893-02'))=='Built in 8 months: cornerstone June 14, 1892, dedicated February 1893',R.words(row('1892-04','1892-06-14','1893-02')))
 ok('from the groundbreaking',R.words(row(g='1892-04',f='1893-02',k='opened'))=='Built in 10 months: ground broken April 1892, opened February 1893',R.words(row(g='1892-04',f='1893-02',k='opened')))
