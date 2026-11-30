@@ -55,6 +55,8 @@ r=run('next','5'); o=r.stdout
 ok('next lists the places that name nobody, a write-up that speaks of a builder first, with their sources',r.returncode==0 and 0<=o.find('d-mill')<o.find('e-depot') and 'c-hall' not in o and 'a-bank' not in o and 'https://example.org/d' in o and 'Amos Reed' in o,(o+r.stderr)[-300:])
 r=run('none','e-depot','The page names the railroad and no architect or builder'); ns={}; exec(open(os.path.join(T,fs[0])).read(),ns)
 ok('none records that somebody looked',r.returncode==0 and ns['ARCH'].get('e-depot')==('','','Looked: The page names the railroad and no architect or builder'),(r.stdout+r.stderr)[-200:])
+r=run('none','e-depot','Looked: Looked: the page names the railroad and no architect or builder'); ns={}; exec(open(os.path.join(T,fs[0])).read(),ns)
+ok('a session that types "Looked:" itself does not get it twice',r.returncode==0 and ns['ARCH'].get('e-depot')==('','','Looked: the page names the railroad and no architect or builder'),ns['ARCH'].get('e-depot'))
 r=run('next','5'); ok('a place somebody looked at is not handed out again',r.returncode==0 and 'e-depot' not in r.stdout and 'd-mill' in r.stdout,r.stdout[-200:])
 shutil.rmtree(d)
 print(f'{len(fails)} FAILED' if fails else f'arch test: {n[0]} checks passed'); sys.exit(1 if fails else 0)

@@ -5,6 +5,7 @@
 Source: NOAA's U.S. Climate Normals, 1991 to 2020, monthly average temperature (public domain), from the first-order
 stations (airports and weather offices, ids beginning USW). These are TODAY's averages: nobody has a station record for
 every town in 1890, so the mark that rests on them is an estimate and the app says so. Canada is not in this file.
+A place more than 60 miles from every station in the file gets none (nearest() returns None): no cold months, no mark.
 src/normals.json is a list of [name, lat, lon, [twelve temperatures in degrees F, January first]]."""
 import sys,os,json,math,time,urllib.request
 F='src/normals.json'
@@ -14,13 +15,18 @@ def get(u):
     return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Lost-and-Hidden-Atlas normals (one-off fetch)'}),timeout=60).read().decode('utf-8','replace')
 def hav(a,b,c,d):
     p=math.pi/180; x=math.sin((c-a)*p/2)**2+math.cos(a*p)*math.cos(c*p)*math.sin((d-b)*p/2)**2; return 7918*math.asin(math.sqrt(x))
+MAX_MILES=60      # a station further off than this says too little about the place: none is used, so no cold months and no mark
 def nearest(N,lat,lon):
-    return min(N,key=lambda s:hav(lat,lon,s[1],s[2])) if N else None
+    """the nearest station within MAX_MILES, or None (the owner, November 30, 2026: places in the Maritimes were borrowing stations
+    in Maine up to 280 miles away, which could one day have put a wrong "Seems impossible" on one)"""
+    if not N: return None
+    s=min(N,key=lambda s:hav(lat,lon,s[1],s[2]))
+    return s if hav(lat,lon,s[1],s[2])<=MAX_MILES else None
 def load(): return json.load(open(F,encoding='utf-8')) if os.path.exists(F) else []
 if __name__=='__main__':
     a=sys.argv[1:]
     if a[:1]==['near']:
-        N=load(); s=nearest(N,float(a[1]),float(a[2])); print(s[0],'%.0f mi'%hav(float(a[1]),float(a[2]),s[1],s[2]),s[3]); sys.exit(0)
+        N=load(); s=nearest(N,float(a[1]),float(a[2])); print((s[0],'%.0f mi'%hav(float(a[1]),float(a[2]),s[1],s[2]),s[3]) if s else 'no station within %d miles'%MAX_MILES); sys.exit(0)
     if a: sys.exit(__doc__)
     st={}
     for line in get(INV).splitlines():
