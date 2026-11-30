@@ -22,13 +22,19 @@ ok('"unknown", a question mark or a sentence is not a name',all(A.place_problem(
 ok('a guess is not how it is known',bool(A.place_problem(dict(arch='Louis Curtiss',archw='Probably his, from the look of it'))))
 ok('a row in an archs file is (architects, builder, how)',A.row_problem(('Wight and Wight','',HOW)) is None and A.row_problem(('','W. H. Sternberg',HOW)) is None)
 ok('a row says something and says how',bool(A.row_problem(('','',HOW))) and bool(A.row_problem(('Louis Curtiss','',''))) and bool(A.row_problem(('Louis Curtiss',HOW))))
+LKA=('','','Looked: the Register form says the architect is unknown')
+ok('a row that names nobody but says what was read is a record that somebody looked',A.row_problem(LKA) is None and A.looked(LKA) and not A.looked(('Louis Curtiss','',HOW)) and bool(A.row_problem(('','','Looked: x'))))
+ok('the job asks about buildings that stand or are ruins and name nobody yet',A.wants(dict(id='a',st='standing',cat='civic')) and not A.wants(dict(id='a',st='standing',cat='civic',ar=['Louis Curtiss'])) and not A.wants(dict(id='a',st='standing',cat='civic',bb=['W. H. Sternberg']))
+   and not A.wants(dict(id='lm-a',st='standing',cat='civic')) and not A.wants(dict(id='t',st='standing',cat='town')) and not A.wants(dict(id='g',st='gone',cat='civic')))
+ok('a write-up that speaks of an architect or a builder comes first',A.rank(dict(story='Designed by the local architect M. F. Bell.',links=[]))==0 and A.rank(dict(story='A brick mill.',links=[['w','u']]))==1 and A.rank(dict(story='A brick mill.',links=[]))==2)
 ok('the list of spellings does not chain: what a spelling leads to is not itself led elsewhere',all(A.key(v) not in A._SAME or A._SAME[A.key(v)]==v for v in A.SAME.values()),[v for v in A.SAME.values() if A.key(v) in A._SAME and A._SAME[A.key(v)]!=v][:3])
 u=A.unify([['Holabird & Roche'],['Holabird and Roche','Louis Curtiss'],['Holabird and Roche'],['Wight & Wight']])
 ok('across the map one firm has one spelling: the commoner, or the one in the list',u(['Holabird & Roche','Louis Curtiss'])==['Holabird and Roche','Louis Curtiss'] and u(['Wight & Wight'])==['Wight and Wight'],u(['Holabird & Roche','Louis Curtiss']))
 # ---- the tool, in a scratch copy
 d=tempfile.mkdtemp(); T=os.path.join(d,'tools'); os.makedirs(T); os.makedirs(os.path.join(d,'build'))
 for f in('archs.py','archrule.py'): shutil.copy(os.path.join(W,'tools',f),T)
-json.dump([dict(id='a-bank',name='A Bank',town='X'),dict(id='b-house',name='B House',town='X'),dict(id='c-hall',name='C Hall',town='X',ar=['Louis Curtiss'])],open(os.path.join(d,'build','sites.json'),'w'))
+json.dump([dict(id='a-bank',name='A Bank',town='X',st='standing',cat='civic'),dict(id='b-house',name='B House',town='X',st='standing',cat='landmark'),dict(id='c-hall',name='C Hall',town='X',st='standing',cat='civic',ar=['Louis Curtiss']),
+           dict(id='d-mill',name='D Mill',town='X',st='ruins',cat='industry',story='Built by the millwright Amos Reed in 1850.',links=[['A page','https://example.org/d']]),dict(id='e-depot',name='E Depot',town='X',st='standing',cat='rail',links=[['A page','https://example.org/e']])],open(os.path.join(d,'build','sites.json'),'w'))
 def run(*a): return subprocess.run([sys.executable,os.path.join(T,'archs.py')]+list(a),capture_output=True,text=True,cwd=d)
 r=run('set','a-bank','Frank Packard; Wight & Wight',HOW,'--builder','W. H. Sternberg')
 fs=[f for f in os.listdir(T) if re.fullmatch(r'archs_[a-z]{4}\.py',f)]
@@ -45,5 +51,10 @@ json.dump({'b-house':['Philip Hooker','',HOW],'c-hall':['Somebody Else','',HOW],
 r=run('rows',os.path.join(d,'rows.json')); ns={}; exec(open(os.path.join(T,fs[0])).read(),ns)
 ok('rows takes many at once: good ones in, a place that names somebody already left alone, bad ones refused and said',r.returncode==0 and ns['ARCH'].get('b-house',('',))[0]=='Philip Hooker' and 'c-hall' not in ns['ARCH'] and ns['ARCH']['a-bank'][0]=='Louis Curtiss' and 'zz-nowhere' in r.stdout,(r.stdout+r.stderr)[-300:])
 r=run('list'); ok('list shows what is recorded',r.returncode==0 and 'a-bank' in r.stdout and 'Louis Curtiss' in r.stdout,r.stdout[-200:])
+r=run('next','5'); o=r.stdout
+ok('next lists the places that name nobody, a write-up that speaks of a builder first, with their sources',r.returncode==0 and 0<=o.find('d-mill')<o.find('e-depot') and 'c-hall' not in o and 'a-bank' not in o and 'https://example.org/d' in o and 'Amos Reed' in o,(o+r.stderr)[-300:])
+r=run('none','e-depot','The page names the railroad and no architect or builder'); ns={}; exec(open(os.path.join(T,fs[0])).read(),ns)
+ok('none records that somebody looked',r.returncode==0 and ns['ARCH'].get('e-depot')==('','','Looked: The page names the railroad and no architect or builder'),(r.stdout+r.stderr)[-200:])
+r=run('next','5'); ok('a place somebody looked at is not handed out again',r.returncode==0 and 'e-depot' not in r.stdout and 'd-mill' in r.stdout,r.stdout[-200:])
 shutil.rmtree(d)
 print(f'{len(fails)} FAILED' if fails else f'arch test: {n[0]} checks passed'); sys.exit(1 if fails else 0)
