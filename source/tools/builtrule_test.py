@@ -62,6 +62,18 @@ ok('the site record has the dates, the finish word, how it is known and the note
 ok('and the build time, the mark, the cold months and the station',b['lo']==8 and b['hi']==8 and b['s']=='stone' and b['q']==1 and b['i']==1 and b['cm']==[12,1,2] and b['st']=='Albany Ap, NY',b)
 b=R.site(row(c='1892',f='1893'),ALB,'Albany Ap, NY')
 ok('a build that is not surely fast carries no mark',b.get('q') is None and b.get('i') is None and b['lo']==1 and b['hi']==23,b)
+# ---- "work began": a third kind of start, for a source that says construction began on a date and names no cornerstone or groundbreaking
+#      (the owner, November 30, 2026: "it's better to have the information on there and have it just say that it's not the same quality")
+BG=('','','1886-12-15','completed',HOW,'','1886-07-05')
+ok('a row may carry a seventh part, the day work began, and the old six-part rows still stand',R.row_problem(BG) is None and R.row_problem(row(c='1892-06',f='1893-02')) is None)
+ok('with no cornerstone and no groundbreaking the clock starts when work began',(R.span(BG) or {}).get('from')=='begun' and R.span(BG)['hi']==5 and R.fast(BG),R.span(BG))
+ok('the line says so in plain words',R.words(BG)=='Built in 5 months: work begun July 5, 1886, completed December 15, 1886',R.words(BG))
+ok('a cornerstone or a groundbreaking is still the start when there is one',R.span(('','1886-09','1886-12-15','completed',HOW,'','1886-07-05'))['from']=='stone' and R.span(('1886-08','','1886-12-15','completed',HOW,'','1886-07-05'))['from']=='ground')
+ok('work that began after the finish is refused, and so is a begun that is not a date',bool(R.row_problem(('','','1886-12-15','completed',HOW,'','1887-01'))) and bool(R.row_problem(('','','1886-12-15','completed',HOW,'','summer 1886'))))
+ok('a start alone is worth a row',R.row_problem(('','','','',HOW,'','1908-06')) is None and R.words(('','','','',HOW,'','1908-06'))=='Work begun June 1908',R.words(('','','','',HOW,'','1908-06')))
+_bd=R.site(('','','1887-03-15','completed',HOW,'','1886-10-05'),ALB,'Albany Ap, NY')
+ok('the place is told where the clock starts, so the page can say a "began" is a looser date; such a build can be fast and can earn the mark',_bd.get('s')=='begun' and _bd.get('b')=='1886-10-05' and _bd.get('q')==1 and _bd.get('i')==1 and R.site(BG,ALB,'Albany Ap, NY').get('i') is None,_bd)
+ok('a looked row may have seven parts too',R.looked(('','','','','Looked: a year only, by Wikipedia and the form','','')) and not R.looked(BG))
 # ---- a place somebody looked at and found no date for (so the hourly job does not look again), and which places the job asks about
 LK=('','','','','Looked: Wikipedia and the Register form give only the year 1904','')
 ok('a row with no date that says what was read is a record that somebody looked',R.row_problem(LK) is None and R.looked(LK) and not R.looked(row(c='1892-06',f='1893-02')))
@@ -86,7 +98,10 @@ _r=_run('next','5'); _o=_r.stdout
 ok('next lists the places that wait, short builds first, with their sources, and leaves out towns and places that have dates',_r.returncode==0 and _o.find('a-library')>=0 and _o.find('b-mill')>_o.find('a-library') and 'c-town' not in _o and 'd-hall' not in _o and 'https://example.org/a' in _o,(_o+_r.stderr)[-300:])
 _r=_run('none','b-mill','The page gives 1850 for the first mill and nothing closer'); _fs=[f for f in os.listdir(_T) if _re.fullmatch(r'built_[a-z]{4}\.py',f)]
 ok('none records that somebody looked, in this workspace\'s own file',_r.returncode==0 and len(_fs)==1 and 'Looked: The page gives 1850' in open(os.path.join(_T,_fs[0])).read() if _fs else False,(_r.stdout+_r.stderr)[-200:])
-_r=_run('next','5'); ok('a place somebody looked at is not handed out again',_r.returncode==0 and 'b-mill' not in _r.stdout and 'a-library' in _r.stdout,_r.stdout[-200:])
+_r=_run('set','a-library','--begun','1903-04-02','--done','1904-01','--kind','opened','--how','The library history page says construction began on April 2, 1903 and it opened in January 1904')
+_txt=open(os.path.join(_T,_fs[0])).read() if _fs else ''
+ok('set takes --begun and writes it as the seventh part',_r.returncode==0 and "'1903-04-02')" in _txt and 'work begun April 2, 1903' in _r.stdout,(_r.stdout+_r.stderr)[-300:])
+_r=_run('next','5'); ok('a place somebody looked at, or that has dates now, is not handed out again',_r.returncode==0 and 'b-mill' not in _r.stdout and 'a-library' not in _r.stdout,_r.stdout[-200:])
 _r=_run('none','no-such-place','nothing found anywhere at all'); ok('none refuses an id that is not a place',_r.returncode!=0)
 shutil.rmtree(_d)
 # ---- the words

@@ -308,12 +308,16 @@ function stoneNote(s){ return s.sd&&s.sy?'The stone says '+s.sy+'; the write-up 
    like a way to see those kinds of buildings"). s.bd is made by tools/builtrule.py from dates each taken from a source: t is the line,
    q marks a year or less, i marks "Seems impossible" (fast, through two or more months that average under 40 F at the nearest weather
    station, st; cm are those months). The mark is a judgement and always says "seems"; a tap gives the rule and how the dates are known.
-   Nothing here explains the mark away: the owner wants the facts laid out and the reader left to judge. */
+   Nothing here explains the mark away: the owner wants the facts laid out and the reader left to judge. b.s says where the clock
+   starts: 'stone', 'ground', or 'begun' when the only start a source gives is the day work began (b.b). */
 const MONTHN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function builtLine(s){ const b=s.bd; if(!b||!b.t) return null;
   const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
   const why=el('div',{class:'snote bwhy',id:'d-built-why',hidden:true});
   if(b.i) why.append(el('p',{text:'Why it is marked: finished in a year or less, and '+list((b.cm||[]).map(m=>MONTHN[m-1]))+' average under 40\u00b0F at '+b.st+', the nearest weather station. Under 40\u00b0F is where the masonry trade itself begins to call the weather too cold for mortar. Those are today\'s averages, not a record of that winter. The dates come from the sources; the mark is the Atlas\'s judgement, for you to weigh.'}));
+  /* a clock that starts from "work began" (the owner, November 30, 2026: "better to have the information on there and have it just say
+     that it's not the same quality"): said plainly, before how the dates are known */
+  if(b.s==='begun') why.append(el('p',{text:'The start here is the day a source says work began. That is a looser date than a cornerstone or a groundbreaking: sources use "began" for anything from clearing the site to the first wall, so weigh the build time with that in mind.'}));
   why.append(el('p',{text:'How the dates are known: '+b.w}));
   if(b.n) why.append(el('p',{text:'Also on record: '+b.n}));
   const flip=()=>{ why.hidden=!why.hidden; how.setAttribute('aria-expanded',String(!why.hidden)); };

@@ -163,6 +163,10 @@ const { chromium } = require('playwright');
     ok('a fast build where it is warm has the line and no mark',await q.evaluate(()=>{ const n=document.querySelector('#v-detail #d-built'); return !!n&&/^Built in 11 months/.test(n.querySelector('.bt').textContent)&&!n.querySelector('#d-imp'); }));
     await go(q,'st-peters-by-the-sea-sitka');
     ok('where a second source adds something, the note shows with the reasons',await q.evaluate(()=>{ document.querySelector('#d-built .bhow').click(); return /first service was held on November 26, 1899/.test(document.querySelector('#d-built-why').textContent); }));
+    // "work began" (the owner, November 30, 2026: "better to have the information on there and have it just say that it's not the same quality")
+    await go(q,'beaumont-hotel-ouray');
+    const bg=await q.evaluate(()=>{ const n=document.querySelector('#v-detail #d-built'); if(!n) return null; n.querySelector('.bhow').click(); return {t:n.querySelector('.bt').textContent,why:document.querySelector('#d-built-why').textContent}; });
+    ok('a build timed from the day work began says so on the line, and the reasons call that a looser date than a cornerstone',!!bg&&/^Built in 5 months: work begun July 5, 1886/.test(bg.t)&&/looser/.test(bg.why)&&/work began/.test(bg.why),JSON.stringify(bg));
     await go(q,EDU);
     ok('a place with no dates recorded has no such line',await q.evaluate(()=>!document.querySelector('#v-detail #d-built')));
     await B.c.close(); }

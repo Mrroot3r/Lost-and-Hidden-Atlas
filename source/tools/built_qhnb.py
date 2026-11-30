@@ -1,8 +1,8 @@
 # When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
-# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree)
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
 BUILT={
  'bear-mountain-bridge':('', '', '1924-11-27', 'opened', "New York State Bridge Authority's page on the bridge: opened to the public November 27, 1924, Thanksgiving Day; Wikipedia's article gives the same day for the formal opening", 'The Bridge Authority says work on the east highway approach began in April 1923, that the formal ceremonies were on November 26, 1924, and that the bridge was completed 20 months and four days after the contract was signed; it names no groundbreaking day'),
- 'bok-singing-tower':('', '', '1929-02-01', 'dedicated', "Wikipedia, Bok Tower Gardens: President Calvin Coolidge dedicated the tower on February 1, 1929, the date also cut on the tower's dedication inscription as the article quotes it", 'Wikipedia says only that construction began in 1927 and was completed two years later; no cornerstone or groundbreaking date is given'),
+ 'bok-singing-tower':('', '', '1929-02-01', 'dedicated', "Wikipedia, Bok Tower Gardens: construction began in 1927, and President Calvin Coolidge dedicated the tower on February 1, 1929, the date also cut on the tower's dedication inscription as the article quotes it.", 'Wikipedia says the tower was completed two years after construction began; it gives no cornerstone or groundbreaking date.', '1927'),
  'bradt-house-rotterdam':('', '', '', '', "Looked: Schenectady Digital History Archive page and HMdb: a brick on the front is scratched 'A. Bratt, 1736'; no other date", ''),
  'coochs-bridge-historic-site':('', '', '', '', "Looked: Delaware Historical and Cultural Affairs page and Wikipedia's Cooch's Bridge article: neither gives a date for building the house or anything else on the site", ''),
  'dumbarton-house-dc':('', '', '', '', 'Looked: Wikipedia, Dumbarton House: says only that it was completed around 1800; no date', ''),

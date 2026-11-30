@@ -1,9 +1,9 @@
 # When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
-# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree)
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
 BUILT={
  'alberton-courthouse':('', '', '', '', 'Looked: The Canadian Register of Historic Places entry: the year only, no cornerstone, start or finish date.', ''),
  'antlers-guard-station':('', '', '', '', 'Looked: Wikipedia, Antlers Guard Station: the year 1935 only.', ''),
- 'ashland-carnegie-library-or':('', '', '1912', 'dedicated', 'Jackson County Library Services, Ashland branch page: says the library was dedicated in 1912, with no day.', "The National Register form, as quoted on Waymarking's page for the library, says the builders' bid was accepted and work was begun March 1, 1912; it does not say ground was broken that day."),
+ 'ashland-carnegie-library-or':('', '', '1912', 'dedicated', "Jackson County Library Services, Ashland branch page: says the library was dedicated in 1912, with no day. The National Register form, as quoted on Waymarking's page for the library, says the builders' bid was accepted and work was begun on March 1, 1912.", 'The form does not say ground was broken that day.', '1912-03-01'),
  'caledonia-bridge-nd':('', '', '', '', "Looked: The Park Service's record and Wikipedia's article: the year 1895 only.", ''),
  'carnegie-library-sioux-falls':('', '', '', '', "Looked: Wikipedia's article, the National Register form, SAH Archipedia and Clio: a grant in 1901 and opened in 1903; years only (the city's own history page refused to open).", ''),
  'delaware-river-composite-truss-bridge-valley-falls-ks':('', '', '', '', 'Looked: The National Register form: no month or day for the start or finish of the bridge.', ''),
