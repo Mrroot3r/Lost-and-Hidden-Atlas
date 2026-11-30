@@ -17,7 +17,8 @@ Recorded, each from a source, in tools/built_*.py as a row (ground, stone, done,
 Worked out here, never typed:
   the build time (span): from the cornerstone to the finish; with no cornerstone date, from the groundbreaking, and the
     page says which. A bare year at either end gives a range, not a number.
-  fast: surely a year or less (the longest it can have been is twelve months), whatever the size of the building.
+  fast: surely a year or less, whatever the size of the building. Twelve calendar months apart counts only when both
+    days are known and prove it (June 14 to the next June 14); June to the next June without the days does not.
   the cold months (cold): the months from start to finish whose normal temperature at the nearest weather station is
     under 40 F, the masonry trade's own line for cold-weather work (TMS 602). Known only with a month at both ends.
   "Seems impossible" (seems): fast, with two or more cold building months. It is a JUDGEMENT and always says "seems":
@@ -64,7 +65,14 @@ def span(row):
     lo=max(1,_lohi(b)[0]-_lohi(a)[1]); hi=max(1,_lohi(b)[1]-_lohi(a)[0])
     return {'from':kind,'lo':lo,'hi':hi}
 def fast(row):
-    s=span(row); return bool(s) and s['hi']<=FAST_MONTHS
+    # SURELY a year or less. Twelve calendar months apart is a year or less only when both days are known and the
+    # finish is not later in its month than the start: June to the next June can be the 1st to the 30th, thirteen months
+    # but a day, and July 16 to the next July 17 is a year and a day.
+    s=span(row)
+    if not s or s['hi']>FAST_MONTHS: return False
+    if s['hi']<FAST_MONTHS: return True
+    a,b=parse(_start(row)[1]),parse(str(row[2] or '').strip())
+    return bool(a[2] and b[2] and b[2]<=a[2])
 def cold(row,normals):
     """the building months, in order, whose normal is under 40 F; None when a month is missing at either end or there is no station"""
     kind,st=_start(row); a,b=parse(st) if kind else None,parse(str(row[2] or '').strip())
