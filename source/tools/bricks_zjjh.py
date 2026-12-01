@@ -1,0 +1,15 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'alma-carnegie-library-ne':('no', 'Photograph (Alma, Nebraska former library from SE.JPG): walls of tan or light brown brick with stone trim, on a basement of dark purple-brown brick; https://commons.wikimedia.org/wiki/File:Alma,_Nebraska_former_library_from_SE.JPG', 'buff', ''),
+ 'attucks-school-kc':('yes', 'Photograph (Attucks School (Kansas City, Missouri).jpg): two- and three-storey school of dark red brick with white stone trim, mortar joints visible; https://commons.wikimedia.org/wiki/File:Attucks_School_(Kansas_City,_Missouri).jpg', 'red', ''),
+ 'croton-north-station':('some', 'Photograph (Old Croton North station.jpg, 2009): walls of tan-brown brick, red brick chimney; https://commons.wikimedia.org/wiki/File:Old_Croton_North_station.jpg', 'mixed', ''),
+ 'dickinson-hill-fire-tower':('no', 'Photograph (Dickinson Hill Fire Tower near Grafton Lakes State Park.jpg): steel lattice tower with wooden stair landings and cab, no brick; https://commons.wikimedia.org/wiki/File:Dickinson_Hill_Fire_Tower_near_Grafton_Lakes_State_Park.jpg', 'none', ''),
+ 'eureka-carnegie-library-ut':('some', 'Photograph (Memorial Building Eureka Utah.jpeg): red-brown brick side walls, front faced in pale tile or terra cotta; https://commons.wikimedia.org/wiki/File:Memorial_Building_Eureka_Utah.jpeg', 'red', ''),
+ 'holmesburg-library-carnegie':('yes', 'Photograph (Phila FLP Holmesburg01.jpg) of the Thomas Holme Branch, 7810 Frankford Avenue: red brick walls with pale stone trim; https://commons.wikimedia.org/wiki/File:Phila_FLP_Holmesburg01.jpg', 'red', ''),
+ 'mansfield-training-school-ct':('yes', 'Photograph (The Knight Hospital.jpg): the Knight Hospital of the campus, red brick walls behind a stone Ionic portico, another red brick building behind; https://commons.wikimedia.org/wiki/File:The_Knight_Hospital.jpg', 'red', ''),
+ 'melrose-plantation-la':('no', 'Photograph (Another glimpse of Melrose IMG 3462.JPG, rear of the plantation house): white weatherboard upper storey on a ground storey and piers of whitewashed or painted brick; https://commons.wikimedia.org/wiki/File:Another_glimpse_of_Melrose_IMG_3462.JPG', 'painted', ''),
+ 'pig-tail-bridge-wind-cave':('no', 'Photograph (WindCaveNP_PigTailBridge2.jpg): timber bridge with log rails on a pier of cut pinkish stone with a concrete cap, no brick; https://commons.wikimedia.org/wiki/File:WindCaveNP_PigTailBridge2.jpg', 'none', ''),
+ 'walker-bank-building-slc':('no', 'Photograph (Walker center slc.jpg, from 200 South): tower faced in tan or buff brick with light terra cotta and stone at the base and top; https://commons.wikimedia.org/wiki/File:Walker_center_slc.jpg', 'buff', ''),
+ 'west-point-carnegie-library-ms':('yes', 'Photograph (Carnegie Library West Point.JPG): one-storey library of dark red brick with white cornice and stone sills; https://commons.wikimedia.org/wiki/File:Carnegie_Library_West_Point.JPG', 'red', ''),
+}
