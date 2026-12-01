@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'armour-theatre-north-kansas-city-mo':('', '', '1928-09-06', 'opened', "Screenland Armour's own history page: originally opened September 6, 1928 with the baseball film 'Warming Up'.", "Clio's entry says the building opened in September 1928 under the North Kansas City Development Company; other businesses in it opened October and November 1928."),
+ 'bundy-house-binghamton':('', '', '', '', "Looked: Read Wikipedia and the museum's site: no cornerstone, start or finish dates found by the filter.", ''),
+ 'chief-vann-house':('', '', '1804', 'completed', "Wikipedia, Chief Vann House Historic Site: 'Construction started in late 1803 and completed early in 1804.' Georgia State Parks says Vann completed construction in 1804.", '', '1803'),
+ 'claridge-hotel-atlantic-city':('', '', '', '', "Looked: Read Wikipedia and the hotel's history page: opened in 1930, year only, and no start date for construction.", ''),
+ 'cunningham-tower':('', '', '', '', 'Looked: Read Wikipedia (Mohawk State Forest), CT Parks and Damned CT: no cornerstone, start or finish dates found by the filter.', ''),
+ 'dayton-mercantile-wy':('', '', '', '', 'Looked: Read Wikipedia, WyoFile and the Register form: built 1882 and a ballroom added 1901, no cornerstone, groundbreaking, start or finish dates.', ''),
+ 'delaware-state-museum-dover':('', '', '', '', "Looked: Read the Register record and form: church 'erected in 1790' only, no start or finish dates.", ''),
+ 'el-reno-carnegie-library-ok':('', '', '1905-06', 'dedicated', 'National Register nomination, El Reno Carnegie Library: the completed building was accepted by the Library Board May 5, 1905 and dedicated in June 1905 (the day is garbled in the scanned text, so only the month is recorded).', "Accepted by the Library Board May 5, 1905 (same nomination); the city's page says the library has stood since 1905."),
+ 'gmo-terminal-mobile':('', '', '1907', 'completed', 'Wikipedia, Mobile station (Gulf, Mobile and Ohio Railroad): completed in 1907 at a total cost of $575,000. No start date given.', ''),
+ 'henley-hotel-st-joe':('', '', '', '', 'Looked: Read the Register form: built about 1913 with no start or finish dates.', ''),
+ 'historic-palmyra-museums':('', '', '', '', 'Looked: Read Wikipedia and the Historic Palmyra site: a group of buildings, no start or finish dates for any one of them.', ''),
+ 'knox-united-church-saskatoon':('', '', '1914', 'completed', "Wikipedia, Knox United Church (Saskatoon): 'Construction started in 1912 and was completed in 1914.'", '', '1912'),
+ 'levi-coffin-house-fountain-city':('', '', '', '', 'Looked: Read Wikipedia: only the 1970 opening as a museum after restoration; no date for the original construction.', ''),
+ 'mcpike-mansion':('', '', '1871', 'completed', 'Wikipedia, McPike Mansion: construction began in 1869 by the architect Lucas Pfeiffenberger; the mansion was completed in 1871.', '', '1869'),
+ 'north-cape-lighthouse':('', '', '1866', 'completed', 'Canadian Register of Historic Places: the colonial government of PEI had the lighthouse constructed from 1865-1866, at a cost of just over $5000.', '', '1865'),
+ 'oswego-carnegie-library-ks':('', '', '1912', 'completed', 'National Register nomination, Oswego Public Carnegie Library: the $5,000 Carnegie grant came in 1909 and library construction was completed in 1912. The grant is not a start.', ''),
+ 'sackville-railway-station':('', '', '', '', "Looked: Read the Canadian Register of Historic Places: 'built in 1907-1908' only, with no start or finish stated separately.", ''),
+ 'stony-brook-covered-bridge':('', '', '', '', 'Looked: Read Wikipedia: gives only 1899 as the year built; no start or finish dates.', ''),
+ 'tunxis-hose-firehouse':('', '', '', '', "Looked: Read Wikipedia: built 1893; land bought that year and building 'completed soon afterward', no date.", ''),
+ 'washington-block-superior':('', '', '', '', 'Looked: Read the Register form text, the Wisconsin Historical Society record: built 1891 by the Land and River Improvement Co. and W. H. Folsom, no start or finish dates.', ''),
+ 'western-branch-soldiers-home-leavenworth-ks':('', '', '', '', 'National Register form, Western Branch: a contract for ten brick buildings was awarded May 16, 1885 and work began immediately; 17 buildings were complete by 1886. This is a campus of many buildings, so no single finish is given.', '', '1885'),
+ 'wolf-creek-inn':('', '', '', '', "Looked: Read Wikipedia and Oregon State Parks: built 'around 1883', no start or finish dates.", ''),
+ 'wyoming-mercantile-aladdin':('', '', '', '', "Looked: Read Wikipedia: only the category 'completed in 1896'; no start or finish dates in the text.", ''),
+}
