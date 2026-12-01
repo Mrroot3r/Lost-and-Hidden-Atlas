@@ -18,7 +18,13 @@ rm -rf "$W/mine"; mkdir -p "$W/mine/tools" "$W/mine/src" "$W/mine/topo"
 for d in tools src; do
   for f in "$W/$d"/*; do
     [ -f "$f" ] || continue; rel="source/$d/$(basename "$f")"
-    if ! git cat-file -e "$SC:$rel" 2>/dev/null || ! git show "$SC:$rel" | cmp -s - "$f"; then cp "$f" "$W/mine/$d/"; fi
+    if ! git cat-file -e "$SC:$rel" 2>/dev/null || ! git show "$SC:$rel" | cmp -s - "$f"; then
+      # A file that is main's own, byte for byte, is not this session's work: it is another session's file that reached this
+      # workspace ahead of the setup mark (an older publish.sh took data files in and then stopped). Step 2 brings it anyway.
+      # Kept aside as "yours" it was named below as changed by both, and old copies were put back by hand (December 1, 2026).
+      if git cat-file -e "origin/main:$rel" 2>/dev/null && git show "origin/main:$rel" | cmp -s - "$f"; then continue; fi
+      cp "$f" "$W/mine/$d/"
+    fi
   done
 done
 # The small files tools keep beside themselves (tools/.legos_key and the like: which file this workspace writes its answers to)
@@ -64,6 +70,7 @@ if [ -n "$LATER" ]; then echo "Written while this ran, and kept as they now are 
 if [ -n "$BOTH" ]; then
   echo "NEEDS A DECISION: main changed these files and so did this session. The workspace now has main's version; yours is in $W/mine/:"; for f in $BOTH; do echo "  $f"; done
   echo "Put your change into the workspace copy by hand, then build."
+  echo "If you did not change one of these yourself, do nothing with it: main's version is the right one. Never put an older copy back over it."
 fi
 echo "Anything you added to GUIDE.md, LEADS.md or CLAUDE.md on an unmerged branch must be added again after publish.sh makes the new branch."
 echo "Next:  ATLAS=$W bash $W/tools/all.sh   then publish.sh to a NEW branch name."

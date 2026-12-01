@@ -31,7 +31,11 @@ fi
 # must be the same in the workspace. If one is not, stop and say how to catch up.
 BASE="${BASE:-origin/main}"; SC=$(cat "$W/.setup_commit" 2>/dev/null || true)
 if [ -n "$SC" ] && git cat-file -e "$SC^{commit}" 2>/dev/null && git rev-parse -q --verify "$BASE" >/dev/null; then
-  STALE=""; CAUGHT=0
+  # Nothing is written into the workspace until the whole list has been read. Until December 1, 2026 each data file was taken
+  # in as it was met, also on a run that then stopped over a tool: the workspace was left with main's newer data files and the
+  # old setup mark, resync.sh took those files for the session's own changes and asked what to do with them, and a research
+  # session answered by putting old copies back over five record files it had never touched (tools/publish_test.py).
+  STALE=""; CATCH=""; CAUGHT=0
   for f in $(git diff --name-only "$SC" "$BASE" -- source/tools source/src); do
     git cat-file -e "$BASE:$f" 2>/dev/null || continue
     w="$W/${f#source/}"
@@ -44,11 +48,12 @@ if [ -n "$SC" ] && git cat-file -e "$SC^{commit}" 2>/dev/null && git rev-parse -
     # The photo list (src/photos.json) is the same kind of file: the pictures job and research sessions add to it all day, and a
     # session that changed only the app was stopped by it at almost every publish (the maintainer, November 28, 2026).
     if echo "$f" | grep -q -E '^source/(tools/((data|pics|hours|bricks|legos|archs|stones|built)_[a-z0-9_]+\.py|checked_ok\.json)|src/photos\.json)$' && { [ ! -e "$w" ] || { git cat-file -e "$SC:$f" 2>/dev/null && git show "$SC:$f" | cmp -s - "$w"; }; }; then
-      git show "$BASE:$f" > "$w"; CAUGHT=$((CAUGHT+1)); continue
+      CATCH="$CATCH $f"; continue
     fi
     STALE="$STALE $f"
   done
-  if [ -z "$STALE" ] && [ "$CAUGHT" -gt 0 ]; then
+  if [ -z "$STALE" ] && [ -n "$CATCH" ]; then
+    for f in $CATCH; do git show "$BASE:$f" > "$W/${f#source/}"; CAUGHT=$((CAUGHT+1)); done
     git rev-parse "$BASE" > "$W/.setup_commit"
     echo "Caught up by itself: $CAUGHT data file(s) other sessions merged while you worked were taken into the workspace. Nothing of yours was touched and nothing needs rebuilding."
   fi
