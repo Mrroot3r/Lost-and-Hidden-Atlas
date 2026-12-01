@@ -3,8 +3,8 @@
 Scheduled brick job (job 6). Places came from `brick.py list` (one draw of 40, then a second draw of 40 from which only places with their own Wikipedia article were taken); about 50 were looked at one at a time with `brick.py look`, and every answer comes from a photograph opened and looked at. Wikimedia refused pictures (HTTP 429) once early on, then three times in a row on grinter-place-kck after a refusal on bryant-building-kansas-city-mo, so the session stopped there at about 25 minutes, as the job says.
 
 - Recorded: 29 places.
-  - yes: 15. some: 5. no: 9.
-  - Colour: red 20, none 6, buff 3, painted 1.
+  - yes: 13. some: 5. no: 11.
+  - Colour: red 18, none 7, buff 3, painted 1.
 - Left unset: the places below, and the rest of the two lists (not looked at).
 
 ## Where I hesitated
