@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'apothecaries-hall-charlottetown':('', '', '', '', 'Looked: Canadian Register of Historic Places says built in 1900; no start or finish date', ''),
+ 'bangall-post-office':('', '', '', '', "Looked: Wikipedia gives only the category 'completed in 1915'; no start or finish date", ''),
+ 'book-cadillac-hotel-detroit':('', '', '1924-12-08', 'opened', 'Wikipedia, Westin Book Cadillac Hotel: it opened as the Book-Cadillac Hotel on December 8, 1924; no start date given', ''),
+ 'buffalo-smelting-works':('', '', '', '', 'Looked: Wikipedia says built in 1891; no start or finish date', ''),
+ 'canal-carnegie-library-la':('', '', '1911-08-26', 'dedicated', "New Orleans City Archives, NOPL locations list: Canal Branch, 2940 Canal St., opening date 8/26/1911; the page says the opening date is usually the date of the building's dedication, not necessarily the day it opened to the public. No start date", ''),
+ 'castle-rock-porter-davis-kck':('', '', '', '', 'Looked: Wikipedia says the house was built in 1938; no start or finish date', ''),
+ 'charles-duncan-house-lawrence-ks':('', '', '', '', 'Looked: National Register form (1986) says ca. 1869, built soon after Duncan bought the lots in 1869; no start or finish date', ''),
+ 'continental-powder-works-french-creek':('', '', '', '', 'Looked: Iron & Steel Heritage and Wikipedia: mill built in 1776, burned by the British in 1777; no start or finish date', ''),
+ 'dunlap-carnegie-library-ia':('', '', '1912-09-01', 'opened', 'Carnegie Libraries in Iowa Project, Dunlap page: opening date Sunday, September 1, 1912 (cornerstone date field is blank); grant dated May 2, 1911', ''),
+ 'fargo-theatre':('', '', '1926-03-15', 'opened', 'Wikipedia, Fargo Theatre: construction began in the fall of 1925 and the theatre opened March 15, 1926 (no day given for the start)', '', '1925'),
+ 'first-national-bank-building-omaha':('', '', '', '', 'Looked: Wikipedia gives only the year 1917 (category); no start or finish date', ''),
+ 'franklin-carnegie-library-ne':('', '', '', '', 'Looked: Nebraska Carnegie libraries National Register nomination text searched; no start or finish date found for Franklin; other sources not opened', ''),
+ 'george-west-house-rock-city-falls':('', '', '', '', "Looked: Wikipedia and the Mansion of Saratoga's history page both say built in 1866; no start or finish date", ''),
+ 'goat-island-baptist-church':('', '', '', '', 'Looked: Canadian Register of Historic Places says built circa 1810; no exact dates', ''),
+ 'greensboro-depot':('', '', '', '', 'Looked: Wikipedia says built about 1872 when service opened; no start or finish date given', ''),
+ 'hotel-jermyn-scranton':('', '', '', '', 'Looked: City of Scranton landmark buildings list: John Jermyn built the hotel from 1894-1896 (years only, no start or finish dates)', ''),
+ 'lyman-reid-house-ottawa-ks':('', '', '1899-04-24', 'occupied', 'National Register form (2017), Kansas Historical Society: the Reids bought the lots in June 1898; work continued on the house until they moved into it on Monday, April 24, 1899; no start of construction date given', ''),
+ 'main-street-station-richmond':('', '', '', '', 'Looked: Wikipedia says built in 1901; later reopenings (1985, 2003) are not the original; no start or finish date', ''),
+ 'mewata-drill-hall':('', '', '1917', 'completed', 'Wikipedia, Mewata Armoury: construction began September 24, 1915 and the building was completed in 1917 (the Atlas write-up says 1917-18)', 'Wikipedia adds that some sources say work was held up by a lack of bricks', '1915-09-24'),
+ 'old-stone-house-morgantown':('', '', '', '', "Looked: Wikipedia says completed 1796 (category only); the house's own site says built circa 1795 by Jacob Nuze; no start or finish date", ''),
+ 'shearer-brothers-block-bay-city':('', '', '', '', 'Looked: Route Bay City walking tour says built in 1886; the condominium site could not be opened (403); no start or finish date', ''),
+ 'st-marks-anglican-kaslo':('', '', '', '', 'Looked: Canadian Register of Historic Places says built in 1895; no start or finish date', ''),
+ 'st-pauls-episcopal-tombstone':('', '', '1882-06-18', 'opened', "Wikipedia, St. Paul's Episcopal Church (Tombstone): Peabody was able to open the church on June 18, 1882, after the May 1882 fire; no start date given", ''),
+ 'tusculum-carnegie-library-garland':('', '', '', '', 'Looked: Tusculum library history page gives only 1910 funding/construction and no start or opening date; 1927 gym and 2003/2008 renovation dates belong to later changes', ''),
+}
