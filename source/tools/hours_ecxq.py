@@ -1,0 +1,23 @@
+# Hours, looked up after the places were written (tools/hours.py set). id: (hours or ?, day read, page, [opens to visitors])
+HOURS={
+ 'amsterdam-post-office-murals':('Post office (10 Church St): Mon-Fri 9 a.m.-5 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1353005', True),
+ 'ballston-spa-post-office':('Post office (1 Front St): Mon-Fri 8:30 a.m.-5 p.m., Sat 9 a.m.-1 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1353951', True),
+ 'bangall-post-office':('Post office (105 Hunns Lake Rd): Mon-Fri 1-5 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1353978', True),
+ 'beacon-post-office':('Post office (369 Main St): Mon-Fri 9 a.m.-5 p.m., Sat 9 a.m.-1 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1354301', True),
+ 'cooperstown-post-office':('Post office (40 Main St): Mon-Fri 8:30 a.m.-5 p.m., Sat 8:30 a.m.-12:30 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1359184', True),
+ 'delmar-post-office':('Post office (357 Delaware Ave): Mon-Fri 8:30 a.m.-5 p.m., Sat 9 a.m.-1 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1360617', True),
+ 'holy-apostles-church-renews':('Sunday Mass 9:30 a.m. (Holy Family Parish; weekday Mass per parish bulletin)', '2026-11-30', 'https://rcsj.org/stores/holy-family-parish-brigus-south-cappahayden', True),
+ 'hoosick-falls-post-office':('Post office (35 Main St): Mon-Fri 9-11 a.m. and noon-5 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1367360', True),
+ 'hudson-falls-post-office':('Post office: Mon-Fri 9 a.m.-1 p.m. and 1:30-4:30 p.m., Sat 8:30 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1367555', True),
+ 'hudson-post-office-ny':('Post office: Mon-Fri 9 a.m.-5 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1367558', True),
+ 'lake-placid-post-office':('Post office: Mon-Fri 8:30 a.m.-5 p.m., Sat 8:30 a.m.-12:30 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1369633', True),
+ 'middleburgh-post-office':('Post office (300 Main St): Mon-Fri 8:30 a.m.-1 p.m. and 2:30-4:30 p.m., Sat 8:30-11:30 a.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1372945', True),
+ 'port-jervis-post-office':('Post office: Mon-Fri 9 a.m.-5 p.m., Sat 9 a.m.-1 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1378087', True),
+ 'rhinebeck-post-office':('Post office (Mill St): Mon-Fri 9 a.m.-5 p.m., Sat 9 a.m.-3 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1379168', True),
+ 'schenectady-post-office':('Post office (29 Jay St): Mon-Fri 8:30 a.m.-5 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1380936', True),
+ 'scotia-post-office':('Post office: Mon-Fri 9 a.m.-1 p.m. and 2:15-5 p.m., Sat 9 a.m.-12:30 p.m.', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1433862', True),
+ 'st-agnes-church-utica':('?', '2026-11-30', 'https://sfcatholic.org/parishes/'),
+ 'st-johnsville-post-office':('Post office (15 E Main St): Mon-Fri 9 a.m.-1 p.m. and 2-5 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1380375', True),
+ 'ticonderoga-post-office':('Post office (169 Champlain Ave): Mon-Fri 8:30 a.m.-1 p.m. and 2-4:45 p.m., Sat 9 a.m.-noon', '2026-11-30', 'https://tools.usps.com/locations/home.htm?location=1384637', True),
+ 'vangen-church-mission-hill':('?', '2026-11-30', 'https://en.wikipedia.org/wiki/Vangen_Church_(South_Dakota)'),
+}
