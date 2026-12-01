@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bulls-head-inn-cobleskill':('', '', '', '', "Looked: Schoharie County Historical Society history of Cobleskill: no date for the inn's building in passages read.", ''),
+ 'cape-blanco-lighthouse':('', '', '1870-12-20', 'opened', "Wikipedia 'Cape Blanco Light': 'First lit December 20, 1870'. No start date given in what was read; the first lighting is a first use, not a formal dedication.", ''),
+ 'cobblestone-house-bath':('', '', '', '', 'Looked: Wikipedia page read: no construction dates found.', ''),
+ 'confederate-state-capitol-washington-ar':('', '', '', '', "Looked: Wikipedia: only 'completed in 1836' (category); bare year.", ''),
+ 'esperanza-mansion-bluff-point':('', '', '', '', "Looked: Wikipedia and HMdb: 'built in 1838'; bare year.", ''),
+ 'fort-collins-carnegie-library-co':('', '', '1904-08-26', 'opened', "City of Fort Collins History Connection PDF on the Carnegie library: the building was 'finally completed and opened on August 26, 1904'; it gives no cornerstone or groundbreaking date.", ''),
+ 'fort-george-ruins-lake-george':('', '', '', '', "Looked: lakegeorge.com walking tour: Amherst 1760 quote about finishing 'what was begun'; no start or finish date.", ''),
+ 'gar-building-detroit':('', '', '', '', "Wikipedia 'Grand Army of the Republic Building (Detroit)': 'Construction commenced in 1897 on the five-story building'. Year only; no finish date given in the text.", '', '1897'),
+ 'goldfield-hotel-nv':('', '', '', '', 'Looked: Wikipedia: built 1907 to 1908, completed 1908; years only.', ''),
+ 'hearts-delight-farm-chazy':('', '', '', '', 'Looked: Wikipedia Miner Institute and Miner Museum marker page: farm developed over years; no dates for this building.', ''),
+ 'history-museum-on-the-square-quincy':('', '', '', '', "Looked: Historical Society of Quincy page: 'completed in 1888'; bare year, no start, cornerstone or dedication date.", ''),
+ 'house-of-refuge-gilberts-bar':('', '', '', '', "Looked: Wikipedia page: only 'completed in 1876' (category); bare year.", ''),
+ 'lees-summit-mopac-depot-mo':('', '', '', '', "Looked: Great American Stations: depot 'completed in 1905'; bare year.", ''),
+ 'montgomerys-inn-etobicoke':('', '', '', '', "Looked: Wikipedia: only 'completed in 1832' (category); bare year.", ''),
+ 'rose-blumkin-performing-arts-center':('', '', '', '', 'Looked: Wikipedia and NPS Astro Theater page: built/opened 1926; no exact dates.', ''),
+ 'saratoga-spa-bathhouses':('', '', '', '', 'Looked: Wikipedia Saratoga Spa State Park: no cornerstone, groundbreaking or opening dates for the bathhouses in the passages read.', ''),
+ 'silverton-carnegie-library-co':('', '', '', '', 'Looked: Wikipedia list of Carnegie libraries in Colorado gives grant date Jan 19, 1905 only; SAH page gives no build dates.', ''),
+ 'st-vincents-hospital-normandy-mo':('', '', '', '', 'Looked: Wikipedia and NPGallery: built 1893 as year only; the 1858 opening is the earlier hospital.', ''),
+ 'sumter-county-courthouse-livingston':('', '', '', '', "Looked: Wikipedia and NPGallery record: only 'completed in 1902'; bare year.", ''),
+ 'union-station-pine-bluff':('', '', '', '', "Looked: Wikipedia: only 'opened in 1906' (category); bare year.", ''),
+ 'uw-carillon-tower-madison':('', '', '', '', "Looked: UW news 2017: tower 'completed nearly a year' before the bells in 1936; no exact date.", ''),
+ 'wemp-barn-feura-bush':('', '', '', '', "Looked: HMdb marker page read: gives only 'early 1700s'; no dates.", ''),
+ 'winchester-soldiers-monument':('', '', '', '', 'Looked: Wikipedia: built 1889-90, completed 1890; years only, no dedication date.', ''),
+}
