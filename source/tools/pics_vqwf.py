@@ -1,0 +1,21 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'acadian-fishermens-coop-abrams-village':('', '2026-12-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bonshaw-hall':('', '2026-12-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'brighton-beach-front-range-light':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/PEI_Brighton_Lighthouse.jpg/960px-PEI_Brighton_Lighthouse.jpg', 900, 626, 'DanBhentschel', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:PEI_Brighton_Lighthouse.jpg', '2026-12-01', 'category'),
+ 'charlottetown-water-works':('', '2026-12-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'christ-church-kildare-capes':('', '2026-12-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'emerald-railway-station':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Former_train_station%2C_Emerald%2C_PEI_%2841566808124%29.jpg/960px-Former_train_station%2C_Emerald%2C_PEI_%2841566808124%29.jpg', 900, 675, 'Larry from Charlottetown, PEI, Canada', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Former_train_station,_Emerald,_PEI_(41566808124).jpg', '2026-12-01', 'name'),
+ 'geddie-memorial-church-springbrook':('', '2026-12-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'holy-trinity-church-alma':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Holy_Trinity_Alma_Anglican_Church.jpg/960px-Holy_Trinity_Alma_Anglican_Church.jpg', 900, 600, 'Thelma A Phillips', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Holy_Trinity_Alma_Anglican_Church.jpg', '2026-12-01', 'name'),
+ 'hunter-river-grist-mill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/The_Grist_Mill.jpg/960px-The_Grist_Mill.jpg', 900, 675, 'Cksword', 'CC0', 'https://commons.wikimedia.org/wiki/File:The_Grist_Mill.jpg', '2026-12-01', 'pin'),
+ 'new-london-back-range-light':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/New_London_Back_Range_Lighthouse_%2822098641890%29.jpg/960px-New_London_Back_Range_Lighthouse_%2822098641890%29.jpg', 900, 606, 'Dennis G. Jarvis', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:New_London_Back_Range_Lighthouse_(22098641890).jpg', '2026-12-01', 'name'),
+ 'northport-rear-range-light':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Northport_Back_Range_Lighthouse_%2822102698379%29.jpg/960px-Northport_Back_Range_Lighthouse_%2822102698379%29.jpg', 900, 1350, 'Dennis G. Jarvis', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Northport_Back_Range_Lighthouse_(22102698379).jpg', '2026-12-01', 'pin+name'),
+ 'old-protestant-burying-ground-charlottetown':('', '2026-12-01', 'views of the city, sunsets and a distant monument, not the burying ground', 3),
+ 'ravenwood-house-charlottetown':('', '2026-12-01', 'wheat fields and sunflowers on the farm, not the house', 3),
+ 'st-brigids-church-foxley-river':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/St._Brigid%27s_Roman_Catholic_Church.jpg/960px-St._Brigid%27s_Roman_Catholic_Church.jpg', 900, 600, 'Thelma A Phillips', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:St._Brigid%27s_Roman_Catholic_Church.jpg', '2026-12-01', 'name'),
+ 'st-malachys-church-kinkora':('', '2026-12-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'tignish-post-office':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Government_of_Canada_Building%2C_Tignish_01.jpg/960px-Government_of_Canada_Building%2C_Tignish_01.jpg', 900, 675, 'Fralambert', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Government_of_Canada_Building,_Tignish_01.jpg', '2026-12-01', 'pin+name'),
+ 'tryon-united-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/South_Shore_United_Church_03.jpg/960px-South_Shore_United_Church_03.jpg', 900, 675, 'Fralambert', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:South_Shore_United_Church_03.jpg', '2026-12-01', 'pin+name'),
+}
