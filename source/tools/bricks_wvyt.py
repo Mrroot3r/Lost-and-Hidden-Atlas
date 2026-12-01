@@ -1,0 +1,22 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'canastota-public-library':('no', 'Photograph: yellow (buff) brick walls with light stone trim and a stone basement, no red brick; https://commons.wikimedia.org/wiki/File:Canastota_Public_Library.jpg', 'buff', ''),
+ 'capitol-williamsburg':('yes', "Photograph: the reconstructed Capitol's walls, round apses and arcade are red brick with brighter rubbed-brick bands and window surrounds; https://commons.wikimedia.org/wiki/File:MJK50115_Capitol_(Williamsburg,_Virginia).jpg", 'red', ''),
+ 'central-city-opera-house':('some', 'Photograph (1982): rough stone front and side, with red brick at the top of the side wall under the roof; https://commons.wikimedia.org/wiki/File:1982-06-22-Central_City_Col_L_07-ps.jpg', 'red', ''),
+ 'denver-smiley-carnegie-library-co':('yes', 'Photograph: red brick walls, arched brick entrance, brick chimney, stucco dormers above; https://commons.wikimedia.org/wiki/File:Smiley_Branch_Library_(Denver,_Colorado).JPG', 'red', ''),
+ 'duffield-branch-detroit-carnegie':('no', 'Photograph: the front and visible side are light cut stone with a copper roof, Detroit Public Library Duffield Branch sign; no brick seen; https://commons.wikimedia.org/wiki/File:Divie_B_Duffield_Branch.JPG', 'none', ''),
+ 'el-cortez-hotel-reno-nv':('yes', 'Photograph (2012): the hotel tower is red-brown brick above a painted ground-floor shopfront; https://commons.wikimedia.org/wiki/File:El_Cortez_Hotel.jpg', 'red', ''),
+ 'emma-willard-school-mount-ida':('some', 'Photograph: grey stone Gothic buildings and tower with tall red brick chimneys; https://commons.wikimedia.org/wiki/File:EmmaWillardSchool.JPG', 'red', ''),
+ 'first-baptist-church-tarrytown':('no', 'Photograph (2009): grey stone church and tower with red sandstone trim and rose window, no brick seen; https://commons.wikimedia.org/wiki/File:First_Baptist_Church_of_Tarrytown,_NY.jpg', 'none', ''),
+ 'homer-village-green':('some', 'Photograph (2009): the Jebediah Barber building in the district is red brick with painted cornice and shopfronts; the green itself is open ground; https://commons.wikimedia.org/wiki/File:Jebediah_Barber_building_Old_Homer_Village_Historic_District_Aug_09.jpg', 'red', ''),
+ 'huntsville-carnegie-library-mo':('yes', 'Photograph: red brick walls with light stone arches, sills and entrance, Little Dixie Regional Libraries sign; https://commons.wikimedia.org/wiki/File:CarnegiePublicLibraryHuntsvilleMissouri.jpg', 'red', ''),
+ 'mine-hill-roxbury':('no', 'Photograph: the iron furnace stack and the retaining walls are dry-laid and coursed stone, no brick seen; https://commons.wikimedia.org/wiki/File:RoxburyCT_IronFurnace_2.jpg', 'none', ''),
+ 'monastery-immaculate-conception-ferdinand':('yes', 'Photograph (2008): the domed church and its arcade are red brick with light stone trim; https://commons.wikimedia.org/wiki/File:Monastery_of_Immaculate_Conception_closeup.JPG', 'red', ''),
+ 'morse-federal-building-lowell':('no', 'Photograph: the whole front is grey-white cut stone with columns and balustrade, no brick seen; https://commons.wikimedia.org/wiki/File:Lowell_MA_Post_Office_Kearney_Sq.jpg', 'none', ''),
+ 'mount-pleasant-carnegie-library-ut':('yes', 'Photograph: walls of dark red-brown brick with concrete basement and light trim; https://commons.wikimedia.org/wiki/File:Mt_Pleasant_Utah_Carnegie_Library.jpeg', 'red', ''),
+ 'rock-creek-station-fairbury':('no', 'Photograph: the reconstructed East Ranch buildings are log cabins with wooden roofs and rail fences, no brick seen; https://commons.wikimedia.org/wiki/File:Rock_Creek_Station_SHP_East_Ranch_2.JPG', 'none', ''),
+ 'sd-state-penitentiary-old-buildings':('no', 'Photograph from the west: the old buildings are walled in large rock-faced pink stone blocks with white trim, no brick seen; https://commons.wikimedia.org/wiki/File:South_Dakota_Pen_2.jpg', 'none', ''),
+ 'st-vincents-hospital-normandy-mo':('yes', "Photograph: the long gabled hospital wings are red brick with slate roofs and light trim; https://commons.wikimedia.org/wiki/File:St._Vincent's_Hospital.jpg", 'red', ''),
+ 'war-memorial-stadium-buffalo':('no', 'Photograph (2011): the preserved entrance is grey concrete with painted red stripes, no brick seen; https://commons.wikimedia.org/wiki/File:War_Memorial_Stadium_Rockpile.JPG', 'none', ''),
+}
