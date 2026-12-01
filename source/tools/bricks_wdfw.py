@@ -1,0 +1,26 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'ashintully':('no', '2025 photograph of the ruin: four grey Doric columns on a stone terrace with a low stone wall, no brick seen; https://en.wikipedia.org/wiki/Ashintully_Gardens', 'none', ''),
+ 'bancroft-tower':('no', '2009 photograph of the tower: grey fieldstone and boulders with cut stone trim, no brick seen; https://en.wikipedia.org/wiki/Bancroft_Tower', 'none', ''),
+ 'bemis-hall-colorado-college':('no', 'Photograph of the hall: pinkish-tan rough stone lower walls with half-timbered upper storeys and slate roofs, no brick seen; https://en.wikipedia.org/wiki/Bemis_Hall_(Colorado_Springs,_Colorado)', 'none', ''),
+ 'boldt-castle':('no', 'Photograph of Boldt Castle from the water: grey rough-faced stone walls and chimneys, red tile roofs, no brick seen; https://en.wikipedia.org/wiki/Boldt_Castle', 'none', ''),
+ 'chapel-of-the-cross-mannsdale':('no', "Photograph of the chapel: walls coated pale yellow with brick coursing showing faintly through, so the brick's own colour cannot be seen; small red brick chimney; https://en.wikipedia.org/wiki/Chapel_of_the_Cross_(Mannsdale,_Mississippi)", 'painted', ''),
+ 'crow-creek-mine-girdwood':('no', 'Photograph of the mine camp entrance area: timber and log buildings with metal roofs, no brick seen; https://en.wikipedia.org/wiki/Crow_Creek_(Alaska)', 'none', ''),
+ 'fort-warren':('some', 'Photograph across the parade ground: grey granite casemate walls, with red brick chimney stacks standing on the rampart; https://en.wikipedia.org/wiki/Fort_Warren_(Massachusetts)', 'red', ''),
+ 'grafton-state-hospital':('yes', 'Photograph of the former Administration Building: red brick walls and chimneys on a fieldstone foundation (one building of the campus); https://en.wikipedia.org/wiki/Grafton_State_Hospital', 'red', ''),
+ 'hanford-mills':('some', 'Recent photograph of the mill: red-painted wooden clapboard buildings on a stone foundation, with two red brick chimneys; https://en.wikipedia.org/wiki/Hanford_Mills', 'red', ''),
+ 'ohio-building-toledo':('no', '2022 photograph of the tower: faced all over in white glazed brick or terracotta with a green copper cornice, no red brick; https://en.wikipedia.org/wiki/Ohio_Building_(Toledo,_Ohio)', 'glazed', ''),
+ 'old-state-capitol-frankfort':('no', 'Photograph of the front: pale ashlar stone walls and Ionic portico, no brick in the building (a brick paved walk in front only); https://en.wikipedia.org/wiki/Old_State_Capitol_(Kentucky)', 'none', ''),
+ 'onawa-carnegie-library-ia':('no', 'Photograph of the front: walls of dark purplish-brown brick on a pink stone base, red tile roof; https://en.wikipedia.org/wiki/Onawa_Public_Library', 'dark', ''),
+ 'pabst-theater-milwaukee':('yes', '2012 photograph of the south front: walls of pinkish red brick with matching terracotta trim over a stone ground storey; https://en.wikipedia.org/wiki/Pabst_Theater', 'red', ''),
+ 'port-royal-habitation':('no', 'Photograph of the replica Habitation entrance: grey timber buildings, palisade and shingle roofs, fieldstone chimney, no brick seen; https://en.wikipedia.org/wiki/Port-Royal_National_Historic_Site', 'none', ''),
+ 'rosson-house-phoenix':('yes', '2021 photograph from the northwest: walls and chimneys of red brick, pressed-metal roof and turret painted yellow; https://en.wikipedia.org/wiki/Rosson_House', 'red', ''),
+ 'ticonderoga-post-office':('yes', 'Photograph of the front: red brick walls with white stone and wood trim, cupola on the roof; https://en.wikipedia.org/wiki/United_States_Post_Office_(Ticonderoga,_New_York)', 'red', ''),
+ 'west-fulton-methodist-church':('no', 'Photograph of the church: white-painted wooden clapboard with a shingled bell tower, no brick seen; https://en.wikipedia.org/wiki/West_Fulton_Methodist_Church', 'none', ''),
+ 'wheeling-suspension-bridge':('no', '1977 photograph through the east tower: arch of large cut stone blocks, steel deck and cables, no brick seen; https://en.wikipedia.org/wiki/Wheeling_Suspension_Bridge', 'none', ''),
+ 'willard-hotel-dc':('no', '2016 photograph of the hotel: walls faced in pale grey-white stone with a slate mansard roof, no red brick seen; https://en.wikipedia.org/wiki/Willard_InterContinental_Washington', 'none', ''),
+ 'windsor-ruins':('some', '2007 photograph of the ruins: plastered Corinthian columns on pedestals, with red brick showing where the plaster has fallen from the pedestal bases; https://en.wikipedia.org/wiki/Windsor_Ruins', 'red', ''),
+ 'wolfe-ranch-arches':('no', 'Photograph of the ranch cabin: weathered log walls with an earth-covered roof, and a log and stone root cellar beside it, no brick seen; https://en.wikipedia.org/wiki/Wolfe_Ranch', 'none', ''),
+ 'wupatki-pueblo':('no', 'Photograph of Wupatki Pueblo: walls of thin red sandstone slabs laid on a natural red rock outcrop, irregular stone, not brick; https://en.wikipedia.org/wiki/Wupatki_National_Monument', 'none', ''),
+}
