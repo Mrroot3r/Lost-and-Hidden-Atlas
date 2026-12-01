@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'brigham-city-carnegie-library-ut':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1915'; the Utah Carnegie thematic nomination names the architects but gives no dates for this library.", ''),
+ 'bull-stone-house-hamptonburgh':('', '', '', '', 'Looked: Wikipedia and the Bull Stone House Association say built in 1722 (1720s); no start or finish dates.', ''),
+ 'christ-church-greenville':('', '1856-06-20', '1857-10-22', 'consecrated', "National Register form (2015) quotes the 1856 parochial report: 'The corner-stone was laid on the 20th of June' (the report is of 1856); Albany Episcopal Diocese page says it was completed and consecrated October 22, 1857.", "The form's own words give the stone as 'the 20th of June' within the 1856 report; the year 1856 comes from that report."),
+ 'cole-block-san-diego':('', '', '', '', 'Looked: Wikipedia says built in 1892; bare year only.', ''),
+ 'duluth-masonic-temple':('', '1904-08-10', '1905', 'completed', "National Register nomination (2015), Duluth Masonic Temple: construction began in June 1904; the cornerstone, inscribed 'Laid by the Masonic Fraternity August 10, 1904', was laid that day; the building was completed in early 1905 (Palestine Lodge first met in it February 6, 1905).", "The nomination gives only 'early 1905' for completion; the first lodge meeting in the building was February 6, 1905.", '1904-06'),
+ 'el-tovar-hotel-grand-canyon':('', '', '1905-01', 'opened', 'Wikipedia, El Tovar Hotel: under design since 1902, built the next year and opened in January 1905; no start date given.', ''),
+ 'ezra-clark-house-coleman-station':('', '', '', '', "Looked: Wikipedia: late 18th century, inscribed brick 'J.M. 1780'; no construction dates.", ''),
+ 'gould-mansion-lyons-falls':('', '', '', '', 'Looked: Wikipedia and Lyons Falls History Association give no construction dates beyond the paper mill opening in 1895; the 1902 date is not stated in the page text read.', ''),
+ 'harbour-grace-court-house':('', '', '', '', 'Looked: Heritage NL says designed and built by Patrick Kough; Canadian Register page gave no dates in the text read; no start or finish dates.', ''),
+ 'irving-house-new-westminster':('', '', '', '', 'Looked: Wikipedia says built by Captain Irving in 1865; bare year only.', ''),
+ 'kellys-station-tunnel-princetown':('', '', '', '', "Looked: Schenectady history page says the trestles at Kelly's Station were built in 1895 by the D&H; bare year, and about trestles.", ''),
+ 'kent-museum-convent-bouctouche':('', '', '', '', 'Looked: Canadian Register says founded and built in 1880; bare year only.', ''),
+ 'kirklin-carnegie-library':('', '', '', '', 'Looked: Wikipedia says completed in 1915 only (category); no start or finish dates.', ''),
+ 'miami-county-mercantile-paola-ks':('', '', '', '', "Looked: Source listed is the Kansas register county search page, which gives no building dates; the write-up's 'summer of 1904' and 'opened that October' were not confirmed in a source opened; no exact dates.", ''),
+ 'old-fort-house-columbus':('', '', '', '', 'Looked: Wikipedia says built in 1844; bare year only.', ''),
+ 'salt-lake-masonic-temple':('', '', '', '', 'Looked: Wikipedia says completed and opened in 1927 and plans complete by 1925: bare years only, no start or finish date.', ''),
+ 'sam-black-church-smoot':('', '', '', '', 'Looked: Wikipedia says built in 1902; bare year only.', ''),
+ 'skirvin-hotel-okc':('', '', '1911-09-26', 'opened', "Wikipedia, Skirvin Hilton Hotel: 'The Skirvin Hotel opened on September 26, 1911' with 224 rooms; no start date given.", ''),
+ 'st-martin-de-tours-st-martinville':('', '', '', '', 'Looked: Wikipedia: completed in 1840, consecrated in 1844; bare years, no start.', ''),
+ 'st-patrick-church-toledo':('', '', '1901-04-13', 'dedicated', "Wikipedia, St. Patrick's Catholic Church (Toledo, Ohio): the present church was dedicated on April 13, 1901; no start date given for it (the 1862 start on the page is of the first church).", ''),
+ 'third-national-bank-syracuse':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1885' (category); no dates.", ''),
+ 'van-der-zee-manor-house':('', '', '', '', 'Looked: HMdb marker text says original house built in 1754; bare year only.', ''),
+ 'waldoborough-town-pound':('', '', '', '', 'Looked: Wikipedia says built in 1819; bare year only.', ''),
+ 'wilmington-friends-meetinghouse':('', '', '1817-09-25', 'opened', 'Wikipedia, Friends Meetinghouse (Wilmington, Delaware): the present building was opened on September 25, 1817; the page gives its construction years as 1815-1817 without a start day.', ''),
+}
