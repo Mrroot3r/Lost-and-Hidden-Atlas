@@ -1,0 +1,7 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'hale-pai-lahainaluna':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Maui-Lahaina-Halepai-corner.JPG/960px-Maui-Lahaina-Halepai-corner.JPG', 900, 675, 'Joel Bradshaw', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Maui-Lahaina-Halepai-corner.JPG', '2026-12-01', 'name'),
+ 'ket-hing-society-hall-keokea':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Starr-090520-8144-Arctotheca_calendula-habit_with_Kwock_Hing_Society_Building-Keokea-Maui_%2824929544696%29.jpg/960px-Starr-090520-8144-Arctotheca_calendula-habit_with_Kwock_Hing_Society_Building-Keokea-Maui_%2824929544696%29.jpg', 900, 675, 'Forest and Kim Starr', 'CC BY 3.0 us', 'https://commons.wikimedia.org/wiki/File:Starr-090520-8144-Arctotheca_calendula-habit_with_Kwock_Hing_Society_Building-Keokea-Maui_(24929544696).jpg', '2026-12-01', 'name'),
+ 'moana-hotel-waikiki':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Moana_Hotel%2C_Kalakaua_Avenue%2C_Waikiki%2C_Honolulu%2C_HI_-_52273630340.jpg/960px-Moana_Hotel%2C_Kalakaua_Avenue%2C_Waikiki%2C_Honolulu%2C_HI_-_52273630340.jpg', 900, 675, 'w_lemay', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Moana_Hotel,_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273630340.jpg', '2026-12-01', 'pin+name'),
+}
