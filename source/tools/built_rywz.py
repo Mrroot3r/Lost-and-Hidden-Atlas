@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'ammannsville-painted-church':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1917'; no cornerstone, start or dedication day in the text read.", ''),
+ 'brocton-arch':('', '', '', '', "Looked: Wikipedia page for the arch read; gives only 'completed in 1913' as a category, no day or start.", ''),
+ 'cove-point-light':('', '', '', '', "Looked: Wikipedia gives only 'lighthouses completed in 1828'; no day or start.", ''),
+ 'cumberland-presbyterian-church-peoria':('', '', '', '', "Looked: Wikipedia gives only 'churches completed in 1856'; no cornerstone or dedication date.", ''),
+ 'eagle-warehouse-brooklyn':('', '', '', '', 'Looked: Wikipedia says completed in 1894 at 00,000; year only, no start or day.', ''),
+ 'falcon-joslin-house-fairbanks':('', '', '', '', 'Looked: Wikipedia page read; no cornerstone, start or completion date in matching text.', ''),
+ 'first-presbyterian-church-kamiah-id':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1874'; no day or start.", ''),
+ 'florida-state-hospital-arsenal-chattahoochee-fl':('', '', '', '', 'Looked: Wikipedia and Clio say built in 1839 (arsenal); no start or finish day found in the pages read.', ''),
+ 'friends-hospital-pa':('', '', '', '', "Looked: Wikipedia read; no dates for the present buildings' start or finish in matching text.", ''),
+ 'holt-balcom-logging-camp-lakewood':('', '', '', '', 'Looked: Wikipedia read; only company history (1862), no dates for building the camp.', ''),
+ 'home-sweet-home-pantigo-windmill-east-hampton':('', '', '', '', 'Looked: Wikipedia: windmill begun March 1804 by Schellinger, but the place is the 1700s house with the mill beside it; no dates for the house found.', ''),
+ 'jack-creek-bathhouse-sugar-grove':('', '', '', '', 'Looked: National Register nomination read: CCC recreational building of about 1935 to 1936; no start or finish day.', ''),
+ 'ladies-library-association-kalamazoo':('', '', '', '', "Looked: Wikipedia read (only 'completed in 1878' category) and SAH Archipedia page (no dates in matching text); no cornerstone, ground or dedication date.", ''),
+ 'mcgee-1901-automotive-service-building-kc-mo':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1912'; no day or start.", ''),
+ 'monticello-carnegie-library':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1907'; no cornerstone or opening day.", ''),
+ 'nevada-governors-mansion-nv':('', '', '1910-01-01', 'opened', "Wikipedia: built between 1908 and 1909; 'first opened to the public during an open house on New Year's Day, 1910'; no start day given.", "Wikipedia also says Acting Governor Dickerson's family first occupied it in July 1909."),
+ 'old-fort-harrod-state-park':('', '', '', '', "Looked: Wikipedia gives the park's dedication in Nov 1934 (replica fort); no start or finish dates for the fort itself.", ''),
+ 'st-marks-episcopal-tonopah-nv':('', '1906-04-18', '1907-04-02', 'dedicated', 'National Register nomination form for St. Marks P.E. Church, Tonopah: construction began in February 1906; cornerstone laid April 18, 1906; dedication took place almost a year later, April 2, 1907.', "The form's header gives 'Built 1907'; a 1980 survey also says 1907.", '1906-02'),
+ 'sutherland-steam-mill-denmark':('', '', '', '', 'Looked: Wikipedia says milling began around 1891 and sash and door making later; no build start or finish dates for the building.', ''),
+ 'tama-carnegie-library-ia':('', '1906-08-10', '', '', "Carnegie Libraries of Iowa project page for Tama lists 'Cornerstone Date: August 10, 1906'; the page gives no dedication day in the text I could read.", ''),
+ 'thomas-garden-apartments-bronx':('', '', '', '', 'Looked: 6 to Celebrate page read; no cornerstone, start or opening day.', ''),
+ 'west-springfield-carnegie-library':('', '', '1916-10-25', 'opened', "New England Carnegies page for West Springfield: 'The library opened on October 25' 1916; no cornerstone or groundbreaking date on the page.", ''),
+ 'witch-house-salem':('', '', '', '', 'Looked: Wikipedia says construction was started by Davenport and unfinished when Corwin bought it in 1675; no dated start or finish.', ''),
+}
