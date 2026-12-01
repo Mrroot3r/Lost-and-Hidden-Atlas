@@ -6,7 +6,7 @@ places: 0
 file: hours_kvsw.py
 
 ## What this batch is
-An "hours" session (PROMPTS.md type 7): no new places and no pins. When it began only six places of worship waited anywhere (four in New Brunswick, two in North Dakota); after them it took museums, house museums, libraries and the like from `tools/hours.py list` with no `--kind`. Twenty-six were looked up: six got times from the page of whoever runs them, read in the session; twenty are recorded `?`. No church waits anywhere now.
+An "hours" session (PROMPTS.md type 7): no new places and no pins. When it began only six places of worship waited anywhere (four in New Brunswick, two in North Dakota); after them it took museums, house museums, libraries and the like from `tools/hours.py list` with no `--kind`. Twenty-six were looked up: five got times from the page of whoever runs them, read in the session; twenty-one are recorded `?`. No church waits anywhere now.
 
 Hours recorded:
 - St. George's Anglican, Bathurst NB: the Anglican Diocese of Fredericton page for the parish (Bathurst postcode on the page): Sunday 10 a.m. Open.
