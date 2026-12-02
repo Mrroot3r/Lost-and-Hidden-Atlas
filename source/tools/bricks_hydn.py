@@ -1,0 +1,24 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'academy-sacred-heart-grand-coteau':('yes', 'photograph shows the three-storey academy building with red brick walls behind white-columned galleries and dormers; https://en.wikipedia.org/wiki/Schools_of_the_Sacred_Heart_(Louisiana)', 'red', ''),
+ 'alfred-h-smith-bridge':('no', 'photograph shows the steel truss railroad bridge on concrete piers across the Hudson; no brick seen; https://en.wikipedia.org/wiki/Alfred_H._Smith_Memorial_Bridge', 'none', ''),
+ 'bemis-eye-sanitarium-glens-falls':('some', 'photograph (2015) of the complex, now Sherman Square Apartments, shows painted wooden buildings with red brick chimneys; https://en.wikipedia.org/wiki/Bemis_Eye_Sanitarium_Complex', 'red', ''),
+ 'city-hotel-marthaville':('no', 'photograph shows a two-storey wooden frame hotel with galleries, painted blue; only its low piers look like brick, painted red; https://en.wikipedia.org/wiki/City_Hotel_(Marthaville,_Louisiana)', 'painted', ''),
+ 'corbin-bridge':('no', 'photograph (1989) shows a steel-tower suspension bridge with concrete anchorages and a cut-stone pier; no brick seen; https://en.wikipedia.org/wiki/Corbin_Bridge', 'none', ''),
+ 'diamond-head-lighthouse':('no', "aerial photograph (2009) shows the white-painted lighthouse tower and white keeper's house with red roofs; no exposed brick seen; https://en.wikipedia.org/wiki/Diamond_Head_Lighthouse", 'none', ''),
+ 'dinwiddie-house-dover-mo':('yes', 'photograph (2024) shows the two-storey house with red brick walls, its roof falling in; https://en.wikipedia.org/wiki/James_M._Dinwiddie_House', 'red', ''),
+ 'dover-friends-meetinghouse':('no', 'photograph shows a two-storey white clapboard meetinghouse on a stone foundation; no brick seen; https://en.wikipedia.org/wiki/Dover_Friends_Meetinghouse', 'none', ''),
+ 'fort-mansfield':('no', 'aerial photograph (2017) shows the remains as concrete gun emplacements in brush on Napatree Point; no brick seen; https://en.wikipedia.org/wiki/Fort_Mansfield', 'none', ''),
+ 'grand-island-carnegie-library-ne':('no', 'photograph (2010) shows the Carnegie library in grey-brown brick with light stone trim and columns; no red brick on it (the red building at left is a neighbour); https://en.wikipedia.org/wiki/Grand_Island_Public_Library', 'dark', ''),
+ 'johns-hopkins-hospital-billings-building':('yes', 'photograph (2019) shows the domed Billings Administration Building in red brick with stone trim, red brick chimneys and gate piers; https://en.wikipedia.org/wiki/Johns_Hopkins_Hospital', 'red', ''),
+ 'lanter-house-olathe':('some', 'photograph (2013) shows a wooden frame house painted tan with a red brick chimney and red brick porch steps; https://en.wikipedia.org/wiki/Franklin_R._Lanter_House', 'red', ''),
+ 'middleport-public-library-carnegie':('no', 'photograph shows the Carnegie library in brown brick with a white portico and red tile roof; no red brick; https://en.wikipedia.org/wiki/Middleport_Public_Library', 'dark', ''),
+ 'mill-ruins-park':('no', 'photograph of the mill foundations shows limestone walls and arches with some cream-coloured brick walls; no red brick seen; https://en.wikipedia.org/wiki/Mill_Ruins_Park', 'buff', ''),
+ 'peoria-lincoln-branch-carnegie-library':('no', 'photograph shows the Carnegie building faced in light grey stone with brown brick panels between the pilasters; no red brick; https://en.wikipedia.org/wiki/Lincoln_Branch_Peoria_Public_Library', 'dark', ''),
+ 'reid-school-bend':('no', 'photograph (2008) shows the two-storey school built of rough-faced grey-brown stone blocks; no brick seen; https://en.wikipedia.org/wiki/Reid_School_(Bend,_Oregon)', 'none', ''),
+ 'spokane-county-courthouse':('no', 'photograph (2017) shows the turreted courthouse with cream-coloured walls, apparently buff brick, and stone trim; no red brick; https://en.wikipedia.org/wiki/Spokane_County_Courthouse', 'buff', ''),
+ 'st-pauls-episcopal-church-richmond':('no', "photograph shows the Greek Revival church and its tower with smooth light-grey stucco or stone walls and white columns; no exposed brick seen; https://en.wikipedia.org/wiki/St._Paul's_Episcopal_Church_(Richmond,_Virginia)", 'none', ''),
+ 'stark-county-courthouse-canton':('no', 'photograph shows the courthouse and clock tower faced in buff stone with a columned portico; no brick seen on the building; https://en.wikipedia.org/wiki/Stark_County_Courthouse_(Ohio)', 'none', ''),
+ 'united-waste-fortress-troy':('yes', 'photograph shows the six-storey castellated warehouse built of red brick with corner turrets, the base partly painted; https://en.wikipedia.org/wiki/United_Waste_Manufacturing_Company_Building', 'red', ''),
+}
