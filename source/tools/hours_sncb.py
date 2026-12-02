@@ -1,0 +1,23 @@
+# Hours, looked up after the places were written (tools/hours.py set). id: (hours or ?, day read, page, [opens to visitors])
+HOURS={
+ 'antigo-carnegie-library-museum':('?', '2026-11-30', 'https://en.wikipedia.org/wiki/Antigo_Public_Library_and_Deleglise_Cabin'),
+ 'ashland-carnegie-library-ne':('?', '2026-11-30', 'https://en.wikipedia.org/wiki/Ashland_Public_Library_(Ashland,_Nebraska)'),
+ 'baird-tp-depot':('?', '2026-11-30', 'https://bairdtexastpmuseum.blogspot.com'),
+ 'brassfield-baptist-church-wilton':('Sunday school 10 a.m., worship 11 a.m.; Wednesday Bible study and prayer 7 p.m.', '2026-11-30', 'https://brassfieldbaptist.com/visitors.htm', True),
+ 'dowse-sod-house-comstock':('Year round, guided tours by arrangement: telephone ahead; no admission charge', '2026-11-30', 'https://comstock-ne.com/recreation', True),
+ 'fort-belknap-newcastle':('?', '2026-11-30', 'http://fortbelknap.org'),
+ 'hayward-carnegie-library':('?', '2026-11-30', 'https://www.wisconsinhistory.org/Records/Property/HI18540'),
+ 'hermits-rest-grand-canyon':('Gift shop and snack bar 9 a.m. to 5 p.m. (days not given); Hermit Road open to cars only December to February, else shuttle, foot or bicycle', '2026-11-30', 'https://home.nps.gov/places/000/hermits-rest.htm', True),
+ 'honea-path-carnegie-library':('Monday to Friday 10 a.m. to 6 p.m.; Saturday 10 a.m. to 2 p.m.', '2026-11-30', 'https://www.andersonlibrary.org/locations/jennie-erwin', True),
+ 'latta-carnegie-library':('Monday to Friday 8:30 a.m. to 6 p.m.; Saturday 8:30 a.m. to 1 p.m.', '2026-11-30', 'https://www.dilloncountysc.org/departments/library_system.php', True),
+ 'marion-carnegie-library-sc':('?', '2026-11-30', 'https://www.marioncountylibrary.org'),
+ 'mccook-carnegie-library-ne':('?', '2026-11-30', 'https://visitmccook.com/museums/'),
+ 'michigan-central-depot-ann-arbor':('Restaurant: Monday to Thursday 11:30 a.m. to 9:30 p.m.; Friday and Saturday 11:30 a.m. to 10 p.m.; Sunday 11 a.m. to 9 p.m.', '2026-11-30', 'https://www.gandydancerrestaurant.com/location/gandy-dancer/', True),
+ 'plymouth-carnegie-library-wi':('?', '2026-11-30', 'https://plymouthgov.com/library'),
+ 'salem-methodist-church-huntsboro':('Sunday worship 10 a.m.', '2026-11-30', 'https://salemumcnc.org/about-us', True),
+ 'scottsbluff-carnegie-library-ne':('?', '2026-11-30', 'http://westnebraskaartscenter.com'),
+ 'st-james-church-kittrell':('?', '2026-11-30', 'https://library.ecu.edu/specialcollections/2014/08'),
+ 'st-johns-church-williamsboro':('?', '2026-11-30', 'https://www.dncr.nc.gov/blog/2016/09/30/st-johns-colonial-williamsboro-vance-county'),
+ 'throckmorton-county-jail':('?', '2026-11-30', 'https://www.hmdb.org/m.asp?m=93346'),
+ 'union-carnegie-library-sc':('Monday to Thursday 9 a.m. to 6 p.m.; Friday and Saturday 9 a.m. to 3 p.m.', '2026-11-30', 'https://unionlibrary.org/chat-with-a-librarian', True),
+}

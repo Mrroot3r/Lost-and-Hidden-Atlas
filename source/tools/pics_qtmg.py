@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'gilman-state-bank':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Gilman_State_Bank_NRHP_83003993_Lewis_And_Clark_County%2C_MT.jpg/960px-Gilman_State_Bank_NRHP_83003993_Lewis_And_Clark_County%2C_MT.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Gilman_State_Bank_NRHP_83003993_Lewis_And_Clark_County,_MT.jpg', '2026-11-30', 'name'),
+ 'missouri-river-bridge-wolf-creek':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Missouri_River_Bridge_at_Wolf_Creek_HAER_MT-24-2.jpg/960px-Missouri_River_Bridge_at_Wolf_Creek_HAER_MT-24-2.jpg', 900, 711, 'Jet Lowe', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Missouri_River_Bridge_at_Wolf_Creek_HAER_MT-24-2.jpg', '2026-11-30', 'pin+name'),
+ 'stearns-hall':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Stearns_Hall_Building.jpg/960px-Stearns_Hall_Building.jpg', 900, 581, 'Fairfield Sun Times', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Stearns_Hall_Building.jpg', '2026-11-30', 'pin'),
+ 'wassweiler-hotel-helena':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Wassweiler_Hotel_and_Bath_Houses.jpg/960px-Wassweiler_Hotel_and_Bath_Houses.jpg', 900, 675, 'Montanamars', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Wassweiler_Hotel_and_Bath_Houses.jpg', '2026-11-30', 'pin+name'),
+ 'western-clay-archie-bray-helena':('', '2026-11-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wolf-creek-hotel':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Wolf_Creek_Hotel_NRHP_97001381_Lewis_And_Clark_County%2C_MT.jpg/960px-Wolf_Creek_Hotel_NRHP_97001381_Lewis_And_Clark_County%2C_MT.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Wolf_Creek_Hotel_NRHP_97001381_Lewis_And_Clark_County,_MT.jpg', '2026-11-30', 'pin+name'),
+}

@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'cedar-grove-vicksburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Cedar_Grove_Vicksburg_MS.jpg/960px-Cedar_Grove_Vicksburg_MS.jpg', 900, 675, 'NatalieMaynor from Jackson, Mississippi, USA', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Cedar_Grove_Vicksburg_MS.jpg', '2026-11-30', 'pin+name'),
+ 'confederate-avenue-brick-arch-bridge-vicksburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Confederate_Ave_brick_bridge_from_E_1.jpg/960px-Confederate_Ave_brick_bridge_from_E_1.jpg', 900, 438, 'Ammodramus', 'CC0', 'https://commons.wikimedia.org/wiki/File:Confederate_Ave_brick_bridge_from_E_1.jpg', '2026-11-30', 'name'),
+ 'duff-green-mansion-vicksburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Duff_Green_House.jpg/960px-Duff_Green_House.jpg', 900, 605, 'James Butters', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Duff_Green_House.jpg', '2026-11-30', 'pin'),
+ 'flora-railroad-depot-ms':('', '2026-11-30', 'a street view of Main Street, other depots in other towns, and census documents', 3),
+ 'old-madison-county-jail-canton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Madison_County_Jail%2C_Canton%2C_Mississippi.JPG/960px-Madison_County_Jail%2C_Canton%2C_Mississippi.JPG', 900, 675, 'Scoutandboo', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Madison_County_Jail,_Canton,_Mississippi.JPG', '2026-11-30', 'far'),
+ 'wisteria-hotel-winona':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Hotel_Wisteria%2C_Winona%2C_Miss._%2815001894849%29.jpg/960px-Hotel_Wisteria%2C_Winona%2C_Miss._%2815001894849%29.jpg', 900, 587, 'Mississippi Department of Archives and History', 'No restrictions', 'https://commons.wikimedia.org/wiki/File:Hotel_Wisteria,_Winona,_Miss._(15001894849).jpg', '2026-11-30', 'name'),
+}

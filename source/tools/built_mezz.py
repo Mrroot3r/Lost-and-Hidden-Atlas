@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alice-t-miner-museum':('', '', '1924', 'opened', "Wikipedia, Alice T. Miner Museum: 'Opened in 1924', created by Alice T. Miner; no start date given.", ''),
+ 'benton-stone-water-tower':('', '', '', '', 'Looked: Wikipedia: stone tower built by M. Tschirgi of Dubuque, infobox year 1900; year only.', ''),
+ 'bolivar-carnegie-library-mo':('', '', '', '', 'Looked: Wikipedia says built in 1915 with an $8,000 Carnegie grant; the county genealogical page gave no dates; year only.', ''),
+ 'brick-tavern-montour-falls':('', '', '', '', 'Looked: Wikipedia: built in 1828; HMdb marker page gave no dates; year only.', ''),
+ 'camden-park-huntington':('', '', '', '', 'Looked: Wikipedia: park established as a picnic spot in 1903, first ride built around 1903; only a year, and a park not a building.', ''),
+ 'center-point-covered-bridge':('', '', '', '', 'Looked: Wikipedia: commissioned by the County Court and built between 1888 and 1890; years only.', ''),
+ 'desert-view-watchtower':('', '', '', '', 'Looked: Wikipedia: completed in 1932; Register summary page gave no more; year only.', ''),
+ 'fairhaven-town-hall':('', '', '', '', 'Looked: Wikipedia: designed by Charles Brigham and built in 1892; year only.', ''),
+ 'honolulu-house-marshall':('', '', '', '', 'Looked: Wikipedia and Marshall Historical Society: built in 1860 by Abner Pratt; year only.', ''),
+ 'leiman-house-tampa':('', '', '', '', 'Looked: Wikipedia and the Register record page gave no construction or completion dates.', ''),
+ 'mays-general-store-gilbert':('', '', '', '', 'Looked: Wikipedia: built as two buildings in 1901 and 1906; years only, no start or finish.', ''),
+ 'millett-opera-house-austin':('', '', '', '', 'Looked: Wikipedia: built in 1878 by Charles Millett; year only.', ''),
+ 'narrows-lock-blockhouse':('', '', '', '', 'Looked: Parks Canada federal heritage record: built 1832-33 by the Ordnance Department; years only, no months.', ''),
+ 'new-durham-meetinghouse-pound':('', '', '', '', 'Looked: Wikipedia: built/erected in 1770; the town page gave 404; year only.', ''),
+ 'northern-pacific-depot-wallace':('', '', '1901-12-29', 'opened', "National Register nomination form: after enlarged operations in 1900, a new 'elegant brick and concrete edifice' was built, which opened December 29, 1901; no start date given.", "The Atlas's write-up says the Wikipedia list of Shoshone County Register places gives 1906 (not opened here)."),
+ 'od-gunn-trade-and-sale-barn-quitman':('', '', '', '', 'Looked: Register nomination: built c. 1910 in one campaign, possibly completed in two sections; no start or finish date.', ''),
+ 'old-cape-henry-lighthouse':('', '', '1792-11', 'completed', 'Wikipedia, Cape Henry Lighthouses: the first lighthouse, of Aquia and brown sandstone, built by John McComb Jr., was completed in November 1792.', ''),
+ 'peachfield-westampton':('', '', '', '', 'Looked: Wikipedia and peachfield.org: built 1725, west addition completed 1732; years only.', ''),
+ 'pulp-mill-museum-lake-luzerne':('', '', '', '', 'Looked: HMdb marker says the first wood pulp grinder was installed in the building in 1870; an installation year, not a build date for the building.', ''),
+ 'scholte-house-pella':('', '', '', '', 'Looked: Pella Historical says built 1847 and 1848 over just six months; no start or finish day or month given.', ''),
+ 'tech-tower-atlanta':('', '', '1888-09', 'completed', 'Wikipedia, Tech Tower: construction by contractor Angus McGilvray began with the Academic Building in June 1887; the building was completed in September 1888.', '', '1887-06'),
+ 'teunis-houghtaling-house':('', '', '', '', 'Looked: Wikipedia: main block about 1770, expanded about 1790; approximate years only.', ''),
+ 'windsor-hotel-americus':('', '', '', '', 'Looked: Wikipedia: built in 1892 to draw winter visitors; year only.', ''),
+ 'yaddo-gardens':('', '', '', '', 'Looked: Wikipedia on Yaddo: estate bought 1881, first mansion burned 1891, the Trasks then built the current house, first artists 1926; no start or finish date for the building or gardens.', ''),
+}

@@ -1,0 +1,27 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'cfi-steelworks-office-pueblo':('no', 'Photograph: Mission Revival office building with tan stucco walls and red metal roofs; no brick to be seen; https://commons.wikimedia.org/wiki/File:Colorado_Fuel_and_Iron_office_building.JPG', 'none', ''),
+ 'clinton-prison-dannemora':('no', 'Photograph: the long white-faced perimeter wall with buttresses and a guard tower along the road; no brick to be seen; https://commons.wikimedia.org/wiki/File:Clinton_Correctional_Facility.jpg', 'none', ''),
+ 'concrete-central-elevator':('no', 'HABS photograph: concrete silo bins and concrete workhouse tower with metal-clad headhouses; no brick seen; https://commons.wikimedia.org/wiki/File:Concrete-Central_Elevator,_175_Buffalo_River,_Buffalo_(Erie_County,_New_York).jpg', 'none', ''),
+ 'copper-king-mansion-butte':('yes', 'Photograph (2002): mansard-roofed mansion of red brick with white porches and red brick chimneys; https://commons.wikimedia.org/wiki/File:Copper_King_Mansion_(Butte)_2002-05.jpg', 'red', ''),
+ 'east-side-rail-tunnel':('no', 'Photograph (2025): west portal of green-painted concrete with wing walls, sealed by a metal door; no brick to be seen; https://commons.wikimedia.org/wiki/File:West_portal_of_the_East_Side_Railroad_Tunnel,_December_2025.jpg', 'none', ''),
+ 'first-congregational-portland-or':('no', 'Photograph (2009): church of dark rough-faced stone with a white terracotta-trimmed bell tower; the brick wall at right is a separate newer building; https://commons.wikimedia.org/wiki/File:First_Congregational_Church_-_Portland_Oregon.jpg', 'none', ''),
+ 'fort-adams':('some', 'Photograph (2016): granite walls of the west front; the rifle loopholes are lined with red brick and a red brick fire control station stands on top; https://commons.wikimedia.org/wiki/File:FortAdamsWest01.jpg', 'red', ''),
+ 'green-gables-cavendish':('some', 'Photograph (2025): white wooden farmhouse with green roof; two red brick chimneys; https://commons.wikimedia.org/wiki/File:Green_Gables_Heritage_Place.jpg', 'red', ''),
+ 'hotel-utah-slc':('no', 'Photograph: front of white terracotta; the upper walls are pale cream units laid in courses, no red brick anywhere; https://commons.wikimedia.org/wiki/File:JSMemorial.JPG', 'buff', ''),
+ 'indian-springs-hotel':('some', 'Photograph: white-painted two-storey hotel with porches; two red brick chimneys at the ends; https://commons.wikimedia.org/wiki/File:Old_Indian_Springs_Hotel.JPG', 'red', ''),
+ 'ivoryton-playhouse-essex':('no', 'Photograph: wood-shingled hall with white trim and a stone front wall; no brick seen; https://commons.wikimedia.org/wiki/File:COMSTOCK-CHENEY_HALL.jpg', 'none', ''),
+ 'lincoln-birthplace-memorial-building':('no', 'Photograph: granite-and-marble temple front with columns at the top of stone steps; no brick seen; https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_Birthplace_National_Historical_Park_side.jpg', 'none', ''),
+ 'lincoln-heights-carnegie-library-ca':('no', 'Photograph (2008): cream stucco or plaster walls under a tile roof; no brick to be seen; https://commons.wikimedia.org/wiki/File:Lincoln_Heights_Branch_Library,_Los_Angeles.JPG', 'none', ''),
+ 'oaklands-mansion-murfreesboro':('yes', 'Photograph: two-storey mansion of red brick with cream porch and trim; https://commons.wikimedia.org/wiki/File:Oaklands_Mansion_03-2023.jpg', 'red', ''),
+ 'ogden-union-station':('yes', 'Photograph (2008): station of light orange-red brick with stone trim and a red tile roof; https://commons.wikimedia.org/wiki/File:UnionStationOgden.jpeg', 'red', ''),
+ 'pine-grove-schoolhouse-avon':('no', 'Photograph: white board-and-batten schoolhouse on a stone foundation, seen from the front; no brick seen; https://commons.wikimedia.org/wiki/File:Pine_Grove_School_House.jpg', 'none', ''),
+ 'police-station-no-4-kansas-city-mo':('some', 'Photograph (2015): walls rendered or painted pale yellow; only a red brick chimney top shows at the back; https://commons.wikimedia.org/wiki/File:Kansas_City_Police_Station_Number_4.jpg', 'red', ''),
+ 'ryman-auditorium-nashville':('yes', 'Photograph: Gothic Revival auditorium of red brick with white trim; https://commons.wikimedia.org/wiki/File:Ryman_Auditorium.jpg', 'red', ''),
+ 'salida-carnegie-library-co':('no', 'Photograph: library of buff (tan) brick with columned entrance and dark cornice; https://commons.wikimedia.org/wiki/File:NW_Corner_of_Library.jpg', 'buff', ''),
+ 'st-aloysius-church-spokane':('yes', 'Photograph: twin-towered church walls of red brick with white trim; https://commons.wikimedia.org/wiki/File:St_Aloysius_Church_Spokane_WA.jpg', 'red', ''),
+ 'us-capitol-dc':('no', 'Photograph (2013): east front of white stone with a white dome; no brick seen on the building; https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG', 'none', ''),
+ 'whipple-house-ashland':('yes', "Photograph: the museum's sign in front of a red brick house front (a white clapboard ell behind); https://commons.wikimedia.org/wiki/File:AshlandNH_WhippleHouse.jpg", 'red', ''),
+ 'willamette-falls-locks':('no', 'USACE photograph (1990): lock chamber with stone and concrete walls, wood-sided lock buildings; no brick seen; https://commons.wikimedia.org/wiki/File:USACE_Willamette_Falls_Locks_Oregon.jpg', 'none', ''),
+}

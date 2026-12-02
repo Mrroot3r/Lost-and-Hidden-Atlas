@@ -1,0 +1,23 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'amsterdam-free-library':('no', 'photograph from the east (2020): walls of tan/buff brick with grey stone columns and trim, lettered AMSTERDAM FREE LIBRARY; https://en.wikipedia.org/wiki/Amsterdam_Free_Library', 'buff', ''),
+ 'bidwell-house-monterey':('some', 'photograph: white clapboard saltbox-style house with a big red brick centre chimney and a second red brick chimney on the wing; https://en.wikipedia.org/wiki/Bidwell_House_Museum', 'red', ''),
+ 'biltmore-house-asheville':('no', 'photograph shows the house front in pale limestone, no red brick seen; https://en.wikipedia.org/wiki/Biltmore_Estate', 'none', ''),
+ 'carnegie-institute-library':('no', 'photograph of the Carnegie Institute (music hall end) from Forbes Avenue: walls of pale grey sandstone throughout, no brick seen; https://en.wikipedia.org/wiki/Carnegie_Museums_of_Pittsburgh', 'none', ''),
+ 'carry-nation-home-medicine-lodge':('some', 'photograph from the north: white-painted walls, a red brick chimney on the roof ridge, red brick front walk; https://en.wikipedia.org/wiki/Carry_Nation_Home', 'red', ''),
+ 'central-state-hospital-in':('yes', 'photograph of the 1895 pathology building on the grounds: red brick walls with pale stone bands and red brick chimneys; https://en.wikipedia.org/wiki/Central_State_Hospital_(Indiana)', 'red', ''),
+ 'como-roundhouse':('no', 'photographs: the roundhouse is of grey rubble stone with stone piers and red-painted wooden doors; the hotel in a 2022 street view is white frame; no red brick seen (the depot not pictured); https://en.wikipedia.org/wiki/Como,_Colorado', 'none', ''),
+ 'georgetown-car-barn':('yes', 'photograph of the M Street front with its clock tower: red brick walls over a pale stone ground floor; https://en.wikipedia.org/wiki/Georgetown_Car_Barn', 'red', ''),
+ 'hibernia-bank-building-new-orleans':('no', 'photograph of the tower with its white cupola: pale grey stone-faced walls on every visible side, no red brick seen; https://en.wikipedia.org/wiki/Hibernia_Bank_Building_(New_Orleans)', 'none', ''),
+ 'illinois-state-fairgrounds-springfield':('some', 'photograph of the main gate lettered ILLINOIS STATE FAIR GROUNDS: red brick lower piers and gatehouses under a pale stucco arch and green tile roof (only the gate seen, not the other fair buildings); https://en.wikipedia.org/wiki/Illinois_State_Fairgrounds', 'red', ''),
+ 'kingston-mills-lockstation':('no', 'photographs: lock 47 walls of cut grey limestone blocks with wooden gates; the blockhouse seen from across the river is white with a pale lower storey; no red brick seen; https://en.wikipedia.org/wiki/Kingston_Mills', 'none', ''),
+ 'lunenburg-academy':('no', 'photograph of the academy in 2008: white wooden clapboard and shingle walls with black trim, red roofs and a red-painted base, no brick seen; https://en.wikipedia.org/wiki/Lunenburg_Academy', 'none', ''),
+ 'nine-mile-creek-aqueduct':('no', 'photograph before the 2009 restoration: arches, piers and walls all of grey cut stone, no brick; https://en.wikipedia.org/wiki/Nine_Mile_Creek_Aqueduct', 'none', ''),
+ 'norwich-state-hospital-ct':('yes', 'photograph of the administration building and its neighbours: red brick walls with pale stone trim and dormers, slate hip roof; https://en.wikipedia.org/wiki/Norwich_State_Hospital', 'red', ''),
+ 'rocky-ford-carnegie-library-co':('no', 'photograph from the east: walls of pale buff brick over a rock-faced block basement, white columns at the door lettered MUSEUM; https://en.wikipedia.org/wiki/Carnegie_Public_Library_(Rocky_Ford,_Colorado)', 'buff', ''),
+ 'st-johns-cathedral-boise':('no', 'photograph from the south: walls of tan cut sandstone blocks, no brick seen; https://en.wikipedia.org/wiki/Cathedral_of_St._John_the_Evangelist_(Boise,_Idaho)', 'none', ''),
+ 'st-joseph-church-mobile':('yes', "photograph of the church with its square battlemented tower: walls of red-brown brick throughout; https://en.wikipedia.org/wiki/Saint_Joseph's_Roman_Catholic_Church_(Mobile,_Alabama)", 'red', ''),
+ 'uniacke-house-mount-uniacke':('some', 'photograph: white clapboard house with columned portico on a rubble-stone basement; two red brick chimneys; https://en.wikipedia.org/wiki/Uniacke_Estate_Museum_Park', 'red', ''),
+ 'van-rensselaer-high-school':('yes', 'photograph of the school front (lettered THE DOANE STUART SCHOOL): red brick walls with pale stone trim; https://en.wikipedia.org/wiki/Doane_Stuart_School', 'red', ''),
+}

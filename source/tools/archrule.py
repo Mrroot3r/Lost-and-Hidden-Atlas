@@ -191,11 +191,30 @@ def _fit(arch,builder,how):
         if len(how)<12: return "say how it is known (archw): the source, and its words where that helps"
         if _GUESS.search(how): return "archw reads as a guess ('%s'). A name needs a source that gives it; otherwise leave it out"%how[:60]
     return None
+LOOKED='Looked: '      # how a row begins that records only that somebody looked: the hourly job does not hand that place out again
+NOT_ASKED=('town','lidar','burial')
+_SPEAKS=re.compile(r'[^.;]*\b(designed by|architects?|drew (?:it|the plans)|(?:designs?|plans) (?:by|of)|built by|builder|contractor|millwright|mason)\b[^.;]*',re.I)
+def looked(v):
+    """a row that names nobody, written by archs.py none: the sources were read and name no architect or builder"""
+    return isinstance(v,(list,tuple)) and len(v)==3 and not names(v[0]) and not names(v[1]) and str(v[2] or '').strip().startswith(LOOKED)
+def wants(s):
+    """is this place one the architects job asks about? A building that stands or is a ruin and names nobody yet"""
+    return not str(s.get('id','')).startswith('lm-') and s.get('st') in ('standing','ruins') and s.get('cat') not in NOT_ASKED and not s.get('ar') and not s.get('bb')
+def speaks(s):
+    """the part of a place's write-up that speaks of an architect or a builder, or ''"""
+    m=_SPEAKS.search(' '.join(str(s.get(k) or '') for k in ('story','look','hook'))); return m.group(0).strip() if m else ''
+def rank(s):
+    """0 first: the write-up speaks of an architect or a builder; then places with a source to read; last, none"""
+    return 0 if speaks(s) else (1 if s.get('links') else 2)
 def place_problem(p):
     """what is wrong with a place's own arch, builder and archw, or None"""
     return _fit(p.get('arch') or '',p.get('builder') or '',p.get('archw') or '')
 def row_problem(v):
     """what is wrong with one row of an archs_*.py file, or None"""
     if not isinstance(v,(list,tuple)) or len(v)!=3: return "must be ('<architect>; <architect>', '<builder>' or '', 'how it is known')"
-    if not names(v[0]) and not names(v[1]): return "a row names an architect or a builder"
+    if not names(v[0]) and not names(v[1]):
+        # naming nobody is allowed for one thing only: the record that somebody read the sources and found no name (archs.py none)
+        how=str(v[2] or '').strip()
+        if how.startswith(LOOKED): return None if len(how)>=len(LOOKED)+12 else "say what you read and that it names nobody (a dozen characters at least)"
+        return "a row names an architect or a builder"
     return _fit(v[0],v[1],v[2])

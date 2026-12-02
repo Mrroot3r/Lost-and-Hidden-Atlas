@@ -1,0 +1,9 @@
+# Dates batch nqej (dates job, scheduled run, December 1, 2026)
+
+25 places handed out by `built.py next 25`; 23 were read and recorded, 2 (Albany Public Bath House No. 2, Cobalt Mining District) were not opened and are left for a later session.
+
+- **9 places got dates** (`tools/built_nqej.py`): Chief Vann House (work begun 1803, completed 1804), Knox United Church, Saskatoon (begun 1912, completed 1914), McPike Mansion (begun 1869, completed 1871), Armour Theatre (opened Sept 6, 1928, from the theatre's own history), Gulf, Mobile and Ohio terminal (completed 1907), Oswego Carnegie Library (completed 1912), El Reno Carnegie Library (dedicated June 1905; the day is garbled in the scanned Register text, so month only), Western Branch soldiers' home (work begun 1885, a campus with no single finish), North Cape Lighthouse (constructed 1865-1866).
+- **14 recorded as looked, no date**: Dayton Mercantile, Historic Palmyra museums, Stony Brook Covered Bridge, Sackville station, Claridge Hotel, Cunningham Tower, Delaware State Museum, Washington Block (Superior), Tunxis Hose Firehouse, Levi Coffin House, Wyoming Mercantile, Wolf Creek Inn, Bundy House, Henley Hotel.
+- **Marked "Seems impossible"**: none; every build recorded is a year-range or has no start.
+- **Hesitations**: El Reno (month only); Western Branch ("work began immediately" after the May 16, 1885 contract, so year only); North Cape (a range "1865-1866" taken as start and finish as the Register states it) while Sackville's "built in 1907-1908" was not, to stay on the cautious side. Tunxis: "completed soon afterward" after the 1893 land purchase gives no date.
+- **Tips**: `page.py -g` with the standard filter often returns only Wikipedia category lines; Register forms are better read with `tr '\n' ' ' < research/forms/<ref>.txt | grep -o -E` since the text has line breaks mid-sentence.
