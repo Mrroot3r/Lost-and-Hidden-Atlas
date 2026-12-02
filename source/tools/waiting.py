@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""How much each scheduled job still has to do, and the word a job gets before it sets up.
+
+   python3 source/tools/waiting.py check <job>    in a clone, BEFORE setup.sh and before reading the guide: prints one line,
+                                                  "GO: ..." or "STOP: ...". On STOP the session writes that line and ends.
+   python3 tools/waiting.py                       in the workspace: the counts as this workspace has them
+
+<job> is one of: pictures, brick, dates, architects, hours, videos.
+
+The site build writes the counts to data/waiting.json (tools/make.py), so they are in every clone and on the site, and a
+job can ask without setting anything up. Until December 1, 2026 a job found out it had nothing to do only after cloning,
+reading the guide and building: the pictures job, with 11 places left of 11,115, and the videos job, with no town video
+left, both started every hour for days and found nothing, and nobody was told.
+
+A count is what the job's own tool would hand out (tools/waiting_test.py compares them). FLOOR is the fewest that make a
+run worth its setup. When the file is missing, broken or silent about a job, the answer is GO: a job is never stopped on a
+number nobody has.
+"""
+import sys, os, json, glob, ast, re, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); sys.dont_write_bytecode = True
+
+FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1}
+WHAT = {'pictures': 'place(s) with no picture', 'brick': 'place(s) nobody has looked at for brick', 'dates': 'place(s) with no build dates',
+        'architects': 'place(s) that name no architect or builder', 'hours': 'place(s) that take visitors and give no hours',
+        'videos': 'town video(s) nobody has worked'}
+
+
+def verdict(q, job):
+    """(go, the line to print) for a job, from the published counts (None when there is no file)"""
+    if job not in FLOOR: return True, 'GO: "%s" is not a job this file counts (it knows: %s), so carry on.' % (job, ', '.join(sorted(FLOOR)))
+    n = ((q or {}).get('jobs') or {}).get(job)
+    if not isinstance(n, int): return True, 'GO: no count on file for the %s job, so carry on.' % job
+    if n >= FLOOR[job]: return True, 'GO: %d %s wait for the %s job.' % (n, WHAT[job], job)
+    return False, ('STOP: only %d %s wait for the %s job, and a run needs %d to be worth its setup. Do not set up, read further, '
+                   'build or open a pull request: write this one line as your whole report and end the session.' % (n, WHAT[job], job, FLOOR[job]))
+
+
+def _rows(pattern, name):
+    d = {}
+    for f in sorted(glob.glob(pattern)):
+        s = open(f, encoding='utf-8').read(); d.update(ast.literal_eval(s[s.index(name + '=') + len(name) + 1:]))
+    return d
+
+
+def counts(W, repo=None):
+    """{job: how many wait}, worked out in the workspace W from its build/sites.json. A job that cannot be counted is left out."""
+    here = os.getcwd(); os.chdir(W); n = {}
+    try:
+        S = json.load(open('build/sites.json', encoding='utf-8'))
+        def lm(s): return s['id'].startswith('lm-')
+        def tryit(job, fn):
+            try: n[job] = int(fn())
+            except Exception as ex: sys.stderr.write('waiting.py: the %s job could not be counted (%s)\n' % (job, str(ex)[:120]))
+        tryit('brick', lambda: sum(1 for s in S if s['st'] in ('standing', 'ruins', 'traces') and 'bk' not in s and not lm(s)))      # brick.py waiting()
+        def dates():
+            import builtrule as R; d = _rows('tools/built_*.py', 'BUILT'); return sum(1 for s in S if R.wants(s) and s['id'] not in d)
+        tryit('dates', dates)
+        def archs():
+            import archrule as A; d = _rows('tools/archs_*.py', 'ARCH'); return sum(1 for s in S if A.wants(s) and s['id'] not in d)
+        tryit('architects', archs)
+        def hours():      # hours.py is a script with no importable part: its own table is read (the last line, "all")
+            o = subprocess.run([sys.executable, 'tools/hours.py'], capture_output=True, text=True, timeout=120).stdout
+            m = re.search(r'^\s*all\s+\d+\s+(\d+)\s+\|\s+\d+\s+(\d+)', o, re.M); return int(m.group(1)) + int(m.group(2))
+        tryit('hours', hours)
+        def pictures():
+            import photo_find as P; return len(P._waiting(S))
+        tryit('pictures', pictures)
+        def videos():
+            import videos as V
+            r = repo or open('.repo').read().strip(); rows = []
+            for f in sorted(glob.glob(os.path.join(r, 'source', 'videos', 'index', '*.csv'))): rows += V.read_index(open(f, encoding='utf-8-sig').read().split('\n'))
+            free = V.sort_out(rows, V.done(r), set(), set())[0]
+            return sum(1 for v in free if v['state'] and v['town'])      # a town in a named state or province: what the job takes
+        tryit('videos', videos)
+    finally:
+        os.chdir(here)
+    return n
+
+
+def build(W, repo=None):
+    """What goes in data/waiting.json. No date in it: the file must not change when nothing else has."""
+    return {'v': 1, 'jobs': counts(W, repo), 'floor': FLOOR}
+
+
+def _published():
+    for p in (os.path.join(HERE, '..', '..', 'data', 'waiting.json'), os.path.join(HERE, '..', 'dist', 'web', 'data', 'waiting.json')):
+        if os.path.exists(p):
+            try: return json.load(open(p, encoding='utf-8'))
+            except Exception: return None
+    return None
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['check'] and len(a) == 2:
+        print(verdict(_published(), a[1])[1]); sys.exit(0)
+    if a: sys.exit(__doc__)
+    n = counts(os.path.dirname(HERE))
+    for job in FLOOR:
+        print('%-11s %6s waiting   (a run needs %d)%s' % (job, n.get(job, '?'), FLOOR[job], '' if n.get(job, FLOOR[job]) >= FLOOR[job] else '   NOT WORTH A RUN'))

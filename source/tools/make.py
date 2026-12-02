@@ -83,6 +83,11 @@ WEB=R+'dist/web/'
 for d in ('data','topo'):
     shutil.rmtree(WEB+d,ignore_errors=True); os.makedirs(WEB+d)
 for i in topo: shutil.copyfile(R+f'build/topo/{i}.webp',WEB+f'topo/{i}.webp')
+# What each scheduled job still has waiting (tools/waiting.py), so a job can ask "is there anything for me?" from a bare clone,
+# before it sets up, and the owner's morning watch can say when a job has run dry (December 1, 2026). No date in it: the file
+# must stay the same when the places have not changed, or every build would look like a new version.
+import waiting as _wq
+json.dump(_wq.build(os.path.abspath(R or '.')),open(WEB+'data/waiting.json','w',encoding='utf-8'),separators=(',',':'),sort_keys=True)
 # Drive times leave the hosted page (November 22, 2026). Each place carried its routed time and distance from every start city in
 # reach, about 29 of them: a fifth of the page, 0.64 MB of the 3.3 MB a first visit downloads, and wanted only once a reader has
 # chosen a start city. They go out as one file per start city, data/dt/<city>-<stamp>.json = {place id: [minutes, miles]}, and the
