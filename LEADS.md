@@ -1559,7 +1559,6 @@ Places someone read about while researching but did not add, with what is missin
 | Fannie Hill mill | Mogollon, NM (Register 33.403056, -108.798889, ref. 87001567) | Register row only | Form not read; is it visible from NM 159 |
 | Hall Hotel and Magdalena depot | Magdalena, NM (34.1168, -107.2416) | Register rows; the depot is the village hall and library, the hotel reopened (Wikipedia, Magdalena) | Articles or forms not read |
 | Pecos River Bridge at Terrero, Variadero Bridge | San Miguel County, NM | Register rows | Not read |
-| Dorsey Mansion | Colfax County, NM, 12 miles north of US 56 north-east of Springer (Wikipedia 36.48667, -104.19111) | Wikipedia: log and stone mansion 1878–1886 of Senator Stephen Dorsey; privately owned since 1987 and not open for tours | Whether any of it can be seen from a public road |
 | Steins | Hidalgo County, NM, I-10 at Steins Pass (Wikipedia 32.22917, -108.98944) | Wikipedia: railroad town abandoned 1944, tours ended 2011 | Current owner and whether anything can be seen from the road |
 | Kelly Mine headframe | Kelly, south of Magdalena, NM | 121-foot headframe of 1906 (newmexico.org) up the hill from the church | Exact position and who owns the mine ground |
 | Luna Theater | Clayton, NM, across from Hotel Eklund | Wikipedia (Eklund Hotel): also on the Register | Article or form not read |
