@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bailey-house-brownville':('', '', '', '', "Looked: Read SAH Archipedia's page: gives no start or finish date.", ''),
+ 'barrymore-theatre-madison':('1929-04-30', '', '1929-12-27', 'opened', 'Wikipedia, Barrymore Theatre: ground was broken by Loftsgordon on April 30, 1929; the Eastwood opened on Friday, December 27, 1929 (the dedication program was that day).', ''),
+ 'berrys-dry-goods-store-yellville':('', '', '', '', 'Looked: Read the Register form: gives no start or finish date for the store.', ''),
+ 'davenport-bank-and-trust-building':('', '', '', '', "Looked: Read Wikipedia's Davenport Bank and Trust: gives only the year completed (1927); no start or finish date.", ''),
+ 'eagle-hotel-concord-nh':('', '', '', '', "Looked: Read Wikipedia's Eagle Hotel and the 1978 Register form: neither gives a start or finish date for this building (the Wikipedia category says 1827, an earlier hotel).", ''),
+ 'federal-trust-building-lincoln':('', '', '', '', "Looked: Read Wikipedia's Federal Trust Building and the Register form: only the year completed (1927); no start or finish date.", ''),
+ 'feeder-coal-silos':('', '', '', '', 'Looked: Read the HMdb marker: gives no start or finish date.', ''),
+ 'fort-shaw-montana':('', '', '', '', "Looked: Read Wikipedia's Fort Shaw: camp established June 30, 1867, log housing begun August 1867 and other buildings finished in 1868, but the place's buildings are many and no single start and finish belong to it.", ''),
+ 'lakeside-inn-mount-dora':('', '', '', '', "Looked: Read Wikipedia's Lakeside Inn: says only built in 1883 as the Alexander House; no start or finish date.", ''),
+ 'manti-presbyterian-church-ut':('', '', '', '', "Looked: Read Wikipedia's Manti Presbyterian Church and the Register record: only the year completed (1881); no start or finish date.", ''),
+ 'metropolitan-opera-house-philadelphia':('', '', '1908-11-17', 'opened', 'Wikipedia, Metropolitan Opera House (Philadelphia): Hammerstein hired McElfatrick to design it in 1907 and construction began the following year; it officially opened November 17, 1908 with Carmen.', '', '1908'),
+ 'mississippi-state-capitol':('', '', '1903-08-20', 'completed', 'Wikipedia, Mississippi State Capitol: the Capitol was completed within 28 months of construction between January 1, 1901, and August 20, 1903.', '', '1901-01-01'),
+ 'pantages-warnors-theatre-fresno':('', '', '', '', "Looked: Read Historic Fresno and Wikipedia's Warnors Theatre: both say only that it opened in 1928; no start date and no day for the opening.", ''),
+ 'rome-clock-tower':('', '', '1872', 'completed', "Georgia's Rome (romegeorgia.org), Rome Clocktower: construction of the water tower began in 1871 on Neely Hill; by 1872 a clock and bell were installed, completing the 104-foot structure.", 'The same page says the water tank was dedicated in January 1872 and the clock was shipped to Rome on October 7, 1872.', '1871'),
+ 'sachau-saloon-stjo-mo':('', '', '', '', "Looked: Read Wikipedia's Christian Sachau Saloon: says only built in 1889; no start or finish date.", ''),
+ 'searcy-county-courthouse-marshall':('', '', '', '', "Looked: Read Wikipedia's Searcy County Courthouse and the Register form: only construction in 1889; no start or finish date.", ''),
+ 'seth-ward-homestead-kc':('', '', '', '', "Looked: Read Wikipedia's Seth E. Ward Homestead: says only designed by Asa Beebe Cross and built in 1871; no start or finish date.", ''),
+ 'st-landry-catholic-church':('', '', '', '', 'Looked: Read the Park Service record: gives no start or finish date.', ''),
+ 'stillwater-carnegie-library-mn':('', '1902-11-13', '1903-12-15', 'opened', "Stillwater Public Library's history page: the cornerstone was laid on November 13, 1902; the Beaux Arts building by Patton and Miller opened to the public on December 15, 1903.", "Placeography's page on the library says the contractor was O. H. Olsen and the library was completed in 1902, which does not fit the library's own dates."),
+ 'ware-hardwick-covered-bridge':('', '', '', '', "Looked: Read Wikipedia's Ware-Hardwick Covered Bridge: only the 1886 build year; the dates it gives are for the 2010 reconstruction.", ''),
+ 'wylie-house-bloomington':('', '', '', '', "Looked: Read Wikipedia's Wylie House and the IU Libraries museum page: both say only that Andrew Wylie built the house in 1835; no start or finish date.", ''),
+}
