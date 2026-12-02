@@ -14,7 +14,7 @@ Not checked: hours for St. Andrew's, All Faith, St. Ignatius, Tudor Hall (the so
 |---|---|---|---|
 | Cross Manor | St. Inigoes, MD (38.16111, -76.42306) | Brick house, Register 1988, first stage reportedly before 1765, 174,000-character form on file | Private; access, brick colour and a readable summary not done |
 | Mulberry Fields, Porto Bello, Bachelor's Hope, Deep Falls, Sandgates, River View, Woodlawn, West St. Mary's Manor, St. Richard's Manor | St. Mary's County, MD | Colonial and Federal houses on the Register (1700s); Woodlawn is a bed and breakfast | Several forms are photograph sheets only; owners and public viewing not known |
-| Christ Church, Buena Vista, Abell House, Ocean Hall | Leonardtown, Chaptico, Bushwood, MD | On the Register | Not read |
+| Buena Vista, Abell House, Ocean Hall | Leonardtown and Bushwood, MD | On the Register | Not read |
 | Cecil's Mill, Point No Point | MD | See the entries | Current owner and visiting rules |
 
 ## Tips
