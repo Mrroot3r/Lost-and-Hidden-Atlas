@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'barclay-building-broadway-kc':('', '', '', '', 'Looked: Park Service record read gives architects only; no construction dates found.', ''),
+ 'campbells-covered-bridge':('', '', '', '', "Looked: Wikipedia gives only 'built in 1909'; no dates.", ''),
+ 'coatesville-high-bridge':('', '', '1904-09-01', 'completed', 'Wikipedia, High Bridge (Coatesville): work on the bridge began in November 1902; it was completed on 1 September 1904.', '', '1902-11'),
+ 'ct-state-library-supreme-court':('1908-07-29', '', '1910-11-28', 'occupied', 'Wikipedia, Connecticut State Library: the groundbreaking ceremony was held July 29, 1908; the State Librarian and staff moved into the new building on November 28, 1910.', 'Same page: construction began October 23, 1908, with Marc Eidlitz & Son as builder.'),
+ 'esperance-historical-museum':('', '', '', '', 'Looked: Wikipedia read gives no dates for the 1878 school.', ''),
+ 'industrial-trust-building':('', '', '1928-10-01', 'opened', 'Wikipedia, Industrial National Bank Building: the building opened for tenants on October 1, 1928.', 'Same page says only that it was constructed in 1927-1928; no start day given.'),
+ 'janesville-cotton-mill':('', '', '1875-02', 'completed', "Clio, The Janesville Cotton Mill: 'a three story brick mill constructed in September of 1874 and finished in February of 1875'; the September date is read as work begun.", "SAH Archipedia says the mill 'opened in 1874' (400 looms, 10,000 spindles); the National Register record gives 1874 as its significant year. Clio's wording for September is 'constructed in', which may not mean the first day of work.", '1874-09'),
+ 'livingston-carnegie-library-mt':('', '', '1904', 'opened', 'MagellanTV article: the Roman numerals over the entry mark the year construction began, 1903; the library opened in 1904 (years only).', '', '1903'),
+ 'lorillard-snuff-mill-bronx':('', '', '', '', "Looked: Wikipedia gives only 'around 1840'; no dates.", ''),
+ 'maquoketa-carnegie-library-ia':('', '', '1904-01-19', 'dedicated', 'Wikipedia, Maquoketa Public Library: dedicated on January 19, 1904.', 'Same page: Carnegie grant of $12,500 awarded March 14, 1902 (a grant, not a start of work). The Iowa Carnegie project page gives no cornerstone date.'),
+ 'milton-house-milton':('', '', '', '', "Looked: Wikipedia gives only 'built in 1844'; no dates.", ''),
+ 'newberry-hall-kelsey-museum-ann-arbor':('', '', '1891', 'completed', "Wikipedia, Kelsey Museum of Archaeology: 'Construction began in 1888 and was completed in 1891' (years only).", '', '1888'),
+ 'nypl-135th-street-library-schomburg':('', '', '1905-07-14', 'opened', 'Wikipedia, Schomburg Center: at its opening on July 14, 1905 the library had 10,000 books.', "The Atlas's write-up gives July 4 for the Historic Districts Council; that page returned 404 in this session and was not read."),
+ 'old-madison-county-courthouse-morrisville':('', '', '', '', 'Looked: Wikipedia and a blog read give only 1865; no dates.', ''),
+ 'red-bridge-meriden':('', '', '', '', "Looked: Wikipedia gives only 'built in 1891'; no dates.", ''),
+ 'roberts-castle-lawrence-ks':('', '', '', '', 'Looked: NRHP form and Lawrence Journal-World pages read give only 1894 as built; no dates.', ''),
+ 'santa-cruz-seabright-carnegie-library-ca':('', '', '', '', "Looked: Wikipedia gives only 'built in 1915'; no dates.", ''),
+ 'schafner-point-lighthouse':('', '', '', '', 'Looked: Lighthousefriends and Wikipedia give only 1885 as the year built (contract to John Wagstaff); no dates.', ''),
+ 'scranton-preparatory-school':('', '', '', '', 'Looked: Wikipedia and SAH read give no construction dates (school opened 1944).', ''),
+ 'st-james-house-of-prayer-tampa':('', '', '1923-02', 'dedicated', 'Wikipedia, St. James House of Prayer: erected in 1922 and dedicated in February 1923.', ''),
+ 'stegner-house-eastend':('', '', '', '', 'Looked: Arts Council page gives no construction dates.', ''),
+ 'swiftwater-covered-bridge':('', '', '', '', "Looked: Wikipedia gives only 'built in 1849'; no start or finish date.", ''),
+}
