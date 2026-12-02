@@ -1,0 +1,26 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'abraham-best-house-clifton-park':('yes', 'April 2015 photograph: two-storey red brick house with brick chimneys and green shutters; https://commons.wikimedia.org/wiki/File:Abram_Best_House,_Vischer_Ferry_NY.jpg', 'red', ''),
+ 'aliquippa-ple-station':('some', 'photograph: walls of dark brown brick with red-brown brick or terra cotta bands, copings and chimney tops; https://commons.wikimedia.org/wiki/File:Aliquippa_Station.JPG', 'mixed', ''),
+ 'ancient-burying-ground-hartford':('yes', 'photograph from the burying ground: Center Church (First Church of Christ) is red brick with a white steeple, behind slate and sandstone gravestones; https://commons.wikimedia.org/wiki/File:FirstChurchofChristHartfordCTUSA.jpg', 'red', ''),
+ 'cleveland-city-hall':('no', 'photograph: walls and columns all of grey cut stone, green copper roof, no brick seen; https://commons.wikimedia.org/wiki/File:Cleveland_City_Hall.png', 'none', ''),
+ 'clinton-house-liberty-mo':('yes', 'photograph: two-storey red brick house with a brick chimney, wooden porch and bay window, at Groom and Leonard streets; https://commons.wikimedia.org/wiki/File:Clinton_House,_Liberty,_MO.jpg', 'red', ''),
+ 'colt-armory-hartford':('yes', '2021 photograph: long red brick armory walls with brick pilasters under the blue onion dome; https://commons.wikimedia.org/wiki/File:Colt_Armory.jpg', 'red', ''),
+ 'draper-observatory-hastings':('some', '2007 photograph: yellow wooden clapboard house with a red brick chimney and a lower red brick wing at the right; https://commons.wikimedia.org/wiki/File:HenryDraperObservatory.jpg', 'red', ''),
+ 'eldon-carnegie-library-ia':('yes', 'photograph: one-storey red brick library on a rock-faced stone basement, red tile roof; https://commons.wikimedia.org/wiki/File:Eldon_Carnegie_Public_Library_(Eldon,_Iowa).jpg', 'red', ''),
+ 'fort-mississauga':('yes', 'photograph: the square tower is red brick, partly covered with grey render, red brick round the entrance; https://commons.wikimedia.org/wiki/File:1Fort_Mississauga.JPG', 'red', ''),
+ 'franklin-carnegie-library-tx':('yes', '2010 photograph: one-storey library of red-brown brick with light stone arches and trim, CARNEGIE LIBRARY over the door; https://commons.wikimedia.org/wiki/File:Franklin_carnegie_library.jpg', 'red', ''),
+ 'heurich-house-dc':('some', 'photograph: rock-faced brownstone front and tower, the side wall on the right is red brick; https://commons.wikimedia.org/wiki/File:Heurich_House_Museum.jpg', 'red', ''),
+ 'jenkins-music-building-kc':('no', 'photograph: front of cream-white brick with light terra cotta trim, tan brick side wall, no red brick; https://commons.wikimedia.org/wiki/File:Jenkins_Music_Company_Building.jpg', 'buff', ''),
+ 'lake-mansion-reno-nv':('no', 'June 2013 photograph: white wooden clapboard house with wooden quoins and porch, stone base, no brick seen; https://commons.wikimedia.org/wiki/File:LAKE_MANSION,_RENO,_WASHOE_COUNTY.jpg', 'none', ''),
+ 'loup-city-carnegie-library-ne':('no', '2010 photograph: library walls of tan (buff) brick with banded corners and a red tile roof, no red brick; https://commons.wikimedia.org/wiki/File:Loup_City_Carnegie_Library_from_S.JPG', 'buff', ''),
+ 'pebble-hill-plantation':('no', 'photograph of the main house: brick walls and chimneys washed over white, the colour of the brick hidden; https://commons.wikimedia.org/wiki/File:Pebble_Hill_Plantation,_Thomas_County,_GA,_US_(28).jpg', 'painted', ''),
+ 'philtower-building-tulsa':('no', 'photograph: the tower at centre is tan brick with cream terra cotta trim, no red brick; https://commons.wikimedia.org/wiki/File:Philtower-Building-Tulsa-Oklahoma.jpg', 'buff', ''),
+ 'pipers-opera-house-nv':('no', 'photograph: wooden clapboard hall, the arcaded front part painted yellow with red trim, no bare red brick; https://commons.wikimedia.org/wiki/File:Virginia_City-Pipers_Opera_House-1885.JPG', 'painted', ''),
+ 'redpath-museum-montreal':('no', 'August 2022 photograph: grey cut-stone front and sides with stone columns, no brick seen; https://commons.wikimedia.org/wiki/File:Redpath_Museum,_August_1,_2022.jpg', 'none', ''),
+ 'saville-dam':('no', 'photograph: the round gatehouse and its arched bridge are grey cut stone, earth and riprap dam, no brick seen; https://commons.wikimedia.org/wiki/File:Savilledam.jpg', 'none', ''),
+ 'thief-river-falls-carnegie-library-mn':('yes', 'photograph: red-brown brick walls with light stone trim around the PUBLIC LIBRARY doorway; https://commons.wikimedia.org/wiki/File:Carnegie_library_thief_river_falls.jpg', 'red', ''),
+ 'united-artists-theatre-los-angeles':('no', 'c.2008 photograph: tower faced with cream and tan terra cotta in Gothic detail, plain concrete side wall, no brick seen; https://commons.wikimedia.org/wiki/File:United_Artists_Theater,_Los_Angeles.JPG', 'none', ''),
+ 'webb-deane-stevens-wethersfield':('some', '2009 photograph of the Joseph Webb House: red-painted wooden clapboard walls with two red brick chimneys (the Deane and Stevens houses not seen); https://commons.wikimedia.org/wiki/File:Joseph_Webb_House_-_Wethersfield,_CT_-_2.jpg', 'red', ''),
+}
