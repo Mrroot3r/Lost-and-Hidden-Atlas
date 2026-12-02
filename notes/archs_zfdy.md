@@ -9,7 +9,7 @@ Scheduled architects job (job 11). 30 places were handed out by `archs.py next 3
 
 Places where I hesitated:
 - copper-king-mansion-butte: two versions. Wikipedia's side box says the architect was C. H. Brown; the mansion's own website says construction was under the direction of architect D. T. McDevitt. Both are recorded and the row says which source says which.
-- cedar-hill-schoolhouse: the Register record names Marcus T. Reynolds, but the school was built in 1859 (before he was born, as far as I know) and expanded in 1907. Neither source says which part he designed, so his name probably belongs to the 1907 expansion. The row says built 1859, expanded 1907. A person may want to read the nomination.
+- cedar-hill-schoolhouse: the Register record names Marcus T. Reynolds, but the school was built in 1859 and expanded in 1907. Neither source says which part he designed, so his name may belong to the 1907 expansion. The row says built 1859, expanded 1907. A person may want to read the nomination.
 - bradenton-carnegie-library-fl: the Register record puts T. W. Hullinger & Son under "Architects", but Wikipedia calls them the builders and says the library follows Carnegie Library Plans #205. They are recorded as the builder only.
 - ebenezer-baptist-church-atchison-ks: Wikipedia says Reverend William Strothers designed the church and was its pastor. He was not the owner, and the source says he designed it, so he is recorded.
 - hotel-blackhawk-davenport: Arthur Ebeling is in Wikipedia's side box next to Temple & Burrows, and the 1920 addition is the likely reason. Walsh Company was general contractor for the addition and is named only in the row's text.
