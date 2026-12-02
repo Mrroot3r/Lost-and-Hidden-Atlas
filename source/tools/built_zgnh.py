@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'burlington-carnegie-library-wa':('', '', '', '', 'Looked: Read the Washington Carnegie libraries Register nomination text for the Burlington entry: no cornerstone or opening date found in the passages searched.', ''),
+ 'chateaugay-border-station':('', '', '', '', 'Looked: Read Wikipedia: one of seven stations built 1931-1934, just completed when Prohibition was repealed; no date.', ''),
+ 'crescent-hotel-eureka-springs':('', '', '', '', 'Looked: Read Wikipedia: built in 1886, no cornerstone, start or opening date.', ''),
+ 'eleazer-arnold-house':('', '', '', '', 'Looked: Read Wikipedia: built about 1693, no start or finish date.', ''),
+ 'falls-mill-belvidere':('', '', '', '', 'Looked: Read the Register form: a mill was built shortly after 1800; gives no date for the 1873 building.', ''),
+ 'fort-klock':('', '', '', '', 'Looked: Read Wikipedia: built c.1750 / 1750, no start or finish dates.', ''),
+ 'harbour-grace-airstrip':('', '', '', '', 'Looked: Read Wikipedia: no construction start or finish date for the 1927 airstrip (only the 1999 re-opening).', ''),
+ 'james-hall-office-albany':('', '', '', '', 'Looked: Read Wikipedia: building finished in 1852, bare year only, no start or day.', ''),
+ 'kingston-station-ri':('', '', '1875-06', 'opened', 'Wikipedia, Kingston station (Rhode Island): current station built in 1875 by the New York, Providence and Boston Railroad; in continuous use from the day it opened in June 1875. No start date given.', ''),
+ 'kirkwood-building-1737-mcgee-kc-mo':('', '', '', '', 'Looked: Read Clio: built in 1920, no date for start or finish.', ''),
+ 'little-dutch-church-halifax':('', '', '', '', 'Looked: Read Canadian Register page: built circa 1750-1752, no cornerstone or dedication date.', ''),
+ 'palatine-house-schoharie':('', '', '1743-09', 'completed', 'Wikipedia, Old Lutheran Parsonage: a parsonage was constructed and completed in September 1743. No start date given.', 'Same page: it served as church as well as parsonage until a church was completed in 1751.'),
+ 'peoria-city-hall':('', '', '1899-01', 'dedicated', 'Wikipedia, Peoria City Hall: built in 1897 and dedicated in January 1899 (dedication ceremonies January 5 to 7, 1899); gives no start date.', ''),
+ 'philipse-manor-station-sleepy-hollow':('', '', '1911-01-30', 'opened', 'Wikipedia, Philipse Manor station: built around 1910 and opened on January 30, 1911; gives no start date.', ''),
+ 'pittsburg-carnegie-library-ks':('', '1910-09-07', '1912-01-01', 'opened', 'National Register nomination (npgallery 77000577): cornerstone laying ceremony held September 7, 1910; building opened to the public at 3 p.m. on January 1, 1912.', ''),
+ 'second-presbyterian-chattanooga':('', '', '', '', 'Looked: Read Wikipedia: built in 1890, bare year only.', ''),
+ 'sixteen-to-one-mine-alleghany':('', '', '', '', 'Looked: Read the HMdb marker: no construction start or finish dates for the mine buildings.', ''),
+ 'st-josephs-church-idaho-city':('', '', '1867-06-02', 'completed', 'HMdb marker: church burned May 17, 1867 and was rebuilt by June 2, 1867 under Father Poulin; the Register nomination says it was erected in 30 days after the fire. No start date given.', 'Our Lady of the Rosary parish page says the new building was completed in November 1867.'),
+ 'swallowtail-lighthouse-grand-manan':('', '', '1860-07-07', 'opened', "Wikipedia, Swallowtail Lighthouse: tower and keeper's dwelling built in 1859; the lantern was first lit on 7 July 1860. No start date given.", ''),
+ 'utica-armory':('', '', '', '', 'Looked: Read Wikipedia and the NY State Military Museum page: built 1930, no cornerstone, start or opening date.', ''),
+ 'westminster-castle':('', '', '1893', 'completed', 'Wikipedia, Westminster Castle: construction was completed in 1893 (160 ft front, 175 ft tower); no start date given.', 'Same page: the doors of the university did not open until September 17, 1908.'),
+}
