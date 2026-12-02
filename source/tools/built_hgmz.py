@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'anhalt-barn-new-blaine':('', '', '', '', 'Looked: Read the Wikipedia article and the Register nomination form: both say built in 1878 only, no start or finish date.', ''),
+ 'city-opera-house-traverse-city':('', '', '', '', "Looked: Read the Wikipedia article, SAH Archipedia and the opera house's own page: they disagree on opened 1891 or 1892 and give no cornerstone, groundbreaking or day.", ''),
+ 'denver-dickinson-carnegie-library-co':('', '', '', '', 'Looked: Read the Wikipedia article: says opened in 1913 only (the write-up says 1913 or 1914); no start date.', ''),
+ 'dodd-college-presidents-home-shreveport':('', '', '', '', 'Looked: Read the Wikipedia article: no start or finish date for the house.', ''),
+ 'dominion-building-vancouver':('', '', '', '', 'Looked: Read the Wikipedia article and the Canadian Register page: no cornerstone, groundbreaking or finish date, only the years built.', ''),
+ 'faucett-mill-hillsborough':('', '', '', '', "Looked: Read the Wikipedia article: gives only 'by 1792', no start or finish date.", ''),
+ 'foster-building-schenectady':('', '', '', '', 'Looked: Read the Wikipedia article and the downtown Schenectady page: built in 1907 only, no start or finish date.', ''),
+ 'moore-road-stone-arch-bridge':('', '', '', '', 'Looked: Read the Wikipedia article: says constructed in 1887 only, no start or finish date.', ''),
+ 'municipal-building-chattanooga':('', '', '', '', 'Looked: Read the Register nomination form (3 pages, mostly a data sheet): gives no cornerstone, groundbreaking or finish date.', ''),
+ 'norway-baptist-church':('', '', '', '', 'Looked: Read the Wikipedia article and the marker text on HMdb: built 1830 or 1831, the only dedication named is the 2002 museum one; no start or finish date.', ''),
+ 'peddie-memorial-church-newark-nj':('', '', '', '', 'Looked: Read the NewarkHistory page and the Wikipedia article: no cornerstone, groundbreaking or finish date found.', ''),
+ 'peppard-seed-company-building-kc':('', '', '', '', "Looked: Read the Clio entry: gives 1892 as the year built and the company's years, no cornerstone, groundbreaking or finish date.", ''),
+ 'pest-house-concord':('', '', '', '', 'Looked: Read the Wikipedia article: built before 1792, no start or finish date.', ''),
+ 'rexleigh-covered-bridge':('', '', '', '', 'Looked: Read the Wikipedia article and the NY covered bridge page: only the 1984 rededication, no date for the original build.', ''),
+ 'salem-baptist-church-alton':('', '', '', '', 'Looked: Read the Wikipedia article: no cornerstone, groundbreaking or finish date.', ''),
+ 'shaunavon-grand-hotel':('', '', '', '', 'Looked: Read the Canadian Register page: gives the year built only.', ''),
+ 'st-james-textile-museum-dorchester':('', '', '', '', 'Looked: Read the Canadian Register page: gives the year built only.', ''),
+ 'st-johns-delhi':('', '', '', '', 'Looked: Read the Wikipedia article and the diocese page: no cornerstone, groundbreaking or finish date for the 1887-88 church and chapel.', ''),
+ 'starrett-house-port-townsend':('', '', '', '', 'Looked: Read the Register nomination form (1970): describes the house, gives no start or finish date.', ''),
+ 'thomas-swope-memorial-swope-park-kc':('', '', '', '', 'Looked: Read the Kansas City Parks and Clio pages: the only date is the burial on April 8, 1918, which is an interment, not a finish; no start date.', ''),
+ 'union-church-riverton':('', '', '', '', 'Looked: Read the Wikipedia articles: built in 1829 only, no start or finish date.', ''),
+ 'yreka-carnegie-library-ca':('', '', '', '', 'Looked: Read the Wikipedia article: no cornerstone, groundbreaking or day for the finish.', ''),
+}
