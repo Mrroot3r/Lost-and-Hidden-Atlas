@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'burt-henry-covered-bridge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Burt_Henry_Bridge_%2816193260966%29.jpg/960px-Burt_Henry_Bridge_%2816193260966%29.jpg', 900, 618, 'John Hoey from Framingham, MA, United States', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Burt_Henry_Bridge_(16193260966).jpg', '2026-12-02', 'name'),
+ 'galusha-homestead-shaftsbury':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/ShaftsburyVT_JonasGalushaHouse.jpg/960px-ShaftsburyVT_JonasGalushaHouse.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:ShaftsburyVT_JonasGalushaHouse.jpg', '2026-12-02', 'pin'),
+ 'holden-leonard-mill-bennington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Holden-Leonard_Mill_Complex%2C_Bennington_VT.jpg/960px-Holden-Leonard_Mill_Complex%2C_Bennington_VT.jpg', 900, 675, 'John Phelan', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Holden-Leonard_Mill_Complex,_Bennington_VT.jpg', '2026-12-02', 'pin+name'),
+ 'north-bennington-depot':('', '2026-12-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-bennington-village':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Church%2C_Old_Bennington%2C_Vermont.jpg/960px-Church%2C_Old_Bennington%2C_Vermont.jpg', 900, 1200, 'Doug Kerr from Albany, NY, United States', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Church,_Old_Bennington,_Vermont.jpg', '2026-12-02', 'pin+name'),
+ 'park-mccullough-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/ParkMcCulloughHouse.jpg/960px-ParkMcCulloughHouse.jpg', 900, 675, 'Doug Kerr', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:ParkMcCulloughHouse.jpg', '2026-12-02', 'pin'),
+}
