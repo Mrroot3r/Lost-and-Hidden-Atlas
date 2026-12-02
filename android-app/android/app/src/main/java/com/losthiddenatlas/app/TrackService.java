@@ -142,15 +142,29 @@ public class TrackService extends Service implements LocationListener {
             long every = Math.max(1000L, Math.min(30000L, p.getLong("every", 2000L)));
             // Android's own blended position (GPS with Wi-Fi and mobile masts) wanders less indoors than GPS alone.
             // It is asked for only when Settings say so and the phone has it (Android 12 on); anything else is GPS, as before.
-            String provider = LocationManager.GPS_PROVIDER;
+            boolean blend = false;
             try {
-                if (p.getBoolean("blend", false) && Build.VERSION.SDK_INT >= 31 && locations.getAllProviders().contains("fused")) provider = "fused";
+                blend = p.getBoolean("blend", false) && locations.getAllProviders().contains("fused");
             } catch (Exception ignored) {}
-            try {
-                locations.requestLocationUpdates(provider, every, 0f, this, Looper.getMainLooper());
-            } catch (IllegalArgumentException noSuchProvider) {
-                locations.requestLocationUpdates(LocationManager.GPS_PROVIDER, every, 0f, this, Looper.getMainLooper());
+            boolean asked = false;
+            if (Build.VERSION.SDK_INT >= 31 && blend) {
+                // The blended source has to be asked for HIGH ACCURACY in so many words. Asked for by name alone, the way GPS is
+                // (provider, interval, distance), Android files the request as a power saver and the blended source answers
+                // from Wi-Fi and mobile masts with GPS left off: the owner's first walk with the switch on (November 29, 2026)
+                // was a handful of points hundreds of feet apart across a park, tighter only near houses.
+                try {
+                    android.location.LocationRequest req = new android.location.LocationRequest.Builder(every)
+                            .setQuality(android.location.LocationRequest.QUALITY_HIGH_ACCURACY)
+                            .setMinUpdateIntervalMillis(every)
+                            .setMinUpdateDistanceMeters(0f)
+                            .build();
+                    locations.requestLocationUpdates("fused", req, getMainExecutor(), this);
+                    asked = true;
+                } catch (IllegalArgumentException | UnsupportedOperationException noSuchProvider) {
+                    asked = false;
+                }
             }
+            if (!asked) locations.requestLocationUpdates(LocationManager.GPS_PROVIDER, every, 0f, this, Looper.getMainLooper());
         } catch (SecurityException | IllegalArgumentException e) {
             lastError = "requestLocationUpdates: " + e;
             running = false;
