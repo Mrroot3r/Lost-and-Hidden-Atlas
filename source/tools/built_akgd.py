@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'arlington-hotel-hot-springs':('', '', '', '', "Looked: Wikipedia and the hotel's site read: only the first Arlington (opened 1875) is dated; no cornerstone, groundbreaking or finish date for the 1924 building.", ''),
+ 'bascom-hall-madison':('', '', '', '', 'Looked: Wikipedia page on Bascom Hill read: no start or finish dates for Bascom Hall found in the search of its text.', ''),
+ 'beebe-library-ipswich':('', '', '1931-08-21', 'dedicated', 'National Register nomination for the Marcus P. Beebe Memorial Library: unchanged since its dedication on August 21, 1931.', ''),
+ 'beebe-windmill-bridgehampton':('', '', '', '', 'Looked: Wikipedia read: built 1820, year only.', ''),
+ 'cherokee-state-hospital-ia':('', '', '1902-08-15', 'opened', 'Wikipedia (Cherokee Mental Health Institute): the hospital was opened for patients on August 15, 1902, as the Cherokee Lunatic Asylum.', 'The same page says a movement to build a fourth state mental hospital began as early as 1890; that is not a start date for this building.'),
+ 'citizens-national-bank-evansville':('', '', '1916-02-22', 'opened', "Wikipedia (Citizens National Bank, Evansville): it officially opened on Washington's birthday in 1916 (February 22).", ''),
+ 'dangberg-home-ranch-nv':('', '', '', '', 'Looked: Wikipedia read: ranch founded 1857, ranch house built in the early 1860s; no exact start or finish dates.', ''),
+ 'denver-dry-goods-building':('', '', '', '', 'Looked: Wikipedia read: built in 1889, expanded 1898, 1906 and 1924; no cornerstone, start or finish dates.', ''),
+ 'dubina-painted-church':('', '', '', '', 'Looked: Texas National Register form read: the rebuilt church was completed in 1911 (not until late in 1911), bare year only, no start or cornerstone day.', ''),
+ 'essex-club-nj-historical-society-newark':('', '', '', '', 'Looked: Wikipedia page on the Historical Society read in the list: built 1926, no start or finish dates (not opened further).', ''),
+ 'essex-registry-deeds-probate-salem':('', '', '', '', 'Looked: Wikipedia pages on the Federal Street District and the probate court read: no construction dates for this building.', ''),
+ 'jackson-free-library-carnegie-tn':('', '', '', '', 'Looked: Wikipedia read: opened in 1903, bare year; the 1901 on the cornerstone is its inscription, not a laying date.', ''),
+ 'larkin-covered-bridge':('', '', '', '', 'Looked: Wikipedia read: gives 1854 and a rebuild in 1881 as years only, no start or finish dates.', ''),
+ 'laurier-house-ottawa':('', '', '', '', 'Looked: Wikipedia read: no cornerstone, groundbreaking or finish date found by the search of its text for the 1878 house.', ''),
+ 'malahat-building-victoria':('', '', '', '', 'Looked: Canadian Register page read: no cornerstone, groundbreaking or finish dates found by the search; year range only.', ''),
+ 'martin-mcnamara-house-stjohns':('', '', '', '', 'Looked: Canadian Register and Heritage NL pages read: no start or finish dates found.', ''),
+ 'melsness-mercantile-valhalla-centre':('', '', '', '', 'Looked: Canadian Register page read: gives built in 1923 only, no start or finish date.', ''),
+ 'nypl-tremont-library':('', '', '1905-07-22', 'opened', "NYC Landmarks Preservation Commission designation report (2024): the branch was designed in 1904 and opened in 1905; its footnote cites the library's 'Opening Exercises of the Tremont Branch', July 22nd, 1905.", 'The same report says an extension of one bay was completed 1915-1916; the cornerstone is carved MDCCCCIV, but no source read gives the day it was laid.'),
+ 'st-marks-episcopal-grand-rapids':('', '', '', '', 'Looked: SAH Archipedia read: only that towers were added two years after consecration; no dated start or finish.', ''),
+ 'thomas-wolfe-memorial':('', '', '', '', 'Looked: Wikipedia read: no cornerstone, start or finish dates for the house found in the text search.', ''),
+ 'title-and-trust-building-kansas-city-mo':('', '', '', '', 'Wikipedia (Kansas City Title and Trust Building): construction of the building began on August 1, 1922; no finish date given.', '', '1922-08-01'),
+ 'trinity-church-brooklyn-ct':('', '', '1771-04', 'completed', "Wikipedia (Trinity Church, Brooklyn, Connecticut): under Malbone's supervision the church was finished in April 1771, ahead of the Congregational meetinghouse; Colonial Meetinghouses says the same (completed in April 1771).", 'Colonial Meetinghouses quotes the 1871 centennial sermon and says the church opened its doors for worship on April 12, 1771.'),
+ 'van-metre-ford-stone-bridge-martinsburg':('', '', '', '', 'Looked: Wikipedia read: built 1832, year only.', ''),
+ 'washington-county-historic-courthouse':('', '', '', '', 'Looked: Wikipedia says the courthouse opened in 1870; the county page gives no cornerstone or construction dates. Year only.', ''),
+}
