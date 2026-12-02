@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'abbeville-opera-house':('', '', '1908-10-01', 'dedicated', 'Wikipedia, Abbeville Opera House: designed by Edwards and Wilson, opened in 1904 and dedicated in 1908; on October 1, 1908 the district dedicated the new County Courthouse and City Hall. No start given.', 'Wikipedia also says the theatre opened in 1904.'),
+ 'beaumont-inn-harrodsburg':('', '', '', '', 'Looked: Wikipedia says only that construction cost 0,000; no start or finish date.', ''),
+ 'cabildo-new-orleans':('', '', '', '', 'Looked: Wikipedia gives only that it was completed in 1799 (category); no start date or day.', ''),
+ 'corbit-sharp-house-odessa':('', '', '', '', 'Looked: Wikipedia page read; no cornerstone, groundbreaking or finish date found.', ''),
+ 'doak-house-doaktown':('', '', '', '', 'Looked: Wikipedia page read; only opened to the public in the early 1980s; no build dates.', ''),
+ 'electric-tower-buffalo':('', '', '', '', 'Looked: Wikipedia says only that it was designed by James A. Johnson and built in 1912; no start or finish date.', ''),
+ 'gw-johnson-park-carousel':('', '', '', '', 'Looked: Wikipedia says only that carousel and pavilion were built in 1934; no start or finish date.', ''),
+ 'henry-koon-house-troy':('', '', '', '', 'Looked: Wikipedia page read; no cornerstone, start or finish date.', ''),
+ 'joseph-lloyd-manor':('', '', '1767', 'completed', 'Preservation Long Island: Joseph Lloyd Manor was completed in 1767 for Joseph Lloyd. No start given.', ''),
+ 'king-caesar-house':('', '', '1809', 'completed', 'Wikipedia, King Caesar House: the Federal style house, completed in 1809, was built for Ezra Weston II. No start given.', ''),
+ 'knoxville-carnegie-library-ia':('', '', '1913-07-02', 'opened', 'Carnegie Libraries in Iowa Project, Knoxville: opening date Wednesday, July 2, 1913, evening; its cornerstone date field is empty.', ''),
+ 'old-government-house-fredericton':('', '', '', '', 'Looked: Canadian Register says only built in 1826-1828; not a separate start and finish.', ''),
+ 'rio-theatre-overland-park':('', '', '1946-12-25', 'opened', 'Wikipedia, Rio Theatre (Overland Park, Kansas): it opened on December 25, 1946. It gives no start date.', ''),
+ 'san-felipe-de-neri-albuquerque-nm':('', '', '', '', 'Wikipedia, San Felipe de Neri Church: the new church was begun in 1793; it says the building may not have been completed until later than the first baptism that year, and gives no finish.', '', '1793'),
+ 'smithfield-carnegie-library-ut':('', '', '', '', 'Looked: Wikipedia gives only completed 1921; the city page was 404; no day or start.', ''),
+ 'st-peters-courthouse':('', '', '', '', 'Looked: Canadian Register says only built between 1874-1875; not stated as a start and a finish.', ''),
+ 'suffolk-county-historical-society-riverhead':('', '', '1930', 'completed', 'Wikipedia, Suffolk County Historical Society Building: built on land donated in the 1920s and completed in 1930. No start given.', ''),
+ 'thomas-sutton-house-woodland-beach':('', '', '', '', 'Looked: Wikipedia page read; no cornerstone, start or finish date.', ''),
+ 'union-station-seattle':('', '', '1911-05-20', 'opened', 'Wikipedia, Union Station (Seattle): the station opened on May 20, 1911. It gives no start date.', ''),
+ 'unitarian-memorial-church-fairhaven':('', '', '', '', 'Looked: Wikipedia says only that it was built and donated in 1904; no start or finish date.', ''),
+ 'west-point-lighthouse':('', '', '', '', 'Canadian Register of Historic Places: construction of the West Point Lighthouse began in 1875 by Mugridge and Company of Shediac. No finish date given.', '', '1875'),
+}
