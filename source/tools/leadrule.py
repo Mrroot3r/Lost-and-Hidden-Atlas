@@ -39,14 +39,46 @@ def coord(where):
     m = _COORD.search(str(where or '')); return (float(m.group(1)), float(m.group(2))) if m else None
 
 
+_VAGUE = re.compile(r'\b(not named|unnamed|no name|not identified|unidentified|name not (given|known|said))\b|^(not clear|unclear|not sure|unknown|not said)\b', re.I)
+_ARTICLE = re.compile(r'^(an?|another|some|the other|one of)\s', re.I)
+
+
+def vague(name):
+    """True for a video's name that has no building to it: "a hotel, not named", "an armory", "another high school with
+    the tower". A named guess ("Petroleum Building?") and a name that only begins like one ("A. T. Stewart store",
+    "Another Chance Mission") are names: they can be looked up."""
+    n = str(name or '').strip()
+    if _VAGUE.search(n): return True
+    if not _ARTICLE.match(n): return False
+    last = re.findall(r"[A-Za-z][A-Za-z'.-]*", re.sub(r'\(.*?\)', '', n))
+    return not last or last[-1][0].islower()
+
+
 def rank(l):
     """0 the owner's own spots, 1 names from videos, 2 leads that miss one small thing, 3 leads with a position, 4 the rest,
-    5 a video's name that he said was gone or that nobody could put a building to: the least likely to end on the map"""
+    5 a video's name that he said was gone or that has no building to it: the least likely to end on the map"""
     if re.match(r'^Spot\b.*\(owner', l.get('name', '')): return 0
     if str(l.get('src', '')).startswith('video'):
-        return 5 if re.search(r'he said: gone\b', str(l.get('known', '')), re.I) or re.search(r'not identified|unidentified', l.get('name', ''), re.I) else 1
+        return 5 if re.search(r'he said: gone\b', str(l.get('known', '')), re.I) or vague(l.get('name', '')) else 1
     if len(str(l.get('missing', ''))) <= 40: return 2
     return 3 if coord(l.get('where')) else 4
+
+
+TURN = (1, 1, 2, 3)   # one round of a batch: two names from videos, one lead missing one small thing, one with a position
+
+
+def pick(leads, n, tried=()):
+    """the first n leads to hand out, in order. The owner's spots first; then in turns two video names, one lead that misses
+    one small thing and one with a position, so a run is never all of one kind (the first run was half vague video names);
+    then the rest, then the vague. A lead whose page would not open last time comes after every fresh one. The order the
+    leads come in is kept inside each kind, so the caller shuffles first."""
+    fresh = [l for l in leads if l['key'] not in tried]; q = {r: [l for l in fresh if rank(l) == r] for r in range(6)}
+    out = q[0][:]
+    while any(q[r] for r in set(TURN)):
+        for r in TURN:
+            if q[r]: out.append(q[r].pop(0))
+    out += q[4] + q[5] + sorted((l for l in leads if l['key'] in tried), key=rank)
+    return out[:n]
 
 
 def _table(text):

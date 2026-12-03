@@ -27,6 +27,27 @@ ok('the owner\'s spots come first, then names from videos, then leads that miss 
    R.rank(dict(name='Spot 3 (owner, Nov 29)', missing='Everything', src='leads', where='42.1, -73.2')) < R.rank(dict(name='Elks Club', missing='x', src='video 2026.md', where='Springfield, Illinois'))
    < R.rank(dict(name='A mill', missing='A coordinate', src='leads', where='X, NY')) < R.rank(dict(name='A mill', missing='What survives, the owner, access and a second source for all of it', src='leads', where='X, NY')))
 ok('a video name he said was gone, or that nobody could put a building to, comes last', R.rank(dict(name='Elks Club building', known='A video named it ("Elks Club"); he said: gone: he believed demolished', src='video x.md', where='X')) == 5 and R.rank(dict(name='an orphans\' home (not identified)', known='he said: not said', src='video x.md', where='X')) == 5 and R.rank(dict(name='Hotel Imperial', known='he said: not said', src='video x.md', where='X')) == 1)
+_v = lambda n, known='he said: not said': R.rank(dict(name=n, known=known, src='video x.md', where='X'))
+ok('a video name with no building to it comes last: "not named", "which one not known", or only "a hotel"', all(_v(n) == 5 for n in ('a high school, not named', 'an armory', 'a Presbyterian church', 'an old Victoria post office (which one not known)', 'not named further; perhaps a Colt building with domes', 'another high school with the tower')), [(n, _v(n)) for n in ('a high school, not named', 'an armory', 'a Presbyterian church', 'an old Victoria post office (which one not known)', 'not named further; perhaps a Colt building with domes', 'another high school with the tower')])
+ok('a name that only says nobody knows which is vague; a real name with "which one not said" after it is still a name',
+   all(_v(n) == 5 for n in ('not clear which Presbyterian church', 'unclear which building', 'not clear which')) and all(_v(n) == 1 for n in ('Washburn house, Minneapolis (which one not said)', 'YWCA building, Boston (which one not known)')),
+   [(n, _v(n)) for n in ('not clear which Presbyterian church', 'unclear which building', 'Washburn house, Minneapolis (which one not said)', 'YWCA building, Boston (which one not known)')])
+ok('a named guess is still a name: a question mark or an initial does not make it vague', all(_v(n) == 1 for n in ('Overholser Opera House?', 'A. T. Stewart store', 'Petroleum Building?', 'Lewis Academy (later a YMCA)', 'Another Chance Mission')), [(n, _v(n)) for n in ('Overholser Opera House?', 'A. T. Stewart store', 'Another Chance Mission')])
+def _mk(tag, rank_, i):
+    d = dict(key='K%s%d' % (tag, i), name='%s%d' % (tag, i), known='he said: not said', where='X, NY', src='leads', missing='What survives, the owner, access and a second source for all of it', parked=False)
+    if rank_ == 0: d['name'] = 'Spot %d (owner, Nov 29)' % i
+    if rank_ == 1: d['src'] = 'video x.md'
+    if rank_ == 2: d['missing'] = 'A coordinate'
+    if rank_ == 3: d['where'] = 'X, NY (42.5000, -73.5000)'
+    if rank_ == 5: d['src'] = 'video x.md'; d['name'] = 'a hotel, not named'
+    return d
+_W = [_mk('v', 1, i) for i in range(1, 9)] + [_mk('s', 2, i) for i in (1, 2, 3)] + [_mk('p', 3, i) for i in (1, 2, 3)] + [_mk('r', 4, 1), _mk('g', 5, 1), _mk('o', 0, 1)]
+_n = lambda L_: [l['key'][1:] for l in L_]
+ok('a batch is a mix: the owner\'s spots, then in turns two video names, one lead missing one small thing and one with a position',
+   _n(R.pick(_W, 12)) == ['o1', 'v1', 'v2', 's1', 'p1', 'v3', 'v4', 's2', 'p2', 'v5', 'v6', 's3'], _n(R.pick(_W, 12)))
+ok('when a kind runs out the others carry on; the rest and the vague come after them',
+   _n(R.pick(_W, 99)) == ['o1', 'v1', 'v2', 's1', 'p1', 'v3', 'v4', 's2', 'p2', 'v5', 'v6', 's3', 'p3', 'v7', 'v8', 'r1', 'g1'], _n(R.pick(_W, 99)))
+ok('a lead whose page failed before comes after every fresh one', _n(R.pick(_W, 99, {'Kv1', 'Ko1'}))[-2:] == ['o1', 'v1'] and _n(R.pick(_W, 3, {'Kv1'})) == ['o1', 'v2', 'v3'], _n(R.pick(_W, 99, {'Kv1', 'Ko1'})))
 good = ('gone', '', 'Old City Hall', 'Springfield, IL', 'Wikipedia says it was demolished in 1960')
 ok('an outcome row is (outcome, place id, name, where, why)', R.row_problem(good) is None and R.row_problem(('added', 'a-mill', 'A mill', 'X, NY', '')) is None)
 ok('added and onmap name a place; the others say why', bool(R.row_problem(('added', '', 'A', 'B', ''))) and bool(R.row_problem(('gone', '', 'A', 'B', 'gone'))) and bool(R.row_problem(('finished', '', 'A', 'B', 'a dozen characters at least'))) and bool(R.row_problem(('gone', '', 'A', 'B'))))
@@ -97,7 +118,7 @@ try:
     ok('with no arguments it counts what waits and what is parked', c == 0 and re.search(r'\b6 lead', o) is not None and re.search(r'\b1 .*parked', o) is not None, o)
     c, o = run('next', '9')
     ok('next hands out the leads that wait, never a parked one', c == 0 and all(n in o for n in ('Hagaman mill dam', 'Warren powerhouse ruins', 'Sheridan Flouring Mills', 'Myers Brothers clothiers')) and 'Shawnee' not in o, o)
-    ok('names from videos before the rest, and a lead missing one small thing before a long list', o.find('Myers Brothers') < o.find('Warren powerhouse') < o.find('Hagaman mill dam'), o)
+    ok('a named video lead leads the batch, and the video name he said was gone comes last', o.find('Myers Brothers') < min(o.find(x) for x in ('Warren powerhouse', 'Hagaman mill dam', 'Sheridan Flouring', 'Stone arch bridge')) and o.find('Elks Club') > max(o.find(x) for x in ('Warren powerhouse', 'Hagaman mill dam', 'Sheridan Flouring', 'Stone arch bridge')), o)
     ok('each lead shows its key, what is known, what is missing and where it was written', all(x in o for x in (by['Hagaman mill dam']['key'], 'A 10-foot dam beside an old mill building', 'A second source for the mill', 'note wy_shqn')), o)
     ok('a lead that sits on a place already on the map says so', re.search(r'Stone arch bridge.*?on the map.*?smithville-stone-arch-bridge', o, re.S) is not None and re.search(r'Sheridan Flouring Mills.*?on the map.*?a-new-mill', o, re.S) is not None, o)
 
