@@ -13,12 +13,11 @@ Places you read about and could not finish. One row each; delete the example row
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Springhill Coal Mining NHS | Springhill (45.5691, -62.6574 on Wikipedia) | National Historic Site of Canada, listed | Register statement not read |
 | Marconi National Historic Site | Glace Bay (46.211, -59.9...) | Two NHS entries (Marconi, Marconi Wireless Station) | Statements and remains not read |
 | Royal Battery, Grassy Island Fort, Fort McNab, Fort Charlotte (Georges Island) | Louisbourg, Canso, Halifax | NHS listings on Wikipedia's lists | Parks Canada pages not read |
 | Africville | Halifax (44.6744, -63.6194) | NHS listing | Statement and what stands (park, church replica) not read |
-| Peggys Cove: St. John's Anglican (Register 3320), Peggy's Point Lighthouse | Peggys Cove | Listed | Not read |
-| Sangster Inn, Clockmaker's Inn, Richmond Hill Farm | Falmouth, Windsor | Register ids 7015, 2908, 6956 | Not read |
+| Peggy's Point Lighthouse | Peggys Cove | Listed | Not read |
+| Richmond Hill Farm | Windsor | Register id 6956 | Statement read December 2026 (c.1830 Georgian house, private); not written up |
 | Queens County, Nova Scotia | Liverpool region | No Wikipedia list under the two titles tried ("... Queens County, Nova Scotia") | Try the Register's search or Wikipedia's category |
 
 
