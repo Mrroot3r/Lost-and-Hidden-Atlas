@@ -96,8 +96,17 @@ for f in sorted(glob.glob(os.path.join(repo,'notes','*.md'))):
     sec=lambda name: (re.search(r'^## '+name+r'[^\n]*\n(.*?)(?=^## |\Z)',t,re.M|re.S) or [None,''])[1].strip()
     NOTES.append({'key':os.path.basename(f)[:-3],'title':head.split('\n')[0].lstrip('# ').strip(),'state':get('state'),'region':get('region'),'date':get('date'),'what':sec('What this batch is'),'leads':[l for l in sec('Leads').split('\n') if l.startswith('|') and not l.startswith('| Place') and not l.startswith('|---') and not l.startswith('| Example mill')],'tips':[l.strip() for l in sec('Tips').split('\n') if l.strip().startswith('-') and 'Delete this bracketed text' not in l and l.strip().lower() not in('- none','- none.')]})
 rows=[]
+# A lead the leads job has finished with (added, gone, dropped: tools/leadq.py) is not shown again, though its row stays in
+# LEADS.md until the tidy job takes it out: sessions do not edit that file, they would collide.
+try:
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import leadrule as _LR, lookrule as _LK
+    _closed=_LR.closed(_LK.read(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lead_*.py'),'LEAD'))
+except Exception: _closed=set()
+rows=[]
 for l in list(open(os.path.join(repo,'LEADS.md'),encoding='utf-8'))+[x for n in NOTES for x in n['leads']]:
     if not l.startswith('|') or l.startswith('| Place') or l.startswith('|---'): continue
+    _c=[x.strip() for x in l.strip().strip('|').split('|')]
+    if _closed and len(_c)>=2 and _LR.key(_c[0],_c[1]) in _closed: continue
     hit=False
     for m in re.finditer(r'(-?\d{2}\.\d{3,}),\s*(-\d{2,3}\.\d{3,})',l):
         if d(float(m.group(1)),float(m.group(2)))<=km*1.5: hit=True

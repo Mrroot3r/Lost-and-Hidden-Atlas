@@ -43,7 +43,7 @@ go, line = Q.verdict(None, 'pictures')
 check('no file at all: go', go is True and line.startswith('GO:'), line)
 go, line = Q.verdict(q, 'no-such-job')
 check('a job name nobody knows goes, and says so', go is True and 'no-such-job' in line, line)
-check('every job has a floor', set(Q.FLOOR) == {'pictures', 'brick', 'dates', 'architects', 'hours', 'videos'}, Q.FLOOR)
+check('every job has a floor', set(Q.FLOOR) == {'pictures', 'brick', 'dates', 'architects', 'hours', 'videos', 'leads'}, Q.FLOOR)
 
 # --- asked from a clone, before any setup: the script and the built file only
 T = tempfile.mkdtemp(prefix='atlas-waiting-test-')
@@ -77,6 +77,8 @@ if os.path.exists('build/sites.json'):
     check('hours: the count the hours tool prints', bool(m) and n.get('hours') == int(m.group(1)) + int(m.group(2)), (n.get('hours'), o[-120:]))
     import photo_find as P
     check('pictures: the places the picture finder would hand out', n.get('pictures') == len(P._waiting(json.load(open('build/sites.json', encoding='utf-8')))), n.get('pictures'))
+    c, o = run('python3 tools/leadq.py'); m = re.match(r'(\d+) lead', o)
+    check('leads: the count the leads queue prints', (n.get('leads') is None and not os.path.exists('.repo')) or (bool(m) and n.get('leads') == int(m.group(1))), (n.get('leads'), o[:80]))
     check('videos: counted when the clone is known, a whole number', (n.get('videos') is None) or (isinstance(n['videos'], int) and n['videos'] >= 0), n.get('videos'))
     # and the build publishes them
     f = 'dist/web/data/waiting.json'

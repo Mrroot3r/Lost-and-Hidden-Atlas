@@ -5,7 +5,7 @@
                                                   "GO: ..." or "STOP: ...". On STOP the session writes that line and ends.
    python3 tools/waiting.py                       in the workspace: the counts as this workspace has them
 
-<job> is one of: pictures, brick, dates, architects, hours, videos.
+<job> is one of: pictures, brick, dates, architects, hours, videos, leads.
 
 The site build writes the counts to data/waiting.json (tools/make.py), so they are in every clone and on the site, and a
 job can ask without setting anything up. Until December 1, 2026 a job found out it had nothing to do only after cloning,
@@ -20,10 +20,10 @@ import sys, os, json, glob, ast, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 
-FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1}
+FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1, 'leads': 20}
 WHAT = {'pictures': 'place(s) with no picture', 'brick': 'place(s) nobody has looked at for brick', 'dates': 'place(s) with no build dates',
         'architects': 'place(s) that name no architect or builder', 'hours': 'place(s) that take visitors and give no hours',
-        'videos': 'town video(s) nobody has worked'}
+        'videos': 'town video(s) nobody has worked', 'leads': 'lead(s) nobody has finished'}
 
 
 def verdict(q, job):
@@ -66,6 +66,10 @@ def counts(W, repo=None):
             free = V.sort_out(rows, V.done(r), set(), set())[0]
             return sum(1 for v in free if v['state'] and v['town'])      # a town in a named state or province: what the job takes
         tryit('videos', videos)
+        def leads():      # places somebody read about and did not add (tools/leadq.py hands them out)
+            import leadrule as LR, lookrule as L
+            return len(LR.waiting(LR.gather(repo or open('.repo').read().strip()), L.read('tools/lead_*.py', 'LEAD')))
+        tryit('leads', leads)
     finally:
         os.chdir(here)
     return n
