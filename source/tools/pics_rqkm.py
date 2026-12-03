@@ -1,0 +1,9 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'munford-inn-munfordville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/MUNFORD_INN.jpg/960px-MUNFORD_INN.jpg', 900, 597, 'JERRYE & ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:MUNFORD_INN.jpg', '2026-12-03', 'name'),
+ 'munfordville-presbyterian-church-lodge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/MUMFORDVILLE_PRESBYTERIAN_CHURCH_AND_GREEN_RIVER_LODGE_NO._88.jpg/960px-MUMFORDVILLE_PRESBYTERIAN_CHURCH_AND_GREEN_RIVER_LODGE_NO._88.jpg', 900, 1355, 'JERRYE & ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:MUMFORDVILLE_PRESBYTERIAN_CHURCH_AND_GREEN_RIVER_LODGE_NO._88.jpg', '2026-12-03', 'pin+name'),
+ 'offutt-cole-tavern-woodford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Offutt-Cole_Tavern.jpg/960px-Offutt-Cole_Tavern.jpg', 900, 675, 'Budster70', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Offutt-Cole_Tavern.jpg', '2026-12-03', 'category'),
+ 'old-taylor-distillery-millville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/OldTaylorDistillerCastleRuined.jpg/960px-OldTaylorDistillerCastleRuined.jpg', 900, 600, 'Nicknimh', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:OldTaylorDistillerCastleRuined.jpg', '2026-12-03', 'name'),
+ 'rosel-hotel-junction-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/JunctionCityKY-roselhotel.JPG/960px-JunctionCityKY-roselhotel.JPG', 900, 601, 'Joel Bradshaw', 'CC0', 'https://commons.wikimedia.org/wiki/File:JunctionCityKY-roselhotel.JPG', '2026-12-03', 'pin+name'),
+}
