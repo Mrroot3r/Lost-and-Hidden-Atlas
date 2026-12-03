@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alexandria-carnegie-library-la':('', '', '', '', 'Looked: Read the Wikipedia article on the museum: no cornerstone, start or opening date for the building.', ''),
+ 'attucks-school-kc':('', '', '', '', 'Looked: Read the Clio entry: first section completed in 1905, addition 1922, years only.', ''),
+ 'avery-holsum-studios-building-kc':('', '', '', '', 'Looked: Read the Clio entry: completed 1915, year only.', ''),
+ 'clay-center-carnegie-library-ks':('', '', '', '', 'Looked: Read Wikipedia and the Register record: year 1912 only, no cornerstone or opening date.', ''),
+ 'florence-carnegie-library-co':('', '', '', '', "Looked: Read the Fremont County self-guided tour text and Wikipedia's list of Carnegie libraries (grant Feb 3, 1917): no cornerstone, start or opening date for the library.", ''),
+ 'grace-episcopal-mount-meigs':('', '', '', '', 'Looked: Read Wikipedia: completed 1892, year only.', ''),
+ 'hotel-blackhawk-davenport':('', '', '1915-02-16', 'completed', "Wikipedia, Hotel Blackhawk: says that on February 16, 1915, the first seven floors (225 rooms) of the 'New Fireproof Hotel Blackhawk' were completed; no start date given.", ''),
+ 'leon-carnegie-library-ia':('', '', '1906-11-01', 'opened', "Carnegie Libraries in Iowa Project, Leon page: opening date Thursday, November 1, 1906 (library at 2:30 pm, opera house that evening); the page's cornerstone date field is empty.", ''),
+ 'lincoln-tallman-house-janesville':('', '', '', '', 'Looked: Read Wikipedia: built 1857, further work finished 1870; no cornerstone or occupancy dates.', ''),
+ 'lower-swedish-cabin':('', '', '', '', "Looked: Read Wikipedia and the cabin's site text: date uncertain (1640-1650), no start or finish date.", ''),
+ 'metropolitan-ame-church-dc':('', '', '', '', 'Looked: Read the Register record and form text: no cornerstone, start or dedication date found.', ''),
+ 'new-hope-mills-niles':('', '', '', '', 'Looked: Read Wikipedia: 1823 year only, no start or finish date.', ''),
+ 'old-courthouse-south-bend':('', '', '', '', 'Looked: Read Wikipedia and Register record: years only (completed 1853), no cornerstone or dedication date.', ''),
+ 'pemberton-memorial-operating-room':('', '', '', '', 'Looked: Read the Canada Historic Places page: no cornerstone, start or opening date found by search of the text.', ''),
+ 'poke-o-moonshine-fire-tower':('', '', '', '', 'Looked: Read Wikipedia: only a 1917 year, no start or finish date.', ''),
+ 'sarah-whitman-hooker-house':('', '', '', '', 'Looked: Read Wikipedia: no construction start or finish date found.', ''),
+ 'south-stone-school-isle-la-motte':('', '', '', '', 'Looked: Read Wikipedia: only the year category (completed 1843), no day or month.', ''),
+ 'star-of-the-sea-painted-church':('', '', '', '', 'Looked: Read Wikipedia: built after 1927 arrival, completed 1928; years only, no start date stated.', ''),
+ 'sunnyside-school-jefferson-county-ks':('', '', '', '', 'Looked: Read the National Register form: built c. 1879 or 1880; no cornerstone, start or finish date.', ''),
+ 'walpole-academy':('', '', '', '', 'Looked: Read Wikipedia: only year 1831, no day or month.', ''),
+ 'womans-community-club-band-shell-heber-springs':('', '', '', '', 'Looked: Read the Wikipedia article: gives only years, no cornerstone, start or finish date.', ''),
+}
