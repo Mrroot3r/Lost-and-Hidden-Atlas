@@ -48,7 +48,7 @@ if __name__ == '__main__':
         print('%d lead(s) wait: %d from the leads list, %d from session notes, %d named in videos. %d more are parked on purpose; %d are closed.' % (len(W), c('leads'), c('note'), c('video'), sum(1 for l in G if l['parked']), len(R.closed(FR)))); sys.exit(0)
     if a[:1] == ['next']:
         n = int(a[1]) if len(a) > 1 and a[1].isdigit() else 12
-        G = R.gather(repo()); FR = table(); rows = R.merge(FR)[0]; W = R.waiting(G, FR); random.shuffle(W); W.sort(key=lambda l: (l['key'] in rows, R.rank(l)))
+        G = R.gather(repo()); FR = table(); rows = R.merge(FR)[0]; W = R.waiting(G, FR); random.shuffle(W); W = R.pick(W, len(W), set(rows))
         S = sites() if os.path.exists('build/sites.json') else []
         print('%d lead(s) wait. Here are %d:' % (len(W), min(n, len(W))))
         for l in W[:n]:
