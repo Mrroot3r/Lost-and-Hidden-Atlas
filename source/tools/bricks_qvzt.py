@@ -1,0 +1,19 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'boggsville-co':('some', 'photograph of the Boggs House: pale plastered walls, red brick chimneys; the Prowers House not seen; https://commons.wikimedia.org/wiki/File:The_Boggs_House_in_Boggsville.JPG', 'red', ''),
+ 'eastern-market-dc':('yes', 'photograph of the front: red brick walls with corbelled brick cornice, round-arched windows and pale stone pediment and trim; https://commons.wikimedia.org/wiki/File:Eastern_Market_-_facade.JPG', 'red', ''),
+ 'forest-park':('some', "photograph of the old park's dining hall, 2016, now a private house: siding over a painted block lower storey, with a tall red brick chimney; https://commons.wikimedia.org/wiki/File:Forest_Park_dining_hall.jpg", 'red', ''),
+ 'fort-miles':('no', 'photograph from fire control Tower 7: white-painted frame barracks with metal roofs among the pines; no red brick seen; https://commons.wikimedia.org/wiki/File:Current_View_of_Fort_Miles_From_Tower_7.JPG', 'none', ''),
+ 'frazier-bridge-ticonderoga':('no', 'photograph from the La Chute River: a two-arch bridge of dark cut stone with an iron railing; no brick; https://commons.wikimedia.org/wiki/File:Frazier_Bridge_from_Lachute_River.jpg', 'none', ''),
+ 'gar-building-detroit':('no', 'photograph, 2010: rough-faced sandstone walls with two crenellated round towers; no brick seen; https://commons.wikimedia.org/wiki/File:Grand_Army_of_the_Republic_building_2010.jpg', 'none', ''),
+ 'ge-realty-plot':('some', 'photograph of two houses on Stratford Road in the district: clapboard walls with red brick chimneys; only part of the district seen; https://commons.wikimedia.org/wiki/File:Houses_on_Stratford_Road,_Schenectady,_NY.jpg', 'red', ''),
+ 'hildene-manchester':('some', 'photograph from the garden: walls finished in tan with white trim, five tall red brick chimneys; https://commons.wikimedia.org/wiki/File:Hildene_manchester_vermont_2006.jpg', 'red', ''),
+ 'old-north-cemetery-portsmouth':('no', 'photograph: slate and marble headstones under trees, no brick in view; https://commons.wikimedia.org/wiki/File:Old_North_Cemetery,_Portsmouth_NH.jpg', 'none', ''),
+ 'oliver-bronson-house':('some', 'photograph from the east: clapboard walls on a stone foundation, a red brick chimney and a little red brick at the lower left; https://commons.wikimedia.org/wiki/File:Dr._Oliver_Bronson_House_and_Estate.jpg', 'red', ''),
+ 'orleans-county-grammar-school':('some', "photograph of Athenian Hall, the school's granite dormitory: granite block walls with four red brick chimneys; https://commons.wikimedia.org/wiki/File:BROWNINGTON_VILLAGE_HISTORIC_DISTRICT.jpg", 'red', ''),
+ 'pulaski-village-historic-district':('yes', 'photograph of the main street: a row of red brick commercial blocks with white trim and corbelled cornices, and a red brick arcade; https://commons.wikimedia.org/wiki/File:Pulaski_Village_Historic_District.jpg', 'red', ''),
+ 'rochester-public-library-nh-carnegie':('yes', "photograph: red brick walls with pale stone columns, quoins and trim over a granite basement, 'PVBLIC LIBRARY' over the door; https://commons.wikimedia.org/wiki/File:Rochester_Public_Library_5.JPG", 'red', ''),
+ 'sainte-marie-among-the-hurons':('no', "photograph of the reconstructed mission's gate: fieldstone wall, log palisade and wooden gatehouse under a shingle roof; no brick; https://commons.wikimedia.org/wiki/File:St_Marie_Hurons_1.jpg", 'none', ''),
+ 'st-stanislaus-amsterdam':('yes', 'photograph from the south, 2020: red brick church and tower with white trim on a rock-faced stone base; https://commons.wikimedia.org/wiki/File:2020_St._Stanislaus_Church,_Amsterdam_from_south.jpg', 'red', ''),
+}
