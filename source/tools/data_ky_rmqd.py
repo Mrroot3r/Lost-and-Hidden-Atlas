@@ -47,7 +47,7 @@ N('holy-trinity-episcopal-georgetown','Holy Trinity Episcopal Church','Georgetow
   'A stone church quarried on its own lot, carved by two brothers.',
   'A parish church in central Georgetown; services and visiting times not checked. Parking not checked.',
   [W('Holy Trinity Episcopal Church (Georgetown, Kentucky)'),['National Register record: Holy Trinity Episcopal Church',NPG+'73000837']],
-  builder='John and Henry Clarke',brick='no'),
+  builder='John and Henry Clarke',archw='Wikipedia: built 1864 to 1868 by John and Henry Clarke, who carved the interior woodwork',brick='no'),
 
 N('first-african-baptist-georgetown','First African Baptist Church, Georgetown','Georgetown','ky','worship','standing',38.21250,-84.56111,'exact','view','walk','','1870–',
   'When First Baptist moved nearer Georgetown College in 1842, it leased its West Jefferson Avenue building (put up as its first meeting house in 1815) to local Black Baptists, who formed their own congregation; G. W. Dupee, a slave, was its first official pastor. The present Gothic Revival church was built in 1870 while Reuben Lee was pastor, and it and its parsonage were listed on the National Register in 1984.',
