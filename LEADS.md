@@ -2078,7 +2078,6 @@ Places someone read about while researching but did not add, with what is missin
 | El Fuerte del Cibolo | About 2.5 mi N of the marker on Cibolo Creek, Karnes County (marker 29.011, -97.93414) | HMdb marker 121606: Spanish fort of 1734–37 and 1771–82 | Anything on the ground, owner, access |
 | Zaragoza Birthplace | Next to Presidio La Bahía, Goliad | THC site, open daily 10–5, adult $5; TPWD calls the house a reconstruction | A source for when it was rebuilt; could be added with the presidio's access note |
 | Soldier Creek Kilns | Stockton, UT | Register-listed kilns (Tooele County Register list, no coordinate given) | Any source on what stands, a coordinate, owner |
-| Hurricane Canal | Hurricane, UT (37.179167, -113.266389, Register list) | Register-listed pioneer canal | Source on what can be walked, trail access |
 | Spring Canyon mining camps | Helper, UT | Helper City's museum page sells a self-guided driving tour booklet up Spring Canyon | Sources for the camps (Standardville, Peerless and others), what is left and who owns it |
 | Hans Peter Nielson Gristmill | Bicknell, UT (38.308056, -111.510556, Register list) | Register-listed gristmill | Any source opened; access |
 | Fort Harmony site | New Harmony, UT (37.480833, -113.242778, Register list) | Register-listed fort site | Whether anything is left to see and access |
