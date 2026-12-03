@@ -11,27 +11,30 @@ says what counts and holds the rules (the build time and the "Seems impossible" 
                               built within a year or three first, each with what its write-up says and its sources to read
    python3 tools/built.py none <id> "<what you read, and that it gives no date>"
                               record that you looked and no source gives a date, so the place is not handed out again
+   python3 tools/built.py later <id> "<which page would not open, and what it answered>"
+                              a page failed (403, a reset, a timeout) and no other source gave a date: the place is NOT closed.
+                              It is handed out again another day; after two such tries it rests. Never use none for this.
    python3 tools/built.py list     everything recorded, with the build time and the mark
    python3 tools/built.py find     places whose write-up names a cornerstone or a groundbreaking and that have no dates yet
 Every date comes from a source opened in the session. Where sources disagree, record one and put the other in --note."""
 import sys,os,re,json,glob,ast,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
-import builtrule as R, normals as NM
+import builtrule as R, normals as NM, lookrule as L
 HEAD='# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).\n# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])\n'
 def read(f):
     s=open(f,encoding='utf-8').read(); return ast.literal_eval(s[s.index('BUILT=')+6:])
 def files(): return sorted(glob.glob('tools/built_*.py'))
-def allrows():
-    d={}
-    for f in files(): d.update(read(f))
-    return d
+def table(): return [(f,read(f)) for f in files()]
+def allrows(): return R.merge(table())[0]      # dates win over a look, whatever the file (tools/lookrule.py)
 def myfile():
     kf='tools/.built_key'
     if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
     return 'tools/built_%s.py'%open(kf).read().strip()
 def write(f,d): open(f,'w',encoding='utf-8').write(HEAD+'BUILT={\n'+''.join(' %r:%r,\n'%(k,tuple(d[k])) for k in sorted(d))+'}\n')
 def put(pid,row):
-    f=next((g for g in files() if pid in read(g)),None) or myfile()
+    # A place whose row has dates keeps that row's file (a correction). Anything else goes in this workspace's own file: a
+    # second look at a place is a second row, so the failed tries can be counted and nobody's file is rewritten for it.
+    f=next((g for g in files() if pid in read(g) and R.cls(read(g)[pid])==2),None) or myfile()
     d=read(f) if os.path.exists(f) else {}; d[pid]=row; write(f,d); return f
 def sites(): return json.load(open('build/sites.json',encoding='utf-8'))
 def mark(row,s,N):
@@ -57,18 +60,31 @@ if __name__=='__main__':
         if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
         p=R.row_problem(row)
         if p: sys.exit('Not recorded: '+p)
+        if L.failed(a[2]): sys.exit('Not recorded: this says a page would not open. A place is closed only when its sources were READ and give no date; a page that failed is no reason to skip the place for good. Try its next source or a web search for another. If nothing can be read today:\n   python3 tools/built.py later %s "<which page would not open, and what it answered>"'%pid)
         was=allrows().get(pid)
         if was and not R.looked(was): sys.exit('%s already has dates on record; left as it is.'%pid)
         print('Recorded in %s: %s  looked, no date found. It will not be handed out again.'%(put(pid,row),pid)); sys.exit(0)
+    if a[:1]==['later']:
+        if len(a)!=3: sys.exit('python3 tools/built.py later <id> "<which page would not open, and what it answered>"')
+        pid=a[1]; row=('','','','',R.LATER+re.sub(r'^(?:\s*(?:later|looked)\s*:\s*)+','',a[2].strip(),flags=re.I),'')
+        if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
+        p=R.row_problem(row)
+        if p: sys.exit('Not recorded: '+p)
+        rows,tries=R.merge(table()); was=rows.get(pid)
+        if was and R.cls(was)==2: sys.exit('%s already has dates on record; left as it is.'%pid)
+        if was and R.cls(was)==1: sys.exit('%s was read before and gave no date; left as it is.'%pid)
+        f=put(pid,row); n=R.merge(table())[1].get(pid,1)
+        print('Recorded in %s: %s  a page would not open. %s'%(f,pid,'It will be handed out again another day.' if n<L.TRIES else 'That is the second time, so it will not be handed out again.')); sys.exit(0)
     if a[:1]==['next']:
         n=int(a[1]) if len(a)>1 and a[1].isdigit() else 20
-        d=allrows(); W=[s for s in sites() if R.wants(s) and s['id'] not in d]; random.shuffle(W); W.sort(key=R.rank)      # the sort keeps the shuffle inside each rank
+        d=allrows(); W=R.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
         said=re.compile(r'[^.]*\b(corner-?stone|ground was broken|broke ground|begun|construction began|completed|finished|dedicated|consecrated|opened|built (?:in|between|from))\b[^.]*\.',re.I)
         print('%d place(s) wait for dates; %d of them were built within a year or three by their years and have a source to read. Here are %d:'%(len(W),sum(1 for s in W if R.rank(s)==0),min(n,len(W))))
         for s in W[:n]:
             t=' '.join(str(s.get(k) or '') for k in('story','look')); m=said.search(t)
             print('\n%s\n    %s, %s (%s; %s)'%(s['id'],s.get('name',''),s.get('town',''),s.get('years','') or 'no years',s.get('cat','')))
             if m: print('    the write-up: "%s"'%m.group(0).strip()[:260])
+            if s['id'] in d: print('    tried before, and a page would not open: "%s". Try another road to it, or another source.'%re.sub(r'^(?:Later|Looked): ','',d[s['id']][4])[:240])
             for l in (s.get('links') or [])[:6]:
                 if isinstance(l,(list,tuple)) and len(l)>1: print('    - %s: %s'%(str(l[0])[:60],l[1]))
         if not W: print('Nothing waits.')
@@ -76,6 +92,7 @@ if __name__=='__main__':
     if a[:1]==['list']:
         d=allrows(); S={s['id']:s for s in sites()}; N=NM.load()
         for k in sorted(d):
+            if R.later(d[k]): print('%-44s to try again: a page would not open'%k[:44]); continue
             if R.looked(d[k]): print('%-44s looked, no date found'%k[:44]); continue
             b=mark(d[k],S.get(k),N); print('%-44s %s%s%s'%(k[:44],b['t'],'  [fast]' if b.get('q') else '','  [seems impossible]' if b.get('i') else ''))
         print('%d place(s).'%len(d)); sys.exit(0)

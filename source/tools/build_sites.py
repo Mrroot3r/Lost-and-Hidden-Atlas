@@ -119,8 +119,7 @@ for s in sites:
 # Who designed or built a place, found out after it was written: tools/archs_*.py, each ARCH={id:(architects, builder, how it is known)}
 # (tools/archs.py writes them). A place's own arch= and builder= win, field by field; among these files the later name wins.
 ARCHS={}
-for f in sorted(glob.glob('tools/archs_*.py')):
-    ARCHS.update(importlib.import_module(os.path.basename(f)[:-3]).ARCH)
+ARCHS=archrule.merge([(f,importlib.import_module(os.path.basename(f)[:-3]).ARCH) for f in sorted(glob.glob('tools/archs_*.py'))])[0]      # a name wins over a look, whatever the file (tools/lookrule.py)
 for s in sites:
     v=ARCHS.get(s['id'])
     if v and 'ar' not in s and archrule.names(v[0]): s['ar']=archrule.names(v[0])
@@ -144,8 +143,7 @@ for s in sites:
 # weather station in src/normals.json: today's normals, so an estimate, and the app says so).
 import builtrule, normals as _normals
 _NORM=_normals.load(); _BUILT={}
-for f in sorted(glob.glob('tools/built_*.py')):
-    _BUILT.update(importlib.import_module(os.path.basename(f)[:-3]).BUILT)
+_BUILT=builtrule.merge([(f,importlib.import_module(os.path.basename(f)[:-3]).BUILT) for f in sorted(glob.glob('tools/built_*.py'))])[0]      # dates win over a look, whatever the file
 for s in sites:
     v=_BUILT.get(s['id'])
     if v and not builtrule.row_problem(v):

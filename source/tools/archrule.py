@@ -176,7 +176,7 @@ def names(v):
         if c and key(c) not in [key(x) for x in out]: out.append(c)
     return out
 _NOT=re.compile(r'^(unknown|unk|none|n/?a|\?+|not known|anonymous|various|multiple|local builder|unknown architect|architect unknown)$',re.I)
-_GUESS=re.compile(r'\b(probabl|likely|presum|perhaps|possibly|from the look|looks like|must be|i think|maybe)',re.I)
+_GUESS=re.compile(r'\b(probabl|likely|presum|perhaps|possibly|from the look|looks like|must be|i think|maybe\b)',re.I)      # maybe as a word: Bernard Maybeck is a name (December 3, 2026)
 def _name_problem(n):
     if _NOT.match(n.strip()): return "'%s' is not a name: leave the field out when no source names anybody"%n
     if len(n)<4 or len(n)>70 or len(n.split())>9 or not re.search(r'[A-Za-z]{2}',n): return "'%s' does not read as the name of a person or a firm (several names are separated by '; ')"%n[:60]
@@ -191,12 +191,27 @@ def _fit(arch,builder,how):
         if len(how)<12: return "say how it is known (archw): the source, and its words where that helps"
         if _GUESS.search(how): return "archw reads as a guess ('%s'). A name needs a source that gives it; otherwise leave it out"%how[:60]
     return None
-LOOKED='Looked: '      # how a row begins that records only that somebody looked: the hourly job does not hand that place out again
+import lookrule as _L
+LOOKED=_L.LOOKED      # how a row begins that records only that somebody looked: the hourly job does not hand that place out again
+LATER=_L.LATER        # ... and one that records a page that would not open: the place is handed out again (tools/lookrule.py)
 NOT_ASKED=('town','lidar','burial')
 _SPEAKS=re.compile(r'[^.;]*\b(designed by|architects?|drew (?:it|the plans)|(?:designs?|plans) (?:by|of)|built by|builder|contractor|millwright|mason)\b[^.;]*',re.I)
 def looked(v):
     """a row that names nobody, written by archs.py none: the sources were read and name no architect or builder"""
-    return isinstance(v,(list,tuple)) and len(v)==3 and not names(v[0]) and not names(v[1]) and str(v[2] or '').strip().startswith(LOOKED)
+    return isinstance(v,(list,tuple)) and len(v)==3 and not names(v[0]) and not names(v[1]) and str(v[2] or '').strip().startswith((LOOKED,LATER))
+def later(v):
+    """a row that names nobody whose words say a page would not open: the look was never really made (tools/lookrule.py)"""
+    return looked(v) and _L.kind(v[2])=='later'
+def cls(v):
+    """2 a row that names somebody, 1 a look that read its sources, 0 a look that met a shut page"""
+    return 0 if later(v) else (1 if looked(v) else 2)
+def merge(files_rows):
+    """({id: the row that counts}, {id: failed tries}) from [(file, rows)]: a name wins over any look, whatever the file"""
+    return _L.merge(files_rows,cls)
+def waiting(S,files_rows):
+    """the places the architects job may hand out: nobody has looked, or the page failed fewer than lookrule.TRIES times"""
+    rows,tries=merge(files_rows)
+    return [s for s in S if wants(s) and _L.handout(s['id'],rows,tries,cls)]
 def wants(s):
     """is this place one the architects job asks about? A building that stands or is a ruin and names nobody yet"""
     return not str(s.get('id','')).startswith('lm-') and s.get('st') in ('standing','ruins') and s.get('cat') not in NOT_ASKED and not s.get('ar') and not s.get('bb')
@@ -216,5 +231,6 @@ def row_problem(v):
         # naming nobody is allowed for one thing only: the record that somebody read the sources and found no name (archs.py none)
         how=str(v[2] or '').strip()
         if how.startswith(LOOKED): return None if len(how)>=len(LOOKED)+12 else "say what you read and that it names nobody (a dozen characters at least)"
+        if how.startswith(LATER): return None if len(how)>=len(LATER)+12 else "say which page would not open and what it answered (a dozen characters at least)"
         return "a row names an architect or a builder"
     return _fit(v[0],v[1],v[2])
