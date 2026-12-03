@@ -1,0 +1,7 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'butte-creek-mill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Snowy_Butte_Flour_Mill_-_Eagle_Point_Oregon.jpg/960px-Snowy_Butte_Flour_Mill_-_Eagle_Point_Oregon.jpg', 900, 592, 'Ian Poellet', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Snowy_Butte_Flour_Mill_-_Eagle_Point_Oregon.jpg', '2026-12-03', 'pin+name'),
+ 'cape-meares-lighthouse':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/The_Shortest_Lighthouse_on_the_Oregon_Coast_%2833935518625%29.jpg/960px-The_Shortest_Lighthouse_on_the_Oregon_Coast_%2833935518625%29.jpg', 900, 602, 'Kirt Edblom from Kihei, Hi, United States', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:The_Shortest_Lighthouse_on_the_Oregon_Coast_(33935518625).jpg', '2026-12-03', 'pin+name'),
+ 'sinnott-memorial-crater-lake':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sinnott_Memorial_Observation_Station%2C_Crater_Lake_National_Park%2C_Crater_Lake%2C_OR_-_53849293748.jpg/960px-Sinnott_Memorial_Observation_Station%2C_Crater_Lake_National_Park%2C_Crater_Lake%2C_OR_-_53849293748.jpg', 900, 1200, 'w_lemay', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Sinnott_Memorial_Observation_Station,_Crater_Lake_National_Park,_Crater_Lake,_OR_-_53849293748.jpg', '2026-12-03', 'pin+name'),
+}
