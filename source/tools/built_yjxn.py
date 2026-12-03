@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'barnum-museum-bridgeport':('', '', '1893-02-18', 'opened', 'Wikipedia, Barnum Museum: the building was completed in 1893 and opened on February 18 of that year as the Barnum Institute of Science and History.', 'Wikipedia gives completion only as the year 1893.'),
+ 'broome-county-courthouse':('', '', '', '', 'Wikipedia, Broome County Courthouse: a fire on December 28, 1896 destroyed the old courthouse, leading to construction of the fourth courthouse starting in 1897; originally constructed 1897-1898.', 'The 1898 end is given only as the range 1897-1898 (and a Wikipedia category), not as a stated completion, so no finish is recorded.', '1897'),
+ 'bunn-tillapaugh-feed-mill':('', '', '', '', "Looked: Read Wikipedia and the HMdb marker: only 'completed in 1885' as a category; no start or finish dates.", ''),
+ 'camp-pine-knot-raquette-lake':('', '', '', '', "Looked: Read Wikipedia: 'constructed in 1877'; a year of construction, not a stated start and finish.", ''),
+ 'carnegie-library-center-atlantic-city':('', '', '1904', 'completed', 'Wikipedia, Carnegie Library Center: work on a $50,000 contract began in September 1903 and was completed in 1904.', 'Same source: dedicated January 2, 1905, the first public use.', '1903-09'),
+ 'copake-iron-works':('', '', '', '', 'Looked: Read Wikipedia: no dated start or finish of the furnace in the text.', ''),
+ 'david-conklin-farmhouse':('', '', '', '', "Looked: Read the Huntington Historical Society page: dates only for later room dedications, none for the house's building.", ''),
+ 'fisgard-lighthouse':('', '', '', '', "Looked: Read Parks Canada register page and Wikipedia: only 'completed in 1860' as a category; no dated start or finish in the text read.", ''),
+ 'fisher-covered-railroad-bridge':('', '', '', '', "Looked: Read Wikipedia: only the category 'bridges completed in 1908'; no dated start or finish.", ''),
+ 'fort-miller-reformed-church':('', '', '', '', "Looked: Read Wikipedia: only the category 'completed in 1816'; no dated start or finish.", ''),
+ 'hardin-carnegie-library-mt':('', '', '', '', 'Looked: Read the Montana historic sign: opened its doors in 1919; bare year, no start.', ''),
+ 'heights-rockefeller-building':('', '', '', '', 'Looked: Read the City of Cleveland Heights page: no cornerstone, groundbreaking or opening date given.', ''),
+ 'heyworth-mason-building-peru':('', '', '', '', "Looked: Read Wikipedia: only the category 'completed in 1836'; no dated start or finish.", ''),
+ 'hotel-chester-starkville':('', '', '', '', 'Looked: Read the National Register record page: no start or finish dates beyond the year.', ''),
+ 'howey-mansion-howey-in-the-hills':('', '', '', '', "Looked: Read Wikipedia and the mansion's own page: designed 1925 to 1927; design years, not a stated start and finish of building.", ''),
+ 'la-porte-carnegie-library':('', '', '', '', 'Looked: Read the Indiana historical marker and Wikipedia: grant 1916, library opened in 1920; no start of work, only a bare opening year.', ''),
+ 'north-trinity-church-nash':('', '', '', '', 'Looked: Read the National Register nomination and Wikipedia: church built 1893 and opened for services that year; no month or day for start or finish.', ''),
+ 'roann-paw-paw-township-carnegie-library':('', '', '', '', "Looked: Read Wikipedia: only the category 'completed in 1916'; no dates for start or finish.", ''),
+ 'st-patricks-church-fall-river':('', '', '', '', "Looked: Read Wikipedia: only the category 'completed in 1881'; no dates for start or finish.", ''),
+ 'wellington-carnegie-library-ks':('', '', '1915-12', 'completed', 'Wellington Public Library history page: the building was completed in December 1915 but stood vacant awaiting furniture; it was informally opened to the public July 1, 1916.', "The National Register nomination says construction was completed in 1916; the library's own history says December 1915 and an informal opening on July 1, 1916."),
+ 'weona-park-carousel':('', '', '', '', 'Looked: Read Wikipedia and the borough page: no dated start or finish of a building.', ''),
+ 'wesleyan-chapel-seneca-falls':('', '', '1843-10', 'dedicated', 'HMdb marker, The Wesleyan Chapel: in March 1843 the society resolved to build a house of public worship; in October they dedicated the new brick church.', 'The March 1843 resolution is a decision to build, not a start of work, so no start is recorded.'),
+}
