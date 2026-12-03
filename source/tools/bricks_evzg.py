@@ -1,0 +1,28 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'all-faith-church-charlotte-hall':('yes', 'photograph, July 2009: red brick church walls with brick arches over the windows; https://en.wikipedia.org/wiki/All_Faith_Church', 'red', ''),
+ 'bethlehem-methodist-taylors-island':('yes', 'photograph of the front, July 2018: red brick walls and chimney, white wooden trim and steeple; https://en.wikipedia.org/wiki/Bethlehem_Methodist_Episcopal_Church', 'red', ''),
+ 'carnegie-art-center-north-tonawanda':('no', 'photograph, November 2008: walls of tan-brown brick with stone columns at the door, no red brick; https://en.wikipedia.org/wiki/Carnegie_Library_(North_Tonawanda,_New_York)', 'buff', ''),
+ 'christ-church-duanesburg':('no', 'photograph, June 2009: white weatherboarded church and tower on a stone foundation, no brick seen; https://en.wikipedia.org/wiki/Christ_Episcopal_Church_(Duanesburg,_New_York)', 'none', ''),
+ 'city-post-office-national-postal-museum-dc':('no', 'photograph, 2026: front of pale grey stone with columns along the whole length, no brick seen; https://en.wikipedia.org/wiki/National_Postal_Museum', 'none', ''),
+ 'cobb-building-seattle':('no', 'photograph, 2015: dark brown brick upper floors over a pale stone base, terracotta top; https://en.wikipedia.org/wiki/Cobb_Building_(Seattle)', 'dark', ''),
+ 'davis-town-meeting-house-coram':('no', 'photograph during restoration: wooden building with shingled walls, no brick seen; https://en.wikipedia.org/wiki/Davis_Town_Meeting_House', 'none', ''),
+ 'edwards-franklin-house-surry':('some', 'photograph: white weatherboarded house on a stone foundation with two tall red brick end chimneys; https://en.wikipedia.org/wiki/Edwards–Franklin_House', 'red', ''),
+ 'fairfield-county-courthouse-bridgeport':('yes', "photograph of the former courthouse (the article's second picture): red brick walls, towers and clock tower over a rough stone base; https://en.wikipedia.org/wiki/Fairfield_County_Courthouse_(Bridgeport,_Connecticut)", 'red', ''),
+ 'first-congregational-columbus':('no', 'photograph, 2018: front of grey-brown coursed stone with pale stone trim and rose window, no brick seen; https://en.wikipedia.org/wiki/First_Congregational_Church_(Columbus,_Ohio)', 'none', ''),
+ 'hotel-utica':('yes', 'photograph: red-brown brick walls between pale stone corners, bands and base; https://en.wikipedia.org/wiki/Hotel_Utica', 'red', ''),
+ 'madison-hotel-atlantic-city':('yes', 'photograph: tall hotel of red brick with pale stone bands and trim; https://en.wikipedia.org/wiki/Madison_Hotel_(Atlantic_City)', 'red', ''),
+ 'mission-house-stockbridge':('some', 'photograph: weathered clapboard house with two red brick chimneys; https://en.wikipedia.org/wiki/Mission_House_(Stockbridge,_Massachusetts)', 'red', ''),
+ 'missouri-united-methodist-church-columbia':('no', 'photograph of the front: pale cut stone tower and nave, no brick seen; https://en.wikipedia.org/wiki/Missouri_United_Methodist_Church', 'none', ''),
+ 'navy-hall-niagara':('some', 'photograph: rubble stone walls with one red brick chimney at the end; https://en.wikipedia.org/wiki/Navy_Hall', 'red', ''),
+ 'north-portland-carnegie-library':('yes', 'photograph, 2012: red brick walls with pale stone trim round windows and door; https://en.wikipedia.org/wiki/North_Portland_Library', 'red', ''),
+ 'odessa-ice-cream-company-odessa-mo':('yes', 'photograph, July 2013: two-storey red brick building, ground floor partly faced with stone; https://en.wikipedia.org/wiki/Odessa_Ice_Cream_Company_Building', 'red', ''),
+ 'sachau-saloon-stjo-mo':('yes', 'photograph of the front: two-storey red brick front and red brick side wall, painted cast trim; https://en.wikipedia.org/wiki/Christian_Sachau_Saloon', 'red', ''),
+ 'sacred-heart-church-portland-me':('yes', 'photograph: red brick front and two towers with pale stone portico and trim; https://en.wikipedia.org/wiki/Sacred_Heart_Church_(Portland,_Maine)', 'red', ''),
+ 'st-pauls-lutheran-church-liberty':('yes', "photograph: church and square tower of red-brown brick with pale cast stone trim; https://en.wikipedia.org/wiki/St._Paul's_Evangelical_Lutheran_Church_(Liberty,_New_York)", 'red', ''),
+ 'staten-island-range-light':('no', 'photograph, 2018: octagonal tower of buff (pale yellow) brick on a stone base; https://en.wikipedia.org/wiki/Staten_Island_Light', 'buff', ''),
+ 'times-square-building-seattle':('no', 'photograph, 2021: walls faced in white glazed terracotta blocks, no red brick seen; https://en.wikipedia.org/wiki/Times_Square_Building', 'none', ''),
+ 'washington-hall-notre-dame':('no', 'photograph: walls and tower of cream-yellow brick with stone trim, no red brick; https://en.wikipedia.org/wiki/Washington_Hall_(University_of_Notre_Dame)', 'buff', ''),
+ 'whitehall-flagler-museum':('no', 'photograph of the front: white smooth walls and columns under red tile roofs, no brick seen; https://en.wikipedia.org/wiki/Whitehall_(Henry_M._Flagler_House)', 'none', ''),
+}
