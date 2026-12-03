@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'arizona-bank-and-trust-safford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/AZ_Bank_and_Trust.jpg/960px-AZ_Bank_and_Trust.jpg', 900, 1350, 'Leslie Murillo', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:AZ_Bank_and_Trust.jpg', '2026-12-03', 'pin+name'),
+ 'bonita-store':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Bonita_Store.JPG/960px-Bonita_Store.JPG', 900, 599, 'Panchitaville', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bonita_Store.JPG', '2026-12-03', 'pin+name'),
+ 'coolidge-dam':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Coolidge_Dam_Front.jpg/960px-Coolidge_Dam_Front.jpg', 900, 626, 'Alan Stark', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Coolidge_Dam_Front.jpg', '2026-12-03', 'far'),
+ 'oddfellows-home-safford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Safford-Building-Oddfellows_Home-1921.jpg/960px-Safford-Building-Oddfellows_Home-1921.jpg', 900, 675, 'Marine 69-71', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Safford-Building-Oddfellows_Home-1921.jpg', '2026-12-03', 'name'),
+ 'salt-river-canyon-bridge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2016_Arizona_Salt_River_bridge_Rte_60.jpg/960px-2016_Arizona_Salt_River_bridge_Rte_60.jpg', 900, 675, 'Nicholas Hartmann', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:2016_Arizona_Salt_River_bridge_Rte_60.jpg', '2026-12-03', 'loose'),
+ 'southern-pacific-depot-safford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Safford%2C_Arizona_Southern_Pacific_depot_from_E_1.JPG/960px-Safford%2C_Arizona_Southern_Pacific_depot_from_E_1.JPG', 900, 613, 'Ammodramus', 'CC0', 'https://commons.wikimedia.org/wiki/File:Safford,_Arizona_Southern_Pacific_depot_from_E_1.JPG', '2026-12-03', 'category'),
+}
