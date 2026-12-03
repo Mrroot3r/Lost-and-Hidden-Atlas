@@ -1,0 +1,16 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'brookings-chicago-northwestern-depot':('', '2026-12-03', "a seed company building and other railways' depots", 3),
+ 'butte-county-courthouse-belle-fourche':('', '2026-12-03', 'only a house in town and a Montana courthouse', 3),
+ 'coughlin-campanile-brookings':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/South_Dakota_State_University_February_2015_2_%28Coughlin_Campanile%29.jpg/960px-South_Dakota_State_University_February_2015_2_%28Coughlin_Campanile%29.jpg', 900, 1350, 'Michael Barera', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:South_Dakota_State_University_February_2015_2_(Coughlin_Campanile).jpg', '2026-12-03', 'pin+name'),
+ 'deuel-county-courthouse-clear-lake':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/DEUEL_COUNTY_COURTHOUSE%2C_CLEAR_LAKE%2C_SD.jpg/960px-DEUEL_COUNTY_COURTHOUSE%2C_CLEAR_LAKE%2C_SD.jpg', 900, 580, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:DEUEL_COUNTY_COURTHOUSE,_CLEAR_LAKE,_SD.jpg', '2026-12-03', 'name'),
+ 'faulk-county-courthouse-faulkton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/FAULK_COUNTY_COURTHOUSE%2C_FAULK%2C_SD.jpg/960px-FAULK_COUNTY_COURTHOUSE%2C_FAULK%2C_SD.jpg', 900, 597, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:FAULK_COUNTY_COURTHOUSE,_FAULK,_SD.jpg', '2026-12-03', 'name'),
+ 'holy-fellowship-church-greenwood':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'micheel-gothic-barn-white':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'odd-fellows-building-gary':('', '2026-12-03', "other towns' Odd Fellows halls", 3),
+ 'pickler-mansion-faulkton':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'potter-county-courthouse-gettysburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/POTTER_COUNTY_COURTHOUSE%2C_GETTYSBURG%2C_SD.jpg/960px-POTTER_COUNTY_COURTHOUSE%2C_GETTYSBURG%2C_SD.jpg', 900, 597, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:POTTER_COUNTY_COURTHOUSE,_GETTYSBURG,_SD.jpg', '2026-12-03', 'name'),
+ 'st-anthony-of-padua-hoven':('https://upload.wikimedia.org/wikipedia/commons/2/26/St._Anthony%E2%80%99s_%28Hoven%29.jpg', 900, 597, 'AmericanAssociationKnowItAll', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St._Anthony%E2%80%99s_(Hoven).jpg', '2026-12-03', 'pin'),
+ 'wide-awake-grocery-belle-fourche':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/WIDE_AWAKE_GROCERY_BUILDING%2C_BELLE_FOURCHE%2C_BUTTE_COUNTY.jpg/960px-WIDE_AWAKE_GROCERY_BUILDING%2C_BELLE_FOURCHE%2C_BUTTE_COUNTY.jpg', 900, 1026, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:WIDE_AWAKE_GROCERY_BUILDING,_BELLE_FOURCHE,_BUTTE_COUNTY.jpg', '2026-12-03', 'name'),
+}
