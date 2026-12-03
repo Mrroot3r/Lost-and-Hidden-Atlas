@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'christ-church-duanesburg':('', '', '', '', 'Looked: Wikipedia and HMdb: built 1793, land conveyed Sept 22, 1793, tower erected 1811; no construction start or finish dates.', ''),
+ 'cow-marsh-old-school-baptist-church':('', '', '', '', 'Looked: Wikipedia: built in 1872; no more detail.', ''),
+ 'falls-of-schuylkill-library-carnegie':('1912-04', '1912', '1913-11-18', 'opened', 'HABS report PA-6764 (East Falls Historical Society copy): ground was broken in April 1912; a 1912 cornerstone is in the entry vestibule (no day given); the library officially opened 18 November 1913.', ''),
+ 'friends-meeting-house-decatur-place-dc':('', '', '1931-01-04', 'opened', 'Wikipedia, Meeting House of the Friends Meeting of Washington: the first meeting for worship was held January 4, 1931; the cornerstone laying is mentioned but with no date.', ''),
+ 'heileman-old-brewery-la-crosse':('', '', '', '', 'Looked: Wisconsin Historical Society: stone brewery established 1857, operated 1859-1897; no building start or finish dates.', ''),
+ 'hotel-hadley-siler-city':('', '', '1908', 'opened', 'Wikipedia, Hotel Hadley: construction began in 1907 and the hotel officially opened in 1908 (years only).', '', '1907'),
+ 'indian-head-lighthouse':('', '', '', '', 'Looked: Canadian Register page gave no readable construction dates.', ''),
+ 'joshua-twing-gristmill':('', '', '', '', 'Looked: Wikipedia: built in 1844; no start or finish date.', ''),
+ 'larson-mill-old-mill-state-park':('', '', '', '', 'Looked: NRHP form and Wikipedia: built 1889 per write-up; sources give only restoration dedication 1958; no construction dates.', ''),
+ 'marcus-whitman-hotel-walla-walla':('', '', '', '', 'Looked: Wikipedia: planned 1927, constructed shortly after in 1928; no dates.', ''),
+ 'ny-executive-mansion-albany':('', '', '', '', 'Looked: Wikipedia: constructed in 1856; no start or finish date.', ''),
+ 'nypl-hunts-point-library':('', '', '1929-07-01', 'opened', 'Landmarks Preservation Commission report 2323: construction of the library began in 1928; the branch opened on July 1, 1929.', '', '1928'),
+ 'old-school-baptist-meeting-house-warwick':('', '', '', '', 'Looked: Wikipedia and Warwick Historical Society: erected 1810; no start or finish date.', ''),
+ 'old-ship-church':('', '', '1682', 'opened', "Wikipedia, Old Ship Church: the frame was raised in 1681 and accommodated its first worship service the following year (1682); not taken as a start because 'raised' is not stated as work beginning.", ''),
+ 'overland-park-state-bank-building-ks':('', '', '', '', "Looked: Clio: bank opened March 1, 1910 in the depot; the building's own dates not given.", ''),
+ 'peoples-free-library-lowrys':('', '', '', '', 'Looked: Wikipedia: built 1903-04; NPS record page gave no text; no start or finish date.', ''),
+ 'port-townsend-city-hall':('', '', '', '', 'Looked: NRHP nomination 71000868 says built in 1891; no start or finish date.', ''),
+ 'sam-houston-schoolhouse-maryville':('', '', '', '', 'Looked: Wikipedia: built in 1794; no start or finish date.', ''),
+ 'seamens-bethel-new-bedford':('', '', '1832-05-02', 'completed', "Wikipedia, Seamen's Bethel: built by the New Bedford Port Society, it was completed on May 2, 1832.", ''),
+ 'souris-historic-lighthouse':('', '', '', '', 'Looked: Tourism PEI: built in 1880; no more dates.', ''),
+ 'st-peters-church-harpers-ferry':('', '', '1833', 'dedicated', "Wikipedia, St. Peter's Roman Catholic Church (Harpers Ferry): the 1831 church was dedicated in 1833; no start date given.", ''),
+ 'state-street-church-portland-me':('', '', '', '', 'Looked: Wikipedia: church completed 1851; no more dates.', ''),
+ 'swanberg-dredge-nome':('', '', '', '', 'Looked: Wikipedia: built in San Francisco, placed in operation 1946; no construction dates.', ''),
+}
