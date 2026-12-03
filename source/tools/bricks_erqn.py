@@ -1,0 +1,27 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+BRICK={
+ 'boone-county-courthouse-columbia-mo':('no', 'pale limestone courthouse with columned portico and a green dome on a brown drum, pale stone addition behind; https://en.wikipedia.org/wiki/Boone_County_Courthouse_(Missouri)', 'none', ''),
+ 'buffalo-savings-bank-dome':('no', 'bank faced all over in pale grey granite under a gilded dome; https://en.wikipedia.org/wiki/Buffalo_Savings_Bank', 'none', ''),
+ 'crescent-hotel-eureka-springs':('some', 'hotel walls of grey-buff limestone; tall red brick chimneys rise through the roof; https://en.wikipedia.org/wiki/Crescent_Hotel_(Eureka_Springs,_Arkansas)', 'red', ''),
+ 'cumberland-presbyterian-church-peoria':('no', 'temple-fronted brick building painted white all over, now a bank; https://en.wikipedia.org/wiki/Cumberland_Presbyterian_Church_(Peoria,_Illinois)', 'painted', ''),
+ 'grafton-lime-kilns':('some', 'three stone kiln towers; red brick lines the arched draw openings at the base; https://en.wikipedia.org/wiki/Milwaukee_Falls_Lime_Company', 'red', ''),
+ 'hope-lutheran-westcliffe':('some', 'church and tower of pale rock-faced block with a green roof; one red brick chimney on the roof; https://en.wikipedia.org/wiki/Hope_Lutheran_Church_(Westcliffe,_Colorado)', 'red', ''),
+ 'hotel-clovis-nm':('no', 'nine-storey tower of tan (buff) brick above a pale stone base, red fire escape; https://en.wikipedia.org/wiki/Hotel_Clovis', 'buff', ''),
+ 'hotel-julien-dubuque':('yes', 'tall hotel of dark red brick above pale stone lower floors, JULIEN INN sign on the roof; https://en.wikipedia.org/wiki/Hotel_Julien_Dubuque', 'red', ''),
+ 'hunt-house-waterloo':('yes', 'two-storey house of red brick with a white columned portico and a red brick chimney; https://en.wikipedia.org/wiki/Hunt_House_(Waterloo,_New_York)', 'red', ''),
+ 'hunters-home-park-hill':('some', 'two-storey white frame house with green shutters; its two chimneys are red-brown brick; https://en.wikipedia.org/wiki/Murrell_Home', 'red', ''),
+ 'kessler-apartments-kansas-city-mo':('yes', 'two-storey apartment house of red brick with brick porch piers and a corbelled brick parapet, on a rough stone base; https://en.wikipedia.org/wiki/Kessler_Apartments', 'red', ''),
+ 'lakeside-inn-mount-dora':('some', 'two-storey frame hotel painted yellow with long white porches; a red brick chimney rises from the roof; https://en.wikipedia.org/wiki/Lakeside_Inn_(Mount_Dora,_Florida)', 'red', ''),
+ 'lincoln-hall-portland-or':('yes', 'four-storey school of red brick over a white ground floor with white trim and cornice, glass addition at one end; https://en.wikipedia.org/wiki/Lincoln_Hall_(Portland,_Oregon)', 'red', ''),
+ 'lucas-county-courthouse-toledo':('no', 'three-storey courthouse faced all over in pale sandstone, columned centre with a pediment; https://en.wikipedia.org/wiki/Lucas_County_Courthouse_and_Jail', 'none', ''),
+ 'matewan-historic-district':('yes', 'row of two- and three-storey red brick commercial blocks along the main street, one buff-brick block among them; https://en.wikipedia.org/wiki/Matewan_Historic_District', 'red', ''),
+ 'old-post-office-athens':('no', 'one-storey post office of buff (tan) brick with a stone columned front and red tile roof; https://en.wikipedia.org/wiki/Old_Athens,_Alabama_Main_Post_Office', 'buff', ''),
+ 'otsego-hotel-jackson-mi':('yes', 'five-storey corner block of orange-red brick with brick quoins and patterned panels under the cornice; https://en.wikipedia.org/wiki/Otsego_Apartments', 'red', ''),
+ 'phoenix-carnegie-library-az':('yes', 'one-storey library of red brick with brick columns at the entrance and a red metal roof; https://en.wikipedia.org/wiki/Phoenix_Carnegie_Library_and_Library_Park', 'red', ''),
+ 'st-pauls-rock-creek-dc':('yes', "church and square tower of red brick with a white cupola; https://en.wikipedia.org/wiki/St._Paul's_Episcopal_Church,_Rock_Creek_Parish", 'red', ''),
+ 'steamboat-house-new-iberia':('some', 'house painted white with round galleries; a stretch of bare red brick shows at the ground storey on the right and the front steps are red brick; https://en.wikipedia.org/wiki/Steamboat_House_(New_Iberia,_Louisiana)', 'mixed', ''),
+ 'texarkana-union-station':('no', 'station building and tower of buff (tan) brick over a painted base, seen from the platform; https://en.wikipedia.org/wiki/Texarkana_Union_Station', 'buff', ''),
+ 'trinity-chapel-morley':('no', 'stone church of grey ashlar with red stone (not brick) trim at the gables, doors and windows; https://en.wikipedia.org/wiki/Trinity_Episcopal_Chapel_(Morley,_New_York)', 'none', ''),
+ 'tumacacori-mission':('some', 'plastered adobe church front; the unfinished bell tower above it shows bare red brick with arched openings; https://en.wikipedia.org/wiki/Mission_San_José_de_Tumacácori', 'red', ''),
+}
