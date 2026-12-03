@@ -1601,7 +1601,6 @@ Places someone read about while researching but did not add, with what is missin
 | Black River tailrace "Mill Street Canyon" and Beebee Island | Watertown, NY | City's Black River Whitewater and Trail Feasibility Study describes the old mill tailrace and an abandoned millrace by Mill Street Falls | A source on what old fabric is left, and a public viewpoint |
 | Grassy Island Fort | Canso, NS (45.3374, -61.0) | National historic site (Register id 11666) | the Register page and Parks Canada page would not open; no source read |
 | Sainte-Marie Church | Church Point, NS (44.334, -66.1) | Register id 5390, Digby County | the Register page reset the connection twice; not read |
-| Heritage Goldenville Society (former church) | Goldenville, NS | Register id 15156; gold-mining district | only the first part of the page was read; mine ruins not looked into |
 | Pictou Iron Foundry, Pictou Academy, Pictou station | Pictou, NS | Register ids 14796, 14445, 7470 | not read |
 | Springhill Coal Mining NHS, Joggins | Cumberland County | Register ids 17988, 14787 | not read |
 | Torbrook iron mines | Torbrook, NS (44.914, -64.978, community) | Wikipedia and notyourgrandfathersmining.ca: mined from the mid-1800s, Canada Iron Company's No. 2 mine employed 120 in 1910, closed about 1913 | Any source on what is left on the ground and who owns it |
@@ -1611,8 +1610,6 @@ Places someone read about while researching but did not add, with what is missin
 | CFB Cornwallis buildings | Cornwallis, NS (Register ids 11236, 11252) | Federal heritage buildings on the old naval training base | Statements not read; access |
 | The Ovens gold-rush remains | Ovens Natural Park, 326 Ovens Park Rd, Riverport, NS | The park's own page: 1861 gold rush, a town of over a thousand miners; the Cunards dredged the beach; "remnants of the gold mining efforts" in many parts of the park; a small Gold Rush Museum | Where the remnants are, a pin (nom.py and geo.py found no point), the park's hours and fees (its rates page is gone) |
 | East Ironbound lighthouse | East Ironbound Island, Mahone Bay (Register id 13073; 44.4395, -64.0832) | 1870 combined light and dwelling, still a working light (Register) | Who owns the island and whether anyone may land; boat access |
-| St. Matthew's Lutheran Church | Rose Bay, NS (Register id 5684; 44.2984, -64.3062) | 1897 Gothic Revival church by H. F. Busch, built by Boehner Bros. (Register) | Not written up for time; pin not checked |
-| St. Stephen's Anglican Church | Chester, NS (Register id 11326; 44.5415, -64.2423) | Register page read, not written up | Write-up and pin |
 | Bayview Cemetery (Mush-a-Mush burying ground) | Mahone Bay (Register id 12008; 44.4534, -64.3812) | The Three Churches statements name it as the old burying ground, site of the first Anglican and Presbyterian churches | Its own Register statement not read |
 | Lunenburg Town Hall and Old New Town School | Lunenburg (Register ids 1611 and 2688) | Town Hall 1891–1893 by H. F. Busch (per the St. Matthew's statement) | Their own statements not read |
 | Salem Diner | Salem, MA (Register coordinate 42.50111, -70.89639) | Wikipedia: 1941 Sterling Streamliner, car #4106, one of two left in Massachusetts; closed May 31, 2019, with plans in October 2019 to move it and add a roof deck | Whether it still stands where it was, and in what use |

@@ -14,7 +14,6 @@ Eighteen places across ten counties outside Annapolis and Lunenburg (Digby, Shel
 | Pictou Railway Station (Intercolonial) | Front Street, Pictou (Register id 7470) | 1904 brick Class One station, national historic site, ground floor a museum (Register) | The Register/Wikipedia point (45.6833, -62.7167) is inland in houses; the building was not found on the aerial |
 | Grassy Island Fort | Canso Islands (Register id 11666) | 1720s–1735 British fort earthworks, national historic site | Boat access and a pin on the footprint |
 | Inverness Railway Station / Miners Museum | Inverness (Register id 11859) | 1901 wooden station, now the Miners Museum | Not written up |
-| Christ Church, Windsor | Windsor (Register id 12032) | 1882–1884 Gothic Revival by Stephen Earle | Not written up |
 | Ottawa House | Partridge Island, Parrsboro (Register id 13852) | Georgian house begun about 1774, museum | Not written up |
 
 ## Tips

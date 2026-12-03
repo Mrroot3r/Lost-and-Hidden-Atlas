@@ -15,12 +15,7 @@ Not checked: hours and seasons for every museum and church (the Nova Scotia Muse
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Georges Island National Historic Site (Fort Charlotte) | Halifax harbour (44.6413, -63.5593) | Register no. 7619; several former military buildings listed on the island | A source on visiting (ferry, season); not read |
-| Goldenville Heritage Society | Goldenville, Guysborough County (45.1243, -62.009) | Register no. 15156; former gold-mining village | Register page would not open (connection reset); what the building is |
-| Springhill Coal Mining NHS and Lamp Cabin | Springhill (45.5691, -62.6574 on the list; the list gives two different coordinates) | Register nos. 17988 and 9809 | Which coordinate is right; what stands |
-| Chapman House NHS | Fort Lawrence, Amherst area (45.8747, -64.246) | Register no. 7568 | Register statement not read |
-| Haus Treuburg; Jubilee United Church; Mabou Lighthouse | Port Hood and Port Hood Island, Mabou (Inverness County) | Register nos. 15307, 15166, 4221 | Statements not read |
-| Old Yarmouth Academy; Churchill Mansion | Yarmouth; Darlings Lake (Yarmouth County) | Register nos. 6527, 5213 | Statements not read |
+| Jubilee United Church | Port Hood Island (Inverness County) | Register no. 15166 | Statement read December 2026 (1904 Gothic Revival church, island reached by water); not written up |
 
 ## Tips
 - The map-wide id check that `all.sh` makes caught two of my ids that were already published under other batches (Prescott House, Smith's Cove Temperance Hall) and `dupes.py` caught two more (Fort Toulouse, St. Ninian's). My first list of what was on the map came from a regular expression over the data files and missed places written with double-quoted names. Check candidates against `build/sites.json` by distance before researching them.
