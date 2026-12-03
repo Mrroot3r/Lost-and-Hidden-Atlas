@@ -32,7 +32,7 @@ jobs:
           ATLAS_PHOTOS: '1'          # look up the Wikipedia picture of places written since the last build (source/tools/ci_build.sh)
         run: |
           set -o pipefail
-          pip install --quiet requests Pillow numpy rasterio
+          bash source/tools/retry.sh pip install --quiet requests Pillow numpy rasterio
           bash source/tools/ci_build.sh | tee "$RUNNER_TEMP/build.log"
           if tail -1 "$RUNNER_TEMP/build.log" | grep -q "new version"; then echo "changed=yes" >> "$GITHUB_OUTPUT"; else echo "changed=no" >> "$GITHUB_OUTPUT"; fi
       - name: Check what was built
@@ -44,7 +44,7 @@ jobs:
         if: steps.build.outputs.changed == 'yes'
         run: |
           # the test's own packages go outside the checkout, so they cannot end up in the commit below
-          (cd "$RUNNER_TEMP" && npm install --no-save playwright && npx playwright install --with-deps chromium)
+          (cd "$RUNNER_TEMP" && bash "$GITHUB_WORKSPACE/source/tools/retry.sh" npm install --no-save playwright && bash "$GITHUB_WORKSPACE/source/tools/retry.sh" npx playwright install --with-deps chromium)
           python3 -m http.server 8766 &
           sleep 2
           NODE_PATH="$RUNNER_TEMP/node_modules" node source/tools/smoke.js http://localhost:8766/

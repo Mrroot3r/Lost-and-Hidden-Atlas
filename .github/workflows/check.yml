@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Build the site from this pull request's sources
         run: |
-          pip install --quiet requests Pillow numpy rasterio
+          bash source/tools/retry.sh pip install --quiet requests Pillow numpy rasterio
           bash source/tools/ci_build.sh
       - name: Place lists are valid and the built site matches the sources
         run: python3 source/tools/check.py .
@@ -36,14 +36,15 @@ jobs:
         run: python3 source/tools/lidar_test.py
       - name: The stone-wall finder still tells a wall from a bank
         run: |
-          pip install --quiet scipy scikit-image
+          bash source/tools/retry.sh pip install --quiet scipy scikit-image
           python3 source/tools/walls_test.py
       - name: App script parses
         run: node -e "new Function(require('fs').readFileSync('source/src/app.js','utf8'))"
       - name: The site opens at phone size
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          # a download that times out is tried again (source/tools/retry.sh): one such timeout failed a finished pull request
+          bash source/tools/retry.sh npm install --no-save playwright
+          bash source/tools/retry.sh npx playwright install --with-deps chromium
           python3 -m http.server 8766 &
           sleep 2
           node source/tools/smoke.js http://localhost:8766/
