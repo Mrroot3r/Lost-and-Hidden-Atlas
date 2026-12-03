@@ -1,0 +1,18 @@
+# Architects run, December 3, 2026 (archs_yrry)
+
+Scheduled architects job (job 11). `archs.py next 30` handed out 30 places, and all 30 were looked at. One write-up (Paine House) spoke of a builder, but he was the owner; every row comes from the places' own sources, read with page.py and form.py (Wikipedia, Park Service records and nominations, Wisconsin Historical Society, Pikes Peak Library District, library and park pages).
+
+- Got a name: 11.
+  - An architect or firm (8): ormsby-laughlin-mill (Medard Breault), edward-lucky-scarritt-house-kc (Frederick E. Hill; builder Martin C. Tomlinson), manitou-springs-carnegie-library-co (Thomas MacLaren), worcester-courthouse (Ammi B. Young; Stephen C. Earle; Andrews, Jaques and Rantoul), gilroy-carnegie-library-ca (William H. Weeks), ephraim-carnegie-library-ut (Watkins, Birch and Wright; builders Hans Peterson, A.C. Nielson, Thors Monsen), green-bay-carnegie-library (Henry A. Foeller; Foeller, Schober and Stephenson), wareham-opera-house-manhattan (Carl Boller).
+  - A builder only (3): anshei-glen-wild-synagogue (Jim Couch and Sons), mather-lodge-petit-jean (Civilian Conservation Corps), split-rock-park-wpa-garretson (Works Progress Administration; Vernard Anderson, foreman).
+- Recorded as looked, nobody named: 18 (paine-house-coventry, glenco-mills-methodist-chapel, carnifex-ferry-battlefield, shinnecock-canal-lock-hampton-bays, st-louis-divoll-carnegie-library-mo, ross-house-museum-winnipeg, geneva-carnegie-library-oh, brewer-school-cleburne, francis-hall-quincy-university, st-marys-assumption-church-new-orleans, ligon-apartments-excelsior-springs-mo, first-white-house-confederacy-montgomery, northfield-knife-company, cecils-mill-great-mills, insley-house-leavenworth-ks, st-joseph-washington-park-carnegie-library-mo, mangohick-church, almeron-durkee-house-union-springs).
+- Recorded as later: 1. ridout-street-complex-london: the Canadian Register page (historicplaces.ca, id 12873) reset the connection from the shell.
+
+Places where I hesitated:
+- wareham-opera-house-manhattan: the scanned text of the Downtown Manhattan district nomination reads "Carl Boiler", plainly a scanning slip for the theatre architect Boller (the Boller Brothers are already on the Atlas). Recorded as "Carl Boller"; worth a look by a person if anyone doubts it.
+- green-bay-carnegie-library: the Wisconsin record spells the addition's designer both "Marvin F." and "Marvin S." Stephenson, so the firm (Foeller, Schober & Stephenson) is recorded rather than him. Other archs files spell Foeller three ways ("Henry Foeller", "Henry A. Foeller", "H. A. Foeller"); a `SAME` line in archrule.py would join them.
+- worcester-courthouse: the 1954 addition (Briggs and Buckley) and the 2007 new courthouse (Shepley Bulfinch, Gilbane) are left out; the three names are the 1845 building and its 1878 and 1899 enlargements.
+- st-louis-divoll-carnegie-library-mo: City Talk names Lester Haekel of William B. Ittner, Inc., but for the 1967 branch on North Grand, not this Carnegie building, so recorded as looked.
+- geneva-carnegie-library-oh: the place's "Geneva business history" source is about Geneva, Nebraska (R. W. Grant of Beatrice), not Geneva, Ohio. That source should be taken off the place by whoever next edits it.
+- paine-house-coventry, cecils-mill-great-mills: the people named as builders (Francis Brayton or Samuel Bennett; the Cecil family) were owners building for themselves, so both are recorded as looked.
+- glenco-mills-methodist-chapel: the nomination guesses a local carpenter-builder took an interest but says the designers remain anonymous; no name recorded.
