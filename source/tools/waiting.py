@@ -36,13 +36,6 @@ def verdict(q, job):
                    'build or open a pull request: write this one line as your whole report and end the session.' % (n, WHAT[job], job, FLOOR[job]))
 
 
-def _rows(pattern, name):
-    d = {}
-    for f in sorted(glob.glob(pattern)):
-        s = open(f, encoding='utf-8').read(); d.update(ast.literal_eval(s[s.index(name + '=') + len(name) + 1:]))
-    return d
-
-
 def counts(W, repo=None):
     """{job: how many wait}, worked out in the workspace W from its build/sites.json. A job that cannot be counted is left out."""
     here = os.getcwd(); os.chdir(W); n = {}
@@ -54,10 +47,10 @@ def counts(W, repo=None):
             except Exception as ex: sys.stderr.write('waiting.py: the %s job could not be counted (%s)\n' % (job, str(ex)[:120]))
         tryit('brick', lambda: sum(1 for s in S if s['st'] in ('standing', 'ruins', 'traces') and 'bk' not in s and not lm(s)))      # brick.py waiting()
         def dates():
-            import builtrule as R; d = _rows('tools/built_*.py', 'BUILT'); return sum(1 for s in S if R.wants(s) and s['id'] not in d)
+            import builtrule as R, lookrule as L; return len(R.waiting(S, L.read('tools/built_*.py', 'BUILT')))      # a place whose page failed once waits again
         tryit('dates', dates)
         def archs():
-            import archrule as A; d = _rows('tools/archs_*.py', 'ARCH'); return sum(1 for s in S if A.wants(s) and s['id'] not in d)
+            import archrule as A, lookrule as L; return len(A.waiting(S, L.read('tools/archs_*.py', 'ARCH')))
         tryit('architects', archs)
         def hours():      # hours.py is a script with no importable part: its own table is read (the last line, "all")
             o = subprocess.run([sys.executable, 'tools/hours.py'], capture_output=True, text=True, timeout=120).stdout

@@ -84,15 +84,33 @@ ok('the job asks about buildings that stand or are ruins, not thin landmark pins
    and not R.wants(dict(id='c',st='standing',cat='town')) and not R.wants(dict(id='d',st='traces',cat='lidar')) and not R.wants(dict(id='e',st='gone',cat='civic')) and not R.wants(dict(id='f',st='standing',cat='civic',bd={'t':'x'})))
 ok('built over one to three calendar years, with a source to read, comes first',R.rank(dict(years='1903–1904',links=[['w','u']]))==0 and R.rank(dict(years='1904',links=[['w','u']]))==0
    and R.rank(dict(years='1888–1897',links=[['w','u']]))==1 and R.rank(dict(years='1904',links=[]))==2,[R.rank(dict(years='1903–1904',links=[['w','u']])),R.rank(dict(years='1888–1897',links=[['w','u']])),R.rank(dict(years='1904',links=[]))])
+# ---- a page that would not open is not "looked, nothing found" (the owner, December 3, 2026: "I don't want to skip over places for no reason")
+import lookrule as L
+ok('a look that read its sources is not a failed page',not L.failed('Wikipedia and the county history give only the year 1894'))
+ok('an error code, a page that would not open, a reset, a timeout and a rate limit are failed pages',all(L.failed(t) for t in ('The library page answered 403; nothing else was read','the state museum page would not open','Wikipedia would not load from here','the connection was reset','the request timed out',"the county page couldn't be reached",'Wikipedia did not answer (rate-limited)','the page refused the reader','HTTP 429 from the archive','SAH Archipedia could not be opened')))
+ok('a block of shops, a blockhouse, a year and a street number are not failed pages',not any(L.failed(t) for t in ('HMdb says the block dates to 1894','the first cabins and blockhouses','built in 1403 by the abbey','at 4031 Main Street, opened 1904','5021 places in the county list')))
+LK=row(k='',how='Looked: the county history gives only the year 1894'); LF=row(k='',how='Looked: the library page refused the reader (403); nothing else was read'); LT=row(k='',how='Later: the parish page would not open, twice')
+ok('a row that says its page failed is to be tried again, whichever word it begins with',R.later(LF) and R.later(LT) and not R.later(LK) and not R.later(row(c='1892-06')))
+ok('a "Later:" row is a valid row with no date',R.row_problem(LT) is None and bool(R.row_problem(row(k='',how='Later: x'))) and R.site(LT,ALB,'Albany Ap') is None)
+DT=row(c='1892-06-14',f='1893-02')
+_m=lambda fr:R.merge(fr)
+ok('a row with dates wins over a look, whichever file comes first',_m([('tools/built_aaaa.py',{'x':DT}),('tools/built_zzzz.py',{'x':LT})])[0]['x']==DT and _m([('tools/built_aaaa.py',{'x':LT}),('tools/built_zzzz.py',{'x':DT})])[0]['x']==DT and _m([('tools/built_aaaa.py',{'x':LK}),('tools/built_zzzz.py',{'x':DT})])[0]['x']==DT and _m([('tools/built_aaaa.py',{'x':DT}),('tools/built_zzzz.py',{'x':LK})])[0]['x']==DT)
+ok('a look that read its sources wins over a failed page',_m([('tools/built_aaaa.py',{'x':LK}),('tools/built_zzzz.py',{'x':LT})])[0]['x']==LK and _m([('tools/built_aaaa.py',{'x':LF}),('tools/built_zzzz.py',{'x':LK})])[0]['x']==LK)
+ok('the tries are counted across files',_m([('tools/built_aaaa.py',{'x':LF,'y':LK}),('tools/built_zzzz.py',{'x':LT})])[1]=={'x':2})
+_S=[dict(id=i,st='standing',cat='civic') for i in 'pqrst']
+_W=[s['id'] for s in R.waiting(_S,[('tools/built_aaaa.py',{'q':LK,'r':LF,'s':LF,'t':DT}),('tools/built_zzzz.py',{'s':LT})])]
+ok('handed out: a place nobody looked at, and one whose page failed once; not one that was read, one that failed twice, or one with dates',sorted(_W)==['p','r'],_W)
 # ---- the tool's two commands for the hourly job, in a scratch copy
 import tempfile,shutil,subprocess,json,re as _re
 _d=tempfile.mkdtemp(); _T=os.path.join(_d,'tools'); os.makedirs(_T); os.makedirs(os.path.join(_d,'build')); os.makedirs(os.path.join(_d,'src'))
-for _f in('built.py','builtrule.py','normals.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
+for _f in('built.py','builtrule.py','normals.py','lookrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
 json.dump([],open(os.path.join(_d,'src','normals.json'),'w'))
 json.dump([dict(id='a-library',name='A Library',town='X',st='standing',cat='civic',years='1903–1904',lat=42,lon=-73,links=[['Wikipedia: A Library','https://example.org/a']],story='The cornerstone was laid in 1903.'),
            dict(id='b-mill',name='B Mill',town='X',st='ruins',cat='industry',years='1850–1890',lat=42,lon=-73,links=[['A page','https://example.org/b']]),
            dict(id='c-town',name='C Town',town='X',st='gone',cat='town',years='1800',lat=42,lon=-73,links=[]),
-           dict(id='d-hall',name='D Hall',town='X',st='standing',cat='civic',years='1910',lat=42,lon=-73,links=[['p','https://example.org/d']],bd={'t':'Cornerstone 1910'})],open(os.path.join(_d,'build','sites.json'),'w'))
+           dict(id='d-hall',name='D Hall',town='X',st='standing',cat='civic',years='1910',lat=42,lon=-73,links=[['p','https://example.org/d']],bd={'t':'Cornerstone 1910'}),
+           dict(id='e-church',name='E Church',town='X',st='standing',cat='worship',years='1850–1890',lat=42,lon=-73,links=[['The parish','https://example.org/e']]),
+           dict(id='f-store',name='F Store',town='X',st='standing',cat='landmark',years='1850–1890',lat=42,lon=-73,links=[['p','https://example.org/f']])],open(os.path.join(_d,'build','sites.json'),'w'))
 def _run(*a): return subprocess.run([sys.executable,os.path.join(_T,'built.py')]+list(a),capture_output=True,text=True,cwd=_d)
 _r=_run('next','5'); _o=_r.stdout
 ok('next lists the places that wait, short builds first, with their sources, and leaves out towns and places that have dates',_r.returncode==0 and _o.find('a-library')>=0 and _o.find('b-mill')>_o.find('a-library') and 'c-town' not in _o and 'd-hall' not in _o and 'https://example.org/a' in _o,(_o+_r.stderr)[-300:])
@@ -105,6 +123,21 @@ _r=_run('none','b-mill','Looked: looked: the page gives 1850 for the first mill 
 ok('a session that types "Looked:" itself does not get it twice',_r.returncode==0 and "'Looked: the page gives 1850" in _txt and 'Looked: Looked' not in _txt and 'Looked: looked' not in _txt,_txt[-260:])
 _r=_run('next','5'); ok('a place somebody looked at, or that has dates now, is not handed out again',_r.returncode==0 and 'b-mill' not in _r.stdout and 'a-library' not in _r.stdout,_r.stdout[-200:])
 _r=_run('none','no-such-place','nothing found anywhere at all'); ok('none refuses an id that is not a place',_r.returncode!=0)
+_r=_run('none','e-church','The parish page answered 403 and nothing else was read'); ok('none refuses to close a place whose page did not open, and names the other command',_r.returncode!=0 and 'built.py later' in (_r.stdout+_r.stderr) and 'e-church' not in open(os.path.join(_T,_fs[0])).read(),(_r.stdout+_r.stderr)[-300:])
+_r=_run('later','e-church','The parish page answered 403; no other source'); ok('later records the failed page',_r.returncode==0 and "'Later: The parish page answered 403" in open(os.path.join(_T,_fs[0])).read() and 'again' in _r.stdout,(_r.stdout+_r.stderr)[-300:])
+_r=_run('next','9'); ok('a place whose page failed once is handed out again, after the fresh ones, with what failed',_r.returncode==0 and 'e-church' in _r.stdout and 'tried before' in _r.stdout and _r.stdout.find('f-store')<_r.stdout.find('e-church'),_r.stdout[-400:])
+_r=_run('list'); ok('list says which places are to be tried again',_r.returncode==0 and _re.search(r'e-church\s+to try again',_r.stdout) is not None and _re.search(r'b-mill\s+looked, no date found',_r.stdout) is not None,_r.stdout[-300:])
+open(os.path.join(_T,'.built_key'),'w').write('zzzz')      # another session, another day
+_r=_run('later','e-church','The parish page timed out again and the diocese page gives no date'); _two=[f for f in sorted(os.listdir(_T)) if _re.fullmatch(r'built_[a-z]{4}\.py',f) and 'e-church' in open(os.path.join(_T,f)).read()]
+ok('the second failure goes in that session\'s own file, beside the first',_r.returncode==0 and len(_two)==2 and 'built_zzzz.py' in _two,(_two,(_r.stdout+_r.stderr)[-200:]))
+ok('and the tool says the place has been tried twice and will rest',_re.search(r'twice|second',_r.stdout) is not None and 'not be handed out' in _r.stdout,_r.stdout[-200:])
+_r=_run('next','9'); ok('a place whose page failed twice is not handed out a third time',_r.returncode==0 and 'e-church' not in _r.stdout,_r.stdout[-300:])
+open(os.path.join(_T,'built_oldx.py'),'w').write("BUILT={\n 'f-store':('','','','','Looked: the county page refused the reader (403); nothing else read',''),\n}\n")
+_r=_run('next','9'); ok('an older record that says its page failed puts the place back in the queue',_r.returncode==0 and 'f-store' in _r.stdout and 'tried before' in _r.stdout,_r.stdout[-300:])
+open(os.path.join(_T,'.built_key'),'w').write('aaab')      # a file that sorts before the others
+_r=_run('set','e-church','--stone','1889-05-04','--done','1890-06','--kind','dedicated','--how','The diocese history, page 40, gives both dates'); _r2=_run('list')
+ok('dates found on a later try win over the failed looks, whichever file they are in',_r.returncode==0 and os.path.exists(os.path.join(_T,'built_aaab.py')) and _re.search(r'e-church\s+Built in',_r2.stdout) is not None,(_r.stdout+_r.stderr)[-200:]+_r2.stdout[-200:])
+_r=_run('later','a-library','the page would not open this time'); ok('later leaves alone a place that has dates',_r.returncode!=0)
 shutil.rmtree(_d)
 # ---- the weather station: none is better than one far away (the owner, November 30, 2026: "60 miles seems about good")
 import normals as NMt

@@ -59,6 +59,7 @@ def row_problem(row):
     if not (g or c or f or bg):
         # no date at all is allowed for one thing only: the record that somebody read the sources and found none (built.py none)
         if how.startswith(LOOKED): return None if len(how)>=len(LOOKED)+12 else 'say what you read and that it gives no date (a dozen characters at least)'
+        if how.startswith(LATER): return None if len(how)>=len(LATER)+12 else 'say which page would not open and what it answered (a dozen characters at least)'
         return 'give a date: when ground was broken, when the cornerstone was laid or when it was finished'
     for nm,d in (('ground',g),('stone',c),('done',f),('begun',bg)):
         if d and not date_ok(d): return "%s '%s' is not a date: write 1892, 1892-06 or 1892-06-14"%(nm,d)
@@ -71,13 +72,28 @@ def row_problem(row):
     if re.search(r'\b(probably|perhaps|presumably|likely|i think|guess|judging by|from the style|about then|must have)\b',how,re.I): return 'how the dates are known reads as a guess: give the source, or leave the date out'
     if len(note)>300: return 'the note is too long (300 characters at most)'
     return None
-LOOKED='Looked: '      # how a row begins that records only that somebody looked: the hourly job does not hand that place out again
+import lookrule as _L
+LOOKED=_L.LOOKED      # how a row begins that records only that somebody looked: the hourly job does not hand that place out again
+LATER=_L.LATER        # ... and one that records a page that would not open: the place is handed out again (tools/lookrule.py)
 NOT_ASKED=('town','lidar','burial','canal')      # kinds the job does not ask about: not one building with a first stone and a finish
 def looked(row):
     """a row with no date, written by built.py none: the sources were read and give no date"""
     if _parts(row) is None: return False
     g,c,f,k,how,note,b=_parts(row)
-    return not (g or c or f or b) and how.startswith(LOOKED)
+    return not (g or c or f or b) and (how.startswith(LOOKED) or how.startswith(LATER))
+def later(row):
+    """a row with no date whose words say a page would not open: the look was never really made (tools/lookrule.py)"""
+    return looked(row) and _L.kind(_parts(row)[4])=='later'
+def cls(row):
+    """2 a row with dates, 1 a look that read its sources, 0 a look that met a shut page"""
+    return 0 if later(row) else (1 if looked(row) else 2)
+def merge(files_rows):
+    """({id: the row that counts}, {id: failed tries}) from [(file, rows)]: dates win over any look, whatever the file"""
+    return _L.merge(files_rows,cls)
+def waiting(S,files_rows):
+    """the places the dates job may hand out: nobody has looked, or the page failed fewer than lookrule.TRIES times"""
+    rows,tries=merge(files_rows)
+    return [s for s in S if wants(s) and _L.handout(s['id'],rows,tries,cls)]
 def wants(s):
     """is this place one the dates job asks about? A building that stands or is a ruin, with no dates yet"""
     return not str(s.get('id','')).startswith('lm-') and s.get('st') in ('standing','ruins') and s.get('cat') not in NOT_ASKED and not s.get('bd')

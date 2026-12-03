@@ -11,6 +11,9 @@ tools/archrule.py holds the rules and the list of spellings.
                                       each time, those whose write-up speaks of an architect or a builder first, with their sources
    python3 tools/archs.py none <id> "<what you read, and that it names nobody>"
                                       record that you looked and no source names anybody, so the place is not handed out again
+   python3 tools/archs.py later <id> "<which page would not open, and what it answered>"
+                                      a page failed (403, a reset, a timeout) and no other source named anybody: the place is NOT
+                                      closed. It is handed out again another day; after two such tries it rests. Never use none for this.
    python3 tools/archs.py list [name]  everything recorded in the archs files, or the rows that name somebody
    python3 tools/archs.py count        how many places each name is on, most first (from build/sites.json)
    python3 tools/archs.py wikidata     fill in from Wikidata, in one question: every National Register listing's
@@ -20,15 +23,13 @@ tools/archrule.py holds the rules and the list of spellings.
                                       never loop over it. Wikidata is in the public domain (CC0)."""
 import sys,os,re,json,glob,ast,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
-import archrule as A
+import archrule as A, lookrule as L
 HEAD='# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds\n# the rules). id: (architects separated by "; ", builder or \'\', how it is known)\n'
 def read(f):
     s=open(f,encoding='utf-8').read(); return ast.literal_eval(s[s.index('ARCH=')+5:])
 def files(): return sorted(glob.glob('tools/archs_*.py'))
-def allrows():
-    d={}
-    for f in files(): d.update(read(f))
-    return d
+def table(): return [(f,read(f)) for f in files()]
+def allrows(): return A.merge(table())[0]      # a name wins over a look, whatever the file (tools/lookrule.py)
 def myfile():
     kf='tools/.archs_key'
     if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
@@ -36,9 +37,12 @@ def myfile():
 def write(f,d): open(f,'w',encoding='utf-8').write(HEAD+'ARCH={\n'+''.join(' %r:%r,\n'%(k,tuple(d[k])) for k in sorted(d))+'}\n')
 def put(rows):
     """write rows {id: row}: a place that has a row keeps it in its file; the rest go in this workspace's own"""
+    # A place whose row names somebody keeps that row's file (a correction). Anything else goes in this workspace's own file:
+    # a second look at a place is a second row, so the failed tries can be counted and nobody's file is rewritten for it.
     held={}
     for f in files():
-        for k in read(f): held[k]=f
+        for k,v in read(f).items():
+            if A.cls(v)==2: held[k]=f
     by={}
     for k,v in rows.items(): by.setdefault(held.get(k) or myfile(),{})[k]=v
     for f,new in by.items():
@@ -73,16 +77,29 @@ if a[:1]==['none']:
     if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
     p=A.row_problem(row)
     if p: sys.exit('Not recorded: '+p)
+    if L.failed(a[2]): sys.exit('Not recorded: this says a page would not open. A place is closed only when its sources were READ and name nobody; a page that failed is no reason to skip the place for good. Try its next source or a web search for another. If nothing can be read today:\n   python3 tools/archs.py later %s "<which page would not open, and what it answered>"'%pid)
     was=allrows().get(pid)
     if was and not A.looked(was): sys.exit('%s already names somebody on record; left as it is.'%pid)
     by=put({pid:row}); print('Recorded in %s: %s  looked, nobody named. It will not be handed out again.'%(list(by)[0],pid)); sys.exit(0)
+if a[:1]==['later']:
+    if len(a)!=3: sys.exit('python3 tools/archs.py later <id> "<which page would not open, and what it answered>"')
+    pid=a[1]; row=('','',A.LATER+re.sub(r'^(?:\s*(?:later|looked)\s*:\s*)+','',a[2].strip(),flags=re.I))
+    if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id'%pid)
+    p=A.row_problem(row)
+    if p: sys.exit('Not recorded: '+p)
+    rows,tries=A.merge(table()); was=rows.get(pid)
+    if was and A.cls(was)==2: sys.exit('%s already names somebody on record; left as it is.'%pid)
+    if was and A.cls(was)==1: sys.exit('%s was read before and named nobody; left as it is.'%pid)
+    by=put({pid:row}); n=A.merge(table())[1].get(pid,1)
+    print('Recorded in %s: %s  a page would not open. %s'%(list(by)[0],pid,'It will be handed out again another day.' if n<L.TRIES else 'That is the second time, so it will not be handed out again.')); sys.exit(0)
 if a[:1]==['next']:
     n=int(a[1]) if len(a)>1 and a[1].isdigit() else 20
-    d=allrows(); W=[s for s in sites() if A.wants(s) and s['id'] not in d]; random.shuffle(W); W.sort(key=A.rank)      # the sort keeps the shuffle inside each rank
+    d=allrows(); W=A.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,A.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
     print('%d place(s) name no architect or builder; the write-up of %d of them speaks of one. Here are %d:'%(len(W),sum(1 for s in W if A.rank(s)==0),min(n,len(W))))
     for s in W[:n]:
         print('\n%s\n    %s, %s (%s; %s)'%(s['id'],s.get('name',''),s.get('town',''),s.get('years','') or 'no years',s.get('cat','')))
         if A.speaks(s): print('    the write-up: "%s"'%A.speaks(s)[:260])
+        if s['id'] in d: print('    tried before, and a page would not open: "%s". Try another road to it, or another source.'%re.sub(r'^(?:Later|Looked): ','',d[s['id']][2])[:240])
         for l in (s.get('links') or [])[:6]:
             if isinstance(l,(list,tuple)) and len(l)>1: print('    - %s: %s'%(str(l[0])[:60],l[1]))
     if not W: print('Nothing waits.')
