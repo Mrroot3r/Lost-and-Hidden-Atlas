@@ -12,7 +12,7 @@ Eight places in Hamilton, Kitchener, Windsor, Gravenhurst, Orillia and Toronto. 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Moose Factory Staff House and Centennial Park | Moose Factory (51.2556, -80.605 is the town only) | Staff House built 1847-50, oldest building in the James Bay area and last HBC officers' dwelling (Wikipedia) | Exact pin and hours; island reached only by train and boat |
-| Discovery Harbour | Penetanguishene | Naval establishment of the 1820s-30s | No Wikipedia article under the titles tried; needs another source |
+| Discovery Harbour | Penetanguishene | Not looked up beyond the name | No Wikipedia article under the titles tried; needs another source |
 | Mackenzie Printery | Queenston | Not looked up | Source and pin |
 
 ## Tips
