@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'carnegie-library-edgewood':('', '', '', '', "Looked: Pittsburgh History and Landmarks Foundation says the club opened in 1916 (year only); the library's own pages gave no dates; no cornerstone, groundbreaking or dated opening.", ''),
+ 'ddt-moore-farmhouse-loudonville':('', '', '', '', 'Looked: Wikipedia read: no start or finish date; no cornerstone, groundbreaking or opening date.', ''),
+ 'duff-green-mansion-vicksburg':('', '', '', '', "Looked: National Register record and the mansion's own page read: no start or finish dates; no cornerstone, groundbreaking or opening date.", ''),
+ 'evansville-west-carnegie-library':('', '', '1913-01', 'opened', "Evansville Vanderburgh Public Library's page for EVPL West: it opened to the public in January of 1913; no start date given.", ''),
+ 'grave-creek-covered-bridge':('', '', '', '', "Looked: Wikipedia read: only 'built in 1920' and a 2001 reopening after repairs; no construction dates.", ''),
+ 'grist-mill-keremeos':('', '', '', '', 'Looked: Wikipedia read: no start or finish dates beyond 1877; no cornerstone, groundbreaking or opening date.', ''),
+ 'guadalupe-center-kc':('', '', '', '', "Looked: Clio entry describes the 1919 founding of the centre, not a building's start or finish; no cornerstone, groundbreaking or dated opening.", ''),
+ 'hermits-rest-grand-canyon':('', '', '', '', "Looked: Wikipedia read: gives only 'built in 1914'; no cornerstone, groundbreaking or opening date.", ''),
+ 'house-of-wickersham-juneau':('', '', '', '', 'Looked: Wikipedia read: no cornerstone, start or finish dates found by the filter; no cornerstone, groundbreaking or opening date.', ''),
+ 'lake-pleasant-town-hall-speculator':('', '', '', '', "Looked: Wikipedia and HMdb read: only 'built in 1894', no cornerstone, groundbreaking or opening date.", ''),
+ 'lansing-manor-blenheim':('', '', '', '', "Looked: Wikipedia read: only 'built in 1819'; no start or finish dates.", ''),
+ 'new-hradec-sts-peter-paul-church':('', '1917-08-19', '1917-08-19', 'dedicated', 'Wikipedia, Saints Peter and Paul Church (New Hradec): the wood church burned in May 1917 and the new church was dedicated and its cornerstone laid on August 19, 1917 (both on the same day, per the article).', ''),
+ 'nypl-woodstock-library':('', '', '1914-02-17', 'opened', 'NYC Landmarks Preservation Commission report on the Woodstock Branch: it opened on February 17, 1914 with 11,000 books. The report gives March 1912 for demolition on the site, which is not a start of construction.', ''),
+ 'professional-building-kansas-city-mo':('', '', '', '', "Looked: Wikipedia gives only 'completed in 1929' as a category; no cornerstone, groundbreaking or dated opening.", ''),
+ 'ross-house-museum-winnipeg':('', '', '', '', "Looked: Manitoba Historical Society and Wikipedia read: only 'built in 1851'; no start or finish dates.", ''),
+ 'rotary-jail-crawfordsville':('', '', '', '', "Looked: Wikipedia read: only 'completed in 1882' as a category; no dates; no cornerstone, groundbreaking or opening date.", ''),
+ 'saint-pierre-cheticamp':('', '', '', '', 'Looked: Canadian Register says work was completed in 1893 (year only); no cornerstone, groundbreaking or dated opening.', ''),
+ 'st-patricks-church-elmira':('', '', '', '', 'Looked: church page says built 1873 (year only); no cornerstone, groundbreaking or dated opening.', ''),
+ 'todd-george-house-lees-summit-mo':('', '', '', '', 'Looked: Clio says built in 1916 (year only); no cornerstone, groundbreaking or dated opening.', ''),
+ 'uw-memorial-union-madison':('1925-11', '', '1928-10-05', 'opened', 'Wikipedia, Memorial Union (UW-Madison): donors went ahead with a groundbreaking in November 1925; the facility opened on October 5, 1928.', ''),
+ 'valentine-theatre-toledo':('', '', '1895-12-25', 'opened', 'Wikipedia, Valentine Theatre: infobox says opened December 25, 1895; no start date given.', ''),
+ 'valentine-varian-house-bronx':('', '', '', '', 'Looked: Wikipedia read: no construction dates beyond 1758; no cornerstone, groundbreaking or opening date.', ''),
+ 'walker-theatre-burton-cummings-winnipeg':('', '', '1907-02-18', 'dedicated', "Manitoba Historical Society: dedicated formally on 18 February 1907 with Madame Butterfly; says only 'built in 1906' for the construction.", ''),
+ 'yuma-carnegie-library-az':('', '', '', '', 'Looked: Yuma library page says the building opened in 1921 (year only); no cornerstone, groundbreaking or dated opening.', ''),
+}
