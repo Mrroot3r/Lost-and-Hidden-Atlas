@@ -1,0 +1,17 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'christ-episcopal-church-tracy-city-tn':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'coalmont-bank-building-grundy-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Coalmont_Bank_Building.JPG/960px-Coalmont_Bank_Building.JPG', 900, 599, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Coalmont_Bank_Building.JPG', '2026-12-03', 'pin+name'),
+ 'dubose-memorial-church-training-school-monteagle-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/DuBose_Memorial_Church_Training_School.JPG/960px-DuBose_Memorial_Church_Training_School.JPG', 900, 598, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:DuBose_Memorial_Church_Training_School.JPG', '2026-12-03', 'pin'),
+ 'firescald-creek-stone-arch-bridge-altamont-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Firescald_Creek_Stone_Arch_Bridge.JPG/960px-Firescald_Creek_Stone_Arch_Bridge.JPG', 900, 598, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Firescald_Creek_Stone_Arch_Bridge.JPG', '2026-12-03', 'pin+name'),
+ 'grundy-lakes-coke-ovens-grundy-tn':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hickory-creek-stone-arch-bridge-marvin-chapel-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Hickory_Creek_Stone_Arch_Bridge.jpg/960px-Hickory_Creek_Stone_Arch_Bridge.jpg', 900, 1127, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hickory_Creek_Stone_Arch_Bridge.jpg', '2026-12-03', 'pin+name'),
+ 'marugg-company-tracy-city-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Marugg_Company.JPG/960px-Marugg_Company.JPG', 900, 547, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Marugg_Company.JPG', '2026-12-03', 'pin+name'),
+ 'scott-creek-stone-arch-bridge-coalmont-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Scott_Creek_Stone_Arch_Bridge.JPG/960px-Scott_Creek_Stone_Arch_Bridge.JPG', 900, 476, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Scott_Creek_Stone_Arch_Bridge.JPG', '2026-12-03', 'pin+name'),
+ 'stagecoach-inn-gruetli-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Stagecoach_Inn%2C_Gruetli%2C_Tennessee.JPG/960px-Stagecoach_Inn%2C_Gruetli%2C_Tennessee.JPG', 900, 547, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Stagecoach_Inn,_Gruetli,_Tennessee.JPG', '2026-12-03', 'pin'),
+ 'stagecoach-road-savage-gulf-grundy-tn':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'tracy-city-coke-ovens-grundy-tn':('', '2026-12-03', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wonder-cave-monteagle-tn':('', '2026-12-03', 'candidates were caves in Texas, India and elsewhere, none Wonder Cave at Monteagle', 3),
+ 'wrenns-nest-monteagle-tn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Wrenn%27s_Nest.jpg/960px-Wrenn%27s_Nest.jpg', 900, 560, 'Dclemens1971', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Wrenn%27s_Nest.jpg', '2026-12-03', 'name'),
+}
