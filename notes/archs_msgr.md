@@ -1,0 +1,20 @@
+# Architects run, December 4, 2026 (archs_msgr)
+
+Scheduled architects job (job 11). `archs.py next 30` handed out 30 places, and `next 15` gave 15 more, of which 8 were looked at: 38 places in all. One write-up (Wynyard Court House) spoke of the provincial architect's office without a name, so every row comes from the place's own sources, read with page.py and form.py (Wikipedia, the Park Service's records and nominations, the Canadian Register, SAH Archipedia, HMdb, Parks Canada, the Texas Historical Commission).
+
+- Got a name: 18.
+  - An architect (14): wynyard-court-house (Maurice Sharon), custom-house-tower-boston (Ammi Burnham Young; Peabody and Stearns), empire-mine-grass-valley (Willis Polk), vieux-couvent-chateau-richer (Joseph-Georges Bussières), covington-carnegie-library (Liese & Ludwig, builder Charles A. Brown), dayton-biltmore-hotel (Frederick Hughes), medfield-state-hospital (William Pitt Wentworth; Shepley, Rutan and Coolidge), palmer-depot (A.M. Truesdell), oliver-bronson-house (Alexander Jackson Davis), zion-episcopal-colton (James P. Johnson), canon-city-carnegie-library-co (C. C. Rittenhouse), butte-county-courthouse-belle-fourche (C. A. Randall, builders Phillip & Bartlett), rockefeller-apartments-manhattan (Wallace Harrison; J. André Fouilhoux, builder Barr, Irons & Lane Inc.), oliver-hill-building-richmond (William Munday Poindexter; Marion Johnson Dimmock).
+  - A builder only (4): iverson-crossing-bridge (S.W. Hewitt & Co.), cape-spear-lighthouse (Nicholas Croke; William Parker), ofarrell-cabin-boise (John A. O'Farrell), woodson-suspension-bridge (Flinn-Moyer Company).
+- Recorded as looked, nobody named: 19 (clearwater-cpr-water-tower, lyons-carnegie-library-ks, old-first-presbyterian-church-kosciusko, clermont-livingston-manor, hofwyl-broadfield-plantation, kaymoor-mine-ruins, jc-penney-district-kemmerer, eglise-sainte-famille-io, connors-paint-works-troy, quaker-street-meeting-house, tecumseh-carnegie-library-ne, watch-hill-lighthouse, kellys-station-tunnel-princetown, ruckle-heritage-farm, saint-ninians-cathedral-antigonish, william-johnson-house-natchez, rosalie-natchez, coquille-river-lighthouse, st-joseph-state-hospital-mo).
+- Later: 1 (badger-mine-shullsburg: badgermineandmuseum.com is drawn by script and gave only its title).
+
+Places where I hesitated:
+- wynyard-court-house: the Canadian Register says the court house came from the office of the provincial architect and that Maurice Sharon held the post 1916-1930 and designed ten court houses; it lists the building's features as those of "court houses designed by Maurice Sharon". Recorded as his; a person may want a firmer line.
+- oliver-bronson-house: Davis designed the 1839 and 1849 alterations, which make the house as it stands; the first house's building is only "attributed" to Barnabas Waterman, so he is left out.
+- ofarrell-cabin-boise: the owner, but the HMdb marker says he built the cabin himself, so he is recorded as builder (the Park Service record also puts him in its architect field).
+- william-johnson-house-natchez: Wikipedia's infobox puts the owner, William Johnson, in the architect field; recorded as looked, as the rule for owners says.
+- clearwater-cpr-water-tower and kaymoor-mine-ruins: only the owning companies (the CPR; Low Moor Iron Co.) are named as builders, so recorded as looked.
+- eglise-sainte-famille-io: Thomas Baillairgé is named for the interior wall decoration of 1821-1825, not the church, so not recorded.
+- woodson-suspension-bridge: the SAH Archipedia page listed for it is about the Fort Griffin truss bridge (King Iron Bridge Company), not this suspension bridge; the name comes from the Texas Historical Commission page instead.
+- rockefeller-apartments-manhattan is an International Style building (not wanted under rule 8); the names are recorded all the same since it is on the map.
+- lyons-carnegie-library-ks: the Coronado-Quivira Museum page answers 404 (gone, not shut); the library's own history page and the Kansas list named nobody.
