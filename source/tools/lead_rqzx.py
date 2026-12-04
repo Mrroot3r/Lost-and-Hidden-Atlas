@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L0c482dffd0':('nosource', '', 'First Church of Christ, Scientist, Terre Haute', 'Paducah, Kentucky', "The video names a Christian Science church in its Terre Haute part; Wikipedia's list of former Christian Science churches has no Terre Haute row and a web search found no source naming the building or saying where it is; which building was shown cannot be told"),
+ 'L22240b87be':('nosource', '', 'Ritz-Carlton Hotel (old)', 'Philadelphia, Pennsylvania', 'The old Ritz-Carlton (Horace Trumbauer, 1913, enlarged 1923) still stands at South Broad and Walnut as the Avenue of the Arts Building (SAH Archipedia, PA-02-PH57), but no source read gives its street address or corner, and its use since the University of the Arts closed in 2024 is not known; needs an address to pin'),
+ 'L5eb494c723':('added', 'oliver-chilled-plow-works-smokestack', 'Oliver Chilled Plow Works', 'South Bend, Indiana', ''),
+ 'L640a4cff85':('onmap', 'oxford-house-grand-forks', 'Oxford House (NR 73001384)', 'UND campus, Grand Forks', ''),
+ 'L94611f7d1b':('added', 'coast-geodetic-survey-house-sitka', 'US Coast and Geodetic Survey Seismological and Geomagnetic House', '210 Seward Street, Sitka, AK (57.05063, -135.33582, Register list)', ''),
+ 'L9711655ccf':('onmap', 'austin-state-hospital-old-main', 'Austin State Hospital Old Main Building (pin)', 'Austin, TX (campus 30.30827, -97.73715)', ''),
+ 'Lbc1264c21d':('nosource', '', 'Deering High School (several buildings of the name)', 'Portland, Maine', "Wikipedia names several Deering High School buildings (Morgen's Hall at Morrill's Corner, the Heseltine school on Ocean Avenue, a first high school building that became Longfellow Elementary, the present school on Stevens Avenue enlarged 1978-83) without dates or addresses for the older ones; which building the video showed cannot be told"),
+ 'Lbc21fb6a5a':('onmap', 'bovina-center-hamlet', 'Bovina Museum', 'Bovina Center', ''),
+ 'Lc60f143ebd':('nosource', '', 'Reader\'s tip: "Red brick house"', 'Albany, NY (42.65789, -73.77781), south side of Madison Avenue just west of South Lake Avenue, between 710 and 718 Madison', 'A web search for 710 to 718 Madison Avenue found only property and rental listings (714 Madison is let as apartments); no source names the house or says why it matters, and nothing says it is a ruin'),
+ 'Lc90060ce1f':('added', 'hendrie-hall-yale', 'Hendrie Hall, Yale (1894–1900)', 'New Haven, Connecticut', ''),
+ 'Ldedae113e8':('nosource', '', 'Purdue University library (old)', 'Lafayette, Indiana', "Purdue Today (April 2018): the library moved out of University Hall in 1913 to its own building, which is now part of Stewart Center (a 1958 building); no source read says what of the 1913 library can still be seen, and the video says only 'the library'"),
+ 'Le445d66c29':('nosource', '', 'Old Moat of Fort Edward', 'Fort Edward, NY (HMdb 9346 at 43.26405, -73.58350, Old Fort Street)', "HMdb 9346: a 1927 New York State marker on Old Fort Street reading 'Remains of Old Moat, part of outworks, Fort Edward 1755'; it says nothing of what can be seen, no other source read describes a visible moat, and the leaf-off aerial shows house lots"),
+}
