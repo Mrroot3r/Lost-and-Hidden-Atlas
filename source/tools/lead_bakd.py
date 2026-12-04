@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L00e11c6515':('added', 'sanctuary-river-cabin-denali', 'Denali ranger cabins (86003206 to 86003231)', 'Denali National Park', ''),
+ 'L0d51e3ef2b':('nosource', '', 'Morning Mine compressor foundations', 'Mullan, ID (47.46706, -115.84395)', 'A web search for the Morning Mine compressor foundations found only University of Idaho photo-archive items of the mine in its working years; no page read describes what is left at the OpenStreetMap point, who owns the ground or how to reach it'),
+ 'L290babe028':('nosource', '', 'Elks Club, Galveston', 'Galveston, Texas', "The video only says 'Elks Club'. Wikipedia's List of Elks buildings has no Galveston entry; Galveston Monthly's pages on the Harmony Club (2109-2111 Postoffice) and the Masonic Temple, and a Galveston Historical Foundation page, do not mention an Elks building. No source names which building is meant"),
+ 'L368a5c8343':('gone', '', 'Burns Theatre', 'Colorado Springs, Colorado', 'Colorado Springs Pioneers Museum page on the Burns Theater: opened 1912 at 21-23 East Pikes Peak Avenue, renamed the Chief Theatre in 1933, torn down in 1973 for a bank drive-up teller and parking lot'),
+ 'L3b91f340c0':('added', 'derby-academy-old-north-hall', 'Derby Academy Old North Hall', 'Derby, VT (44.94985, -72.13248, HMdb 75586)', ''),
+ 'L3e5803be75':('nosource', '', 'The Van Winkle (hotel)', 'Parkersburg, West Virginia', "The video only says 'The Van Winkle', beside 'The Jackson'. The Downtown Parkersburg Historic District form (West Virginia, 65 pages) never names a Van Winkle building; Wikipedia's Peter G. Van Winkle House was a duplex in the Julia-Ann Square district demolished in 1994, and the Van Winkle-Wix House is already in the Atlas's Julia-Ann Square entry. No source says which building, if any, the video meant"),
+ 'L803b5eb005':('nosource', '', 'Atlantic City Hospital', 'Atlantic City, New Jersey', "SouthJersey.com (2003): Atlantic City Hospital opened in 1898 in a house on Ohio Avenue, a four-storey hospital replaced it in 1907, and it grew into AtlantiCare's City Division. No page read says whether any of the 1907 building still stands among the later hospital buildings, or which one the video showed"),
+ 'La6ff5ee2ee':('added', 'oneida-lake-congregational-church', 'Oneida Lake Congregational Church', 'Oneida Lake hamlet, Town of Sullivan, Madison County, NY (Register point 43.15778, -75.82917 falls in a yard)', ''),
+ 'Lc8e6088bbb':('added', 'kate-fratt-school-billings', 'Fratt-Link House and Kate Fratt Memorial Parochial School', 'Billings (45.77987, -108.52011)', ''),
+ 'Ld5c33b9a8e':('later', '', 'Crandall Marine Railway', "Hart (Heart's) Bay, about 3 miles southwest of Ticonderoga village, NY (Wikipedia 43.8075, -73.44861)", "The Lake George Steamboat Company's dry-dock page (lakegeorgesteamboat.getanchor.io/dry-dock) answered HTTP 530; lakegeorge.com and Wikipedia say nothing about whether or from where the public can see the railway"),
+ 'Lf6156736e7':('added', 'fort-nelson-building-louisville', 'Fort Nelson Hotel or Building', 'Louisville, Kentucky', ''),
+ 'Lf77c06117f':('added', 'federal-courthouse-paducah', 'Federal Building and U.S. Courthouse, Paducah', 'Paducah, Kentucky', ''),
+}
