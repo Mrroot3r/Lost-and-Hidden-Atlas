@@ -15,7 +15,7 @@ Thirteen standing buildings in Alberta (92 places before, 105 after; Alberta was
 | Delph Ukrainian Catholic Church (Presentation of the Blessed Virgin Mary) | near Lamont, AB (54.0148, -112.677) | Register id 7921: 1917 cruciform wooden church, interior painted by Peter Lipinski in 1925, 1939 fieldstone bell tower | Left out because Lamont County already has two churches on the map; a good addition for a later pass |
 | Melsness Mercantile Building | Valhalla Centre, AB | Register id 5185: 1923 false-front store and post office | Left out because the Ronning Homestead is nearby; pin not looked up |
 | St. Augustine's Roman Catholic Mission | near Peace River, AB (56.155, -117.445) | Register id 11611 | The Register page would not load (2.8 KB, empty) |
-| Fort Whoop-Up, Rundle's Mission, Leduc No. 1 well, Maligne Lake Chalet, Central Memorial Park | Lethbridge, Pigeon Lake, Devon, Jasper, Calgary | Named on the National Historic Sites list or the Register | Not read |
+| Central Memorial Park | Calgary | Named on the National Historic Sites list or the Register (the library beside it is on the map as memorial-park-library-calgary) | Not read |
 
 ## Tips
 - `choose.py --thinnest` worked and gave Alberta; its "what is left" count says no National Register list exists for a Canadian province, as the guide warns.
