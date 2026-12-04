@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L06b7fb4d09':('gone', '', 'Allegheny County poor house', 'Pittsburgh, Pennsylvania', "Pittsburgh Post-Gazette, 'The Digs: Woodville State Hospital's rise and fall' (2014): the Allegheny County Poorhouse at Woodville, built in the early 1900s and empty from 1958 when its residents moved to Kane Hospital, was demolished in 1971; the area has since been redeveloped."),
+ 'L3d2c5aa4ae':('added', 'st-michaels-church-buffalo', "St. Michael's Church, Washington Street", 'Buffalo, New York', ''),
+ 'L43c452ea4d':('added', 'toogood-barns-rochester-mn', 'Toogood Barns', 'Rochester, MN (44.000194, -92.472553)', ''),
+ 'L474863d4a4':('added', 'chenango-canal-oriskany-aqueduct', 'Chenango Canal aqueduct abutments and Lock 76', 'Oriskany Creek at Canal Road, north of Bouckville, NY (Canal Road bridge 42.90883, -75.52589 is a guess)', ''),
+ 'L72e98a0172':('nosource', '', "St. Mary's (Immaculate Conception) Church, now Blessed Sacrament parish", 'Quincy, Illinois', "Two web searches for a St. Mary's (Immaculate Conception) church in Quincy, Illinois turned up only other towns' St. Mary churches (Pesotum, Peoria, Quincy MA) and GCatholic's entry for the Church of the Blessed Sacrament, 1119 S 7th St., which gives no date and does not say it was St. Mary's; nothing read ties the video's name to a building or gives its date."),
+ 'L91fd7388a9':('dropped', '', 'Hanging Bog CCC pond', 'New Hudson, NY (HMdb 86561, 42.30554, -78.24997)', "DEC's Hanging Bog WMA habitat management plan and unit management plan: the only CCC work they name is the 45-acre impounded bog with its dikes (late 1930s); no CCC camp buildings or ruins are mentioned, and Camp Rushford dates from 1951-52. A wetland impoundment is not a building or a ruin to see."),
+ 'L981c349d2d':('gone', '', 'Sedgwick Block', 'Wichita, Kansas', 'Wichita State University Special Collections, Tihen notes from the Wichita Eagle, May 14, 1953: the old Kansas Gas and Electric building at First and Market, the lower two floors of the old Sedgwick Block, was then being razed.'),
+ 'La862bb7aed':('added', 'hale-building-philadelphia', 'Lucas Building', 'Philadelphia, Pennsylvania', ''),
+ 'Lba81a9e32c':('added', 'fenwicks-grove-mannington-nj', "Fenwick's Grove", 'Salem-Woodstown Road, Mannington Township, NJ (39.62695, -75.37131, by the County Farm)', ''),
+ 'Ld719c68929':('added', 'immanuel-lutheran-church-springer-nm', "Immanuel Lutheran Church; St. John's Methodist Episcopal Church", 'Springer and Raton', ''),
+ 'Lfb733e680b':('gone', '', 'First Court House of Berkshire County', 'Great Barrington, MA (42.19379, -73.363194)', "HMdb marker 58957: 'Near this spot stood the first court house of Berkshire County erected 1764'; the stone marker on the Town Hall lawn is all there is; the building itself is gone (Waymarking entry agrees)."),
+ 'Lff78b042e1':('gone', '', 'Knights of Pythias Building', 'Indianapolis, Indiana', "Encyclopedia of Indianapolis, 'Pythian Building': the 11-story flatiron at Massachusetts Avenue and Pennsylvania Street stood 1907 to 1967 and was razed June 9-11, 1967, for the Indiana National Bank Tower (now Regions Tower)."),
+}
