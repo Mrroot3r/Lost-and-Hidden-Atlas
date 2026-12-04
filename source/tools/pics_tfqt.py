@@ -1,0 +1,7 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alexander-mitchell-house-milwaukee':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Milwaukee_July_2023_020_%28Alexander_Mitchell_House--Wisconsin_Club%29.jpg/960px-Milwaukee_July_2023_020_%28Alexander_Mitchell_House--Wisconsin_Club%29.jpg', 900, 600, 'Michael Barera', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Milwaukee_July_2023_020_(Alexander_Mitchell_House--Wisconsin_Club).jpg', '2026-12-04', 'pin+name'),
+ 'fuller-brush-factory-hartford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Fuller_Brush_Company%2C_Hartford%2C_CT.jpg/960px-Fuller_Brush_Company%2C_Hartford%2C_CT.jpg', 900, 601, 'B. Michael Zuckerman', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Fuller_Brush_Company,_Hartford,_CT.jpg', '2026-12-04', 'category'),
+ 'wayne-blockhouse-soldiers-sailors-home-erie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Anthony_Wayne_block_house%2C_Erie%2C_PA_%2868490%29.jpg/960px-Anthony_Wayne_block_house%2C_Erie%2C_PA_%2868490%29.jpg', 900, 567, '"Tichnor Quality Views," Reg. U. S. Pat. Off. Made Only by Tichnor…', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Anthony_Wayne_block_house,_Erie,_PA_(68490).jpg', '2026-12-04', 'name'),
+}
