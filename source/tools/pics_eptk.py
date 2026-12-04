@@ -1,0 +1,8 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'church-of-sainte-marie-beauce':('', '2026-12-04', 'Candidates near the pin are interiors and roof-frame photographs of this church; the ones by name are a church in Pornic, France', 3),
+ 'first-baptist-church-lynn':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'new-york-telephone-building-buffalo':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/New_York_Telephone_Company_Building_crop_20240729_135153.jpg/960px-New_York_Telephone_Company_Building_crop_20240729_135153.jpg', 900, 1413, 'Oaktree b', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:New_York_Telephone_Company_Building_crop_20240729_135153.jpg', '2026-12-04', 'pin+name'),
+ 'scottish-rite-temple-baltimore':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Scottish_Rite_Temple_%281930%2C_Clyde_N._Friz%2C_architect%3B_John_Russell_Pope%2C_consulting_architect%29%2C_3800_N._Charles_Street%2C_Baltimore%2C_MD_21218_%2836188800575%29.jpg/960px-Scottish_Rite_Temple_%281930%2C_Clyde_N._Friz%2C_architect%3B_John_Russell_Pope%2C_consulting_architect%29%2C_3800_N._Charles_Street%2C_Baltimore%2C_MD_21218_%2836188800575%29.jpg', 900, 675, 'Baltimore Heritage from Baltimore, MD, USA', 'CC0', 'https://commons.wikimedia.org/wiki/File:Scottish_Rite_Temple_(1930,_Clyde_N._Friz,_architect;_John_Russell_Pope,_consulting_architect),_3800_N._Charles_Street,_Baltimore,_MD_21218_(36188800575).jpg', '2026-12-04', 'pin'),
+}

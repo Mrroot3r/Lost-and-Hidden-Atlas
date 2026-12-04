@@ -1,0 +1,61 @@
+# December 4, 2026: a leads session (tools/leadq.py next 12), six places from leads that stood up, in five states and Quebec.
+# Facts come from sources opened in this session: Wikipedia read as raw text, the National Park Service's Register records and forms,
+# Baltimore Heritage, Buffalo Architecture and History and Preservation Ready Sites, the Columbus Club's own history page,
+# and the Canadian Register of Historic Places. Red brick from the sources' words about what each is built of; '?' where none said.
+from data_b import N
+from data_ma import W
+def L(t,u): return [t,u]
+def HP(t,i): return ['Canadian Register of Historic Places: '+t,'https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=%d'%i]
+BATCH={'key':'leads_yndk','label':'Leads finished: Baltimore, Buffalo, Columbus, Lynn, Kittery and Sainte-Marie, Quebec','added':'2026-12-04 04:02'}
+PLACES=[
+N('scottish-rite-temple-baltimore','Scottish Rite Temple of Freemasonry','Baltimore','md','civic','standing',39.33524,-76.61857,'exact','view','drive','','1930–1932',
+  'The temple of the Scottish Rite Masons on North Charles Street, begun in 1930 and opened in 1932. Clyde N. Friz, who also drew the Enoch Pratt Free Library, designed it with John Russell Pope, the architect of the Jefferson Memorial and the National Archives. The Masons still use it. They once weighed selling it for demolition; the city made it a landmark in 2009, so any change must meet its preservation rules.',
+  'Italian Renaissance and Beaux-Arts in manner, with a portico modelled on the Pantheon in Rome: eight Corinthian columns 34 feet tall, two great bronze doors, and "Scottish Rite Temple of Freemasonry" cut into the pediment (Baltimore Heritage). Interior not checked.',
+  'A Pantheon portico on North Charles Street.',
+  accn='At 3800 North Charles Street, at 39th Street; a working Masonic building, seen from the street. Whether it is ever open to visitors was not checked. Street parking nearby (not checked on site).',
+  links=[L('Explore Baltimore Heritage: Scottish Rite Temple','https://explore.baltimoreheritage.org/items/show/479')],
+  brick='no',arch='Clyde N. Friz; John Russell Pope',archw='Explore Baltimore Heritage: "designed by noted architect (and Scottish Rite Mason) Clyde N. Friz and renowned architect John Russell Pope".'),
+N('new-york-telephone-building-buffalo','New York Telephone Company Building','Buffalo','wny','civic','standing',42.88274,-78.87735,'exact','view','walk','','1914; annex 1930',
+  'A sixteen-storey Beaux-Arts office tower that New York Telephone put up in 1914, soon after it took over from the Bell Telephone Company in Buffalo; postcards of the 1920s call it the new Telephone Building. Voorhees, Walker, Smith, Smith and Haines of New York drew it. A six-storey Art Deco annex on the Franklin Street side followed in 1930. Telephone service in the city began in 1879 with one instrument in a livery stable. The building is still the telephone company\'s, and stands in the Joseph Ellicott local historic district.',
+  'Steel frame faced with brick and white glazed terra cotta; the 1930 annex mixes brick and stone (Buffalo Architecture and History). Some of the ornament of the upper floors is gone. An 80-foot antenna array put on the roof in 1961 was taken down about 2011.',
+  'Sixteen storeys of white terra cotta for the telephone company.',
+  accn='At 46 Church Street (also 65 Franklin Street), owned by Verizon New York; offices and equipment, seen from the street. Downtown meters and garages (not checked on site).',
+  links=[L('Buffalo Architecture and History: New York Telephone Company Building','https://buffaloah.com/a/church/tel/post.html'),L('Preservation Ready Sites: The Telephone Company Building','https://www.preservationready.org/Buildings/46ChurchStreet')],
+  brick='?',arch='Voorhees, Walker, Smith, Smith and Haines',archw='Buffalo Architecture and History: 1914 architects "Voorhees, Walker, Smith, Smith, and Haines"; the 1930 annex by Voorhees, Gmelin and Walker.'),
+N('columbus-club-benjamin-smith-house','Columbus Club (Benjamin Smith House)','Columbus','oh','civic','standing',39.96248,-82.99582,'exact','view','walk','','about 1860',
+  'A mansion built about 1860 for Benjamin E. Smith, a railway contractor and banker; the club says the contract had every brick pressed in Philadelphia, wrapped in paper and shipped to Columbus. Smith left for New York in 1883, and the state rented the house as a residence for Governors George Hoadly and Joseph Foraker. The Columbus Club, a private social club founded in December 1886, bought it and opened it as its clubhouse on March 2, 1887, and is there still. Wikipedia names Nathan B. Kelley, one of the architects of the Ohio Statehouse, as its designer; the Register record says the architect is unknown. National Register, 1973.',
+  'Italianate and Second Empire (the Register record). The club says few changes have been made inside since it was built; a bar room was added on the east side, and a lot where a neighbouring house stood became its lawn and car park.',
+  'Two governors lived here before the club moved in.',
+  accn='At 181 East Broad Street, a private members\' club; seen from the street. Downtown meters and garages (not checked on site).',
+  links=[W('Benjamin Smith House (Columbus, Ohio)'),L('The Columbus Club: History','https://www.columbusclub.com/history'),L('National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/73001438')],
+  conf='mixed',brick='?',arch='Nathan B. Kelley',archw='Wikipedia: "The house was designed by Nathan B. Kelley"; the National Park Service record gives the architect as unknown.'),
+N('first-baptist-church-lynn','First Baptist Church, Lynn','Lynn','nshore','worship','standing',42.46401,-70.96028,'exact','view','walk','','1867',
+  'A wooden Gothic Revival church of 1867 facing Lynn Common, the oldest church left round the Common and, with its office, the only Gothic Revival building in the Lynn Common Historic District. Lightning struck it in 2008 and set the steeple on fire; rebuilding began that September.',
+  'A wooden church with a tower pierced by single and double lancet windows, a spire of many gables, and a row of small triangular dormers along the nave (the Register form for the district). Interior not checked.',
+  'A wooden Gothic church on the Common, its steeple struck by lightning in 2008.',
+  accn='At 7 Park Street, facing North Common Street; seen from the street and the Common. The congregation\'s own page and service times were not found, so whether it opens to visitors was not checked. Street parking round the Common (not checked on site).',
+  links=[L('National Register form: Lynn Common Historic District','https://npgallery.nps.gov/GetAsset/0938b5e2-8683-4fa5-bd40-138026c297a8'),L('The Daily Item, 2008: reconstruction after the steeple fire','https://itemlive.com/2008/09/04/as-reconstruction-begins-first-baptist-pastor-and-her-flock-are-taking-steeple-blaze-in-stride')],
+  brick='no',bcol='none'),
+N('dennett-garrison-kittery','Dennett Garrison','Kittery','mes','landmark','standing',43.10083,-70.75972,'site','view','drive','','about 1710',
+  'A First Period timber-frame house, given an estimated date of 1710 and among the oldest buildings in Maine. John Dennett bought the land in 1698; exactly when he built the house is not known, but a document of 1720 calls it a garrison house, a refuge in case of attack. When it was listed on the National Register in 1978 it still belonged to his descendants.',
+  'Two and a half storeys, five bays wide, with a side-gable roof, a central chimney (cut down from its first size) and clapboards. Some windows are 18th-century sash in place of the first casements. Inside, low ceilings and big fireplaces, with hewn hemlock walls dovetailed and pegged below and oak above (Wikipedia).',
+  'A 1710 garrison house, a refuge on the old road inland.',
+  accn='At 100 Dennett Road; a private home (who owns it now was not checked). Look from the road only and do not go onto the property.',
+  links=[W('Dennett Garrison')],
+  brick='no'),
+N('church-of-sainte-marie-beauce','Church of Sainte-Marie','Sainte-Marie','qc','worship','standing',46.43771,-71.02227,'exact','view','walk','','1857–1859',
+  'The parish church at the heart of Sainte-Marie in the Beauce, built between 1857 and 1859 in the romantic Gothic Revival manner, and a National Historic Site of Canada since 2005 for its interior. Charles Baillairgé designed that interior after the English Gothic churches of the 14th century; François-Édouard Meloche of Montreal later painted it, in place of the first white and gold.',
+  'Outside, a plain symmetrical front with three pointed-arch doors, corner buttresses with pinnacles and a central tower with a rose window and belfry, on a Latin-cross plan with a round apse. Inside, a blue, grey and gold vault on clustered columns, trompe-l\'oeil painting round the windows, fourteen grisailles of Old Testament figures over the gallery windows, a Gothic Revival altar of white and gilded wood, and a gilded wooden Madonna of the late 17th or early 18th century (the Canadian Register).',
+  'A plain Gothic front; inside, Meloche\'s painted blue and gold.',
+  accn='At 60 rue Notre-Dame Sud, a parish church; seen from the street. Mass times and whether the church opens outside them were not checked. A parking lot is on its east side (the Canadian Register).',
+  links=[HP('Church of Sainte-Marie National Historic Site of Canada',12128)],
+  brick='?',arch='Charles Baillairgé',archw='The Canadian Register: the interior "designed by architect Charles Baillairgé", painted by François-Édouard Meloche.'),
+]
+PIN_NOTES={
+ 'scottish-rite-temple-baltimore':'Address point for 3800 North Charles Street; on the aerial it falls on the large temple with a pale roof and a portico facing Charles Street.',
+ 'new-york-telephone-building-buffalo':'Address point for 46 Church Street; on the aerial it falls on the tall tower casting a long shadow, across Church Street from Old County Hall.',
+ 'columbus-club-benjamin-smith-house':'Address point for 181 East Broad Street, about 10 m from Wikipedia\'s coordinate; on the aerial it falls on a house with a lawn set among downtown blocks.',
+ 'first-baptist-church-lynn':'Address point for 7 Park Street; OpenStreetMap maps the church within 5 m of it; the leaf-off aerial shows a long church roof and tower beside the Common.',
+ 'dennett-garrison-kittery':'Wikipedia\'s coordinate for 100 Dennett Road; on the aerial it falls by a house on the road\'s edge, inside the 30 m ring.',
+ 'church-of-sainte-marie-beauce':'Address point for 60 rue Notre-Dame Sud; on the aerial it falls on the cross-shaped church by the bridge over the Chaudière.',
+}
