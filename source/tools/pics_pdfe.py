@@ -1,0 +1,20 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'barachois-inn-rustico':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Barachois_Inn%2C_Prince_Edward_Island.jpg/960px-Barachois_Inn%2C_Prince_Edward_Island.jpg', 900, 506, 'Indrid Cold', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Barachois_Inn,_Prince_Edward_Island.jpg', '2026-12-04', 'pin'),
+ 'caledonia-church-murray-harbour-road':('', '2026-12-04', 'the only candidate was a church in Vermont', 3),
+ 'covehead-harbour-lighthouse':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Covehead_lighthouse_%287618361646%29.jpg/960px-Covehead_lighthouse_%287618361646%29.jpg', 900, 600, 'Andrea Schaffer from Sydney, Australia', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Covehead_lighthouse_(7618361646).jpg', '2026-12-04', 'pin+name'),
+ 'desable-free-church-of-scotland':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'immaculate-conception-church-palmer-road':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Immaculate_Conception_Church_Palmer_Road_PEI.JPG/960px-Immaculate_Conception_Church_Palmer_Road_PEI.JPG', 900, 675, 'greenbentlady', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Immaculate_Conception_Church_Palmer_Road_PEI.JPG', '2026-12-04', 'loose'),
+ 'silver-bush-park-corner':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Park_Corner_%28July_2000%29_3_%288496496882%29.jpg/960px-Park_Corner_%28July_2000%29_3_%288496496882%29.jpg', 900, 600, 'Carl Campbell from Querétaro, Mexico', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Park_Corner_(July_2000)_3_(8496496882).jpg', '2026-12-04', 'pin+name'),
+ 'st-andrews-presbyterian-cardigan':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-annes-church-lennox-island':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/St._Anne%27s_Roman_Catholic_Church_01.jpg/960px-St._Anne%27s_Roman_Catholic_Church_01.jpg', 900, 675, 'Fralambert', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St._Anne%27s_Roman_Catholic_Church_01.jpg', '2026-12-04', 'pin+name'),
+ 'st-marks-anglican-church-kensington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Kensington%2C_Prince_Edward_Island_%288093374538%29.jpg/960px-Kensington%2C_Prince_Edward_Island_%288093374538%29.jpg', 900, 1200, 'Doug Kerr from Albany, NY, United States', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Kensington,_Prince_Edward_Island_(8093374538).jpg', '2026-12-04', 'pin'),
+ 'strathgartney-homestead':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'tignish-convent-notre-dame-des-anges':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Convent_of_Notre_Dame-des-Anges.jpg/960px-Convent_of_Notre_Dame-des-Anges.jpg', 900, 600, 'Thelma A Phillips', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Convent_of_Notre_Dame-des-Anges.jpg', '2026-12-04', 'name'),
+ 'uigg-school':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'winsloe-south-united-church':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wrights-back-range-light-victoria':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wrights-front-range-light-victoria':('', '2026-12-04', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'zetland-masonic-lodge-alberton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Zetland_Masonic_Lodge_No._7.jpg/960px-Zetland_Masonic_Lodge_No._7.jpg', 900, 600, 'Thelma A Phillips', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Zetland_Masonic_Lodge_No._7.jpg', '2026-12-04', 'name'),
+}
