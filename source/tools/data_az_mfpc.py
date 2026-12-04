@@ -1,0 +1,121 @@
+# Arizona, first scatter: bridges, ranger cabins, a courthouse, a church, a hotel, a store and a research house,
+# from Wikipedia and the National Register forms and records, across Coconino, Pinal and Gila counties.
+from data_b import N
+from data_ma import W
+
+def NPS(n, label='National Register record'): return [label + ' (National Park Service)', 'https://npgallery.nps.gov/AssetDetail/NRIS/%s' % n]
+
+BATCH={'key':'az_mfpc','label':'Arizona: bridges, ranger cabins, courthouse, church, hotel and store','added':'2026-12-04 13:33'}
+
+PLACES=[
+N('canyon-diablo-bridge-two-guns','Canyon Diablo Bridge','Two Guns','az','landmark','standing',35.11568,-111.09562,'exact','view','drive','','1914–1915',
+  'A concrete arch bridge that carried the old transcontinental highway (later Route 66) across the Canyon Diablo gorge. The state engineer chose the site in 1914 and bought a standard 128-foot Luten arch design from the Topeka Bridge and Iron Company of Kansas for $500. Thomas Haddock of Williams built it that winter for $9,000, and it opened on March 17, 1915. It was abandoned in the 1930s (Wikipedia gives 1938) when the road moved.',
+  'The 146-foot arch with a flat cantilevered roadway, still in place. The downstream parapet is slotted and the upstream one solid, a detail the form says was meant to protect the road from flood water. Wikipedia shows it in deteriorating condition in 2018. The ruins of the Two Guns roadside stop are beside the east end.',
+  'A 1915 concrete arch over a flash-flood canyon, bypassed by the highway.',
+  'The 1986 survey form lists the owner as Coconino County. It stands on the abandoned old highway grade near Two Guns; the form\'s location map puts the interchange at I-40 exit 230. Look from the road edge; the span is old and its condition is poor. Parking and any current closure not checked.',
+  [W('Canyon Diablo Bridge'), NPS(88001664)],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='',
+  arch='Topeka Bridge and Iron Company', builder='Thomas Haddock', archw='Park Service survey form (1986): plans bought from the Topeka Bridge and Iron Company; built by lowest bidder Thomas Haddock of Williams (Wikipedia spells the name Maddock)'),
+
+N('cameron-suspension-bridge','Cameron Suspension Bridge','Cameron','az','landmark','standing',35.87712,-111.41183,'exact','public','drive','','1911–1959',
+  'Built in 1911 by the Office of Indian Affairs to link the Navajo and Hopi reservations with Flagstaff, with a main span of 660 feet over the Little Colorado River gorge. W. H. Code of the Midland Bridge Company designed it as a mix of suspension cables and a stiffening truss, so that no temporary supports were needed in the canyon. When it opened it was the longest suspension span west of the Mississippi. A new deck truss bridge replaced it on U.S. 89 in 1959.',
+  'Steel towers on the canyon rim, seven-strand cables anchored in rock, and a 14-foot roadway on a Pratt truss, 680 feet long overall. The river bed is nearly 100 feet below the deck. The Register form calls it the oldest surviving highway suspension bridge in the state. Wikipedia says it now carries a natural gas pipeline.',
+  'Arizona\'s oldest surviving highway suspension bridge, left beside the road that replaced it.',
+  'Beside U.S. 89 at Cameron. Look from the roadside; whether the old deck is open to walkers, who owns it now and where to park were not checked.',
+  [W('Cameron Suspension Bridge'), NPS(86001206)],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='',
+  arch='W. H. Code', builder='Midland Bridge Company', archw='Wikipedia and the Park Service form: W. H. Code of the Midland Bridge Company designed it for the Office of Indian Affairs'),
+
+N('navajo-bridge-marble-canyon','Navajo Bridge (the original, 1929)','Marble Canyon','az','landmark','standing',36.81778,-111.63167,'exact','view','drive','','1927–1929',
+  'The steel arch bridge across the Colorado River at Marble Canyon that ended the ferry at Lees Ferry. The Kansas City Structural Steel Company built it between 1927 and 1929, 834 feet long and 467 feet above the river. A worker, Lane McDaniels, fell to his death during construction. Wikipedia gives its opening as January 12, 1929 and its dedication as June 14 to 15, 1929. Traffic moved to a twin bridge beside it in 1995, and the old span was kept for walkers and riders.',
+  'The old span is open on foot and horseback, with the newer bridge running alongside. An interpretive centre on the west side tells the story of the crossing.',
+  'The 1929 bridge that replaced the Lees Ferry crossing, now a walkway 467 feet over the river.',
+  'On U.S. 89A at Marble Canyon. Wikipedia says the old span is open to walkers and riders. Owner and managing agency, hours of the interpretive centre, fees and parking were not checked.',
+  [W('Navajo Bridge'), NPS(81000134)],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='',
+  builder='Kansas City Structural Steel Company', archw='Wikipedia: designed and constructed by the Kansas City Structural Steel Company'),
+
+N('jacob-lake-ranger-station','Jacob Lake Ranger Station','Jacob Lake','az','landmark','standing',36.70640,-112.22850,'site','view','drive','','1910–',
+  'A Forest Service cabin and barn built in 1910 beside Jacob Lake, at the road junction for the North Rim of the Grand Canyon. For years it was the main place visitors to the Kaibab National Forest met a ranger. In June 2020 the Mangum Fire burned to within feet of it before crews saved it.',
+  'A 24 by 32 foot wood-frame cabin on a limestone foundation, with board-and-batten walls, a shake roof and a long porch facing the lake that has been put back to its open form. Wikipedia calls it the only surviving board-and-batten cabin in the Kaibab National Forest. The barn is a one-and-a-half-storey frame building. Interior not checked.',
+  'The 1910 ranger cabin at the gate to the North Rim, nearly lost to fire in 2020.',
+  'Kaibab National Forest land at the Jacob Lake junction of U.S. 89A and State Route 67. Look from the grounds; whether the cabin opens to visitors was not checked.',
+  [W('Jacob Lake Ranger Station'), NPS(87001151)],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='',
+  builder='U.S. Forest Service', archw='Wikipedia: built by the Forest Service in 1910'),
+
+N('hull-cabin-grand-canyon-south-rim','Hull Cabin','Grand Canyon','az','landmark','standing',35.96288,-111.94853,'area','view','drive','','1890–',
+  'A log cabin built around 1890 by William Hull, one of the first settlers near the Grand Canyon\'s South Rim, who took part in the early ranching, tourism and mining trades. The Forest Service took the site in 1907 and used it as the summer headquarters of the Tusayan and later the Kaibab National Forest until 1940 (the Hull Tank Ranger Station). The Register form of 1985 says the Forest Service still used it, and it is now a rental cabin.',
+  'An L-shaped three-room cabin of round ponderosa logs, 37 by 26 feet, on a Coconino sandstone foundation with a big sandstone chimney. A small log storage cabin, a barn of hand-hewn logs with a tin roof and Hull Tank, a man-made pond, stand with it in a meadow of tall pines. The form says they are probably the oldest buildings still in place in the South Rim area. Interior not checked.',
+  'A log homestead in a pine meadow a mile and a half south of the South Rim.',
+  'Kaibab National Forest land about 1.5 miles south of the South Rim, off the old Hance Road and Forest Road 307. The cabin can be rented by the public through Arizona\'s "Rooms with a View" cabin rental program, according to the Forest Service\'s own photo captions on Wikimedia Commons; the inside is a furnished rental, so look from outside unless you have booked. The pin marks the area (the photographs are geotagged about 600 m from it). Parking not checked.',
+  [NPS(85003370)],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='',
+  builder='William Hull', archw='Park Service form (1985): built about 1890 by William Hull'),
+
+N('casa-grande-stone-church','Casa Grande Stone Church (Museum of Casa Grande)','Casa Grande','az','worship','standing',32.87979,-111.75429,'exact','open','drive','','1927–',
+  'The Presbyterian church of Casa Grande, built in 1927 of local field stone by the stonemason Mike Sullivan to plans by the Los Angeles architect Robert Orr. The first service was held in January 1928. The congregation left in 1969 and the building served as a mortuary for some years. The Casa Grande Valley Historical Society bought it in 1977 and it is now the Museum of Casa Grande.',
+  'A one-storey church of field stone on a raised basement with a red tile roof, stone buttresses, an arched porch and an octagonal belfry with a copper dome. The Register form says a stained glass window with a bell-shaped arch was added to the south end in 1952. It is one of two big cobble buildings left in Casa Grande.',
+  'A cobble-stone Presbyterian church from 1927, now the town museum.',
+  'At 110 West Florence Boulevard, owned by the Casa Grande Valley Historical Society (1977 purchase), which runs it as a museum. Its own page could not be opened from here, so hours and parking were not checked.',
+  [W('Casa Grande Stone Church'), NPS(78000567)],
+  conf='', th=None, thn=None, brick='no', bcol='none', hours='?',
+  arch='Robert Orr', builder='Mike Sullivan', archw='Arizona State Historic Property Inventory form with the 1978 nomination: Robert Orr, architect; Mike Sullivan, contractor'),
+
+N('first-florence-courthouse','First Pinal County Courthouse (McFarland State Historic Park)','Florence','az','civic','standing',33.03595,-111.38743,'site','open','drive','','1877–1878',
+  'The first Pinal County courthouse, built in 1877 to 1878 on a lot the county bought for $1,100, to plans drawn by the town\'s early settler Levi Ruggles for $25. It cost $2,700 to build. Future territorial governors Joseph Kibbey and Richard Sloan argued cases here. A larger courthouse was built in 1891 and the old one then served about 40 years as the county hospital, when its porches were added. Ernest McFarland bought it in 1974 and gave it to the state, and it opened as a state historic park on October 10, 1979.',
+  'A territorial building of adobe brick with a wood-shingled pitched roof, laid on a river-rock trench foundation; Arizona State Parks says the lumber was hauled by wagon from northern Arizona. A 1973 Register form found much of the original millwork and plaster in place, with the building laid out in a U. It is now a museum on Ernest McFarland and on frontier life, and part of the Florence history tour.',
+  'A territorial adobe courthouse of 1878, now a state park museum.',
+  'McFarland State Historic Park, run by Arizona State Parks, at 24 West Ruggles Street (corner of Main and Ruggles). Admission $5 for adults, free for ages 18 and under. The Register record gives the address as Fifth and Main Streets, which does not match the park\'s; the park\'s own page and Wikipedia were used for the location. Parking not checked; the nearest mapped lot is on North Main Street.',
+  [W('McFarland State Historic Park'), NPS(74000461), ['Arizona State Parks: McFarland State Historic Park','https://azstateparks.com/mcfarland']],
+  conf='mixed', th=None, thn=None, brick='?', hours='October to April, Monday to Saturday 9 a.m. to 5 p.m.; May to September, Monday to Saturday 9 a.m. to 2 p.m.; closed Sundays (Arizona State Parks, read December 2026)',
+  arch='Levi Ruggles', archw='Park Service nomination form (1973): Levi Ruggles drew the plans'),
+
+N('hotel-magma-superior','Hotel Magma','Superior','az','hotel','standing',33.29389,-111.09583,'exact','open','drive','hotels','1912–',
+  'Built from 1912 by John McPherson in the mining town of Superior, it was the first concrete building in town, one of the first commercial concrete buildings in Arizona. An adobe wing was added in 1916 and collapsed in 2007. A brick wing of 1923, built from local brick by the contractor John Davey, is named for McPherson. The hotel closed in 1992 and reopened on March 1, 2019 after restoration.',
+  'A two-storey Mission Revival concrete block with an arched portico, a grand staircase from the lobby to the second floor and a brick east wing. Wikipedia says all three buildings were in the Mission Revival style. It is a working hotel with a restaurant (Ladle), whose hours were listed on its site as 3 to 7 p.m. on weekends at the time of reopening.',
+  'A concrete hotel of 1912 in a copper town, reopened in 2019.',
+  'A working hotel at 100 Main Street, Superior. Hours of the lobby and restaurant not confirmed; ask at the hotel.',
+  [W('Hotel Magma'), NPS(94000981), ['Hotel Magma, official site','https://www.hotelmagmasuperior.com/']],
+  conf='mixed', th=None, thn=None, brick='?', hours='?',
+  arch='John Davey', archw='Wikipedia: contractor and local architect John Davey built the 1923 brick wing'),
+
+N('gila-pueblo-globe','Gila Pueblo (Archaeological Foundation building)','Globe','az','inst','standing',33.36484,-110.76763,'exact','view','drive','','1928–',
+  'The Gila Pueblo Archaeological Foundation was set up in Globe in 1928 by Harold and Winifred Gladwin and worked until 1950. Its staff, including Emil Haury, defined the Hohokam and Cochise cultures. In 1950 it gave its collection to the Arizona State Museum. Wikipedia says the building that housed it is now part of Eastern Arizona College.',
+  'The Register record lists the building as a 1928 structure. Its photograph sheets show a courtyard on the west side and excavated and partly rebuilt walls on the south side in 1976. What survives inside was not checked.',
+  'The 1928 base of the archaeologists who named the Hohokam.',
+  'On college grounds above Globe. Visiting rules, owner and parking not checked; look from the public road.',
+  [W('Gila Pueblo Archaeological Foundation'), NPS(77000235)],
+  conf='mixed', th=None, thn=None, brick='?', hours=''),
+
+N('perkins-store-young','Perkins Store (Pleasant Valley War)','Young','az','landmark','standing',34.09617,-110.96122,'site','view','drive','','1887–',
+  'A sandstone store built in 1887 by Charles and Molly Perkins in Pleasant Valley. On September 21, 1887, Sheriff William Mulvenon\'s posse shot John Graham and Charles Blevins in the pasture beside it, a turning point in the Pleasant Valley War between the Graham cattlemen and the Tewksbury sheepmen. About 1926 the Ellisons added rooms for travellers. The Register form of 1999 says the Haught family owned it and that it served as a museum.',
+  'A small sandstone building with two wood-frame additions and a metal roof, its inside much changed. The boundary takes in the pasture to the east where the two men were shot.',
+  'The store where a posse shot two men in the Pleasant Valley War of 1887.',
+  'Private property at Young, owned by the Haught family according to the 1999 form. Whether the museum still opens, and its hours, were not checked.',
+  [NPS(99000108)],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='',
+  builder='Charles and Molly Perkins', archw='Park Service registration form (1999): architect/builder given as Charles and Molly Perkins'),
+
+N('gila-valley-bank-globe','Gila Valley Bank and Trust Building','Globe','az','civic','standing',33.39750,-110.78801,'site','view','drive','','1909–',
+  'A two-storey bank on Broad Street in Globe from 1909, listed in 1987 as an early and notable use of terra cotta in Arizona. The state inventory form calls its style Beaux-Arts classicism in a vernacular neoclassical form and names no architect.',
+  'A front of terra cotta over a reinforced concrete main building, with a parapet and terra-cotta box cornice, a recessed central entrance and a rear building of fired brick. The inventory form records only minor alterations (a new storefront entrance and display windows) and gives its condition as good.',
+  'A 1909 bank clad in terra cotta on Globe\'s main street.',
+  'At 292 North Broad Street, in commercial use and privately owned (owner as listed in 1984). Look from the street.',
+  [NPS(87000861)],
+  conf='', th=None, thn=None, brick='?', hours=''),
+]
+
+PIN_NOTES={
+'canyon-diablo-bridge-two-guns':'Coordinate from the Wikipedia article, within about 15 m of the Park Service record; the aerial shows the structure at the pin.',
+'cameron-suspension-bridge':'Coordinate from the Wikipedia article, matching the Park Service record; the aerial shows the structure at the pin.',
+'navajo-bridge-marble-canyon':'Coordinate from the Wikipedia article; the aerial shows both spans over the river at the pin.',
+'jacob-lake-ranger-station':'Wikipedia and the Park Service record differ by about 300 m; this pin is the Wikipedia point, to be checked on the aerial.',
+'hull-cabin-grand-canyon-south-rim':'Park Service record coordinate for the cabin district; the aerial shows only trees at the pin, so it marks the area and the cabins were not seen.',
+'casa-grande-stone-church':'Coordinate from the Wikipedia article, within about 10 m of the Park Service record.',
+'first-florence-courthouse':'The Park Service record coordinate falls in an empty field. This pin is the McFarland State Historic Park point from Wikipedia, at Main and Ruggles Streets.',
+'hotel-magma-superior':'Coordinate from the Wikipedia article, matching the Park Service record; the aerial shows the structure at the pin.',
+'gila-pueblo-globe':'Park Service record coordinate; the aerial shows a campus building complex at the pin.',
+'perkins-store-young':'Park Service record coordinate; the aerial shows a small building at the pin beside a tree line, not confirmed as the store.',
+'gila-valley-bank-globe':'The Park Service record coordinate falls on houses away from Broad Street. This pin is the address lookup for 292 North Broad Street.',
+}
