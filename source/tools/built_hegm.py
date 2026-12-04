@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bacons-castle':('', '', '', '', 'Looked: Read Wikipedia: built 1665 by Arthur Allen; bare year only.', ''),
+ 'blackfoot-lds-tabernacle-id':('', '', '1921', 'completed', 'Wikipedia, Blackfoot LDS Tabernacle: designed by Hyrum Pope and Harold W. Burton and completed in 1921; no start date given.', ''),
+ 'bpl-washington-irving-library':('', '', '1923-05-16', 'opened', 'Historic Districts Council page on the Washington Irving branch: it officially opened on May 16, 1923 with a performance by the Muller Music orchestra; no start date given.', ''),
+ 'copshaholm-south-bend':('', '', '', '', 'Looked: Read Wikipedia: built 1895-96; bare years only.', ''),
+ 'east-village-meetinghouse':('', '', '', '', 'Looked: Read Wikipedia: built 1833-34; bare years only.', ''),
+ 'hough-branch-cleveland-carnegie':('', '', '1907-01-23', 'opened', "National Register nomination for the Hough Branch: 'Construction of the library began in 1906'; the library opened January 23rd, 1907.", '', '1906'),
+ 'klutho-house-jacksonville':('', '', '', '', "Looked: Read Wikipedia and the NPS record: only periods of significance and 'designed and lived in by Klutho'; no start or finish date.", ''),
+ 'lansingburgh-academy':('', '', '', '', 'Looked: Read Wikipedia: second building of brick after 1820, lot deed May 2, 1820; no start or finish date for it.', ''),
+ 'lincolnville-center-meeting-house':('', '', '', '', 'Looked: Read Wikipedia: built 1820/1821 for Joshua Lamb; bare years only.', ''),
+ 'maywood-carnegie-library':('', '', '', '', "Looked: Read the village library page and Wikipedia's Carnegie list: list gives the grant date Aug 19, 1904, not an opening; no start or finish date.", ''),
+ 'millbury-carnegie-library':('', '', '', '', "Looked: Read necarnegies and Wikipedia's Carnegie list: gift of 1915 recorded; no start or finish date.", ''),
+ 'old-stone-chimney':('', '', '', '', 'Looked: Read Wikipedia: built by Joncaire in 1750; bare year only.', ''),
+ 'paola-free-library-ks':('', '', '1906', 'dedicated', 'Waymarking, Paola Free Library: the building was constructed in 1905 and dedicated and opened in 1906; no start date given.', ''),
+ 'rembert-church-woodrow':('', '', '', '', 'Looked: Read Wikipedia: built around 1835; no start or finish date.', ''),
+ 'severance-hall-cleveland':('1929-11-14', '', '1931-02-05', 'opened', 'Wikipedia, Severance Hall: the groundbreaking was held on November 14, 1929, and the hall opened on February 5, 1931 with a gala concert.', ''),
+ 'st-anne-church-spanish-lake':('', '', '', '', 'Looked: Read Wikipedia: current building built in 1916; bare year only.', ''),
+ 'st-johns-carnegie-library-portland':('', '', '1913-11-22', 'opened', "Wikipedia, St. Johns Library: opened as the St. Johns branch of Portland's central library on November 22, 1913 (the page's infobox gives the same opening date); it gives no start date.", ''),
+ 'st-marys-episcopal-warwick':('', '', '', '', "Looked: Read Wikipedia: gives only the church's completion year category; no start or finish date.", ''),
+ 'stoebener-barn-worden-ks':('', '', '', '', 'Looked: Read the Register form: 1914 construction, no day or start/finish dates.', ''),
+ 'stony-brook-grist-mill':('', '', '', '', 'Looked: Read Wikipedia: gives no start or finish date for the present mill.', ''),
+ 'temple-gemiluth-chessed':('', '', '', '', 'Looked: Read Wikipedia and HMdb: built 1891-92 (cornerstone mentioned, no date given); no day-level dates.', ''),
+ 'wctu-fountain-rehoboth-beach':('', '', '', '', 'Looked: Read the NPS record and Wikipedia: completed 1929; bare year only.', ''),
+ 'winfield-carnegie-library-ks':('', '', '', '', 'Looked: Read the Register nomination and Wikipedia: grant 1902, library built 1912; bare year only.', ''),
+}
