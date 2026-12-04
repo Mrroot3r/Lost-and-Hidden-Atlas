@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'brick-store-newborn-ga':('', '', '', '', 'Looked: Read the 2009 Register form: says built in 1821 by Solomon Graves, no cornerstone, start or finish date.', ''),
+ 'brown-mountain-gate-lodge':('', '', '', '', 'Looked: Read NPS page: no start or finish dates matched.', ''),
+ 'cave-spring-railroad-depot-ga':('', '', '', '', 'Looked: Read the Register form: says only built in the late 19th century, no dates.', ''),
+ 'daggett-house-pawtucket':('', '', '', '', 'Looked: Read Wikipedia: built around 1685; restoration 1902 and museum 1905, no building dates.', ''),
+ 'dalnavert-museum':('', '', '', '', 'Looked: Read Wikipedia and the Manitoba Historical Society page: built in 1895, no start or finish dates.', ''),
+ 'fayette-county-courthouse-la-grange':('', '', '1891', 'completed', 'HMdb marker (m=53236): the courthouse was completed in 1891; the Register form says built 1890-91, with no cornerstone or day given.', ''),
+ 'first-callahan-jail-baird':('', '', '', '', 'Looked: Read HMdb marker: no cornerstone, start or finish date.', ''),
+ 'henry-whitfield-house':('', '', '1640', 'completed', 'Wikipedia, Henry Whitfield House: construction began in 1639 but began too late in the year and winter stopped work with half the great hall done; by summer 1640 the settlers had completed the rest of the hall, second floor and attic and the family moved in.', '', '1639'),
+ 'holy-family-cathedral-tulsa':('1912-05-23', '', '1914-04-01', 'dedicated', 'Wikipedia, Holy Family Cathedral (Tulsa): infobox gives groundbreaking May 23, 1912; text says construction began that day and the Mass dedicating the church was April 1, 1914.', ''),
+ 'hoquiam-carnegie-library':('', '', '', '', 'Looked: Read Wikipedia Carnegie list: gives only the grant date (December 2, 1909), no start or opening date.', ''),
+ 'long-valley-finnish-church-id':('', '', '', '', 'Looked: Read Wikipedia: gives only the year 1917 and the builders.', ''),
+ 'lowell-post-office-1893':('', '', '1895', 'completed', 'Wikipedia, Lowell Post Office: the granite building was completed in 1895 (no start date given).', ''),
+ 'nypl-67th-street-library':('', '', '1905', 'opened', 'Wikipedia, List of Carnegie libraries in New York City: designed by Babb, Cook & Willard and opened in 1905 (year only; no start date).', ''),
+ 'old-courthouse-dayton':('', '', '', '', 'Looked: Read Wikipedia: built in 1847, no start or finish date.', ''),
+ 'powder-magazine-montgomery':('', '', '', '', 'Looked: Read Wikipedia: built in 1861, no start or finish date.', ''),
+ 'ridenour-baker-grocery-building-kc':('', '', '', '', 'Looked: Read Clio entry: no cornerstone, start or finish date given.', ''),
+ 'roxbury-fish-hatchery':('', '', '', '', 'Looked: Read Wikipedia: original hatchery building 1891, no start or finish date.', ''),
+ 'st-lawrence-hall-toronto':('', '', '', '', 'Looked: Read Wikipedia: only the completion year 1850, no dates for start or cornerstone.', ''),
+ 'st-michaels-church-grand-forks':('', '1908', '1909', 'completed', 'National Register nomination (88000983): the cornerstone on the southern corner indicates 1908; the church was completed in 1909. Only the year on the stone is given, not the laying day.', "The Register form's stone year and finish year are both bare years."),
+ 'st-pauls-episcopal-church-blackfoot-id':('', '', '1892-05', 'opened', 'National Register nomination (79000778): builder contracted in November 1891, church erected that winter and opened in May 1892.', ''),
+ 'upper-peninsula-brewing-company-building':('', '', '', '', 'Looked: Read Wikipedia: built in 1894, no start or finish date.', ''),
+ 'washingtons-headquarters-newburgh':('', '', '', '', 'Looked: Read Wikipedia: house likely built 1750 by Jonathan Hasbrouck, no start or finish dates.', ''),
+ 'wilmington-public-library-carnegie':('', '', '1904-06-30', 'opened', 'HMdb marker (m=225374): the library opened its doors to readers on June 30, 1904 (no start date given).', ''),
+}
