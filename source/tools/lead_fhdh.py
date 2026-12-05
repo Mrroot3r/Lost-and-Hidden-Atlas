@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L0dadda2ec4':('nosource', '', 'East Louisiana State Hospital cemetery', 'Jackson, LA', "Wikipedia (East Louisiana State Hospital) says only that the campus has a patients' cemetery; Asylum Projects says over 4,000 graves lie in it on the hospital property and that it was long unmaintained. Neither gives where on the grounds it is, any marker, or whether visitors may go onto the grounds of this working state hospital."),
+ 'L1981faefc6':('nosource', '', 'an earlier Masonic Hall', 'Philadelphia, Pennsylvania', "The building meant is the second Masonic Hall, 713-721 Chestnut Street (Library Company of Philadelphia print record: built 1853-1855 to designs of Sloan & Stewart, sold about 1873 when the Broad Street temple was done; Wikipedia's Masonic Temple article: dedicated 1855, sold 1873). No source read says whether anything of it stands today, so nothing can be written about what is there."),
+ 'L4eb7603252':('onmap', 'bridgeport-east-branch-carnegie', 'Bridgeport East and North branches', 'Bridgeport, Connecticut', ''),
+ 'L526ed21e09':('gone', '', 'Evansville City Hall (old)', 'Evansville, Indiana', "Lost 1971 demolished. City-County Observer (Pat Sides, Old City Hall and Police Department): Evansville's city hall, built in 1887 on Third Street near Walnut, lost much of its tower in the 1920s; the Third Street buildings were vacated in 1969 and razed two years later."),
+ 'L5d2b702134':('added', 'belmont-powder-mill-site-new-woodstock', 'Belmont Powder Mill site', '3248 East Road, New Woodstock, NY (HMdb 268400 at 42.88003, -75.84681)', ''),
+ 'L90e60f13dd':('added', 'hamilton-ghost-town-nv', 'Hamilton (Treasure Hill)', 'White Pine County, NV (39.25306, -115.485)', ''),
+ 'L9768cf1065':('nosource', '', 'first federal post office, Denver', 'Denver, Colorado', "The Tenth Circuit court's building history says the Treasury built the first Denver post office and courthouse on the south corner of 16th and Arapahoe Streets in 1884-1886, Second Empire style, replaced by the 1910-1916 building now the Byron White Courthouse (already on the Atlas). Denver Public Library index cards list articles on its building. No source read says what became of the 1880s building or what is on its corner now."),
+ 'La60b0b9a51':('added', 'new-haven-green', 'New Haven Green', 'New Haven, Connecticut', ''),
+ 'Lad7b40d1c1':('added', 'knights-of-columbus-hall-denver', 'Knights of Columbus hall, Denver', 'Denver, Colorado', ''),
+ 'Lcce8d6cd0f':('added', 'galveston-causeway-1912', 'Galveston Causeway (1912)', 'Galveston, TX (Register point 29.2975, -94.8867)', ''),
+ 'Lce300bca43':('added', 'zincton-lucky-jim-mill-ruins', 'Zincton mill ruins', 'Highway 31A, about 15 km north-east of New Denver (50.03306, -117.20111, Wikipedia)', ''),
+ 'Lf0bc180fab':('nosource', '', 'Washington School', 'Oklahoma City, Oklahoma', "Metropolitan Library System's list of Oklahoma City Public Schools buildings gives two: Washington School, 315 S. Walker, 1894-1958, demolished about 1964; and Franklin School, 830 W. California, 1903-1959, called Washington 1960-1967, whose fate the list does not give. A video name alone cannot tell which was meant, and nothing read says the second stands."),
+}
