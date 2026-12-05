@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'athol-carnegie-library':('', '', '', '', 'Looked: Read New England Carnegies (archived copy) and library page: no cornerstone or opening date given.', ''),
+ 'atsf-roundhouse-las-vegas-nm':('', '', '', '', "Looked: Read Wikipedia: only 'completed in 1917' category; no dated start or finish.", ''),
+ 'bideford-parsonage-museum':('', '', '', '', "Looked: Read the Canadian Register page, the museum's own site and Tourism PEI: none gives a start or finish date.", ''),
+ 'burnside-plantation-williamsboro':('', '', '', '', "Looked: Read Wikipedia: only 'houses completed in the 19th century'; no dates.", ''),
+ 'cordell-carnegie-library-ok':('', '', '1912-01-18', 'opened', "National Register nomination (npgallery): 'The Library opened its doors to the public on January 18, 1912.' Nomination says constructed in 1911; no start date.", ''),
+ 'corrigan-building-kc':('', '', '', '', 'Looked: Read Clio tour (Crossroads): built with reinforced concrete, no start or finish date.', ''),
+ 'dierks-building-kc':('', '', '', '', "Looked: Read Clio tour stop: 'built in 1909'; no dates.", ''),
+ 'hamilton-union-church':('', '', '', '', "Looked: Read Wikipedia: 'built in 1886'; no dates.", ''),
+ 'hanford-mills':('', '', '', '', 'Looked: Read Wikipedia: mill improvements from 1868, museum later; no start or finish date for the building.', ''),
+ 'joplin-carnegie-library-mo':('1902-07-15', '', '', '', "Missouri National Register nomination (mostateparks.com PDF, archived 2022 copy): 'Construction of the library began on July 14, 1902, with ground broken on the 15th.' No finish date given in the nomination.", '', '1902-07-14'),
+ 'lawler-motor-company-stjo-mo':('', '', '', '', "Looked: Read Wikipedia: 'built in 1913'; no dates.", ''),
+ 'leeds-tithing-office':('', '', '', '', "Looked: Read Wikipedia: 'built in 1891-1892'; gives no start or finish date.", ''),
+ 'magnolia-manor-cairo':('', '', '', '', "Looked: Read Wikipedia: 'built in 1869'; no dates.", ''),
+ 'monroe-street-bridge-spokane':('', '', '1911-11-23', 'opened', 'Wikipedia (Monroe Street Bridge, Spokane): opened November 23, 1911. No start date given there.', ''),
+ 'moody-mansion-galveston':('', '', '1895', 'completed', "Moody Mansion's own site: 'an historic home completed in 1895'; Wikipedia agrees: 'completed in 1895'. No start date.", ''),
+ 'nora-store-union-county':('', '', '', '', "Looked: Read National Register nomination: 'constructed in 1907' by lead carpenter; no start or finish day.", ''),
+ 'old-city-road-stone-arch-bridge':('', '', '', '', "Looked: Read Wikipedia: 'constructed in 1898'; no dates.", ''),
+ 'princess-theatre-edmonton':('', '', '1915-03-08', 'opened', "Wikipedia (Princess Theatre, Edmonton): opened as a single-screen cinema on March 8, 1915; it 'had taken 10 months to build' (no start date given).", ''),
+ 'raynham-hall-oyster-bay':('', '', '', '', "Looked: Read Wikipedia: 'Built in 1738'; only bare year, no start or finish date.", ''),
+ 'revere-carnegie-library':('', '', '1903-11-18', 'opened', "Wikipedia (Revere Public Library): 'built in 1902 and officially opened on November 18, 1903'; New England Carnegies agrees: opened November 18. No start date given.", ''),
+ 'smith-appleby-house':('', '', '', '', "Looked: Read Wikipedia: 'built ... in 1696' (infobox 1697); only bare years, no start or finish date.", ''),
+}
