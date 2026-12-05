@@ -211,6 +211,18 @@ const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new S
 /* what the search box compares: lower case, accents off, apostrophes of every kind out (a phone types \u2019, a write-up may have ' or none:
    "St. Peter\u2019s", "St Peters" and "Chancellors" must all meet), and the full stop after a letter out ("St." is "St", "U.S." is "US"; 1.5 stays) */
 const HAY=new Map(), fold=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2018\u2019\u02bc\u2032`]/g,'').replace(/([a-z])\.(?![0-9])/g,'$1');
+/* A flame under the name of a place that burned (the owner, December 5, 2026: "a flame icon if the building has been burned and
+   rebuilt"). fi: [[year, letter]] from a source (tools/factrule.py, the fact "fire"): r this building burned and was rebuilt,
+   d it was damaged, p an EARLIER building on the spot burned and this one took its place, u it burned and is a ruin. Each
+   kind in its own words, one flame. A letter this copy does not know says nothing. */
+function fireWords(s){ const f=Array.isArray(s.fi)?s.fi:[], ys=k=>f.filter(x=>x&&x[1]===k).map(x=>x[0]), and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:''+a[0], out=[];
+  if(ys('r').length) out.push('Burned '+and(ys('r'))+', rebuilt');
+  if(ys('u').length) out.push('Burned '+and(ys('u')));
+  if(ys('d').length) out.push('Fire '+and(ys('d')));
+  if(ys('p').length) out.push('Earlier building burned '+and(ys('p')));
+  return out.length?'\u{1F525} '+out.map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t).join('; '):''; }
+/* the line under a place's name: its second name, town, years, brick, Legos, and a fire */
+function subBits(s){ return [s.name2,s.town,s.years,brickWords(s),legoWords(s),fireWords(s)].filter(Boolean).join(' \u00b7 '); }
 /* What a place says of its brick. bk: red brick y (the main thing), s (some), n (none). bc: the brick's own colour, r red, b buff or
    yellow, d dark, g glazed, p painted, m red with another, x no brick at all, u may be brick (covered walls or a pale facing: a picture cannot tell; a line only, no filter: the owner, December 5, 2026). fb: a source says fire brick is there. Painted brick is
    never red brick (tools/brickrule.py holds the rules). The Red brick filter still goes by bk alone. */
@@ -2855,7 +2867,7 @@ function renderDetail(s){
      place, and none for a reader who has not said where they start (the menu offers to set one) */
   const live=!!nearFrom(), tm=live?dtl(s):(homePicked()?d:null);
   const tEl=tm?el('span',{class:'dtime',id:'d-time',title:miTxt(tm.mi)+(live?' from where you are':' from '+H.name),text:(live||tm.est?'~':'')+fmtMin(tm.min)+(live?' from you':' from '+H.name)}):null;
-  const bits=[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ');
+  const bits=subBits(s);
   /* with the position on, leave the origin out: Google Maps then starts from where the phone is */
   const gd='https://www.google.com/maps/dir/?api=1'+(nearAt||!homePicked()?'':'&origin='+H.lat+','+H.lon)+'&destination='+dst.lat+','+dst.lon+'&travelmode=driving';
   const dir=ext(gd,'Directions','btn pri'); dir.setAttribute('aria-label','Directions in Google Maps'); dir.title='Directions in Google Maps'+(s.th?', to the parking spot':'');
@@ -3116,7 +3128,7 @@ function legoSection(s){ if(!U.lego) U.lego={}; const d=el('details',{class:'sec
   const pickN=(id,lab,max,v)=>{ const x=el('select',{id:id,'aria-label':lab},el('option',{value:'',text:'\u2013'}),...Array.from({length:max},(_,i)=>el('option',{value:String(i+1),text:String(i+1)}))); x.value=v||''; return x; };
   const n0=/^(\d)x(\d+)$/.exec((mine()||{}).n||'')||[], rows=pickN('lego-r','Rows of pegs on one block',6,n0[1]), pegs=pickN('lego-p','Pegs in a row',12,n0[2]);
   const clr=el('button',{class:'btn sm',type:'button',id:'lego-clear'},'Clear my answer');
-  const show=()=>{ const m=mine(), sub=document.querySelector('#v-detail .sub2 .subw'); if(sub) sub.textContent=[s.name2,s.town,s.years,brickWords(s),legoWords(s)].filter(Boolean).join(' · ');
+  const show=()=>{ const m=mine(), sub=document.querySelector('#v-detail .sub2 .subw'); if(sub) sub.textContent=subBits(s);
     out.replaceChildren(); clr.hidden=!m; if(m) out.append(shareBox('lego',{place:s.name+(s.town?', '+s.town:''),id:s.id,k:m.k,t:m.t,n:m.n||'',text:m.x||''})); };
   const sync=()=>{ const w=d.querySelector('input[name=lego-k]:checked'); if(!w) return; U.lego[s.id]={k:w.value,t:trig.checked&&w.value!=='n'?1:0,x:note.value.trim(),d:new Date().toISOString().slice(0,10)}; if(w.value!=='n'&&rows.value&&pegs.value) U.lego[s.id].n=rows.value+'x'+pegs.value; saveNow(); HAY.delete(s.id); show(); };
   clr.addEventListener('click',()=>{ delete U.lego[s.id]; saveNow(); HAY.delete(s.id); d.querySelectorAll('input[name=lego-k]').forEach(i=>{ i.checked=false; }); trig.checked=false; note.value=''; rows.value=''; pegs.value=''; show(); });
@@ -3461,7 +3473,7 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(/^https?:\/\//i.test(v)){ g.hidden=false; g.replaceChildren(el('p',{class:'gonote',text:'That link carries no coordinates. In Google Maps, press and hold the spot, copy the two numbers it shows, and paste them here.'})); return true; }
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
-try{ window.__atlasGo={read:readCoords,brick:brickWords,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+try{ window.__atlasGo={read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
 try{ window.__atlasSet=(k,v)=>setPref(k,v); }catch(e){}      /* for the tests: a setting changed as the Settings sheet changes it */
 $('#q').addEventListener('input',debounce(e=>{ const v=e.target.value.trim(), spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); },150));
 $('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const v=e.target.value.trim(), c=readCoords(v); if(c) goTo(c.lat,c.lon,ll(c)); else if(v.length>=3&&!/^https?:\/\//i.test(v)) goLook(v); });
