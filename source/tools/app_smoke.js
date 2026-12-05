@@ -54,6 +54,11 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
   await page.click('#tab-log'); await page.waitForTimeout(600);
   ok('Log tab explains background recording', /screen off/.test(await page.locator('#v-log').innerText()));
   ok('battery button offered when Android may pause the app', await page.getByRole('button', { name: 'Stop Android pausing it' }).count() === 1);
+  // tapping the tab you are on must not move the page (the owner, December 5, 2026: "If you tap log while it's already selected, it's going to scroll slightly").
+  // The phone's tips were taken away at every redraw and put back a moment later, when the phone answered, so everything under them hopped.
+  { const h = await page.evaluate(() => { const v = document.querySelector('#v-log'), a = v.scrollHeight, n = v.querySelectorAll('button').length; document.querySelector('#tab-log').click(); return [a, v.scrollHeight, n, v.querySelectorAll('button').length]; });
+    ok('tapping Log again leaves the phone\'s tips where they are: the page is the same height at once', h[0] === h[1] && h[2] === h[3], JSON.stringify(h));
+    await page.waitForTimeout(500); ok('and still one battery button after the phone has answered again', await page.getByRole('button', { name: 'Stop Android pausing it' }).count() === 1); }
   await page.evaluate(() => { window.__denyStart = true; }); await page.getByRole('button', { name: 'Start a field log', exact: true }).click(); await page.waitForTimeout(800);
   ok('refused permission: clear message and no empty log left behind', /could not start/i.test(await page.locator('#banner').textContent()) && (await log()) === null && !(await page.isVisible('#recbar')));
   await page.evaluate(() => { window.__denyStart = false; }); await page.getByRole('button', { name: 'Start a field log', exact: true }).click(); await page.waitForTimeout(5000);
