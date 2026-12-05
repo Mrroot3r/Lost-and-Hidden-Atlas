@@ -1,0 +1,21 @@
+# Hours, looked up after the places were written (tools/hours.py set). id: (hours or ?, day read, page, [opens to visitors])
+HOURS={
+ 'barachois-inn-rustico':('?', '2026-12-05', 'https://www.barachoisinn.com/'),
+ 'bethany-presbyterian-church-greene-ga':('?', '2026-12-05', 'https://www.hmdb.org/m.asp?m=24619'),
+ 'circleville-school-wv':('?', '2026-12-05', 'https://npgallery.nps.gov/AssetDetail/NRIS/95001323'),
+ 'galveston-federal-building-1937':('?', '2026-12-05', 'https://tools.usps.com/locations/details/1364381'),
+ 'hope-baptist-church-clinton-ave-albany':('?', '2026-12-05', 'https://www.christianity.com/church-directory/star-of-bethlehem-missionary-baptist-church-14214'),
+ 'hotel-rueger-richmond':('?', '2026-12-05', 'https://www.historichotels.org/us/hotels-resorts/the-commonwealth'),
+ 'lee-county-courthouse-tupelo':('?', '2026-12-05', 'https://crms.leecountyms.gov'),
+ 'macdonald-farm-bartibog':("Closed: its operator, the Highland Society, did not open it for the 2025 season, and the site's page still says so", '2026-12-05', 'https://macdonaldfarm.ca/'),
+ 'ninth-street-baptist-church-lawrence-ks':('?', '2026-12-05', 'https://lawrencekstimes.com/2023/03/20/ninth-street-baptist-church-160-years/'),
+ 'oddfellows-home-safford':('?', '2026-12-05', 'https://en.wikipedia.org/wiki/Safford_City-Graham_County_Library'),
+ 'old-lock-pump-house-chesapeake-city':('?', '2026-12-05', 'https://corpslakes.erdc.dren.mil/visitors/projects.cfm?ID=E508200'),
+ 'old-yarmouth-academy':('?', '2026-12-05', 'https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=6527'),
+ 'our-lady-of-angels-church-albany':('?', '2026-12-05', 'https://findingyourpast.blogspot.com/2017/04/our-lady-of-angels-albany-ny.html'),
+ 'selkirk-dominion-post-office':('Gwen Fox Gallery and gift shop: Tuesday to Saturday 10 a.m. to 4 p.m.', '2026-12-05', 'https://myselkirk.ca/?p=801', True),
+ 'st-francis-church-fair-haven-new-haven':('Sunday Mass 9 a.m., 11 a.m. (Spanish); Tuesday and Wednesday 7 p.m. (Spanish); Thursday 9 a.m.; confession Tuesday 6 to 7 p.m.', '2026-12-05', 'https://newhavencatholic.org/mass-times/', True),
+ 'st-johns-lutheran-church-central-ave-albany':('?', '2026-12-05', 'https://www.faithstreet.com/church/st-john-lutheran-church-albany-ny'),
+ 'st-lukes-methodist-church-clinton-ave-albany':('?', '2026-12-05', 'https://www.livingplaces.com/ny/albany_county/albany_city/clinton_avenue_historic_district.html'),
+ 'st-pierre-jolys-convent-museum':('June to August, Wednesday to Sunday 10 a.m. to 4 p.m.; September to May by private tour', '2026-12-05', 'https://museestpierrejolys.ca/museum/', True),
+}
