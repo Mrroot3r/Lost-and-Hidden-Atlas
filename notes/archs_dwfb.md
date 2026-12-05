@@ -1,0 +1,14 @@
+# Architects run, December 5, 2026 (archs_dwfb)
+
+Scheduled architects job (job 11). 30 places were handed out by `archs.py next 30` and all 30 were looked at. Every row comes from the place's own sources, read with page.py (Wikipedia, the Park Service's records and nominations, the National Register cover form "Carnegie Libraries in Nebraska", the Carnegie Libraries of Iowa site, the Canadian Register, HMdb, library and park pages).
+
+- Got a name: 8: bedford-carnegie-library-ia (Wetherell & Gage), cherokee-carnegie-library-ia (Frank E. Wetherell; built by Hansen and Lambkin / W. W. Welch), alma-carnegie-library-ne (Patton & Miller), sidney-carnegie-library-ne (Fisher & Lawrie), carnegie-library-oakmont (Alden & Harlow, built by William Braithwait), st-paul-apostle-mechanicville (Edward W. Loth), grouseland-vincennes (William Lindsay), truman-home-independence-mo (James W. Adams).
+- Recorded as looked, nobody named: 22 (gila-valley-bank-globe, rehoboth-church-union, cape-nome-roadhouse, palace-station-az, farmers-bank-rustico, rochester-carnegie-library-in, brownsburg-carnegie-library, isaac-eddy-house-waterford, morse-farm-moravia, our-lady-of-guadalupe-conejos, ashcroft-manor-ranch, maison-laberge-ange-gardien, calvary-episcopal-burnt-hills, clarkson-legg-covered-bridge, old-slater-mill-pawtucket, colonial-michilimackinac, bedford-creek-bridge, wick-house-jockey-hollow, lawton-house-colonie, upper-peninsula-brewing-company-building, providence-lock-44-ludwig-mill, deer-creek-friends-meetinghouse).
+- Later: 0. One page failed: grouseland.org/faqs (connection reset); Wikipedia named the architect, so the place was recorded.
+
+Places where I hesitated:
+- cherokee-carnegie-library-ia: Wikipedia and the Carnegie Libraries of Iowa page both name Frank E. Wetherell; Wikipedia's Iowa list says "Wetherall and Gage". The builder differs: Wikipedia says Hansen and Lambkin, the Iowa Carnegie page says the accepted bid was W. W. Welch of Clarinda. Both builders kept.
+- sidney-carnegie-library-ne: the Nebraska cover form's table calls the Sidney library Mission/Spanish Colonial Revival, where Wikipedia and its own form say Tudor Revival; the address (740 Illinois St.) matches, so Fisher & Lawrie was recorded.
+- truman-home-independence-mo: James W. Adams is named for the 1885 enlargement; the 1867 house was built for George Porterfield Gates, the owner, who is not recorded.
+- calvary-episcopal-burnt-hills: the Register form says the original 1849 design is undocumented; Douglas Hedlund was architect only of the 1966-1978 restoration after the fire, so recorded as looked rather than giving him as the architect. A maintainer may prefer to record him.
+- old-slater-mill-pawtucket and palace-station-az: the only "builders" named are the owners (Slater and partners; Spence), so recorded as looked.
