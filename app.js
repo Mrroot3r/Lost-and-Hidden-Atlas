@@ -2360,7 +2360,11 @@ async function sendFile(name,text,type,btn){
   const blob=new Blob([text],{type:type});
   try{ const f=new File([blob],name,{type:type}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:name}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   try{ const a=el('a',{href:URL.createObjectURL(blob),download:name}); document.body.append(a); a.click(); a.remove(); }catch(e){ copy(text,btn); } }
-function renderLog(){
+/* The Log tab is drawn again after every button on it and when its own tab is tapped: it keeps its place (the owner, December 5, 2026:
+   "If you tap log while it's already selected, it's going to scroll slightly. It should definitely not do that"). */
+let logTips=null, logTipsKey='';      /* the phone's last answer about what stands in a recording's way (drawn in the Log tab) */
+function renderLog(){ const v=$('#v-log'), y=v?v.scrollTop:0; renderLog0(); if(v&&y) v.scrollTop=y; }
+function renderLog0(){
   const v=$('#v-log'); if(!v) return; v.textContent=''; if(!Array.isArray(U.logs)) U.logs=[];
   const top=el('div',{class:'sec pad'},el('h3',{text:'Field log'}));
   if(rec){ top.append(el('p',null,el('b',{text:'Recording: '}),rec.name),el('p',{class:'mono',id:'log-live',style:'font-size:13px',text:logSummary(rec)}),
@@ -2368,13 +2372,17 @@ function renderLog(){
   else { top.append(el('p',{text:'Records where you walk and lets you drop timed notes on the spot. Afterwards you get the track for mapping and a note list with times to line up against your footage.'}),
       el('div',{class:'row'},el('button',{class:'btn pri',type:'button',onclick:()=>startLog(null)},'Start a field log'),sel?el('button',{class:'btn',type:'button',onclick:()=>startLog(sel)},'Start at '+sel.name):null)); }
   if(NATIVE){ top.append(el('p',{class:'snote',style:'margin-top:8px',text:'Recording carries on with the screen off or the app in the background; Android shows a notification while it runs. If Android stops the app, the track so far is kept and the log picks up when you open the Atlas again.'}));
-    const tips=el('div',{class:'row',style:'margin-top:8px'}); top.append(tips);
-    AT.call('status').then(st=>{
-      if(st.gps===false) tips.before(el('p',{class:'pn',text:'Location is switched off on this phone, so nothing can be recorded until it is on.'}));
-      if(st.battery===false) tips.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('battery')},'Stop Android pausing it'));
-      if(st.background===false) tips.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('appSettings')},'Allow location all the time'));
-      if(st.battery===false||st.background===false) tips.after(el('p',{class:'snote',style:'margin-top:6px',text:(st.battery===false?'"Stop Android pausing it" asks Android not to shut the app down to save battery, the usual reason a recording ends early. ':'')+(st.background===false?'"Allow location all the time" is optional: under Permissions, Location. It lets Android restart a recording by itself.':'')}));
-    }).catch(()=>{}); }
+    /* what stands in a recording's way, by the phone's own word. Drawn at once from its last answer, and again only when the answer changes:
+       drawn afresh from nothing at every redraw, these lines vanished and came back a moment later and the page under them hopped. */
+    const tips=el('div',{id:'log-tips'}); top.append(tips);
+    const draw=st=>{ tips.textContent=''; if(!st) return;
+      if(st.gps===false) tips.append(el('p',{class:'pn',text:'Location is switched off on this phone, so nothing can be recorded until it is on.'}));
+      const row=el('div',{class:'row',style:'margin-top:8px'});
+      if(st.battery===false) row.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('battery')},'Stop Android pausing it'));
+      if(st.background===false) row.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('appSettings')},'Allow location all the time'));
+      if(row.children.length) tips.append(row);
+      if(st.battery===false||st.background===false) tips.append(el('p',{class:'snote',style:'margin-top:6px',text:(st.battery===false?'"Stop Android pausing it" asks Android not to shut the app down to save battery, the usual reason a recording ends early. ':'')+(st.background===false?'"Allow location all the time" is optional: under Permissions, Location. It lets Android restart a recording by itself.':'')})); };
+    draw(logTips); AT.call('status').then(st=>{ const k=[st.gps,st.battery,st.background].join(); if(k!==logTipsKey){ logTipsKey=k; logTips=st; draw(st); } }).catch(()=>{}); }
   else top.append(el('p',{class:'snote',style:'margin-top:8px',text:'It only records while this page is open and the screen is on. The Atlas keeps the screen awake while it records, where the phone allows. Logs are saved in this browser and are included in your backup.'}));
   const pick=el('input',{type:'file',id:'walk-file',hidden:true,onchange:e=>{ const f=e.target.files[0]; e.target.value=''; if(f) openWalk(f); }});
   top.append(el('div',{class:'row',style:'margin-top:10px'},el('button',{class:'btn sm',type:'button',onclick:()=>pick.click()},'Open a shared walk or GPX file'),pick));
@@ -3405,6 +3413,15 @@ let guideBuilt=false;
 function dataSections(v){
   const sec=(title,open,kids)=>{ const b=el('div',{class:'gb'}); kids.forEach(k=>k&&b.append(k)); return el('details',{class:'pad',open:open},el('summary',{text:title}),b); };
   const P=t=>el('p',{text:t});
+  /* the debug report: with the other things about the app itself (it was in the Guide tab until December 5, 2026; the owner: "the debug thing
+     should be in settings ... rather than guide") */
+  { const cnt=el('p',{class:'mono',style:'font-size:12px'}), say=()=>{ cnt.textContent='The diary holds '+dbg.length.toLocaleString()+' line'+(dbg.length===1?'':'s')+(dbg.length?', the oldest from '+new Date(dbg[0][0]*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'. It keeps the last 1,500.'; };
+    const sv=el('button',{class:'btn sm',id:'dbg-save',type:'button'},'Save debug report'), cl=el('button',{class:'btn sm',id:'dbg-clear',type:'button'},'Empty the diary');
+    sv.addEventListener('click',()=>{ sv.disabled=true; dbgSave(); const d=new Date(), z=n=>String(n).padStart(2,'0'); debugReport().then(t=>sendFile('atlas-debug-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json',t,'application/json',sv)).catch(()=>banner('The report could not be made.',true,6000)).then(()=>{ sv.disabled=false; }); });
+    cl.addEventListener('click',()=>{ dbg=[]; dbgSave(); say(); });
+    const dsec=sec('Debug report',false,[P('When something goes wrong, or looks wrong, this helps find out why. The app keeps a short diary of what it did and the reasons: which pictures made which pins and how far apart they were, what was opened, any fault. Nothing is sent by itself. "Save debug report" makes one file with the diary, your settings and your last three walks: the track, and where and when each picture was taken, but no pictures. An older walk comes too when it is the one showing on the map.'),
+      P('It holds where you walked. Hand it only to somebody you would tell that.'),cnt,el('div',{class:'row'},sv,cl)]);
+    dsec.addEventListener('toggle',say); say(); v.append(dsec); }
   /* your data */
   const out=el('textarea',{id:'bk-out',readOnly:true,style:'min-height:90px;font-family:var(--fm);font-size:11.5px'});
   const dump=()=>JSON.stringify(U);
@@ -3543,14 +3560,6 @@ function renderGuide(){
   v.append(sec('Settings, backups and storage',false,[P('Backups, restoring, offline map storage and the app\'s own settings are under the gear: tap More under the map, then the gear next to Done.'),
     el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>openSettings()},'Open Settings')),P('Settings holds: colours, units and clock; how the map opens and your start place; Near me (how far to list, when to buzz); the field log; the episode kit; trimming a shared walk; backups; where the app gets its places; offline storage.'),
     el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>{ openSheet(); showSettings(true); }},'Open settings'))]));
-  /* the debug report: one tap from the Guide tab, so it is easy to reach standing in a field */
-  { const cnt=el('p',{class:'mono',style:'font-size:12px'}), say=()=>{ cnt.textContent='The diary holds '+dbg.length.toLocaleString()+' line'+(dbg.length===1?'':'s')+(dbg.length?', the oldest from '+new Date(dbg[0][0]*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'. It keeps the last 1,500.'; };
-    const sv=el('button',{class:'btn sm',id:'dbg-save',type:'button'},'Save debug report'), cl=el('button',{class:'btn sm',id:'dbg-clear',type:'button'},'Empty the diary');
-    sv.addEventListener('click',()=>{ sv.disabled=true; dbgSave(); const d=new Date(), z=n=>String(n).padStart(2,'0'); debugReport().then(t=>sendFile('atlas-debug-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json',t,'application/json',sv)).catch(()=>banner('The report could not be made.',true,6000)).then(()=>{ sv.disabled=false; }); });
-    cl.addEventListener('click',()=>{ dbg=[]; dbgSave(); say(); });
-    const dsec=sec('Debug report',false,[P('When something goes wrong, or looks wrong, this helps find out why. The app keeps a short diary of what it did and the reasons: which pictures made which pins and how far apart they were, what was opened, any fault. Nothing is sent by itself. "Save debug report" makes one file with the diary, your settings and your last three walks: the track, and where and when each picture was taken, but no pictures. An older walk comes too when it is the one showing on the map.'),
-      P('It holds where you walked. Hand it only to somebody you would tell that.'),cnt,el('div',{class:'row'},sv,cl)]);
-    dsec.addEventListener('toggle',say); say(); v.append(dsec); }
   v.append(sec('About this data',false,[
     P(BASE.length+' places, built '+D.built+'. '+BASE.filter(s=>s.tm).length+' have an old USGS map overlay. Pins: '+BASE.filter(s=>s.prec==='exact').length+' exact, '+BASE.filter(s=>s.prec==='site').length+' on site, '+BASE.filter(s=>s.prec==='area').length+' approximate.'),
     P('Drive times from the listed start cities were calculated by road with no traffic, so add a little. A place more than about 450 miles from your start city, or with no road to it, shows a rough estimate marked ~. Pick your own start point from "Drive times from."'),
