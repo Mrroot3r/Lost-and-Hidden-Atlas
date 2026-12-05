@@ -115,6 +115,13 @@ const { chromium } = require('playwright');
     await p.evaluate(id=>window.atlasOpen(id),PID); await p.waitForTimeout(900); await p.click('#been-yes'); await p.waitForTimeout(500);
     ok('one tap marks it Visited, and the offer goes away',(await st())==='visited'&&!(await p.evaluate(()=>document.querySelector('#v-detail #been-offer'))),await st());
     ok('a place already visited is not offered again on the walk',(await p.evaluate(()=>window.__atlasTrack.been('logE'))).length===0);
+    // a walk that only passed the place counts too, on the place's page (the owner, December 5, 2026: "A walk that passes close should count"):
+    // his walk went 25 m from a pin, the nearest picture was 150 m off, and the offer named a walk three weeks old
+    { const P2='old-albany-academy', o2=await p.evaluate(async id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id), l=window.__atlasTrack.log('logE'), m=1/111320;
+        l.media.forEach(x=>{ x.la=s.lat+0.02; x.lo=s.lon; }); l.pts=[]; for(let i=-40;i<=40;i++) l.pts.push([+(s.lat+30*m).toFixed(6),+(s.lon+i*5*m).toFixed(6),l.t0+i+40]);
+        window.atlasOpen(id); await new Promise(r=>setTimeout(r,900)); const o=document.querySelector('#v-detail #been-offer'); return o?o.textContent:null; },P2);
+      ok('a walk that passed 30 m from a place, with no picture near, is offered on its page: the walk, its day, how close',!!o2&&/passed about/.test(o2)&&/Made-up walk logE/.test(o2)&&/(January|February|March|April|May|June|July|August|September|October|November|December) \d/.test(o2)&&/\b(100 ft|30 m)\b/.test(o2),String(o2));
+      ok('but the walk\'s own card lists only places with a picture, so a walk through a town stays short',(await p.evaluate(()=>window.__atlasTrack.been('logE'))).length===0); }
     await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); }
   // ---- switched off in Settings, a walk's pictures make no pins
   await p.evaluate(()=>window.__atlasSet('photoPins',false)); const off=await p.evaluate(()=>window.__atlasTrack.pins('logC'));

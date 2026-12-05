@@ -58,6 +58,19 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   ok('the pins those pictures made come with it',Array.isArray(R.pins)&&R.pins.length===2&&R.pins.every(x=>x.from&&x.from.log==='logA'),JSON.stringify(R.pins&&R.pins.map(x=>x.id)));
   { const q=(R.pins||[]).find(x=>x.id===mv.id), other=(R.pins||[]).find(x=>x.id!==mv.id);
     ok('a moved pin comes with where the reader put it; one left alone does not',!!q&&Array.isArray(q.to)&&Math.abs(q.to[0]-mv.lat)<1e-6&&Math.abs(q.to[1]-mv.lon)<1e-6&&!!other&&!other.to,JSON.stringify([q&&q.to,other&&other.to])); }
+  // the phone's own record of every position fix (the owner, December 5, 2026: "please start recording the accuracy"): read and summed up here
+  { const FX=['1796000000,40.000000,-75.000000,3.9,1.2,f,k,40.00000,-75.00000','1796000002,40.000010,-75.000000,4.1,1.3,f,s','1796000004,40.000030,-75.000000,4.0,1.2,f,k,40.00003,-75.00000',
+      '1796000006,40.000050,-75.000000,60.0,-1,g,a','1796000008,40.000400,-75.000000,5.0,1.1,f,k,40.00040,-75.00000','1796000010,40.000410,-75.000000,-1,-1,f,f','not a line',''].join('\n');
+    const S=await p.evaluate(t=>window.__atlasDbg.fixes(t),FX);
+    ok('fixes: counted, by where they came from and by what became of each',!!S&&S.n===6&&S.kept===3&&S.src.f===5&&S.src.g===1&&S.why.k===3&&S.why.s===1&&S.why.a===1&&S.why.f===1,JSON.stringify(S));
+    ok('fixes: the accuracy the phone claimed: the middle and the worst',!!S&&S.acc&&S.acc.med===4.1&&S.acc.max===60,JSON.stringify(S&&S.acc));
+    ok('fixes: a jump is found: 39 m in 2 s',!!S&&S.jumps.length===1&&S.jumps[0].m===39&&S.jumps[0].s===2&&S.jumps[0].t===1796000008,JSON.stringify(S&&S.jumps));
+    ok('fixes: and said in words',!!S&&/6 fixes/.test(S.words)&&/blended/.test(S.words)&&/3 kept/.test(S.words)&&/1 jump/.test(S.words)&&/39 m in 2 s/.test(S.words),S&&S.words);
+    R.walks[0].fx=FX; }
+  // deleting a walk takes its untouched photo pins with it; one the reader moved or named stays (his third pin, December 5, came from a walk he had deleted)
+  { const G=await p.evaluate(()=>{ const before=window.__atlasNM.sites().filter(x=>x.mine).map(x=>x.id), n=window.__atlasTrack.drop('logA'); return {n:n,before:before,after:window.__atlasNM.sites().filter(x=>x.mine).map(x=>x.id),log:!!window.__atlasTrack.log('logA')}; }); d=await D();
+    ok('deleting a walk takes the photo pin nobody touched, and keeps the one that was moved',G.n===1&&G.before.length===2&&G.after.length===1&&G.after[0]===mv.id&&!G.log,JSON.stringify(G));
+    ok('and the diary says so',d.some(x=>/^log deleted/.test(x)&&/Made-up walk/.test(x)&&/1 untouched/.test(x)&&/1 .*stay/.test(x)),d.filter(x=>/^log /.test(x)).join(' | ')); }
   // the button
   await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.click('#tab-guide'); await p.waitForTimeout(500);
   const B=await p.evaluate(()=>{ const s=[...document.querySelectorAll('#v-guide details summary')].find(x=>/^Debug report/.test(x.textContent)); if(!s) return null; s.parentNode.open=true; const d=s.parentNode; return {save:!!d.querySelector('#dbg-save'),clear:!!d.querySelector('#dbg-clear'),text:d.textContent}; });
@@ -71,6 +84,7 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   const out=(r.stdout||'')+(r.stderr||'');
   ok('replay.js plays the report back: the walk, the pins the pictures make now, and why',r.status===0&&/Made-up walk/.test(out)&&/a2\.jpg.*joins/.test(out)&&/b1\.jpg.*new pin/.test(out)&&/2 pins now, 2 in the report/.test(out),out.slice(-500));
   ok('replay.js says which pins the reader moved and how far from where the camera stood',/moved 1 of 2 pins/.test(out)&&/\b30 m\b/.test(out),out.slice(-700));
+  ok('replay.js reads the phone\'s fixes out: how many, the accuracy claimed, the jump',/6 fixes/.test(out)&&/39 m in 2 s/.test(out),out.slice(-900));
   ok('it saves pictures of what the phone showed: the walk and each picture in the viewer',fs.existsSync(path.join(dir,'out'))&&fs.readdirSync(path.join(dir,'out')).filter(x=>/\.png$/.test(x)).length>=4,fs.existsSync(path.join(dir,'out'))?fs.readdirSync(path.join(dir,'out')).join():'no folder');
   ok('it will not write into the repository or the working folder: a real walk stays out',cp.spawnSync(process.execPath,[path.join(__dirname,'replay.js'),f,'--url',url,'--out',path.join(__dirname,'..','research','replay')],{encoding:'utf8',timeout:60000}).status!==0);
   fs.rmSync(dir,{recursive:true,force:true});

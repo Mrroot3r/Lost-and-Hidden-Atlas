@@ -187,17 +187,25 @@ public class TrackService extends Service implements LocationListener {
         fixes++;
         lastAccuracy = acc;
         lastFixAt = System.currentTimeMillis();
-        double[] p = filter(l.getLatitude(), l.getLongitude(), acc, l.hasSpeed() ? l.getSpeed() : -1f, t);
-        if (p == null || acc > MAX_ACCURACY_M) return;
+        float rawAcc = l.hasAccuracy() ? l.getAccuracy() : -1f, speed = l.hasSpeed() ? l.getSpeed() : -1f;
+        double[] p = filter(l.getLatitude(), l.getLongitude(), acc, speed, t);
+        if (p == null || acc > MAX_ACCURACY_M) {
+            fix(l, t, rawAcc, speed, p == null ? FixLine.HELD : FixLine.POOR, 0, 0);
+            return;
+        }
         checkNear(p[0], p[1]); // before the "have we moved" test: a list the page has just sent must not wait for the next step
         if (haveLast) {
             double d = dist(lastLat, lastLon, p[0], p[1]);
             // a step no bigger than the phone's own doubt is not a step: when it says it is unsure by more than 10 m
             // (indoors, mostly) the point has to be 0.6 of that doubt away before it is saved
-            if (d < (acc > 10f ? Math.max(minStep, 0.6 * acc) : minStep)) return;
+            if (d < (acc > 10f ? Math.max(minStep, 0.6 * acc) : minStep)) {
+                fix(l, t, rawAcc, speed, FixLine.TOO_CLOSE, 0, 0);
+                return;
+            }
             meters += d;
         }
         TrackStore.append(this, logId, p[0], p[1], t / 1000L);
+        fix(l, t, rawAcc, speed, FixLine.KEPT, p[0], p[1]);
         lastLat = p[0];
         lastLon = p[1];
         haveLast = true;
@@ -211,6 +219,13 @@ public class TrackService extends Service implements LocationListener {
                 nm.notify(NOTE_ID, note(status()));
             } catch (Exception ignored) {}
         }
+    }
+
+    /** Every fix goes into the log's fix file, kept or not, with what the phone claimed for it (FixLine): the debug report reads it. */
+    private void fix(Location l, long t, float accuracy, float speed, char what, double keptLat, double keptLon) {
+        try {
+            TrackStore.appendFix(this, logId, FixLine.line(t / 1000L, l.getLatitude(), l.getLongitude(), accuracy, speed, l.getProvider(), what, keptLat, keptLon));
+        } catch (Exception ignored) {}
     }
 
     /**

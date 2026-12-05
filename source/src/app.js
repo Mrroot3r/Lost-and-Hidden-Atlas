@@ -1878,6 +1878,15 @@ function nmPush(force){ if(!NATIVE) return; const S=nmSet(), p=geo.ll||(U.last&&
 let rec=null, recLine=null, recMarks=[], shownLog=null, shownLayers=[], wake=null, recTick=0;
 
 const logById=id=>(U.logs||[]).find(l=>l.id===id);
+/* Deleting a walk takes with it the pins its pictures made that nobody has touched: with the walk gone they have no pictures and
+   nothing to say (the owner, December 5, 2026: a false start, deleted, left a "Photo spot" behind that read as a third pin).
+   A pin he named, moved, noted, marked, starred or put on a trip is his by then, and stays. */
+function logPins(l){ const mine=(U.custom||[]).filter(x=>x.from&&x.from.ph&&x.from.log===l.id), trip=U.trip||[], gone=mine.filter(x=>x.auto&&!U.moved[x.id]&&!(U.notes||{})[x.id]&&!(U.status||{})[x.id]&&!(U.visits||{})[x.id]&&!isFav(x.id)&&trip.indexOf(x.id)<0);
+  return {mine:mine,gone:gone}; }
+function dropLog(l){ const P=logPins(l), ids=new Set(P.gone.map(x=>x.id)), kept=P.mine.length-P.gone.length;
+  dlog('log','deleted: '+l.name+'; '+P.gone.length+' untouched photo pin'+(P.gone.length===1?'':'s')+' went with it, '+kept+' named or moved one'+(kept===1?' stays':'s stay'));
+  if(shownLog===l.id) hideLog(); if(ids.size){ U.custom=U.custom.filter(x=>!ids.has(x.id)); if(sel&&ids.has(sel.id)){ sel=null; drawSel(); } }
+  U.logs=U.logs.filter(x=>x!==l); saveNow(); if(NATIVE) AT.call('remove',{logId:l.id}).catch(()=>{}); if(ids.size) refresh(); return P.gone.length; }
 const trackMi=pts=>{ let m=0; for(let i=1;i<pts.length;i++) m+=hav(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]); return m; };
 const hms=s=>{ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60; return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(x).padStart(2,'0'); };
 const logSummary=l=>fmtMi(trackMi(ptsOf(l)),2)+' · '+hms((l.t1||Math.round(Date.now()/1000))-l.t0)+' · '+l.notes.length+(l.notes.length===1?' note':' notes');
@@ -1923,7 +1932,7 @@ function stopLog(){ if(!rec) return;
   if(NATIVE&&!stopLog.flushed){ /* stop the phone's recorder first, then collect the last points it saved */
     AT.call('stop').catch(()=>{}).then(natSync).then(()=>{ stopLog.flushed=true; try{ stopLog(); }finally{ stopLog.flushed=false; } }); return; }
   clearInterval(natTick); const l=rec; l.t1=Math.round(Date.now()/1000); rec=null; delete U.rec; dropAwake(); clearRec(); syncRec();
-  { let gap=0; for(let i=1;i<l.pts.length;i++) gap=Math.max(gap,l.pts[i][2]-l.pts[i-1][2]); dlog('log','stopped: '+l.name+', '+l.pts.length+' points in '+hms(l.t1-l.t0)+', longest wait between two '+gap+' s, '+l.notes.length+' notes'); if(NATIVE) AT.call('status').then(st=>dlog('phone',JSON.stringify(st).slice(0,380)),()=>{}); }
+  { let gap=0; for(let i=1;i<l.pts.length;i++) gap=Math.max(gap,l.pts[i][2]-l.pts[i-1][2]); dlog('log','stopped: '+l.name+', '+l.pts.length+' points in '+hms(l.t1-l.t0)+', longest wait between two '+gap+' s, '+l.notes.length+' notes'); if(NATIVE){ AT.call('status').then(st=>dlog('phone',JSON.stringify(st).slice(0,380)),()=>{}); AT.call('fixes',{logId:l.id}).then(r=>dlog('fixes',l.name+': '+fixWords(fixSum(r&&r.text))),()=>{}); } }
   if(!l.pts.length&&!l.notes.length){ U.logs=U.logs.filter(x=>x!==l); saveNow(); banner('Nothing was recorded, so the log was discarded.',false,5000); if(view==='log') renderLog(); return; }
   saveNow(); banner('Field log saved: '+logSummary(l)+'.',false,6000); showLog(l,true); showView('log');
   if(NATIVE) (pref('autoPhotos')?scanMedia(l,false).catch(()=>{}):Promise.resolve()).then(()=>pref('autoBackup')?backupFile():null).catch(()=>{}); }
@@ -1989,7 +1998,7 @@ const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
 const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
 /* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
 function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
-try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
 function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
@@ -2053,9 +2062,18 @@ function beenNear(l){ const out=new Map(); if(!l||l===rec) return [];
     const n=P.filter(p=>hav(q.lat,q.lon,p[0],p[1])*1609.34<=BEEN_NEAR).length; if(n) out.set(s.id,{s:s,n:n}); });
   return [...out.values()].sort((a,b)=>b.n-a.n); }
 function beenYes(s){ dlog('been',s.id+' marked Visited from the offer'); U.status[s.id]='visited'; save(); syncMarkers(); banner('Marked Visited: '+s.name+'.',false,3000); }
+/* how close a walk's track came to a place, in metres, when within BEEN_NEAR; null otherwise */
+function beenPass(l,s){ if(!l||l===rec||!l.pts||!l.pts.length) return null; const q=pos(s); let best=Infinity;
+  for(const p of l.pts){ if(Math.abs(p[0]-q.lat)>0.0008||Math.abs(p[1]-q.lon)>0.0012) continue; const m=hav(q.lat,q.lon,p[0],p[1])*1609.34; if(m<best) best=m; }
+  return best<=BEEN_NEAR?best:null; }
+const beenDay=l=>{ const d=new Date(l.t0*1000); return d.toLocaleDateString('en-US',d.getFullYear()===new Date().getFullYear()?{month:'long',day:'numeric'}:{month:'long',day:'numeric',year:'numeric'}); };
+/* On a place's page: the newest walk that took a picture near it or passed close to it, named with its day (the owner, December 5, 2026:
+   his walk went 25 m from a pin, its nearest picture was 150 m off, and the offer named a walk three weeks old, the only one with a picture
+   near). A walk's own card still lists only places with a picture (beenNear), or a walk through a town would list the town. */
 function beenOffer(s){ if(s.mine) return null; const my=U.status[s.id]; if(my==='visited'||my==='filmed') return null;
-  for(const l of (U.logs||[])){ const o=beenNear(l).find(x=>x.s.id===s.id); if(o) return el('p',{class:'snote been',id:'been-offer',style:'display:block'},'You took '+o.n+' picture'+(o.n===1?'':'s')+' near here on the walk "'+l.name+'". Been here? ',
-      el('button',{class:'btn sm',id:'been-yes',type:'button',onclick:()=>{ beenYes(s); renderDetail(s); }},'Yes, mark it Visited')); }
+  const yes=()=>el('button',{class:'btn sm',id:'been-yes',type:'button',onclick:()=>{ beenYes(s); renderDetail(s); }},'Yes, mark it Visited');
+  for(const l of (U.logs||[]).slice().sort((a,b)=>(b.t0||0)-(a.t0||0))){ const o=beenNear(l).find(x=>x.s.id===s.id), by=o?null:beenPass(l,s); if(!o&&by==null) continue;
+    return el('p',{class:'snote been',id:'been-offer',style:'display:block'},(o?'You took '+o.n+' picture'+(o.n===1?'':'s')+' near here on the walk "'+l.name+'" ('+beenDay(l)+').':'Your walk "'+l.name+'" ('+beenDay(l)+') passed about '+nmDist(by/1609.344)+' from here.')+' Been here? ',yes()); }
   return null; }
 function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}), again=x=>{ saveNow(); HAY.delete(s.id); refresh(); const y=byId((x||s).id); if(y) select(y,null); else deselect(); };
   if(s.mv&&!U.moved[s.id]) box.append(el('div',{class:'phmove'},el('p',{class:'snote',style:'display:block',text:'This pin is where you stood to take the picture'+(ph.length>1?'s':'')+'. Move it onto the building.'}),
@@ -2356,7 +2374,7 @@ function renderLog(){
     const sw=el('button',{class:'btn sm',type:'button'},'Share this walk'); sw.addEventListener('click',()=>{ const tl=trimmed(l); if(!tl){ banner(TOOSHORT,true,10000); return; } sw.disabled=true; sw.textContent='Packing…'; walkFile(tl).then(t=>sendFile(fn+'.atlas.json',t,'application/json',sw)).catch(()=>banner('The walk could not be packed.',true,6000)).then(()=>{ sw.disabled=false; sw.textContent='Share this walk'; }); });
     const es=vids(l).length?el('button',{class:'btn sm',type:'button'},'Edit sheet'):null; if(es) es.addEventListener('click',()=>sendFile(fn+'-edit-sheet.txt',editSheet(l),'text/plain',es));
     const ek=l.pts.length>1?el('button',{class:'btn sm'+(kitOpen===l.id?' on':''),type:'button','aria-expanded':String(kitOpen===l.id),onclick:()=>{ kitOpen=kitOpen===l.id?null:l.id; renderLog(); }},'Episode kit'):null;
-    const del=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false; del.addEventListener('click',()=>{ if(!armed){ armed=true; del.textContent='Really delete?'; setTimeout(()=>{ armed=false; del.textContent='Delete'; },4000); return; } if(shownLog===l.id) hideLog(); U.logs=U.logs.filter(x=>x!==l); saveNow(); if(NATIVE) AT.call('remove',{logId:l.id}).catch(()=>{}); renderLog(); });
+    const del=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false; del.addEventListener('click',()=>{ if(!armed){ armed=true; const n=logPins(l).gone.length; del.textContent='Really delete?'+(n?' Its '+n+' unnamed photo pin'+(n===1?'':'s')+' go too':''); setTimeout(()=>{ armed=false; del.textContent='Delete'; },4000); return; } dropLog(l); renderLog(); });
     const site=l.site&&byId(l.site);
     const box=el('div',{class:'sec pad logitem'},title,el('p',{class:'sub2',text:new Date(l.t0*1000).toLocaleString([],{hour12:H12(),dateStyle:'medium',timeStyle:'short'})+' · '+logSummary(l)}),
       el('div',{class:'row',style:'margin-top:6px'},map?el('button',{class:'btn sm'+(shown?' on':''),type:'button',onclick:()=>{ if(shown) hideLog(); else showLog(l,true); renderLog(); }},shown?'Hide on map':'Show on map'):null,map&&(l.media||[]).length?el('button',{class:'btn sm',type:'button',onclick:()=>{ goMedia(l,(l.media||[]).slice().sort((a,b)=>a.t-b.t)[0]); }},'Photos and videos'):null,sw,gx,cp,es,ek,ren,del),
@@ -3578,6 +3596,22 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
 try{ window.__atlasGo={read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+/* The phone's record of every position fix for a walk (FixLine.java in the Android app): seconds,lat,lon,accuracy,speed,source,what[,keptLat,keptLon].
+   fixSum() counts them: where they came from, what became of each, the accuracy the phone claimed, and jumps (15 m or more between two
+   fixes at over 6 m a second: a person does not move like that). It cannot say where the reader really was; it says whether the phone's
+   own fixes wandered, and how sure the phone said it was while they did (the owner, December 5, 2026: a walk drifted into a lake at "4 m"). */
+function fixSum(text){ const F=[]; String(text||'').split('\n').forEach(l=>{ const p=l.split(','); if(p.length<7) return; const t=+p[0], la=+p[1], lo=+p[2]; if(!isFinite(t)||!isFinite(la)||!isFinite(lo)) return; F.push({t:t,la:la,lo:lo,acc:+p[3],spd:+p[4],src:p[5],why:p[6],kla:p.length>8?+p[7]:null,klo:p.length>8?+p[8]:null}); });
+  const o={n:F.length,kept:0,src:{},why:{},acc:null,jumps:[],off:null,t0:F.length?F[0].t:0,t1:F.length?F[F.length-1].t:0}, A=[], O=[];
+  F.forEach((f,i)=>{ o.src[f.src]=(o.src[f.src]||0)+1; o.why[f.why]=(o.why[f.why]||0)+1; if(f.why==='k'){ o.kept++; if(f.kla!=null) O.push(hav(f.la,f.lo,f.kla,f.klo)*1609.34); } if(f.acc>=0) A.push(f.acc);
+    if(i){ const g=F[i-1], m=hav(g.la,g.lo,f.la,f.lo)*1609.34, dt=Math.max(1,f.t-g.t); if(m>=15&&m/dt>6) o.jumps.push({t:f.t,m:Math.round(m),s:f.t-g.t,acc:f.acc,src:f.src}); } });
+  const mid=a=>{ const b=a.slice().sort((x,y)=>x-y); return b.length?b[b.length>>1]:null; };
+  if(A.length){ const b=A.slice().sort((x,y)=>x-y); o.acc={med:mid(A),p90:b[Math.min(b.length-1,Math.floor(b.length*0.9))],max:b[b.length-1]}; }
+  if(O.length) o.off={med:Math.round(mid(O)),max:Math.round(Math.max.apply(null,O))};
+  return o; }
+function fixWords(o){ if(!o||!o.n) return 'no fixes written down (a recording from before this was kept, or not made by the Android app)'; const SRC={g:'GPS alone',f:'the blended position',n:'the network',p:'another app\u2019s fixes',o:'an unnamed source'}, ks=Object.keys(o.src).sort((a,b)=>o.src[b]-o.src[a]);
+  const from=ks.length===1?'all from '+(SRC[ks[0]]||ks[0]):ks.map(k=>o.src[k]+' from '+(SRC[k]||k)).join(', '), w=o.why, clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});
+  return o.n+' fix'+(o.n===1?'':'es')+', '+from+(o.acc?'; the phone claimed '+o.acc.med+' m in the middle, '+o.acc.p90+' m for nine in ten, '+o.acc.max+' m at worst':'; no accuracy given')+'; '+o.kept+' kept'+(w.s?', '+w.s+' dropped as too close to the last point':'')+(w.a?', '+w.a+' dropped as too poor':'')+(w.f?', '+w.f+' held back by the smoothing':'')
+    +(o.off?'; smoothing moved a kept point '+o.off.med+' m in the middle, '+o.off.max+' m at most':'')+'; '+(o.jumps.length?o.jumps.length+' jump'+(o.jumps.length===1?'':'s')+': '+o.jumps.slice(0,6).map(j=>j.m+' m in '+j.s+' s at '+clock(j.t)+(j.acc>=0?' (claimed '+j.acc+' m)':'')).join(', ')+(o.jumps.length>6?' and more':''):'no jumps'); }
 /* the debug report: the diary, what made it, and the last walks whole (track, notes, where and when each picture was taken and which
    pin it went to, the pins themselves), but no picture, not even a preview. It holds where the reader walked, and says so. */
 function debugReport(){ const walks=(U.logs||[]).filter(l=>l!==rec).slice(0,3).map(l=>Object.assign({},l,{media:(l.media||[]).map(m=>{ const c=Object.assign({},m); delete c.th; return c; })})), ids=new Set(walks.map(l=>l.id));
@@ -3585,8 +3619,10 @@ function debugReport(){ const walks=(U.logs||[]).filter(l=>l!==rec).slice(0,3).m
     set:U.set||{},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
     diary:dbg,walks:walks,pins:(U.custom||[]).filter(x=>x.from&&x.from.ph&&ids.has(x.from.log)).map(x=>U.moved[x.id]?Object.assign({},x,{to:U.moved[x.id]}):x)};   /* to: where the reader moved the pin, beside where the camera stood */
   const done=()=>JSON.stringify(o);
-  return NATIVE?AT.call('status').then(st=>{ o.phone=st; return done(); },()=>done()):Promise.resolve(done()); }
-try{ window.__atlasDbg={log:()=>dbg,add:dlog,save:dbgSave,report:debugReport,banner:m=>banner(m,true,2000),move:(id,lat,lon)=>{ movePin(byId(id),lat,lon,'by a test'); save(); }}; }catch(e){}
+  if(!NATIVE) return Promise.resolve(done());
+  /* in the Android app: the phone's own status, and for each walk the fixes it wrote down (fx), which say what the saved track cannot */
+  return Promise.all([AT.call('status').then(st=>{ o.phone=st; },()=>{})].concat(walks.map(w=>AT.call('fixes',{logId:w.id}).then(r=>{ if(r&&r.text) w.fx=r.text; },()=>{})))).then(done,done); }
+try{ window.__atlasDbg={log:()=>dbg,add:dlog,save:dbgSave,report:debugReport,banner:m=>banner(m,true,2000),move:(id,lat,lon)=>{ movePin(byId(id),lat,lon,'by a test'); save(); },fixes:t=>{ const o=fixSum(t); o.words=fixWords(o); return o; }}; }catch(e){}
 try{ window.__atlasSet=(k,v)=>setPref(k,v); }catch(e){}      /* for the tests: a setting changed as the Settings sheet changes it */
 $('#q').addEventListener('input',debounce(e=>{ const v=e.target.value.trim(), spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); },150));
 $('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const v=e.target.value.trim(), c=readCoords(v); if(c) goTo(c.lat,c.lon,ll(c)); else if(v.length>=3&&!/^https?:\/\//i.test(v)) goLook(v); });
