@@ -139,6 +139,8 @@ aliasMigrate();
 const nothingToSee=s=>!!s&&(s.st==='gone'||s.st==='marker');
 const byId=id=>sites().find(s=>s.id===id);
 const pos=s=>{ const m=U.moved[s.id]; return m?{lat:m[0],lon:m[1]}:{lat:s.lat,lon:s.lon}; };
+/* every way of moving a pin comes through here, so the diary says how far each one went and how (hav and dlog are declared further down; this runs later) */
+function movePin(s,lat,lon,how){ const p=pos(s); dlog('move',s.id+' moved '+Math.round(hav(p.lat,p.lon,lat,lon)*1609.34)+' m '+how+(s.mv&&!U.moved[s.id]?', from where the camera stood':'')); U.moved[s.id]=[+(+lat).toFixed(6),+(+lon).toFixed(6)]; }
 const dest=s=>s.th?{lat:s.th[0],lon:s.th[1]}:pos(s);
 /* Nothing is measured from anywhere until the reader has a start place: one they chose (by 1), or the nearest start city to
    where their device said they were (by 2). The Atlas is used all over the map, so it does not open on one city's ground
@@ -2577,7 +2579,7 @@ function syncMarkers(){
       const tip=el('span',{text:s.name}); m.bindTooltip(tip,{direction:'top',offset:[0,-9]});
       m.on('click',()=>{ if(adding||pickingHome) return; select(byId(s.id)||s,false); });
       m.on('dblclick',()=>{ if(adding||pickingHome) return; dblPin(m.getLatLng()); });
-      m.on('dragend',()=>{ const q=m.getLatLng(); U.moved[s.id]=[+q.lat.toFixed(6),+q.lng.toFixed(6)]; save(); m.dragging.disable(); banner('Pin moved. It is saved in this browser.',false,3500); refresh(); });
+      m.on('dragend',()=>{ const q=m.getLatLng(); movePin(s,q.lat,q.lng,'by dragging it'); save(); m.dragging.disable(); banner('Pin moved. It is saved in this browser.',false,3500); refresh(); });
       pinPool.set(s.id,m); }
     else { const q=m.getLatLng(); if(q.lat!==p.lat||q.lng!==p.lon) m.setLatLng([p.lat,p.lon]); if(m._sig!==sig){ m.setIcon(ic); m._sig=sig; } }      /* an icon is rebuilt only when it would look different */
     if(!markers.has(s.id)){ m.addTo(map); markers.set(s.id,m); }
@@ -2683,7 +2685,7 @@ function onContext(e){
      the Atlas as a fix"). It is saved on this device as a dragged pin is; for a place on the Atlas the page then opens "Problem?" with
      "The pin is in the wrong spot" ticked and the coordinates written in, ready to send. */
   if(sel){ const s=sel; box.append(el('button',{class:'btn sm',id:'ctx-move',type:'button',title:'Puts the pin of the open place on this spot, on this device. For a place on the Atlas you can then send the fix.',onclick:()=>{ ctxClose();
-      dlog('move',s.id+' moved from the push-and-hold menu, '+Math.round(hav(pos(s).lat,pos(s).lon,p.lat,p.lon)*1609.34)+' m'); U.moved[s.id]=[+p.lat.toFixed(6),+p.lon.toFixed(6)]; save(); if(!s.mine){ probFill={id:s.id,why:'The pin is in the wrong spot',note:'The right spot is '+ll(p)+' (the pin was moved on the map).'}; tabNow={id:s.id,k:'prob'}; }
+      movePin(s,p.lat,p.lon,'from the push-and-hold menu'); save(); if(!s.mine){ probFill={id:s.id,why:'The pin is in the wrong spot',note:'The right spot is '+ll(p)+' (the pin was moved on the map).'}; tabNow={id:s.id,k:'prob'}; }
       refresh(); select(s,false); banner(s.mine?'Pin moved.':'Pin moved on this device. To fix it for everyone, send the report that is open below.',false,7000);
       if(!s.mine) setTimeout(()=>{ const d=document.getElementById('prob'); if(d) d.scrollIntoView({block:'nearest'}); },350); }},'Move the pin of '+String(s.name).slice(0,24)+' here')); }
   const S=scoutLinks(p), by=n=>S.find(l=>l[0]===n), lk=(n,label)=>{ const a=ext(by(n)[1],label||n,'btn sm'); if(label) a.title=n; return a; };
@@ -3275,7 +3277,7 @@ function visitSection(s){ if(!U.visits) U.visits={}; const list=U.visits[s.id]||
         if(!U.visits[s.id]) U.visits[s.id]=[]; if(old) U.visits[s.id][visitOpen.i]=r; else U.visits[s.id].unshift(r);
         U.visits[s.id].sort((x,y)=>x.t<y.t?1:x.t>y.t?-1:0);
         if(['','todo','scouted','asked','ok',undefined].indexOf(U.status[s.id])>=0&&verdict!=='blocked') U.status[s.id]='visited';
-        if(at&&dist(at)>4) U.moved[s.id]=at;
+        if(at&&dist(at)>4) movePin(s,at[0],at[1],'by a visit report');
         visitOpen=null; saveNow(); refresh(); select(byId(s.id)||s,true); banner('Visit report saved. Tap "Send to the public Atlas" on it to share it.',false,6000); }},'Save the report'),
       el('button',{class:'btn',type:'button',onclick:()=>{ visitOpen=null; renderDetail(s); }},'Cancel'),msg));
   sec.append(box); sec.querySelector(old&&old.at?'#visit-at-keep':'#visit-at-pin').checked=true;
@@ -3579,12 +3581,12 @@ try{ window.__atlasGo={read:readCoords,brick:brickWords,fire:fireWords,sub:subBi
 /* the debug report: the diary, what made it, and the last walks whole (track, notes, where and when each picture was taken and which
    pin it went to, the pins themselves), but no picture, not even a preview. It holds where the reader walked, and says so. */
 function debugReport(){ const walks=(U.logs||[]).filter(l=>l!==rec).slice(0,3).map(l=>Object.assign({},l,{media:(l.media||[]).map(m=>{ const c=Object.assign({},m); delete c.th; return c; })})), ids=new Set(walks.map(l=>l.id));
-  const o={atlas:'debug',v:1,made:new Date().toISOString(),where:NATIVE?'android':'web',ua:navigator.userAgent,screen:[innerWidth,innerHeight,+(window.devicePixelRatio||1).toFixed(2)],data:(AT&&AT.dataV)||null,
+  const o={atlas:'debug',v:2,made:new Date().toISOString(),where:NATIVE?'android':'web',ua:navigator.userAgent,screen:[innerWidth,innerHeight,+(window.devicePixelRatio||1).toFixed(2)],data:(AT&&AT.dataV)||null,
     set:U.set||{},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
-    diary:dbg,walks:walks,pins:(U.custom||[]).filter(x=>x.from&&x.from.ph&&ids.has(x.from.log))};
+    diary:dbg,walks:walks,pins:(U.custom||[]).filter(x=>x.from&&x.from.ph&&ids.has(x.from.log)).map(x=>U.moved[x.id]?Object.assign({},x,{to:U.moved[x.id]}):x)};   /* to: where the reader moved the pin, beside where the camera stood */
   const done=()=>JSON.stringify(o);
   return NATIVE?AT.call('status').then(st=>{ o.phone=st; return done(); },()=>done()):Promise.resolve(done()); }
-try{ window.__atlasDbg={log:()=>dbg,add:dlog,save:dbgSave,report:debugReport,banner:m=>banner(m,true,2000)}; }catch(e){}
+try{ window.__atlasDbg={log:()=>dbg,add:dlog,save:dbgSave,report:debugReport,banner:m=>banner(m,true,2000),move:(id,lat,lon)=>{ movePin(byId(id),lat,lon,'by a test'); save(); }}; }catch(e){}
 try{ window.__atlasSet=(k,v)=>setPref(k,v); }catch(e){}      /* for the tests: a setting changed as the Settings sheet changes it */
 $('#q').addEventListener('input',debounce(e=>{ const v=e.target.value.trim(), spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); },150));
 $('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const v=e.target.value.trim(), c=readCoords(v); if(c) goTo(c.lat,c.lon,ll(c)); else if(v.length>=3&&!/^https?:\/\//i.test(v)) goLook(v); });
