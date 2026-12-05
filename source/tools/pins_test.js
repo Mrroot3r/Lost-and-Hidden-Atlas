@@ -102,6 +102,20 @@ const { chromium } = require('playwright');
   await p.evaluate(id=>{ location.hash='#'+id; },aid); await p.waitForTimeout(700); await p.click('#ph-here'); await p.waitForTimeout(500);
   await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(400);
   ok('"It is right here" ends the reminder: the pin is exact and leaves that list',(await count())===n0-1&&(await mine()).find(x=>x.id===aid).prec==='exact',String(await count()));
+  // ---- "Been here" is an offer, never automatic (the owner, December 1, 2026): pictures taken by a place that is on the Atlas
+  { const PID='joliet-iron-works', st=()=>p.evaluate(id=>(JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).status||{})[id]||'',PID);
+    const J=await p.evaluate(id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id), l=window.__atlasTrack.log('logE'); l.media[0].la=s.lat+0.00018; l.media[0].lo=s.lon; l.media[1].la=s.lat+0.0090; l.media[1].lo=s.lon; return window.__atlasTrack.been('logE'); },PID);
+    ok('a picture taken 20 m from a place on the Atlas is noticed; one a kilometre off is not',J.length===1&&J[0].id===PID&&J[0].n===1,JSON.stringify(J));
+    ok('nothing is marked by itself',(await st())==='');
+    await p.evaluate(id=>{ location.hash='#'+id; },PID); await p.waitForTimeout(900);
+    const off=await p.evaluate(()=>{ const o=document.querySelector('#v-detail #been-offer'); return o?{t:o.textContent,btn:!!o.querySelector('#been-yes')}:null; });
+    ok('the place\'s page offers it: how many pictures, which walk, and one button',!!off&&off.btn&&/1 picture/.test(off.t)&&/Made-up walk logE/.test(off.t),JSON.stringify(off));
+    await p.click('#tab-log'); await p.waitForTimeout(500);
+    ok('the walk\'s card in the Log tab offers it too',await p.evaluate(id=>!!document.querySelector('#v-log .beenrow[data-id="'+id+'"] .been-yes'),PID));
+    await p.evaluate(id=>window.atlasOpen(id),PID); await p.waitForTimeout(900); await p.click('#been-yes'); await p.waitForTimeout(500);
+    ok('one tap marks it Visited, and the offer goes away',(await st())==='visited'&&!(await p.evaluate(()=>document.querySelector('#v-detail #been-offer'))),await st());
+    ok('a place already visited is not offered again on the walk',(await p.evaluate(()=>window.__atlasTrack.been('logE'))).length===0);
+    await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); }
   // ---- switched off in Settings, a walk's pictures make no pins
   await p.evaluate(()=>window.__atlasSet('photoPins',false)); const off=await p.evaluate(()=>window.__atlasTrack.pins('logC'));
   ok('with "Pictures taken on a walk make pins" off, none are made',off===0&&!(await mine()).some(x=>x.log==='logC'),String(off));

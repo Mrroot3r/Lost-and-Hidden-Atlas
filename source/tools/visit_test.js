@@ -102,6 +102,17 @@ const { chromium, devices } = require('playwright'); const fs=require('fs'), pat
   const tips=await p.evaluate(()=>[...document.querySelectorAll('.leaflet-popup-content a,.leaflet-popup-content button, .ctxflat a, .ctxflat button')].map(b=>b.textContent.trim()+'='+(b.title||'')).join(' ; '));
   ok('long press: "+ My places" and "Send to Atlas"; which is which is in each button\'s own hint, not a paragraph',/\+ My places/.test(pop)&&/Send to Atlas/.test(pop)&&!/My places stay on this device/.test(pop)&&/\+ My places=[^;]*this device/.test(tips)&&/Send to Atlas=.*checked before/.test(tips),tips.slice(0,260));
   await p.evaluate(()=>window.__atlasMap.closePopup());
+  // ---- move the open place's pin from the push-and-hold menu, then send the fix (the owner, December 1, 2026)
+  { await p.evaluate(()=>{ window.__atlasMap.closePopup(); location.hash='#joliet-iron-works'; }); await p.waitForTimeout(900);
+    const before=await p.evaluate(()=>{ const s=window.__atlasNM.sites().find(x=>x.id==='joliet-iron-works'); return s?{id:s.id,lat:s.lat,lon:s.lon}:null; });
+    await p.evaluate(b=>{ const m=window.__atlasMap, ll=L.latLng(b.lat+0.0004,b.lon+0.0004); m.fire('contextmenu',{latlng:ll,containerPoint:L.point(200,200),layerPoint:L.point(200,200),originalEvent:{preventDefault(){}}}); },before); await p.waitForTimeout(400);
+    const has=await p.evaluate(()=>{ const b=document.querySelector('.ctx #ctx-move'); return b?b.textContent:''; });
+    ok('with a place open, a push and hold on the map offers to move its pin there',!!before&&/^Move the pin of /.test(has),has);
+    await p.evaluate(()=>document.querySelector('.ctx #ctx-move').click()); await p.waitForTimeout(900);
+    const mv=await p.evaluate(b=>{ const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')), m=(U.moved||{})[b.id], d=document.querySelector('#prob'), w=d&&d.querySelector('input[name=prob-why]:checked'), a=d&&d.querySelector('a.share-gh'); return {moved:m||null,open:!!d&&d.open,why:w?w.value:'',note:(document.querySelector('#prob-note')||{}).value||'',link:a?decodeURIComponent(a.href):''}; },before);
+    ok('the pin is moved to that spot on this device',!!mv.moved&&Math.abs(mv.moved[0]-(before.lat+0.0004))<1e-5&&Math.abs(mv.moved[1]-(before.lon+0.0004))<1e-5,JSON.stringify(mv.moved));
+    ok('and the fix is ready to send: "The pin is in the wrong spot", with the right coordinates written in',mv.open&&mv.why==='The pin is in the wrong spot'&&mv.note.indexOf((before.lat+0.0004).toFixed(5))>=0&&mv.link.indexOf((before.lat+0.0004).toFixed(5))>=0,JSON.stringify([mv.open,mv.why,mv.note]));
+ }
   ok('no script errors',errs.length===0,errs.slice(0,2).join(' | '));
   await b.close(); console.log(fails.length?fails.length+' FAILED':'visit test passed'); process.exit(fails.length?1:0);
 })();
