@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L0213845972':('added', 'carrie-tower-brown-university', 'Carrie Tower, Brown University', 'Providence, Rhode Island', ''),
+ 'L0f8c3f36b5':('onmap', 'pictou-iron-foundry', 'Pictou Iron Foundry, Pictou Academy, Pictou station', 'Pictou, NS', ''),
+ 'L29bcd14cd0':('added', 'leslie-main-street-ar', 'Leslie Commercial Historic District', 'Leslie, AR (35.82925, -92.56005)', ''),
+ 'L30df41fb55':('nosource', '', 'State Savings Bank', 'Ann Arbor, Michigan', "Ann Arbor District Library pages (Argus 1893; 'The New Building for the State Savings Bank'; the downtown street-exhibit photo): the bank began in November 1892 and opened a three-storey stone-and-brick building by Spier and Rohns of Detroit in 1908 on the north-east corner of Main and Washington, which 'survived several remodelings'; no source read says whether it stands today or which of the corner's buildings it is, and it has no Register listing (82002910 is Detroit's State Savings Bank)"),
+ 'L4cecebc813':('nosource', '', 'Hotel Plaza', 'Chattanooga, Tennessee', 'A web search for a Hotel Plaza in Chattanooga found nothing by that name, and the 2020 Register nomination of the Downtown Chattanooga Historic District (75 pages, read whole) does not name one; the video gives no street, so which building is meant cannot be told'),
+ 'L724f27b52f':('nosource', '', 'Camp Shawnee Historic District', 'Knob Noster State Park', "Register record 85000506 (WPA, 1936-1941; its form is not digitized), Historic Missouri's page and Missouri State Parks' group-camp pages: an organized group camp, by reservation only, with a WPA dining hall rented May to October; none of them, nor OpenStreetMap, gives where in the park the camp stands, so no pin could be placed"),
+ 'L77daca0609':('added', 'pythian-temple-tacoma', 'a temple of 1905, perhaps the Pythian Temple (1906)', 'Tacoma, Washington', ''),
+ 'L844d1bfd5d':('dropped', '', 'Fort Fremont hospital', 'St. Helena Island, SC (Register 88001819, 32.3081, -80.6436)', "Register record and form (88001819) and Wikipedia: brick Colonial Revival post hospital of about 1906, privately owned since the fort was sold in 1930, standing 0.3 mile from Land's End Road, so not in the county preserve and not seen from a public road; no owner's page saying visitors are welcome was found (a local news item about a one-off Christmas tour answered 404)"),
+ 'Laa63aeefda':('added', 'national-realty-building-tacoma', 'National Realty Building (1911)', 'Tacoma, Washington', ''),
+ 'Ldb73394555':('added', 'drexel-main-building-philadelphia', 'Drexel Main Building', 'Philadelphia, Pennsylvania', ''),
+ 'Le14c577e12':('added', 'bloom-mansion-trinidad', 'Bloom Mansion', 'Trinidad, CO (OpenStreetMap 37.16942, -104.50230)', ''),
+ 'Lf1c8f15dfa':('gone', '', 'the old Minneapolis Public Library', 'Minneapolis, Minnesota', 'Lost c1961 demolished. Wikipedia, Minneapolis Central Library: the original central library, ground broken 1886 and opened 1889, the old stone castle-like building, was torn down after the new library opened in 1961 and its site is now a parking lot; the 1961 glass-and-steel building was itself demolished for the present one (opened 2006), which is modern and not wanted'),
+}
