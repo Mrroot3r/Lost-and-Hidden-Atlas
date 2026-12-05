@@ -127,6 +127,22 @@ const { chromium } = require('playwright');
         window.atlasOpen(id); await new Promise(r=>setTimeout(r,900)); const o=document.querySelector('#v-detail #been-offer'); return o?o.textContent:null; },P2);
       ok('a walk that passed 30 m from a place, with no picture near, is offered on its page: the walk, its day, how close',!!o2&&/passed about/.test(o2)&&/Made-up walk logE/.test(o2)&&/(January|February|March|April|May|June|July|August|September|October|November|December) \d/.test(o2)&&/\b(100 ft|30 m)\b/.test(o2),String(o2));
       ok('but the walk\'s own card lists only places with a picture, so a walk through a town stays short',(await p.evaluate(()=>window.__atlasTrack.been('logE'))).length===0); }
+    // with the walk on the map, the places it passed that are not marked Visited are ringed, so nobody has to open each to find out
+    // (the owner, December 5, 2026: "highlight the pins that you've been near ... I had to actually tap on it to check")
+    { const P2='old-albany-academy', see=()=>p.evaluate(async()=>{ window.__atlasTrack.show('logE',true); await new Promise(r=>setTimeout(r,700)); return {passed:window.__atlasTrack.passed('logE'),rings:document.querySelectorAll('path.beenring').length}; });
+      const r0=await see();
+      ok('a place a filter hides gets no ring: rings go only round pins that are on the map ("Pins to move" is on here)',r0.passed.length===0&&r0.rings===0,JSON.stringify(r0));
+      await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); await p.click('#filt-btn'); await p.waitForTimeout(300);
+      await p.evaluate(()=>{ const c=[...document.querySelectorAll('#fbody .chip, #fbody button')].find(x=>x.textContent.trim()==='Pins to move'); c&&c.click(); }); await p.waitForTimeout(500);
+      await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300);
+      const r1=await see();
+      ok('a walk shown on the map rings the places it passed that are not marked Visited',r1.passed.includes(P2)&&r1.rings>=1&&r1.rings===r1.passed.length,JSON.stringify(r1));
+      ok('the walk\'s card says how many, in one line',await p.evaluate(n=>{ document.querySelector('#tab-log').click(); const x=[...document.querySelectorAll('#v-log .beenpass')].map(e=>e.textContent).join(' | '); return new RegExp('passed '+n+' place').test(x)&&/ringed/.test(x); },r1.passed.length));
+      await p.evaluate(async id=>{ window.atlasOpen(id); await new Promise(r=>setTimeout(r,800)); document.querySelector('#v-detail #been-yes').click(); await new Promise(r=>setTimeout(r,700)); },P2);
+      const r2=await p.evaluate(()=>({passed:window.__atlasTrack.passed('logE'),rings:document.querySelectorAll('path.beenring').length}));
+      ok('marking one Visited takes its ring away at once',!r2.passed.includes(P2)&&r2.rings===r1.rings-1,JSON.stringify(r2));
+      ok('and the diary says how many were ringed',(await p.evaluate(()=>window.__atlasDbg.log().filter(x=>x[1]==='been').map(x=>x[2]))).some(x=>/Made-up walk logE/.test(x)&&/ringed/.test(x)));
+      await p.evaluate(()=>window.__atlasTrack.hide&&window.__atlasTrack.hide()); }
     await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); }
   // ---- switched off in Settings, a walk's pictures make no pins
   await p.evaluate(()=>window.__atlasSet('photoPins',false)); const off=await p.evaluate(()=>window.__atlasTrack.pins('logC'));
