@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
   const media=[ph('a1',at(100),100,0),ph('a2',at(110),110,0),ph('b1',at(200),200,0),ph('n1',at(300),300,0),ph('s1',tStay+200,404,5),ph('s2',tStay+800,408,0),{k:'v',id:'v1',n:'v1.mp4',t:at(50),d:10,la:ll(50,0)[0],lo:ll(50,0)[1]}];
   media[3].nt=at(300);      // this one belongs to a note the walker wrote: it stays with the note
   const log=(id,extra)=>Object.assign({id:id,name:'Made-up walk '+id,site:null,t0:T0,t1:pts[pts.length-1][2],pts:pts,notes:[{t:at(300),x:'A note',la:ll(300,0)[0],lo:ll(300,0)[1]}],media:JSON.parse(JSON.stringify(media))},extra||{});
-  await c.addInitScript(([logs])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injP')) return; sessionStorage.setItem('injP','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[[log('logA'),log('logB',{cuts:[at(105)]}),log('logC'),log('logD',{media:[ph('d1',tStay+200,404,5),ph('d2',tAfter+20,420,0)]})]]);
+  await c.addInitScript(([logs])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injP')) return; sessionStorage.setItem('injP','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[[log('logA'),log('logB',{cuts:[at(105)]}),log('logC'),log('logD',{media:[ph('d1',tStay+200,404,5),ph('d2',tAfter+20,412,0)]}),log('logE',{media:[ph('e1',at(100),100,0),ph('e2',at(116),116,0)]}),log('logF',{media:[ph('f1',at(100),100,0)]})]]);
   await p.goto(url); await p.waitForFunction(()=>window.__atlasMap&&window.__atlasTrack); await p.waitForTimeout(600);
   const mine=()=>p.evaluate(()=>window.__atlasNM.custom().filter(x=>x.from&&x.from.ph).map(x=>({id:x.id,log:x.from.log,name:x.name,st:x.st,cat:x.cat,prec:x.prec,mv:x.mv,auto:x.auto,lat:x.lat,lon:x.lon,n:(JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}').logs||[]).length})));
   const photosOf=(logId)=>p.evaluate(logId=>{ const l=window.__atlasTrack.log(logId), o={}; (l.media||[]).forEach(m=>{ if(m.pp) (o[m.pp]=o[m.pp]||[]).push(m.id); }); return o; },logId);
@@ -38,7 +38,27 @@ const { chromium } = require('playwright');
   // ---- one picture while standing, the next a few steps on once moving again: the same place (the owner, November 29, 2026: two pictures
   //      of one house, a loop walked between them, "and they did not join")
   await p.evaluate(()=>window.__atlasTrack.pins('logD')); const GD=Object.values(await photosOf('logD')).map(x=>x.join('+')).sort().join(' ');
-  ok('a picture taken standing still and the next one taken 16 m away after moving on share one pin',GD==='d1+d2',GD);
+  ok('a picture taken standing still and the next one taken 9 m away after moving on share one pin',GD==='d1+d2',GD);
+  // ---- 12 metres (the owner, December 1, 2026: "within 12 metres to start with, down from 25")
+  await p.evaluate(()=>window.__atlasTrack.pins('logE')); const GE=Object.values(await photosOf('logE')).map(x=>x.join('+')).sort().join(' ');
+  ok('two pictures 16 m apart along the street get a pin each: pictures group within 12 m, not 25',GE==='e1 e2',GE);
+  // ---- a picture that sits on a pin has no dot of its own (the pin is the thing to tap); one with no pin keeps its dot,
+  //      and the viewer offers to make it a pin (the owner's walk, December 1, 2026: the dot opened the viewer and the pin's card was hard to find)
+  { const dots=()=>p.evaluate(()=>document.querySelectorAll('.phpin').length), view=()=>p.evaluate(()=>{ const v=document.querySelector('#mview'); return v?{pin:!!v.querySelector('#mv-pin'),mk:!!v.querySelector('#mv-mkpin')}:null; });
+    await p.evaluate(()=>window.__atlasTrack.show('logA')); await p.waitForTimeout(500);
+    ok('on the walk, pictures that sit on a pin have no dot of their own',(await dots())===0,String(await dots()));
+    await p.evaluate(()=>window.__atlasTrack.show('logF')); await p.waitForTimeout(500);
+    ok('a picture with no pin keeps its dot',(await dots())===1,String(await dots()));
+    await p.evaluate(()=>window.__atlasTrack.media('logA','a1')); await p.waitForTimeout(600); let V=await view();
+    ok('the viewer of a picture on a pin has a button to its pin, and none to make one',!!V&&V.pin&&!V.mk,JSON.stringify(V));
+    await p.click('#mview #mv-pin'); await p.waitForTimeout(800);
+    ok('"Its pin" opens the pin\'s page and puts the viewer away',(await p.evaluate(()=>!!document.querySelector('#phpin')&&!document.querySelector('#mview')))&&(await p.evaluate(()=>location.hash.slice(1)))===Object.keys(G).find(k=>G[k].join('+')==='a1+a2'),await p.evaluate(()=>location.hash));
+    await p.evaluate(()=>window.__atlasTrack.media('logF','f1')); await p.waitForTimeout(600); V=await view();
+    ok('the viewer of a picture with no pin offers to make one',!!V&&V.mk&&!V.pin,JSON.stringify(V));
+    await p.click('#mview #mv-mkpin'); await p.waitForTimeout(900); const GF=await photosOf('logF'), PF=(await mine()).filter(x=>x.log==='logF');
+    ok('"Make a pin here" gives the picture a pin where it was taken and opens its page',PF.length===1&&(GF[PF[0].id]||[]).join()==='f1'&&m([PF[0].lat,PF[0].lon],ll(100,0))<=3&&(await p.evaluate(()=>!!document.querySelector('#phpin'))),JSON.stringify([PF,GF]));
+    await p.evaluate(()=>window.__atlasTrack.show('logF')); await p.waitForTimeout(500);
+    ok('and its dot is gone, now that the pin stands there',(await dots())===0,String(await dots())); }
   // ---- the pin's page
   const aid=Object.keys(G).find(k=>G[k].join('+')==='a1+a2');
   await p.evaluate(id=>{ location.hash='#'+id; },aid); await p.waitForTimeout(900);
@@ -64,6 +84,18 @@ const { chromium } = require('playwright');
     ok('Odd find on a picture pin files it under curiosities, standing, with its name, and the short questions go away',od.cat==='curio'&&od.st==='standing'&&od.name==='Stone lion by the steps'&&!od.auto&&!(await box()).name,JSON.stringify(od)); }
   // ---- the reminder and the filter
   const count=()=>p.evaluate(()=>parseInt(document.querySelector('#count').textContent,10));
+  // ---- a switch in Map options hides the photo spots nobody has named yet
+  { await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(400);
+    const c0=await count(), un=(await mine()).filter(x=>x.auto).length, nm=(await mine()).filter(x=>!x.auto).length;
+    await p.click('#lb-opt'); await p.waitForTimeout(300);
+    ok('Map options has "Hide unnamed photo spots" once there are photo spots',await p.evaluate(()=>!!document.querySelector('#sheet-b #spots-off')&&!document.querySelector('#sheet-b #spots-off').checked));
+    await p.evaluate(()=>document.querySelector('#sheet-b #spots-off').click()); await p.waitForTimeout(500); const c1=await count();
+    ok('switched on, the unnamed photo spots leave the map and the list; the named ones stay',un>=5&&nm>=2&&c0-c1===un,JSON.stringify([c0,c1,un,nm]));
+    await p.evaluate(()=>window.__atlasTrack.show('logE')); await p.waitForTimeout(500);
+    ok('a picture whose pin is hidden gets its dot back, so it can still be found on the walk',(await p.evaluate(()=>document.querySelectorAll('.phpin').length))===2);
+    await p.evaluate(()=>document.querySelector('#sheet-b #spots-off').click()); await p.waitForTimeout(500);
+    ok('switched off, they are back',(await count())===c0,String(await count()));
+    await p.evaluate(()=>{ const x=document.querySelector('#sheet-x')||document.querySelector('#sheet .x'); if(x) x.click(); else window.__atlasMap.fire('click'); }); await p.waitForTimeout(300); }
   await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300); await p.click('#filt-btn'); await p.waitForTimeout(300);
   await p.evaluate(()=>{ const c=[...document.querySelectorAll('#fbody .chip, #fbody button')].find(x=>x.textContent.trim()==='Pins to move'); c&&c.click(); }); await p.waitForTimeout(500);
   const n0=await count(); ok('"Pins to move" in Filters lists the pins still standing where the camera stood',n0===(await mine()).length&&n0>=7,n0+' of '+(await mine()).length);
