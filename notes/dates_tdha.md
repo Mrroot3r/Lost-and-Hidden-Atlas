@@ -1,0 +1,10 @@
+# Dates job, batch tdha (December 5, 2026)
+
+25 places handed out by `built.py next 25`; every page was opened with `page.py`.
+
+- **6 got dates**: Honolulu Museum of Art (opened 1927-04-08), Bedford Carnegie Library, Iowa (opened 1917-01-25; Wikipedia's list says 1916, kept in the note), Arlington Memorial Bridge (informally opened 1932-01-16), Crandall Library at Glens Falls (work begun 1929, dedicated 1931-09), Holy Rosary Cathedral, Vancouver (cornerstone 1899-07-16, completed 1900-12-08), Sullivan Carnegie Library, Indiana (cornerstone 1904-06-11, dedicated 1905-01-19).
+- **19 recorded as looked**, no date: sources gave only a bare year or nothing (East India Marine Hall, Old Stone Tavern, Moore House, Weston warehouse, Jackson Ferry Shot Tower, Salem Custom House, Fort Gratiot Light, Carter House, Willard Hotel, Wichita Old City Hall, Crown King Saloon, St. Joseph Cathedral San Diego, St. Paul's Boissevain, Mining Exchange, Melrose Plantation, Nash-Swindler House, Havelock Township Hall, Guilford College library, First Church Wethersfield).
+- **0 as later**: every page opened.
+- **Marked Seems impossible: 1.** Sullivan Carnegie Library (cornerstone June 11, 1904 to dedication January 19, 1905, 7 months; cold months December and January at Lawrenceville, IL). Both dates come from the Indiana Historical Bureau marker page for this library; the page says a later newspaper article was wrong about the cornerstone date, and gives the opening to the public as January 30, 1905 (in the note).
+- **Hesitations**: Holy Rosary's Wikipedia infobox calls July 16, 1899 a groundbreaking while the text calls it the cornerstone; recorded as the cornerstone, infobox in the note. Melrose: source says the Big House was begun before March 11, 1832 and finished 1833 (no start date, bare finish year), so looked only. Bedford: the Iowa page labels January 25, 1917 "Opening Date" (held in a church), so kind is `opened`.
+- **Tip**: Wikipedia's matching lines often are only "Buildings completed in YEAR" category text; the owner or historical-society pages gave the real dates.
