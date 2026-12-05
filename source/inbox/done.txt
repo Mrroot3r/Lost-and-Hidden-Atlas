@@ -8,3 +8,15 @@ form-dc8d9efc9a  lead "Womens club of albany", Albany: added as womans-club-of-a
 form-361a5b5b9c  lead "School", Albany: added as former-albany-high-school-western-avenue (University at Albany pages), November 21, 2026
 form-018de7349b  lead "Red brick house", Albany (south side of Madison Avenue): no source names it; a Reader's tip row in notes/alb_inbox_ugzq.md, November 21, 2026
 form-da3fd17537  lead "Church", Albany (Central Avenue): added as church-of-the-blessed-sacrament-albany (parish history page, The Evangelist), November 25, 2026
+form-c177212eae  visit report, State Education Building, Albany: Legos "pegs", 2x7 around the dome, recorded as a reader's report (legos_mvph.py), December 5, 2026
+form-cf3f25e11f  visit report, Cathedral of All Saints, Albany: brick and stone colour remark, no source to match, nothing changed, December 5, 2026
+form-830f3d184f  problem, Old Albany Academy pin: the pin sits on the building on the leaf-off aerial, left as it is, December 5, 2026
+form-7eb4ab960d  problem, Cottage Furnace pin: a slight move on LiDAR only, cannot be told from the shading, left as it is, December 5, 2026
+form-c9735dc649  problem, Old Mulkey Meetinghouse pin: no leaf-off aerial for Kentucky, pin is within the site's clearing, left as it is, December 5, 2026
+form-efaad72028  lead "Masonry church", Albany (42.66142, -73.78428): no name, no source could be opened; Reader's tip row in notes/inbox_albany_2026-12-05.md, December 5, 2026
+form-0ec4d8002b  lead "Photo spot", Albany (near City Hall): no content and within 17 m of albany-city-hall, dropped, December 5, 2026
+form-edf008ab18  lead "Photo spot", Albany (near Old Albany Academy): no content, 36 m from an existing place, dropped, December 5, 2026
+form-6890b599b7  lead "Big masonry church", Albany: same spot as form-efaad72028; Reader's tip row, December 5, 2026
+form-0be5247fdd  visit report, Ottawa Carnegie Library, Kansas: "Found it", nothing to change, December 5, 2026
+form-7e2782727a  lead "Franklin county courthouse", Ottawa KS: already on the map as franklin-county-courthouse-ottawa-ks, dropped, December 5, 2026
+form-5baf7085fd  lead "Photo spot", Troy (7 m from bush-memorial-center-troy): Legos 3x6 recorded as a reader's report, December 5, 2026
