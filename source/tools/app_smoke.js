@@ -33,6 +33,7 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
       else if (m === 'media') res({ access: 'all', items: [   // one photo and one 5-second video inside the asked-for time range, and a screenshot that must be ignored
         { kind: 'image', id: 1, name: 'P1.jpg', taken: (o.from + 62) * 1000, modified: o.from + 62, bucket: 'Camera' },
         { kind: 'image', id: 2, name: 'shot.png', taken: (o.from + 63) * 1000, modified: o.from + 63, bucket: 'Screenshots' },
+        { kind: 'image', id: 4, name: 'Screenshot_20261201-101500.png', taken: (o.from + 64) * 1000, modified: o.from + 64, bucket: 'Pictures' },   // a screenshot kept in another folder: told by its name
         { kind: 'video', id: 3, name: 'V1.mp4', taken: (o.from + 70) * 1000, modified: o.from + 70, duration: 5000, bucket: 'Camera' }] })
       else if (m === 'share') { s.lastShare = { name: o.name, mime: o.mime, b64: (o.base64 || '').length, text: (o.text || '').length }; res({}); }
       else if (m === 'targets') { s.targets = { r: o.r, n: (o.list || []).length, first: (o.list || [])[0] }; res({}); }   // Near me: what the recorder should buzz near
