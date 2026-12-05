@@ -76,9 +76,16 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   { const W=await p.evaluate(async()=>{ window.__atlasTrack.show('logO4'); const a=JSON.parse(await window.__atlasDbg.report()).walks.map(w=>w.id); window.__atlasTrack.hide(); const b=JSON.parse(await window.__atlasDbg.report()).walks.map(w=>w.id); return [a,b]; });
     ok('the walk shown on the map comes with the report besides the last three; hidden again, it does not',W[0].join()==='logO1,logO2,logO3,logO4'&&W[1].join()==='logO1,logO2,logO3',JSON.stringify(W)); }
   // the button
-  await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.click('#tab-guide'); await p.waitForTimeout(500);
-  const B=await p.evaluate(()=>{ const s=[...document.querySelectorAll('#v-guide details summary')].find(x=>/^Debug report/.test(x.textContent)); if(!s) return null; s.parentNode.open=true; const d=s.parentNode; return {save:!!d.querySelector('#dbg-save'),clear:!!d.querySelector('#dbg-clear'),text:d.textContent}; });
-  ok('Guide has "Debug report": a button to save it, and a plain word that it holds where you walked',!!B&&B.save&&/where you walked/.test(B.text)&&/1,500|1500/.test(B.text),JSON.stringify(B));
+  // tapping the tab you are already on leaves the page where it was (the owner, December 5, 2026: "If you tap log while it's already selected, it's going to scroll slightly")
+  { await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.click('#tab-log'); await p.waitForTimeout(500);
+    const y=await p.evaluate(async()=>{ const v=document.querySelector('#v-log'); v.scrollTop=140; const a=v.scrollTop; document.querySelector('#tab-log').click(); await new Promise(r=>setTimeout(r,500)); return [a,document.querySelector('#v-log').scrollTop,v.scrollHeight-v.clientHeight]; });
+    ok('tapping Log while Log is showing does not move the page',y[0]>=100&&y[1]===y[0],JSON.stringify(y)); }
+  // the debug report sits in Settings, with the other things about the app itself (the owner, December 5, 2026: "the debug thing should be in settings ... rather than guide")
+  await p.click('#tab-guide'); await p.waitForTimeout(400);
+  ok('the Guide tab no longer holds the debug report',await p.evaluate(()=>![...document.querySelectorAll('#v-guide details summary')].some(x=>/^Debug report/.test(x.textContent))));
+  await p.evaluate(()=>{ const b=[...document.querySelectorAll('#v-guide button')].find(x=>x.textContent.trim()==='Open Settings'); b.click(); }); await p.waitForTimeout(600);
+  const B=await p.evaluate(()=>{ const s=[...document.querySelectorAll('#sheet-b details summary')].find(x=>/^Debug report/.test(x.textContent)); if(!s) return null; s.parentNode.open=true; const d=s.parentNode; return {save:!!d.querySelector('#dbg-save'),clear:!!d.querySelector('#dbg-clear'),text:d.textContent}; });
+  ok('Settings has "Debug report": a button to save it, and a plain word that it holds where you walked',!!B&&B.save&&/where you walked/.test(B.text)&&/1,500|1500/.test(B.text),JSON.stringify(B));
   // through a restart
   await p.reload(); await p.waitForFunction(()=>window.__atlasDbg&&window.__atlasNM&&window.__atlasNM.sites().length>100,null,{timeout:60000}).catch(()=>{}); await p.waitForTimeout(600); d=await D();
   ok('after a restart the earlier lines are still there, and the new run says it started',d.some(x=>x==='test line 2199')&&/^start /.test(d.filter(x=>/^start /.test(x)).pop()||'')&&d.indexOf('test line 2199')<d.length-1,String(d.length));
