@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bloom-mansion-trinidad':{'built_as':('house', 'Wikipedia, Frank G. Bloom House: the personal residence of Frank and Sarah Bloom'), 'material':('brick', 'Wikipedia, Frank G. Bloom House: used locally made bricks'), 'now':('museum', 'History Colorado: part of the Trinidad History Museum, open for self-guided tours'), 'style':('French', 'Wikipedia, Frank G. Bloom House: constructed in a French style')},
+ 'carrie-tower-brown-university':{'height':('95 ft', 'Brown University news, 2023: the 95-foot-tall clocktower'), 'material':('brick; limestone', 'SAH Archipedia: a clock tower in academic brick and limestone English Baroque'), 'style':('English Baroque', 'SAH Archipedia')},
+ 'drexel-main-building-philadelphia':{'built_as':('technical institute', 'WHYY, 2016: built for the Drexel Institute of Art, Science and Industry'), 'material':('brick; terracotta', 'SAH Archipedia: glowing yellow brick and terra-cotta-clad; WHYY: buff brick and terra cotta'), 'now':('university building and visitor centre', 'WHYY, 2016: now the Main Building and visitor center')},
+ 'leslie-main-street-ar':{'material':('brick', 'Wikipedia: one and two-story brick buildings')},
+ 'national-realty-building-tacoma':{'built_as':('office building', 'Pacific Coast Architecture Database'), 'floors':('16', 'Pacific Coast Architecture Database: the 16-story, steel-framed National Realty Building'), 'height':('232 ft', 'Pacific Coast Architecture Database: sixteen stories (232-feet tall)')},
+ 'pythian-temple-tacoma':{'built_as':('Knights of Pythias lodge hall with shops and offices', 'Register form 85001811 and Wikipedia: lower floors rented for shops and offices, upper floors for the lodge'), 'material':('sandstone; brick', 'Register form 85001811: facade of cut and dressed Tenino sandstone, the other elevations brick masonry'), 'now':('lodge hall, youth theatre and middle school', 'Wikipedia, Pythian Temple (Tacoma): the building houses the Knights of Pythias, the Tacoma Youth Theater and Seabury Middle School')},
+}
