@@ -1,0 +1,23 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'billings-county-courthouse-museum-medora':{'material':('wood', 'photograph: two-storey building of dark brown wooden siding with white trim and a shingled roof; one small pale chimney whose material cannot be told; no red brick; https://en.wikipedia.org/wiki/Billings_County_Courthouse')},
+ 'buell-hall-bloomingdale-asylum-ny':{'material':('brick', 'photograph (2014): three-storey red brick house with slate mansard roof and red brick chimney, on the Columbia campus; https://en.wikipedia.org/wiki/Buell_Hall')},
+ 'calvary-cathedral-sioux-falls':{'material':('stone', 'photograph: church and parish wing of pink-brown coursed rough stone with a stone chimney and shingled upper storey; no brick to be seen; https://en.wikipedia.org/wiki/Calvary_Cathedral_(Sioux_Falls,_South_Dakota)')},
+ 'cobblestone-house-bath':{'material':('cobblestone; brick', 'photograph (2009): Greek Revival house with cobblestone walls and white wooden trim; a red brick chimney on the ridge; https://en.wikipedia.org/wiki/Cobblestone_House_(Bath,_New_York)')},
+ 'douglas-entrance-coral-gables':{'material':('stucco; stone', 'photograph (2011): Mediterranean Revival gateway of cream stucco walls over a rusticated stone base, red tile roofs; no brick to be seen; https://en.wikipedia.org/wiki/Douglas_Entrance')},
+ 'first-baptist-church-philadelphia-17th-sansom':{'material':('stone; brownstone', 'photograph: church of grey rock-faced stone with brownstone trim, towers and arches; no brick; https://en.wikipedia.org/wiki/First_Baptist_Church_(Philadelphia)')},
+ 'grant-cottage-mount-mcgregor':{'material':('wood; brick', 'photograph (2009): wooden clapboard cottage painted yellow with a wide porch; one red brick chimney; https://en.wikipedia.org/wiki/Grant_Cottage_State_Historic_Site')},
+ 'hammond-house-eastview-ny':{'material':('wood; brick', 'photograph (2014): white clapboard farmhouse with a whitewashed masonry chimney base and a red brick chimney top above the roof; https://en.wikipedia.org/wiki/Hammond_House_(Eastview,_New_York)')},
+ 'hoster-brewing-columbus':{'material':('brick', 'photograph: multi-storey red brick brewery buildings rising behind a later low panelled front on Front Street; https://en.wikipedia.org/wiki/L._Hoster_Brewing_Company')},
+ 'means-house-jonesville':{'material':('brick', 'photograph: abandoned two-storey red brick house with brick end chimney and metal roof, among trees; https://en.wikipedia.org/wiki/Means_House_(Jonesville,_South_Carolina)')},
+ 'murney-tower':{'material':('stone; wood', 'photograph: round tower of grey dressed stone with wooden upper storey and red roof, no brick; https://en.wikipedia.org/wiki/Murney_Tower')},
+ 'olympia-theater-miami':{'material':('brick', 'photograph: the Flagler Street front above and beside the marquee is red-brown brick with pale stone bands; https://en.wikipedia.org/wiki/Olympia_Theater_(Miami)')},
+ 'snug-harbor-temple-row':{'material':('stone; brick', 'photograph (2007): Temple Row, Greek Revival halls with pale stone porticoes and fronts; the side walls of the further buildings show red-brown brick; https://en.wikipedia.org/wiki/Snug_Harbor')},
+ 'st-johns-cathedral-denver':{'material':('stone', 'photograph (2009): Gothic cathedral with twin towers of pale buff rock-faced stone with smooth stone dressings; no brick to be seen; https://en.wikipedia.org/wiki/Cathedral_of_St._John_in_the_Wilderness')},
+ 'thomas-hughes-library-rugby':{'material':('wood; stone', 'photograph (article picture 2): small grey clapboard library with red metal roof and cupola on a stone foundation; no brick; https://en.wikipedia.org/wiki/Rugby,_Tennessee')},
+ 'tremont-nail-factory-wareham':{'material':('wood; brick', 'photograph: shingled wooden factory buildings with red trim; two red brick chimneys; https://en.wikipedia.org/wiki/Tremont_Nail_Factory_District')},
+ 'truman-courthouse-independence-mo':{'material':('brick; stone', 'photograph: Georgian Revival courthouse of red brick with pale stone portico, quoins and trim, white clock cupola; https://en.wikipedia.org/wiki/Jackson_County_Courthouse_(Independence,_Missouri)')},
+ 'union-valley-congregational-church':{'material':('wood; stone', 'photograph: white clapboard church on a stone foundation, slate spire, no brick; https://en.wikipedia.org/wiki/Union_Valley_Congregational_Church')},
+ 'vollmer-building-genesee-id':{'material':('brick', 'photograph (2012): two-storey commercial block with an ornate white-painted pressed-metal front; the side wall on the right is red brick; https://en.wikipedia.org/wiki/Vollmer_Building')},
+}
