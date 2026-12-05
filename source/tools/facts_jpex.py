@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'american-clock-watch-museum':{'material':('wood', 'photograph of the museum with its sign: white clapboard house on a stone base with two white-painted chimneys; the low wing at its left has a red brick chimney; https://en.wikipedia.org/wiki/American_Clock_%26_Watch_Museum')},
+ 'blue-job-fire-tower':{'material':('steel', '2024 photograph of the summit tower: steel frame and stairs with a sided cab on top, no brick; https://en.wikipedia.org/wiki/Blue_Job_Mountain')},
+ 'craigflower-schoolhouse':{'material':('wood', 'front photograph of the schoolhouse (picture 3): white clapboard walls, one red brick chimney at the roof ridge; https://en.wikipedia.org/wiki/Craigflower_Manor_and_Schoolhouse')},
+ 'eldorado-hotel-las-vegas-nm':{'material':('brick', "photograph of the street front: brick facade under worn pink-red paint, painted arches over the windows; the brick's own colour cannot be seen; https://en.wikipedia.org/wiki/Eldorado_Hotel")},
+ 'frost-place-franconia':{'material':('wood', '2008 photograph of the house with its sign: white clapboard walls, one red brick chimney; https://en.wikipedia.org/wiki/The_Frost_Place')},
+ 'george-walter-vincent-smith-art-museum':{'material':('brick; terracotta', 'photograph of the front: tawny orange-tan brick with matching terracotta trim, not red; https://en.wikipedia.org/wiki/George_Walter_Vincent_Smith_Art_Museum')},
+ 'golden-mine-milford':{'material':('brick; wood', '2022 photograph of the house: main block of red brick with darker headers and a red brick chimney, a wood-shingled wing at the left; https://en.wikipedia.org/wiki/Golden_Mine')},
+ 'hopefield-warrenton':{'material':('brick', 'photograph of the house: red brick walls and tall red brick chimneys, white portico; https://en.wikipedia.org/wiki/Hopefield_(Warrenton,_Virginia)')},
+ 'knaut-rhuland-house':{'material':('wood', 'photograph of the front facade: green clapboard walls, two red brick chimneys on the roof; https://en.wikipedia.org/wiki/Knaut–Rhuland_House')},
+ 'lexington-opera-house':{'material':('brick', 'photograph of the front, name and 1889 in the gable: red brick facade with white trim; https://en.wikipedia.org/wiki/Lexington_Opera_House')},
+ 'memorial-hall-cumberland-university':{'material':('brick', 'photograph captioned Memorial Hall (picture 5): red brick walls and clock tower across the lawn; https://en.wikipedia.org/wiki/Cumberland_University')},
+ 'pacific-electric-building-los-angeles':{'material':('brick', '2009 photograph of the building: tan to light orange brick walls with ornamental cornice and arches, not red; https://en.wikipedia.org/wiki/Pacific_Electric_Building')},
+ 'pittsboro-presbyterian-church':{'material':('brick', 'photograph from the west: red brick walls and tower base, white wooden belfry and trim; https://en.wikipedia.org/wiki/Pittsboro_Presbyterian_Church')},
+ 'presbytere-new-orleans':{'material':('stucco', 'photograph from Jackson Square, the cathedral at its left: arcaded walls covered in smooth pale pink stucco, no courses visible, no red brick; https://en.wikipedia.org/wiki/The_Presbytere')},
+ 'sibley-historic-site-mendota':{'material':('limestone; brick', 'photograph of the site from the southeast: the Sibley House of buff limestone with a red brick chimney on its rear wing, and a smaller red brick house to the left; https://en.wikipedia.org/wiki/Sibley_Historic_Site')},
+ 'springfield-armory':{'material':('brick', 'photograph of the Main Arsenal and clock tower: red brick walls throughout; https://en.wikipedia.org/wiki/Springfield_Armory')},
+ 'st-benedicts-painted-church':{'material':('wood', "photograph of the side of the church: white-painted wooden walls and steeple, green metal roof, no brick; https://en.wikipedia.org/wiki/St._Benedict's_Catholic_Church_(Hōnaunau,_Hawaii)")},
+ 'st-johns-delhi':{'material':('stone', "photograph of St. John's Church: coursed brownish-pink stone walls, painted wooden gables and red tile or slate roofs, no brick showing; https://en.wikipedia.org/wiki/St._John's_Church_Complex_(Delhi,_New_York)")},
+ 'st-marks-church-denver':{'material':('sandstone', 'photograph of the church: rough-faced tan sandstone walls; a red brick building adjoins on the right but is not plainly part of the church; https://en.wikipedia.org/wiki/The_Church_Nightclub')},
+ 'vieux-couvent-chateau-richer':{'material':('brick; stone', "dusk photograph of the present convent: pale buff brick walls above a rough stone ground storey, mansard roof; no red brick; https://en.wikipedia.org/wiki/Centre_d'Interprétation_de_la_Côte-de-Beaupré")},
+ 'west-richwoods-church-and-school':{'material':('wood', 'photograph of the building: white clapboard walls and wooden belfry, a small red brick chimney on the roof; https://en.wikipedia.org/wiki/West_Richwoods_Church_%26_School')},
+}
