@@ -1,0 +1,17 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'anna-ranch-heritage-center-waimea':{'material':('wood', 'white-painted wooden ranch house with clapboard walls, metal roof and striped awnings; no brick seen; https://commons.wikimedia.org/wiki/File:Anna_Ranch.jpg')},
+ 'britannia-shipyards':{'material':('wood', 'weathered vertical-plank wooden shipyard building on piles over the channel, white wooden cannery building beyond; no brick seen; https://commons.wikimedia.org/wiki/File:Old_Britannia_Shipyard_(15392166549).jpg')},
+ 'craycroft-building-downieville':{'material':('brick', 'two-storey red brick commercial block with a green metal awning and iron tie-rod plates, St. Charles Place on the ground floor; https://commons.wikimedia.org/wiki/File:Craycroft_Building.jpg')},
+ 'crown-king-saloon':{'material':('wood', 'two-storey wooden board-and-batten saloon with a wooden balcony, no brick seen (photo at dusk); https://commons.wikimedia.org/wiki/File:Crown_King_Saloon_at_dusk.jpg')},
+ 'east-nottingham-meetinghouse':{'material':('brick; fieldstone', 'two-storey meetinghouse built half of red brick (the west end) and half of rubble fieldstone, red brick chimney, white wooden porch; https://commons.wikimedia.org/wiki/File:East_Nottingham_Friends_Meetinghouse_Apr_10.JPG')},
+ 'fort-union-nm':{'material':('adobe; stone', 'eroded adobe walls with window openings standing on stone footings, old wagons in front; no fired brick seen in this view; https://commons.wikimedia.org/wiki/File:Fortunion.JPG')},
+ 'minersville-coke-ovens':{'material':('sandstone; brick', 'a row of coke oven ruins in woods: a sandstone front wall with arched oven mouths, red brick courses along the top and around one opening; https://commons.wikimedia.org/wiki/File:Minersville_Coke_Ovens.jpg')},
+ 'old-town-hall-wilmington':{'material':('brick', 'Georgian town hall of red brick with pale stone trim, keystones and belt course, brick chimneys and a white cupola; https://commons.wikimedia.org/wiki/File:Old_Town_Hall_Wilmington.JPG')},
+ 'orient-historic-district-oysterponds':{'material':('wood', 'the Oysterponds Historical Society on Village Lane: white clapboard wooden buildings with green shutters and a porch; no brick seen; https://commons.wikimedia.org/wiki/File:Oysterponds_Historical_Society-1.JPG')},
+ 'park-mccullough-house':{'material':('wood', 'Second Empire mansion with cream clapboard walls, a wide porch and slate mansard roof; the brick seen is a tall red brick chimney; https://commons.wikimedia.org/wiki/File:ParkMcCulloughHouse.jpg')},
+ 'shreveport-central-railroad-station':{'material':('brick', 'two-storey station of red brick with a square tower, arched entrance porch and pale stone trim, tile roof; https://commons.wikimedia.org/wiki/File:Central_Railroad_Station,_Shreveport,_LA.JPG')},
+ 'st-marys-mission-stevensville':{'material':('log', 'log church and pharmacy with white-trimmed windows and a white belfry (sepia photograph; the walls are plainly squared logs, any small chimney top is not visible enough to judge); https://commons.wikimedia.org/wiki/File:St._Mary%27s_Church_and_Pharmacy-Retouch2.jpg')},
+ 'west-concord-union-station':{'material':('wood', 'one-storey wooden depot, yellow clapboard over a red-painted wooden base, slate roof; the only brick is a small red brick chimney; https://commons.wikimedia.org/wiki/File:MBTA_West_Concord_station_building_June_2025_1.jpg')},
+}
