@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'galveston-federal-building-1937':{'built_as':('post office, custom house and courthouse', 'Wikipedia and the National Register record'), 'floors':('8', 'Wikipedia: an eight-story (including the basement) building'), 'material':('limestone', 'Wikipedia: clad with porous fossiliferous limestone on a granite base'), 'now':('post office and federal courthouse', 'Wikipedia: serves as the federal court for the Galveston Division and as a post office'), 'style':('Art Deco', 'Wikipedia: Art Deco style; the National Register record files it as Moderne')},
+ 'navy-ymca-sands-street-brooklyn':{'built_as':('Navy YMCA', 'NYU finding aid: the Brooklyn Navy YMCA at 167 Sands Street'), 'material':('brick; limestone', 'Brownstoner: a red brick and limestone facility'), 'now':('apartments', 'Brownstoner: made into condos in the 1980s'), 'style':('Beaux-Arts', 'Forgotten New York: a magnificent Beaux-Arts building')},
+ 'north-street-friends-meetinghouse-ledyard':{'built_as':('Quaker meeting house', 'Cayuga County GenWeb page'), 'material':('brick', 'Wikipedia: a brick structure; Quaker minutes on the Cayuga GenWeb page: to be built of brick'), 'now':('house', 'Cayuga County GenWeb page: presently a private residence'), 'style':('Greek Revival', 'National Register record: Greek Revival')},
+}
