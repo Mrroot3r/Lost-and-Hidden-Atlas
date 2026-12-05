@@ -115,6 +115,13 @@ for s in sites:
     if v and 'lg' not in s and legorule.code(v[0]): s['lg']=legorule.code(v[0])
     if v and 'tg' not in s and v[1]=='yes': s['tg']=1
     if v and len(v)>3 and 'ln' not in s and legorule.count(v[3]): s['ln']=legorule.count(v[3])
+# Facts a source gives (tools/facts_*.py, tools/factrule.py). They are kept in the repository and NOT shipped, except the one
+# the place page shows: a fire, as fi=[[year, letter]] (r rebuilt, d damaged, p an earlier building burned, u a ruin).
+import factrule, lookrule
+_FACTS=factrule.merge(lookrule.read('tools/facts_*.py','FACTS'))
+for s in sites:
+    _fi=factrule.fires((_FACTS.get(s['id'],{}).get('fire') or ('',))[0])
+    if _fi: s['fi']=_fi
 # Who designed or built a place, found out after it was written: tools/archs_*.py, each ARCH={id:(architects, builder, how it is known)}
 # (tools/archs.py writes them). A place's own arch= and builder= win, field by field; among these files the later name wins.
 ARCHS={}

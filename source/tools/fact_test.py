@@ -37,8 +37,8 @@ ok('fire: the year and what came of it',P('fire','1871 rebuilt') is None and P('
 ok('fire: several, oldest first whatever order they were given in',P('fire','1871 rebuilt; 1904 damaged') is None and R.clean('fire','1904 damaged; 1871 rebuilt')=='1871 rebuilt; 1904 damaged')
 ok('fire: a full date is kept',P('fire','1871-10-08 rebuilt') is None and P('fire','1871-10 rebuilt') is None)
 ok('fire: no year, a year that cannot be, or no outcome is refused',P('fire','rebuilt') is not None and P('fire','1871') is not None and P('fire','3871 rebuilt') is not None and P('fire','1871 burned') is not None and P('fire','1871-13 rebuilt') is not None)
-ok('fire: what the place page may show a flame for: this building burned and stands again',R.flame('1871 rebuilt')==[1871] and R.flame('1871 rebuilt; 1904 damaged')==[1871,1904] and R.flame('1904 replaced')==[] and R.flame('1936 ruin')==[] and R.flame('')==[])
 
+ok('fire: what the map carries: the year and a letter for what came of it',R.fires('1871 rebuilt; 1904-03 damaged')==[[1871,'r'],[1904,'d']] and R.fires('1880 replaced')==[[1880,'p']] and R.fires('1936-07-04 ruin')==[[1936,'u']] and R.fires('')==[] and R.fires(None)==[])
 # Masons and the cornerstone
 ok('who laid the cornerstone: the source\'s words',P('laid_by','the Grand Lodge of Kansas, A.F. & A.M.') is None and P('laid_by','x') is not None)
 ok('Masonic involvement: at the cornerstone, as a lodge\'s building, or both',all(P('masonic',v) is None for v in ('cornerstone','lodge','both')) and P('masonic','yes') is not None)
@@ -120,4 +120,18 @@ try:
     import ast
     ok('the file it writes is data and nothing else',isinstance(ast.literal_eval(open(f).read().split('FACTS=',1)[1]),dict))
 finally: shutil.rmtree(T,ignore_errors=True)
+# ---- on this workspace as built: a fire reaches the map, and the other facts are not shipped ----
+WS=os.path.dirname(HERE)
+if os.path.exists(WS+'/build/sites.json') and os.path.exists(HERE+'/build_sites.py'):
+    tf=HERE+'/facts_zzzz.py'
+    bs=lambda: subprocess.run([sys.executable,'tools/build_sites.py'],cwd=WS,capture_output=True,text=True)
+    try:
+        S0=json.load(open(WS+'/build/sites.json',encoding='utf-8')); a_,b_=[x['id'] for x in S0 if x['st']=='standing' and 'fi' not in x and not x['id'].startswith('lm-')][:2]
+        open(tf,'w').write('FACTS={\n %r:{\'fire\':(\'1871 rebuilt; 1904 damaged\',%r),\'material\':(\'brick\',%r)},\n %r:{\'material\':(\'wood\',%r),\'style\':(\'Greek Revival\',%r)},\n}\n'%(a_,H,H,b_,H,H))
+        o=bs(); S1={x['id']:x for x in json.load(open(WS+'/build/sites.json',encoding='utf-8'))}; B0={x['id']:x for x in S0}
+        ok('built: a fire goes on the map as years and letters',o.returncode==0 and S1[a_].get('fi')==[[1871,'r'],[1904,'d']],(a_,S1[a_].get('fi'),o.stderr[-200:]))
+        ok('built: the facts nothing shows yet are not shipped',set(S1[b_])==set(B0[b_]) and set(S1[a_])-set(B0[a_])=={'fi'},(set(S1[b_])-set(B0[b_]),set(S1[a_])-set(B0[a_])))
+    finally:
+        if os.path.exists(tf): os.remove(tf)
+        bs()
 print(f'{len(fails)} FAILED' if fails else 'facts test: %d checks passed'%N); sys.exit(1 if fails else 0)

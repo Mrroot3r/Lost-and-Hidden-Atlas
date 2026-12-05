@@ -525,6 +525,15 @@ const { chromium } = require('playwright');
       ok('brick: walls that may be brick, where a picture cannot tell, say so',await W({bk:'n',bc:'u'})==='May be brick'&&await W({bk:'n',bc:'u',fb:1})==='May be brick · Fire brick',await W({bk:'n',bc:'u'}));
       ok('brick: no brick at all, or not looked at, says nothing',await W({bk:'n',bc:'x'})===''&&await W({bk:'n'})===''&&await W({})==='');
       ok('brick: fire brick is added when a source says so',await W({bk:'n',bc:'b',fb:1})==='Buff or yellow brick · Fire brick'&&await W({bk:'n',fb:1})==='Fire brick',await W({bk:'n',bc:'b',fb:1})); }
+    // ---- a flame at the top of a place that burned (the owner, December 5, 2026: "a flame icon if the building has been burned and rebuilt")
+    { const W=o=>p.evaluate(o=>window.__atlasGo.fire(o),o), Sb=o=>p.evaluate(o=>window.__atlasGo.sub(o),o);
+      ok('fire: burned and rebuilt',await W({fi:[[1871,'r']]})==='\u{1F525} Burned 1871, rebuilt',await W({fi:[[1871,'r']]}));
+      ok('fire: burned twice and rebuilt',await W({fi:[[1871,'r'],[1904,'r']]})==='\u{1F525} Burned 1871 and 1904, rebuilt',await W({fi:[[1871,'r'],[1904,'r']]}));
+      ok('fire: damaged, an earlier building, a ruin: each in its own words',await W({fi:[[1904,'d']]})==='\u{1F525} Fire 1904'&&await W({fi:[[1880,'p']]})==='\u{1F525} Earlier building burned 1880'&&await W({fi:[[1936,'u']]})==='\u{1F525} Burned 1936',[await W({fi:[[1904,'d']]}),await W({fi:[[1880,'p']]}),await W({fi:[[1936,'u']]})]);
+      ok('fire: two kinds, one flame',await W({fi:[[1871,'r'],[1904,'d']]})==='\u{1F525} Burned 1871, rebuilt; fire 1904',await W({fi:[[1871,'r'],[1904,'d']]}));
+      ok('fire: no fire on file, or a letter this copy does not know, says nothing',await W({})===''&&await W({fi:[]})===''&&await W({fi:[[1900,'z']]})==='');
+      ok('fire: it stands in the line under the name, after the brick',await Sb({name2:'Old Hall',town:'Troy',years:'1871\u20131873',bk:'y',fi:[[1871,'r']]})==='Old Hall \u00b7 Troy \u00b7 1871\u20131873 \u00b7 Red brick \u00b7 \u{1F525} Burned 1871, rebuilt',await Sb({name2:'Old Hall',town:'Troy',years:'1871\u20131873',bk:'y',fi:[[1871,'r']]}));
+      ok('fire: a place with none has the line it always had',await Sb({name2:'Old Hall',town:'Troy',years:'1890',bk:'y'})==='Old Hall \u00b7 Troy \u00b7 1890 \u00b7 Red brick'); }
     // ---- "Legos" (November 27, 2026): the peg blocks under the eaves (mutules, guttae) and the grooved blocks (triglyphs)
     { const W=o=>p.evaluate(o=>window.__atlasGo.lego(o),o);
       ok('legos: the count of pegs on a block is said with them, when it is known',await W({lg:'p',ln:'2x7'})==='Legos (mutules with pegs, 2 rows of 7)'&&await W({lg:'h',ln:'3x6',tg:1})==='Legos with holes (mutules, 3 rows of 6) · Triglyphs'&&await W({lg:'p'})==='Legos (mutules with pegs)'&&await W({lg:'y',ln:'1x6'})==='Legos (mutules, 1 row of 6)',await W({lg:'p',ln:'2x7'}));
