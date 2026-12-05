@@ -103,7 +103,7 @@ ok('handed out: a place nobody looked at, and one whose page failed once; not on
 # ---- the tool's two commands for the hourly job, in a scratch copy
 import tempfile,shutil,subprocess,json,re as _re
 _d=tempfile.mkdtemp(); _T=os.path.join(_d,'tools'); os.makedirs(_T); os.makedirs(os.path.join(_d,'build')); os.makedirs(os.path.join(_d,'src'))
-for _f in('built.py','builtrule.py','normals.py','lookrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
+for _f in('built.py','builtrule.py','normals.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
 json.dump([],open(os.path.join(_d,'src','normals.json'),'w'))
 json.dump([dict(id='a-library',name='A Library',town='X',st='standing',cat='civic',years='1903–1904',lat=42,lon=-73,links=[['Wikipedia: A Library','https://example.org/a']],story='The cornerstone was laid in 1903.'),
            dict(id='b-mill',name='B Mill',town='X',st='ruins',cat='industry',years='1850–1890',lat=42,lon=-73,links=[['A page','https://example.org/b']]),
@@ -138,6 +138,14 @@ open(os.path.join(_T,'.built_key'),'w').write('aaab')      # a file that sorts b
 _r=_run('set','e-church','--stone','1889-05-04','--done','1890-06','--kind','dedicated','--how','The diocese history, page 40, gives both dates'); _r2=_run('list')
 ok('dates found on a later try win over the failed looks, whichever file they are in',_r.returncode==0 and os.path.exists(os.path.join(_T,'built_aaab.py')) and _re.search(r'e-church\s+Built in',_r2.stdout) is not None,(_r.stdout+_r.stderr)[-200:]+_r2.stdout[-200:])
 _r=_run('later','a-library','the page would not open this time'); ok('later leaves alone a place that has dates',_r.returncode!=0)
+# a fact the same source gives rides along with the dates (December 5, 2026)
+open(os.path.join(_d,'.factskey'),'w').write('test'); import lookrule as _LF
+_r=_run('none','f-store','The town history gives 1850 only; it says the store burned in 1871 and was rebuilt','--fact','fire','1871 rebuilt')
+_ff=os.path.join(_T,'facts_test.py'); _fr=_LF.read(_ff,'FACTS')[0][1] if os.path.exists(_ff) else {}
+ok('none takes a fire along, with the same source',_r.returncode==0 and _fr.get('f-store',{}).get('fire',('',))[0]=='1871 rebuilt',(_r.stdout+_r.stderr)[-300:])
+_r=_run('set','e-church','--stone','1850-06-01','--how','The parish history: cornerstone laid June 1, 1850 by the Grand Lodge','--fact','laid_by','the Grand Lodge of New York','--fact','masonic','cornerstone')
+_fr=_LF.read(_ff,'FACTS')[0][1] if os.path.exists(_ff) else {}
+ok('set takes who laid the cornerstone along',_r.returncode==0 and _fr.get('e-church',{}).get('laid_by',('',))[0]=='the Grand Lodge of New York' and _fr['e-church']['masonic'][0]=='cornerstone',(_r.stdout+_r.stderr)[-300:])
 shutil.rmtree(_d)
 # ---- the weather station: none is better than one far away (the owner, November 30, 2026: "60 miles seems about good")
 import normals as NMt

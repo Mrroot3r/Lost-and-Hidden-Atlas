@@ -116,6 +116,8 @@ def copy_of(name,known=None):
     if not u or '/thumb/' not in u: return None,None,'Wikimedia gave no small copy of it'
     return u,st,w
 a=sys.argv[1:]
+import facts as _F
+a,_FACTS=_F.take(a)      # --fact <key> "<value>": a fact the same picture or source gives (the walls' material, mostly) rides along with the answer
 if not a:
     by={}
     for s in S:
@@ -153,6 +155,7 @@ if a[0]=='list':
         print('  %s | %s, %s | %s | %s%s'%(s['id'],s['name'],s['town'],s['st'],'  '.join(links) or 'no link',(' | red brick: '+{'s':'some','n':'no'}[s['bk']]) if COL else ''))
     if COL: print('Each of these has a red-brick answer (the last column) and no colour yet. Look at a picture and record the answer again with its colour; keep the answer unless the picture shows it was wrong.')
     print('Next:  python3 tools/brick.py look <id>   then open the picture, then   python3 tools/brick.py set <id> yes|some|no "<what you saw; where>" --colour red|buff|dark|glazed|painted|mixed|none|maybe')
+    print('What the walls are built of, when the picture plainly shows it, rides along:  ... --fact material "<%s>"  (several with ; ).'%'|'.join(_F.R.MATERIALS))
     print('A picture that cannot settle it (black and white, another building, a whole village):  python3 tools/brick.py unsure <id> "<what it showed>"   so the place is not handed out again.')
     sys.exit(0)
 if a[0]=='look':
@@ -238,7 +241,7 @@ if a[0]=='set':
         else: sys.exit('Say the colour of the brick you saw as well:  --colour red|buff|dark|glazed|painted|mixed , or  --colour none  when there is no brick at all (stone, wood, concrete, earth). "some" goes with red or mixed; "no" with buff, dark, glazed, painted, none or maybe (covered walls or a pale facing that may be brick).')
     row=(a[2],a[3].strip(),col,fire); why=brickrule.row_problem(row)
     if why: sys.exit('Not recorded: '+why)
-    f,k=put(a[1],row)
+    f,k=put(a[1],row); _F.put_facts(a[1],_FACTS,a[3])
     print('Recorded in %s: %s = %s%s%s (%d in this file). It reaches the map at the next build.'%(f,a[1],a[2],', no brick at all' if col=='none' else ', may be brick (covered or a pale facing)' if col=='maybe' else ', colour '+col,', fire brick per a source' if fire else '',k))
     sys.exit(0)
 sys.exit(__doc__)

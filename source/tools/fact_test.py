@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Facts kept about a place and (mostly) not shown yet (tools/factrule.py, tools/facts.py).
+   python3 tools/fact_test.py        run it after changing factrule.py or facts.py
+(Not facts_test.py: a file named facts_<something>.py is taken for a list of facts, by the vetting and by publish.sh.)
+The owner, December 5, 2026: wall material, style and use "definitely"; fires ("I'd add fires as a feature"); Masonic
+involvement ("a good marker"); for a lost place the year and how; cost and size as raw numbers, the arithmetic later.
+"If there's anything ... that could be recorded that maybe we don't want to add as features that is in the data"."""
+import sys,os,json,shutil,subprocess,tempfile
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.dont_write_bytecode=True
+import factrule as R
+fails=[]; N=0
+def ok(name,cond,extra=''):
+    global N; N+=1
+    print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(extra)[:200]+']') if extra!='' else ''))
+    if not cond: fails.append(name)
+H='the Register form, section 7: "a two-storey limestone block"'
+P=lambda k,v,h=H: R.problem(k,(v,h))
+
+ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers'},sorted(R.KEYS))
+ok('every fact says how it is known',P('material','limestone') is None and P('material','limestone','seen') is not None and R.problem('material','limestone') is not None)
+ok('a key nobody knows is refused',P('colour','red') is not None)
+
+# wall material: from a list, so that "lime stone", "Limestone" and "limestone ashlar" are one thing
+ok('material: one or several from the list',P('material','limestone') is None and P('material','brick; brownstone') is None and P('material','wood') is None)
+ok('material: written as the list has it, whatever the capitals or spaces',R.clean('material',' Limestone;  Brick ')=='limestone; brick' and R.clean('material','cast iron')=='cast iron')
+ok('material: a word that is not on the list is refused, and the list is named',P('material','masonry') is not None and 'limestone' in P('material','masonry') and P('material','limestone; nice') is not None)
+ok('material: "stone" is there for a source that does not say which',P('material','stone') is None)
+ok('material: the same one twice is one',R.clean('material','brick; Brick; granite')=='brick; granite')
+
+# style and use: the source's words, short
+ok('style: as the source names it, several with a semicolon',P('style','Greek Revival') is None and P('style','Second Empire; Italianate') is None and R.clean('style','  Greek   Revival ')=='Greek Revival')
+ok('style: not a sentence, and not "unknown"',P('style','x'*81) is not None and P('style','unknown') is not None and P('style','') is not None)
+ok('built as, and now: a few words',P('built_as','county jail') is None and P('now','museum') is None and P('now','y'*61) is not None and P('built_as','?') is not None)
+
+# fires
+ok('fire: the year and what came of it',P('fire','1871 rebuilt') is None and P('fire','1904 replaced') is None and P('fire','1936 ruin') is None and P('fire','1920 damaged') is None)
+ok('fire: several, oldest first whatever order they were given in',P('fire','1871 rebuilt; 1904 damaged') is None and R.clean('fire','1904 damaged; 1871 rebuilt')=='1871 rebuilt; 1904 damaged')
+ok('fire: a full date is kept',P('fire','1871-10-08 rebuilt') is None and P('fire','1871-10 rebuilt') is None)
+ok('fire: no year, a year that cannot be, or no outcome is refused',P('fire','rebuilt') is not None and P('fire','1871') is not None and P('fire','3871 rebuilt') is not None and P('fire','1871 burned') is not None and P('fire','1871-13 rebuilt') is not None)
+ok('fire: what the place page may show a flame for: this building burned and stands again',R.flame('1871 rebuilt')==[1871] and R.flame('1871 rebuilt; 1904 damaged')==[1871,1904] and R.flame('1904 replaced')==[] and R.flame('1936 ruin')==[] and R.flame('')==[])
+
+# Masons and the cornerstone
+ok('who laid the cornerstone: the source\'s words',P('laid_by','the Grand Lodge of Kansas, A.F. & A.M.') is None and P('laid_by','x') is not None)
+ok('Masonic involvement: at the cornerstone, as a lodge\'s building, or both',all(P('masonic',v) is None for v in ('cornerstone','lodge','both')) and P('masonic','yes') is not None)
+
+# lost
+ok('lost: the year and how',all(P('lost','1964 '+h) is None for h in ('demolished','fire','flood','storm','collapse','moved','other')) and P('lost','1964') is not None and P('lost','1964 gone') is not None and P('lost','demolished') is not None)
+ok('lost: "about" a year when the source says no more',P('lost','c1960 demolished') is None and R.lost_parts('c1960 demolished')==(1960,True,'demolished') and R.lost_parts('1964-03 fire')==(1964,False,'fire'))
+
+# the raw numbers
+ok('cost: as the source gives it, with its money',P('cost','$85,000') is None and P('cost','£12,000') is None and P('cost','about $1.2 million') is None and P('cost','85,000 dollars') is None)
+ok('cost: a number with no money, or money with no number, is refused',P('cost','85000') is not None and P('cost','a lot of dollars') is not None)
+ok('floors, bricks, workers: whole numbers',P('floors','3') is None and P('floors',3) is None and P('bricks','2000000') is None and R.clean('bricks','2,000,000')=='2000000' and P('workers','150') is None and P('floors','three') is not None and P('floors','0') is not None and P('floors','400') is not None)
+ok('height: a number and its unit',P('height','120 ft') is None and P('height','36.5 m') is None and R.clean('height','120 feet')=='120 ft' and P('height','tall') is not None and P('height','120') is not None)
+
+# a file's rows
+ok('a row is {key: (value, how)}',R.row_problem({'material':('limestone',H),'floors':('2',H)}) is None)
+ok('a bad value is named with its key',R.row_problem({'material':('limestone',H),'fire':('long ago',H)}) is not None and 'fire' in R.row_problem({'material':('limestone',H),'fire':('long ago',H)}))
+ok('a row of the wrong shape is refused, not crashed on',R.row_problem('limestone') is not None and R.row_problem({'material':'limestone'}) is not None and R.row_problem({}) is not None)
+ok('a value must be written as clean() writes it, so one thing has one spelling',R.row_problem({'material':('Limestone',H)}) is not None and R.row_problem({'bricks':('2,000,000',H)}) is not None)
+A=[('facts_aaaa.py',{'x':{'material':('wood',H),'floors':('2',H)}}),('facts_zzzz.py',{'x':{'material':('brick',H)},'y':{'now':('museum',H)}})]
+M=R.merge(A)
+ok('files are joined fact by fact: the later file name wins a fact, and the others stay',M['x']['material'][0]=='brick' and M['x']['floors'][0]=='2' and M['y']['now'][0]=='museum',M)
+
+# ---- what the check asks of a facts file ----
+ok('the check: a good file has nothing to say',R.file_problems('facts_aaaa',{'x':{'material':('wood',H)}},{'x','y'})==[])
+e=R.file_problems('facts_aaaa',{'q':{'material':('wood',H)},'x':{'fire':('long ago',H)},'y':'wood'},{'x','y'})
+ok('the check: a place that does not exist, a bad value and a bad row are each named',len(e)==3 and any('q is not a place id' in x for x in e) and any('x:' in x and 'fire' in x for x in e) and all(x.startswith('facts_aaaa: ') for x in e),e)
+ok('the check: a file that is not a dict of rows is refused',len(R.file_problems('facts_aaaa',['x'],{'x'}))==1)
+import safe_data as SD
+T2=tempfile.mkdtemp(prefix='factsafe_')
+try:
+    open(T2+'/facts_good.py','w').write("FACTS={\n 'x':{'material':('wood','the form says a frame house')},\n}\n")
+    open(T2+'/facts_evil.py','w').write("import os\nFACTS={'x':{'now':(os.getcwd(),'the form says so, section 8')}}\n")
+    files,bad=SD.check_folder(T2)
+    ok('a facts file is read before anything runs it, like every other list',any(f.endswith('facts_good.py') for f in files) and any('facts_evil.py' in b for b in bad) and not any('facts_good.py' in b for b in bad),(files,bad))
+finally: shutil.rmtree(T2,ignore_errors=True)
+
+import glob
+ok('no tool or test is named facts_<something>.py, which would be read as a list of facts',not [f for f in glob.glob(HERE+'/facts_*.py') if not __import__('re').fullmatch(r'facts_[a-z]{4}\.py',os.path.basename(f))],[os.path.basename(f) for f in glob.glob(HERE+'/facts_*.py')])
+# ---- the tool, on a made-up workspace ----
+T=tempfile.mkdtemp(prefix='factstest_')
+try:
+    os.makedirs(T+'/tools'); os.makedirs(T+'/build')
+    for f in ('facts.py','factrule.py','lookrule.py'): shutil.copy(os.path.join(HERE,f),T+'/tools/'+f)
+    json.dump([dict(id='aa',name='Old Jail',town='Town',st='standing'),dict(id='bb',name='Mill',town='Town',st='gone')],open(T+'/build/sites.json','w'))
+    open(T+'/.factskey','w').write('test')
+    run=lambda *a: subprocess.run([sys.executable,T+'/tools/facts.py']+list(a),capture_output=True,text=True)
+    f=T+'/tools/facts_test.py'
+    import lookrule as L
+    rows=lambda: L.read(f,'FACTS')[0][1] if os.path.exists(f) else {}
+    o=run('set','aa','material','Limestone; brick',H)
+    ok('set writes the session\'s own file, the value cleaned',o.returncode==0 and rows().get('aa',{}).get('material')==('limestone; brick',H),o.stdout+o.stderr)
+    o=run('set','aa','fire','1904 damaged; 1871 rebuilt','the county history, page 212: burned October 1871 and rebuilt; a second fire in 1904 took the roof')
+    ok('a second fact for the same place joins the first',o.returncode==0 and set(rows()['aa'])=={'material','fire'} and rows()['aa']['fire'][0]=='1871 rebuilt; 1904 damaged',o.stdout+o.stderr)
+    o=run('set','aa','material','masonry',H)
+    ok('a value that is not allowed is refused and nothing changes',o.returncode!=0 and rows()['aa']['material'][0]=='limestone; brick',o.stdout+o.stderr)
+    o=run('set','zz','material','wood',H)
+    ok('a place that does not exist is refused',o.returncode!=0 and 'zz' not in rows(),o.stdout+o.stderr)
+    o=run('set','aa','now','museum','x')
+    ok('a fact with no source is refused',o.returncode!=0 and 'now' not in rows()['aa'],o.stdout+o.stderr)
+    o=run('set','aa','floors','2',H,'cost','$40,000','the same form: "erected at a cost of $40,000"')
+    ok('several facts in one command, each with its own source',o.returncode==0 and rows()['aa']['floors'][0]=='2' and rows()['aa']['cost'][0]=='$40,000',o.stdout+o.stderr)
+    o=run('show','aa')
+    ok('show prints what is known of a place',o.returncode==0 and 'limestone; brick' in o.stdout and '1871 rebuilt' in o.stdout,o.stdout+o.stderr)
+    o=run('keys')
+    ok('keys prints the rules',o.returncode==0 and all(k in o.stdout for k in R.KEYS),o.stdout[:200])
+    o=run()
+    ok('with nothing asked it counts',o.returncode==0 and '1 place' in o.stdout,o.stdout+o.stderr)
+    # the other tools take facts along with their own answer:  --fact <key> "<value>"  any number of times
+    code=("import sys; sys.path.insert(0,%r); import facts as F\n"
+          "a=['set','aa','yes','red brick walls; https://example.org/p.jpg','--fact','material','Brick; limestone','--colour','red','--fact','floors','3']\n"
+          "rest,got=F.take(a); print(rest); print(got)\n"
+          "F.put_facts('aa',got,'red brick walls; https://example.org/p.jpg'); print(F.take(['x','--fact','material','masonry']))\n")%(T+'/tools')
+    o=subprocess.run([sys.executable,'-c',code],capture_output=True,text=True,cwd=T)
+    ok('take() lifts the facts out of another tool\'s command and leaves the rest as it was',"['set', 'aa', 'yes', 'red brick walls; https://example.org/p.jpg', '--colour', 'red']" in o.stdout,o.stdout+o.stderr)
+    ok('the values come back cleaned',"'material': 'brick; limestone'" in o.stdout and "'floors': '3'" in o.stdout,o.stdout+o.stderr)
+    ok('a fact that cannot be kept stops the command before anything is written',o.returncode!=0 and 'masonry' in o.stderr and 'Nothing was recorded' in o.stderr,o.stdout+o.stderr)
+    ok('put_facts writes them with the command\'s own source',rows()['aa']['material']==('brick; limestone','red brick walls; https://example.org/p.jpg') and rows()['aa']['floors'][0]=='3',rows().get('aa'))
+    import ast
+    ok('the file it writes is data and nothing else',isinstance(ast.literal_eval(open(f).read().split('FACTS=',1)[1]),dict))
+finally: shutil.rmtree(T,ignore_errors=True)
+print(f'{len(fails)} FAILED' if fails else 'facts test: %d checks passed'%N); sys.exit(1 if fails else 0)

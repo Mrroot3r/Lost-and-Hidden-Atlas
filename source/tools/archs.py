@@ -50,6 +50,8 @@ def put(rows):
     return by
 def sites(): return json.load(open('build/sites.json',encoding='utf-8'))
 a=sys.argv[1:]
+import facts as _F
+a,_FACTS=_F.take(a)      # --fact <key> "<value>": a fact the same source gives (its style, what it was built as) rides along
 if a[:1]==['set']:
     b=''
     if '--builder' in a: i=a.index('--builder'); b=a[i+1] if i+1<len(a) else ''; a=a[:i]+a[i+2:]
@@ -58,7 +60,7 @@ if a[:1]==['set']:
     if pid not in {s['id'] for s in sites()}: sys.exit('%s is not a place id (run tools/build_sites.py first if it is new)'%pid)
     p=A.row_problem((a[2],b,a[3]))
     if p: sys.exit('Not recorded: '+p)
-    by=put({pid:row}); print('Recorded in %s: %s  %s%s. It goes out with your pull request (tools/publish.sh).'%(list(by)[0],pid,row[0] or '(no architect)',', built by '+row[1] if row[1] else '')); sys.exit(0)
+    by=put({pid:row}); _F.put_facts(pid,_FACTS,a[3]); print('Recorded in %s: %s  %s%s. It goes out with your pull request (tools/publish.sh).'%(list(by)[0],pid,row[0] or '(no architect)',', built by '+row[1] if row[1] else '')); sys.exit(0)
 if a[:1]==['rows']:      # many at once, from a file: {"<id>": ["<architects>", "<builder>", "<how it is known>"]}. A place that names somebody already is left alone.
     if len(a)!=2: sys.exit('python3 tools/archs.py rows <file.json>')
     S={s['id']:s for s in sites()}; have=allrows(); rows={}; bad=[]
@@ -80,7 +82,7 @@ if a[:1]==['none']:
     if L.failed(a[2]): sys.exit('Not recorded: this says a page would not open. A place is closed only when its sources were READ and name nobody; a page that failed is no reason to skip the place for good. Try its next source or a web search for another. If nothing can be read today:\n   python3 tools/archs.py later %s "<which page would not open, and what it answered>"'%pid)
     was=allrows().get(pid)
     if was and not A.looked(was): sys.exit('%s already names somebody on record; left as it is.'%pid)
-    by=put({pid:row}); print('Recorded in %s: %s  looked, nobody named. It will not be handed out again.'%(list(by)[0],pid)); sys.exit(0)
+    by=put({pid:row}); _F.put_facts(pid,_FACTS,a[2]); print('Recorded in %s: %s  looked, nobody named. It will not be handed out again.'%(list(by)[0],pid)); sys.exit(0)
 if a[:1]==['later']:
     if len(a)!=3: sys.exit('python3 tools/archs.py later <id> "<which page would not open, and what it answered>"')
     pid=a[1]; row=('','',A.LATER+re.sub(r'^(?:\s*(?:later|looked)\s*:\s*)+','',a[2].strip(),flags=re.I))
@@ -103,6 +105,7 @@ if a[:1]==['next']:
         for l in (s.get('links') or [])[:6]:
             if isinstance(l,(list,tuple)) and len(l)>1: print('    - %s: %s'%(str(l[0])[:60],l[1]))
     if not W: print('Nothing waits.')
+    else: print('\nWhile a source is open, what it says of the STYLE (as it names it) and of what the place was built as and is now can ride along with set or none:  --fact style "Greek Revival" --fact built_as "bank" --fact now "museum"  (python3 tools/facts.py keys). Only what the source says: never from the look.')
     sys.exit(0)
 if a[:1]==['list']:
     d=allrows(); q=A.key(a[1]) if len(a)>1 else ''; n=0

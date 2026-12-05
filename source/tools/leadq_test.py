@@ -48,6 +48,11 @@ ok('a batch is a mix: the owner\'s spots, then in turns two video names, one lea
 ok('when a kind runs out the others carry on; the rest and the vague come after them',
    _n(R.pick(_W, 99)) == ['o1', 'v1', 'v2', 's1', 'p1', 'v3', 'v4', 's2', 'p2', 'v5', 'v6', 's3', 'p3', 'v7', 'v8', 'r1', 'g1'], _n(R.pick(_W, 99)))
 ok('a lead whose page failed before comes after every fresh one', _n(R.pick(_W, 99, {'Kv1', 'Ko1'}))[-2:] == ['o1', 'v1'] and _n(R.pick(_W, 3, {'Kv1'})) == ['o1', 'v2', 'v3'], _n(R.pick(_W, 99, {'Kv1', 'Ko1'})))
+ok('a lead closed as gone may say when the place was lost and how, at the head of its reason',
+   R.lost(('gone', '', 'Old Mill', 'X, NY', 'Lost 1964 demolished. The county history: torn down in 1964 for the bypass')) == (1964, False, 'demolished')
+   and R.lost(('gone', '', 'Old Mill', 'X, NY', 'Lost c1930 fire. A marker says it burned about 1930')) == (1930, True, 'fire')
+   and R.lost(('gone', '', 'Old Mill', 'X, NY', 'The county history says nothing is left')) is None and R.lost(('nosource', '', 'Old Mill', 'X, NY', 'Lost 1964 demolished. x')) is None)
+ok('the words that head it are made in one place', R.lost_head('1964 demolished') == 'Lost 1964 demolished. ' and R.lost_head('1964 exploded') is None and R.lost_head('demolished') is None)
 good = ('gone', '', 'Old City Hall', 'Springfield, IL', 'Wikipedia says it was demolished in 1960')
 ok('an outcome row is (outcome, place id, name, where, why)', R.row_problem(good) is None and R.row_problem(('added', 'a-mill', 'A mill', 'X, NY', '')) is None)
 ok('added and onmap name a place; the others say why', bool(R.row_problem(('added', '', 'A', 'B', ''))) and bool(R.row_problem(('gone', '', 'A', 'B', 'gone'))) and bool(R.row_problem(('finished', '', 'A', 'B', 'a dozen characters at least'))) and bool(R.row_problem(('gone', '', 'A', 'B'))))
@@ -99,7 +104,7 @@ open(os.path.join(repo, 'source', 'videos', 'README.md'), 'w').write('# Records\
 json.dump([dict(id='smithville-stone-arch-bridge', name='Smithville Stone Arch Bridge', town='Smithville', st='standing', cat='landmark', lat=42.5001, lon=-73.5001),
            dict(id='a-new-mill', name='Sheridan Flouring Mills', town='Sheridan', st='standing', cat='industry', lat=44.7742, lon=-106.9417)], open(os.path.join(ws, 'build', 'sites.json'), 'w'))
 open(os.path.join(ws, '.repo'), 'w').write(repo)
-for f in ('leadq.py', 'leadrule.py', 'lookrule.py'): shutil.copy(os.path.join(HERE, f), os.path.join(ws, 'tools'))
+for f in ('leadq.py', 'leadrule.py', 'lookrule.py', 'factrule.py'): shutil.copy(os.path.join(HERE, f), os.path.join(ws, 'tools'))
 
 
 def run(*a):
@@ -146,6 +151,11 @@ try:
     ok('every recorded row passes the check', all(R.row_problem(v) is None for f, d in FR for v in d.values()), [(k2, R.row_problem(v)) for f, d in FR for k2, v in d.items() if R.row_problem(v)])
     ok('closed leads can be listed for the briefing to hide', R.closed(FR) >= {k('Stone arch bridge'), k('Sheridan Flouring Mills'), k('Elks Club building')} and k('Hagaman mill dam') not in R.closed(FR))
     c, o = run('list'); ok('list shows what was recorded', c == 0 and 'onmap' in o and 'Elks Club' in o, o)
+    c, o = run('done', k('Myers Brothers clothiers'), 'gone', 'Read the city history: the store came down for the bank', '--lost', '1938 exploded'); ok('a --lost that cannot be read is refused, and names how to write it', c != 0 and 'demolished' in o, o)
+    c, o = run('done', k('Myers Brothers clothiers'), 'nosource', 'Nothing that was read names the building at all', '--lost', '1938 fire'); ok('--lost goes only with gone', c != 0, o)
+    c, o = run('done', k('Hagaman mill dam'), 'gone', 'The town history: the dam went out in the flood of 1938', '--lost', '1938 flood')
+    rw = [v for f, d in L.read(os.path.join(ws, 'tools', 'lead_*.py'), 'LEAD') for k2, v in d.items() if k2 == k('Hagaman mill dam')]
+    ok('gone with --lost keeps the year and how at the head of the reason', c == 0 and len(rw) == 1 and R.lost(rw[0]) == (1938, False, 'flood') and R.row_problem(rw[0]) is None and 'flood of 1938' in rw[0][4], (o, rw))
 finally:
     shutil.rmtree(T, ignore_errors=True)
 print('%d FAILED' % len(fails) if fails else 'leadq test: %d checks passed' % ok_n[0]); sys.exit(1 if fails else 0)

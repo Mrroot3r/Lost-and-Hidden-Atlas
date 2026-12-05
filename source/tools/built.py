@@ -42,6 +42,8 @@ def mark(row,s,N):
     return R.site(row,st[3] if st else None,st[0] if st else '')
 if __name__=='__main__':
     a=sys.argv[1:]
+    import facts as _F
+    a,_FACTS=_F.take(a)      # --fact <key> "<value>": a fact the same source gives (a fire, who laid the cornerstone, the cost) rides along
     if a[:1]==['set'] and len(a)>=2:
         pid=a[1]; o={'--ground':'','--stone':'','--done':'','--kind':'','--how':'','--note':'','--begun':''}; i=2
         while i<len(a):
@@ -52,7 +54,7 @@ if __name__=='__main__':
         if pid not in S: sys.exit('%s is not a place id (run tools/build_sites.py first if it is new)'%pid)
         p=R.row_problem(row)
         if p: sys.exit('Not recorded: '+p)
-        f=put(pid,row); b=mark(row,S[pid],NM.load())
+        f=put(pid,row); b=mark(row,S[pid],NM.load()); _F.put_facts(pid,_FACTS,o['--how'])
         print('Recorded in %s: %s  %s%s%s. It goes out with your pull request (tools/publish.sh).'%(f,pid,b['t'],'  [fast]' if b.get('q') else '','  [SEEMS IMPOSSIBLE: cold months %s at %s]'%(b['cm'],b['st']) if b.get('i') else '')); sys.exit(0)
     if a[:1]==['none']:
         if len(a)!=3: sys.exit('python3 tools/built.py none <id> "<what you read, and that it gives no date>"')
@@ -63,7 +65,7 @@ if __name__=='__main__':
         if L.failed(a[2]): sys.exit('Not recorded: this says a page would not open. A place is closed only when its sources were READ and give no date; a page that failed is no reason to skip the place for good. Try its next source or a web search for another. If nothing can be read today:\n   python3 tools/built.py later %s "<which page would not open, and what it answered>"'%pid)
         was=allrows().get(pid)
         if was and not R.looked(was): sys.exit('%s already has dates on record; left as it is.'%pid)
-        print('Recorded in %s: %s  looked, no date found. It will not be handed out again.'%(put(pid,row),pid)); sys.exit(0)
+        f=put(pid,row); _F.put_facts(pid,_FACTS,a[2]); print('Recorded in %s: %s  looked, no date found. It will not be handed out again.'%(f,pid)); sys.exit(0)
     if a[:1]==['later']:
         if len(a)!=3: sys.exit('python3 tools/built.py later <id> "<which page would not open, and what it answered>"')
         pid=a[1]; row=('','','','',R.LATER+re.sub(r'^(?:\s*(?:later|looked)\s*:\s*)+','',a[2].strip(),flags=re.I),'')
@@ -88,6 +90,7 @@ if __name__=='__main__':
             for l in (s.get('links') or [])[:6]:
                 if isinstance(l,(list,tuple)) and len(l)>1: print('    - %s: %s'%(str(l[0])[:60],l[1]))
         if not W: print('Nothing waits.')
+        else: print('\nWhile a source is open, what it says of a FIRE, of who laid the cornerstone, of Masons and of the cost can ride along with set or none:  --fact fire "1871 rebuilt" (rebuilt|damaged|replaced|ruin) --fact laid_by "<who>" --fact masonic cornerstone --fact cost "$85,000" --fact floors 3  (python3 tools/facts.py keys). Only what the source says.')
         sys.exit(0)
     if a[:1]==['list']:
         d=allrows(); S={s['id']:s for s in sites()}; N=NM.load()
