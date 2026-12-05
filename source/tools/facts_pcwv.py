@@ -1,0 +1,21 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'austin-state-hospital-old-main':{'material':('stone', 'Photograph of the old asylum building: pale coursed stone walls with quoins and a white columned portico, no brick seen; https://en.wikipedia.org/wiki/Austin_State_Hospital')},
+ 'ballard-carnegie-library':{'material':('brick', 'Photograph of front and side: red-brown brick walls with pale stone and terracotta trim, stone base; https://en.wikipedia.org/wiki/Ballard_Carnegie_Library')},
+ 'clarinda-carnegie-art-museum-ia':{'material':('brick', 'Photograph of the front: red brick walls with pale stone trim and columns, darker brick basement; https://en.wikipedia.org/wiki/Clarinda_Carnegie_Library')},
+ 'gresham-carnegie-library-or':{'material':('brick; wood', '2008 photograph: walls of red-brown brick laid in herringbone and diamond panels between red-painted wooden framing, low brick base, stucco and half-timber gable; https://en.wikipedia.org/wiki/Gresham_Carnegie_Library')},
+ 'highland-park-mill-rock-hill':{'material':('brick', 'March 2012 photograph: two-storey red brick mill with brick towers and white-framed windows; https://en.wikipedia.org/wiki/Highland_Park_Manufacturing_Plant_and_Cotton_Oil_Complex')},
+ 'historic-fort-snelling':{'material':('stone', 'Photograph of the round tower and the fort wall: coursed yellow-grey stone, no brick seen; https://en.wikipedia.org/wiki/Fort_Snelling')},
+ 'mcgill-drugstore-nv':{'material':('wood', '2010 photograph: cream-painted wood siding front over a low stone base, metal awning; only a small chimney behind the roof, not plainly part of it; https://en.wikipedia.org/wiki/McGill_Historical_Drug_Store_Museum')},
+ 'old-stone-chimney':{'material':('stone', '2016 photograph: free-standing chimney of grey rubble stone with an arched fireplace opening, no brick seen; https://en.wikipedia.org/wiki/Old_Stone_Chimney')},
+ 'padgetts-creek-baptist-church':{'material':('wood', "Photograph: white clapboard church with portico and cupola (the roadside marker calls it a frame building); the red brick building at the left edge is a separate building; https://en.wikipedia.org/wiki/Padgett's_Creek_Baptist_Church")},
+ 'providence-athenaeum':{'material':('stone', '2024 photograph of the Benefit Street front: grey dressed stone portico and walls, brownish stone on the side wall, stone fountain in front; no brick seen on the building; https://en.wikipedia.org/wiki/Providence_Athenaeum')},
+ 'purdue-memorial-union':{'material':('brick; stone', 'Photograph of the entrance tower: red brick walls banded and trimmed in pale stone, stone entrance bay with carved figures; https://en.wikipedia.org/wiki/Purdue_Memorial_Union')},
+ 'republic-theater-great-falls':{'material':('brick; terracotta', 'April 2012 photograph: the standing front is buff brick with a diamond pattern and bands in red-brown brick and white terracotta trim around a great arch; through it, red brick side walls of the roofless shell; https://en.wikipedia.org/wiki/Republic_Theater_(South_Carolina)')},
+ 'senior-hall-columbia-mo':{'material':('brick', 'Photograph: three-storey red brick hall with a round brick tower, white porch and trim; https://en.wikipedia.org/wiki/Senior_Hall_(Columbia,_Missouri)')},
+ 'st-joseph-cathedral-buffalo':{'material':('stone', '2022 photograph: grey rough stone walls with pale stone trim, stone spire, slate roof, no brick seen; https://en.wikipedia.org/wiki/St._Joseph_Cathedral_(Buffalo,_New_York)')},
+ 'st-mary-cathedral-austin':{'material':('stone', '2025 photograph: pale rough-faced stone walls, tower and rose window, no brick seen; https://en.wikipedia.org/wiki/Cathedral_of_Saint_Mary_(Austin,_Texas)')},
+ 'sun-life-building-montreal':{'material':('stone', '2017 photograph from Dorchester Square: whole building faced in pale grey stone with colonnades, no brick seen; https://en.wikipedia.org/wiki/Sun_Life_Building')},
+ 'westinghouse-birthplace-central-bridge':{'material':('wood', 'February 2011 photograph beside the state marker: low wooden building with red-painted boards and white trim under snow, no brick seen; https://en.wikipedia.org/wiki/George_Westinghouse_Jr._Birthplace_and_Boyhood_Home')},
+}
