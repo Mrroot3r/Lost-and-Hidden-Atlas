@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L0505139c5e':('added', 'rumsey-monument-shepherdstown', 'Rumsey Monument', 'Shepherdstown, WV (lot on Rumsey Monument Road, 39.43266, -77.79946, parking.py)', ''),
+ 'L0ae1ad0726':('gone', '', 'Whitney Theatre', 'Ann Arbor, Michigan', 'Lost 1955 demolished. Cinema Treasures (theaters/2843): the Whitney Theater on Main Street closed in 1952 and three years later was demolished with the adjacent Earle Hotel'),
+ 'L2be5568a70':('added', 'harvard-medical-school-quadrangle-boston', 'Harvard Medical School, Longwood quadrangle', 'Boston, Massachusetts', ''),
+ 'L3de543c13f':('gone', '', 'Lincoln High School (an older building; the present one opened in 1915)', 'Lincoln, Nebraska', 'LPS Pedia (Lincoln Public Schools): Lincoln High stood at 15th and M Streets 1872 to 1914, sharing the building with Central School (second building 1902 to 1915); Pershing Auditorium was later put on that site. The present school at 2229 J Street (1915) is a different building'),
+ 'L4090ce4fcc':('gone', '', 'Breakers Hotel', 'Atlantic City, New Jersey', 'Wikipedia, Atlantic City, New Jersey: the Breakers was one of the large boardwalk hotels, and the Breakers, Chelsea, Brighton, Shelburne, Mayflower, Traymore and Marlborough-Blenheim were demolished in the 1970s and 1980s'),
+ 'L9d238294d7':('onmap', 'elmwood-grafton', 'Elmwood (Williamson House)', 'Grafton, ND (48.42203, -97.40547)', ''),
+ 'La7db1abd0e':('onmap', 'star-fort-ninety-six', 'Star Fort Pond cemetery and the Gouedy and Mayson graves', 'Ninety Six National Historic Site, SC', ''),
+ 'La94cffb5e1':('added', 'hurricana-stock-farm-amsterdam', 'Hurricana Stock Farm', 'Amsterdam (Wikipedia 42.95833, -74.18556; HMdb 95887)', ''),
+ 'Lbb9653a1f6':('gone', '', "Loew's Theatre", 'Newark, New Jersey', "Lost 1978 demolished. Cinema Treasures (theaters/6339): Newark's Loew's State Theatre opened December 12, 1921, closed 1977 and was demolished 1978; a parking lot is at the corner of Broad Street"),
+ 'Ld1bd101149':('nosource', '', 'Old Powder House, Fort Ann', 'Fort Ann, NY (HMdb 58088, 43.41439, -73.49403, on Route 149)', "HMdb 58088 and the Lakes to Locks Fort Ann tour PDF (cdn.elebase.io) give only the 1935 state marker on Route 149, 0.3 mile west of the traffic light: 'Old Powder House used during French and Indian Wars and Revolutionary War'. Neither says whether a powder house still stands, what it is built of or who owns the ground; the state military museum's Fort Anne page does not mention it"),
+ 'Ld57ae55d8a':('gone', '', 'Pantages Theater', 'Spokane, Washington', "Lost 1958 demolished. PCAD 15137 lists Spokane's Pantages Theatre (Priteca, 1918) as demolished; Silent Era: 118 North Howard Street, renamed the Orpheum in 1930, building demolished in 1958"),
+ 'Lf0c38b332c':('nosource', '', 'Rossie Hotel (1811) and Laidlaw House', 'Rossie, NY', "blacklakeny.com's Historic Rossie page says only that David Parish built the Rossie Hotel in 1811 and that the Laidlaw House, a short way toward Hammond, dates from the early 1870s; it gives no address and does not say whether either stands. Web searches (HMdb, the town historian's page, which is drawn by script, SLCHA Quarterly v24 no2) found nothing more"),
+}
