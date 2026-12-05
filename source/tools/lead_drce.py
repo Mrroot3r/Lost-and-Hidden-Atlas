@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L09668e5d38':('gone', '', 'Mobile Yacht Club, its old clubhouse', 'Mobile, Alabama', 'Wikipedia (Mobile Yacht Club): the clubhouses on the Mobile River (one of the 1880s, one by Thomas Sully about 1900) and the two-storey house of 1940 near Dog River are past; the present clubhouse was built after Hurricane Frederic in 1979, a private club.'),
+ 'L434ac8983b':('gone', '', 'Central School (1903 view)', 'Tacoma, Washington', 'Lost 1914 demolished. Manchester Victorian Architects page for Central School, South Twelfth and G (now Altheimer) Streets, Tacoma: elementary and upper grade school, demolished 1914.'),
+ 'L4703fe8152':('dropped', '', "Lee's Summit residential and cottage districts (nine small Register districts), Bailey Family Farm", "Lee's Summit, MO (38.896, -94.341 for the farm)", "The nine Lee's Summit residential and cottage districts are groups of ordinary houses, not wanted. The Bailey Family Farm district (Register 06000537, form read from Missouri State Parks) is a privately owned farmstead at Bailey and Ranson Roads described in 2006; nothing read says what stands now or that it can be seen from the road. Worth a lead of its own if a current source turns up."),
+ 'L7e1e4bd8ba':('later', '', 'Victoria lead mine chimney', 'Rossie, NY (USGS Victoria Mine 44.35558, -75.6515)', "Mindat's Rossie Lead Mines page (zh.mindat.org/loc-6915.html) answered HTTP 403. blacklakeny.com read: the chimney stands about a mile from Rossie toward Oxbow, with no exact spot, picture or owner."),
+ 'L9545fb2523':('added', 'first-presbyterian-church-dallas', 'First Presbyterian Church of Dallas (the domed church and an older one)', 'Dallas, Texas', ''),
+ 'Laba9e44b80':('added', 'athletic-club-of-columbus', 'Athletic Club of Columbus', '136 E Broad St, Columbus, OH (39.96278, -82.99694)', ''),
+ 'Lae06c67f42':('added', 'bethany-presbyterian-church-greene-ga', 'Bethany Presbyterian Church', 'near Union Point, GA (33.5563, -83.0153)', ''),
+ 'Lc64ea55de0':('nosource', '', 'Wichita Central Fire Station', 'Wichita, Kansas', 'Tihen notes (Wichita State special collections, Fire Stations): a new central fire station was finished in 1908 and Station No. 1 moved in on June 9, 1908; no address and nothing on whether it stands. Cannot tell which building the video meant or what is left.'),
+ 'Ld132f8e1e5':('nosource', '', 'Lewis Academy (later a YMCA)', 'Wichita, Kansas', 'Searched for Lewis Academy in Wichita; no result named such a building, and the Tihen notes on the YMCA (Wichita State special collections) do not mention it. The 1887 YMCA building is already on the map as the Scottish Rite Temple. Cannot tell which building the video meant.'),
+ 'Le68898e435':('added', 'fort-mackenzie-sheridan-wy', 'Fort Mackenzie', 'Sheridan, WY (44.8283, -106.9838)', ''),
+ 'Le8c0ecd1f5':('added', 'old-yale-art-gallery-high-street-bridge', 'Yale University Art Gallery bridge over High Street', 'New Haven, Connecticut', ''),
+ 'Lfd1dfdde3f':('added', 'john-m-stone-cotton-mill-starkville', 'John M. Stone Cotton Mill', 'Gillespie St., Starkville (33.45734,-88.80255)', ''),
+}
