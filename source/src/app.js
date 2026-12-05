@@ -204,7 +204,7 @@ async function fetchDT(){
    map is, and is never hidden as "nothing to see". Filters has "My favourites" to list them. */
 const isFav=id=>Array.isArray(U.fav)&&U.fav.indexOf(id)>=0;
 function favToggle(s){ if(!Array.isArray(U.fav)) U.fav=[]; const i=U.fav.indexOf(s.id); if(i>=0) U.fav.splice(i,1); else U.fav.push(s.id); save(); refresh(); return i<0; }
-const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
+const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,bt:'',tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
 /* Searching. Each place's words are gathered once, lower-cased and with accents removed: its names, its town, and the
    rest (years, kind, what is left, region, the texts, the access note, series tags). Every word typed must be found
    somewhere. In the list, places with all the words in their name come first, then name or town, then the rest. */
@@ -260,6 +260,9 @@ function match0(s){
   if(F.tip&&!s.tip) return false;      /* a place that began as a reader's tip carries the day it was sent */
   if(F.fast&&!(s.bd&&s.bd.q)) return false;   /* "Built fast": a year or less by the recorded dates (tools/builtrule.py) */
   if(F.imp&&!(s.bd&&s.bd.i)) return false;    /* "Seems impossible": fast, through two or more cold months */
+  /* a build time picked under More filters (the owner, December 1, 2026: "a year and a half, 2 years can still be" quick for a big
+     building): '12', '24' or '36' months at most by the dates on record (bd.hi, the longest the dates allow), or 'any' on record */
+  if(F.bt&&!(s.bd&&s.bd.hi!=null&&(F.bt==='any'||s.bd.hi<=+F.bt))) return false;
   if(F.lego&&!hasLego(s)) return false;       /* "Legos": the peg blocks under the eaves, or the grooved blocks that go with them */
   if(F.brick&&s.bk!=='y'&&s.bk!=='s') return false;      /* red brick: bk is y (mostly), s (some), n (none); absent when nobody has looked */
   if(F.pub&&!(s.pl&&s.pl[2]==='OA')) return false;
@@ -281,9 +284,9 @@ function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.y
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }
   YEAR.set(s.id,y); return y; }
-function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
+function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
 function syncFcount(){ const n=activeCount()-(F.q?1:0), b=$('#filt-btn'); { const fc=$('#fclear'), ct=$('#f-clear-top'); if(fc) fc.hidden=!activeCount(); if(ct) ct.hidden=!activeCount(); } $('#fcount').textContent=n?String(n):''; b.classList.toggle('on',n>0); b.setAttribute('aria-expanded',String($('#filters').open)); b.setAttribute('aria-label',n?'Filters, '+n+' on':'Filters'); }
-function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
+function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.bt='';F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
 /* batches of places, oldest first; each data file names its own, so a new state needs no change here */
 /* "Legos" (the owner's word, November 27, 2026): the flat blocks studded with pegs under the eaves of a building in the Doric order,
    properly mutules with their guttae, and the grooved blocks in the frieze below them, triglyphs. lg: p pegs, h holes where the pegs
@@ -429,10 +432,12 @@ function buildFilters(){
   const my=el('select',{id:'f-my','aria-label':'My progress',onchange:e=>{F.my=e.target.value;refresh();}},el('option',{value:'any',text:'Any progress'}),Object.keys(MY).map(k=>el('option',{value:k,text:MY[k]})),el('option',{value:'mine',text:'Places I added'}));
   my.value=F.my;
   let bs=null; if(BATCHES.length){ bs=el('select',{id:'f-batch','aria-label':'Added in',onchange:e=>{F.fresh=e.target.value;refresh();}},el('option',{value:'',text:'Added any time'}),BATCHES.slice().reverse().map(b=>el('option',{value:b.key,text:b.label+' ('+b.n+')'}))); bs.value=F.fresh; }
-  const moreOn=!!(F.stone||F.tip||F.mv||F.pub||F.hideDone||F.my!=='any'||(F.fresh&&!(last&&F.fresh===last.key)));
+  const bt=el('select',{id:'f-bt','aria-label':'Build time on record',onchange:e=>{F.bt=e.target.value;refresh();}},el('option',{value:'',text:'Any build time'}),el('option',{value:'12',text:'Built in a year or less'}),el('option',{value:'24',text:'Built in up to 2 years'}),el('option',{value:'36',text:'Built in up to 3 years'}),el('option',{value:'any',text:'Any build time on record'}));
+  bt.value=F.bt;
+  const moreOn=!!(F.bt||F.stone||F.tip||F.mv||F.pub||F.hideDone||F.my!=='any'||(F.fresh&&!(last&&F.fresh===last.key)));
   const more=el('details',{class:'fmore',id:'f-more'},el('summary',{text:'More filters'}),
     el('div',{class:'chips'},tog('Words on the building','stone'),tog('From readers','tip','Sent in by readers'),tog('Pins to move','mv'),tog('Public land','pub','On open public land'),tog('Hide filmed & skipped','hideDone')),
-    el('div',{class:'frow'},my,bs));
+    el('div',{class:'frow'},my,bs),el('div',{class:'frow'},bt));
   more.open=moreOn||moreOpen; more.querySelector('summary').addEventListener('click',()=>setTimeout(()=>{ moreOpen=more.open; },0));
   fb.append(more);
   /* the way out of the panel: close it and go to the list. It also says how many places there are, which the line above the list did */
@@ -448,6 +453,7 @@ function sortSites(a){
   if(F.line){ a.sort((x,y)=>F.line.ord.get(x.id)-F.line.ord.get(y.id)); return a; }
   if(k==='name') a.sort((x,y)=>x.name.localeCompare(y.name));
   else if(k==='reg') a.sort((x,y)=>(REG[x.reg]||'').localeCompare(REG[y.reg]||'')||x.name.localeCompare(y.name));
+  else if(k==='bt'){ const h=s=>s.bd&&s.bd.hi!=null?s.bd.hi:1e9; a.sort((x,y)=>h(x)-h(y)||((x.bd&&x.bd.lo)||0)-((y.bd&&y.bd.lo)||0)||x.name.localeCompare(y.name)); }      /* build time, shortest first; places with none on record come last */
   else if(k==='left') a.sort((x,y)=>STRANK[x.st]-STRANK[y.st]||t.get(x.id)-t.get(y.id)||x.name.localeCompare(y.name));
   else a.sort((x,y)=>t.get(x.id)-t.get(y.id));
   if(F.q){ const tier=new Map(a.map(s=>[s.id,qTier(s)])); a.sort((x,y)=>tier.get(x.id)-tier.get(y.id)); }      /* the sort keeps the chosen order inside each tier */
@@ -483,13 +489,14 @@ function renderList(){
   if(!visible.length){ ul.append(el('li',{class:'empty pad'},hid?'Nothing else matches.':'Nothing matches. Clear a filter or two.')); if(hid) ul.append(hidRow()); return; }
   /* a long list is shown in two steps: the first 120 rows now, the rest when asked for. The map shows every pin either way. */
   const key=visible.length+'|'+(visible[0]?visible[0].id:'')+'|'+F.q; if(key!==listKey){ listKey=key; listAll=false; }
+  const btOn=U.ui.sort==='bt'||!!F.bt||F.fast||F.imp;      /* while build times are being looked at, each row says its own ("Built in 11 months") */
   const frag=document.createDocumentFragment(), rows=listAll?visible:visible.slice(0,LISTCAP);
   if(sel&&!listAll&&rows.indexOf(sel)<0&&visible.indexOf(sel)>=0) rows.push(sel);
   rows.forEach(s=>{
     const d=dtl(s), my=U.status[s.id], far=fromOK();
     frag.append(el('li',null,el('button',{class:'item pad'+(sel&&sel.id===s.id?' cur':''),type:'button','data-id':s.id,onclick:()=>select(s,true)},
       dot(s),
-      el('span',null,el('b',{text:s.name}),el('small',{text:[s.town,s.years].filter(Boolean).join(' · ')}),
+      el('span',null,el('b',{text:s.name}),el('small',{text:[s.town,s.years,btOn&&s.bd&&s.bd.hi!=null?String(s.bd.t).split(':')[0]:''].filter(Boolean).join(' · ')}),
         el('small',null,STS[s.st],s.now?' · changing now':'',s.prec==='area'?' · rough pin':'',s.tip?' · from a reader':'',isFav(s.id)?' · \u2665 favourite':'',my?' · '+MY[my]:'',U.trip.indexOf(s.id)>=0?' · in trip':'')),
       far?el('span',{class:'mins'},(d.est?'~':'')+fmtMin(d.min),el('i',{text:miTxt(d.mi)})):null)));
   });
@@ -1965,7 +1972,7 @@ const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
 const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
 /* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
 function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
-try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),show:id=>showLog(logById(id),false),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:id=>showLog(logById(id),false),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
 function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
@@ -2013,6 +2020,22 @@ function photoPins(l){ if(!l||l.imp||l===rec||!pref('photoPins')) return 0; cons
     const same=g&&!cuts.some(c=>c>g.t&&c<=m.t)&&((!!stay&&g.stay===stay)||hav(g.at[0],g.at[1],at[0],at[1])*1609.34<=PHOTO_NEAR);
     if(!same){ g={id:photoPinNew(l,m).id,at:at,stay:stay}; made++; } m.pp=g.id; g.t=m.t; });
   if(made){ save(); refresh(); } return made; }
+/* ---- "Been here?" is an offer, never automatic (the owner, December 1, 2026) ----
+   A walk's pictures taken within BEEN_NEAR metres of a place on the Atlas are noticed, and the place's page and the walk's card
+   offer to mark it Visited. Nothing is marked until the reader taps: a picture from across the street is not a visit to some
+   other building on the same block. Places already Visited or Filmed, and the reader's own pins, are not offered. */
+const BEEN_NEAR=60;
+function beenNear(l){ const out=new Map(); if(!l||l===rec) return [];
+  const P=(l.media||[]).filter(m=>m.k==='i').map(m=>mPos(l,m)).filter(Boolean); if(!P.length) return [];
+  const la0=Math.min(...P.map(p=>p[0]))-0.001, la1=Math.max(...P.map(p=>p[0]))+0.001, lo0=Math.min(...P.map(p=>p[1]))-0.002, lo1=Math.max(...P.map(p=>p[1]))+0.002;
+  sites().forEach(s=>{ if(s.mine) return; const my=U.status[s.id]; if(my==='visited'||my==='filmed') return; const q=pos(s); if(q.lat<la0||q.lat>la1||q.lon<lo0||q.lon>lo1) return;
+    const n=P.filter(p=>hav(q.lat,q.lon,p[0],p[1])*1609.34<=BEEN_NEAR).length; if(n) out.set(s.id,{s:s,n:n}); });
+  return [...out.values()].sort((a,b)=>b.n-a.n); }
+function beenYes(s){ U.status[s.id]='visited'; save(); syncMarkers(); banner('Marked Visited: '+s.name+'.',false,3000); }
+function beenOffer(s){ if(s.mine) return null; const my=U.status[s.id]; if(my==='visited'||my==='filmed') return null;
+  for(const l of (U.logs||[])){ const o=beenNear(l).find(x=>x.s.id===s.id); if(o) return el('p',{class:'snote been',id:'been-offer',style:'display:block'},'You took '+o.n+' picture'+(o.n===1?'':'s')+' near here on the walk "'+l.name+'". Been here? ',
+      el('button',{class:'btn sm',id:'been-yes',type:'button',onclick:()=>{ beenYes(s); renderDetail(s); }},'Yes, mark it Visited')); }
+  return null; }
 function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}), again=x=>{ saveNow(); HAY.delete(s.id); refresh(); const y=byId((x||s).id); if(y) select(y,null); else deselect(); };
   if(s.mv&&!U.moved[s.id]) box.append(el('div',{class:'phmove'},el('p',{class:'snote',style:'display:block',text:'This pin is where you stood to take the picture'+(ph.length>1?'s':'')+'. Move it onto the building.'}),
     el('div',{class:'row'},map?el('button',{class:'btn sm pri',id:'ph-move',type:'button',onclick:()=>{ const m=markers.get(s.id); if(m){ m.dragging.enable(); banner('Drag the pin onto the building, then let go.',false,6000); } }},'Move the pin'):null,
@@ -2316,6 +2339,9 @@ function renderLog(){
     const box=el('div',{class:'sec pad logitem'},title,el('p',{class:'sub2',text:new Date(l.t0*1000).toLocaleString([],{hour12:H12(),dateStyle:'medium',timeStyle:'short'})+' · '+logSummary(l)}),
       el('div',{class:'row',style:'margin-top:6px'},map?el('button',{class:'btn sm'+(shown?' on':''),type:'button',onclick:()=>{ if(shown) hideLog(); else showLog(l,true); renderLog(); }},shown?'Hide on map':'Show on map'):null,map&&(l.media||[]).length?el('button',{class:'btn sm',type:'button',onclick:()=>{ goMedia(l,(l.media||[]).slice().sort((a,b)=>a.t-b.t)[0]); }},'Photos and videos'):null,sw,gx,cp,es,ek,ren,del),
       site?el('p',{style:'margin-top:6px'},el('button',{class:'btn sm',type:'button',onclick:()=>select(site,true)},'Open '+site.name)):null);
+    { const bn=l===rec?[]:beenNear(l).slice(0,6);      /* pictures taken by places on the Atlas: an offer to mark each Visited, one tap, never by itself */
+      if(bn.length) box.append(el('div',{class:'beenbox'},el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Your pictures were taken by '+(bn.length===1?'a place':'places')+' on the Atlas. Been there?'}),
+        ...bn.map(o=>el('div',{class:'beenrow row','data-id':o.s.id},el('button',{class:'btn sm',type:'button',onclick:()=>select(o.s,true)},String(o.s.name).slice(0,34)),el('span',{class:'snote',style:'display:inline',text:o.n+' picture'+(o.n===1?'':'s')}),el('button',{class:'btn sm been-yes',type:'button',onclick:()=>{ beenYes(o.s); renderLog(); }},'Been here'))))); }
     if(l.notes.length){ const ul=el('ul',{class:'lognotes'}); l.notes.forEach((n,i)=>{ const k=l.id+':'+i, li=el('li',{role:'button',tabindex:'0','data-k':k,class:(goNote.at===k?'on':'')+(n.la==null?' nopin':'')},el('span',{class:'num',text:String(i+1)}),el('span',{class:'mono',text:hms(n.t-l.t0)}),el('span',{class:'nx',text:n.x})); const cl=clipAt(l,n.t), ph=photosOf(l,n); if(cl) li.append(el('span',{class:'clip',title:'Position in video '+cl.n,text:'\u25B6'+cl.n+' '+hms(cl.at)})); if(ph.length) li.append(mediaStrip(l,ph)); const go=()=>goNote(l,n,li); li.addEventListener('click',go); li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); ul.append(li); });
       box.append(el('details',{open:shown},el('summary',{text:l.notes.length+(l.notes.length===1?' note':' notes')}),ul)); }
     const med=l.media||[], vd=vids(l), lp=loosePhotos(l), np=med.length-vd.length, plural=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -2633,6 +2659,13 @@ function onContext(e){
   const add=el('button',{class:'btn sm',type:'button',title:'Add a place of your own here. It stays on this device.','aria-label':'Add to my places',onclick:()=>{ ctxClose(); quickAdd({lat:+p.lat.toFixed(6),lon:+p.lon.toFixed(6)}); }},'+ My places');
   const send=spotLink('',p.lat,p.lon,'','Send to Atlas'); send.title='Send this spot to the public Atlas, the map everyone sees. A short form opens with these coordinates filled in; what you send is checked before it goes on.'; send.setAttribute('aria-label','Send this spot to the public Atlas');
   box.append(el('div',{class:'ctx-row two'},add,send));
+  /* with a place open: put its pin on this spot (the owner, December 1, 2026: "Move a pin from the push-and-hold menu, then send it to
+     the Atlas as a fix"). It is saved on this device as a dragged pin is; for a place on the Atlas the page then opens "Problem?" with
+     "The pin is in the wrong spot" ticked and the coordinates written in, ready to send. */
+  if(sel){ const s=sel; box.append(el('button',{class:'btn sm',id:'ctx-move',type:'button',title:'Puts the pin of the open place on this spot, on this device. For a place on the Atlas you can then send the fix.',onclick:()=>{ ctxClose();
+      U.moved[s.id]=[+p.lat.toFixed(6),+p.lon.toFixed(6)]; save(); if(!s.mine){ probFill={id:s.id,why:'The pin is in the wrong spot',note:'The right spot is '+ll(p)+' (the pin was moved on the map).'}; tabNow={id:s.id,k:'prob'}; }
+      refresh(); select(s,false); banner(s.mine?'Pin moved.':'Pin moved on this device. To fix it for everyone, send the report that is open below.',false,7000);
+      if(!s.mine) setTimeout(()=>{ const d=document.getElementById('prob'); if(d) d.scrollIntoView({block:'nearest'}); },350); }},'Move the pin of '+String(s.name).slice(0,24)+' here')); }
   const S=scoutLinks(p), by=n=>S.find(l=>l[0]===n), lk=(n,label)=>{ const a=ext(by(n)[1],label||n,'btn sm'); if(label) a.title=n; return a; };
   box.append(el('div',{class:'ctx-row three'},lk('Google Maps'),lk('Street View'),lk('Google Earth 3D','Earth 3D')));
   const more=el('details',{class:'ctxmore'},el('summary',{text:'More'})); more.open=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
@@ -2913,7 +2946,7 @@ function renderDetail(s){
   v.append(el('div',{class:'dintro pad'},
     el('div',{class:'subrow'},el('p',{class:'sub2'},el('span',{class:'subw',text:bits}),tEl?[' ',tEl]:null),
       el('button',{class:'btn sm tripb'+(inTrip?' on':''),id:'d-trip',type:'button',onclick:()=>{ const i=U.trip.indexOf(s.id); if(i>=0) U.trip.splice(i,1); else U.trip.push(s.id); save(); $('#trip-n').textContent=U.trip.length; renderDetail(s); }},inTrip?'✓ In trip':'+ Add to trip')),
-    s.mine?sendRow(s):null, twinNote(s),
+    s.mine?sendRow(s):null, twinNote(s), beenOffer(s),
     el('div',{class:'dphotow'},photoBox(s),
       s.mine?null:(()=>{ const a=morePhotos(s); a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; return el('p',{class:'dmore'},a); })()),
     fl?photoPinBox(s,fl):null,      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
@@ -3175,12 +3208,15 @@ function legoSection(s){ if(!U.lego) U.lego={}; const d=el('details',{class:'sec
       el('label',null,trig,' The grooved blocks below them too (triglyphs)')),
     el('p',{class:'snote legocount',style:'display:block'},'If you counted the pegs on one block: ',rows,' rows of ',pegs,' (three rows of six is the usual)'),note,out,clr);
   trig.addEventListener('change',sync); rows.addEventListener('change',sync); pegs.addEventListener('change',sync); note.addEventListener('input',debounce(sync,200)); show(); return d; }
+let probFill=null;      /* {id, why, note}: a report filled in ahead, by moving a pin from the push-and-hold menu */
 function problemSection(s){ const d=el('details',{class:'sec pad prob',id:'prob'},el('summary',{text:'Report a problem with this place'})), out=el('div',{id:'prob-out'});
   const note=el('input',{type:'text',id:'prob-note',placeholder:'One line more, if you like',maxlength:'300','aria-label':'More about the problem'});
   const sync=()=>{ const w=d.querySelector('input[name=prob-why]:checked'); out.replaceChildren(); if(w) out.append(shareBox('problem',{place:s.name+(s.town?', '+s.town:''),id:s.id,reason:w.value,text:note.value.trim()})); };
   d.append(el('p',{class:'snote',style:'display:block',text:'Tell whoever keeps the map. You need not have been there.'}),
     el('div',{class:'probwhy'},...PROBLEMS.map(t=>{ const i=el('input',{type:'radio',name:'prob-why',value:t}); i.addEventListener('change',sync); return el('label',null,i,' '+t); })),note,out);
-  note.addEventListener('input',debounce(sync,200)); return d; }
+  note.addEventListener('input',debounce(sync,200));
+  if(probFill&&probFill.id===s.id){ const r=[...d.querySelectorAll('input[name=prob-why]')].find(i=>i.value===probFill.why); if(r) r.checked=true; note.value=probFill.note; probFill=null; d.open=true; sync(); }
+  return d; }
 function visitSection(s){ if(!U.visits) U.visits={}; const list=U.visits[s.id]||[], pin=pos(s), sec=el('div',{class:'sec pad',id:'visits'},list.length||(visitOpen&&visitOpen.id===s.id)?el('h3',{text:'Visit reports'}):null);
   const dist=at=>hav(pin.lat,pin.lon,at[0],at[1])*1609.344, far=m=>KM()?Math.round(m)+' m':Math.round(m*3.28084)+' ft';
   list.forEach((r,i)=>{ if(visitOpen&&visitOpen.id===s.id&&visitOpen.i===i) return;
@@ -3558,6 +3594,9 @@ window.atlasBack=()=>{
 if(AT){ const look=()=>AT.check().then(r=>{ if(r.state==='updated'){ banner('New places downloaded'+(r.places?' ('+r.places+' in all)':'')+'. Tap here to load them.',false); $('#banner').onclick=()=>location.reload(); } },()=>{});
   setTimeout(look,5000); window.addEventListener('online',()=>{ if(Date.now()-AT.checked>36e5) look(); });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-AT.checked>6*36e5) look(); }); }
+/* a link to a place, opened by the Android app (MainActivity.java hands over what follows the # of the link): open that place.
+   Returns false while the places are not loaded yet or when nobody has that id, and the app asks again. */
+window.atlasOpen=function(id){ try{ id=decodeURIComponent(String(id||'').replace(/^#/,'')); }catch(e){ id=String(id||''); } const s=id&&(byId(id)||byId(ALIAS[id])); if(!s) return false; select(s,true); return true; };
 (function fromHash(){ const id=decodeURIComponent((location.hash||'').replace(/^#/,'')); const s=id&&(byId(id)||byId(ALIAS[id])); if(s) select(s,true); })();      /* a link to a replaced id opens the entry that replaced it */
 window.addEventListener('hashchange',()=>{ const id=decodeURIComponent((location.hash||'').replace(/^#/,'')); const s=id&&(byId(id)||byId(ALIAS[id])); if(s&&(!sel||sel.id!==s.id)) select(s,true); });
 })();

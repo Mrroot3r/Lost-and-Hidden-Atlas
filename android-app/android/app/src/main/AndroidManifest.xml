@@ -22,6 +22,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- A link to a place on the Atlas can open in the app (the owner, December 1, 2026). Android offers that by itself
+                 only for a site that vouches for the app, and a page on github.io cannot, so the reader switches it on once:
+                 the app's settings, "Open by default", add the Atlas address. MainActivity hands the place's id to the page. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="mrroot3r.github.io" android:pathPrefix="/Lost-and-Hidden-Atlas" />
+            </intent-filter>
+
         </activity>
 
         <service

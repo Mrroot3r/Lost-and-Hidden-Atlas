@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
     ok(name+': the filter panel is shut to begin with',!(await vis('#fbody')));
     await p.click('#filt-btn'); ok(name+': Filters opens the panel',await vis('#fbody')&&await p.evaluate(()=>document.querySelector('#filt-btn').getAttribute('aria-expanded')==='true'));
     ok(name+': the shortcuts are inside it',await vis('#presets')&&await p.evaluate(()=>document.querySelectorAll('#presets .chip').length>=4));
-    ok(name+': Sort is the first thing in the panel',await p.evaluate(()=>{ const so=document.querySelector('#sort'), fb=document.querySelector('#fbody'); return so.offsetParent!==null&&fb.contains(so)&&so.getBoundingClientRect().top-fb.getBoundingClientRect().top<50&&[...so.options].map(o=>o.value).join()==='time,name,reg,left'&&so.options[3].textContent==='Most to see'; }));
+    ok(name+': Sort is the first thing in the panel',await p.evaluate(()=>{ const so=document.querySelector('#sort'), fb=document.querySelector('#fbody'); return so.offsetParent!==null&&fb.contains(so)&&so.getBoundingClientRect().top-fb.getBoundingClientRect().top<50&&[...so.options].map(o=>o.value).join()==='time,name,reg,left,bt'&&so.options[3].textContent==='Most to see'&&so.options[4].textContent==='Build time, shortest'; }));
     if(mobile){ const fh=await p.evaluate(()=>document.querySelector('#fbody').scrollHeight); ok(name+': the whole panel is about two screens of the list, not four (it was 1,489 points)',fh<=850,fh); }
     if(mobile){ const kr=await p.evaluate(()=>new Set([...document.querySelectorAll('#fg-cat .chip')].map(b=>Math.round(b.getBoundingClientRect().top))).size); ok(name+': the sixteen kinds take six rows at most (seven with "Mills & industry" and "Estates & institutions")',kr<=6,kr+' rows'); }
     const look=sel=>p.evaluate(sel=>{ const n=document.querySelector(sel), s=getComputedStyle(n); return s.backgroundColor+'|'+s.color+'|'+s.fontWeight; },sel);
@@ -245,7 +245,24 @@ const { chromium } = require('playwright');
       ok('"Built fast" lists the places built in a year or less by their recorded dates, and no others',want.fast.split(',').length>=4&&got===want.fast&&want.all>want.fast.split(',').length,got.split(',').length+' of '+want.all+' with dates');
       await tap('Built fast'); got=await tap('Seems impossible');
       ok('"Seems impossible" lists the fast ones built through cold months, and no others',want.imp.split(',').length>=2&&got===want.imp&&want.imp!==want.fast,got);
-      await tap('Seems impossible'); }
+      await tap('Seems impossible');
+      // ---- build time you can search, not only "Built fast" (the owner, December 1, 2026: "a year and a half, 2 years can still be" quick for a big building)
+      { const D=await p.evaluate(()=>JSON.parse(document.getElementById('d-sites').textContent).sites.filter(x=>x.bd&&x.bd.hi!=null).map(x=>({id:x.id,hi:x.bd.hi,lo:x.bd.lo})));
+        const ids=f=>D.filter(f).map(x=>x.id).sort().join(), n=f=>D.filter(f).length;
+        const pick=async v=>{ await p.evaluate(v=>{ const d=document.querySelector('#fbody #f-more'); d.open=true; const e=document.querySelector('#fbody #f-bt'); e.value=v; e.dispatchEvent(new Event('change')); },v); await p.waitForTimeout(400); return p.evaluate(()=>window.__atlasNM.visible().map(s=>s.id).sort().join()); };
+        ok('"More filters" has a build time to pick: any, a year or less, up to two years, up to three, any on record',await p.evaluate(()=>{ const e=document.querySelector('#fbody #f-bt'); return !!e&&[...e.options].map(o=>o.value).join()===',12,24,36,any'; }),await p.evaluate(()=>{ const e=document.querySelector('#fbody #f-bt'); return e?[...e.options].map(o=>o.value+':'+o.textContent).join(' | '):'none'; }));
+        let g=await pick('24');
+        ok('"Up to 2 years" lists the places whose build time on record is within two years, and no others',g===ids(x=>x.hi<=24)&&n(x=>x.hi<=24)>n(x=>x.hi<=12),n(x=>x.hi<=24)+' within two years, '+n(x=>x.hi<=12)+' within one');
+        g=await pick('36'); ok('"Up to 3 years" takes in more',g===ids(x=>x.hi<=36)&&n(x=>x.hi<=36)>n(x=>x.hi<=24),String(n(x=>x.hi<=36)));
+        g=await pick('any'); ok('"Any build time on record" lists every place with a start and a finish',g===ids(()=>true)&&D.length>n(x=>x.hi<=36),String(D.length));
+        ok('"More filters" stays open while a build time is picked, and the count of filters on says so',await p.evaluate(()=>document.querySelector('#fbody #f-more').open));
+        const so=await p.evaluate(()=>{ const e=document.querySelector('#sort'); return [...e.options].map(o=>o.value).join(); });
+        await p.evaluate(()=>{ const e=document.querySelector('#sort'); e.value='bt'; e.dispatchEvent(new Event('change')); }); await p.waitForTimeout(500);
+        const order=await p.evaluate(()=>[...document.querySelectorAll('#list .item')].slice(0,12).map(x=>x.dataset.id)), H=Object.fromEntries(D.map(x=>[x.id,x.hi])), his=order.map(i=>H[i]);
+        ok('the list can be sorted by build time, shortest first',/(^|,)bt($|,)/.test(so)&&his.length>=5&&his.every((v,i)=>i===0||v>=his[i-1])&&his[0]===Math.min(...D.map(x=>x.hi)),so+' '+his.join());
+        await p.evaluate(()=>{ const e=document.querySelector('#sort'); e.value='time'; e.dispatchEvent(new Event('change')); }); await pick('');
+        ok('picking "any" again takes the filter off',(await p.evaluate(()=>window.__atlasNM.visible().length))>D.length); }
+      }
     await p.evaluate(()=>{ document.querySelectorAll('#fbody #fg-cat .chip').forEach(x=>{ if(x.textContent.trim()==='Churches') x.click(); }); }); await p.waitForTimeout(350);
     const w=await p.evaluate(()=>{ const v=window.__atlasNM.visible(); return {n:v.length,other:v.filter(s=>s.cat!=='worship').length}; });
     ok('the "Churches" button among the kinds lists the places of worship and nothing else',w.n===k.worship&&w.other===0,w.n+' listed');
@@ -525,6 +542,10 @@ const { chromium } = require('playwright');
       ok('brick: walls that may be brick, where a picture cannot tell, say so',await W({bk:'n',bc:'u'})==='May be brick'&&await W({bk:'n',bc:'u',fb:1})==='May be brick · Fire brick',await W({bk:'n',bc:'u'}));
       ok('brick: no brick at all, or not looked at, says nothing',await W({bk:'n',bc:'x'})===''&&await W({bk:'n'})===''&&await W({})==='');
       ok('brick: fire brick is added when a source says so',await W({bk:'n',bc:'b',fb:1})==='Buff or yellow brick · Fire brick'&&await W({bk:'n',fb:1})==='Fire brick',await W({bk:'n',bc:'b',fb:1})); }
+    // ---- a link to a place opens in the app (the owner, December 1, 2026): the app hands the place's id to the page
+    { const r=await p.evaluate(()=>[typeof window.atlasOpen, window.atlasOpen&&window.atlasOpen('no-such-place-zz'), window.atlasOpen&&window.atlasOpen('joliet-iron-works'), location.hash]); await p.waitForTimeout(600);
+      ok('atlasOpen(id) opens that place and says so; an id nobody has says no',r[0]==='function'&&r[1]===false&&r[2]===true&&(await p.evaluate(()=>location.hash))==='#joliet-iron-works'&&(await p.evaluate(()=>!!document.querySelector('#v-detail')&&document.querySelector('#v-detail').offsetParent!==null)),JSON.stringify(r));
+      await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(400); }
     // ---- a flame at the top of a place that burned (the owner, December 5, 2026: "a flame icon if the building has been burned and rebuilt")
     { const W=o=>p.evaluate(o=>window.__atlasGo.fire(o),o), Sb=o=>p.evaluate(o=>window.__atlasGo.sub(o),o);
       ok('fire: burned and rebuilt',await W({fi:[[1871,'r']]})==='\u{1F525} Burned 1871, rebuilt',await W({fi:[[1871,'r']]}));
