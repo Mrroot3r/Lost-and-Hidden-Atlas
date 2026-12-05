@@ -40,3 +40,40 @@ Not checked: nothing was seen on the ground and no telephone call was made.
 ## Tips for the next session
 - No church waits anywhere now; what is left is mostly post offices (USPS pages give the tools nothing), hotels, theatres and libraries. NYPL branch pages read well with a browser (Playwright) though not with hours.py page.
 - Small historical-society museums (Missouri's especially) seldom have a page of their own; searches return directories only.
+
+## Second session, 2026-12-05: 32 places of worship
+Fifty-seven places of worship were waiting again (no New York church among them except Old St. Ann's in Brooklyn, now a school's building, not looked up). Thirty-two were looked up: ten got hours from the page of whoever runs them, read in the session; twenty-two are recorded `?`.
+
+Hours recorded (address or town on each page checked against the place):
+- St. James Cathedral, Toronto: cathedral contact page (106 King Street East). Open Monday to Saturday 10 to 3, Sunday for services.
+- Holy Trinity Episcopal, Georgetown KY: parish home page (209 South Broadway).
+- Plymouth Congregational, Coconut Grove: church home page (3400 Devon Road; the place's note says 3429, the same campus).
+- United Lutheran, Grand Forks: church home page (324 Chestnut Street).
+- Cathedral of St. Andrew, Honolulu: cathedral home page (229 Queen Emma Square); open cathedral Wednesdays 11 to 1.
+- St. Michael the Archangel, Cordova AK: the Orthodox Church in America's parish page (Cordova; Sunday 10 a.m., lay readers).
+- Casa Grande Stone Church (Museum of Casa Grande): museum home page (110 West Florence Blvd.); season September 19 to May 1.
+- Presbyterian Kirk, St. George NB: the pastoral charge's worship page (180 Brunswick Street); 1st and 3rd Sundays only.
+
+Not checked: nothing was seen on the ground and no telephone call was made.
+
+### Pages that gave no times, or no page of the church's own (recorded `?`)
+| Place | Page tried | What happened |
+|---|---|---|
+| Government Street UMC, Mobile | downtownmobile.org | A downtown directory only; no congregation page found |
+| St. Luke's Memorial Episcopal, Tacoma | ecww.org venue page | Diocese lists only monthly evensongs; no Sunday times. A "saint-lukes" Squarespace site is Auburn, California |
+| Church of the Nativity, Union SC | state and encyclopedia pages | No parish page found |
+| Our Lady of Purification, Dona Ana; San Jose, La Mesa NM | rcdlc.org parish finder; 12381.sites.ecatholic.com | Diocese site 403 for parish pages; only Mass-time aggregators otherwise |
+| Christ Church, Tracy City TN | edtn.org | Diocese lists it (530 10th St) with no times |
+| Julia Street UMC, Boaz; St. Mary's, Crompton RI; St. Anthony, Hoven SD; Church of Sainte-Marie, Beauce | searches | Aggregators and directories only |
+| Immanuel Lutheran, Springer NM | locator.lcms.org | The listing found is Immanuel, Las Vegas NM, not this church |
+| Fogo United Church; Red House Presbyterian, Semora; Maui Jinsha Mission; Padgett's Creek Baptist; First Baptist, Lynn; Chapelle Saint-Bernard, Mont-Tremblant; Old First Presbyterian, Kosciusko; Troy Meeting House | searches | No page of the congregation's own found |
+| Immaculate Conception (old church), Sparks NV | icsparks.org | That is the parish's newer church; the old building is used by another congregation, not named |
+| B'nai Israel, Grand Forks | bnaiisraelnd.org | Says visitors are welcome at services, but gives no times |
+| Lincolnville Center Meeting House | the UCC congregation's About page | Congregation keeps the 1820 meeting house; no service times on the pages read |
+
+### Closed or sold
+None found.
+
+### Tips
+- The Episcopal Asset Map (episcopalassetmap.org) gives service times for many Episcopal churches, but it is a map listing, so it was not used.
+- Twenty-five or so places of worship still wait; most have no page of their own.
