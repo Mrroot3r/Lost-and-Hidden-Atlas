@@ -14,13 +14,15 @@ yes (mostly brick), some (part brick: a chimney, an arch, brick over stone), no,
                                                 Open that file and LOOK at it.
    python3 tools/brick.py unsure <id> "<what the picture showed, and why that does not settle it>"
                                                 a look that settled nothing: a black-and-white photograph, the lake and not the
-                                                mill, walls painted white, a whole village. The place is parked: not handed out
+                                                mill, a whole village. (Covered walls or a pale facing are an answer now: no,
+                                                with --colour maybe.) The place is parked: not handed out
                                                 again, and nothing goes on the map. NOT for a picture that could not be fetched.
    python3 tools/brick.py list --parked         the parked places and why (a later  set  with a better picture replaces the look)
    python3 tools/brick.py set <id> yes|some|no "<what you saw, and the picture's address or the source's words>" --colour <colour>
                                                 with the colour of the brick itself: red, buff (yellow, cream, tan), dark, glazed,
-                                                painted, mixed (red with another), or none (no brick at all). For "yes" the colour
-                                                is red and may be left off. Add  --fire "<the source's words>"  ONLY when a source
+                                                painted, mixed (red with another), none (no brick at all), or maybe (it may be
+                                                brick and the picture cannot tell: covered walls, a pale facing). For "yes" the
+                                                colour is red and may be left off. Add  --fire "<the source's words>"  ONLY when a source
                                                 says fire brick (refractory brick) is there: a kiln, a furnace, coke ovens.
    python3 tools/brick.py list --colour [state|region]
                                                 places whose red-brick answer (some or no) was recorded before colours were: look again
@@ -150,8 +152,8 @@ if a[0]=='list':
         links=[(l[1] if isinstance(l,(list,tuple)) else str(l)) for l in (s.get('links') or [])][:3]
         print('  %s | %s, %s | %s | %s%s'%(s['id'],s['name'],s['town'],s['st'],'  '.join(links) or 'no link',(' | red brick: '+{'s':'some','n':'no'}[s['bk']]) if COL else ''))
     if COL: print('Each of these has a red-brick answer (the last column) and no colour yet. Look at a picture and record the answer again with its colour; keep the answer unless the picture shows it was wrong.')
-    print('Next:  python3 tools/brick.py look <id>   then open the picture, then   python3 tools/brick.py set <id> yes|some|no "<what you saw; where>" --colour red|buff|dark|glazed|painted|mixed|none')
-    print('A picture that cannot settle it (black and white, another building, painted walls, a whole village):  python3 tools/brick.py unsure <id> "<what it showed>"   so the place is not handed out again.')
+    print('Next:  python3 tools/brick.py look <id>   then open the picture, then   python3 tools/brick.py set <id> yes|some|no "<what you saw; where>" --colour red|buff|dark|glazed|painted|mixed|none|maybe')
+    print('A picture that cannot settle it (black and white, another building, a whole village):  python3 tools/brick.py unsure <id> "<what it showed>"   so the place is not handed out again.')
     sys.exit(0)
 if a[0]=='look':
     s=BY.get(a[1]) or sys.exit('No such place id: '+a[1])
@@ -208,9 +210,9 @@ if a[0]=='look':
     if step and step<500: print('That copy is small. If the brick cannot be judged from it, take another picture rather than guess.')
     if len(a)<=2: print('That is picture %d of the article. The first is often a drawing, a map or an old postcard: only a photograph of the place as it stands settles brick. For another:  python3 tools/brick.py look %s --pic <number>'%(n,s['id']))
     print('Open it and decide:')
-    print('is it plainly %s (%s)? Then:  python3 tools/brick.py set %s yes|some|no "<what you saw>; %s" --colour red|buff|dark|glazed|painted|mixed|none'%(s['name'],s['town'],s['id'],page))
-    print('The colour is the brick\'s own: red or red-brown; buff (yellow, cream, tan); dark (brown or black by its own colour, not soot); glazed; painted (its colour cannot be seen: never red brick, even painted red); mixed (red with another); none (no brick). Fire brick is never judged from a picture: add  --fire "<the source\'s words>"  only when a source says so.')
-    print('If no picture of it can settle the brick (black and white, another building, the whole village, walls painted over):  %s'%UNS)
+    print('is it plainly %s (%s)? Then:  python3 tools/brick.py set %s yes|some|no "<what you saw>; %s" --colour red|buff|dark|glazed|painted|mixed|none|maybe'%(s['name'],s['town'],s['id'],page))
+    print('The colour is the brick\'s own: red or red-brown; buff (yellow, cream, tan); dark (brown or black by its own colour, not soot); glazed; painted (its colour cannot be seen: never red brick, even painted red); mixed (red with another); none (no brick); maybe (the walls are covered with stucco, render or paint with no courses to be seen, or faced in a pale smooth material that could be brick, terracotta or stone: it may be brick, no red brick shows, and the answer is no). Fire brick is never judged from a picture: add  --fire "<the source\'s words>"  only when a source says so.')
+    print('If no picture of it can settle the brick (black and white, another building, the whole village):  %s'%UNS)
     sys.exit(0)
 if a[0]=='unsure':
     if len(a)!=3: sys.exit('usage: brick.py unsure <id> "<what the picture showed, and why that does not settle it>"')
@@ -228,15 +230,15 @@ if a[0]=='set':
     col=None; fire=''
     if '--colour' in a or '--color' in a: k=a.index('--colour' if '--colour' in a else '--color'); col=a[k+1].lower(); del a[k:k+2]
     if '--fire' in a: k=a.index('--fire'); fire=a[k+1].strip(); del a[k:k+2]
-    if len(a)<4 or a[2] not in ('yes','some','no'): sys.exit('usage: brick.py set <id> yes|some|no "<what you saw, and where>" --colour red|buff|dark|glazed|painted|mixed|none [--fire "<the source\'s words>"]')
+    if len(a)<4 or a[2] not in ('yes','some','no'): sys.exit('usage: brick.py set <id> yes|some|no "<what you saw, and where>" --colour red|buff|dark|glazed|painted|mixed|none|maybe [--fire "<the source\'s words>"]')
     if a[1] not in BY: sys.exit('No such place id: '+a[1])
     if len(a[3].strip())<12: sys.exit('Say how it is known: what the picture shows and its address, or the words of the source.')
     if col is None:
         if a[2]=='yes': col='red'
-        else: sys.exit('Say the colour of the brick you saw as well:  --colour red|buff|dark|glazed|painted|mixed , or  --colour none  when there is no brick at all (stone, wood, concrete, earth). "some" goes with red or mixed; "no" with buff, dark, glazed, painted or none.')
+        else: sys.exit('Say the colour of the brick you saw as well:  --colour red|buff|dark|glazed|painted|mixed , or  --colour none  when there is no brick at all (stone, wood, concrete, earth). "some" goes with red or mixed; "no" with buff, dark, glazed, painted, none or maybe (covered walls or a pale facing that may be brick).')
     row=(a[2],a[3].strip(),col,fire); why=brickrule.row_problem(row)
     if why: sys.exit('Not recorded: '+why)
     f,k=put(a[1],row)
-    print('Recorded in %s: %s = %s%s%s (%d in this file). It reaches the map at the next build.'%(f,a[1],a[2],', no brick at all' if col=='none' else ', colour '+col,', fire brick per a source' if fire else '',k))
+    print('Recorded in %s: %s = %s%s%s (%d in this file). It reaches the map at the next build.'%(f,a[1],a[2],', no brick at all' if col=='none' else ', may be brick (covered or a pale facing)' if col=='maybe' else ', colour '+col,', fire brick per a source' if fire else '',k))
     sys.exit(0)
 sys.exit(__doc__)

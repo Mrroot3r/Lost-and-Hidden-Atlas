@@ -89,6 +89,12 @@ ok('a picture that is not there is not asked for twice',r[0][0]=='refused' and r
 r=_run([b'tiny',BIG])
 ok('an answer too small to be a picture is not one',r[0][0]=='refused' and r[1]==1,r)
 
+# ---- December 5, 2026: "may be brick" (the owner: "looks like brick or something ... I would like it to be recorded") ----
+ok('"maybe" says the walls may be brick and a picture cannot tell: covered over, or a pale facing',R.row_problem(('no',H,'maybe','')) is None and R.place_problem({'brick':'no','bcol':'maybe'}) is None)
+ok('it goes only with no red brick showing: a wall whose red brick shows is "some" or "yes"',R.row_problem(('some',H,'maybe','')) is not None and R.row_problem(('yes',H,'maybe','')) is not None and R.place_problem({'brick':'yes','bcol':'maybe'}) is not None)
+ok('the map carries it as u',R.code('maybe')=='u')
+ok('the six colours of brick that can be seen are the same six',R.COLOURS==('red','buff','dark','glazed','painted','mixed'))
+
 # ---- the tool itself, on a made-up workspace (no network) ----
 import tempfile,shutil,subprocess,json
 T=tempfile.mkdtemp(prefix='bricktest_')
@@ -116,8 +122,12 @@ try:
     ok('the count says how many wait and how many are parked',' 1 ' in o.stdout and 'parked' in o.stdout.lower() and __import__('re').search(r'^\s*all\s+1\s+0\s+0\s+3\s*$',o.stdout,__import__('re').M) is not None,o.stdout+o.stderr)
     o=run('list','--parked')
     ok('the parked can be listed, with why',o.returncode==0 and 'aa' in o.stdout and 'black and white' in o.stdout,o.stdout+o.stderr)
+    o=run('set','bb','no','walls stuccoed white all over, brick or stone under it cannot be told; https://example.org/b.jpg','--colour','maybe')
+    ok('the tool records "maybe" with no red brick',o.returncode==0 and rows().get('bb',('',))[0]=='no' and rows()['bb'][2]=='maybe' and 'may be brick' in o.stdout,o.stdout+o.stderr)
+    o=run('set','ee','some','walls painted, chimney bare red brick; https://example.org/e.jpg','--colour','maybe')
+    ok('and refuses it beside red brick that shows',o.returncode!=0 and 'ee' not in rows(),o.stdout+o.stderr)
     o=run('set','aa','no','a colour photograph on the owner\'s page shows grey stone; https://example.org/a.jpg','--colour','none')
-    ok('a later answer for a parked place is taken, and replaces the look',o.returncode==0 and rows()['aa'][0]=='no' and len(rows())==1,o.stdout+o.stderr)
+    ok('a later answer for a parked place is taken, and replaces the look',o.returncode==0 and rows()['aa'][0]=='no' and len(rows())==2,o.stdout+o.stderr)
 finally: shutil.rmtree(T,ignore_errors=True)
 
 # ---- on this workspace as built: a look parks a place and never undoes an answer ----
