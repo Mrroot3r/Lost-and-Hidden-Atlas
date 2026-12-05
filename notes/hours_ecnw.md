@@ -41,8 +41,8 @@ Not checked: nothing was seen on the ground and no telephone call was made.
 - No church waits anywhere now; what is left is mostly post offices (USPS pages give the tools nothing), hotels, theatres and libraries. NYPL branch pages read well with a browser (Playwright) though not with hours.py page.
 - Small historical-society museums (Missouri's especially) seldom have a page of their own; searches return directories only.
 
-## Second session, 2026-12-05: 32 places of worship
-Fifty-seven places of worship were waiting again (no New York church among them except Old St. Ann's in Brooklyn, now a school's building, not looked up). Thirty-two were looked up: ten got hours from the page of whoever runs them, read in the session; twenty-two are recorded `?`.
+## Second session, 2026-12-05: 30 places of worship
+Fifty-seven places of worship were waiting again (no New York church among them except Old St. Ann's in Brooklyn, now a school's building, not looked up). Thirty were looked up: eight got hours from the page of whoever runs them, read in the session; twenty-two are recorded `?`.
 
 Hours recorded (address or town on each page checked against the place):
 - St. James Cathedral, Toronto: cathedral contact page (106 King Street East). Open Monday to Saturday 10 to 3, Sunday for services.
