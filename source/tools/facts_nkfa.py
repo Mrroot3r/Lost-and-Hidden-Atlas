@@ -1,0 +1,11 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'mount-royal-hotel-montreal':{'built_as':('hotel', 'Wikipedia: the ten-storey, 1036-room hotel'), 'floors':('10', 'Wikipedia: the ten-storey, 1036-room hotel'), 'now':('shopping mall, offices and condominiums', 'Wikipedia: converted to a mixed-use complex with a shopping mall, offices above and luxury condos on top'), 'style':('Beaux-Arts', 'Wikipedia: the Mount Royal Hotel in the Beaux-Arts architectural style')},
+ 'second-national-bank-new-haven':{'built_as':('bank', 'Historic Buildings of Connecticut: the building of the Second National Bank of New Haven'), 'now':('apartments', 'KBA Architects: being converted to 92 market-rate apartments and commercial space')},
+ 'spasa-muskalik-church-mundare':{'built_as':('church', 'Canadian Register: Ukrainian Catholic church'), 'fire':('1924 replaced', 'Alberta Register: the first church on the site, of 1904, burned by accident while the present church was being built in 1924'), 'material':('wood', 'Canadian Register: a wood-frame church')},
+ 'swanton-covered-railroad-bridge-site':{'built_as':('railroad covered bridge', 'Wikipedia: a covered bridge that carried the St. Johnsbury and Lamoille County Railroad'), 'fire':('1987 ruin', 'Wikipedia and Swanton Historical Society: destroyed by an arson fire in 1987'), 'lost':('1987 fire', 'Swanton Historical Society: lost to arson in 1987')},
+ 'tremont-nail-factory-wareham':{'built_as':('nail mill', 'Wikipedia: built in 1819 to manufacture nails'), 'fire':('1836 rebuilt', 'Wikipedia: the mill was partially destroyed by fire in 1836; reconstruction was completed in 1848')},
+ 'west-high-school-denver':{'built_as':('high school', 'Wikipedia: West moved into its current building in 1926'), 'material':('brick; terracotta', 'Wikipedia and Denver Architecture Foundation: light brick with buff terra cotta trimmings'), 'now':('high school', 'Wikipedia: part of the Denver Public Schools system'), 'style':('English Gothic', 'Wikipedia: designed in English gothic style')},
+ 'wonderland-infantorium-minneapolis':{'built_as':('infant incubator exhibit', 'MNopedia: the Infant Incubator Institute or Infantorium'), 'now':('apartments', 'MNopedia: still an apartment building')},
+}
