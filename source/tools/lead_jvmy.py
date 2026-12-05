@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L05a973089b':('added', 'tremont-nail-factory-wareham', 'Tremont Nail Factory District', 'Wareham, MA (41.76639, -70.72222)', ''),
+ 'L3ea68042da':('gone', '', 'Andrews Hotel, Minneapolis', 'Minneapolis, Minnesota', "Lost 1984 demolished. Hennepin County Library's blog (hclib.tumblr.com, 'Andrews Hotel Site to Get New Hotel'): the hotel at Hennepin Avenue and 4th Street, built 1911, was demolished by implosion on January 16, 1984; another local blog (Stuff about Minneapolis) says it was torn down in 1986. The site is now another hotel."),
+ 'L45eb9fb257':('gone', '', 'First Baptist Church, Austin (the early building in the photograph)', 'Austin, Texas', "Lost 1970 demolished. Texas Historical Commission marker 'Original Site of First Baptist Church of Austin' (THC Atlas 5507014191; HMdb 25648): the congregation built its first sanctuary on this site in 1857 and a larger brick church here in 1916; it was razed when the congregation moved to 9th and Trinity in 1970. Only the 1985 marker is there."),
+ 'L5453a60e33':('added', 'swanton-covered-railroad-bridge-site', 'Swanton Covered Railroad Bridge site', "Swanton, VT (44.9161, -73.1278 per the Register list; Wikipedia's article gives 44.93417, -73.04833, which is the Highgate bridge)", ''),
+ 'L5de6837595':('added', 'second-national-bank-new-haven', 'Second National Bank', 'New Haven, Connecticut', ''),
+ 'L7d34e54a7d':('added', 'myles-standish-burial-ground-duxbury', 'Myles Standish Burial Ground', 'Duxbury, MA (42.0251, -70.6874)', ''),
+ 'L855ecf5dfd':('added', 'wonderland-infantorium-minneapolis', 'Wonderland amusement park, Minneapolis', 'Minneapolis, Minnesota', ''),
+ 'L87c22bf7f2':('nosource', '', 'Brush Electric Light Company plant', 'Buffalo, New York', "WGRZ article 'Unknown story of WNY: Ganson Street lit the way for a nation' says the Brush Electric Light Company of Buffalo installed the city's first electric plant on Ganson Street in July 1881; it gives no address and says nothing of any building or marker left. HMdb and Clio searches found nothing on the plant."),
+ 'L921811e2f5':('added', 'spasa-muskalik-church-mundare', 'Ukrainian Catholic Church of Spasa (Muskalik)', 'NE of Mundare, AB', ''),
+ 'L9f0d004bb0':('nosource', '', 'Holy Martyrs Anglican Church and the Coaker gravesite', 'Port Union, NL', 'Canadian Register (historicplaces.ca 10189) and Heritage NL pages for the Port Union Registered Heritage District read: they name the Gothic Revival Holy Martyrs Anglican Church with twelve commemorative stained glass windows on its rocky site, and the hilltop Coaker gravesite with marble tomb and bronze bust near the community cemetery, but give no position or visiting times for either; OpenStreetMap maps neither, and the church could not be picked out on the aerial. Both are already described in the Atlas entry port-union-factory.'),
+ 'Lc5edf4c3d6':('added', 'mount-royal-hotel-montreal', 'Mount Royal Hotel (Les Cours Mont-Royal)', 'Montreal, QC, rue Peel', ''),
+ 'Lec13bb07eb':('added', 'west-high-school-denver', 'West High School, Denver', 'Denver, Colorado', ''),
+}
