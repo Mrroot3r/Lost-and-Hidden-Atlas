@@ -24,6 +24,9 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   ok('pins: a picture that joins a pin says why, with the distance and the limit',d.some(x=>/^pins /.test(x)&&/a2\.jpg/.test(x)&&/joins/.test(x)&&/10 m/.test(x)&&/12 m/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
   ok('pins: a picture that starts a new pin says how far it was from the one before',d.some(x=>/^pins /.test(x)&&/b1\.jpg/.test(x)&&/new pin/.test(x)&&/100 m/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
   ok('pins: and the walk\'s sum: how many pictures made how many pins',d.some(x=>/^pins /.test(x)&&/Made-up walk/.test(x)&&/3 pictures/.test(x)&&/2 pins/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
+  // a pin the reader moved: how far, and it comes with the report
+  const mv=await p.evaluate(()=>{ const l=window.__atlasTrack.log('logA'), id=l.media[0].pp, s=window.__atlasNM.sites().find(x=>x.id===id); window.__atlasDbg.move(id,s.lat+0.00027,s.lon); return {id:id,lat:+(s.lat+0.00027).toFixed(6),lon:s.lon}; }); d=await D();
+  ok('a pin that was moved says how far it went and how',d.some(x=>/^move /.test(x)&&x.indexOf(mv.id)>0&&/\b30 m\b/.test(x)),d.filter(x=>/^move /.test(x)).join(' | '));
   // what the reader did and saw
   await p.evaluate(()=>window.__atlasTrack.media('logA','a2')); await p.waitForTimeout(500); d=await D();
   ok('the viewer: which picture, and where the card sat',d.some(x=>/^viewer /.test(x)&&/2 of 3/.test(x)&&/a2\.jpg/.test(x)&&/panel/.test(x)),d.filter(x=>/^viewer /.test(x)).join(' | '));
@@ -48,11 +51,13 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   ok('it is stored apart from the reader\'s places and walks, so a backup does not carry it',st.main===-1&&st.own>1000,JSON.stringify(st));
   // the report
   const R=JSON.parse(await p.evaluate(()=>window.__atlasDbg.report()));
-  ok('the report says what made it: app, screen, settings, how much is on the map',R.atlas==='debug'&&R.v===1&&!!R.made&&!!R.ua&&Array.isArray(R.screen)&&R.screen[0]===390&&R.set&&R.set.hideSpots===true&&R.counts&&R.counts.places>100&&R.counts.walks===1,JSON.stringify([R.atlas,R.v,R.screen,R.counts]));
+  ok('the report says what made it: app, screen, settings, how much is on the map',R.atlas==='debug'&&R.v===2&&!!R.made&&!!R.ua&&Array.isArray(R.screen)&&R.screen[0]===390&&R.set&&R.set.hideSpots===true&&R.counts&&R.counts.places>100&&R.counts.walks===1,JSON.stringify([R.atlas,R.v,R.screen,R.counts]));
   ok('it carries the diary',Array.isArray(R.diary)&&R.diary.length===1500&&R.diary[R.diary.length-1][2]==='line 2199');
   ok('and the last walks whole: the track, the pictures\' times and places, which pin each went to',Array.isArray(R.walks)&&R.walks.length===1&&R.walks[0].pts.length===pts.length&&R.walks[0].media.length===3&&!!R.walks[0].media[0].pp,JSON.stringify(R.walks&&R.walks[0]&&R.walks[0].media));
   ok('but no picture itself: not even the small previews',JSON.stringify(R).indexOf('data:image')===-1);
   ok('the pins those pictures made come with it',Array.isArray(R.pins)&&R.pins.length===2&&R.pins.every(x=>x.from&&x.from.log==='logA'),JSON.stringify(R.pins&&R.pins.map(x=>x.id)));
+  { const q=(R.pins||[]).find(x=>x.id===mv.id), other=(R.pins||[]).find(x=>x.id!==mv.id);
+    ok('a moved pin comes with where the reader put it; one left alone does not',!!q&&Array.isArray(q.to)&&Math.abs(q.to[0]-mv.lat)<1e-6&&Math.abs(q.to[1]-mv.lon)<1e-6&&!!other&&!other.to,JSON.stringify([q&&q.to,other&&other.to])); }
   // the button
   await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.click('#tab-guide'); await p.waitForTimeout(500);
   const B=await p.evaluate(()=>{ const s=[...document.querySelectorAll('#v-guide details summary')].find(x=>/^Debug report/.test(x.textContent)); if(!s) return null; s.parentNode.open=true; const d=s.parentNode; return {save:!!d.querySelector('#dbg-save'),clear:!!d.querySelector('#dbg-clear'),text:d.textContent}; });
@@ -65,6 +70,7 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   const r=cp.spawnSync(process.execPath,[path.join(__dirname,'replay.js'),f,'--url',url,'--out',path.join(dir,'out')],{encoding:'utf8',timeout:240000});
   const out=(r.stdout||'')+(r.stderr||'');
   ok('replay.js plays the report back: the walk, the pins the pictures make now, and why',r.status===0&&/Made-up walk/.test(out)&&/a2\.jpg.*joins/.test(out)&&/b1\.jpg.*new pin/.test(out)&&/2 pins now, 2 in the report/.test(out),out.slice(-500));
+  ok('replay.js says which pins the reader moved and how far from where the camera stood',/moved 1 of 2 pins/.test(out)&&/\b30 m\b/.test(out),out.slice(-700));
   ok('it saves pictures of what the phone showed: the walk and each picture in the viewer',fs.existsSync(path.join(dir,'out'))&&fs.readdirSync(path.join(dir,'out')).filter(x=>/\.png$/.test(x)).length>=4,fs.existsSync(path.join(dir,'out'))?fs.readdirSync(path.join(dir,'out')).join():'no folder');
   ok('it will not write into the repository or the working folder: a real walk stays out',cp.spawnSync(process.execPath,[path.join(__dirname,'replay.js'),f,'--url',url,'--out',path.join(__dirname,'..','research','replay')],{encoding:'utf8',timeout:60000}).status!==0);
   fs.rmSync(dir,{recursive:true,force:true});

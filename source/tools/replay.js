@@ -67,6 +67,10 @@ const groups=media=>{ const g={}; media.forEach(m=>{ if(m.pp) (g[m.pp]=g[m.pp]||
     if(gN.join('|')!==gW.join('|')){ bad++; console.log('NOT THE SAME as on the phone. Pictures that share a pin'); console.log('  on the phone: '+(gW.join('   ')||'none')); console.log('  here:         '+(gN.join('   ')||'none'));
       console.log('  (a pin the reader made, split or deleted by hand, or a setting changed since, also shows as a difference)'); }
     else console.log('The same pictures share the same pins as on the phone.');
+    { const mine=pins.filter(x=>x.from&&x.from.log===l.id), mv=mine.filter(x=>Array.isArray(x.to)), far=x=>{ const k=Math.cos(x.lat*Math.PI/180); return Math.round(Math.hypot((x.to[0]-x.lat)*111195,(x.to[1]-x.lon)*111195*k)); };
+      if(mine.length&&!(R.v>=2)) console.log('This report is from a build that did not yet say where a pin was moved to'+(R.counts&&R.counts.moved?' (it counts '+R.counts.moved+' moved pins on the phone in all)':'')+'.');
+      else if(mine.length){ const ds=mv.map(far).sort((a,b)=>a-b); console.log('The reader moved '+mv.length+' of '+mine.length+' pins from where the camera stood'+(ds.length?': '+ds.map(x=>x+' m').join(', ')+' (middle one '+ds[ds.length>>1]+' m)':'')+'.');
+        mv.forEach(x=>console.log('  '+far(x)+' m  '+(x.auto?'':'"'+String(x.name).slice(0,50)+'"  ')+med.filter(m=>m.pp===x.id).map(m=>m.n).slice(0,3).join(', '))); } }
     await p.evaluate(id=>window.__atlasTrack.show(id,true),l.id); await p.waitForTimeout(1200); await snap('walk'+(wi+1)+'-'+safe(l.name));
     const show=all?med:med.slice(0,12);
     for(const m of show){ await p.evaluate(x=>window.__atlasTrack.media(x[0],x[1]),[l.id,m.id]); await p.waitForTimeout(450); await snap('walk'+(wi+1)+'-'+safe(m.n||m.id)); }
