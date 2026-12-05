@@ -522,6 +522,7 @@ const { chromium } = require('playwright');
       ok('brick: red brick as before',await W({bk:'y',bc:'r'})==='Red brick'&&await W({bk:'y'})==='Red brick'&&await W({bk:'s',bc:'r'})==='Some red brick');
       ok('brick: red with another colour',await W({bk:'s',bc:'m'})==='Some red brick, with brick of another colour',await W({bk:'s',bc:'m'}));
       ok('brick: buff, dark, glazed and painted brick are named, and are not red brick',await W({bk:'n',bc:'b'})==='Buff or yellow brick'&&await W({bk:'n',bc:'d'})==='Dark brick'&&await W({bk:'n',bc:'g'})==='Glazed brick'&&await W({bk:'n',bc:'p'})==='Painted brick',await W({bk:'n',bc:'b'}));
+      ok('brick: walls that may be brick, where a picture cannot tell, say so',await W({bk:'n',bc:'u'})==='May be brick'&&await W({bk:'n',bc:'u',fb:1})==='May be brick · Fire brick',await W({bk:'n',bc:'u'}));
       ok('brick: no brick at all, or not looked at, says nothing',await W({bk:'n',bc:'x'})===''&&await W({bk:'n'})===''&&await W({})==='');
       ok('brick: fire brick is added when a source says so',await W({bk:'n',bc:'b',fb:1})==='Buff or yellow brick · Fire brick'&&await W({bk:'n',fb:1})==='Fire brick',await W({bk:'n',bc:'b',fb:1})); }
     // ---- "Legos" (November 27, 2026): the peg blocks under the eaves (mutules, guttae) and the grooved blocks (triglyphs)

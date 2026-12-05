@@ -212,10 +212,10 @@ const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new S
    "St. Peter\u2019s", "St Peters" and "Chancellors" must all meet), and the full stop after a letter out ("St." is "St", "U.S." is "US"; 1.5 stays) */
 const HAY=new Map(), fold=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2018\u2019\u02bc\u2032`]/g,'').replace(/([a-z])\.(?![0-9])/g,'$1');
 /* What a place says of its brick. bk: red brick y (the main thing), s (some), n (none). bc: the brick's own colour, r red, b buff or
-   yellow, d dark, g glazed, p painted, m red with another, x no brick at all. fb: a source says fire brick is there. Painted brick is
+   yellow, d dark, g glazed, p painted, m red with another, x no brick at all, u may be brick (covered walls or a pale facing: a picture cannot tell; a line only, no filter: the owner, December 5, 2026). fb: a source says fire brick is there. Painted brick is
    never red brick (tools/brickrule.py holds the rules). The Red brick filter still goes by bk alone. */
 function brickWords(s){ const c=s.bc, a=s.bk==='y'?'Red brick':s.bk==='s'?(c==='m'?'Some red brick, with brick of another colour':'Some red brick'):
-    ({b:'Buff or yellow brick',d:'Dark brick',g:'Glazed brick',p:'Painted brick'})[c]||'';
+    ({b:'Buff or yellow brick',d:'Dark brick',g:'Glazed brick',p:'Painted brick',u:'May be brick'})[c]||'';
   return [a,s.fb?'Fire brick':''].filter(Boolean).join(' · '); }
 function hay(s){ let h=HAY.get(s.id); if(!h||h.s!==s){ h={s:s,n:fold(s.name+' '+(s.name2||'')),t:fold(s.town),
   x:fold([s.years,(CAT[s.cat]||[])[0],STS[s.st],REG[s.reg],s.hook,s.story,s.look,s.accn,s.hrs,Array.isArray(s.tags)?s.tags.join(' '):s.tags,brickWords(s).toLowerCase().replace(' · ',' '),legoWords(s).toLowerCase().replace(' · ',' '),(s.ar||[]).concat(s.bb||[]).join(' '),s.sx?(s.sx+' '+(STONEK[s.sk]||'')):'',s.tip?'sent in by a reader':''].filter(Boolean).join(' '))}; HAY.set(s.id,h); } return h; }

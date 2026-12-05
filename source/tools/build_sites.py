@@ -57,7 +57,7 @@ for b in B+C:
            story=b['story'],look=b['look'],hook=b['hook'],accn=b['accn'],links=(b['links'] or (e['links'] if e else [])),now='now' in b['tags'].split(','))
     if b.get('th'): s['th']=b['th']; s['thn']=b.get('thn','')
     if b.get('brick') in ('yes','some','no'): s['bk']=b['brick'][0]      # red brick: y, s or n; left out when nobody has looked
-    if brickrule.code(b.get('bcol')): s['bc']=brickrule.code(b['bcol'])   # the brick's colour: r, b(uff), d(ark), g(lazed), p(ainted), m(ixed), x (looked: no brick at all); left out when nobody could tell
+    if brickrule.code(b.get('bcol')): s['bc']=brickrule.code(b['bcol'])   # the brick's colour: r, b(uff), d(ark), g(lazed), p(ainted), m(ixed), x (looked: no brick at all), u (may be brick: covered or a pale facing); left out when nobody could tell
     if legorule.code(b.get('lego')): s['lg']=legorule.code(b['lego'])        # "Legos" (mutules): p pegs, h holes, y yes of a kind not seen, n none; left out when nobody has looked (tools/legorule.py)
     if archrule.names(b.get('arch')): s['ar']=archrule.names(b['arch'])        # the architect or architects, one spelling each (tools/archrule.py)
     if archrule.names(b.get('builder')): s['bb']=archrule.names(b['builder'])  # who built it, when a source says so and it is not the architect

@@ -14,6 +14,11 @@ Three things are recorded:
             painted   painted over, so its own colour cannot be seen
             mixed     red together with another of these
             none      somebody looked and there is no brick at all (stone, wood, concrete, earth)
+            maybe     it MAY be brick and a picture cannot tell: the walls are covered (stucco, render, paint over a
+                      surface with no courses to be seen) or faced in a pale smooth material that could be brick,
+                      terracotta or stone. No red brick shows, so brick is 'no'. The owner, December 5, 2026: "looks
+                      like brick or something ... I would like it to be recorded." Painted brick whose courses can be
+                      seen is 'painted', not this.
           Left out when nobody could tell.
   fireb   the words of a SOURCE that says fire brick (refractory brick) is there: a kiln, a furnace, a coke oven, a
           boiler setting. Never from a picture: fire brick is mostly buff, and a picture cannot tell it from buff face brick.
@@ -30,12 +35,13 @@ that fetches files ("use thumbnails instead"). Waiting never helped. So: ask for
 import re,html
 from urllib.parse import unquote
 COLOURS=('red','buff','dark','glazed','painted','mixed')
-_CODE={'red':'r','buff':'b','dark':'d','glazed':'g','painted':'p','mixed':'m','none':'x'}
+_CODE={'red':'r','buff':'b','dark':'d','glazed':'g','painted':'p','mixed':'m','none':'x','maybe':'u'}
 def code(c): return _CODE.get(c or '','')
 def _fit(brick,bcol,fireb):
     """why these three do not go together, or None"""
     if bcol=='none': return None if brick=='no' else "bcol='none' says there is no brick at all, so brick must be 'no', not '%s'"%brick
-    if bcol and bcol not in COLOURS: return "bcol='%s' must be one of %s (or left out)"%(bcol,', '.join(COLOURS))
+    if bcol=='maybe': return None if brick=='no' else "bcol='maybe' says no red brick shows and the walls may be brick under a covering or a pale facing, so brick must be 'no', not '%s'; where some red brick does show, say brick='some' with bcol='red' or 'mixed'"%brick
+    if bcol and bcol not in COLOURS: return "bcol='%s' must be one of %s, or none, or maybe (or left out)"%(bcol,', '.join(COLOURS))
     if bcol and brick not in ('yes','some','no'): return "bcol is given but brick is '%s': say yes, some or no for red brick first"%brick
     if brick=='yes' and bcol and bcol!='red': return "brick='yes' means red brick is the main thing you see, so bcol cannot be '%s'; if only part is red say brick='some' with bcol='mixed', and if none is, brick='no'"%bcol
     if brick=='some' and bcol and bcol not in ('red','mixed'): return "brick='some' means part of it is red brick, so bcol is 'red' or 'mixed', not '%s'; brick that is all %s is brick='no'"%(bcol,bcol)
