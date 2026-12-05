@@ -45,7 +45,10 @@ def counts(W, repo=None):
         def tryit(job, fn):
             try: n[job] = int(fn())
             except Exception as ex: sys.stderr.write('waiting.py: the %s job could not be counted (%s)\n' % (job, str(ex)[:120]))
-        tryit('brick', lambda: sum(1 for s in S if s['st'] in ('standing', 'ruins', 'traces') and 'bk' not in s and not lm(s)))      # brick.py waiting()
+        def brick():      # brick.py waiting(): nobody has an answer, and nobody has looked and found no picture can settle it
+            import brickrule as B; park = B.parked(B.read('tools'))
+            return sum(1 for s in S if s['st'] in ('standing', 'ruins', 'traces') and 'bk' not in s and not lm(s) and s['id'] not in park)
+        tryit('brick', brick)
         def dates():
             import builtrule as R, lookrule as L; return len(R.waiting(S, L.read('tools/built_*.py', 'BUILT')))      # a place whose page failed once waits again
         tryit('dates', dates)
