@@ -187,6 +187,22 @@ public class FieldLogPlugin extends Plugin {
         call.resolve(o);
     }
 
+    /**
+     * fixes({logId}) -> {text}: every position fix the recorder received for that log, one line each (FixLine), the last
+     * 400,000 characters of them. For the debug report only: the page never draws from it.
+     */
+    @PluginMethod
+    public void fixes(PluginCall call) {
+        String id = call.getString("logId");
+        if (!TrackStore.validId(id)) {
+            call.reject("That log has no usable id.");
+            return;
+        }
+        JSObject o = new JSObject();
+        o.put("text", TrackStore.readFixes(getContext(), id, 400000));
+        call.resolve(o);
+    }
+
     /** configure({units, step, every, buzz, blend}): the recorder's settings. Read when a recording starts and when a mark is dropped. */
     @PluginMethod
     public void configure(PluginCall call) {

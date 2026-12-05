@@ -30,6 +30,7 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
       else if (m === 'stop') { s.frozen[s.logId] = pts(s, s.logId); s.rec = false; s.running = false; res(st()); }
       else if (m === 'points') res({ points: pts(s, o.logId).slice(o.from || 0) });
       else if (m === 'remove') { delete s.frozen[o.logId]; res({}); }
+      else if (m === 'fixes') res({ text: s.frozen[o.logId] ? '1796000000,42.853300,-73.894600,8.0,1.2,f,k,42.85330,-73.89460\n1796000002,42.853310,-73.894600,8.5,1.2,f,s\n1796000004,42.853700,-73.894600,9.0,1.1,f,k,42.85370,-73.89460\n' : '' })   // the recorder's own fix log, for the debug report
       else if (m === 'media') res({ access: 'all', items: [   // one photo and one 5-second video inside the asked-for time range, and a screenshot that must be ignored
         { kind: 'image', id: 1, name: 'P1.jpg', taken: (o.from + 62) * 1000, modified: o.from + 62, bucket: 'Camera' },
         { kind: 'image', id: 2, name: 'shot.png', taken: (o.from + 63) * 1000, modified: o.from + 63, bucket: 'Screenshots' },
@@ -72,6 +73,11 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
   ok('stop: every point the phone saved is in the log', !l.rec && !!l.t1 && l.pts === saved, l.pts + ' of ' + saved);
   ok('the note and the mark were kept', l.notes === 2);
   ok('a backup file is written when a log ends', (await phone()).calls.includes('saveBackup'));
+  // the phone's fix log (the owner, December 5, 2026: "please start recording the accuracy"): summed up in the diary when a log ends, and whole in the debug report
+  { const dl = await page.evaluate(() => window.__atlasDbg.log().filter(x => x[1] === 'fixes').map(x => x[2]));
+    ok('when a log ends the diary says what the phone\'s fixes were: how many, from where, the accuracy claimed, any jump', dl.length === 1 && /3 fixes/.test(dl[0]) && /blended/.test(dl[0]) && /8\.5 m in the middle/.test(dl[0]) && /1 jump: 43 m in 2 s/.test(dl[0]), dl.join(' | '));
+    const R = JSON.parse(await page.evaluate(() => window.__atlasDbg.report()));
+    ok('the debug report carries the fixes of each walk, and the phone\'s status', R.where === 'android' && R.walks.length === 1 && /,f,k,42\.85330/.test(R.walks[0].fx || '') && !!R.phone && R.phone.phone === 'Stand-in', JSON.stringify([R.where, (R.walks[0] || {}).fx, R.phone && R.phone.phone]).slice(0, 200)); }
   ok('photos and video from the walk are matched when it ends; screenshots are left out', l.media === 'i:P1.jpg,v:V1.mp4', l.media);
   ok('the log lists them', /1 photo · 1 video/.test(await page.locator('.logitem').first().innerText()));
   await page.getByRole('button', { name: 'Share route (GPX)' }).click(); await page.waitForTimeout(400);

@@ -71,6 +71,10 @@ const groups=media=>{ const g={}; media.forEach(m=>{ if(m.pp) (g[m.pp]=g[m.pp]||
       if(mine.length&&!(R.v>=2)) console.log('This report is from a build that did not yet say where a pin was moved to'+(R.counts&&R.counts.moved?' (it counts '+R.counts.moved+' moved pins on the phone in all)':'')+'.');
       else if(mine.length){ const ds=mv.map(far).sort((a,b)=>a-b); console.log('The reader moved '+mv.length+' of '+mine.length+' pins from where the camera stood'+(ds.length?': '+ds.map(x=>x+' m').join(', ')+' (middle one '+ds[ds.length>>1]+' m)':'')+'.');
         mv.forEach(x=>console.log('  '+far(x)+' m  '+(x.auto?'':'"'+String(x.name).slice(0,50)+'"  ')+med.filter(m=>m.pp===x.id).map(m=>m.n).slice(0,3).join(', '))); } }
+    /* what the phone's recorder wrote down for every fix: this is where a wandering position shows as the phone's own or the app's doing */
+    if(l.fx){ const S=await p.evaluate(t=>window.__atlasDbg.fixes?window.__atlasDbg.fixes(t):null,l.fx); console.log(S?"The phone's fixes: "+S.words+'.':'(This build cannot read the fixes in the report: it is older than the report.)');
+      if(S&&S.jumps.length>6) S.jumps.slice(6).forEach(j=>console.log('  jump: '+j.m+' m in '+j.s+' s at '+when(j.t)+(j.acc>=0?', claimed '+j.acc+' m':''))); }
+    else if(R.where==='android') console.log("No fixes for this walk in the report: it was recorded before the app wrote them down.");
     await p.evaluate(id=>window.__atlasTrack.show(id,true),l.id); await p.waitForTimeout(1200); await snap('walk'+(wi+1)+'-'+safe(l.name));
     const show=all?med:med.slice(0,12);
     for(const m of show){ await p.evaluate(x=>window.__atlasTrack.media(x[0],x[1]),[l.id,m.id]); await p.waitForTimeout(450); await snap('walk'+(wi+1)+'-'+safe(m.n||m.id)); }

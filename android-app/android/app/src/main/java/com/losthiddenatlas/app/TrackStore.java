@@ -8,6 +8,7 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -72,6 +73,41 @@ final class TrackStore {
         if (f.exists()) f.delete();
         File m = marks(c, id);
         if (m.exists()) m.delete();
+        File x = fixes(c, id);
+        if (x.exists()) x.delete();
+    }
+
+    // ---- the fix log: every position fix the recorder received for a log, one FixLine a line, for the debug report ----
+
+    private static File fixes(Context c, String id) {
+        return new File(file(c, id).getParentFile(), id + ".fixes.csv");
+    }
+
+    static synchronized void appendFix(Context c, String id, String line) {
+        try (FileWriter w = new FileWriter(fixes(c, id), true)) {
+            w.write(line);
+            w.write('\n');
+        } catch (Exception ignored) {}
+    }
+
+    /** The end of the fix log, at most maxBytes of it and from the start of a line; "" when there is none. */
+    static synchronized String readFixes(Context c, String id, int maxBytes) {
+        File f = fixes(c, id);
+        if (!f.exists()) return "";
+        try (RandomAccessFile r = new RandomAccessFile(f, "r")) {
+            long len = r.length(), from = Math.max(0, len - maxBytes);
+            r.seek(from);
+            byte[] b = new byte[(int) (len - from)];
+            r.readFully(b);
+            String s = new String(b, StandardCharsets.UTF_8);
+            if (from > 0) {
+                int nl = s.indexOf('\n');
+                s = nl < 0 ? "" : s.substring(nl + 1);
+            }
+            return s;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     // ---- marks: pins dropped from the notification's "Mark here" button, one "lat,lon,seconds" line each ----
