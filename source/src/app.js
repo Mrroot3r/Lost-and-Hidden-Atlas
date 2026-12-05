@@ -1998,7 +1998,7 @@ const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
 const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
 /* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
 function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
-try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),passed:id=>beenPassed(logById(id)).map(o=>o.s.id),hide:()=>hideLog(),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
 function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
@@ -2061,11 +2061,20 @@ function beenNear(l){ const out=new Map(); if(!l||l===rec) return [];
   sites().forEach(s=>{ if(s.mine) return; const my=U.status[s.id]; if(my==='visited'||my==='filmed') return; const q=pos(s); if(q.lat<la0||q.lat>la1||q.lon<lo0||q.lon>lo1) return;
     const n=P.filter(p=>hav(q.lat,q.lon,p[0],p[1])*1609.34<=BEEN_NEAR).length; if(n) out.set(s.id,{s:s,n:n}); });
   return [...out.values()].sort((a,b)=>b.n-a.n); }
-function beenYes(s){ dlog('been',s.id+' marked Visited from the offer'); U.status[s.id]='visited'; save(); syncMarkers(); banner('Marked Visited: '+s.name+'.',false,3000); }
+function beenYes(s){ dlog('been',s.id+' marked Visited from the offer'); U.status[s.id]='visited'; save(); syncMarkers(); banner('Marked Visited: '+s.name+'.',false,3000);
+  if(shownLog){ const l=logById(shownLog); if(l) showLog(l,false); } }   /* the walk on the map is drawn again, so this place's ring goes */
 /* how close a walk's track came to a place, in metres, when within BEEN_NEAR; null otherwise */
 function beenPass(l,s){ if(!l||l===rec||!l.pts||!l.pts.length) return null; const q=pos(s); let best=Infinity;
   for(const p of l.pts){ if(Math.abs(p[0]-q.lat)>0.0008||Math.abs(p[1]-q.lon)>0.0012) continue; const m=hav(q.lat,q.lon,p[0],p[1])*1609.34; if(m<best) best=m; }
   return best<=BEEN_NEAR?best:null; }
+/* The places a finished walk passed (its track within BEEN_NEAR, or a picture taken near) that the filters show and that are not marked
+   Visited or Filmed. With the walk on the map each gets an amber ring (showLog), so nobody has to open every pin to find the offer
+   (the owner, December 5, 2026: "highlight the pins that you've been near ... I had to actually tap on it to check"). */
+function beenPassed(l){ if(!l||l===rec||!l.pts||!l.pts.length) return []; let a=90,b=-90,c=180,d=-180; l.pts.forEach(p=>{ if(p[0]<a) a=p[0]; if(p[0]>b) b=p[0]; if(p[1]<c) c=p[1]; if(p[1]>d) d=p[1]; });
+  const near=new Set(beenNear(l).map(o=>o.s.id)), out=[];
+  (visible||[]).forEach(s=>{ if(s.mine) return; const my=U.status[s.id]; if(my==='visited'||my==='filmed') return; const q=pos(s); if(q.lat<a-0.0008||q.lat>b+0.0008||q.lon<c-0.0012||q.lon>d+0.0012) return;
+    const by=beenPass(l,s); if(by!=null||near.has(s.id)) out.push({s:s,m:by}); });
+  return out; }
 const beenDay=l=>{ const d=new Date(l.t0*1000); return d.toLocaleDateString('en-US',d.getFullYear()===new Date().getFullYear()?{month:'long',day:'numeric'}:{month:'long',day:'numeric',year:'numeric'}); };
 /* On a place's page: the newest walk that took a picture near it or passed close to it, named with its day (the owner, December 5, 2026:
    his walk went 25 m from a pin, its nearest picture was 150 m off, and the offer named a walk three weeks old, the only one with a picture
@@ -2155,6 +2164,9 @@ function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,
 function hideLog(keep){ shownLayers.forEach(x=>map&&map.removeLayer(x)); shownLayers=[]; shownLog=null; if(!keep) closeMedia(); }
 function showLog(l,fit){ hideLog(true); if(mview&&mview.l!==l) closeMedia(); if(!map) return; shownLog=l.id; const ll2=ptsOf(l).map(p=>[p[0],p[1]]);
   if(ll2.length>1) shownLayers.push(L.polyline(ll2,{color:'#ffffff',weight:6,opacity:0.8,interactive:false}).addTo(map),L.polyline(ll2,{color:pref('trk'),weight:3.5,opacity:0.95,interactive:false}).addTo(map));
+  /* an amber ring round each place the walk passed that is not marked Visited: a tap goes through it to the pin, whose page makes the offer */
+  { const P=beenPassed(l); P.forEach(o=>{ const q=pos(o.s); shownLayers.push(L.circleMarker([q.lat,q.lon],{radius:17,color:'#f59e0b',weight:3,dashArray:'5 4',fill:false,className:'beenring',interactive:false}).addTo(map)); });
+    if(P.length) dlog('been',l.name+': '+P.length+' place'+(P.length===1?'':'s')+' ringed as passed and not marked Visited: '+P.slice(0,8).map(o=>o.s.id).join(', ')+(P.length>8?' and more':'')); }
   /* a stay: one dot, and under it one label a thumb can hit: how long, and how much was shot there. It opens the viewer at the first of
      them. Nothing shot during a stay is set out on the map: a grid of dots and badges round the building said nothing and could not be tapped. */
   staysOf(l).forEach(x=>{ const mins=Math.round((x.t1-x.t0)/60), here=(l.media||[]).filter(m=>stayAt(l,m.t)===x).sort((a,b)=>a.t-b.t), np=here.filter(m=>m.k==='i').length, nv=here.length-np;
@@ -2386,6 +2398,7 @@ function renderLog(){
     { const bn=l===rec?[]:beenNear(l).slice(0,6);      /* pictures taken by places on the Atlas: an offer to mark each Visited, one tap, never by itself */
       if(bn.length) box.append(el('div',{class:'beenbox'},el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Your pictures were taken by '+(bn.length===1?'a place':'places')+' on the Atlas. Been there?'}),
         ...bn.map(o=>el('div',{class:'beenrow row','data-id':o.s.id},el('button',{class:'btn sm',type:'button',onclick:()=>select(o.s,true)},String(o.s.name).slice(0,34)),el('span',{class:'snote',style:'display:inline',text:o.n+' picture'+(o.n===1?'':'s')}),el('button',{class:'btn sm been-yes',type:'button',onclick:()=>{ beenYes(o.s); renderLog(); }},'Been here'))))); }
+    { const np=l===rec?0:beenPassed(l).length; if(np) box.append(el('p',{class:'snote beenpass',style:'display:block;margin-top:6px',text:'This walk passed '+np+' place'+(np===1?'':'s')+' you have not marked Visited. With the walk on the map '+(np===1?'it is':'they are')+' ringed in amber: tap one to say you were there.'})); }
     if(l.notes.length){ const ul=el('ul',{class:'lognotes'}); l.notes.forEach((n,i)=>{ const k=l.id+':'+i, li=el('li',{role:'button',tabindex:'0','data-k':k,class:(goNote.at===k?'on':'')+(n.la==null?' nopin':'')},el('span',{class:'num',text:String(i+1)}),el('span',{class:'mono',text:hms(n.t-l.t0)}),el('span',{class:'nx',text:n.x})); const cl=clipAt(l,n.t), ph=photosOf(l,n); if(cl) li.append(el('span',{class:'clip',title:'Position in video '+cl.n,text:'\u25B6'+cl.n+' '+hms(cl.at)})); if(ph.length) li.append(mediaStrip(l,ph)); const go=()=>goNote(l,n,li); li.addEventListener('click',go); li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); ul.append(li); });
       box.append(el('details',{open:shown},el('summary',{text:l.notes.length+(l.notes.length===1?' note':' notes')}),ul)); }
     const med=l.media||[], vd=vids(l), lp=loosePhotos(l), np=med.length-vd.length, plural=(n,w)=>n+' '+w+(n===1?'':'s');
