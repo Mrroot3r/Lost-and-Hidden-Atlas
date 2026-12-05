@@ -13,7 +13,7 @@ const pts=[]; for(let x=0;x<=300;x+=2){ const p=ll(x,0); pts.push([p[0],p[1],at(
 const ph=(id,t,x,y)=>{ const p=ll(x,y); return {k:'i',id:id,n:id+'.jpg',t:t,la:p[0],lo:p[1],th:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}; };
 const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,notes:[],media:[ph('a1',at(100),100,0),ph('a2',at(110),110,0),ph('b1',at(200),200,0)]};
 (async()=>{ const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e.message)));
-  await p.addInitScript(a=>{ if(!localStorage.getItem(a[0])) localStorage.setItem(a[0],JSON.stringify({logs:[a[1]]})); },[LS,log]);
+  await p.addInitScript(a=>{ if(!localStorage.getItem(a[0])) localStorage.setItem(a[0],JSON.stringify({logs:[a[1]].concat(a[2])})); },[LS,log,[1,2,3,4].map(i=>({id:'logO'+i,name:'Older walk '+i,site:null,t0:T0-i*86400,t1:T0-i*86400+60,pts:[[LAT,LON,T0-i*86400],[LAT+0.0001,LON,T0-i*86400+60]],notes:[],media:[]}))]);   // four older walks, so the report has more than it takes
   await p.goto(url); await p.waitForFunction(()=>window.__atlasDbg&&window.__atlasNM&&window.__atlasNM.sites().length>100,null,{timeout:60000}).catch(()=>{}); await p.waitForTimeout(800);
   const D=()=>p.evaluate(()=>window.__atlasDbg.log().map(x=>x[1]+' '+x[2]));
   ok('the app keeps a diary',await p.evaluate(()=>!!window.__atlasDbg&&Array.isArray(window.__atlasDbg.log())));
@@ -51,9 +51,9 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   ok('it is stored apart from the reader\'s places and walks, so a backup does not carry it',st.main===-1&&st.own>1000,JSON.stringify(st));
   // the report
   const R=JSON.parse(await p.evaluate(()=>window.__atlasDbg.report()));
-  ok('the report says what made it: app, screen, settings, how much is on the map',R.atlas==='debug'&&R.v===2&&!!R.made&&!!R.ua&&Array.isArray(R.screen)&&R.screen[0]===390&&R.set&&R.set.hideSpots===true&&R.counts&&R.counts.places>100&&R.counts.walks===1,JSON.stringify([R.atlas,R.v,R.screen,R.counts]));
+  ok('the report says what made it: app, screen, settings, how much is on the map',R.atlas==='debug'&&R.v===2&&!!R.made&&!!R.ua&&Array.isArray(R.screen)&&R.screen[0]===390&&R.set&&R.set.hideSpots===true&&R.counts&&R.counts.places>100&&R.counts.walks===5,JSON.stringify([R.atlas,R.v,R.screen,R.counts]));
   ok('it carries the diary',Array.isArray(R.diary)&&R.diary.length===1500&&R.diary[R.diary.length-1][2]==='line 2199');
-  ok('and the last walks whole: the track, the pictures\' times and places, which pin each went to',Array.isArray(R.walks)&&R.walks.length===1&&R.walks[0].pts.length===pts.length&&R.walks[0].media.length===3&&!!R.walks[0].media[0].pp,JSON.stringify(R.walks&&R.walks[0]&&R.walks[0].media));
+  ok('and the last walks whole: the track, the pictures\' times and places, which pin each went to',Array.isArray(R.walks)&&R.walks.length===3&&R.walks[0].id==='logA'&&!R.walks.some(w=>w.id==='logO3')&&R.walks[0].pts.length===pts.length&&R.walks[0].media.length===3&&!!R.walks[0].media[0].pp,JSON.stringify(R.walks&&R.walks[0]&&R.walks[0].media));
   ok('but no picture itself: not even the small previews',JSON.stringify(R).indexOf('data:image')===-1);
   ok('the pins those pictures made come with it',Array.isArray(R.pins)&&R.pins.length===2&&R.pins.every(x=>x.from&&x.from.log==='logA'),JSON.stringify(R.pins&&R.pins.map(x=>x.id)));
   { const q=(R.pins||[]).find(x=>x.id===mv.id), other=(R.pins||[]).find(x=>x.id!==mv.id);
@@ -71,6 +71,10 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   { const G=await p.evaluate(()=>{ const before=window.__atlasNM.sites().filter(x=>x.mine).map(x=>x.id), n=window.__atlasTrack.drop('logA'); return {n:n,before:before,after:window.__atlasNM.sites().filter(x=>x.mine).map(x=>x.id),log:!!window.__atlasTrack.log('logA')}; }); d=await D();
     ok('deleting a walk takes the photo pin nobody touched, and keeps the one that was moved',G.n===1&&G.before.length===2&&G.after.length===1&&G.after[0]===mv.id&&!G.log,JSON.stringify(G));
     ok('and the diary says so',d.some(x=>/^log deleted/.test(x)&&/Made-up walk/.test(x)&&/1 untouched/.test(x)&&/1 .*stay/.test(x)),d.filter(x=>/^log /.test(x)).join(' | ')); }
+  // an older walk comes with the report when it is the one shown on the map (the owner's Troy walk, December 5, 2026: by the time the report could
+  // say where he had moved its pins, three newer walks had pushed it out)
+  { const W=await p.evaluate(async()=>{ window.__atlasTrack.show('logO4'); const a=JSON.parse(await window.__atlasDbg.report()).walks.map(w=>w.id); window.__atlasTrack.hide(); const b=JSON.parse(await window.__atlasDbg.report()).walks.map(w=>w.id); return [a,b]; });
+    ok('the walk shown on the map comes with the report besides the last three; hidden again, it does not',W[0].join()==='logO1,logO2,logO3,logO4'&&W[1].join()==='logO1,logO2,logO3',JSON.stringify(W)); }
   // the button
   await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.click('#tab-guide'); await p.waitForTimeout(500);
   const B=await p.evaluate(()=>{ const s=[...document.querySelectorAll('#v-guide details summary')].find(x=>/^Debug report/.test(x.textContent)); if(!s) return null; s.parentNode.open=true; const d=s.parentNode; return {save:!!d.querySelector('#dbg-save'),clear:!!d.querySelector('#dbg-clear'),text:d.textContent}; });
