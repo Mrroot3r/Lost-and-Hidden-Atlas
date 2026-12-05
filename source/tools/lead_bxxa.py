@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L58c1965547':('dropped', '', "Quarry Superintendent's House ruins", 'Garson, MB (50.07879, -96.69302, MHS coordinate)', 'Manitoba Historical Society page (quarryhouse, revised November 2026): wall remnants of the 1916 limestone house stand at N50.07879 W96.69302, but the page names no owner and no public way in, and none was found; the spot is in woods beside the highway with nothing visible on the aerial, so no lawful way to see it can be stated.'),
+ 'L6eb753f2d5':('gone', '', 'Fire Alarm, Telegraph and Police Signaling Building', 'Troy, NY (67 State Street)', 'Wikipedia, Fire Alarm, Telegraph and Police Signaling Building: the building at 67 State Street, Troy, was demolished in 2022.'),
+ 'L8056b29ed0':('added', 'union-league-club-brooklyn', 'Union League Club of Brooklyn, Grant Square', 'Brooklyn, New York', ''),
+ 'L8ec6f9852c':('added', 'wadhams-grange-hall', 'Wadhams Grange Hall', '774 NY 22, Westport, NY', ''),
+ 'L9d8a037ad7':('gone', '', 'Coeymans Creek gunboat encampment', 'Selkirk, NY (42.50251, -73.79223), NY 144', "HMdb 308875 (Pomeroy marker 'Encampment', 2025, NY 144 at Coeymans Creek WMA): one sentence, that Continental troops built small gunboats 'nearby' in 1777-78. No source names a spot or anything left; there is nothing to see beyond the roadside marker."),
+ 'Lbeba26533f':('gone', '', 'West Hotel, Minneapolis', 'Minneapolis, Minnesota', 'Wikipedia, West Hotel: opened 1884 at Hennepin Avenue and Fifth Street, demolished in 1940; the Shubert Theatre (moved there 1999) now stands partly on the site.'),
+ 'Lbec2992b0e':('added', 'pennsylvania-railroad-station-newark-oh', 'Pennsylvania Railroad Station, Newark', 'Newark, OH (40.055556, -82.400556)', ''),
+ 'Lcc7d38a3a1':('nosource', '', 'Masonic Widows and Orphans Home (first home, First and Second streets)', 'Louisville, Kentucky', 'Wikipedia (Masonic Widows and Orphans Home) and the Register form 02000916 say the first home, on Second Street between Bloom and Gaulbert, cornerstone 1869, was replaced by the Frankfort Avenue campus in 1927; neither says whether the old building stands, and no other page found did. (The 1927 campus itself, listed 2002, is not on the map and would be a separate place.)'),
+ 'Ldb1cb50cbf':('added', 'first-national-bank-janesville', 'First National Bank building, 100 West Milwaukee Street (1912)', 'Janesville, Wisconsin', ''),
+ 'Ldeccb7473a':('gone', '', 'Fraternal Brotherhood Building', 'Los Angeles, California', 'Calisphere (California Historical Society photo, 1910): the Fraternal Brotherhood Building stood on Figueroa Street, A.D. 1904 over the door. A SkyscraperPage forum post (noirish Los Angeles thread) places it at 845 S. Figueroa, NW corner of Eighth Place, designed by Theodore Eisen, standing into the early 1950s and replaced by a 1969 Bank of California building. No source says it stands.'),
+ 'Lebd9ba0fc9':('added', 'kansas-masonic-home-wichita', 'Kansas Masonic Home', 'Wichita, Kansas', ''),
+ 'Lfb4b6cf8f9':('added', 'elks-temple-boise', 'Elks Temple', 'Boise, ID (Register point 43.618333, -116.201389)', ''),
+}
