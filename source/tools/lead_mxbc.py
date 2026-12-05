@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L0b7f984cd9':('gone', '', 'Praetorian Building, Dallas', 'Dallas, Texas', 'Lost 2013 demolished. Wikipedia, Praetorian Building: the 1909 tower at Main and Stone streets was stripped to its frame and reclad in 1961, then fully demolished by summer 2013; a sculpture of an eye stands on the site.'),
+ 'L19d79fcf49':('nosource', '', 'likely a Mulvane building or bank', 'Topeka, Kansas', "Video name only ('Mulane bank'). A search for a Mulvane block, building or bank in Topeka and the Kansas Historical Society's 2012 downtown Topeka survey report found no such building; which building is meant cannot be told."),
+ 'L3ded9ba84e':('nosource', '', 'old YMCA building', 'Sioux Falls, South Dakota', "Video name only ('old YMCA', beside a 'new YMCA'). Searches found no source on an old YMCA building in Sioux Falls, so which building is meant and whether it stands cannot be told."),
+ 'L3eeb831fb0':('nosource', '', 'Atlantic City High School, 1923 building at Albany and Atlantic Avenues', 'Atlantic City, New Jersey', 'Wikipedia (Atlantic City High School) and a WPG radio column give the 1923 building at Albany and Atlantic Avenues (opened September 17, 1923) but neither says whether it still stands or what is on the site now; no source read settles it.'),
+ 'L64cfef4360':('nosource', '', 'Chamber of Commerce building', 'Erie, Pennsylvania', "Video name only ('new Chamber of Commerce'). Searches found no Erie building of that name; the nearest, the Commerce Building at 12th and State (Old Time Erie blog), was demolished in the 1980s, but nothing ties it to the video's name."),
+ 'L68ad166027':('added', 'stockgrowers-bank-fort-pierre', 'Fort Pierre old school, Stockgrowers Bank, Congregational church', 'Fort Pierre, SD', ''),
+ 'L79dae225f9':('onmap', 'old-champlain-lock10-northumberland-dam', 'Old Champlain Canal Lock 10 and the Northumberland river crossing', 'Northumberland, NY (HMdb 185836, 43.12293, -73.58746)', ''),
+ 'L99a44e0a7b':('added', 'girls-high-school-atlanta', 'Girls High School', 'Atlanta, Georgia', ''),
+ 'Lb000c24c05':('nosource', '', 'Harpersfield toll gate', 'NY 23, Harpersfield (HMdb 132518, 42.43715, -74.67886)', 'HMdb 132518, the 1960 marker on NY 23: Susquehanna Turnpike toll gate, keeper Alexander Dales 1845-1855. It says nothing of a toll house and no other source was found; only the marker is known.'),
+ 'Lb023da860f':('added', 'leavenworth-landing-historic-district', 'Leavenworth Landing Historic District', '201-221 Delaware St, Leavenworth, KS (39.31827, -94.91097)', ''),
+ 'Le0594e1d35':('nosource', '', 'Anthony spice factory site', 'Halfmoon, NY (HMdb 125354, Anthony Road at Farm to Market Road, 42.88565, -73.76350)', "HMdb 125354, Halfmoon Historical Society marker of 2017 at Anthony Road and Farm to Market Road: Joshua Anthony's baking-powder and spice works, 1859 to 1920. It says nothing of remains and no other source was found."),
+ 'Lffe1152bd6':('added', 'grace-episcopal-church-complex-taylors-island', 'Grace Episcopal Church Complex', 'Taylors Island, MD (38.47103, -76.30863)', ''),
+}
