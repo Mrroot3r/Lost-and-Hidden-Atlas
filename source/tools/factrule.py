@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Facts a source gives about a place, kept in the data whether or not anything shows them yet (used by tools/facts.py
+and tools/check.py; test tools/fact_test.py). No network, no files.
+
+The owner, December 5, 2026: "anything ... that could be recorded that maybe we don't want to add as features that is in
+the data". A session that has a source open, or a picture in front of it, writes down what it says while it is there;
+going back for it later costs a whole second reading of every place.
+
+In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
+
+  material   what the walls are built of, from the list below, several with '; ' (a picture that plainly shows it, or a
+             source's words). 'stone' when the source does not say which stone.
+  style      the style AS A SOURCE NAMES IT ('Greek Revival', 'Second Empire; Italianate'). Never judged from the look.
+  built_as   what it was built as, in a few words ('county jail').
+  now        what it is now ('museum', 'vacant', 'apartments').
+  fire       each fire that touched it, oldest first, several with '; ':  '<when> <what came of it>'  with when as 1871,
+             1871-10 or 1871-10-08 and what came of it one of
+               rebuilt    this building burned and was rebuilt or repaired: it stands again
+               damaged    this building was damaged and repaired
+               replaced   an EARLIER building on the spot burned; this one took its place
+               ruin       it burned and was left: what is there is the ruin
+  laid_by    who laid the cornerstone, in the source's words ('the Grand Lodge of Kansas, A.F. & A.M.').
+  masonic    a source says Masons had a hand in it: 'cornerstone' (laid with Masonic ceremonies), 'lodge' (built for or
+             housing a lodge) or 'both'.
+  lost       for a place that is gone:  '<when> <how>'  with how one of demolished, fire, flood, storm, collapse, moved,
+             other; 'c1960 demolished' when the source says only about when.
+  cost       what it cost to build, as the source gives it, with its money ('$85,000', 'about $1.2 million').
+  floors     how many storeys (a whole number).
+  height     how tall, a number and ft or m ('120 ft').
+  bricks     how many bricks a source says went into it.
+  workers    how many people a source says built it.
+
+The numbers are kept raw. No arithmetic is done on them here, and nothing on the map explains a build time with them."""
+import re
+MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slate','fieldstone','cobblestone','stone','wood','log',
+           'adobe','tabby','earth','concrete','concrete block','cast iron','steel','terracotta','stucco','tile','glass')
+FIRE=('rebuilt','damaged','replaced','ruin')
+LOST=('demolished','fire','flood','storm','collapse','moved','other')
+MASONIC=('cornerstone','lodge','both')
+KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
+      'style':"the style as a source names it, 80 characters at most (several with '; ')",
+      'built_as':'what it was built as, 60 characters at most',
+      'now':'what it is now, 60 characters at most',
+      'fire':"'<1871 | 1871-10 | 1871-10-08> <%s>' (several with '; ')"%'|'.join(FIRE),
+      'laid_by':"who laid the cornerstone, in the source's words, 100 characters at most",
+      'masonic':'|'.join(MASONIC),
+      'lost':"'<1964 | c1960 | 1964-03> <%s>'"%'|'.join(LOST),
+      'cost':"what it cost, as the source gives it, with its money ('$85,000')",
+      'floors':'a whole number, 1 to 150',
+      'height':"a number and ft or m ('120 ft')",
+      'bricks':'a whole number',
+      'workers':'a whole number'}
+_WHEN=r'(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?'
+_NOT=re.compile(r'^(unknown|not known|none|n/?a|\?+|-+|various|unclear)$',re.I)
+def _sp(s): return re.sub(r'\s+',' ',str(s)).strip()
+def _when_ok(y,m,d): return 1000<=int(y)<=2100 and (m is None or 1<=int(m)<=12) and (d is None or 1<=int(d)<=31)
+def _int(v):
+    s=re.sub(r'[,\s]','',str(v))
+    return int(s) if re.fullmatch(r'\d+',s) else None
+
+def clean(key,value):
+    """the value as it is kept: one spelling for one thing. Returns None when it cannot be one for this key."""
+    v=_sp(value)
+    if key=='material':
+        out=[]
+        for p in (x.strip().lower() for x in v.split(';')):
+            if p not in MATERIALS: return None
+            if p not in out: out.append(p)
+        return '; '.join(out) if out else None
+    if key=='style':
+        ps=[_sp(x) for x in v.split(';') if _sp(x)]
+        return '; '.join(ps) if ps and len('; '.join(ps))<=80 and not any(_NOT.match(p) or len(p)<3 for p in ps) else None
+    if key in ('built_as','now'): return v if 3<=len(v)<=60 and not _NOT.match(v) else None
+    if key=='laid_by': return v if 6<=len(v)<=100 and not _NOT.match(v) else None
+    if key=='masonic': return v.lower() if v.lower() in MASONIC else None
+    if key=='fire':
+        ev=[]
+        for p in (x.strip().lower() for x in v.split(';') if x.strip()):
+            m=re.fullmatch(_WHEN+r' ('+'|'.join(FIRE)+')',p)
+            if not m or not _when_ok(m.group(1),m.group(2),m.group(3)): return None
+            ev.append(p)
+        ev=sorted(set(ev),key=lambda p:p.split(' ')[0])
+        return '; '.join(ev) if ev else None
+    if key=='lost':
+        m=re.fullmatch(r'(c?)'+_WHEN+r' ('+'|'.join(LOST)+')',v.lower())
+        return v.lower() if m and _when_ok(m.group(2),m.group(3),m.group(4)) else None
+    if key=='cost':
+        return v if 2<=len(v)<=60 and re.search(r'\d',v) and re.search(r'[$£€]|dollars?|pounds?|cents?|francs?|pesos?',v,re.I) else None
+    if key=='floors':
+        n=_int(v); return str(n) if n is not None and 1<=n<=150 else None
+    if key in ('bricks','workers'):
+        n=_int(v); return str(n) if n is not None and n>=1 else None
+    if key=='height':
+        m=re.fullmatch(r'(\d+(?:\.\d+)?) ?(ft|feet|foot|m|metres?|meters?)',v.lower())
+        return ('%s %s'%(m.group(1),'ft' if m.group(2)[0]=='f' else 'm')) if m else None
+    return None
+
+def problem(key,v):
+    """what is wrong with one fact, (value, how it is known), or None"""
+    if key not in KEYS: return "'%s' is not a fact the Atlas keeps (it keeps: %s)"%(key,', '.join(KEYS))
+    if not isinstance(v,(list,tuple)) or len(v)!=2: return "%s must be (value, 'how it is known')"%key
+    c=clean(key,v[0])
+    if c is None: return "%s='%s' cannot be kept: it takes %s"%(key,str(v[0])[:60],KEYS[key])
+    if str(v[0])!=c: return "%s='%s' must be written '%s' (tools/facts.py writes it so)"%(key,v[0],c)
+    if len(_sp(v[1]))<12: return "%s: say how it is known: the source and what it says, or the picture's address"%key
+    return None
+
+def row_problem(row):
+    """what is wrong with one place's facts in a facts_*.py file, or None"""
+    if not isinstance(row,dict) or not row: return "must be {key: (value, 'how it is known')}"
+    for k,v in row.items():
+        why=problem(k,v)
+        if why: return why
+    return None
+
+def merge(files_rows):
+    """{id: {key: (value, how)}} from [(file, {id: {...}})]: fact by fact, the later file name wins"""
+    out={}
+    for f,d in sorted(files_rows,key=lambda x:x[0]):
+        for i,row in d.items():
+            if isinstance(row,dict): out.setdefault(i,{}).update(row)
+    return out
+
+def flame(value):
+    """the years this building burned and stands again (rebuilt or damaged): what a place page may show a flame for.
+    An earlier building's fire, and a ruin, are not that."""
+    return [int(p.split(' ')[0][:4]) for p in str(value or '').split('; ') if p.split(' ')[-1] in ('rebuilt','damaged')]
+
+def lost_parts(value):
+    """(year, True when only about, how) of a lost value, or None"""
+    m=re.fullmatch(r'(c?)'+_WHEN+r' (\w+)',str(value or ''))
+    return (int(m.group(2)),bool(m.group(1)),m.group(5)) if m else None
+
+def file_problems(name,facts,ids):
+    """the lines tools/check.py prints for one facts_*.py file: a place that does not exist, a row or a value that cannot be kept"""
+    if not isinstance(facts,dict): return ['%s: FACTS must be {id: {key: (value, how it is known)}}'%name]
+    out=[]
+    for i,row in facts.items():
+        if i not in ids: out.append('%s: %s is not a place id'%(name,i))
+        elif row_problem(row): out.append('%s: %s: %s'%(name,i,row_problem(row)))
+    return out

@@ -5,7 +5,7 @@
 That is for a branch that carries sources alone; GitHub builds the site and runs the full check (tools/ci_build.sh).
 Exit code 1 on any error. Warnings are for a person to read."""
 import sys,os,re,json,glob,importlib,math
-import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule
+import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule, factrule
 SRC_ONLY='--sources' in sys.argv; _args=[a for a in sys.argv[1:] if not a.startswith('--')]
 REPO=os.path.abspath(_args[0] if _args else os.path.join(os.path.dirname(__file__),'..','..'))
 T=os.path.join(REPO,'source','tools'); sys.path.insert(0,T); sys.dont_write_bytecode=True
@@ -248,6 +248,12 @@ for f in sorted(glob.glob(os.path.join(T,'lead_*.py'))):
     for i,v in LD.items():
         if leadrule.row_problem(v): err.append(f"{nm}: {i}: {leadrule.row_problem(v)}")
         elif v[0] in leadrule.NEEDS_PLACE and v[1] not in ids: err.append(f"{nm}: {i}: {v[1]} is not a place id")
+# ---- facts a source gives, kept whether or not anything shows them (tools/facts_*.py, written by tools/facts.py) ----
+for f in sorted(glob.glob(os.path.join(T,'facts_*.py'))):
+    nm=os.path.basename(f)[:-3]
+    try: FA=importlib.import_module(nm).FACTS
+    except Exception as ex: err.append(f'{nm}: cannot be read ({str(ex)[:60]})'); continue
+    err+=factrule.file_problems(nm,FA,ids)
 # ---- who designed or built a place, found out later (tools/archs_*.py, written by tools/archs.py) ----
 for f in sorted(glob.glob(os.path.join(T,'archs_*.py'))):
     nm=os.path.basename(f)[:-3]

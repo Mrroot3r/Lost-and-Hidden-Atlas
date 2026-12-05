@@ -58,7 +58,11 @@ if __name__ == '__main__':
         if not W: print('Nothing waits.')
         sys.exit(0)
     if a[:1] in (['done'], ['later']):
-        later = a[0] == 'later'
+        later = a[0] == 'later'; lost = None
+        if '--lost' in a:      # for gone: when the place was lost and how, when a source says ('1964 demolished')
+            i = a.index('--lost'); lost = a[i + 1] if len(a) > i + 1 else ''; del a[i:i + 2]
+            if later or len(a) < 3 or a[2] != 'gone': sys.exit('--lost goes with gone only: it says when the place was lost and how.')
+            if R.lost_head(lost) is None: sys.exit('Not recorded: --lost "%s" cannot be read. Write the year and how, as the source has it: "1964 demolished", "c1930 fire", "1938-03 flood"; how is one of demolished, fire, flood, storm, collapse, moved, other.' % lost)
         if (later and len(a) != 3) or (not later and len(a) not in (4, 5)): sys.exit(__doc__)
         k = a[1]; G = {l['key']: l for l in R.gather(repo())}
         if k not in G: sys.exit('%s is not the key of a lead (python3 tools/leadq.py next prints them)' % k)
@@ -72,7 +76,7 @@ if __name__ == '__main__':
                 if row[1] not in {s['id'] for s in sites()}: sys.exit('%s is not a place id (run tools/build_sites.py first if the place is new)' % row[1])
             else:
                 if len(a) != 4: sys.exit(__doc__)
-                row = (o, '', l['name'], l['where'], a[3].strip())
+                row = (o, '', l['name'], l['where'], (R.lost_head(lost) if lost else '') + a[3].strip())
                 if L.failed(a[3]): sys.exit('Not recorded: this says a page would not open. A lead is closed only when what there is was READ; a page that failed is no reason to drop the lead for good. Try another source or a web search. If nothing can be read today:\n   python3 tools/leadq.py later %s "<which page would not open, and what it answered>"' % k)
         p = R.row_problem(row)
         if p: sys.exit('Not recorded: ' + p)

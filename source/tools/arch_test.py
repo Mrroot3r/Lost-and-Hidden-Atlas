@@ -39,7 +39,7 @@ ok('handed out: a place nobody looked at and one whose page failed once; not one
 ok('"maybe" inside a name is not a guess: Bernard Maybeck can be recorded',A.row_problem(('Bernard Maybeck','',"Wikipedia's article says Bernard Maybeck designed the house in 1907")) is None and bool(A.row_problem(('Louis Curtiss','','maybe Curtiss, from the look of it'))),A.row_problem(('Bernard Maybeck','',"Wikipedia's article says Bernard Maybeck designed the house in 1907")))
 # ---- the tool, in a scratch copy
 d=tempfile.mkdtemp(); T=os.path.join(d,'tools'); os.makedirs(T); os.makedirs(os.path.join(d,'build'))
-for f in('archs.py','archrule.py','lookrule.py'): shutil.copy(os.path.join(W,'tools',f),T)
+for f in('archs.py','archrule.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(W,'tools',f),T)
 json.dump([dict(id='a-bank',name='A Bank',town='X',st='standing',cat='civic'),dict(id='b-house',name='B House',town='X',st='standing',cat='landmark'),dict(id='c-hall',name='C Hall',town='X',st='standing',cat='civic',ar=['Louis Curtiss']),
            dict(id='d-mill',name='D Mill',town='X',st='ruins',cat='industry',story='Built by the millwright Amos Reed in 1850.',links=[['A page','https://example.org/d']]),dict(id='e-depot',name='E Depot',town='X',st='standing',cat='rail',links=[['A page','https://example.org/e']])],open(os.path.join(d,'build','sites.json'),'w'))
 def run(*a): return subprocess.run([sys.executable,os.path.join(T,'archs.py')]+list(a),capture_output=True,text=True,cwd=d)
@@ -76,5 +76,12 @@ open(os.path.join(T,'.archs_key'),'w').write('aaab')
 r=run('set','d-mill','Amos Reed','The mill history page says the millwright Amos Reed built it'); r2=run('list','Amos Reed')
 ok('a name found on a later try wins over the failed looks, whichever file it is in',r.returncode==0 and os.path.exists(os.path.join(T,'archs_aaab.py')) and 'd-mill' in r2.stdout,(r.stdout+r.stderr)[-200:]+r2.stdout[-200:])
 r=run('later','a-bank','the page would not open this time'); ok('later leaves alone a place that names somebody',r.returncode!=0)
+# a fact the same source gives rides along with the answer (December 5, 2026)
+open(os.path.join(d,'.factskey'),'w').write('test'); import lookrule as _LF
+r=run('none','c-hall','The Register record names no architect; it gives the style and the use','--fact','style','Greek Revival','--fact','built_as','town hall')
+_ff=os.path.join(T,'facts_test.py'); _fr=_LF.read(_ff,'FACTS')[0][1] if os.path.exists(_ff) else {}
+ok('none takes the style and the use along, with the same source',r.returncode==0 and _fr.get('c-hall',{}).get('style')==('Greek Revival','The Register record names no architect; it gives the style and the use') and _fr['c-hall']['built_as'][0]=='town hall',(r.stdout+r.stderr)[-300:])
+r=run('none','b-house','The county page names no architect at all, only the owner','--fact','style','unknown')
+ok('a fact that cannot be kept stops the command: the look is not recorded either',r.returncode!=0 and 'Nothing was recorded' in (r.stdout+r.stderr),(r.stdout+r.stderr)[-300:])
 shutil.rmtree(d)
 print(f'{len(fails)} FAILED' if fails else f'arch test: {n[0]} checks passed'); sys.exit(1 if fails else 0)

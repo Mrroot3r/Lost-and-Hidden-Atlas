@@ -100,7 +100,7 @@ import tempfile,shutil,subprocess,json
 T=tempfile.mkdtemp(prefix='bricktest_')
 try:
     os.makedirs(T+'/tools'); os.makedirs(T+'/build')
-    for f in ('brick.py','brickrule.py','lookrule.py','states.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),T+'/tools/'+f)
+    for f in ('brick.py','brickrule.py','lookrule.py','states.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),T+'/tools/'+f)
     import states as _S
     reg=_S.STATES[0]['regions'][0][0]
     mk=lambda i,**k: dict(dict(id=i,name='Place '+i,town='Town',st='standing',reg=reg,links=[['w','https://en.wikipedia.org/wiki/'+i]]),**k)
@@ -126,8 +126,14 @@ try:
     ok('the tool records "maybe" with no red brick',o.returncode==0 and rows().get('bb',('',))[0]=='no' and rows()['bb'][2]=='maybe' and 'may be brick' in o.stdout,o.stdout+o.stderr)
     o=run('set','ee','some','walls painted, chimney bare red brick; https://example.org/e.jpg','--colour','maybe')
     ok('and refuses it beside red brick that shows',o.returncode!=0 and 'ee' not in rows(),o.stdout+o.stderr)
+    open(T+'/.factskey','w').write('test')
+    o=run('set','ee','no','rough grey granite blocks, no brick; https://example.org/g.jpg','--colour','none','--fact','material','Granite')
+    ff=T+'/tools/facts_test.py'
+    ok('the walls\' material goes along with the brick answer in one command',o.returncode==0 and os.path.exists(ff) and _L.read(ff,'FACTS')[0][1].get('ee',{}).get('material')==('granite','rough grey granite blocks, no brick; https://example.org/g.jpg') and rows()['ee'][0]=='no',o.stdout+o.stderr)
+    o=run('set','dd','no','pale blocks; https://example.org/d.jpg','--colour','none','--fact','material','masonry')
+    ok('a material that is not on the list stops the whole command: no brick answer either',o.returncode!=0 and 'dd' not in rows(),o.stdout+o.stderr)
     o=run('set','aa','no','a colour photograph on the owner\'s page shows grey stone; https://example.org/a.jpg','--colour','none')
-    ok('a later answer for a parked place is taken, and replaces the look',o.returncode==0 and rows()['aa'][0]=='no' and len(rows())==2,o.stdout+o.stderr)
+    ok('a later answer for a parked place is taken, and replaces the look',o.returncode==0 and rows()['aa'][0]=='no' and len(rows())==3,o.stdout+o.stderr)
 finally: shutil.rmtree(T,ignore_errors=True)
 
 # ---- on this workspace as built: a look parks a place and never undoes an answer ----

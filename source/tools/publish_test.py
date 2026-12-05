@@ -121,10 +121,12 @@ def run(clone, T):
     # --- only data files change on main: publish catches up by itself and goes on, carrying the session's file and nothing else
     add(os.path.join(up, 'source', 'tools', rec), '# changed on main again\n')
     add(os.path.join(up, 'source', 'tools', rec2), '# changed on main\n')
+    add(os.path.join(up, 'source', 'tools', 'facts_zzzt.py'), "FACTS={\n}\n")      # a kind of record file added on December 5, 2026: another session's facts
     git(up, 'add -A'); git(up, 'commit -q -m "two record files change"')
     Z = git(up, 'rev-parse HEAD')
     c, o = sh('bash "%s/tools/publish.sh" "%s" t2' % (ws, r), env=E)
-    check('publish catches up two data files by itself', 'Caught up by itself: 2 data file(s)' in o and 'STOP' not in o, o)
+    check('publish catches up the data files by itself, another session\'s facts file among them', 'Caught up by itself: 3 data file(s)' in o and 'STOP' not in o, o)
+    check('the facts file is in the workspace', os.path.exists(os.path.join(ws, 'tools', 'facts_zzzt.py')))
     check('the caught up files are main\'s', rd(wrec) == rd(os.path.join(up, 'source', 'tools', rec)) and rd(wrec2) == rd(os.path.join(up, 'source', 'tools', rec2)))
     check('the setup mark moves to where main is', rd(os.path.join(ws, '.setup_commit')).decode().strip() == Z)
     staged = git(r, 'diff --cached --name-only origin/main').split()

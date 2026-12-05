@@ -125,6 +125,22 @@ def row_problem(v):
     return None if len(why.strip()) >= 12 else 'say what you read and why (a dozen characters at least)'
 
 
+def lost_head(value):
+    """the words that head a gone lead's reason when the source says when the place was lost and how ('1964 demolished',
+    'c1930 fire': tools/factrule.py, the fact "lost"), or None when the value cannot be read"""
+    import factrule
+    c = factrule.clean('lost', value)
+    return 'Lost %s. ' % c if c else None
+
+
+def lost(v):
+    """(year, True when only about, how) for a lead closed as gone whose reason begins "Lost 1964 demolished. ", else None"""
+    import factrule
+    if not v or v[0] != 'gone': return None
+    m = re.match(r'Lost (c?\d{4}(?:-\d{2}){0,2} \w+)\. ', str(v[4]))
+    return factrule.lost_parts(m.group(1)) if m and factrule.clean('lost', m.group(1)) else None
+
+
 def cls(v):
     """2 a lead that is closed, 0 one whose page would not open"""
     return 0 if v and v[0] == 'later' else 2
