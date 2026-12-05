@@ -19,6 +19,9 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
                damaged    this building was damaged and repaired
                replaced   an EARLIER building on the spot burned; this one took its place
                ruin       it burned and was left: what is there is the ruin
+             This one is shown: a flame and a few words under the place's name (the owner: "a flame icon if the building
+             has been burned and rebuilt"). Every kind gets the flame, in its own words; the map carries years and
+             letters only (fires()).
   laid_by    who laid the cornerstone, in the source's words ('the Grand Lodge of Kansas, A.F. & A.M.').
   masonic    a source says Masons had a hand in it: 'cornerstone' (laid with Masonic ceremonies), 'lodge' (built for or
              housing a lodge) or 'both'.
@@ -121,10 +124,11 @@ def merge(files_rows):
             if isinstance(row,dict): out.setdefault(i,{}).update(row)
     return out
 
-def flame(value):
-    """the years this building burned and stands again (rebuilt or damaged): what a place page may show a flame for.
-    An earlier building's fire, and a ruin, are not that."""
-    return [int(p.split(' ')[0][:4]) for p in str(value or '').split('; ') if p.split(' ')[-1] in ('rebuilt','damaged')]
+_FL={'rebuilt':'r','damaged':'d','replaced':'p','ruin':'u'}
+def fires(value):
+    """what the map carries for a fire fact: [[year, letter]] with r rebuilt, d damaged, p an earlier building burned and this
+    one replaced it, u a ruin. The place page puts a flame and a few words in the line under the name (fireWords in app.js)."""
+    return [[int(p.split(' ')[0][:4]),_FL[p.split(' ')[-1]]] for p in str(value or '').split('; ') if p.split(' ')[-1] in _FL]
 
 def lost_parts(value):
     """(year, True when only about, how) of a lost value, or None"""
