@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'abbotts-mill-milford':('', '', '', '', "Looked: Read Wikipedia's Abbott's Mill page: no dated start or finish for this building.", ''),
+ 'absecon-lighthouse':('', '', '1857-01-15', 'opened', "Wikipedia, Absecon Lighthouse: 'Construction on Absecon Lighthouse began in 1854, with the light first lit on January 15, 1857'.", '', '1854'),
+ 'andover-carnegie-library-ny':('', '', '', '', 'Later: alleganyhistory.org article reset the connection; Wikipedia list not read for a date.', ''),
+ 'blood-house-lawrence-ks':('', '', '', '', "Looked: Read the 1972 National Register form: says only 'built about 1870'; no start or finish date.", ''),
+ 'cambridge-carnegie-library-guernsey':('', '', '1904-11', 'opened', 'Guernsey County District Public Library history page (archived copy of 2026-07-18; live page reset): the present downtown building opened in November 1904. The page gives no start date.', ''),
+ 'cape-spencer-light':('', '', '', '', "Looked: Read Wikipedia's Cape Spencer Light page: no cornerstone, start or opening date in the text beyond the category 'completed in 1925'.", ''),
+ 'capitol-theatre-port-hope':('', '', '1930-08-15', 'opened', 'Wikipedia, Capitol Theatre (Port Hope): it opened on Friday, August 15, 1930, screening Queen High. No start date given.', ''),
+ 'clyde-public-library-carnegie':('', '', '1906-10-30', 'opened', "Clyde Public Library's history page (archived copy of 2026-07-21; live page reset) says the library first opened its doors on October 30, 1906.", ''),
+ 'cross-keys-house-sc':('', '', '', '', "Looked: Read Wikipedia's Cross Keys House page: no cornerstone or completion date.", ''),
+ 'fenwicks-grove-mannington-nj':('', '', '1924-07-04', 'dedicated', "HMdb, Fenwicks Grove marker: 'This memorial dedicated -- July 4, 1924' (restored and rededicated July 4, 1986).", ''),
+ 'garfield-school-brunswick':('', '', '1881', 'completed', 'Wikipedia, Garfield School (Brunswick, New York): construction began during the summer of 1881 and finished in time for the beginning of the school year; built and opened in 1881.', '', '1881'),
+ 'holy-cross-church-skatin':('', '', '', '', 'Looked: Read Canadian Register page: no cornerstone or opening date.', ''),
+ 'kent-county-courthouse-east-greenwich':('', '', '', '', "Looked: Read Wikipedia's Kent County Courthouse page: gives no start or finish date for the 1804-05 building, only a 1909 restoration.", ''),
+ 'lisbon-opera-house':('', '', '', '', 'Looked: Read Wikipedia and the Lisbon Opera House Foundation about page: no cornerstone or opening date given.', ''),
+ 'longwood-estate-ridge':('', '', '', '', 'Looked: Read Pomeroy Foundation marker page: no start or finish date.', ''),
+ 'manitou-opera-house':('', '', '', '', 'Looked: Read Manitoba Historical Society page: no start or opening date.', ''),
+ 'mirror-lake-library-st-petersburg':('', '1914-12-19', '1915-09-11', 'completed', 'National Register nomination (npgallery): contractor Walter C. Henry started work in October 1914; the cornerstone was laid December 19, 1914 with full Masonic honors; the building was completed September 11, 1915.', '', '1914-10'),
+ 'nypl-st-george-library-center':('', '', '', '', "Looked: Read HDC's St. George branch page (NYPL page empty): no cornerstone or opening date.", ''),
+ 'old-bathurst-post-office':('', '', '', '', 'Looked: Read Canadian Register page: no start or finish date.', ''),
+ 'ridley-park-carnegie-library':('', '', '1912-07-04', 'dedicated', "Ridley Park Public Library's own history page says the borough held the dedication ceremony for the new building on July 4, 1912 and the library opened the next day.", ''),
+ 'rose-hill-locust-hill':('', '', '', '', "Looked: Read Wikipedia's Rose Hill page: no start or finish date.", ''),
+ 'saxman-totem-park':('', '', '', '', "Looked: Read Wikipedia's Saxman Totem Park page: no dated start or finish matched.", ''),
+ 'temple-emanuel-pueblo':('', '', '', '', "Looked: Read Wikipedia's Temple Emanuel page: says only that the building was finished in 1900, a bare year with no start.", ''),
+ 'union-printers-home-colorado-springs':('', '', '', '', "Looked: Read SAH Archipedia and the owners' page: neither gives a cornerstone, groundbreaking or opening date.", ''),
+}
