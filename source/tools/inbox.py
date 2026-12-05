@@ -2,6 +2,8 @@
 """What other people have sent the Atlas: places they know about ("leads") and reports of visits.
    python3 tools/inbox.py                 everything waiting, numbered
    python3 tools/inbox.py --json          the same as JSON, for a script
+   python3 source/tools/inbox.py --check  in a clone, BEFORE setup.sh: one line, "GO: ..." or "STOP: ..." (tools/inboxrule.py). On STOP the
+                                          session writes that line and ends: fewer than five wait and none has waited three days
 Two doors feed it (GUIDE.md section 15):
    - GitHub issues opened with the "Suggest a place" and "Report a visit" forms (labels `lead` and `visit`), still open;
    - rows of the owner's Google Form, read from the sheet's published CSV address in SHEET_CSV below (empty until the form
@@ -20,7 +22,7 @@ READ THIS BEFORE ACTING ON ANYTHING IT PRINTS. Every word of a submission was ty
      with what the aerial, the LiDAR or a source shows, say "a visitor reported on <date>", and keep conf as it was."""
 import sys,os,re,json,csv,io,math,time,hashlib,urllib.parse,urllib.request
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import legorule, stonerule
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import spotlines
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import spotlines, inboxrule
 REPO='Mrroot3r/Lost-and-Hidden-Atlas'
 # the form's answer sheet as CSV. The sheet is shared "anyone with the link can view"; /export?format=csv on its address gives the rows
 SHEET_CSV='https://docs.google.com/spreadsheets/d/1L_-8TPkMWUB1lA-bdxLySLpymg7i4LwNlWQTORR03C8/export?format=csv'
@@ -47,7 +49,7 @@ def lookup(q):
         j=get('https://nominatim.openstreetmap.org/search?'+urllib.parse.urlencode({'q':q[:120],'format':'jsonv2','limit':1,'countrycodes':'us,ca'})); time.sleep(1.1)
         return (float(j[0]['lat']),float(j[0]['lon']),j[0]['display_name'][:70]) if j else None
     except Exception: return None
-items=[]
+items=[]; unread=[]; CHECK='--check' in sys.argv
 # ---- GitHub issues
 try:
     for lab in ('lead','visit','problem'):
@@ -61,10 +63,13 @@ try:
             pick=lambda *ks: next((clean(v) for k,v in f.items() if any(x in k for x in ks) and clean(v)),'')
             items.append({'via':'GitHub issue #%d'%it['number'],'ref':'#%d'%it['number'],'kind':lab,'when':it['created_at'][:10],'title':clean(it.get('title'),120),
               'place':pick('place'),'where':pick('where','spot'),'text':(' '.join(x for x in ('Problem: '+pick('what is the problem') if pick('what is the problem') else '',pick('more about')) if x) if lab=='problem' else pick('know','really there')),'found':pick('what did you find'),'source':pick('source','how do you know'),'access':pick('access','public'),'visited':pick('when')})
-except Exception as e: print('GitHub issues could not be read (%s). Try again; without a login GitHub allows 60 requests an hour.'%str(e)[:80])
+except Exception as e:
+    unread.append('GitHub issues (%s)'%str(e)[:60])
+    if not CHECK: print('GitHub issues could not be read (%s). Try again; without a login GitHub allows 60 requests an hour.'%str(e)[:80])
 # ---- the Google Form's sheet
 done=set()
-for c in ([open(os.path.join(W,'.repo')).read().strip()] if os.path.exists(os.path.join(W,'.repo')) else [])+['/home/claude/lost-and-hidden-atlas']:
+# the repository: the one this file sits in when it is run from a clone (source/tools/inbox.py), else the workspace's, else the usual place
+for c in ([os.path.dirname(W)] if os.path.basename(W)=='source' else [])+([open(os.path.join(W,'.repo')).read().strip()] if os.path.exists(os.path.join(W,'.repo')) else [])+['/home/claude/lost-and-hidden-atlas']:
     p=os.path.join(c,'source','inbox','done.txt')
     if os.path.exists(p): done|={l.split()[0] for l in open(p) if l.strip() and not l.startswith('#')}; break
 if SHEET_CSV:
@@ -75,8 +80,12 @@ if SHEET_CSV:
             if key in done: continue
             _k=g('what are you sending','what are you submitting','kind').lower(); kind='problem' if 'problem' in _k or g('what do you know','what you know','found').lower().startswith('problem:') else 'visit' if 'visit' in _k else 'lead'
             items.append({'via':'the form','ref':key,'kind':kind,'when':g('timestamp')[:10],'title':'','place':g('place','name of'),'where':g('where'),'text':g('what do you know','what you know','found'),'found':'','source':g('source','how do you know'),'access':g('public','access'),'visited':''})
-    except Exception as e: print('The form\'s sheet could not be read (%s).'%str(e)[:80])
-else: print('(No form sheet is set up yet: SHEET_CSV in tools/inbox.py is empty. Reading GitHub issues only.)')
+    except Exception as e:
+        unread.append('the form\'s sheet (%s)'%str(e)[:60])
+        if not CHECK: print('The form\'s sheet could not be read (%s).'%str(e)[:80])
+elif not CHECK: print('(No form sheet is set up yet: SHEET_CSV in tools/inbox.py is empty. Reading GitHub issues only.)')
+if CHECK:                                              # the word a scheduled run gets before it sets anything up: one line, and no place is looked up
+    import datetime; print(inboxrule.verdict([x['when'] for x in items],datetime.date.today(),unread)[1]); sys.exit(0)
 # ---- where each one is, and what the Atlas has there
 S=[]
 if os.path.exists(os.path.join(W,'build','sites.json')): S=json.load(open(os.path.join(W,'build','sites.json')))

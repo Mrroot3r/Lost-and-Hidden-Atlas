@@ -21,7 +21,7 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   ok('it begins each run by saying what is running: the app or the web page, the screen, how many places',d.some(x=>/^start /.test(x)&&/web/.test(x)&&/390/.test(x)&&/\d{4,} places/.test(x)),d.slice(0,3).join(' | '));
   // why the pictures made the pins they made
   await p.evaluate(()=>window.__atlasTrack.pins('logA')); d=await D();
-  ok('pins: a picture that joins a pin says why, with the distance and the limit',d.some(x=>/^pins /.test(x)&&/a2\.jpg/.test(x)&&/joins/.test(x)&&/10 m/.test(x)&&/12 m/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
+  ok('pins: a picture that joins a pin says why, with the distance and the limit',d.some(x=>/^pins /.test(x)&&/a2\.jpg/.test(x)&&/joins/.test(x)&&/10 m/.test(x)&&/25 m/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
   ok('pins: a picture that starts a new pin says how far it was from the one before',d.some(x=>/^pins /.test(x)&&/b1\.jpg/.test(x)&&/new pin/.test(x)&&/100 m/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
   ok('pins: and the walk\'s sum: how many pictures made how many pins',d.some(x=>/^pins /.test(x)&&/Made-up walk/.test(x)&&/3 pictures/.test(x)&&/2 pins/.test(x)),d.filter(x=>/^pins /.test(x)).join(' | '));
   // a pin the reader moved: how far, and it comes with the report
