@@ -10,4 +10,4 @@ Pin reports looked at with pincheck: Old Albany Academy (pin is on the building)
 |---|---|---|
 | Reader's tip: a masonry church, Albany | 42.66142, -73.78428 (sent twice, November 29 and December 1, 2026) | The shell and the web fetch tool could not reach a geocoder in this unattended run, so the building was not identified. Name it, then find a source for its history. |
 
-Rows 28 onward of the inbox (field-log leads around Washington Park, Albany, and Troy) were not reached this run.
+The remaining 16 submissions (Troy and Washington Park leads and reports) were left for the next run.
