@@ -2030,11 +2030,11 @@ function thumbBtn(l,m){ const b=el('button',{class:'ph'+(m.k==='v'?' vid':''),ty
   b.addEventListener('click',e=>{ e.stopPropagation(); goMedia(l,m); }); return b; }
 /* ---- pictures make pins (the owner, November 28, 2026) ----
    The loose photos of a finished log (the ones no note claimed) are grouped in the order they were taken: one group while they stay
-   within PHOTO_NEAR metres of the group's first picture (12; it was 25 until December 5, 2026: the owner, "within 12 metres to start with"), or within one stay, and a new group after a "Next place" mark (l.cuts). Each group gets
+   within PHOTO_NEAR metres of the group's first picture (25; it was 12 from December 1 to 5, 2026, and the owner went back: "it's easy to move them now"; on a real walk three pairs 18 to 23 m apart had belonged together), or within one stay, and a new group after a "Next place" mark (l.cuts). Each group gets
    a place of the reader's own: where the first picture was taken (the camera's spot, so prec 'area' and mv, "move me", until it is
    moved or confirmed), Standing until said otherwise, auto until it has been named. A photo remembers its pin in m.pp, so looking
    again for photos never regroups what the reader has split or joined. Videos make no pins. */
-const PHOTO_NEAR=12;
+const PHOTO_NEAR=25;
 const pinPhotos=(l,id)=>(l.media||[]).filter(m=>m.k==='i'&&m.pp===id).sort((a,b)=>a.t-b.t);
 const pinsOf=l=>U.custom.filter(x=>x.from&&x.from.ph&&x.from.log===l.id);
 function photoPinNew(l,m0){ const at=mPos(l,m0)||[0,0], tm=new Date(m0.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit'});
@@ -2086,12 +2086,16 @@ function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}
     QWHAT.forEach(w=>q.append(el('button',{class:'btn sm',type:'button','data-st':w[0],onclick:()=>{ if(nm.value.trim()) s.name=nm.value.trim(); if(w[0]==='curio'){ s.cat='curio'; s.st='standing'; } else s.st=w[0]; s.auto=0; again(); banner('Saved: '+s.name+'.',false,3000); }},w[1])));
     box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and one tap are enough.'}),nm,q,
       el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'))); }
-  const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
+  const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); handLog('split',l,ph.slice(i),ph[0],m,s.id,o.id); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
   box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
   const t0=ph.length?ph[0].t:0, before=pinsOf(l).filter(x=>x.id!==s.id).map(x=>({x:x,t:(pinPhotos(l,x.id)[0]||{}).t||0})).filter(o=>o.t&&o.t<t0).sort((a,b)=>b.t-a.t)[0];
-  box.append(el('div',{class:'row',style:'margin-top:6px'},before?el('button',{class:'btn sm',id:'ph-join',type:'button',title:'These pictures go onto the pin made just before this one, and this pin is taken away',onclick:()=>{ ph.forEach(x=>{ x.pp=before.x.id; }); U.custom=U.custom.filter(x=>x.id!==s.id); delete U.moved[s.id]; again(before.x); banner('Joined with '+before.x.name+'.',false,4000); }},'Join with the pin before'):null,
+  box.append(el('div',{class:'row',style:'margin-top:6px'},before?el('button',{class:'btn sm',id:'ph-join',type:'button',title:'These pictures go onto the pin made just before this one, and this pin is taken away',onclick:()=>{ handLog('joined',l,ph,pinPhotos(l,before.x.id)[0],ph[0],s.id,before.x.id); ph.forEach(x=>{ x.pp=before.x.id; }); U.custom=U.custom.filter(x=>x.id!==s.id); delete U.moved[s.id]; again(before.x); banner('Joined with '+before.x.name+'.',false,4000); }},'Join with the pin before'):null,
     map?el('button',{class:'btn sm',type:'button',onclick:()=>{ showLog(l,true); }},'Show the walk on the map'):null));
   return box; }
+/* A split or a join the reader makes by hand is the best record of what the grouping rule got wrong (the owner, December 5, 2026:
+   pictures "jumping to the next one"): the diary says which pictures, from which pin to which, and the metres the rule had seen. */
+function handLog(what,l,moved,a,b,from,to){ const pa=a&&mPos(l,a), pb=b&&mPos(l,b), far=pa&&pb?Math.round(hav(pa[0],pa[1],pb[0],pb[1])*1609.34):null;
+  dlog('hand',what+': '+moved.map(x=>x.n).slice(0,6).join(', ')+(moved.length>6?' and '+(moved.length-6)+' more':'')+' from pin '+from+' to pin '+to+(far==null?'':'; '+far+' m between '+(what==='split'?'the pin\u2019s first picture and the first one split off':'the first pictures of the two pins'))+', limit '+PHOTO_NEAR+' m'); }
 function mediaStrip(l,list){ const d=el('div',{class:'phs'}); list.forEach(m=>d.append(thumbBtn(l,m))); return d; }
 /* ---- the viewer: one photo or video of a walk, and arrows through the rest ----
    A card that takes the list's place beside or under the map, not a bubble hung on each picture's spot (the owner, December 5,
@@ -2131,7 +2135,7 @@ function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,
      2026: "I didn't get the menu I was expecting"). One with no pin, and not a note's: the offer to make it one. */
   if(m.k==='i'){ const s=m.pp&&byId(m.pp);
     if(s) row.append(el('button',{class:'btn sm',id:'mv-pin',type:'button',onclick:()=>{ closeMedia(); select(s,null); }},s.auto?'Its pin':'Its pin: '+String(s.name).slice(0,28)));
-    else if(l!==rec&&!l.imp&&mPos(l,m)&&!l.notes.some(n=>n.t===m.nt)) row.append(el('button',{class:'btn sm',id:'mv-mkpin',type:'button',onclick:()=>{ const o=photoPinNew(l,m); m.pp=o.id; saveNow(); refresh(); closeMedia(); if(shownLog===l.id) showLog(l,false); const y=byId(o.id); if(y) select(y,null); }},'Make a pin here')); }
+    else if(l!==rec&&!l.imp&&mPos(l,m)&&!l.notes.some(n=>n.t===m.nt)) row.append(el('button',{class:'btn sm',id:'mv-mkpin',type:'button',onclick:()=>{ const o=photoPinNew(l,m); dlog('hand','pin made by hand for '+m.n+', which had none'); m.pp=o.id; saveNow(); refresh(); closeMedia(); if(shownLog===l.id) showLog(l,false); const y=byId(o.id); if(y) select(y,null); }},'Make a pin here')); }
   if(row.childNodes.length) box.append(row);
   if(m.k==='i'&&l.notes.length){ const sl=el('select',{'aria-label':'Attach this photo to a note'},el('option',{value:''},'Not attached to a note')); l.notes.forEach((x,i)=>sl.append(el('option',{value:String(x.t)},(i+1)+'. '+x.x)));
     sl.value=l.notes.some(x=>x.t===m.nt)?String(m.nt):''; sl.addEventListener('change',()=>{ if(sl.value) m.nt=+sl.value; else delete m.nt; m.fx=1; saveNow(); closeMedia(); if(shownLog===l.id) showLog(l,false); if(view==='log') renderLog(); });

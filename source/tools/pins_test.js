@@ -39,9 +39,11 @@ const { chromium } = require('playwright');
   //      of one house, a loop walked between them, "and they did not join")
   await p.evaluate(()=>window.__atlasTrack.pins('logD')); const GD=Object.values(await photosOf('logD')).map(x=>x.join('+')).sort().join(' ');
   ok('a picture taken standing still and the next one taken 9 m away after moving on share one pin',GD==='d1+d2',GD);
-  // ---- 12 metres (the owner, December 1, 2026: "within 12 metres to start with, down from 25")
+  // ---- 25 metres again (the owner, December 5, 2026: "I think we should go back to 25 meters before joining, because it's easy to move them now").
+  //      It was 12 from December 1 to 5; on his Troy walk three pairs 18 to 23 m apart had shared a pin under 25 and he had left them together.
   await p.evaluate(()=>window.__atlasTrack.pins('logE')); const GE=Object.values(await photosOf('logE')).map(x=>x.join('+')).sort().join(' ');
-  ok('two pictures 16 m apart along the street get a pin each: pictures group within 12 m, not 25',GE==='e1 e2',GE);
+  ok('two pictures 16 m apart along the street share a pin: pictures group within 25 m',GE==='e1+e2',GE);
+  ok('and the diary gives the limit it used',(await p.evaluate(()=>window.__atlasDbg.log().filter(x=>x[1]==='pins').map(x=>x[2]))).some(x=>/e2\.jpg joins/.test(x)&&/16 m/.test(x)&&/within 25 m/.test(x)));
   // ---- a picture that sits on a pin has no dot of its own (the pin is the thing to tap); one with no pin keeps its dot,
   //      and the viewer offers to make it a pin (the owner's walk, December 1, 2026: the dot opened the viewer and the pin's card was hard to find)
   { const dots=()=>p.evaluate(()=>document.querySelectorAll('.phpin').length), view=()=>p.evaluate(()=>{ const v=document.querySelector('#mview'); return v?{pin:!!v.querySelector('#mv-pin'),mk:!!v.querySelector('#mv-mkpin')}:null; });
@@ -72,9 +74,12 @@ const { chromium } = require('playwright');
   // ---- split and join
   await p.click('#phpin .phsplit'); await p.waitForTimeout(600); P=await mine(); let GA=await photosOf('logA');
   ok('"Split here" between the two pictures gives the second its own pin, where it was taken',P.filter(x=>x.log==='logA').length===4&&GA[aid].join()==='a1'&&Object.values(GA).some(x=>x.join()==='a2')&&(()=>{ const id=Object.keys(GA).find(k=>GA[k].join()==='a2'), q=P.find(x=>x.id===id); return m([q.lat,q.lon],ll(110,0))<=3; })(),JSON.stringify(Object.values(GA)));
+  const hand=()=>p.evaluate(()=>window.__atlasDbg.log().filter(x=>x[1]==='hand').map(x=>x[2]));
+  ok('the diary says a split was made by hand: which picture, and how far it was from the pin\'s first one',(await hand()).some(x=>/^split/.test(x)&&/a2\.jpg/.test(x)&&/10 m/.test(x)),(await hand()).join(' | '));
   const a2=Object.keys(GA).find(k=>GA[k].join()==='a2'); await p.evaluate(id=>{ location.hash='#'+id; },a2); await p.waitForTimeout(800);
   ok('the new pin offers to join the pin before it',(await box()).join);
   await p.click('#ph-join'); await p.waitForTimeout(700); P=await mine(); GA=await photosOf('logA');
+  ok('and a join made by hand: which pictures went to which pin, and how far apart the two were',(await hand()).some(x=>/^joined/.test(x)&&/a2\.jpg/.test(x)&&/10 m/.test(x)),(await hand()).join(' | '));
   ok('"Join with the pin before" puts the pictures back on one pin and takes the spare pin away',P.filter(x=>x.log==='logA').length===3&&GA[aid].join('+')==='a1+a2'&&!P.some(x=>x.id===a2),JSON.stringify(Object.values(GA)));
   // ---- Odd find: a statue outside a building is a curiosity, not a ruin (the owner, November 29, 2026)
   { const GB2=await photosOf('logB'), bid=Object.keys(GB2).find(k=>GB2[k].join()==='b1');
