@@ -94,10 +94,9 @@ for s in sites:
     if s['id'] in BATCH_OF: s['new']=BATCH_OF[s['id']]
     if s['id'] in EXTRA_C: s['story']=(s['story']+EXTRA_C[s['id']]).strip()
 # Red brick found out after a place was written: tools/bricks_*.py, each BRICK={id:(yes|some|no, how it is known)} (tools/brick.py writes them).
-# A place's own brick= wins; among these files the later name wins.
-BRICKS={}
-for f in sorted(glob.glob('tools/bricks_*.py')):
-    BRICKS.update(importlib.import_module(os.path.basename(f)[:-3]).BRICK)
+# A place's own brick= wins; among these files the later name wins. A row ('?', 'Looked: ...') says somebody looked and
+# no picture could settle it: it puts nothing on the map and never undoes an answer (brickrule.merge).
+BRICKS={k:v for k,v in brickrule.merge(brickrule.read('tools')).items() if not brickrule.looked(v)}
 for s in sites:
     v=BRICKS.get(s['id'])
     if v and 'bk' not in s and v[0] in ('yes','some','no'): s['bk']=v[0][0]
