@@ -1,6 +1,6 @@
 # Dates job, built_vbyz
 
-25 places read (job 10). 2 got dates, 23 recorded as looked (no date in the sources read), 0 recorded as "later" (no page failed in a way that left a place open).
+25 places read (job 10). 4 got dates, 21 recorded as looked (no date in the sources read), 0 recorded as "later" (no page failed in a way that left a place open).
 
 Dated:
 - Davenport Hotel, Spokane: opened September 1, 1914 (Wikipedia); the "eight months in 1913" has no day, so no start.
