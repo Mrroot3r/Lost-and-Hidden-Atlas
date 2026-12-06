@@ -2063,22 +2063,35 @@ const LOOSE='loose', PICK_N=48;
 function looseLog(){ if(!Array.isArray(U.logs)) U.logs=[]; let l=logById(LOOSE);
   if(!l){ const t=Math.round(Date.now()/1000); l={id:LOOSE,name:'Photos without a walk',loose:1,site:null,t0:t,t1:t,pts:[],notes:[],media:[]}; U.logs.push(l); } return l; }
 const photoWhen=t=>new Date(t*1000).toLocaleString([],{hour12:H12(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-function photoPick(){ looseTidy(); sheetMode='pick'; $('#sheet-t').textContent='Pick a photo'; { const g=$('#sheet-set'); g.setAttribute('aria-label','Back to map options'); g.classList.add('back'); }
+/* photoPick(pin): the same picker, for a pin that is already there. A tap puts the photo on that pin and makes no new one; a tap on a photo
+   already on it takes it off (the owner, December 6, 2026: a pin he had named lost its photo with its walk, and nothing could put one back). */
+function photoPick(to){ if(!(to&&to.mine)) to=null; looseTidy(); sheetMode='pick'; $('#sheet-t').textContent=to?'Add a photo':'Pick a photo'; { const g=$('#sheet-set'); g.setAttribute('aria-label','Back to map options'); g.classList.add('back'); }
   const lb=$('#sheet-b'); lb.textContent=''; lb.classList.remove('guide'); lb.scrollTop=0;
   const say=el('p',{class:'pickp',text:'Reading the phone’s photos…'}), grid=el('div',{class:'phs pickgrid'}); lb.append(say,grid);
   AT.call('recent',{limit:PICK_N*2}).then(r=>{ if(sheetMode!=='pick'||!say.isConnected) return;
-    const items=((r&&r.items)||[]).filter(x=>x.kind==='image'&&!isShot(x)).slice(0,PICK_N), used=new Set(looseLog().media.map(m=>m.id));
+    const items=((r&&r.items)||[]).filter(x=>x.kind==='image'&&!isShot(x)).slice(0,PICK_N), used=new Set(looseLog().media.filter(m=>!to||m.pp===to.id).map(m=>m.id));
     dlog('photo','picker: the phone listed '+((r&&r.items)||[]).length+', '+items.length+' shown'+(r&&r.access==='some'?', Android shows only some photos':''));
     if(!items.length){ say.textContent='The phone listed no photos.'+(r&&r.access==='some'?' Android is showing the Atlas only the photos you chose for it.':''); return; }
-    say.textContent='Tap a photo. It becomes a pin of your own where it was taken; one with no location in it gets its pin in the middle of the map, to be moved.'+(r&&r.access==='some'?' Android is showing the Atlas only the photos you chose for it.':'');
-    items.forEach(x=>{ const t=Math.round((x.taken||(x.modified||0)*1000)/1000), b=el('button',{class:'ph pickph'+(used.has(x.id)?' used':''),type:'button','data-id':String(x.id),'aria-label':'Photo '+(x.name||'')+(t?', '+photoWhen(t):'')+(used.has(x.id)?', already a pin':'')});
+    say.textContent=(to?'Tap a photo to put it on “'+to.name+'”. Tap one that is already on it to take it off.':'Tap a photo. It becomes a pin of your own where it was taken; one with no location in it gets its pin in the middle of the map, to be moved.')+(r&&r.access==='some'?' Android is showing the Atlas only the photos you chose for it.':'');
+    items.forEach(x=>{ const t=Math.round((x.taken||(x.modified||0)*1000)/1000), b=el('button',{class:'ph pickph'+(used.has(x.id)?' used':''),type:'button','data-id':String(x.id),'aria-label':'Photo '+(x.name||'')+(t?', '+photoWhen(t):'')+(used.has(x.id)?(to?', on this pin':', already a pin'):'')});
       thumb({k:'i',id:x.id},256).then(d=>{ b.append(el('img',{src:d,alt:''})); },()=>{ b.append(el('span',{class:'pickn',text:x.name||'photo'})); });
-      b.addEventListener('click',()=>{ if(grid.classList.contains('busy')) return; grid.classList.add('busy'); photoPlace(x).then(()=>{ grid.classList.remove('busy'); },()=>{ grid.classList.remove('busy'); }); }); grid.append(b); }); },
+      b.addEventListener('click',()=>{ if(grid.classList.contains('busy')) return; grid.classList.add('busy'); (to?photoAdd(to,x):photoPlace(x)).then(()=>{ grid.classList.remove('busy'); },()=>{ grid.classList.remove('busy'); }); }); grid.append(b); }); },
     e=>{ if(!say.isConnected) return; const why=(e&&e.message)||'The phone’s photos could not be read.'; dlog('photo','picker failed: '+why); say.textContent=why; });
 }
 /* A pin of the reader's own steps aside, kept but not shown, where the public Atlas has a place sent in by a reader (twins()). A photo
    taken at such a place therefore made a pin nobody could see or open: the owner's photo of the tiles in the park "did nothing", three
    times (December 6, 2026). So no pin is made there: the public place is opened, with a line saying why. */
+/* Photos put on a pin by hand live in the holder for photos without a walk, marked with the pin (pp) like any other: a walk's own list is
+   read again from the phone by the walk's hours and would drop them. A pin whose pictures come from a walk shows these under them. */
+function photoAdd(s,x){ const l=looseLog(), nm=x.name||'photo', on=l.media.find(m=>m.id===x.id&&m.pp===s.id);
+  if(on) l.media=l.media.filter(m=>m!==on);      /* only this pin's copy: the same photo may be on another pin, which keeps it */
+  else l.media.push({k:'i',id:x.id,n:nm,t:Math.round((x.taken||(x.modified||0)*1000||Date.now())/1000),pp:s.id,h:1});
+  saveNow(); looseTidy(); dlog('photo',nm+(on?': taken off pin ':': added to pin ')+s.id+' by hand');
+  closeSheet(); refresh(); const y=byId(s.id); if(y) select(y,null);
+  banner(on?'Photo taken off “'+s.name+'”.':'Photo added to “'+s.name+'”.',false,4000); return Promise.resolve(y); }
+function photoAdded(s,fl){ const l=logById(LOOSE); if(!l||l===fl) return null; const ph=pinPhotos(l,s.id); if(!ph.length) return null;
+  const strip=el('div',{class:'phs'}); ph.forEach(m=>strip.append(thumbBtn(l,m)));
+  return el('div',{id:'phadd'},el('p',{class:'snote',style:'display:block;margin-top:8px',text:'Added from the phone: '+ph.length+' picture'+(ph.length===1?'':'s')+'. Tap '+(ph.length===1?'it':'one')+' to open it.'}),strip); }
 function photoTwin(o,nm,m){ const t=twins().get(o.id), b=t&&BASE.find(q=>q.id===t); if(!b) return null;
   /* The reader is asked (the owner, the same day: "I'd like ... an option to make a new pin anyways, because it is a slightly different
      spot"). Nothing is kept while the question stands: the pin and its photo are taken out, and put back only if the reader says so,
@@ -2114,7 +2127,7 @@ function photoPlace(x){ const l=looseLog(), had=l.media.find(m=>m.id===x.id), ol
 /* taking away a place of the reader's own. A pin made from one of the phone's photos takes its photo out of the holder with it: there is no
    walk left to show that photo on, and the photo itself stays on the phone. */
 function dropPin(s){ U.custom=U.custom.filter(x=>x.id!==s.id); if(Array.isArray(U.fav)) U.fav=U.fav.filter(i=>i!==s.id); delete U.status[s.id]; delete U.notes[s.id]; delete U.moved[s.id]; U.trip=U.trip.filter(i=>i!==s.id);
-  const l=s.from&&s.from.ph&&logById(s.from.log); if(l&&l.loose){ l.media=(l.media||[]).filter(m=>m.pp!==s.id); dlog('photo','pin '+s.id+' deleted, its photo taken out with it'); }
+  const l=logById(LOOSE), n=l?(l.media||[]).length:0; if(l){ l.media=(l.media||[]).filter(m=>m.pp!==s.id); if(l.media.length<n) dlog('photo','pin '+s.id+' deleted, its photo'+(n-l.media.length===1?'':'s')+' taken out with it'); }      /* the photos it was made from, and any put on it by hand */
   save(); }
 function photoPinNew(l,m0){ const at=mPos(l,m0)||[0,0], tm=new Date(m0.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit'});
   const o={id:'my-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mine:true,auto:1,mv:1,name:'Photo spot \u00b7 '+tm,name2:'',town:'',years:'',reg:'',cat:'landmark',st:'standing',prec:'area',acc:'view',eff:'walk',conf:'lead',lat:at[0],lon:at[1],tags:[],story:'',look:'',hook:'',accn:'',links:[],now:false,from:{log:l.id,ph:1}};
@@ -3068,6 +3081,7 @@ function pageMenu(s,p){ const m=el('div',{class:'dmenu',id:'d-menu',role:'menu',
   if(U.moved[s.id]) m.append(it('Put pin back',()=>{ menuShut(); delete U.moved[s.id]; save(); refresh(); select(s,true); }));
   m.append(it('Copy coordinates',b=>{ copy(ll(p),b); setTimeout(menuShut,900); }));
   m.append(it(homePicked()?'Change start place':'Set a start place for drive times',()=>{ menuShut(); openSettings(); setTimeout(()=>{ const n=$('#set-home'); if(n){ n.scrollIntoView({block:'center'}); n.focus(); } },80); }));
+  if(s.mine&&NATIVE) m.append(it('Add a photo',()=>{ menuShut(); openSheet(); photoPick(s); }));
   if(s.mine){ m.append(it('Edit',()=>{ menuShut(); openForm(s); })); const d=delBtn(s); d.className=''; d.setAttribute('role','menuitem'); m.append(d); }
   return m; }
 document.addEventListener('pointerdown',e=>{ const m=$('#d-menu'); if(!m||m.hidden) return; const t=e.target; if(t&&t.closest&&(t.closest('#d-menu')||t.closest('#d-more'))) return; menuShut(); },true);
@@ -3113,6 +3127,7 @@ function renderDetail(s){
     el('div',{class:'dphotow'},photoBox(s),
       s.mine?null:(()=>{ const a=morePhotos(s); a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; return el('p',{class:'dmore'},a); })()),
     fl?photoPinBox(s,fl):null,      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
+    s.mine?photoAdded(s,fl):null,   /* and the pictures put on it by hand, from the pin's menu */
     storyBox(s),
     builtLine(s),archLine(s),stoneLine(s),
     tags,
@@ -3546,6 +3561,7 @@ const TRY=[
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
   {id:'sign2',since:'0.1.282',what:'Sign what you send, and your name',how:'Settings, "Signing what you send": keep the switch on and type a name to credit. Send any spot as usual, filling in the form however you like: the signature no longer minds.'},
   {id:'kept-photos',since:'0.1.282',what:'A kept pin keeps its photos',how:'Record a short walk with a photo, name the photo\u2019s pin, then delete the walk. The pin should still show its photo.',app:1},
+  {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
   {id:'been-rings',since:'0.1.270',what:'Places a walk passed, ringed',how:'Log tab, open a walk, tap "places passed and not marked Visited · show": each gets an amber ring on the map.'},
   {id:'log-short',since:'0.1.270',what:'The short Log tab',how:'Log tab: one line a walk. Tap a walk to open its card, tap its name again to shut it. The page should not hop.'},
