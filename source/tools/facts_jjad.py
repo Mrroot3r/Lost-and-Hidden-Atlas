@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'first-united-methodist-manhattan-ks':{'built_as':('church', "The church's centennial bulletin, October 11, 2026")},
+ 'holy-angels-academy-koessler-buffalo':{'built_as':("girls' academy", 'Buffalo Architecture and History: opened in 1874 as the new home of Holy Angels Academy, a boarding and day school for young ladies'), 'fire':('1879 damaged', 'Buffalo Architecture and History, quoting Sister Sheila Driscoll: five years to the day after the January 1874 opening a fire gutted the interior above the second floor; the building could not be used for ten months'), 'now':('university administration building', "Buffalo Architecture and History: Koessler Administration Building, D'Youville University"), 'style':('Second Empire', "Buffalo Architecture and History, 320 Porter Avenue: 'Second Empire style'")},
+ 'johnson-lake-mine-great-basin':{'built_as':('tungsten mine and mill', 'Wikipedia and the National Park Service'), 'material':('log', 'Wikipedia (Johnson Lake Mine Historic District): four log structures and a log ore mill')},
+ 'land-titles-building-moose-jaw':{'built_as':('land titles office', 'Canadian Register of Historic Places'), 'cost':('$35,920', 'Yvette Moore Gallery, Our Building: the construction contract was let to Navin Bros. in July 1910 at a price of $35,920.00'), 'material':('brick; stone', "Canadian Register of Historic Places: 'the brick and Tyndall stone construction'"), 'now':('art gallery and café', "Wikipedia and the gallery's own page: the Yvette Moore Gallery")},
+}
