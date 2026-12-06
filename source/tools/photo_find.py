@@ -72,7 +72,7 @@ HOW=('pin','pin+name','name','category')+UNSURE+('loc','own')      # loc: the Li
 # Where a picture may come from (the owner, December 5, 2026: Commons first, then other open sources; "some picture is better than nothing").
 # Loose on how good the picture is, strict on the licence: each source has its own addresses and its own licence words, and a row
 # must be wholly from one of them. A source is added here only when its terms were read and say the pictures are free to show.
-OWN_BY=('RooterBOTG',)      # the credit the owner chose for his own photographs (December 5, 2026); they are CC BY 4.0, as the Atlas is
+OWN_BY=('mrrooterBOTG',)      # the credit the owner chose for his own photographs (December 5, 2026); they are CC BY 4.0, as the Atlas is
 SOURCES=(
  ('Wikimedia Commons', r'https://(upload|thumb)\.wikimedia\.org/[^\s<>"]+\.(jpe?g|png)$', r'https://commons\.wikimedia\.org/wiki/File:[^\s<>"]+$', None,
   'the picture must be an address at Wikimedia (upload.wikimedia.org)', 'the file page must be on commons.wikimedia.org'),

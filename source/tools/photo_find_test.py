@@ -283,12 +283,12 @@ d2=tempfile.mkdtemp(); f2=os.path.join(d2,'pics_wxyz.py'); pf.write_pick(f2,'a-p
 A2=pf.all_pics(d2); out2=pf.merge({},A2,{'a-place','b-place'})
 ok('such rows are written, read back and built into the site like the others',A2.get('a-place')==tuple(row)+('far',) and A2.get('b-place')[0]=='' and out2.get('a-place',[None])[:6]==list(row[:6]) and not out2.get('b-place'),str(out2)[:120])
 # ---- pictures from past Wikimedia Commons (the owner, December 5, 2026: "prefer the Wikimedia Commons stuff, but a lot of the places aren't
-# going to have it ... some picture is better than nothing"; and his own photographs, credited RooterBOTG). The rule stays strict on
+# going to have it ... some picture is better than nothing"; and his own photographs, credited mrrooterBOTG). The rule stays strict on
 # licence: a source is one on the list, with its own addresses and its own licence words.
 loc=('https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1500/ny1534/photos/114804pv.jpg',1024,819,'Historic American Buildings Survey','Public domain','https://www.loc.gov/pictures/item/ny1534.photos.114804p/','2026-12-05','loc')
 ok('a Library of Congress survey photograph is a row the Atlas may show',rp(loc)=='',rp(loc))
 ok('but not with a licence the Library does not give, or a page that is not its own',rp(loc[:4]+('CC BY 4.0',)+loc[5:])!='' and rp(loc[:5]+('https://example.org/item/1/',)+loc[6:])!='')
-own=('source/photos/own/a-place.jpg',1280,960,'RooterBOTG','CC BY 4.0','source/photos/own/a-place.jpg','2026-12-05','own')
+own=('source/photos/own/a-place.jpg',1280,960,'mrrooterBOTG','CC BY 4.0','source/photos/own/a-place.jpg','2026-12-05','own')
 ok('the owner\'s own photograph is a row the Atlas may show',rp(own)=='',rp(own))
 ok('only under a credit on the list of the Atlas\'s own photographers, and only CC BY 4.0',rp(own[:3]+('Somebody Else',)+own[4:])!='' and rp(own[:4]+('CC BY-NC 4.0',)+own[5:])!='')
 ok('an own photograph must sit in the folder kept for them',rp(('source/photos/other/a.jpg',)+own[1:5]+('source/photos/other/a.jpg',)+own[6:])!='' and rp(('https://example.org/own/a.jpg',)+own[1:])!='')
@@ -296,6 +296,6 @@ ok('a picture address from one source with a page from another is refused',rp((l
 ok('every source has a name a reader is shown',pf.source_of(loc)=='Library of Congress' and pf.source_of(own)=='Lost & Hidden Atlas' and pf.source_of(tuple(row)+('far',))=='Wikimedia Commons',[pf.source_of(loc),pf.source_of(own)])
 # what the site holds: an article's picture first, then a found one; the owner's own photograph goes before both, because he put it there for this place
 m3=pf.merge({'a-place':[row[0],900,600,'Pat','CC BY 4.0',row[5],'Some article'],'c-place':[row[0],900,600,'Pat','CC BY 4.0',row[5],'']},{'a-place':own,'b-place':loc,'c-place':loc},{'a-place','b-place','c-place'})
-ok('the owner\'s own photograph is shown in place of an article\'s picture',m3['a-place'][0]==own[0] and m3['a-place'][3]=='RooterBOTG',m3.get('a-place'))
+ok('the owner\'s own photograph is shown in place of an article\'s picture',m3['a-place'][0]==own[0] and m3['a-place'][3]=='mrrooterBOTG',m3.get('a-place'))
 ok('a Library of Congress picture fills a place that has none, and does not push out one that has',m3['b-place'][0]==loc[0] and m3['c-place'][0]==row[0],[m3.get('b-place'),m3.get('c-place')])
 print(f'{len(fails)} FAILED' if fails else 'photo_find test: all checks passed'); sys.exit(1 if fails else 0)

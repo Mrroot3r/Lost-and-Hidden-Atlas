@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The owner's own photograph of a place, made ready for the Atlas (the owner, December 5, 2026: "I really would like a way to
-host photos ... the odd finds are really what need the photos"; credit them "RooterBOTG").
+host photos ... the odd finds are really what need the photos"; credit them "mrrooterBOTG").
 
    python3 tools/ownphoto.py add <place id> <picture file> --clone <the repository> --nobody [--replace]
    python3 tools/ownphoto.py check --clone <the repository>

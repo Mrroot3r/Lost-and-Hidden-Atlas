@@ -19,7 +19,7 @@ Each place keeps a permanent `id`. If you match your records to it, links betwee
 
 These are in or beside the Atlas under their owners' terms, which this licence does not change:
 
-- **Photographs.** Each belongs to its photographer and is used under the licence shown with it: from Wikimedia Commons; from the Library of Congress's building surveys (HABS, HAER, HALS), which are in the public domain; or the Atlas's own, in `source/photos/own/`, credited to *RooterBOTG* and offered under CC BY 4.0.
+- **Photographs.** Each belongs to its photographer and is used under the licence shown with it: from Wikimedia Commons; from the Library of Congress's building surveys (HABS, HAER, HALS), which are in the public domain; or the Atlas's own, in `source/photos/own/`, credited to *mrrooterBOTG* (youtube.com/@mrrooterBOTG) and offered under CC BY 4.0.
   The picture lists (`pics_` files, `photos.json`) carry the credit and licence for each one.
 - **Historic markers and old town centres** (the "historic pockets" layer): titles and positions from HMdb.org, for
   non-commercial use, credited to HMdb.org.
