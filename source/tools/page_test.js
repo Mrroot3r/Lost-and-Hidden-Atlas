@@ -46,6 +46,12 @@ const { chromium } = require('playwright');
       shown:P.filter(q=>{ const n=document.querySelector('#v-detail '+q); return n&&n.offsetParent!==null; }).join(),there:P.filter(q=>document.querySelector('#v-detail '+q)).length,sum:[...document.querySelectorAll('#d-panels summary')].filter(x=>x.offsetParent!==null).length}; },PANELS);
     ok('under Directions the rest is one block of buttons: ten of them',t.labels==='+ I was here | Getting there | My notes | Building says | Legos | Maps & links | Whose land? | Offline | Sources (2) | Problem?',t.labels);
     ok('three rows at most on a phone, each button tall enough for a thumb',t.rows<=3&&t.h<=130&&t.small>=32,JSON.stringify([t.rows,t.h,t.small]));
+    // ... and on narrower phones too. At 390 the third row had under a pixel to spare, so the owner's own phone (384 wide) showed four rows and
+    // GitHub's machine, whose copy of the same font runs a hair wider, failed this check while it passed here (December 6, 2026).
+    for(const w of [384,360]){ const X=await open({width:w,height:800},HOME); await go(X.p,EDU);
+      const r=await X.p.evaluate(()=>{ const bs=[...document.querySelectorAll('#d-tabs button')], R=document.querySelector('#d-tabs').getBoundingClientRect(), tops=[...new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top)))];
+        return {rows:tops.length,spare:Math.round(Math.min(...tops.map(t=>R.right-Math.max(...bs.filter(b=>Math.round(b.getBoundingClientRect().top)===t).map(b=>b.getBoundingClientRect().right)))))}; });
+      ok('three rows at most on a phone '+w+' wide',r.rows<=3,JSON.stringify(r)); await X.c.close(); }
     ok('nothing is open at first, and every panel is in the page waiting',t.sel===0&&t.shown===''&&t.there===PANELS.length&&t.sum===0,JSON.stringify(t)); }
 
   // ---- badges: access is one of them; the pin's accuracy only when it is approximate

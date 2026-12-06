@@ -732,8 +732,9 @@ button.tag.acc.a-open,button.tag.acc.a-public{background:color-mix(in srgb,var(-
 .near button .dot{display:inline-block;vertical-align:-1px;margin-right:3px}      /* the dot never showed here: a bare inline span has no size */
 .nearmore{display:inline-block;padding:6px 12px 2px 0}
 /* the block of buttons under Directions (pageTabs): a tap opens that one thing below them */
-.ptabs{display:flex;flex-wrap:wrap;gap:6px}
-.ptab{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:16px;padding:0 11px;min-height:32px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
+/* Three rows at most on any phone 360 wide or more: at 390 the last row had under a pixel to spare, so a 384-wide phone showed four (December 6, 2026) */
+.ptabs{display:flex;flex-wrap:wrap;gap:5px}
+.ptab{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:16px;padding:0 7px;min-height:32px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
 .ptab[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .ptab.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px} .ptab.has[aria-expanded="true"]::after{background:var(--accent-ink)}
 .ptabsec.open{border-bottom:0;padding-bottom:4px}
