@@ -32,7 +32,7 @@ if os.path.exists(out):
     ok('nothing in the file says where or with what it was taken', len(o.getexif()) == 0 and b'Exif' not in raw and b'ExamplePhone' not in raw and not o.info.get('comment'), [dict(o.getexif()), b'Exif' in raw])
     ok('and it is a few hundred kilobytes at most', len(raw) < 700000, len(raw))
 P = pf.all_pics(tools); row = P.get('old-kiln-example')
-ok('the place gets a picture row: the address, the size, the owner\'s credit and the Atlas\'s licence', bool(row) and row[0] == 'source/photos/own/old-kiln-example.jpg' and row[3] == 'RooterBOTG' and row[4] == 'CC BY 4.0' and row[7] == 'own' and (row[1], row[2]) == Image.open(out).size, row)
+ok('the place gets a picture row: the address, the size, the owner\'s credit and the Atlas\'s licence', bool(row) and row[0] == 'source/photos/own/old-kiln-example.jpg' and row[3] == 'mrrooterBOTG' and row[4] == 'CC BY 4.0' and row[7] == 'own' and (row[1], row[2]) == Image.open(out).size, row)
 ok('and the row is one the Atlas\'s own check passes', bool(row) and pf.row_problem(row) == '', row and pf.row_problem(row))
 r = run('add', 'old-kiln-example', src, '--clone', repo, '--nobody')
 ok('a second photograph for the same place is refused unless it is to take the first one\'s place', r.returncode != 0 and 'already' in (r.stdout + r.stderr), r.stdout + r.stderr)
