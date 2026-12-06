@@ -1,0 +1,36 @@
+name: job health
+# Once a day: one line a scheduled job, from the pull requests it opened and the work that waits (source/tools/health.py).
+# The report is added as a comment to one issue, "Scheduled jobs: daily health", which gets the label "needs a human"
+# on a day when a job needs a look and loses it on a day when none does. It runs main's own tool, never a pull request's.
+on:
+  schedule:
+    - cron: '40 11 * * *'
+  workflow_dispatch:
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the report and add it to the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 source/tools/health.py --md > "$RUNNER_TEMP/health.md"
+          cat "$RUNNER_TEMP/health.md"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name='health' -f color='0e8a16' -f description='The daily report on the scheduled jobs' > /dev/null 2>&1 || true
+          gh api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name='needs a human' -f color='d93f0b' -f description='Something a person should look at' > /dev/null 2>&1 || true
+          N=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=health&per_page=5" --jq '.[0].number // empty')
+          if [ -z "$N" ]; then
+            N=$(gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title='Scheduled jobs: daily health' -f body='One comment a day from source/tools/health.py (.github/workflows/health.yml): one line a scheduled job. Labelled "needs a human" on a day when a job needs a look.' -f 'labels[]=health' --jq .number)
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RUNNER_TEMP/health.md" > /dev/null
+          if head -1 "$RUNNER_TEMP/health.md" | grep -q '^LOOK'; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$N/labels" -f 'labels[]=needs a human' > /dev/null
+          else
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$N/labels/needs%20a%20human" > /dev/null 2>&1 || true
+          fi

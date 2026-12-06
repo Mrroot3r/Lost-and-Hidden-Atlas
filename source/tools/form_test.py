@@ -49,4 +49,22 @@ ok('a refused connection is told from a dead page',form.unreachable("ERROR HTTPS
 L_=form.ladder('https://www.ohio.edu/athens/bldgs/ridges.html','ERROR ProxyError Tunnel connection failed: 403 Forbidden')
 ok('for one, the web fetch tool is the first thing to try, with the same address',L_[0].startswith('The web fetch tool') and 'same address' in L_[0] and 'ohio.edu' in L_[0],L_[0])
 ok('and a dead page keeps the usual order',not form.ladder('https://example.org/gone.html','HTTP 404')[0].startswith('The web fetch tool, first'))
-print(f'{len(fails)} FAILED' if fails else 'form test: 19 checks passed'); sys.exit(1 if fails else 0)
+# New York (Alice, December 5, 2026: "form.py has no route for New York's own copies of Register forms"). Two roads were found:
+# the state's own files for nominations of recent years, named after the listing, its town and its county; and Living Places,
+# which prints the text of many nominations (districts above all) for every state.
+ok('the record\'s line of where a listing is gives its county and its town',form.where('State: New York County: Albany County Albany ; 195 Washington Ave. Rating: Categories') == ('Albany County','Albany'),form.where('State: New York County: Albany County Albany ; 195 Washington Ave. Rating: Categories'))
+ok('and nothing when the line is not like that',form.where('somewhere') == (None,None) and form.where('') == (None,None))
+N=form.ny_names('Albany Industrial and Warehouse Historic District','Albany','Albany County')
+ok('New York names a nomination\'s file after the listing, the town and the county, run together',N[0]=='AlbanyIndustrialandWarehouseHistoricDistrictAlbanyAlbanyCo.pdf',N)
+ok('an ampersand or a full stop in the name does not break it',form.ny_names('St. Mark\'s Church & Rectory','Green Island','Albany County')[0]=='StMarksChurchandRectoryGreenIslandAlbanyCo.pdf',form.ny_names('St. Mark\'s Church & Rectory','Green Island','Albany County'))
+U=form.lp_urls('ny','Clinton Avenue Historic District','Albany County','Albany')
+ok('Living Places files a listing under its state, county, town and name',U[0]=='https://www.livingplaces.com/NY/Albany_County/Albany_City/Clinton_Avenue_Historic_District.html' and any('/Albany_Town/' in u for u in U) and any('/Albany_Village/' in u for u in U),U[:3])
+ok('with no county or town it has no address to try',form.lp_urls('ny','X',None,None)==[] )
+LP='<html><body><h1>Clinton Avenue Historic District</h1><p>Text, below, was adapted from a copy of the original National Register nomination document; National Park Service, National Register of Historic Places, Washington, D.C.</p><p>'+('The district is a mile of brick row houses. '*30)+'</p><p>HOME | NEW</p></body></html>'
+t=form.lp_text(LP,'Clinton Avenue Historic District')
+ok('its page is read from where it says the text was adapted from the nomination',bool(t) and t.startswith('Text, below, was adapted') and 'brick row houses' in t,(t or '')[:80])
+ok('a page that is not about the listing, or has no nomination text, gives nothing',form.lp_text('<html><body>Page not found</body></html>','Clinton Avenue Historic District') is None and form.lp_text(LP,'Washington Avenue Armory') is None)
+L2=form.ladder('https://example.org/gone.html','HTTP 404')
+ok('the ladder says which of the other sources the shell cannot reach, so the web fetch tool is used for them',any('theclio.com' in l and 'web fetch tool' in l and 'cannot' in l for l in L2),[l for l in L2 if 'theclio' in l])
+ok('the sites known not to connect from the shell are listed once',all(h in form.SHUT for h in ('theclio.com','hoxsie.org','evangelist.org','landmarkconsulting.net','museum.dmna.ny.gov','sah-archipedia.org')))
+print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

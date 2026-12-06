@@ -13,7 +13,12 @@ It never gives up at the first dead address. For each listing it tries, in this 
      and Wikipedia still give (mostateparks.com/sites/mostateparks/files/..., dnr.mo.gov/shpo/nps-nr/...) answer 404, but
      the state's index (mostateparks.com/page/missouri-national-register-listings) links each form at its new one, with the
      address and the day of listing beside it. A scanned form is read by OCR where this machine has tesseract.
-  4. WHAT ELSE TO TRY, when none of that gives a description: the ladder below.
+     New York: the state's own files hold the nominations of recent years, named after the listing, its town and its county
+     (parks.ny.gov; the old addresses redirect). Older New York forms are only in the state's CRIS, a web application no
+     tool here reads, and the national archive's copies answer 403.
+  4. LIVING PLACES (livingplaces.com), for any state: it prints the text of many nominations, historic districts above all,
+     "adapted from a copy of the original National Register nomination document". Cite it as that, not as the form.
+  5. WHAT ELSE TO TRY, when none of that gives a description: the ladder below.
 The text of a form is kept in research/forms/<number>.txt; search that file, do not print it whole.
 Two cautions. A listing is not proof that the building stands: many have been pulled down, and neither the record nor an
 old form says so. Look at the pin on the aerial (tools/pincheck.py) and search the news for the name with "demolished".
@@ -67,6 +72,38 @@ def find_in_index(ix,name):
     near=[r for r in ix if len(w)>=3 and len(w&_words(r['name']))/float(len(w|_words(r['name'])))>=0.8]
     return near[0] if len(near)==1 else None
 
+def where(loc):
+    """(county, town) from the record's line of where a listing is: "State: New York County: Albany County Albany ; 195 Washington Ave." """
+    m=re.search(r'County:\s*(.+?\s(?:County|Parish|Borough|Census Area|Municipality))\s+([^;]+?)\s*;',loc or '')
+    return (m.group(1).strip(),m.group(2).strip()) if m else (None,None)
+
+def ny_names(name,town,county):
+    """the file names New York gives a nomination: the listing, the town and the county run together, then "Co.pdf" """
+    sq=lambda t: re.sub(r'[^A-Za-z0-9]','',(t or '').replace('&',' and '))
+    c=re.sub(r'\s+County$','',county or ''); out=[]
+    for n in (name,re.sub(r'\bHistoric District\b','HD',name or ''),re.sub(r'^(The)\s+','',name or '')):
+        f=sq(n)+sq(town)+sq(c)+'Co.pdf'
+        if f not in out: out.append(f)
+    return out
+
+def lp_urls(st,name,county,town):
+    """where Living Places would keep a listing: state, county, town (as a City, Town, Village ...) and the name, underscores for spaces"""
+    if not (st and name and county and town): return []
+    u=lambda t: re.sub(r'\s+','_',re.sub(r"[^A-Za-z0-9 \-]",'',(t or '').replace('&','and')).strip())
+    return ['https://www.livingplaces.com/%s/%s/%s%s/%s.html'%(st.upper(),u(county),u(town),k,u(name)) for k in ('_City','_Town','_Village','_Borough','_Township','')]
+
+def lp_text(h,name):
+    """the nomination text on a Living Places page, from the line that says where it was adapted from; None when the page is not that"""
+    t=_text(re.sub(r'<script.*?</script>|<style.*?</style>','',h or '',flags=re.S))
+    i=t.find('adapted from a copy of the original National Register'); j=t.rfind('Text, below',0,i) if i>=0 else -1
+    if i<0 or not (_words(name) <= _words(t[:max(i,0)])): return None
+    body=t[(j if j>=0 else i):]; k=body.find('HOME | NEW',200)
+    body=body[:k] if k>0 else body
+    return body.strip() if len(body)>=400 else None
+
+# sites the shell here has never been able to connect to; the web fetch tool reads them (the asylum pass, November 28, 2026; Alice, December 5, 2026)
+SHUT=('theclio.com','sah-archipedia.org','hoxsie.org','evangelist.org','landmarkconsulting.net','museum.dmna.ny.gov','ohio.edu','in.gov')
+
 def pdf_in_viewer(h):
     m=re.search(r'file=(https%3A%2F%2F[^"&]+\.pdf)',h or '') or re.search(r'(https://mostateparks\.com/sites/g/files/[^"\s]+\.pdf)',h or '')
     if not m: return None
@@ -89,7 +126,7 @@ def ladder(u,why=''):
         L.append('python3 tools/form.py <the listing\'s reference number>   (or: form.py <state> "<part of the name>"): the Park Service\'s record, its form, and the state\'s copy at its present address')
     L+=['The site\'s own search or front page: a 404 often means the page moved, not that it is gone. Fetch the front page with page.py --all and look for the section.',
         'A web search for the page\'s title in quotes: results often quote the page, or link a plain copy that page.py reads.',
-        'Other sources for the same building: Clio (theclio.com, tours and entries), SAH Archipedia (sah-archipedia.org), the county historical society\'s tour page, the town\'s walking-tour PDF, nps.gov/places/<name>.htm, a Wikipedia category page for the county\'s buildings.',
+        'Other sources for the same building: Clio (theclio.com, tours and entries), SAH Archipedia (sah-archipedia.org), the county historical society\'s tour page, the town\'s walking-tour PDF, nps.gov/places/<name>.htm, a Wikipedia category page for the county\'s buildings. Clio (theclio.com) and SAH Archipedia (sah-archipedia.org) are two of the sites the shell here cannot connect to (%s): read them with the web fetch tool, not page.py.'%', '.join(SHUT),
         'The web fetch tool for a live page that refuses page.py (403). It will NOT open web.archive.org, and an unattended run cannot answer its approval prompt: try it once, then move on.',
         'If nothing gives a description: the Park Service\'s record alone (name, address, architect, years) plus a look at the building on the aerial is enough for a short entry. If even that fails, record it:  python3 tools/choose.py --skip <clone> <state> <number> nosource "<what you tried>"']
     return L
@@ -133,9 +170,31 @@ def mo_index():
     if len(ix)>500: os.makedirs(os.path.dirname(f),exist_ok=True); json.dump(ix,open(f,'w',encoding='utf-8'))
     return ix
 
-def state_copy(st,name,ref,out):
+def ny_copy(name,loc,ref,out):
+    """New York's own file for a nomination of recent years: (text, how, address) or (None, why, None)"""
+    county,town=where(loc)
+    if not county: return None,'New York: the record does not say the town and county, so the state\'s file name cannot be made; search parks.ny.gov for the listing\'s name',None
+    for f in ny_names(name,town,county):
+        u='https://www.parks.ny.gov/documents/shpo/national-register/'+f; r=_get(u,timeout=240)
+        if r.status_code==200 and r.content[:5]==b'%PDF-':
+            t,how=_pdf_text(r.content,os.path.join(out,ref+'_state.pdf')); return t,how+'; New York\'s own file',getattr(r,'url',u)
+    return None,'New York keeps a file only for nominations of recent years, and none is named for this one (tried %s). Older New York forms are in the state\'s CRIS (cris.parks.ny.gov), which no tool here reads, and the national archive\'s copies answer 403'%ny_names(name,town,county)[0],None
+
+def living_places(st,name,loc,ref):
+    """the nomination's text as Living Places prints it: (text, address) or (None, why)"""
+    county,town=where(loc); U=lp_urls(st,name,county,town)
+    if not U: return None,'not tried (the record does not say the county and town)'
+    for u in U:
+        r=_get(u,timeout=60)
+        if r.status_code==200:
+            t=lp_text(r.text,name)
+            if t: return t,u
+    return None,'it has no page for this listing under %s (it covers historic districts far more than single buildings)'%U[0].rsplit('/',1)[0]
+
+def state_copy(st,name,ref,out,loc=''):
     """the state's own copy of the form: (text, how, address) or (None, why, None)"""
-    if st!='mo': return None,'no road to this state\'s own copies is written yet (Missouri only); add one to state_copy() in tools/form.py when you find where a state keeps them',None
+    if st=='ny': return ny_copy(name,loc,ref,out)
+    if st!='mo': return None,'no road to this state\'s own copies is written yet (Missouri and New York only); add one to state_copy() in tools/form.py when you find where a state keeps them',None
     ix=mo_index()
     if not ix: return None,'Missouri\'s index did not answer (mostateparks.com/page/missouri-national-register-listings); try again in a few minutes',None
     e=find_in_index(ix,name)
@@ -173,11 +232,15 @@ def look(ref,st=None,name=None):
     if txt: print('2. PARK SERVICE FORM: read (%s), %d characters   %s'%(txt[1],len(txt[0]),txt[2])); got.append('the form (Park Service)')
     else: print('2. PARK SERVICE FORM: only the placeholder ("not yet digitized"), or no file. That is common and is not the end.')
     if not txt and st and name:
-        t,how,u=state_copy(st,name,ref,out)
+        t,how,u=state_copy(st,name,ref,out,rec.get('Locations',''))
         if re.search(r'demolish|delist|razed|destroyed',how or '',re.I): print('   >>> THE STATE\'S INDEX SAYS IT IS GONE OR DELISTED: '+how.split('index line: ')[-1]+'   Do not write it up as standing. Set it aside:  python3 tools/choose.py --skip <clone> %s %s gone "<that line>"'%(st,ref))
         if t and not placeholder(t): txt=(t,how,u); print('3. STATE\'S COPY: read (%s), %d characters   %s'%(how,len(t),u)); got.append('the form (state copy)')
         else: print('3. STATE\'S COPY: %s%s'%(how,'   '+u if u else ''))
     elif not txt: print('3. STATE\'S COPY: not tried (the state or the name is not known; give them:  form.py <state> "<name>")')
+    if not txt and st and name:
+        t,u=living_places(st,name,rec.get('Locations',''),ref)
+        if t: txt=(t,'Living Places\' adaptation of the nomination, not the form itself: cite it as that',u); print('4. LIVING PLACES: read, %d characters   %s'%(len(t),u)); got.append('the nomination\'s text as Living Places prints it')
+        else: print('4. LIVING PLACES: '+u)
     if txt:
         f=os.path.join(out,ref+'.txt'); open(f,'w',encoding='utf-8').write('SOURCE: %s\nHOW: %s\n\n%s'%(txt[2],txt[1],txt[0]))
         print('   kept in research/forms/%s.txt  Search it:  grep -n -i -E "built|erected|architect|brick|stone|stor(y|ies)|altered|present" research/forms/%s.txt | head -40'%(ref,ref))
@@ -207,4 +270,7 @@ if __name__=='__main__':
         print('%d listings match; give more of the name, or the number:'%len(rows))
         for r in rows[:30]: print('  %-10s %s, %s'%(r.get('ref',''),r['n'],r.get('town','')))
         sys.exit(0)
+    if len(rows)>1:      # two towns often have a listing of one name: say so before reading, so the right one is taken
+        print('%d listings in %s have "%s" in the name; each is read below. Take the one in your town:'%(len(rows),st.upper(),q))
+        for r in rows: print('  %-10s %s, %s'%(r.get('ref',''),r['n'],r.get('town','')))
     for r in rows: look(r['ref'],st,r['n'])
