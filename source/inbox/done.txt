@@ -20,3 +20,15 @@ form-6890b599b7  lead "Big masonry church", Albany: same spot as form-efaad72028
 form-0be5247fdd  visit report, Ottawa Carnegie Library, Kansas: "Found it", nothing to change, December 5, 2026
 form-7e2782727a  lead "Franklin county courthouse", Ottawa KS: already on the map as franklin-county-courthouse-ottawa-ks, dropped, December 5, 2026
 form-5baf7085fd  lead "Photo spot", Troy (7 m from bush-memorial-center-troy): Legos 3x6 recorded as a reader's report, December 5, 2026
+form-0a99b6a90d  lead "Washington park playhouse", Albany, signed by the owner's phone: added as washington-park-lake-house-albany (Wikipedia, TCLF), December 6, 2026
+form-9969d27109  lead "Washington park playhouse", Albany, signed by the owner's phone, second copy of form-0a99b6a90d: same place, December 6, 2026
+form-093c9b5af4  lead "Photo spot", 225 River Street, Troy (Great Fire plaque): no source for the building; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
+form-84d7e0c320  lead "Stone and brick building maybe a mill", River Street, Troy: no source; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
+form-dade6257bd  lead "Church", Troy: added as christ-church-united-methodist-troy (Troy Irish Genealogy Society), December 6, 2026
+form-aeb13e0883  lead "Cool ironwork railing", Broadway at Fifth Avenue, Troy: no name, no source, a railing on an apartment block; dropped, December 6, 2026
+form-8018c26569  lead "Building with common symbols", Troy: building not identified; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
+form-eed120f05a  lead "Photo spot", Washington Park, Albany: no words, no building at the point; dropped, December 6, 2026
+form-819cdeba95  lead "Photo spot", Washington Park, Albany: no words, no building at the point; dropped, December 6, 2026
+form-239af57203  lead "Photo spot", Englewood Place, Albany: no words; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
+form-804b193228  lead "Photo spot", Englewood Place, Albany: no words; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
+form-0aa0fbde5f  lead "Photo spot", Western Avenue at Englewood Place, Albany: no words; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
