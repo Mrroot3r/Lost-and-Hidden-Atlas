@@ -67,4 +67,16 @@ ok('a page that is not about the listing, or has no nomination text, gives nothi
 L2=form.ladder('https://example.org/gone.html','HTTP 404')
 ok('the ladder says which of the other sources the shell cannot reach, so the web fetch tool is used for them',any('theclio.com' in l and 'web fetch tool' in l and 'cannot' in l for l in L2),[l for l in L2 if 'theclio' in l])
 ok('the sites known not to connect from the shell are listed once',all(h in form.SHUT for h in ('theclio.com','hoxsie.org','evangelist.org','landmarkconsulting.net','museum.dmna.ny.gov','sah-archipedia.org')))
+# A label and its value on separate lines (Alice's notes, December 2-3, 2026: on the Canadian Register's pages page.py -g showed
+# "Architect / Designer" and "Builder" and not the names under them; 26 runs left the same workaround tip)
+keep=lambda x: bool(__import__('re').search('architect|builder',x,__import__('re').I))
+S1=['Construction Date(s)','1898/01/01 to 1899/12/31','Architect / Designer','Francis Mawson Rattenbury','Builder','Example Brothers','A long sentence about the building that does not mention either of them and runs on for a good while.','Location of Supporting Documentation']
+J=form.with_labels(S1,keep)
+ok('a label that matches is given with the value on the line under it','Architect / Designer: Francis Mawson Rattenbury' in J and 'Builder: Example Brothers' in J,J)
+ok('and the value is not printed a second time by itself, nor are other lines changed',J.count('Francis Mawson Rattenbury')==0 and 'Construction Date(s)' in J and len(J)==len(S1)-2,J)
+ok('a matching line that is a sentence, not a label, is left alone',form.with_labels(['The architect was Example and Son, who also built the hall.','Next line.'],keep)==['The architect was Example and Son, who also built the hall.','Next line.'])
+ok('a label at the very end, or one followed by another label, takes nothing',form.with_labels(['Builder'],keep)==['Builder'] and form.with_labels(['Architect / Designer','Builder','Example Brothers'],keep)==['Architect / Designer','Builder: Example Brothers'],form.with_labels(['Architect / Designer','Builder','Example Brothers'],keep))
+# the wrong listing (the same notes: 12000401 came back as a place in another state; a name search found another house)
+ok('a record whose state is not the one asked for is caught',form.wrong_state('ny','State: District of Columbia County: District of Columbia Washington ; 1 Example St.')==True and form.wrong_state('ny','State: New York County: Albany County Albany ; 1 Example St.')==False and form.wrong_state('ny','')==False)
+ok('and so is one whose title shares no telling word with the name asked for',form.wrong_name('Majors House','Alexander Majors House')==False and form.wrong_name('Majors House','Temperance Fountain')==True and form.wrong_name('','Anything')==False)
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

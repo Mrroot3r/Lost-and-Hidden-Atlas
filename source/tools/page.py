@@ -15,6 +15,7 @@ must be written with that date ("as of an archived copy of March 2024"), because
 A page that is drawn by script comes back nearly empty; the tool says so. Then search the web for the page's own words
 limited to that site: search results often link a plain copy of the same page that this tool can read."""
 import sys,re,os,hashlib,html,requests
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import form
 a=sys.argv[1:]; N=1500; ALL='--all' in a
 if ALL: a.remove('--all'); N=12000
 DEFAULT=r'hours|fee|admission|open |closed|parking|trail|mile|permit|gate|daily|season|free|access|road|owned|managed|private|ruin|remain'
@@ -104,6 +105,7 @@ for u in a:
     if len(t)<600 and raw.lower().count('<script')>=3: print('##',u,'-> this page is DRAWN BY SCRIPT: only %d characters of text came back ("%s"). Search the web for its title limited to this site and read the plain copy a result links to, or use another source.'%(len(t),t.strip()[:80]))
     if ALL: print('##',u,f'({len(t)} chars of text)\n'+t[:N]+('\n[... %d more characters; raise -n to see them]'%(len(t)-N) if len(t)>N else '')+'\n'); continue
     sents=[s.strip(' .') for s in sentences(t)]; seen=set(); out=[]; used=0
+    if pat!=DEFAULT: sents=form.with_labels([x for x in sents if x],lambda x:bool(re.search(pat,x,re.I)))      # a label and the value under it, as the Canadian Register lays them out
     short=lambda x:len(x)<25 and not (pat==DEFAULT and len(x)>=6 and DAYTIME.search(x))      # with the default pattern a short line with a day or a clock time ("Monday 9 a.m.-5 p.m.") is kept
     keep=lambda x:re.search(pat,x,re.I) or (pat==DEFAULT and DAYTIME.search(x))
     for s in sents:
