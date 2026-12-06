@@ -1,0 +1,16 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L0e8a0d0de1':('gone', '', 'Eliza Fowler Hall, Purdue University', 'Lafayette, Indiana', "Purdue Today, 'From the archives revealed: Stewart Center' (2017): Purdue's Memorial Center (now Stewart Center), finished in 1958, took in the footprint of the recently demolished Fowler Hall. Purdue's archives list Fowler Hall's dedication papers of 1901 to 1904. Nothing of the hall is said to remain."),
+ 'L3688c6c1c0':('added', 'saybrook-breakwater-light', 'Saybrook Breakwater Light', 'Old Saybrook, CT (41.26324, -72.34278)', ''),
+ 'L5074989f9a':('nosource', '', 'Phenix Building', 'Brooklyn, New York', "Which building the video meant could not be settled. The only Brooklyn 'Phenix' building found is the Phenix Fire Insurance Building at Court and Montague streets, which Brownstoner's 'Building of the Day: 16 Court Street' says was replaced, with the Continental Insurance Building, by the 35-storey Montague-Court Building finished in 1927; no source read gave the insurance building's date, so it cannot be matched to the video's 1885-86. Web searches for 'Phenix Building' Brooklyn found only the Chicago building of that name."),
+ 'L5ea84f6922':('added', 'worcester-academy-campus', 'Worcester Academy Historic District', 'Worcester, MA (42.2528, -71.7917; Register 80000478)', ''),
+ 'L65677f4484':('added', 'district-courthouse-police-station-hilo', 'Hilo downtown (District Courthouse, S. Hata Building, Federal Building, Volcano Block)', 'Hilo, HI (19.7290, -155.0890)', ''),
+ 'Lace1f9b7a8':('onmap', 'mount-hope-cemetery-rochester', 'Fandango Tower foundations, Mount Hope Cemetery', 'Rochester, NY', ''),
+ 'Lad814eda78':('later', '', 'Hannah, Lay and Company sawmill on the Boardman River', 'Traverse City, Michigan', "localhistory.tadl.org (the Traverse Area District Library's local-history items on the Hannah, Lay mills) answered only a JavaScript and cookie challenge page; the Michigan marker PDF on dnr.state.mi.us answered 404. HMdb's J.E. Greilick Factory marker (98230) was read but is about the old Boardman water mill and the Greilick factory, not the Hannah, Lay sawmill."),
+ 'Lae2d8f733e':('added', 'potlatch-company-town', 'Potlatch company-town houses and boarding house', 'Potlatch, ID (46.925, -116.900)', ''),
+ 'Lb10e016490':('added', 'masonic-temple-manhattan-ks', "Manhattan's Masonic Temple (the lodge met in the 1883 Grange building until 1922)", 'Manhattan, Kansas', ''),
+ 'Lc04523d876':('gone', '', 'St. Louis Hotel', 'New Orleans, Louisiana', 'Lost c1914 demolished. Wikipedia, St. Louis Hotel: the 1838 hotel at St. Louis and Chartres streets declined after Reconstruction and was demolished around 1914; the article also says the 1915 hurricane left only rubble. The Omni Royal Orleans, a 20th-century hotel, stands on the site and copies its arches and railings; nothing of the old building is said to remain.'),
+ 'Ldce0094eb4':('added', 'catalan-forge-brainardsville', 'Catalan Forge site', 'Brainardsville, Franklin County, NY (44.84105, -74.03530, HMdb 57267)', ''),
+ 'Le461172b36':('added', 'phelps-hall-yale', 'Phelps Hall, Yale (1896)', 'New Haven, Connecticut', ''),
+}
