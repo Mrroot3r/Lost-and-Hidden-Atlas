@@ -146,6 +146,18 @@ const { chromium } = require('playwright');
     const more=await p.evaluate(()=>{ const a=document.querySelector('#v-detail #d-morephotos'); return a?{href:a.getAttribute('href'),t:a.textContent,target:a.getAttribute('target')}:null; });
     const nm=await p.evaluate(()=>{ const h=document.querySelector('#v-detail h2'); return h.dataset.full||h.textContent; });
     ok('the place page has a "More photos" link that searches for pictures of it by name, outside the Atlas',!!more&&/^https:\/\/www\.google\.com\/search\?/.test(more.href)&&/udm=2|tbm=isch/.test(more.href)&&decodeURIComponent(more.href.replace(/\+/g,' ')).indexOf(nm)>=0&&more.target==='_blank',more?more.href.slice(0,120):'no link'); }
+  // pictures from past Wikimedia Commons (December 5, 2026): the owner's own photograph, kept in the repository, and a Library of Congress survey photograph
+  await c.close();
+  STORED={}; STORED[pick.wiki[0]]=['source/photos/own/'+pick.wiki[0]+'.jpg',1280,960,'RooterBOTG','CC BY 4.0','source/photos/own/'+pick.wiki[0]+'.jpg',''];
+  STORED[pick.none]=['https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1500/ny1534/photos/114804pv.jpg',1024,819,'Historic American Buildings Survey','Public domain','https://www.loc.gov/pictures/item/ny1534.photos.114804p/',''];
+  ({c,p}=await open()); MODE='good';
+  await p.waitForFunction(()=>true); await p.waitForTimeout(3200);
+  r=await show(p,pick.wiki[0]);
+  ok('the owner\'s own photograph is fetched from the Atlas\'s own address',r.box&&/^http:\/\/localhost:\d+\/source\/photos\/own\/[a-z0-9-]+\.jpg$/.test(r.img||''),r.img);
+  ok('and is credited to him, under the Atlas\'s licence, as the Atlas\'s own',/Photo: RooterBOTG · CC BY 4\.0 · Lost & Hidden Atlas/.test(r.cap),r.cap);
+  r=await show(p,pick.none);
+  ok('a Library of Congress photograph says where it is from',r.box&&/tile\.loc\.gov/.test(r.img||'')&&/Photo: Historic American Buildings Survey · Public domain · Library of Congress/.test(r.cap)&&/loc\.gov\/pictures\/item/.test(r.link||''),JSON.stringify([r.cap,r.link]));
+  ok('and its picture is not called a Wikimedia one to a screen reader',await p.evaluate(()=>{ const i=document.querySelector('#v-detail .dphoto img'); return !!i&&/Library of Congress/.test(i.alt)&&!/Wikimedia/.test(i.alt); }));
   await c.close(); await b.close();
   ok('no page errors',!errs.length,errs.slice(0,3).join(' | '));
   console.log(fails.length?fails.length+' FAILED':'photo_test passed'); process.exit(fails.length?1:0);

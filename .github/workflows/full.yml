@@ -53,6 +53,18 @@ jobs:
         run: |
           bash source/tools/retry.sh pip install --quiet requests Pillow numpy rasterio scipy scikit-image
           ATLAS_CI_WORK="$RUNNER_TEMP/atlas-build" bash source/tools/ci_build.sh
+      - name: The fonts the page tests were measured with
+        # The app asks for IBM Plex and falls back to the system's own font. The tests' sizes (rows of buttons, heights of bars) were
+        # measured where that font is Inter; GitHub's machine has a wider one, and five layout checks failed on it (December 6, 2026).
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-dejavu-core > /dev/null
+          mkdir -p ~/.config/fontconfig
+          printf '%s\n' '<?xml version="1.0"?>' '<!DOCTYPE fontconfig SYSTEM "fonts.dtd">' '<fontconfig>' \
+            '<alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>' \
+            '<alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias>' \
+            '<alias binding="strong"><family>monospace</family><prefer><family>DejaVu Sans Mono</family></prefer></alias>' \
+            '</fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f > /dev/null; fc-match system-ui; fc-match sans-serif; fc-match "Arial Narrow"
       - name: A browser for the page tests
         run: |
           cd "$RUNNER_TEMP"

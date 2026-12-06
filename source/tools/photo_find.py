@@ -68,7 +68,24 @@ SEARCH=3                  # which search a "none" was recorded under. 1 (or no n
                           # itself came out as a grey box, and a session could say none without having seen the picture that fitted
                           # asked Commons only under a place's whole title and its town, opened no category and looked no further than the pin's reach.
 UNSURE=('loose','far')    # how a chosen picture was found, when that is worth a second look: its name only partly matched, or it was taken further off
-HOW=('pin','pin+name','name','category')+UNSURE
+HOW=('pin','pin+name','name','category')+UNSURE+('loc','own')      # loc: the Library of Congress (tools/loc_find.py); own: the owner's own photograph (tools/ownphoto.py)
+# Where a picture may come from (the owner, December 5, 2026: Commons first, then other open sources; "some picture is better than nothing").
+# Loose on how good the picture is, strict on the licence: each source has its own addresses and its own licence words, and a row
+# must be wholly from one of them. A source is added here only when its terms were read and say the pictures are free to show.
+OWN_BY=('RooterBOTG',)      # the credit the owner chose for his own photographs (December 5, 2026); they are CC BY 4.0, as the Atlas is
+SOURCES=(
+ ('Wikimedia Commons', r'https://(upload|thumb)\.wikimedia\.org/[^\s<>"]+\.(jpe?g|png)$', r'https://commons\.wikimedia\.org/wiki/File:[^\s<>"]+$', None,
+  'the picture must be an address at Wikimedia (upload.wikimedia.org)', 'the file page must be on commons.wikimedia.org'),
+ # the federal building surveys (HABS, HAER, HALS): "No known restrictions on images made by the U.S. Government" (loc.gov/rr/print/res/114_habs.html)
+ ('Library of Congress', r'https://(tile\.loc\.gov/storage-services|cdn\.loc\.gov)/service/pnp/[A-Za-z0-9_/.-]+\.jpg$', r'https://www\.loc\.gov/pictures/item/[A-Za-z0-9.]+/$', r'^Public domain$',
+  '', 'a Library of Congress picture needs its own item page (https://www.loc.gov/pictures/item/<id>/)'),
+ ('Lost & Hidden Atlas', r'source/photos/own/[a-z0-9][a-z0-9-]*\.jpg$', r'source/photos/own/[a-z0-9][a-z0-9-]*\.jpg$', r'^CC BY 4\.0$',
+  '', 'an own photograph is its own page: the same address twice'))
+def source_of(v):
+    """the name of the source a picture row is from, by its picture's address; '' when it is from none on the list"""
+    for n,img,page,lic,e1,e2 in SOURCES:
+        if re.match(img,str(v[0] if v else ''),re.I): return n
+    return ''
 REACH={'exact':150,'site':250,'area':400}
 def nomail(t):
     """a credit sometimes carries the photographer's e-mail address: the name is credit enough, and the Atlas publishes no addresses"""
@@ -202,9 +219,15 @@ def row_problem(v):
         return "is not ('', day, why none fits[, which search])"
     if not(len(v) in (7,8) and all(isinstance(x,str) for x in (v[0],v[3],v[4],v[5],v[6])) and isinstance(v[1],int) and isinstance(v[2],int)): return 'is not (address, width, height, photographer, licence, file page, day[, how found])'
     if len(v)==8 and v[7] not in HOW: return 'how it was found must be one of '+', '.join(HOW)
-    if not re.match(r'https://(upload|thumb)\.wikimedia\.org/[^\s<>"]+\.(jpe?g|png)$',v[0],re.I): return 'the picture must be an address at Wikimedia (upload.wikimedia.org)'
-    if not re.match(r'https://commons\.wikimedia\.org/wiki/File:[^\s<>"]+$',v[5]): return 'the file page must be on commons.wikimedia.org'
-    if not FREE.match(v[4]): return "'%s' is not a free licence the Atlas shows"%v[4]
+    src=next((x for x in SOURCES if re.match(x[1],v[0],re.I)),None)
+    if not src: return SOURCES[0][4]+', or a picture from another source on the list ('+', '.join(x[0] for x in SOURCES[1:])+')'
+    if not re.match(src[2],v[5]): return src[5]
+    if src[3]:
+        if not re.match(src[3],v[4]): return "'%s' is not the licence pictures from %s carry"%(v[4],src[0])
+    elif not FREE.match(v[4]): return "'%s' is not a free licence the Atlas shows"%v[4]
+    if src[0]=='Lost & Hidden Atlas' and (v[3] not in OWN_BY or v[0]!=v[5]): return 'an own photograph is credited to one of %s, and its page is its own address'%', '.join(OWN_BY)
+    if len(v)==8 and (v[7]=='own')!=(src[0]=='Lost & Hidden Atlas'): return 'how it was found is "own" for an own photograph and for nothing else'
+    if len(v)==8 and (v[7]=='loc')!=(src[0]=='Library of Congress'): return 'how it was found is "loc" for a Library of Congress picture and for nothing else'
     if not v[3].strip() or len(v[3])>80 or chr(64) in v[3]: return 'the photographer must be a name (no address), 80 characters at most'
     if not re.fullmatch(r'20\d\d-[01]\d-[0-3]\d',v[6]): return 'the day chosen must be YYYY-MM-DD'
     return ''
@@ -224,7 +247,8 @@ def merge(p,pics,ids):
     """what data/photos.json holds: the article pictures (p), then a found picture wherever a place has none. ids: the places that exist"""
     out={k:v for k,v in p.items() if k in ids}
     for k,v in pics.items():
-        if k not in ids or not v or not v[0] or out.get(k): continue
+        if k not in ids or not v or not v[0]: continue
+        if out.get(k) and source_of(v)!='Lost & Hidden Atlas': continue      # the owner's own photograph goes before an article's: he put it there for this place
         out[k]=[v[0],v[1],v[2],v[3],v[4],v[5],'']
     return out
 def _day(v): return str(v[1] if not v[0] else v[6])

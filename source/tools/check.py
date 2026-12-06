@@ -216,6 +216,11 @@ for f in sorted(glob.glob(os.path.join(T,'pics_*.py'))):
         if not photo_find.id_ok(i,ids): err.append(f'{nm}: {i} is not a place id'); continue      # a landmark pin (lm-...) is in no place list
         why=photo_find.row_problem(v)      # a picture only from Wikimedia, a free licence, a photographer's name with no address; or a well-formed "none"
         if why: err.append(f'{nm}: {i}: {why}')
+# ---- the owner's own photographs (source/photos/own/, tools/ownphoto.py): every row has its file, every file a row, and no file says where it was taken ----
+try:
+    import ownphoto; ownphoto.TOOLS=T
+    for _x in ownphoto.problems(REPO): err.append('own photographs: '+_x)
+except ImportError as ex: print('warning: the own photographs were not checked (%s)'%str(ex)[:60])
 # ---- red brick found out later (tools/bricks_*.py, written by tools/brick.py) ----
 for f in sorted(glob.glob(os.path.join(T,'bricks_*.py'))):
     nm=os.path.basename(f)[:-3]

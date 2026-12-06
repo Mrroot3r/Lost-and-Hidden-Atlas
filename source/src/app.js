@@ -2874,7 +2874,11 @@ function photoBy(h){ const d=new DOMParser().parseFromString('<body>'+String(h||
    hold (written since it was made) is asked for as before. */
 let PHX=null, phxWait=null;
 function phxLoad(){ if(!phxWait) phxWait=(AT?AT.fetch('data/photos.json'):fetch('data/photos.json'+VQ)).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>{ PHX=(j&&j.p)||{}; }).catch(()=>{ PHX={}; }); return phxWait; }
-const phxOf=s=>{ const v=PHX&&PHX[s.id]; return Array.isArray(v)?{src:v[0],w:v[1],h:v[2],who:v[3],lic:v[4],page:v[5],where:/commons\.wikimedia\.org/.test(v[5])?'Wikimedia Commons':'Wikipedia',title:v[6]}:v===0?0:undefined; };
+/* Where a stored picture is from, by its page (tools/photo_find.py holds the list of sources and their rules). The owner's own
+   photographs are kept in the repository (source/photos/own/), so their address is given from the Atlas's own, wherever the page runs. */
+const PHOTO_FROM=[[/commons\.wikimedia\.org/,'Wikimedia Commons'],[/(^|\.)loc\.gov\//,'Library of Congress'],[/^source\/photos\/own\//,'Lost & Hidden Atlas']];
+const phxAbs=u=>{ if(/^https?:/.test(u)) return u; try{ return new URL(u,(AT&&AT.base)||document.baseURI).href; }catch(e){ return u; } };
+const phxOf=s=>{ const v=PHX&&PHX[s.id]; return Array.isArray(v)?{src:phxAbs(v[0]),w:v[1],h:v[2],who:v[3],lic:v[4],page:phxAbs(v[5]),where:(PHOTO_FROM.find(x=>x[0].test(v[5]))||[0,'Wikipedia'])[1],title:v[6]}:v===0?0:undefined; };
 function placePhoto(s){ if(PHOTO.has(s.id)) return PHOTO.get(s.id);
   if(!PHX){ return phxLoad().then(()=>placePhoto(s)); }
   { const k=phxOf(s); if(k!==undefined) return Promise.resolve(k||null); }
@@ -2921,7 +2925,7 @@ function photoBig(ph){ let n=$('#photobig');
     n.addEventListener('wheel',e=>{ e.preventDefault(); pzAt(PZ.k*(e.deltaY<0?1.25:.8),e.clientX,e.clientY); },{passive:false}); }
   n.textContent=''; PZ.pts.clear(); PZ.k=1; PZ.x=PZ.y=0; PZ.last=0; n.classList.remove('zoomed');
   const sized=/\/\d+px-[^/]+$/.test(ph.src), big=sized?ph.src.replace(/\/\d+px-([^/]+)$/,'/1280px-$1'):ph.src;
-  const img=el('img',{src:big,draggable:false,alt:ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from Wikimedia Commons'}); img.addEventListener('error',()=>{ if(img.getAttribute('src')!==ph.src) img.src=ph.src; });
+  const img=el('img',{src:big,draggable:false,alt:ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons')}); img.addEventListener('error',()=>{ if(img.getAttribute('src')!==ph.src) img.src=ph.src; });
   if(sized) img.dataset.more=ph.src.replace(/\/\d+px-([^/]+)$/,'/1920px-$1');       /* a sharper copy, asked for only once the picture is pinched bigger */
   n.append(el('button',{class:'pbx',type:'button','aria-label':'Close the photograph',text:'✕'}),img,
     el('p',null,'Photo: '+ph.who+' · '+ph.lic+' · ',ext(ph.page,ph.where),el('span',{class:'pbhint',text:' · Pinch to zoom · Tap to close'}))); n.hidden=false; }
@@ -2932,7 +2936,7 @@ function photoBox(s){ if(!pref('wikiPhotos')||s.mine||navigator.onLine===false) 
      needs no Wikipedia article of its own */
   if(!wikiTitle(s)&&!phxOf(s)) return null;
   const box=el('figure',{class:'dphoto',hidden:true});
-  const fill=ph=>{ const img=el('img',{src:ph.src,alt:ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from Wikimedia Commons',decoding:'async'}); if(ph.w>0&&ph.h>0){ img.width=ph.w; img.height=ph.h; }
+  const fill=ph=>{ const img=el('img',{src:ph.src,alt:ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons'),decoding:'async'}); if(ph.w>0&&ph.h>0){ img.width=ph.w; img.height=ph.h; }
     img.addEventListener('error',()=>{ box.hidden=true; });
     img.title='Tap to see it larger'; img.addEventListener('click',()=>photoBig(ph));
     box.append(img,el('figcaption',null,(ph.title?'From Wikipedia\'s article on '+ph.title+'. ':'')+'Photo: '+ph.who+' · '+ph.lic+' · ',ext(ph.page,ph.where)));
