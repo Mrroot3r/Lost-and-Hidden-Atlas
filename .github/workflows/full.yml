@@ -62,7 +62,7 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/node_modules
         run: |
-          git config --global user.email "ci@example.invalid"; git config --global user.name "full tests"
+          git config --global user.email "none"; git config --global user.name "full tests"
           bash "$RUNNER_TEMP/atlas-build/tools/full_test.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/atlas-build" 2>&1 | tee "$RUNNER_TEMP/full.log"
           exit ${PIPESTATUS[0]}
       - name: The result in a few lines
