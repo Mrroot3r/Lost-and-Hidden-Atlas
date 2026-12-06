@@ -1,0 +1,11 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'excelsior-flour-mill-yankton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Excelsior_Flour_Mill_%28Yankton_SD%29_from_NW_1.JPG/960px-Excelsior_Flour_Mill_%28Yankton_SD%29_from_NW_1.JPG', 900, 576, 'Ammodramus', 'CC0', 'https://commons.wikimedia.org/wiki/File:Excelsior_Flour_Mill_(Yankton_SD)_from_NW_1.JPG', '2026-12-06', 'name'),
+ 'goodfellow-lodge-tonto-natural-bridge':('', '2026-12-06', 'waterfalls, the bridge, trail boardwalks and the canyon; none shows the lodge', 3),
+ 'hotel-duncan-new-haven':('', '2026-12-06', 'a menu of the Hotel Majestic and views of Yale towers from a neighbouring hotel; none shows the building', 3),
+ 'kennedy-building-west-yellowstone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kennedy_Building_West_Yellowstone_Montana.jpeg/960px-Kennedy_Building_West_Yellowstone_Montana.jpeg', 900, 675, 'Ntsimp', 'CC0', 'https://commons.wikimedia.org/wiki/File:Kennedy_Building_West_Yellowstone_Montana.jpeg', '2026-12-06', 'pin+name'),
+ 'madison-hotel-west-yellowstone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Madison_Hotel_West_Yellowstone_Montana.jpg/960px-Madison_Hotel_West_Yellowstone_Montana.jpg', 900, 675, 'Thomas Duesing', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Madison_Hotel_West_Yellowstone_Montana.jpg', '2026-12-06', 'name'),
+ 'old-city-hall-san-diego':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Old_City_Hall_and_buildings_to_the_south%2C_San_Diego%2C_CA.jpg/960px-Old_City_Hall_and_buildings_to_the_south%2C_San_Diego%2C_CA.jpg', 900, 600, 'Joe Mabel', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_City_Hall_and_buildings_to_the_south,_San_Diego,_CA.jpg', '2026-12-06', 'name'),
+ 'sengelmann-hall-schulenburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Main_street_schulenburg_2012.jpg/960px-Main_street_schulenburg_2012.jpg', 900, 600, 'Larry D. Moore', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Main_street_schulenburg_2012.jpg', '2026-12-06', 'pin+name'),
+}
