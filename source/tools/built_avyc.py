@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'anamosa-state-penitentiary':('', '', '', '', 'Looked: Read Wikipedia: labor brought spring 1873, came into operation 1874; no start or finish date for this building.', ''),
+ 'arcola-carnegie-library':('', '', '', '', 'Looked: Read Wikipedia: built in 1905 only; no dates.', ''),
+ 'arlington-plantation-washington-la':('', '', '', '', 'Looked: Read Wikipedia page: says built in 1829, no cornerstone, groundbreaking or finish date.', ''),
+ 'buchanan-st-john-baptist-orthodox':('', '', '', '', 'Looked: Read Canadian Register page: built 1950 only; no dates.', ''),
+ 'coverdale-united-church':('', '', '', '', 'Looked: Read Canadian Register page: no cornerstone or dedication date.', ''),
+ 'first-parish-church-portland-me':('', '', '', '', 'Looked: Read Wikipedia: built 1825 only; no cornerstone or dedication date.', ''),
+ 'first-presbyterian-chester':('', '', '1854-12-25', 'dedicated', "Wikipedia, First Presbyterian Church of Chester: 'The building was dedicated on Christmas Day 1854.' HMdb marker says sanctuary dedicated in 1854. No start date given.", ''),
+ 'fountain-elms-utica':('', '', '1852', 'completed', "Wikipedia, Fountain Elms: 'The original block was completed in 1852' in the Italian Style. Year only; no start date given.", ''),
+ 'glenwood-carnegie-library-ia':('', '', '1907-02-04', 'opened', 'Carnegie Libraries in Iowa Project, Glenwood: opening date Monday, February 4, 1907, evening; its cornerstone date field is blank.', ''),
+ 'idaho-state-sanitarium-nampa-id':('', '', '', '', 'Looked: Read the National Register record page and Asylum Projects page: no cornerstone, start or finish date.', ''),
+ 'immaculate-conception-church-palmer-road':('', '', '', '', 'Looked: Read Canadian Register page: 1891-93 only; no dates.', ''),
+ 'jerusalem-reformed-church-feura-bush':('', '', '', '', 'Looked: Read HMdb marker and Wikipedia Feura Bush: no construction dates.', ''),
+ 'lincoln-lodge':('', '', '', '', 'Looked: Read Wikipedia: built in 1929 only.', ''),
+ 'lyndhurst-bridge':('', '', '1857', 'completed', "Wikipedia, Lyndhurst Bridge: 'having been completed in 1857'. Year only; no start date given.", ''),
+ 'mapleton-carnegie-library-mn':('', '', '1910-02-11', 'dedicated', "Maple River Messenger, 'Mapleton's Carnegie library marks 116 years': 'It was dedicated on February 11, 1910.' No start date given.", ''),
+ 'muncie-carnegie-library':('', '', '1904-01-01', 'dedicated', "Wikipedia, Carnegie Library (Muncie, Indiana): 'The Carnegie Library was dedicated on January 1, 1904.' No start date given.", 'Same page: the foundation was built in 1902 and the building opened to the public in 1904.'),
+ 'new-castle-court-house':('', '', '', '', 'Looked: Read Delaware state page: no construction or finish dates.', ''),
+ 'nypl-hudson-park-library':('', '', '1906', 'completed', "Historic Districts Council, Hudson Park Branch: 'Completed by Carrere & Hastings in 1906'. Year only; no start date given.", ''),
+ 'potter-section-house-anchorage':('', '', '', '', 'Looked: Read Wikipedia: year built only, no dates.', ''),
+ 'ripon-carnegie-library':('', '', '', '', 'Looked: Read Wisconsin Historical Society record: no start or finish date.', ''),
+ 'sod-house-cleo-springs':('', '', '', '', 'Looked: Read Wikipedia: built in 1894 only.', ''),
+ 'tunnicliff-inn-cooperstown':('', '', '', '', 'Looked: Read HMdb marker page: no construction or finish dates.', ''),
+ 'villa-louise-brandon':('', '', '', '', 'Looked: Read Manitoba provincial page and Manitoba Historical Society page: built in 1888 only.', ''),
+ 'wright-cycle-company-dayton':('', '', '', '', 'Looked: Read Wikipedia: business years only, no building start or finish dates.', ''),
+}
