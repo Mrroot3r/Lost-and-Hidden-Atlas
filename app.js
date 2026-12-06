@@ -80,7 +80,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={sign:false,hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -3215,7 +3215,7 @@ function spotCard(){ const c=$('#spotcard'); if(!c) return; const S=U.spots||[],
   const lines=S.map((x,i)=>(i+1)+'. '+x.lat.toFixed(5)+', '+x.lon.toFixed(5)+(x.note?' '+x.note:'')), parts=[]; let cur=[];
   lines.forEach((l,i)=>{ if(cur.length&&cur.map(j=>lines[j]).join('\n').length+l.length+1>1400){ parts.push(cur); cur=[]; } cur.push(i); }); if(cur.length) parts.push(cur);
   const send=el('div',{class:'row',style:'margin-bottom:8px'}); parts.forEach(pt=>{ const a=S[pt[0]], L=shareLinks('lead',{place:'Spots: '+pt.length+' marked for research',where:a.lat.toFixed(5)+', '+a.lon.toFixed(5),text:pt.map(j=>lines[j]).join('\n'),source:'I was there',access:''});
-    send.append(ext(L.form||L.gh,parts.length>1?'Send spots '+(pt[0]+1)+' to '+(pt[pt.length-1]+1):'Send to the public Atlas','btn sm pri spots-send')); });
+    send.append(signLink(ext(L.form||L.gh,parts.length>1?'Send spots '+(pt[0]+1)+' to '+(pt[pt.length-1]+1):'Send to the public Atlas','btn sm pri spots-send'),L)); });
   cp.classList.remove('pri');
   c.append(el('div',{},el('b',{text:S.length+(S.length===1?' spot':' spots')+' to research'}),
     el('p',{text:'Marks you dropped on buildings worth looking into'+(noted?', '+noted+' with a note':'')+'. Send them to the public Atlas to have them researched (a page opens, filled in; press Submit there), then clear them.'}),
@@ -3282,22 +3282,49 @@ function shareLinks(kind,f){ const q=o=>Object.keys(o).filter(k=>o[k]).map(k=>en
   const gh=SHARE.gh+'?'+(kind==='problem'?q({template:'problem.yml',title:'Problem: '+cut(f.place,80),place:f.place+(f.id?' ('+f.id+')':''),problem:f.reason,more:f.text}):kind==='visit'||kind==='lego'
     ?q({template:'visit.yml',title:(kind==='lego'?(/^Building says/.test(f.found||'')?'Stone: ':'Legos: '):'Visit: ')+cut(f.place,80),place:f.place+(f.id?' ('+f.id+')':''),when:f.when,found:f.found,there:f.text,access:f.access,spot:f.spot})
     :q({template:'lead.yml',title:'Lead: '+cut(f.place||'a place',80),place:f.place,where:f.where,know:f.text,source:f.source}));
-  let form='';
-  if(SHARE.form&&SHARE.ent.place){ const e=SHARE.ent, o={}; const put=(k,v)=>{ if(e[k]&&v) o[e[k]]=v; };
+  let form='', vals=null;
+  if(SHARE.form&&SHARE.ent.place){ const e=SHARE.ent, o={}; vals={}; const put=(k,v)=>{ if(e[k]&&v){ o[e[k]]=v; vals[k]=cut(v,1500); } };
     put('kind',kind==='problem'?'A problem with a place':kind==='visit'||kind==='lego'?'A visit report':'A place I know about'); put('place',f.place+(kind!=='lead'&&f.id?' ('+f.id+')':''));
     put('where',kind==='problem'||kind==='lego'?'':kind==='visit'?[f.when?'Visited '+f.when:'',f.spot?'true spot '+f.spot:''].filter(Boolean).join('; '):f.where);
     put('text',kind==='problem'?['Problem: '+(f.reason||''),f.text].filter(Boolean).join('. '):kind==='visit'||kind==='lego'?[f.found,f.text].filter(Boolean).join('. '):f.text); put('source',f.source); put('access',f.access);
     form=SHARE.form+(SHARE.form.indexOf('?')<0?'?':'&')+'usp=pp_url&'+q(o); }
-  return {gh:gh,form:form}; }
+  return {gh:gh,form:form,vals:vals}; }
+/* ---- a signature on what this device sends (the owner, December 5, 2026: "is there some sort of way to have a this was sent from this
+   installation of the app") ----
+   Off unless the reader switches on "Sign what I send" in Settings: a signature is the same key each time, so it ties a reader's reports
+   together, and nobody is given that without asking. With it on, a key pair is made on the device (ECDSA, P-256). The private half is
+   kept by the browser as a key that cannot be exported, in a store of its own that no backup carries; the public half can be copied from
+   Settings. Each Send link to the form then ends its words with one bracketed mark, signed over the form's six answers and the minute
+   (tools/sigrule.py checks it, and says what the mark is). A link is made unsigned first and signed a moment later, so a tap in that
+   instant sends an unsigned report, which is only a tip like any other. Tests: tools/sign_test.js, tools/sigrule_test.py. */
+const SIG={p:null,key:null,pub:'',id:''}, SIG_F=['kind','place','where','text','source','access'], SIG_ROOM=140;
+const b64u=buf=>btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const sigNorm=t=>String(t==null?'':t).replace(/[ \t\r\n\u00a0]+/g,' ').replace(/^ +| +$/g,'');
+function sigInit(){ if(SIG.p) return SIG.p;
+  SIG.p=(async()=>{ if(!(window.crypto&&crypto.subtle&&window.indexedDB)) throw new Error('this browser cannot sign');
+    const db=await new Promise((res,rej)=>{ const r=indexedDB.open('lost-hidden-atlas-key',1); r.onupgradeneeded=()=>r.result.createObjectStore('k'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+    let pair=await new Promise((res,rej)=>{ const q=db.transaction('k').objectStore('k').get('pair'); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); });
+    if(!pair){ pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+      await new Promise((res,rej)=>{ const tx=db.transaction('k','readwrite'); tx.objectStore('k').put(pair,'pair'); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); dlog('sign','a key was made on this device'); }
+    const raw=await crypto.subtle.exportKey('raw',pair.publicKey); SIG.pub=b64u(raw); SIG.key=pair.privateKey;
+    SIG.id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join(''); return SIG; })();
+  SIG.p.catch(e=>{ SIG.p=null; dlog('sign','no key: '+((e&&e.message)||e)); }); return SIG.p; }
+async function sigTag(v){ const S=await sigInit(), t=Math.floor(Date.now()/60000), msg=['atlas-sig-v1',String(t)].concat(SIG_F.map(k=>sigNorm(v[k]))).join('\n');
+  return '[signed by this phone k='+S.id+' t='+t+' s='+b64u(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},S.key,new TextEncoder().encode(msg)))+']'; }
+function signLink(a,L){ if(!a||!L||!L.form||!L.vals||!pref('sign')) return a;
+  const v=Object.assign({},L.vals); v.text=cut(v.text||'',1500-SIG_ROOM);      /* room is left for the mark inside the form's limit */
+  sigTag(v).then(tag=>{ const e=SHARE.ent, o={}; v.text=(v.text?v.text+' ':'')+tag; Object.keys(v).forEach(k=>{ if(e[k]&&v[k]) o[e[k]]=v[k]; });
+    a.href=SHARE.form+(SHARE.form.indexOf('?')<0?'?':'&')+'usp=pp_url&'+Object.keys(o).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(o[k])).join('&'); a.dataset.signed=SIG.id; },()=>{});
+  return a; }
 /* one link that sends a spot, coordinates already filled in: from a field-log note or a long press on the map */
 /* one quiet line under the two kinds of button, so it is plain which is which */
 const WHICH=()=>el('p',{class:'which',text:'My places stay on this device. The public Atlas is the map everyone sees: what you send is checked before it goes on.'});
-function spotLink(name,la,lo,text,label){ const L=shareLinks('lead',{place:name||'',where:(+la).toFixed(5)+', '+(+lo).toFixed(5),text:text||'',source:'I was there',access:''}); return ext(L.form||L.gh,label||'Send this spot to the public Atlas','btn sm spot-send'); }
+function spotLink(name,la,lo,text,label){ const L=shareLinks('lead',{place:name||'',where:(+la).toFixed(5)+', '+(+lo).toFixed(5),text:text||'',source:'I was there',access:''}); return signLink(ext(L.form||L.gh,label||'Send this spot to the public Atlas','btn sm spot-send'),L); }
 function shareBox(kind,f){ const L=shareLinks(kind,f), cp=el('button',{class:'btn sm',type:'button'},'Copy as text'); cp.addEventListener('click',()=>copy(shareText(kind,f),cp));
   return el('div',{class:'sharebox'},
     el('p',{class:'snote',style:'display:block',text:(kind==='problem'||kind==='lego'||kind==='stone'?'Send this':kind==='visit'?'Send this report':'Send this place')+' so the map can be corrected for everyone. A page opens with it filled in; nothing is sent until you press Submit there. What you send is public, so leave out anything private. Reports are checked before the map changes.'}),
     el('div',{class:'row'},
-      L.form?ext(L.form,'Send it (no account needed)','btn pri share-form'):null,
+      L.form?signLink(ext(L.form,'Send it (no account needed)','btn pri share-form'),L):null,
       ext(L.gh,L.form?'Post it on GitHub':'Post it on GitHub (free account)','btn sm share-gh'),cp)); }
 /* ---------- visit reports ----------
    What was really there when the owner went: U.visits[id] = [{t:'2026-11-16', v:'found'|'else'|'nothing'|'blocked', x: what is there,
@@ -3489,6 +3516,14 @@ function dataSections(v){
     const dsec=sec('Debug report',false,[P('When something goes wrong, or looks wrong, this helps find out why. The app keeps a short diary of what it did and the reasons: which pictures made which pins and how far apart they were, what was opened, any fault. Nothing is sent by itself. "Save debug report" makes one file with the diary, your settings and your last three walks: the track, and where and when each picture was taken, but no pictures. An older walk comes too when it is the one showing on the map.'),
       P('It holds where you walked. Hand it only to somebody you would tell that.'),cnt,el('div',{class:'row'},sv,cl)]);
     dsec.addEventListener('toggle',say); say(); v.append(dsec); }
+  /* signing what is sent: one switch, and the key's public half once it is on */
+  { const box=el('div',{id:'sign-box'}), draw=()=>{ box.textContent=''; if(!pref('sign')) return;
+      sigInit().then(S=>{ if(!pref('sign')) return; box.textContent=''; const cp=el('button',{class:'btn sm',id:'sign-copy',type:'button'},'Copy this device\u2019s public key'); cp.addEventListener('click',()=>copy(S.pub,cp));
+          box.append(el('p',null,'This device\u2019s key: ',el('b',{id:'sign-key',class:'mono',text:S.id})),el('div',{class:'row'},cp),
+            P('Give the public key, once, to whoever keeps the Atlas, so they know which reports are yours. The private half never leaves this device and is in no backup; removing the app or clearing its data makes a new key.')); },
+        ()=>{ box.textContent=''; box.append(P('This device could not make a key, so nothing will be signed.')); }); };
+    v.append(sec('Signing what you send',false,[P('Off unless you switch it on. With it on, what you send to the public Atlas from this device ends with one line of letters, a signature, so the Atlas can tell your reports from a stranger\u2019s. The signature is public and comes from the same key each time, so your reports can be seen to come from one device.'),
+      el('label',{class:'lopt',for:'set-sign'},el('input',{type:'checkbox',id:'set-sign',checked:!!pref('sign'),onchange:e=>{ setPref('sign',e.target.checked); draw(); }}),el('span',null,'Sign what I send')),box])); draw(); }
   /* your data */
   const out=el('textarea',{id:'bk-out',readOnly:true,style:'min-height:90px;font-family:var(--fm);font-size:11.5px'});
   const dump=()=>JSON.stringify(U);
@@ -3726,7 +3761,7 @@ function fixWords(o){ if(!o||!o.n) return 'no fixes written down (a recording fr
    pin it went to, the pins themselves), but no picture, not even a preview. It holds where the reader walked, and says so. */
 function debugReport(){ const done3=(U.logs||[]).filter(l=>l!==rec&&!l.loose), seen=shownLog&&logById(shownLog), walks=done3.slice(0,3).concat(seen&&seen!==rec&&done3.indexOf(seen)>=3?[seen]:[]).map(l=>Object.assign({},l,{media:(l.media||[]).map(m=>{ const c=Object.assign({},m); delete c.th; return c; })})), ids=new Set(walks.map(l=>l.id));
   const o={atlas:'debug',v:2,made:new Date().toISOString(),where:NATIVE?'android':'web',ua:navigator.userAgent,screen:[innerWidth,innerHeight,+(window.devicePixelRatio||1).toFixed(2)],data:(AT&&AT.dataV)||null,
-    set:U.set||{},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).filter(l=>!l.loose).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
+    set:U.set||{},sign:{on:!!pref('sign'),id:SIG.id,pub:SIG.pub},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).filter(l=>!l.loose).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
     diary:dbg,walks:walks,pins:(U.custom||[]).filter(x=>x.from&&x.from.ph&&ids.has(x.from.log)).map(x=>U.moved[x.id]?Object.assign({},x,{to:U.moved[x.id]}):x)};   /* to: where the reader moved the pin, beside where the camera stood */
   const done=()=>JSON.stringify(o);
   if(!NATIVE) return Promise.resolve(done());
@@ -3782,6 +3817,7 @@ if(AT){ const look=()=>AT.check().then(r=>{ if(r.state==='updated'){ banner('New
 /* a link to a place, opened by the Android app (MainActivity.java hands over what follows the # of the link): open that place.
    Returns false while the places are not loaded yet or when nobody has that id, and the app asks again. */
 window.atlasOpen=function(id){ try{ id=decodeURIComponent(String(id||'').replace(/^#/,'')); }catch(e){ id=String(id||''); } const s=id&&(byId(id)||byId(ALIAS[id])); if(!s) return false; select(s,true); return true; };
+if(pref('sign')) sigInit().catch(()=>{});
 dlog('start',(NATIVE?'the Android app':'the web page')+', screen '+innerWidth+' by '+innerHeight+', '+sites().length+' places, '+(U.logs||[]).length+' walk'+((U.logs||[]).length===1?'':'s')+', '+(U.custom||[]).length+' of my own'+((AT&&AT.dataV)?', data '+AT.dataV:''));
 if(NATIVE) try{ AT.call('status').then(st=>dlog('phone',JSON.stringify(st).slice(0,380)),()=>{}); }catch(e){}
 (function fromHash(){ const id=decodeURIComponent((location.hash||'').replace(/^#/,'')); const s=id&&(byId(id)||byId(ALIAS[id])); if(s) select(s,true); })();      /* a link to a replaced id opens the entry that replaced it */
