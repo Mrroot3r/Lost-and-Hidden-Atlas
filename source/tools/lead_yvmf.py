@@ -1,0 +1,15 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L1224a92628':('nosource', '', "St. Mary's Academy", 'Oklahoma City, OK', "Wikipedia (Mount St. Mary High School) gives only the school's founding by the Sisters of Mercy in Oklahoma City in 1903; the building's description comes only from two crowd-written Waymarking entries that disagree (a five-storey brick and stone building with a cornerstone of December 12, 1903, against a four-storey brick Gothic building); the school's own history page answered 404. Probably the building meant, but too thin for an entry"),
+ 'L182013fc2d':('added', 'ame-church-oddfellows-hall-woodstock', 'Other Woodstock Register entries (Carleton Lodge Oddfellows Hall, former Woodstock African Methodist Episcopal church, 115 St. James Street; Newnham & Slipp Pharmacy, 604 Main Street)', 'Woodstock, NB', ''),
+ 'L189c37f3e5':('gone', '', 'early Atlanta city hall', 'Atlanta, Georgia', "Lost 1885 demolished. Wikipedia, Atlanta City Hall: the first city hall, a two-storey brick building opened October 17, 1854 on the site of today's Georgia State Capitol, was demolished in 1885; the video's 'old city hall' is taken to be it (the 1882-1911 hall in the old chamber of commerce building at Pryor and Hunter is the other candidate; its fate was not read)"),
+ 'L2349e903ce':('onmap', 'mount-royal-hotel-montreal', 'Mount Royal Hotel, rue Peel', 'Montreal, Quebec', ''),
+ 'L24db5f36b6':('added', 'mayowood-rochester-mn', 'Mayowood Historic District', 'Rochester, MN (43.994536, -92.519163)', ''),
+ 'L3e209ade30':('added', 'morrison-hall-wichita-state', 'University of Wichita library (Morrison Hall?)', 'Wichita, Kansas', ''),
+ 'L417835f187':('gone', '', "Queen's Hotel", 'Montreal, Quebec', "Lost 1988 demolished. Archiseek (archiseek.com, 1893 Queen's Hotel, Montreal): the red sandstone hotel at Saint-Jacques and Peel by A. F. Dunlop was demolished in 1988, empty since 1977"),
+ 'L72b2607d7f':('nosource', '', 'Clifton Park Village general store', 'Clifton Park, NY (HMdb 198016, 1716 US 9, 42.86509, -73.77043)', "HMdb 198016 (General Store marker, photographed May 2022) says only 'C. 1850, original store and post office serving Clifton Park Village'; HMdb 136089 says the buildings were condemned; the 2025 redevelopment article (Magic 100.5) speaks of keeping the hotel and says nothing of the store. Too little for an entry of its own and its survival is not confirmed; the hotel beside it is on the map as clifton-park-hotel"),
+ 'L90a1e01c26':('added', 'execution-rocks-light', 'Execution Rocks and Stepping Stones lights', 'Long Island Sound off Port Washington and Kings Point, NY (40.878056, -73.738056; 40.824167, -73.775)', ''),
+ 'La9e217ab8a':('added', 'george-s-hunt-block-portland', 'George S. Hunt Block', 'Portland, Maine', ''),
+ 'Lc8ff16fe13':('added', 'st-pauls-church-new-haven', "St. Paul's Church (1830)", 'New Haven, Connecticut', ''),
+}
