@@ -5,7 +5,7 @@
 const { chromium, devices } = require('playwright'); const fs = require('fs');
 (async()=>{
   const fails=[]; const ok=(name,cond,extra)=>{ console.log((cond?'ok   ':'FAIL ')+name+(extra!==undefined?'  ['+extra+']':'')); if(!cond) fails.push(name); };
-  const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY||'http://x',bypass:'localhost,127.0.0.1'}});
+  const b=await chromium.launch(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{});      // the route map needs the base map's tiles: through this machine's proxy where there is one, straight out where there is none (GitHub)
   const c=await b.newContext(Object.assign({},devices['Pixel 7'],{acceptDownloads:true})); const p=await c.newPage(); const errs=[];
   p.on('pageerror',e=>errs.push(e.message));
   const url=process.argv[2]||'http://localhost:8766/index.html';
