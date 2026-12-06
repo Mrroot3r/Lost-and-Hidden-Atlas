@@ -29,7 +29,7 @@ py(){ local f="$1"; shift; sec "$f" "${LINES:-3}" python3 "$T/$f" "$@"; }       
 js(){ sec "$1" "${2:-4}" bash -c "cd '$REPO' && node '$T/$1' $URL"; }                       # a page test, on the web build
 cd "${TMPDIR:-/tmp}"
 sec "check.py (sources)" 4 python3 "$T/check.py" "$REPO" --sources
-py lidar_test.py; py tidy_test.py; py leadq_test.py; py inboxrule_test.py; py sigrule_test.py; py inbox_sig_test.py; py form_test.py; py health_test.py; py photo_find_test.py; py ownphoto_test.py; py loc_find_test.py; py make_test.py
+py lidar_test.py; py tidy_test.py; py leadq_test.py; py inboxrule_test.py; py sigrule_test.py; py inbox_sig_test.py; py form_test.py; py health_test.py; py photo_find_test.py; py ownphoto_test.py; py photo_inbox_test.py; py loc_find_test.py; py make_test.py
 sec retry_test.sh 2 bash "$T/retry_test.sh"
 py brick_test.py; py fact_test.py; py waiting_test.py; py publish_test.py "$REPO"; py placepick_test.py; py spotlines_test.py; py videos_test.py
 py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; py arch_test.py; py stone_test.py; py builtrule_test.py

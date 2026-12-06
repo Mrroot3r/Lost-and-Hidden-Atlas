@@ -8,8 +8,13 @@
    repository is the one to edit: after a change the owner pastes it over the old one and deploys a new version.
    Test: tools/receiver_test.js runs this same file against stand-ins for Google's services.
 
-   What it will not do: share a file, hand back a link to one, run for more than DAY_MAX photos a day, or keep anything about the
-   sender except what the row shows (no address, no account: Google gives a web app neither). */
+   What it will not do: share a file, hand back a link to one, take more than DAY_MAX photos a day, or keep anything about the
+   sender except what the row shows (no address, no account: Google gives a web app neither).
+
+   The maintainer's side. A session cannot take a picture out of Drive in a usable form, so this script hands the rows and a
+   picture to whoever sends the review key with the asking (do: 'list', 'fetch', 'drop'). The script makes that key itself and
+   writes it to a text file, "Atlas photo review key.txt", in the same private folder: only the owner's own Drive can read it,
+   and it is never written anywhere else (CLAUDE.md). To change the key, run newReviewKey() from this editor. */
 
 var SHEET_ID = '1L_-8TPkMWUB1lA-bdxLySLpymg7i4LwNlWQTORR03C8';   /* the Atlas's answer sheet (tools/inbox.py reads the same one) */
 var TAB = 'Photos', FOLDER = 'Atlas photo inbox';
@@ -18,14 +23,14 @@ var TERMS = ['p1'];                                              /* the versions
 var COLS = ['When (UTC)', 'Place id', 'Name', 'Lat', 'Lon', 'Credit', 'Terms', 'App', 'Bytes', 'SHA-256', 'Drive file', 'Key', 'T', 'Sig'];
 
 function doGet(e) {
-  try { tab_(); folder_(); return out_({ ok: true, what: 'Lost & Hidden Atlas photo receiver', v: 1, ready: true }); }
+  try { tab_(); folder_(); key_(); return out_({ ok: true, what: 'Lost & Hidden Atlas photo receiver', v: 1, ready: true }); }
   catch (err) { return out_({ ok: true, what: 'Lost & Hidden Atlas photo receiver', v: 1, ready: false, why: String(err && err.message || err).slice(0, 200) }); }
 }
 
 function doPost(e) {
   var o;
   try { o = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, why: 'words', say: 'That was not a photo from the Atlas.' }); }
-  try { return out_(take_(o)); }
+  try { return out_(o && o.v === 1 && o.do ? review_(o) : take_(o)); }
   catch (err) { return out_({ ok: false, why: 'error', say: 'The Atlas could not save that photo just now. Try again later.' }); }
 }
 
@@ -67,6 +72,52 @@ function take_(o) {
   } finally { lock.releaseLock(); }
 }
 
+/* what a maintainer's session asks for, with the review key: the rows, one picture, or a picture put in the bin once dealt with */
+function review_(o) {
+  var key = key_();
+  if (typeof o.key !== 'string' || o.key !== key) return no_('key', 'That needs the review key.');
+  if (o.do === 'list') {
+    var sheet = tab_(), n = sheet.getLastRow(), rows = [];
+    if (n > 1) {
+      var from = Math.max(2, n - 500 + 1), vals = sheet.getRange(from, 1, n - from + 1, COLS.length).getValues();
+      for (var i = 0; i < vals.length; i++) rows.push({ n: from + i, v: vals[i].map(function (c) { return c instanceof Date ? c.toISOString() : c; }) });
+    }
+    return { ok: true, cols: COLS, rows: rows };
+  }
+  if (o.do === 'fetch' || o.do === 'drop') {
+    var file = inbox_(o.file);
+    if (!file) return no_('file', 'There is no such picture in the photo folder.');
+    if (o.do === 'drop') { file.setTrashed(true); return { ok: true }; }
+    return { ok: true, name: file.getName(), b64: Utilities.base64Encode(file.getBlob().getBytes()) };
+  }
+  return no_('words', 'That is not something the receiver does.');
+}
+
+/* a picture in the photo folder, by its Drive id: nothing else in the owner's Drive is ever handed over or binned */
+function inbox_(id) {
+  if (!/^[A-Za-z0-9_-]{5,120}$/.test(String(id || ''))) return null;
+  try {
+    var f = DriveApp.getFileById(String(id));
+    if (f.isTrashed() || !/\.jpg$/.test(f.getName())) return null;
+    var want = folder_().getId(), P = f.getParents();
+    while (P.hasNext()) if (P.next().getId() === want) return f;
+  } catch (err) {}
+  return null;
+}
+
+/* the review key: made once, kept in the script's properties and in a text file in the private folder */
+function key_() {
+  var P = PropertiesService.getScriptProperties(), k = P.getProperty('review');
+  if (k) return k;
+  return newReviewKey();
+}
+function newReviewKey() {
+  var k = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+  folder_().createFile('Atlas photo review key.txt', k, 'text/plain');
+  PropertiesService.getScriptProperties().setProperty('review', k);
+  return k;
+}
+
 /* the Photos tab of the answer sheet, made with its headings the first time */
 function tab_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SHEET_ID), sheet = ss.getSheetByName(TAB);
@@ -85,7 +136,8 @@ function folder_() {
 /* words for a cell: one line, cut, and never beginning with a sign a spreadsheet reads as a formula */
 function text_(v, n) {
   var s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s=+\-@]+/, '').replace(/\s+$/, '');
-  return s.slice(0, n);
+  s = s.slice(0, n);
+  return /^[\d\s.,:\/-]+$/.test(s) ? "'" + s : s;      /* only figures: a leading apostrophe keeps it as words in the sheet */
 }
 function num_(v, max) { return typeof v === 'number' && isFinite(v) && Math.abs(v) <= max ? Math.round(v * 1e6) / 1e6 : ''; }
 function hex_(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) { var b = (bytes[i] & 255).toString(16); s += b.length < 2 ? '0' + b : b; } return s; }

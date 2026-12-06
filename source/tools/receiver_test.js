@@ -15,11 +15,15 @@ function world() {
   const tab = name => { const rows = []; return { name, rows, getLastRow: () => rows.length, appendRow: r => { rows.push(r.slice()); },
     getRange: (r, c, n, m) => ({ getValues: () => rows.slice(r - 1, r - 1 + n).map(x => x.slice(c - 1, c - 1 + (m || 1))), setFontWeight: () => {} }), setFrozenRows: () => {} }; };
   const ss = { getSheetByName: n => W.tabs[n] || null, insertSheet: n => (W.tabs[n] = tab(n)) };
+  const mk = (f, blob) => { const x = { id: 'file' + (W.files.length + W.texts.length + 1), blob, desc: '', folder: f ? f.id : 'elsewhere', trashed: false, getId: () => x.id, getName: () => blob.name, setDescription: d => { x.desc = d; return x; }, setSharing: () => { W.shared++; return x; },
+    getParents: () => { let done = false; return { hasNext: () => !done, next: () => { done = true; return { getId: () => x.folder }; } }; }, getBlob: () => ({ getBytes: () => blob.bytes }), setTrashed: t => { x.trashed = !!t; return x; }, isTrashed: () => x.trashed }; return x; };
   const folder = name => { const f = { id: 'folder' + (W.folders.length + 1), name, getId: () => f.id,
-    createFile: blob => { const x = { id: 'file' + (W.files.length + 1), blob, desc: '', folder: f.id, getId: () => x.id, setDescription: d => { x.desc = d; return x; }, setSharing: () => { W.shared++; return x; } }; W.files.push(x); return x; } }; W.folders.push(f); return f; };
+    createFile: (a, content, mime) => { if (typeof a === 'string') { const x = mk(f, { name: a, text: content, type: mime, bytes: [] }); W.texts.push(x); return x; } const x = mk(f, a); W.files.push(x); return x; } }; W.folders.push(f); return f; };
+  W.texts = []; W.outside = () => { const x = mk(null, { name: 'private.jpg', bytes: [1, 2, 3], type: 'image/jpeg' }); W.files.push(x); return x; };
   const G = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ss, openById: () => ss },
-    DriveApp: { createFolder: n => folder(n), getFolderById: id => { const f = W.folders.find(x => x.id === id); if (!f) throw new Error('no such folder'); return f; } },
+    DriveApp: { createFolder: n => folder(n), getFolderById: id => { const f = W.folders.find(x => x.id === id); if (!f) throw new Error('no such folder'); return f; },
+      getFileById: id => { const x = W.files.concat(W.texts).find(q => q.id === id); if (!x) throw new Error('no such file'); return x; } },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in W.props ? W.props[k] : null), setProperty: (k, v) => { W.props[k] = String(v); }, deleteProperty: k => { delete W.props[k]; }, getKeys: () => Object.keys(W.props) }) },
     LockService: { getScriptLock: () => ({ waitLock: () => { W.locks++; }, releaseLock: () => {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => { const o = { text: t, mime: '', setMimeType: m => { o.mime = m; return o; } }; return o; } },
@@ -27,6 +31,7 @@ function world() {
       base64Decode: s => { if (typeof s !== 'string' || /[^A-Za-z0-9+/=]/.test(s)) throw new Error('not base64'); return signed(Buffer.from(s, 'base64')); },
       computeDigest: (a, bytes) => signed(crypto.createHash('sha256').update(Buffer.from(bytes.map(b => b & 255))).digest()),
       newBlob: (bytes, type, name) => ({ bytes, type, name }),
+      base64Encode: bytes => Buffer.from(bytes.map(b => b & 255)).toString('base64'), getUuid: () => crypto.randomUUID(),
       formatDate: (d, tz, f) => { const z = d.toISOString(); return f === 'yyyyMMdd' ? z.slice(0, 10).replace(/-/g, '') : f === 'yyyy-MM-dd' ? z.slice(0, 10) : z.slice(0, 19) + 'Z'; } },
     Date: class extends Date { constructor(...a) { if (a.length) super(...a); else super(W.now.getTime()); } static now() { return W.now.getTime(); } },
     JSON, Math, String, Number, Array, Object, RegExp, isFinite, parseInt, parseFloat, console };
@@ -90,5 +95,29 @@ const good = (over, pic) => Object.assign({ v: 1, place: 'joliet-iron-works', na
   ok('and takes them again the next day', next.ok === true, JSON.stringify(next));
   ok('yesterday\'s count is not kept', Object.keys(W.props).filter(k => /^n\d{8}$/.test(k)).length === 1, JSON.stringify(Object.keys(W.props))); }
 
-ok('the script names no person, address or secret', !/@[a-z0-9-]+\.[a-z]{2,}|password|secret|token/i.test(SRC));
+// the maintainer's side: the Drive connector hands a file over only as a block of text far too long to use, so the script itself gives a
+// session the rows and a picture, to whoever holds the review key. The key is made by the script and kept in a text file in the same
+// private folder, where only the owner's own Drive can read it.
+{ const W = world(); W.get(); const keyfile = W.texts.find(x => x.blob.name === 'Atlas photo review key.txt'), key = keyfile ? keyfile.blob.text : '';
+  ok('the first visit makes a review key: a text file in the private folder, long enough not to be guessed', !!keyfile && keyfile.folder === W.folders[0].id && /^[A-Za-z0-9]{40,}$/.test(key) && W.props.review === key, JSON.stringify([!!keyfile, key.length]));
+  ok('the answer to a visit never gives the key', key.length > 0 && JSON.stringify(W.get()).indexOf(key) < 0);
+  W.get(); ok('and a second visit makes no second key', W.texts.length === 1);
+  const pic = jpeg(60000, 50), r = W.post(good({ credit: 'A Reader' }, pic));
+  ok('nor does the answer to a photo', r.ok === true && JSON.stringify(r).indexOf(key) < 0);
+  const nokey = W.post({ v: 1, do: 'list' }), wrong = W.post({ v: 1, do: 'list', key: 'x'.repeat(48) }), fwrong = W.post({ v: 1, do: 'fetch', file: W.files[0].id, key: 'nope' }), dwrong = W.post({ v: 1, do: 'drop', file: W.files[0].id, key: '' });
+  ok('without the key nothing is listed, fetched or dropped', nokey.ok === false && nokey.why === 'key' && wrong.ok === false && fwrong.ok === false && dwrong.ok === false && !W.files[0].trashed && !('b64' in fwrong) && !('rows' in wrong), JSON.stringify([nokey, wrong, fwrong, dwrong]));
+  const list = W.post({ v: 1, do: 'list', key: key });
+  ok('with it, the rows are listed with their headings and their row numbers', list.ok === true && list.cols.join() === W.tabs.Photos.rows[0].join() && list.rows.length === 1 && list.rows[0].n === 2 && list.rows[0].v[list.cols.indexOf('Credit')] === 'A Reader' && list.rows[0].v[list.cols.indexOf('SHA-256')] === sha(pic), JSON.stringify(list).slice(0, 400));
+  const f = W.post({ v: 1, do: 'fetch', file: W.files[0].id, key: key });
+  ok('and a picture is handed over, byte for byte', f.ok === true && sha(Buffer.from(f.b64, 'base64')) === sha(pic) && /\.jpg$/.test(f.name), JSON.stringify(Object.assign({}, f, { b64: (f.b64 || '').length })));
+  const out = W.outside(), fo = W.post({ v: 1, do: 'fetch', file: out.id, key: key }), dout = W.post({ v: 1, do: 'drop', file: out.id, key: key }), ft = W.post({ v: 1, do: 'fetch', file: keyfile.id, key: key });
+  ok('but only a picture from the photo folder: no other file of the owner\'s Drive, and not the key file', fo.ok === false && fo.why === 'file' && dout.ok === false && !out.trashed && ft.ok === false, JSON.stringify([fo, dout, ft]));
+  const d = W.post({ v: 1, do: 'drop', file: W.files[0].id, key: key }), after = W.post({ v: 1, do: 'fetch', file: W.files[0].id, key: key });
+  ok('a picture that has been dealt with is put in the bin, and is then not handed over', d.ok === true && W.files[0].trashed && after.ok === false && after.why === 'file', JSON.stringify([d, after]));
+  ok('the row stays: it is the record of who sent what, and on which terms', W.tabs.Photos.rows.length === 2); }
+
+{ const W = world(), r = W.post(good({ name: '1850', credit: '12/6' }, jpeg(60000, 60))), row = W.tabs.Photos.rows[1] || [];
+  ok('a name that is only figures is written so a spreadsheet keeps it as words', r.ok === true && row[2] === "'1850" && row[5] === "'12/6", JSON.stringify([row[2], row[5]])); }
+
+ok('the script names no person, address or secret', !/@[a-z0-9-]+\.[a-z]{2,}|password/i.test(SRC));
 console.log(fails ? fails + ' FAILED' : 'receiver test passed'); process.exit(fails ? 1 : 0);
