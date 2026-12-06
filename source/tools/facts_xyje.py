@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'commerce-trust-building-kansas-city-mo':{'built_as':('bank and office building', 'Clio: shared headquarters of the National Bank of Commerce and Commerce Trust Company'), 'material':('granite; stone', 'National Register form, Commerce Trust Company Historic District (2015): granite clads the base, stone the shaft and capital'), 'now':('bank', 'Wikipedia: Commerce has continued to use the original building'), 'style':('Beaux Arts', "National Register form (2015): 'a sixteen-story Beaux Arts style rectangular office building'")},
+ 'masonic-temple-lowell':{'built_as':('Masonic temple', 'Doors Open Lowell sheet (2024)'), 'masonic':('lodge', 'Doors Open Lowell sheet (2024): built for the Masons, who moved in in 1928'), 'material':('sandstone; brick', 'Doors Open Lowell sheet (2024): Dutton Street front of sandstone, sides and rear of yellow brick'), 'now':('Masonic temple', 'Doors Open Lowell sheet (2024): has served the Masons ever since'), 'style':('Neoclassical Revival', 'Doors Open Lowell sheet (2024)')},
+ 'mckinney-stables-cuba-ny':{'built_as':('horse stable', 'Wikipedia: built to house the trotter McKinney and his offspring'), 'material':('concrete block; terracotta', 'Wikipedia: a concrete block and terra cotta horse barn')},
+ 'the-tavern-eufaula':{'built_as':('inn', "National Register form (1970): 'Built as an inn'"), 'material':('wood', "National Register form (1970): a frame building of hand-hewn timbers; Register list: Eufaula's oldest frame structure")},
+}
