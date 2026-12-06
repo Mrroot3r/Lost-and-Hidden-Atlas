@@ -2079,15 +2079,25 @@ function photoPick(){ looseTidy(); sheetMode='pick'; $('#sheet-t').textContent='
 /* A pin of the reader's own steps aside, kept but not shown, where the public Atlas has a place sent in by a reader (twins()). A photo
    taken at such a place therefore made a pin nobody could see or open: the owner's photo of the tiles in the park "did nothing", three
    times (December 6, 2026). So no pin is made there: the public place is opened, with a line saying why. */
-function photoTwin(o,nm){ const t=twins().get(o.id), b=t&&BASE.find(q=>q.id===t); if(!b) return null;
-  dropPin(o); dlog('photo',nm+': the Atlas already has a place there ('+b.id+'), so no pin was made; it was opened');
-  closeSheet(); refresh(); select(b,true); banner('The Atlas already has a place where that photo was taken: \u201c'+b.name+'\u201d. No new pin was made.',false,9000); return b; }
+function photoTwin(o,nm,m){ const t=twins().get(o.id), b=t&&BASE.find(q=>q.id===t); if(!b) return null;
+  /* The reader is asked (the owner, the same day: "I'd like ... an option to make a new pin anyways, because it is a slightly different
+     spot"). Nothing is kept while the question stands: the pin and its photo are taken out, and put back only if the reader says so,
+     marked to be shown beside the public place (U.keep, as "Show my copy" does). */
+  dropPin(o); const far=Math.round(hav(o.lat,o.lon,b.lat,b.lon)*1609.344);
+  dlog('photo',nm+': the Atlas already has a place there ('+b.id+', '+far+' m away); asked');
+  sheetMode='pick'; $('#sheet').hidden=false; const lb=$('#sheet-b'); lb.textContent=''; lb.scrollTop=0; $('#sheet-t').textContent='The Atlas has a place here';
+  lb.append(el('p',{class:'pickp',text:'The Atlas already has a place where that photo was taken: “'+b.name+'”, about '+far+' m from where the photo says you stood.'}),
+    el('div',{class:'row'},
+      el('button',{class:'btn pri',type:'button',id:'twin-open',onclick:()=>{ dlog('photo',nm+': opened '+b.id+', no pin made'); closeSheet(); refresh(); select(b,true); }},'Open that place'),
+      el('button',{class:'btn',type:'button',id:'twin-make',onclick:()=>{ const l=looseLog(); if(!U.keep) U.keep={}; U.keep[o.id]=1; U.custom.push(o); if(m){ m.pp=o.id; l.media=l.media.filter(q=>q.id!==m.id); l.media.push(m); }
+        saveNow(); dlog('photo',nm+': pin '+o.id+' made anyway, beside '+b.id); closeSheet(); refresh(); const y=byId(o.id); if(y) select(y,true); }},'Make my own pin here anyway')));
+  return b; }
 /* pins this way that lost their photo and that the reader never touched: left behind by the fault above */
 function looseTidy(){ const l=logById(LOOSE); if(!l) return 0; const has=new Set((l.media||[]).map(m=>m.pp)), gone=logPins(l).gone.filter(x=>!has.has(x.id));
   gone.forEach(x=>dropPin(x)); if(gone.length){ dlog('photo',gone.length+' leftover hidden photo pin'+(gone.length===1?'':'s')+' cleared'); refresh(); } return gone.length; }
 function photoPlace(x){ const l=looseLog(), had=l.media.find(m=>m.id===x.id), old=had&&had.pp&&(U.custom||[]).find(q=>q.id===had.pp), nm=x.name||'photo';
   const show=o=>{ closeSheet(); refresh(); const y=byId(o.id); if(y) select(y,true); return y; };
-  if(old){ const b=photoTwin(old,nm); if(b) return Promise.resolve(b); dlog('photo',nm+': already on pin '+old.id+', opened'); show(old); return Promise.resolve(old); }
+  if(old){ const b=photoTwin(old,nm,had); if(b) return Promise.resolve(b); dlog('photo',nm+': already on pin '+old.id+', opened'); show(old); return Promise.resolve(old); }
   return AT.call('photoPlace',{id:x.id}).catch(e=>({none:true,why:(e&&e.message)||'the phone did not answer'})).then(p=>{
     const got=!!p&&!p.none&&isFinite(p.la)&&isFinite(p.lo)&&p.la!=null&&p.lo!=null, t=Math.round((x.taken||(x.modified||0)*1000||Date.now())/1000);
     const m={k:'i',id:x.id,n:nm,t:t}; if(got){ m.la=+(+p.la).toFixed(6); m.lo=+(+p.lo).toFixed(6); }
@@ -2095,7 +2105,7 @@ function photoPlace(x){ const l=looseLog(), had=l.media.find(m=>m.id===x.id), ol
     const o=photoPinNew(l,m); o.name='Photo spot · '+photoWhen(t);
     if(!got){ const c=map?map.getCenter():{lat:H.lat,lng:H.lon}; o.lat=+c.lat.toFixed(6); o.lon=+c.lng.toFixed(6); }
     m.pp=o.id; l.media.push(m);
-    { const b=got&&photoTwin(o,nm); if(b){ saveNow(); return b; } }
+    { const b=got&&photoTwin(o,nm,m); if(b){ saveNow(); return b; } }
     saveNow();
     dlog('photo',nm+': pin '+o.id+(got?' where the photo says it was taken':' in the middle of the map, '+((p&&p.why)||'the photo carries no place')));
     show(o);
