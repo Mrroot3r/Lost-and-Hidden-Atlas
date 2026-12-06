@@ -18,6 +18,7 @@ says what counts and holds the rules (the build time and the "Seems impossible" 
    python3 tools/built.py find     places whose write-up names a cornerstone or a groundbreaking and that have no dates yet
 Every date comes from a source opened in the session. Where sources disagree, record one and put the other in --note."""
 import sys,os,re,json,glob,ast,random
+HAND=12      # the most places `next` hands out at a time
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
 import builtrule as R, normals as NM, lookrule as L
 HEAD='# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).\n# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])\n'
@@ -78,7 +79,7 @@ if __name__=='__main__':
         f=put(pid,row); n=R.merge(table())[1].get(pid,1)
         print('Recorded in %s: %s  a page would not open. %s'%(f,pid,'It will be handed out again another day.' if n<L.TRIES else 'That is the second time, so it will not be handed out again.')); sys.exit(0)
     if a[:1]==['next']:
-        n=int(a[1]) if len(a)>1 and a[1].isdigit() else 20
+        n=min(int(a[1]) if len(a)>1 and a[1].isdigit() else 12,HAND)      # runs handed 25 read about 12 and left the rest (the job notes, December 2-3, 2026): ask again for more
         d=allrows(); W=R.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
         said=re.compile(r'[^.]*\b(corner-?stone|ground was broken|broke ground|begun|construction began|completed|finished|dedicated|consecrated|opened|built (?:in|between|from))\b[^.]*\.',re.I)
         print('%d place(s) wait for dates; %d of them were built within a year or three by their years and have a source to read. Here are %d:'%(len(W),sum(1 for s in W if R.rank(s)==0),min(n,len(W))))
@@ -89,6 +90,7 @@ if __name__=='__main__':
             if s['id'] in d: print('    tried before, and a page would not open: "%s". Try another road to it, or another source.'%re.sub(r'^(?:Later|Looked): ','',d[s['id']][4])[:240])
             for l in (s.get('links') or [])[:6]:
                 if isinstance(l,(list,tuple)) and len(l)>1: print('    - %s: %s'%(str(l[0])[:60],l[1]))
+        if len(W)>n: print('\nThat is %d, the most handed out at a time. Read these, then ask again: the list comes in a new order and leaves out what you recorded.'%n)
         if not W: print('Nothing waits.')
         else: print('\nWhile a source is open, what it says of a FIRE, of who laid the cornerstone, of Masons and of the cost can ride along with set or none:  --fact fire "1871 rebuilt" (rebuilt|damaged|replaced|ruin) --fact laid_by "<who>" --fact masonic cornerstone --fact cost "$85,000" --fact floors 3  (python3 tools/facts.py keys). Only what the source says.')
         sys.exit(0)

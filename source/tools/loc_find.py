@@ -15,15 +15,15 @@ by the U.S. Government; images copied from other sources may be restricted" (loc
 the surveys' own photographs are offered: never a "photocopy of", a "photograph of a drawing", or anything "in possession
 of" somebody, and never a measured drawing. The tool decides that, and that the picture's own words name this place in its
 town and state; a person still LOOKS, because a survey of a works has views of every shed in it. The picture, its page and
-the credit are copied from the Library by the tool, never typed. It waits eight seconds between questions: the Library
-blocks an address that asks fast. A sweep is slow on purpose and can be stopped and run again; it remembers.
+the credit are copied from the Library by the tool, never typed. It waits four seconds between questions: the Library allows
+20 a minute and blocks an address that goes over for an hour. A sweep is slow on purpose and can be stopped and run again; it remembers.
 Test: tools/loc_find_test.py."""
 import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import photo_find as pf
 UA = {'User-Agent': 'lost-hidden-atlas-research/1.0 (personal research tool)'}
 COPY = re.compile(r'photo ?cop|photograph of (an? |the )?(\w+ )?(drawing|plan|map|painting|engraving|lithograph|photograph|print|sketch|rendering|postcard)|copy of|copied from|in (the )?possession of|courtesy of|collection of|reproduc|from (an? )?(old|early|historic)', re.I)
-PAUSE = float(os.environ.get('LOC_PAUSE') or 8)      # seconds between questions: the Library blocks an address that asks fast, for an hour
+PAUSE = float(os.environ.get('LOC_PAUSE') or 4)      # seconds between questions. The Library allows 20 a minute on this door and blocks an address that goes over for an hour (loc.gov/apis/json-and-yaml/working-within-limits, read December 6, 2026); four seconds and the answer's own time keeps well under
 NAMES = {'HABS': 'Historic American Buildings Survey', 'HAER': 'Historic American Engineering Record', 'HALS': 'Historic American Landscapes Survey'}
 
 def survey(call): return NAMES.get((call or '').strip()[:4].strip(), 'Historic American Buildings Survey')

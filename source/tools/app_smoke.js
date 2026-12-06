@@ -156,12 +156,23 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     const tip = await page.evaluate(() => { const b = window.__atlasNM.sites().find(x => x.tip && !x.mine); window.__atPlace = { la: b.lat + 0.00018, lo: b.lon }; return { id: b.id, name: b.name }; });
     await page.waitForTimeout(600);      // what is kept on the device is written a moment after a change
     const nBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length);
-    for (let k = 0; k < 2; k++) { await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#photo-place'); await page.waitForTimeout(500); await page.click('#sheet-b .pickph[data-id="9005"]'); await page.waitForTimeout(900); }
+    const pick9005 = async () => { await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#photo-place'); await page.waitForTimeout(500); await page.click('#sheet-b .pickph[data-id="9005"]'); await page.waitForTimeout(900); };
+    await pick9005();
+    const ask = await page.evaluate(() => ({ open: !!document.querySelector('#sheet-b #twin-open'), make: !!document.querySelector('#sheet-b #twin-make'), says: document.querySelector('#sheet-b').textContent, sheet: !document.querySelector('#sheet').hidden }));
+    ok('a photo taken at a place the Atlas already has stops and asks: open that place, or make a pin of your own anyway', ask.sheet && ask.open && ask.make && ask.says.indexOf(tip.name) >= 0 && /already has/i.test(ask.says), JSON.stringify(ask).slice(0, 300));
     await page.waitForTimeout(600);
-    const twin = await page.evaluate(() => ({ hash: location.hash, shown: !document.querySelector('#v-detail').hidden, banner: document.querySelector('#banner').textContent, kept: JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length, sheet: !document.querySelector('#sheet').hidden }));
-    ok('a photo taken at a place the Atlas already has opens that place, and says why no pin was made', twin.hash === '#' + tip.id && twin.shown && !twin.sheet && /already has/i.test(twin.banner), JSON.stringify(twin));
-    ok('and leaves no hidden pin behind, however often it is picked', twin.kept === nBefore, twin.kept + ' vs ' + nBefore);
-    ok('the diary says which place it was', await page.evaluate(id => window.__atlasDbg.log().some(x => x[1] === 'photo' && /IMG_ATPLACE/.test(x[2]) && x[2].indexOf(id) >= 0), tip.id));
+    ok('nothing is kept while it asks', await page.evaluate(n => JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length === n, nBefore));
+    await page.click('#twin-open'); await page.waitForTimeout(900);
+    const twin = await page.evaluate(() => ({ hash: location.hash, shown: !document.querySelector('#v-detail').hidden, kept: JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length, sheet: !document.querySelector('#sheet').hidden }));
+    ok('"Open that place" opens it and makes no pin', twin.hash === '#' + tip.id && twin.shown && !twin.sheet && twin.kept === nBefore, JSON.stringify(twin));
+    // the owner, the same day: "I'd like it to make a new pin, or at least have an option to make a new pin anyways, because it is a slightly different spot"
+    await pick9005(); await page.click('#twin-make'); await page.waitForTimeout(1200);
+    const own = await page.evaluate(() => { const u = JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')), id = location.hash.slice(1), s = window.__atlasNM.sites().find(x => x.id === id);
+      return { id: id, mine: !!(s && s.mine), keep: !!(u.keep || {})[id], n: u.custom.length, photo: document.querySelectorAll('#v-detail #phpin .phs .ph').length, shown: !document.querySelector('#v-detail').hidden }; });
+    ok('"Make my own pin here anyway" makes one that shows beside the Atlas\'s place, with the photo on it', own.mine && own.keep && own.n === nBefore + 1 && own.photo === 1 && own.shown, JSON.stringify(own));
+    await pick9005();
+    ok('and picking that photo again opens that pin, with no second one and no question', await page.evaluate(o => location.hash === '#' + o.id && !document.querySelector('#sheet-b #twin-make') && JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length === o.n, own));
+    ok('the diary says which place it was, and what was chosen', await page.evaluate(id => { const L = window.__atlasDbg.log().filter(x => x[1] === 'photo' && /IMG_ATPLACE/.test(x[2])); return L.some(x => x[2].indexOf(id) >= 0) && L.some(x => /anyway/.test(x[2])); }, tip.id));
   // "Things to try" in Settings: in the app the list holds what only the app can do
   await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
   await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#sheet-set'); await page.waitForTimeout(400);

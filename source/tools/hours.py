@@ -89,7 +89,7 @@ if a[0]=='set':
     if i not in BY: sys.exit('No such place id: '+i)
     if not h or len(h)>180: sys.exit('The hours are one row: 1 to 180 characters (this is %d). Put the rest in a note for the next session.'%len(h))
     if not re.match(r'https?://[^\s<>"]+$',u): sys.exit('Give the address of the page the hours were read on (http:// or https://).')
-    if h!='?' and not re.search(r'\d|noon|appointment|services?|closed|no regular|daily|every day|weekends?|sunrise|sunset|dawn|dusk|daylight|year.round|summer|winter|spring|autumn|fall|season|(mon|tues|wednes|thurs|fri|satur|sun)day',h,re.I): sys.exit('That does not read as days and times. Use "?" if the page gives none.')
+    if h!='?' and not re.search(r'\d|noon|appointment|arrangement|on request|services?|shows?|performances?|events?|tours?|closed|no regular|daily|every day|weekends?|sunrise|sunset|dawn|dusk|daylight|year.round|summer|winter|spring|autumn|fall|season|(mon|tues|wednes|thurs|fri|satur|sun)day',h,re.I): sys.exit('That does not read as days and times. Use "?" if the page gives none.')
     f=myfile(); cur={}
     if os.path.exists(f): cur=dict(importlib.import_module(os.path.basename(f)[:-3]).HOURS)
     cur[i]=(h,datetime.date.today().isoformat(),u,True) if op else (h,datetime.date.today().isoformat(),u)

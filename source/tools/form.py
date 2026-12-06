@@ -2,6 +2,7 @@
 """Find something to read about a National Register listing, by every road in turn, and say exactly what was found.
    python3 tools/form.py 85000942                       by its reference number (tools/gaps.py prints them)
    python3 tools/form.py 85000942 85001344 78001651     several at once
+   python3 tools/form.py 85000942 mo "Temple Block"     the number and what it should be: says so, and stops, when the number is another place's
    python3 tools/form.py mo "Temple Block"              by state and part of the name
    python3 tools/form.py --ladder <address>             what to try when a page will not open
 It never gives up at the first dead address. For each listing it tries, in this order:
@@ -71,6 +72,34 @@ def find_in_index(ix,name):
     if same: return same[0]
     near=[r for r in ix if len(w)>=3 and len(w&_words(r['name']))/float(len(w|_words(r['name'])))>=0.8]
     return near[0] if len(near)==1 else None
+
+def with_labels(sents, keep):
+    """A page's lines, with a short label that matches joined to the value on the line under it ("Architect / Designer", then the name).
+    The Canadian Register's pages are laid out so, and a filter that kept only matching lines showed the labels without the names."""
+    label=lambda x: len(x)<45 and len(x.split())<=5 and not re.search(r'[.!?;:,]$',x)
+    out=[]; i=0
+    while i<len(sents):
+        s_=sents[i]
+        if keep(s_) and label(s_) and i+1<len(sents) and len(sents[i+1])<=160 and not (keep(sents[i+1]) and label(sents[i+1])):
+            out.append(s_+': '+sents[i+1]); i+=2
+        else: out.append(s_); i+=1
+    return out
+
+# generic words that two listings share without being the same place
+_COMMON=frozenset('house home building church hall school historic district site farm mill bridge station hotel block store library courthouse post office old new first st saint street avenue road county city town company co inc'.split())
+def wrong_state(st, loc):
+    """True when the record's own line of where the listing is names another state than the one asked for"""
+    m=re.search(r'State:\s*([A-Za-z .]+?)\s+County',loc or '')
+    if not (st and m): return False
+    try:
+        from states import STATES
+        want=next((x['name'] for x in STATES if x['k']==st.lower()),None)
+    except Exception: want=None
+    return bool(want) and m.group(1).strip().lower()!=want.lower()
+def wrong_name(asked, title):
+    """True when the name asked for and the record's title share no telling word"""
+    a=_words(asked)-_COMMON; b=_words(title)-_COMMON
+    return bool(a) and bool(b) and not (a&b)
 
 def where(loc):
     """(county, town) from the record's line of where a listing is: "State: New York County: Albany County Albany ; 195 Washington Ave." """
@@ -214,7 +243,15 @@ def look(ref,st=None,name=None):
         print('1. PARK SERVICE RECORD  https://npgallery.nps.gov/AssetDetail/NRIS/'+ref+'   (a source: cite it as the National Register record)')
         for l in ('Title','Note','Locations','Architects','Architectural Styles','Significant Years','Periods Of Significance','Areas Of Significance','Significant Names','Resource Type','Date Published'):
             if rec.get(l): print('     %-24s %s'%({'Note':'Address / note','Date Published':'Listed'}.get(l,l)+':',rec[l]))
-        got.append('the record'); name=name or rec['Title']
+        got.append('the record')
+        # is this the listing that was asked for? (a number can be mistyped or belong to another place: 12000401 once came back as a place in another state)
+        bad=[]
+        if st and wrong_state(st,rec.get('Locations','')): bad.append('it is in another state than %s'%st.upper())
+        if name and wrong_name(name,rec['Title']): bad.append('its title, "%s", shares no telling word with "%s"'%(rec['Title'],name))
+        if bad:
+            print('\n!! THIS IS NOT THE LISTING YOU ASKED FOR: '+'; and '.join(bad)+'.')
+            print('!! The number %s belongs to the listing above. Nothing here is about your place: find the right number (python3 tools/form.py <state> "<part of the name>").'%ref); return
+        name=name or rec['Title']
         m=re.search(r'State:\s*([A-Za-z ]+?)\s+County',rec.get('Locations',''))
         if m and not st:
             sys.path.insert(0,HERE)
@@ -258,6 +295,8 @@ if __name__=='__main__':
     if a[0]=='--ladder':
         for i,l in enumerate(ladder(a[1] if len(a)>1 else ''),1): print('%d. %s'%(i,l))
         sys.exit(0)
+    if re.fullmatch(r'\d{8,9}',a[0]) and len(a)>=2 and re.fullmatch(r'[a-z]{2}',a[1].lower()):      # a number with what it should be: form.py <number> <state> ["name"]
+        look(a[0],a[1].lower(),' '.join(a[2:]) or None); sys.exit(0)
     if re.fullmatch(r'\d{8,9}',a[0]):
         for ref in a: look(ref)
         sys.exit(0)
