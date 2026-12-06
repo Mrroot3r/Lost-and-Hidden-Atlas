@@ -11,6 +11,7 @@ import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -32,6 +33,7 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -47,7 +49,8 @@ import java.util.List;
         @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS }),
         @Permission(alias = "background", strings = { Manifest.permission.ACCESS_BACKGROUND_LOCATION }),
         @Permission(alias = "media", strings = { Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO }),
-        @Permission(alias = "mediaOld", strings = { Manifest.permission.READ_EXTERNAL_STORAGE })
+        @Permission(alias = "mediaOld", strings = { Manifest.permission.READ_EXTERNAL_STORAGE }),
+        @Permission(alias = "mediaPlace", strings = { Manifest.permission.ACCESS_MEDIA_LOCATION })
     }
 )
 public class FieldLogPlugin extends Plugin {
@@ -434,6 +437,102 @@ public class FieldLogPlugin extends Plugin {
                 out.put(m);
             }
         }
+    }
+
+    // ---- a place from a photo, with no log recorded ----
+
+    /**
+     * recent({limit}) -> {items, access}: the newest photos on the phone, newest first, with the details media() gives.
+     * It asks for photo access when none has been given. Only the details are read; the files stay where they are.
+     */
+    @PluginMethod
+    public void recent(PluginCall call) {
+        if ("none".equals(mediaAccess())) {
+            requestPermissionForAlias(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? "media" : "mediaOld", call, "afterRecent");
+            return;
+        }
+        afterRecent(call);
+    }
+
+    @PermissionCallback
+    private void afterRecent(PluginCall call) {
+        String access = mediaAccess();
+        if ("none".equals(access)) {
+            call.reject("Photo access was not allowed. Allow Photos and videos for the Atlas in Android settings, then try again.");
+            return;
+        }
+        Integer want = call.getInt("limit", 60);
+        int limit = Math.max(1, Math.min(300, want == null ? 60 : want));
+        JSArray items = new JSArray();
+        String[] cols = { "_id", "_display_name", "datetaken", "date_modified", "bucket_display_name" };
+        try (Cursor c = getContext().getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cols, null, null, "date_modified DESC")) {
+            int n = 0;
+            while (c != null && c.moveToNext() && n++ < limit) {
+                JSObject m = new JSObject();
+                m.put("kind", "image");
+                m.put("id", c.getLong(0));
+                m.put("name", c.isNull(1) ? "" : c.getString(1));
+                m.put("taken", c.isNull(2) ? 0 : c.getLong(2)); // milliseconds
+                m.put("modified", c.isNull(3) ? 0 : c.getLong(3)); // seconds
+                m.put("bucket", c.isNull(4) ? "" : c.getString(4));
+                items.put(m);
+            }
+        } catch (Exception e) {
+            call.reject("The phone's photo list could not be read: " + e.getMessage());
+            return;
+        }
+        JSObject o = new JSObject();
+        o.put("items", items);
+        o.put("access", access);
+        call.resolve(o);
+    }
+
+    /**
+     * photoPlace({id}) -> {la, lo}: where one photo says it was taken, or {none: true, why} when it does not say.
+     * Android hides a photo's place from an app unless it holds ACCESS_MEDIA_LOCATION and asks for the original
+     * (MediaStore.setRequireOriginal); the permission is asked for here the first time. ExifPlace reads the words.
+     */
+    @PluginMethod
+    public void photoPlace(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !has(Manifest.permission.ACCESS_MEDIA_LOCATION)) {
+            requestPermissionForAlias("mediaPlace", call, "afterPhotoPlace");
+            return;
+        }
+        afterPhotoPlace(call);
+    }
+
+    @PermissionCallback
+    private void afterPhotoPlace(PluginCall call) {
+        Double id = call.getDouble("id");
+        JSObject o = new JSObject();
+        if (id == null || "none".equals(mediaAccess())) {
+            call.reject("That photo could not be read.");
+            return;
+        }
+        Uri uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id.longValue());
+        boolean allowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || has(Manifest.permission.ACCESS_MEDIA_LOCATION);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && allowed) uri = MediaStore.setRequireOriginal(uri);
+            double[] p = null;
+            try (InputStream in = getContext().getContentResolver().openInputStream(uri)) {
+                if (in != null) {
+                    ExifInterface x = new ExifInterface(in);
+                    p = ExifPlace.read(x.getAttribute(ExifInterface.TAG_GPS_LATITUDE), x.getAttribute(ExifInterface.TAG_GPS_LATITUDE_REF),
+                        x.getAttribute(ExifInterface.TAG_GPS_LONGITUDE), x.getAttribute(ExifInterface.TAG_GPS_LONGITUDE_REF));
+                }
+            }
+            if (p != null) {
+                o.put("la", p[0]);
+                o.put("lo", p[1]);
+            } else {
+                o.put("none", true);
+                o.put("why", allowed ? "the photo carries no place" : "Android did not let the Atlas read where photos were taken");
+            }
+        } catch (Exception e) {
+            o.put("none", true);
+            o.put("why", allowed ? "the photo could not be opened" : "Android did not let the Atlas read where photos were taken");
+        }
+        call.resolve(o);
     }
 
     private Uri mediaUri(PluginCall call) {
