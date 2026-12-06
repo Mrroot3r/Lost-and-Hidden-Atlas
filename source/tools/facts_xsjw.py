@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'butler-brothers-building-dallas':{'built_as':('warehouse', '2009 National Register form: built as a warehouse and distribution center for Butler Brothers'), 'cost':('$1,600,000', '2009 National Register form: built in 1911 at a cost of $1,600,000'), 'floors':('9', '2009 National Register form: the 9-story building'), 'material':('brick', '2009 National Register form: original ironspot brick under later concrete panels, with granite buttresses at the base'), 'style':('Romanesque Revival', '2009 National Register form')},
+ 'long-plain-friends-meetinghouse-acushnet':{'built_as':('Quaker meeting house', '1986 National Register form'), 'floors':('2', '1986 National Register form'), 'material':('wood', '1986 National Register form: two storey wood frame and clapboard'), 'now':('museum', 'Wikipedia: taken over by the Long Plain Museum in 1985')},
+ 'long-plain-school-acushnet':{'built_as':('school', '2012 National Register form'), 'floors':('2', 'Wikipedia: two story wood-frame building'), 'material':('wood', '2012 National Register form: sheathed in clapboard'), 'now':('museum', 'Wikipedia and the 2012 form: the Long Plain Museum since 1975')},
+ 'newark-orphan-asylum-eberhardt-hall':{'built_as':('orphan asylum', '1973 National Register form'), 'material':('brick; brownstone', '1973 National Register form: a red brick and brownstone structure'), 'now':('university alumni center', 'Wikipedia: restored in 2005 as the NJIT Alumni Center'), 'style':('Gothic Revival', '1973 National Register form: Flemish-Elizabethan Gothic Revival')},
+}
