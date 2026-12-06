@@ -80,7 +80,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={sign:false,hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -1895,7 +1895,12 @@ const logById=id=>(U.logs||[]).find(l=>l.id===id);
 function logPins(l){ const mine=(U.custom||[]).filter(x=>x.from&&x.from.ph&&x.from.log===l.id), trip=U.trip||[], gone=mine.filter(x=>x.auto&&!U.moved[x.id]&&!(U.notes||{})[x.id]&&!(U.status||{})[x.id]&&!(U.visits||{})[x.id]&&!isFav(x.id)&&trip.indexOf(x.id)<0);
   return {mine:mine,gone:gone}; }
 function dropLog(l){ const P=logPins(l), ids=new Set(P.gone.map(x=>x.id)), kept=P.mine.length-P.gone.length;
-  dlog('log','deleted: '+l.name+'; '+P.gone.length+' untouched photo pin'+(P.gone.length===1?'':'s')+' went with it, '+kept+' named or moved one'+(kept===1?' stays':'s stay'));
+  /* A pin the reader kept (named, moved, marked, sent) stays, and so do its pictures: they were filed under the walk, so they move to the
+     holder for photos without a walk and the pin points there (the owner, December 6, 2026: a church pin he had kept lost its photo). */
+  let moved=0; { const stay=P.mine.filter(x=>!ids.has(x.id)); if(stay.length){ const h=looseLog(), sid=new Set(stay.map(x=>x.id));
+      (l.media||[]).forEach(m=>{ if(m.pp&&sid.has(m.pp)){ const c=Object.assign({},m,{w:1}); if(c.la==null){ const at=mPos(l,m); if(at){ c.la=at[0]; c.lo=at[1]; } } h.media.push(c); moved++; } });
+      stay.forEach(x=>{ x.from={log:LOOSE,ph:1}; }); } }
+  dlog('log','deleted: '+l.name+'; '+P.gone.length+' untouched photo pin'+(P.gone.length===1?'':'s')+' went with it, '+kept+' named or moved one'+(kept===1?' stays':'s stay')+(moved?', '+moved+' picture'+(moved===1?'':'s')+' kept with '+(kept===1?'it':'them'):''));
   if(shownLog===l.id) hideLog(); if(ids.size){ U.custom=U.custom.filter(x=>!ids.has(x.id)); if(sel&&ids.has(sel.id)){ sel=null; drawSel(); } }
   U.logs=U.logs.filter(x=>x!==l); saveNow(); if(NATIVE) AT.call('remove',{logId:l.id}).catch(()=>{}); if(ids.size) refresh(); return P.gone.length; }
 const trackMi=pts=>{ let m=0; for(let i=1;i<pts.length;i++) m+=hav(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]); return m; };
@@ -2058,7 +2063,7 @@ const LOOSE='loose', PICK_N=48;
 function looseLog(){ if(!Array.isArray(U.logs)) U.logs=[]; let l=logById(LOOSE);
   if(!l){ const t=Math.round(Date.now()/1000); l={id:LOOSE,name:'Photos without a walk',loose:1,site:null,t0:t,t1:t,pts:[],notes:[],media:[]}; U.logs.push(l); } return l; }
 const photoWhen=t=>new Date(t*1000).toLocaleString([],{hour12:H12(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-function photoPick(){ sheetMode='pick'; $('#sheet-t').textContent='Pick a photo'; { const g=$('#sheet-set'); g.setAttribute('aria-label','Back to map options'); g.classList.add('back'); }
+function photoPick(){ looseTidy(); sheetMode='pick'; $('#sheet-t').textContent='Pick a photo'; { const g=$('#sheet-set'); g.setAttribute('aria-label','Back to map options'); g.classList.add('back'); }
   const lb=$('#sheet-b'); lb.textContent=''; lb.classList.remove('guide'); lb.scrollTop=0;
   const say=el('p',{class:'pickp',text:'Reading the phone’s photos…'}), grid=el('div',{class:'phs pickgrid'}); lb.append(say,grid);
   AT.call('recent',{limit:PICK_N*2}).then(r=>{ if(sheetMode!=='pick'||!say.isConnected) return;
@@ -2071,16 +2076,27 @@ function photoPick(){ sheetMode='pick'; $('#sheet-t').textContent='Pick a photo'
       b.addEventListener('click',()=>{ if(grid.classList.contains('busy')) return; grid.classList.add('busy'); photoPlace(x).then(()=>{ grid.classList.remove('busy'); },()=>{ grid.classList.remove('busy'); }); }); grid.append(b); }); },
     e=>{ if(!say.isConnected) return; const why=(e&&e.message)||'The phone’s photos could not be read.'; dlog('photo','picker failed: '+why); say.textContent=why; });
 }
-function photoPlace(x){ const l=looseLog(), had=l.media.find(m=>m.id===x.id), old=had&&had.pp&&byId(had.pp), nm=x.name||'photo';
+/* A pin of the reader's own steps aside, kept but not shown, where the public Atlas has a place sent in by a reader (twins()). A photo
+   taken at such a place therefore made a pin nobody could see or open: the owner's photo of the tiles in the park "did nothing", three
+   times (December 6, 2026). So no pin is made there: the public place is opened, with a line saying why. */
+function photoTwin(o,nm){ const t=twins().get(o.id), b=t&&BASE.find(q=>q.id===t); if(!b) return null;
+  dropPin(o); dlog('photo',nm+': the Atlas already has a place there ('+b.id+'), so no pin was made; it was opened');
+  closeSheet(); refresh(); select(b,true); banner('The Atlas already has a place where that photo was taken: \u201c'+b.name+'\u201d. No new pin was made.',false,9000); return b; }
+/* pins this way that lost their photo and that the reader never touched: left behind by the fault above */
+function looseTidy(){ const l=logById(LOOSE); if(!l) return 0; const has=new Set((l.media||[]).map(m=>m.pp)), gone=logPins(l).gone.filter(x=>!has.has(x.id));
+  gone.forEach(x=>dropPin(x)); if(gone.length){ dlog('photo',gone.length+' leftover hidden photo pin'+(gone.length===1?'':'s')+' cleared'); refresh(); } return gone.length; }
+function photoPlace(x){ const l=looseLog(), had=l.media.find(m=>m.id===x.id), old=had&&had.pp&&(U.custom||[]).find(q=>q.id===had.pp), nm=x.name||'photo';
   const show=o=>{ closeSheet(); refresh(); const y=byId(o.id); if(y) select(y,true); return y; };
-  if(old){ dlog('photo',nm+': already on pin '+old.id+', opened'); show(old); return Promise.resolve(old); }
+  if(old){ const b=photoTwin(old,nm); if(b) return Promise.resolve(b); dlog('photo',nm+': already on pin '+old.id+', opened'); show(old); return Promise.resolve(old); }
   return AT.call('photoPlace',{id:x.id}).catch(e=>({none:true,why:(e&&e.message)||'the phone did not answer'})).then(p=>{
     const got=!!p&&!p.none&&isFinite(p.la)&&isFinite(p.lo)&&p.la!=null&&p.lo!=null, t=Math.round((x.taken||(x.modified||0)*1000||Date.now())/1000);
     const m={k:'i',id:x.id,n:nm,t:t}; if(got){ m.la=+(+p.la).toFixed(6); m.lo=+(+p.lo).toFixed(6); }
     if(had) l.media=l.media.filter(q=>q!==had);
     const o=photoPinNew(l,m); o.name='Photo spot · '+photoWhen(t);
     if(!got){ const c=map?map.getCenter():{lat:H.lat,lng:H.lon}; o.lat=+c.lat.toFixed(6); o.lon=+c.lng.toFixed(6); }
-    m.pp=o.id; l.media.push(m); saveNow();
+    m.pp=o.id; l.media.push(m);
+    { const b=got&&photoTwin(o,nm); if(b){ saveNow(); return b; } }
+    saveNow();
     dlog('photo',nm+': pin '+o.id+(got?' where the photo says it was taken':' in the middle of the map, '+((p&&p.why)||'the photo carries no place')));
     show(o);
     banner(got?'Pin made where the photo was taken. Move it onto the building.':'No location in that photo'+(p&&/Android did not/.test(p.why||'')?' that Android would let the Atlas read':'')+', so its pin is in the middle of the map. Move it onto the building.',false,8000);
@@ -2149,7 +2165,7 @@ function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}
     box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and one tap are enough.'}),nm,q,
       el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'))); }
   const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); handLog('split',l,ph.slice(i),ph[0],m,s.id,o.id); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
-  box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:l.loose?'Made from a photo added from the phone, not from a walk. Tap it to open the photo.':ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
+  box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:l.loose?(ph.some(m=>m.w)?'Kept from a walk you deleted. Tap a picture to open it.':'Made from a photo added from the phone, not from a walk. Tap it to open the photo.'):ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
   if(l.loose) return box;      /* no walk to show and no pin before it to join */
   const t0=ph.length?ph[0].t:0, before=pinsOf(l).filter(x=>x.id!==s.id).map(x=>({x:x,t:(pinPhotos(l,x.id)[0]||{}).t||0})).filter(o=>o.t&&o.t<t0).sort((a,b)=>b.t-a.t)[0];
   box.append(el('div',{class:'row',style:'margin-top:6px'},before?el('button',{class:'btn sm',id:'ph-join',type:'button',title:'These pictures go onto the pin made just before this one, and this pin is taken away',onclick:()=>{ handLog('joined',l,ph,pinPhotos(l,before.x.id)[0],ph[0],s.id,before.x.id); ph.forEach(x=>{ x.pp=before.x.id; }); U.custom=U.custom.filter(x=>x.id!==s.id); delete U.moved[s.id]; again(before.x); banner('Joined with '+before.x.name+'.',false,4000); }},'Join with the pin before'):null,
@@ -2179,7 +2195,7 @@ function mediaFull(l,m){ const old=document.getElementById('mfull'); if(old) old
   thumb(m,640).then(d=>{ if(!im.getAttribute('src')) im.src=d; },()=>{}); thumb(m,1600).then(d=>{ im.src=d; },()=>{});
   f.append(mediaNav(all,ix,d=>{ const n=all[ix+d]; if(n) goMedia(l,n); },()=>f.remove()));
   mediaSwipe(f,d=>{ const n=all[ix+d]; if(n) goMedia(l,n); },()=>f.remove()); document.body.appendChild(f); }
-function goMedia(l,m){ if(l.loose){ AT.call('openMedia',{id:m.id,kind:'image'}).catch(e=>banner((e&&e.message)||'Could not open it.',true,6000)); return; }      /* a photo with no walk: the phone shows it */
+function goMedia(l,m){ if(l.loose){ AT.call('openMedia',{id:m.id,kind:m.k==='v'?'video':'image'}).catch(e=>banner((e&&e.message)||'Could not open it.',true,6000)); return; }      /* a photo with no walk: the phone shows it */
   if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,false); if(view==='log') renderLog(); }
   const wasFull=!!document.getElementById('mfull'); closeMedia();
   const tm=new Date(m.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit',second:'2-digit'}), box=el('div',{class:'ctx mpop'});
@@ -3270,7 +3286,7 @@ function openForm(seed){
 const SHARE={gh:'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/issues/new',
   /* the owner's Google Form and its question ids; tools/form_ids.py prints these two lines from the form's link */
   form:'https://docs.google.com/forms/d/e/1FAIpQLScsxGx4EgDT2vQqAkU_JkCOlY7arNAGa9da0-55y6K6v1r_Dw/viewform',
-  ent:{kind:'entry.1512318193',place:'entry.1603685238',where:'entry.1784127289',text:'entry.245411565',source:'entry.1131631114',access:'entry.2120312031'}};
+  ent:{kind:'entry.1512318193',place:'entry.1603685238',where:'entry.1784127289',text:'entry.245411565',source:'entry.1131631114',access:'entry.2120312031',credit:'entry.623303993'}};
 const cut=(t,n)=>{ t=String(t||''); return t.length>n?t.slice(0,n-1)+'…':t; };
 /* f: {place, where, text, source, access} for a lead; for a visit also {id, when, found, spot} */
 function legoLine(f){ return 'Legos seen: '+({p:'pegs',h:'holes',n:'none'})[f.k]+(f.t?'; triglyphs too':'')+(f.k!=='n'&&legoN(f.n)?'; '+legoN(f.n):''); }
@@ -3290,7 +3306,7 @@ function shareLinks(kind,f){ const q=o=>Object.keys(o).filter(k=>o[k]).map(k=>en
   if(SHARE.form&&SHARE.ent.place){ const e=SHARE.ent, o={}; vals={}; const put=(k,v)=>{ if(e[k]&&v){ o[e[k]]=v; vals[k]=cut(v,1500); } };
     put('kind',kind==='problem'?'A problem with a place':kind==='visit'||kind==='lego'?'A visit report':'A place I know about'); put('place',f.place+(kind!=='lead'&&f.id?' ('+f.id+')':''));
     put('where',kind==='problem'||kind==='lego'?'':kind==='visit'?[f.when?'Visited '+f.when:'',f.spot?'true spot '+f.spot:''].filter(Boolean).join('; '):f.where);
-    put('text',kind==='problem'?['Problem: '+(f.reason||''),f.text].filter(Boolean).join('. '):kind==='visit'||kind==='lego'?[f.found,f.text].filter(Boolean).join('. '):f.text); put('source',f.source); put('access',f.access);
+    put('text',kind==='problem'?['Problem: '+(f.reason||''),f.text].filter(Boolean).join('. '):kind==='visit'||kind==='lego'?[f.found,f.text].filter(Boolean).join('. '):f.text); put('source',f.source); put('access',f.access); put('credit',String(pref('creditName')||'').trim());      /* the name saved in Settings, if any: the form's "Name to credit?" */
     form=SHARE.form+(SHARE.form.indexOf('?')<0?'?':'&')+'usp=pp_url&'+q(o); }
   return {gh:gh,form:form,vals:vals}; }
 /* ---- a signature on what this device sends (the owner, December 5, 2026: "is there some sort of way to have a this was sent from this
@@ -3301,7 +3317,7 @@ function shareLinks(kind,f){ const q=o=>Object.keys(o).filter(k=>o[k]).map(k=>en
    Settings. Each Send link to the form then ends its words with one bracketed mark, signed over the form's six answers and the minute
    (tools/sigrule.py checks it, and says what the mark is). A link is made unsigned first and signed a moment later, so a tap in that
    instant sends an unsigned report, which is only a tip like any other. Tests: tools/sign_test.js, tools/sigrule_test.py. */
-const SIG={p:null,key:null,pub:'',id:''}, SIG_F=['kind','place','where','text','source','access'], SIG_ROOM=140;
+const SIG={p:null,key:null,pub:'',id:''}, SIG_ROOM=240;
 const b64u=buf=>btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const sigNorm=t=>String(t==null?'':t).replace(/[ \t\r\n\u00a0]+/g,' ').replace(/^ +| +$/g,'');
 function sigInit(){ if(SIG.p) return SIG.p;
@@ -3313,8 +3329,11 @@ function sigInit(){ if(SIG.p) return SIG.p;
     const raw=await crypto.subtle.exportKey('raw',pair.publicKey); SIG.pub=b64u(raw); SIG.key=pair.privateKey;
     SIG.id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join(''); return SIG; })();
   SIG.p.catch(e=>{ SIG.p=null; dlog('sign','no key: '+((e&&e.message)||e)); }); return SIG.p; }
-async function sigTag(v){ const S=await sigInit(), t=Math.floor(Date.now()/60000), msg=['atlas-sig-v1',String(t)].concat(SIG_F.map(k=>sigNorm(v[k]))).join('\n');
-  return '[signed by this phone k='+S.id+' t='+t+' s='+b64u(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},S.key,new TextEncoder().encode(msg)))+']'; }
+/* What is signed: the minute, and where the place is (its name when the row gives no position). Nothing else: the person chooses and
+   fills in the form's other answers by hand after this, and a signature over all six answers failed on the owner's own first two rows
+   for that reason (December 6, 2026). The mark carries the public key, so the inbox knows every device's rows, listed or not. */
+async function sigTag(v){ const S=await sigInit(), t=Math.floor(Date.now()/60000), msg=['atlas-sig-v2',String(t),sigNorm(v.where)||sigNorm(v.place)].join('\n');
+  return '[signed by this phone v2 t='+t+' p='+S.pub+' s='+b64u(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},S.key,new TextEncoder().encode(msg)))+']'; }
 function signLink(a,L){ if(!a||!L||!L.form||!L.vals||!pref('sign')) return a;
   const v=Object.assign({},L.vals); v.text=cut(v.text||'',1500-SIG_ROOM);      /* room is left for the mark inside the form's limit */
   sigTag(v).then(tag=>{ const e=SHARE.ent, o={}; v.text=(v.text?v.text+' ':'')+tag; Object.keys(v).forEach(k=>{ if(e[k]&&v[k]) o[e[k]]=v[k]; });
@@ -3515,7 +3534,8 @@ function renderTrip(){
 const TRY=[
   {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
-  {id:'sign',since:'0.1.276',what:'Sign what you send',how:'Settings, "Signing what you send": switch it on, copy the public key and give it to whoever keeps the Atlas. Then send any spot as usual.'},
+  {id:'sign2',since:'0.1.282',what:'Sign what you send, and your name',how:'Settings, "Signing what you send": keep the switch on and type a name to credit. Send any spot as usual, filling in the form however you like: the signature no longer minds.'},
+  {id:'kept-photos',since:'0.1.282',what:'A kept pin keeps its photos',how:'Record a short walk with a photo, name the photo\u2019s pin, then delete the walk. The pin should still show its photo.',app:1},
   {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
   {id:'been-rings',since:'0.1.270',what:'Places a walk passed, ringed',how:'Log tab, open a walk, tap "places passed and not marked Visited · show": each gets an amber ring on the map.'},
   {id:'log-short',since:'0.1.270',what:'The short Log tab',how:'Log tab: one line a walk. Tap a walk to open its card, tap its name again to shut it. The page should not hop.'},
@@ -3554,7 +3574,9 @@ function dataSections(v){
             P('Give the public key, once, to whoever keeps the Atlas, so they know which reports are yours. The private half never leaves this device and is in no backup; removing the app or clearing its data makes a new key.')); },
         ()=>{ box.textContent=''; box.append(P('This device could not make a key, so nothing will be signed.')); }); };
     v.append(sec('Signing what you send',false,[P('Off unless you switch it on. With it on, what you send to the public Atlas from this device ends with one line of letters, a signature, so the Atlas can tell your reports from a stranger\u2019s. The signature is public and comes from the same key each time, so your reports can be seen to come from one device.'),
-      el('label',{class:'lopt',for:'set-sign'},el('input',{type:'checkbox',id:'set-sign',checked:!!pref('sign'),onchange:e=>{ setPref('sign',e.target.checked); draw(); }}),el('span',null,'Sign what I send')),box])); draw(); }
+      el('label',{class:'lopt',for:'set-sign'},el('input',{type:'checkbox',id:'set-sign',checked:!!pref('sign'),onchange:e=>{ setPref('sign',e.target.checked); draw(); }}),el('span',null,'Sign what I send')),box,
+      (()=>{ const n=el('input',{type:'text',id:'set-credit',maxLength:60,autocomplete:'off',placeholder:'A name or handle'}); n.value=pref('creditName')||''; n.addEventListener('change',()=>setPref('creditName',n.value.trim()));
+        return el('label',{class:'field setrow',for:'set-credit'},el('span',{text:'Name to credit (optional)'}),n,el('small',{class:'snote',text:'Filled into the form\u2019s "Name to credit?" each time you send, signed or not. It is public once sent.'})); })()])); draw(); }
   /* your data */
   const out=el('textarea',{id:'bk-out',readOnly:true,style:'min-height:90px;font-family:var(--fm);font-size:11.5px'});
   const dump=()=>JSON.stringify(U);
