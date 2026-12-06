@@ -1,0 +1,71 @@
+name: full tests
+# Every test the Atlas has (source/tools/full_test.sh), run by GitHub so that no session has to wait half an hour for
+# them (the owner, December 5, 2026: "the full test runs is eating up my time for changes ... we can always verify later").
+#   - on a pull request that changes the app, a tool or the Android app (not one that only adds places: check.yml covers those);
+#   - once a day on main, so that a day's merges are tried together;
+#   - by hand (Actions, "full tests", Run workflow).
+# It is not a required check: a pull request may merge on check.yml while this still runs, and a red result here is
+# fixed in the next pull request. It publishes nothing and gets a token that can only read.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'source/src/**'
+      - 'source/tools/**'
+      - 'android-app/**'
+      - '.github/workflows/full.yml'
+      - '!source/src/photos.json'
+      - '!source/tools/data_*.py'
+      - '!source/tools/bricks_*.py'
+      - '!source/tools/legos_*.py'
+      - '!source/tools/archs_*.py'
+      - '!source/tools/stones_*.py'
+      - '!source/tools/built_*.py'
+      - '!source/tools/lead_*.py'
+      - '!source/tools/facts_*.py'
+      - '!source/tools/hours_*.py'
+      - '!source/tools/pics_*.py'
+      - '!source/tools/checked_ok.json'
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+concurrency:
+  group: full-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Place lists are data and nothing else (read, not run)
+        run: python3 source/tools/safe_data.py source/tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the site from these sources
+        run: |
+          bash source/tools/retry.sh pip install --quiet requests Pillow numpy rasterio scipy scikit-image
+          ATLAS_CI_WORK="$RUNNER_TEMP/atlas-build" bash source/tools/ci_build.sh
+      - name: A browser for the page tests
+        run: |
+          cd "$RUNNER_TEMP"
+          bash "$GITHUB_WORKSPACE/source/tools/retry.sh" npm install --no-save playwright
+          bash "$GITHUB_WORKSPACE/source/tools/retry.sh" npx playwright install --with-deps chromium
+      - name: The full test run
+        env:
+          NODE_PATH: ${{ runner.temp }}/node_modules
+        run: |
+          git config --global user.email "ci@example.invalid"; git config --global user.name "full tests"
+          bash "$RUNNER_TEMP/atlas-build/tools/full_test.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/atlas-build" 2>&1 | tee "$RUNNER_TEMP/full.log"
+          exit ${PIPESTATUS[0]}
+      - name: The result in a few lines
+        if: always()
+        run: |
+          { echo '### Full test run'; echo; echo '```'; grep -E '^FULL RUN|\^\^\^ FAILED' "$RUNNER_TEMP/full.log" || echo 'the run did not finish'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

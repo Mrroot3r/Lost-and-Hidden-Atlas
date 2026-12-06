@@ -97,7 +97,8 @@ for m in requests PIL rasterio shapely numpy scipy skimage cffi pypdf; do       
   TRY $m || MISS="$MISS $m"
 done
 [ -n "$MISS" ] && echo "MISSING Python modules:$MISS  (requests: everything; PIL + rasterio: old-map crops and pin checks; shapely: rebuilding lines). Install: python3 -m pip install --break-system-packages --ignore-installed requests Pillow rasterio shapely"
-node -e "require('playwright')" 2>/dev/null || echo "MISSING Playwright for Node: the smoke test cannot run. Install: npm i playwright && npx playwright install chromium"
+# The page tests need Playwright AND a Chromium it can start; a session can have the first without the second (Alice, December 5, 2026).
+node -e "require('playwright').chromium.launch().then(b=>b.close()).then(()=>process.exit(0),()=>process.exit(3))" 2>/dev/null || echo "MISSING Playwright or its browser: the smoke test cannot run in this session. Try once:  npm i playwright && npx playwright install chromium . If that download is refused, do not look for another way in: say in the pull request that the smoke test was not run here. GitHub runs the same smoke test on every pull request (the check named check), and a research pull request merges only when it passes."
 (cd "$W" && python3 tools/build_sites.py >/dev/null 2>&1) || true         # the place list, so nearby.py and start.py work at once
 echo "Workspace ready at $W. Build with: ATLAS=$W bash $W/tools/all.sh"
 echo "Research session? Begin with:  cd $W && python3 tools/start.py \"Town, State\""
