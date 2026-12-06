@@ -63,20 +63,31 @@ body=open(R+'src/app.body.html').read()
 app=open(R+'src/app.js').read()
 fonts='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">'
 head='<title>Lost &amp; Hidden Atlas</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'+fonts+'\n<style>\n'+lcss+'\n'+css+'\n</style>\n'
-scripts=('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\n'
- '<script type="application/json" id="d-sites">'+js(data)+'</script>\n'
- '<script type="application/json" id="d-base">'+open(R+'build/base.json').read().replace('</','<\\/')+'</script>\n'
- '<script type="application/json" id="d-lines">'+open(R+'build/lines.json').read().replace('</','<\\/')+'</script>\n'
- '<script type="application/json" id="d-topo">'+js(topo)+'</script>\n'
- '<script type="application/json" id="d-leads">'+open(R+'build/leads.json').read().replace('</','<\\/')+'</script>\n'
- '<script>\n'+app+'\n</script>\n')
+# The two single-file copies are written piece by piece, never held whole. Until December 5, 2026 each was built as one string and
+# so were two more on the way to them: four strings of about 400 million characters, and because one character outside the basic
+# plane makes Python keep four bytes for every character of a string, about 1.6 GB apiece. The build needed 6.2 GB, the sessions'
+# memory limit is a little over that, and that evening it was killed with nothing changed but a few more places. Written in pieces
+# the files are byte for byte what they were (tools/make_test.py holds the build to it) and the build needs a tenth of the memory.
+def _raw(name): return open(R+name).read().replace('</','<\\/')
+def put(path,parts):
+    """write the parts to a file one after another; the number of characters written"""
+    n=0
+    with open(path,'w') as f:
+        for p in parts: f.write(p); n+=len(p)
+    return n
+REST=['<script type="application/json" id="d-sites">',js(data),'</script>\n',
+ '<script type="application/json" id="d-base">',_raw('build/base.json'),'</script>\n',
+ '<script type="application/json" id="d-lines">',_raw('build/lines.json'),'</script>\n',
+ '<script type="application/json" id="d-topo">',js(topo),'</script>\n',
+ '<script type="application/json" id="d-leads">',_raw('build/leads.json'),'</script>\n',
+ '<script>\n',app,'\n</script>\n']
 os.makedirs(R+'dist',exist_ok=True)
-open(R+'dist/atlas-artifact.html','w').write(head+body+scripts)
-full_scripts=scripts.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>','<script>'+open(R+'cache/leaflet.min.js').read()+'</script>')
-full=('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">\n'
- '<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n'+head+'</head>\n<body>\n'+body+full_scripts+'</body>\n</html>\n')
-open(R+'dist/Lost-and-Hidden-Atlas.html','w').write(full)
-print(len(S),'sites',len(topo),'topo',len(tk),'toolkit',len(tells),len(rules),'bytes',len(full))
+put(R+'dist/atlas-artifact.html',[head,body,'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\n']+REST)
+NFULL=put(R+'dist/Lost-and-Hidden-Atlas.html',['<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">\n'
+ '<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n',head,'</head>\n<body>\n',body,
+ '<script>',open(R+'cache/leaflet.min.js').read(),'</script>','\n']+REST+['</body>\n</html>\n'])
+del REST
+print(len(S),'sites',len(topo),'topo',len(tk),'toolkit',len(tells),len(rules),'bytes',NFULL)
 
 # ---- hosted copy: a small page plus separate files that load when needed ----
 WEB=R+'dist/web/'
