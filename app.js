@@ -1100,7 +1100,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
 function openSheet(){ sheetMode='map'; $('#sheet-t').textContent='Map options'; $('#sheet-set').classList.remove('back'); $('#sheet-set').setAttribute('aria-label','Settings'); buildSheet(); $('#sheet').hidden=false; $('#scrim').hidden=false; try{ $('#sheet-x').focus({preventScroll:true}); }catch(e){} }
 function closeSheet(){ $('#sheet').hidden=true; $('#scrim').hidden=true; }
 function buildSheet(){
-  if(sheetMode==='set') return;
+  if(sheetMode!=='map') return;
   const lb=$('#sheet-b'), keep=lb.scrollTop; lb.textContent=''; lb.classList.remove('guide'); lb.classList.toggle('tips',!!U.ui.tips);
   /* the sheet lists every switch and nothing else; the small print under each shows only when asked for */
   lb.append(el('button',{class:'btn sm '+(U.ui.tips?'on':'pri'),id:'sheet-tips',type:'button','aria-pressed':String(!!U.ui.tips),onclick:()=>{ U.ui.tips=!U.ui.tips; save(); buildSheet(); }},U.ui.tips?'Hide the explanations':'What do these do?'));
@@ -1157,8 +1157,10 @@ function buildSheet(){
     if(all.length){ const ul=el('div',{class:'pocklist'}); all.slice(0,pockList.n).forEach(o=>ul.append(el('button',{class:'btn sm',type:'button',onclick:()=>{ closeSheet(); map.setView([o.k[0],o.k[1]],15); }},el('b',{text:o.k[7]}),el('small',{text:' '+pockLine(o)})))); lb.append(ul);
       if(all.length>pockList.n) lb.append(el('button',{class:'btn sm',type:'button',id:'pock-more',onclick:()=>{ pockList.n+=8; buildSheet(); }},'Show more ('+(all.length-pockList.n)+')')); }
     else lb.append(note('None are mapped within 40 miles of '+from+' yet. The layer covers '+(Object.keys(POCK.s||{}).length>12?Object.keys(POCK.s).length+' states':Object.keys(POCK.s||{}).map(x=>STATE[x]||x).join(', '))+' so far.')); }
-  if(U.custom.some(x=>x.from&&x.from.ph)||pref('hideSpots')){ lb.append(H('My photo spots'));      /* only for a reader whose pictures have made pins: the sheet stays short for everybody else */
-    lb.append(ck('spots-off',pref('hideSpots'),'Hide unnamed photo spots','The pins your pictures made that you have not named yet. "Pins to move" under Filters still lists them, and on a walk their pictures show as dots again.',v=>{ setPref('hideSpots',v); refresh(); const l=shownLog&&logById(shownLog); if(l) showLog(l,false); })); }
+  { const has=U.custom.some(x=>x.from&&x.from.ph)||pref('hideSpots');      /* only in the Android app, or for a reader whose pictures have made pins: the sheet stays short for everybody else */
+    if(NATIVE||has) lb.append(H('My photo spots'));
+    if(NATIVE) lb.append(el('button',{class:'btn sm',type:'button',id:'photo-place',title:'Pick one of the phone\u2019s photos: it becomes a pin of your own where it was taken',onclick:photoPick},'Make a place from a photo'));
+    if(has) lb.append(ck('spots-off',pref('hideSpots'),'Hide unnamed photo spots','The pins your pictures made that you have not named yet. "Pins to move" under Filters still lists them, and on a walk their pictures show as dots again.',v=>{ setPref('hideSpots',v); refresh(); const l=shownLog&&logById(shownLog); if(l) showLog(l,false); })); }
   if(map&&!schematic){ lb.append(H('Offline'));
     lb.append(el('button',{class:'btn sm',type:'button',id:'view-off','aria-expanded':String(viewOpen),onclick:()=>{ viewOpen=!viewOpen; buildSheet(); }},viewOpen?'Close':'Save this map view for offline…'));
     if(viewOpen) lb.append(viewBox()); }
@@ -2007,7 +2009,7 @@ const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
 const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
 /* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
 function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
-try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),passed:id=>beenPassed(logById(id)).map(o=>o.s.id),open:id=>{ logOpen=id; logAll=true; logMore=null; renderLog(); },hide:()=>hideLog(),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),passed:id=>beenPassed(logById(id)).map(o=>o.s.id),open:id=>{ logOpen=id; logAll=true; logMore=null; renderLog(); },hide:()=>hideLog(),unpin:id=>{ const s=byId(id); if(!s||!s.mine) return false; dropPin(s); if(sel&&sel.id===id){ sel=null; drawSel(); showView('list'); } refresh(); return true; },media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
 function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
@@ -2016,10 +2018,11 @@ const vids=l=>(l.media||[]).filter(m=>m.k==='v'), photosOf=(l,n)=>(l.media||[]).
 function clipAt(l,t){ const v=vids(l); for(let i=0;i<v.length;i++) if(t>=v[i].t&&t<=v[i].t+v[i].d) return {n:i+1,at:t-v[i].t,v:v[i]}; return null; }
 function noteFor(l,m){ if(m.la==null) return null; const ns=l.notes.filter(n=>n.la!=null), near=n=>n&&hav(m.la,m.lo,n.la,n.lo)*1609.34<=(+pref('near')||25);
   const next=ns.find(n=>n.t>=m.t), prev=ns.filter(n=>n.t<m.t).pop(); return near(next)?next.t:near(prev)?prev.t:null; }
+const isShot=r=>/screenshot|screen ?record/i.test(r.bucket||'')||/^screen[ _-]?(shot|record)/i.test(r.name||'');
 function placeMedia(l,raw){ const t0=l.t0, t1=l.t1||Math.round(Date.now()/1000), old={}, out=[]; (l.media||[]).forEach(m=>{ old[m.k+m.id]=m; });
-  { const shots=raw.filter(r=>/screenshot|screen ?record/i.test(r.bucket||'')||/^screen[ _-]?(shot|record)/i.test(r.name||'')).length; dlog('media',l.name+': the phone listed '+raw.length+' photo'+(raw.length===1?'':'s')+' and videos in the walk\'s hours'+(shots?', '+shots+' of them screenshots, left out':'')+'; '+(l.media||[]).length+' were on the walk before'); }
+  { const shots=raw.filter(isShot).length; dlog('media',l.name+': the phone listed '+raw.length+' photo'+(raw.length===1?'':'s')+' and videos in the walk\'s hours'+(shots?', '+shots+' of them screenshots, left out':'')+'; '+(l.media||[]).length+' were on the walk before'); }
   const inWalk=(a,b)=>a<=t1+60&&b>=t0-60;
-  raw.forEach(r=>{ if(/screenshot|screen ?record/i.test(r.bucket||'')||/^screen[ _-]?(shot|record)/i.test(r.name||'')) return;      /* a screenshot is not a picture of the walk, whatever folder the phone keeps it in */
+  raw.forEach(r=>{ if(isShot(r)) return;      /* a screenshot is not a picture of the walk, whatever folder the phone keeps it in */
      const tk=Math.round((r.taken||0)/1000);
     if(r.kind==='video'){ const d=Math.round((r.duration||0)/1000); let end=r.modified||0, start=end-d;   /* the file was last written when filming stopped */
       if(!end||!inWalk(start,end)){ if(tk&&inWalk(tk-d,tk)){ end=tk; start=tk-d; } else if(tk&&inWalk(tk,tk+d)){ start=tk; end=tk+d; } else return; }
@@ -2046,6 +2049,47 @@ function thumbBtn(l,m){ const b=el('button',{class:'ph'+(m.k==='v'?' vid':''),ty
 const PHOTO_NEAR=25;
 const pinPhotos=(l,id)=>(l.media||[]).filter(m=>m.k==='i'&&m.pp===id).sort((a,b)=>a.t-b.t);
 const pinsOf=l=>U.custom.filter(x=>x.from&&x.from.ph&&x.from.log===l.id);
+/* ---- a place from a photo (the owner, December 5, 2026: "if it's like I forget to record or I just snap a quick one at the side of the street") ----
+   The Android app only. The phone lists its newest photos, the reader taps one, and it becomes a pin of the reader's own where the photo says
+   it was taken; a photo that says nothing gets its pin in the middle of the map, to be moved. The photos are kept in one holder that has
+   the shape of a log (id 'loose'), so the pin's page, its thumbnail and a backup work as they do for a walk's pins. It is never listed as a
+   walk, offers no "Been here?", and is left out of a debug report's walks. One photo, one pin: picking it again opens its pin. */
+const LOOSE='loose', PICK_N=48;
+function looseLog(){ if(!Array.isArray(U.logs)) U.logs=[]; let l=logById(LOOSE);
+  if(!l){ const t=Math.round(Date.now()/1000); l={id:LOOSE,name:'Photos without a walk',loose:1,site:null,t0:t,t1:t,pts:[],notes:[],media:[]}; U.logs.push(l); } return l; }
+const photoWhen=t=>new Date(t*1000).toLocaleString([],{hour12:H12(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function photoPick(){ sheetMode='pick'; $('#sheet-t').textContent='Pick a photo'; { const g=$('#sheet-set'); g.setAttribute('aria-label','Back to map options'); g.classList.add('back'); }
+  const lb=$('#sheet-b'); lb.textContent=''; lb.classList.remove('guide'); lb.scrollTop=0;
+  const say=el('p',{class:'pickp',text:'Reading the phone’s photos…'}), grid=el('div',{class:'phs pickgrid'}); lb.append(say,grid);
+  AT.call('recent',{limit:PICK_N*2}).then(r=>{ if(sheetMode!=='pick'||!say.isConnected) return;
+    const items=((r&&r.items)||[]).filter(x=>x.kind==='image'&&!isShot(x)).slice(0,PICK_N), used=new Set(looseLog().media.map(m=>m.id));
+    dlog('photo','picker: the phone listed '+((r&&r.items)||[]).length+', '+items.length+' shown'+(r&&r.access==='some'?', Android shows only some photos':''));
+    if(!items.length){ say.textContent='The phone listed no photos.'+(r&&r.access==='some'?' Android is showing the Atlas only the photos you chose for it.':''); return; }
+    say.textContent='Tap a photo. It becomes a pin of your own where it was taken; one with no location in it gets its pin in the middle of the map, to be moved.'+(r&&r.access==='some'?' Android is showing the Atlas only the photos you chose for it.':'');
+    items.forEach(x=>{ const t=Math.round((x.taken||(x.modified||0)*1000)/1000), b=el('button',{class:'ph pickph'+(used.has(x.id)?' used':''),type:'button','data-id':String(x.id),'aria-label':'Photo '+(x.name||'')+(t?', '+photoWhen(t):'')+(used.has(x.id)?', already a pin':'')});
+      thumb({k:'i',id:x.id},256).then(d=>{ b.append(el('img',{src:d,alt:''})); },()=>{ b.append(el('span',{class:'pickn',text:x.name||'photo'})); });
+      b.addEventListener('click',()=>{ if(grid.classList.contains('busy')) return; grid.classList.add('busy'); photoPlace(x).then(()=>{ grid.classList.remove('busy'); },()=>{ grid.classList.remove('busy'); }); }); grid.append(b); }); },
+    e=>{ if(!say.isConnected) return; const why=(e&&e.message)||'The phone’s photos could not be read.'; dlog('photo','picker failed: '+why); say.textContent=why; });
+}
+function photoPlace(x){ const l=looseLog(), had=l.media.find(m=>m.id===x.id), old=had&&had.pp&&byId(had.pp), nm=x.name||'photo';
+  const show=o=>{ closeSheet(); refresh(); const y=byId(o.id); if(y) select(y,true); return y; };
+  if(old){ dlog('photo',nm+': already on pin '+old.id+', opened'); show(old); return Promise.resolve(old); }
+  return AT.call('photoPlace',{id:x.id}).catch(e=>({none:true,why:(e&&e.message)||'the phone did not answer'})).then(p=>{
+    const got=!!p&&!p.none&&isFinite(p.la)&&isFinite(p.lo)&&p.la!=null&&p.lo!=null, t=Math.round((x.taken||(x.modified||0)*1000||Date.now())/1000);
+    const m={k:'i',id:x.id,n:nm,t:t}; if(got){ m.la=+(+p.la).toFixed(6); m.lo=+(+p.lo).toFixed(6); }
+    if(had) l.media=l.media.filter(q=>q!==had);
+    const o=photoPinNew(l,m); o.name='Photo spot · '+photoWhen(t);
+    if(!got){ const c=map?map.getCenter():{lat:H.lat,lng:H.lon}; o.lat=+c.lat.toFixed(6); o.lon=+c.lng.toFixed(6); }
+    m.pp=o.id; l.media.push(m); saveNow();
+    dlog('photo',nm+': pin '+o.id+(got?' where the photo says it was taken':' in the middle of the map, '+((p&&p.why)||'the photo carries no place')));
+    show(o);
+    banner(got?'Pin made where the photo was taken. Move it onto the building.':'No location in that photo'+(p&&/Android did not/.test(p.why||'')?' that Android would let the Atlas read':'')+', so its pin is in the middle of the map. Move it onto the building.',false,8000);
+    return o; }); }
+/* taking away a place of the reader's own. A pin made from one of the phone's photos takes its photo out of the holder with it: there is no
+   walk left to show that photo on, and the photo itself stays on the phone. */
+function dropPin(s){ U.custom=U.custom.filter(x=>x.id!==s.id); if(Array.isArray(U.fav)) U.fav=U.fav.filter(i=>i!==s.id); delete U.status[s.id]; delete U.notes[s.id]; delete U.moved[s.id]; U.trip=U.trip.filter(i=>i!==s.id);
+  const l=s.from&&s.from.ph&&logById(s.from.log); if(l&&l.loose){ l.media=(l.media||[]).filter(m=>m.pp!==s.id); dlog('photo','pin '+s.id+' deleted, its photo taken out with it'); }
+  save(); }
 function photoPinNew(l,m0){ const at=mPos(l,m0)||[0,0], tm=new Date(m0.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit'});
   const o={id:'my-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mine:true,auto:1,mv:1,name:'Photo spot \u00b7 '+tm,name2:'',town:'',years:'',reg:'',cat:'landmark',st:'standing',prec:'area',acc:'view',eff:'walk',conf:'lead',lat:at[0],lon:at[1],tags:[],story:'',look:'',hook:'',accn:'',links:[],now:false,from:{log:l.id,ph:1}};
   U.custom.push(o); return o; }
@@ -2090,11 +2134,11 @@ const beenDay=l=>{ const d=new Date(l.t0*1000); return d.toLocaleDateString('en-
    near). A walk's own card still lists only places with a picture (beenNear), or a walk through a town would list the town. */
 function beenOffer(s){ if(s.mine) return null; const my=U.status[s.id]; if(my==='visited'||my==='filmed') return null;
   const yes=()=>el('button',{class:'btn sm',id:'been-yes',type:'button',onclick:()=>{ beenYes(s); renderDetail(s); }},'Yes, mark it Visited');
-  for(const l of (U.logs||[]).slice().sort((a,b)=>(b.t0||0)-(a.t0||0))){ const o=beenNear(l).find(x=>x.s.id===s.id), by=o?null:beenPass(l,s); if(!o&&by==null) continue;
+  for(const l of (U.logs||[]).filter(x=>!x.loose).sort((a,b)=>(b.t0||0)-(a.t0||0))){ const o=beenNear(l).find(x=>x.s.id===s.id), by=o?null:beenPass(l,s); if(!o&&by==null) continue;
     return el('p',{class:'snote been',id:'been-offer',style:'display:block'},(o?'You took '+o.n+' picture'+(o.n===1?'':'s')+' near here on the walk "'+l.name+'" ('+beenDay(l)+').':'Your walk "'+l.name+'" ('+beenDay(l)+') passed about '+nmDist(by/1609.344)+' from here.')+' Been here? ',yes()); }
   return null; }
 function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}), again=x=>{ saveNow(); HAY.delete(s.id); refresh(); const y=byId((x||s).id); if(y) select(y,null); else deselect(); };
-  if(s.mv&&!U.moved[s.id]) box.append(el('div',{class:'phmove'},el('p',{class:'snote',style:'display:block',text:'This pin is where you stood to take the picture'+(ph.length>1?'s':'')+'. Move it onto the building.'}),
+  if(s.mv&&!U.moved[s.id]) box.append(el('div',{class:'phmove'},el('p',{class:'snote',style:'display:block',text:l.loose&&ph[0]&&ph[0].la==null?'The photo did not say where it was taken, so this pin is only where the map was looking. Move it onto the building.':'This pin is where you stood to take the picture'+(ph.length>1?'s':'')+'. Move it onto the building.'}),
     el('div',{class:'row'},map?el('button',{class:'btn sm pri',id:'ph-move',type:'button',onclick:()=>{ const m=markers.get(s.id); if(m){ m.dragging.enable(); banner('Drag the pin onto the building, then let go.',false,6000); } }},'Move the pin'):null,
       el('button',{class:'btn sm',id:'ph-here',type:'button',onclick:()=>{ s.mv=0; s.prec='exact'; again(); }},'It is right here'))));
   if(s.auto){ const nm=el('input',{type:'text',id:'ph-name',placeholder:'Name, if you know it',maxLength:80,autocomplete:'off','aria-label':'Name of this place'}), q=el('div',{id:'ph-quick',class:'row',style:'margin-top:6px'});
@@ -2105,7 +2149,8 @@ function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}
     box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and one tap are enough.'}),nm,q,
       el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'))); }
   const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); handLog('split',l,ph.slice(i),ph[0],m,s.id,o.id); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
-  box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
+  box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:l.loose?'Made from a photo added from the phone, not from a walk. Tap it to open the photo.':ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
+  if(l.loose) return box;      /* no walk to show and no pin before it to join */
   const t0=ph.length?ph[0].t:0, before=pinsOf(l).filter(x=>x.id!==s.id).map(x=>({x:x,t:(pinPhotos(l,x.id)[0]||{}).t||0})).filter(o=>o.t&&o.t<t0).sort((a,b)=>b.t-a.t)[0];
   box.append(el('div',{class:'row',style:'margin-top:6px'},before?el('button',{class:'btn sm',id:'ph-join',type:'button',title:'These pictures go onto the pin made just before this one, and this pin is taken away',onclick:()=>{ handLog('joined',l,ph,pinPhotos(l,before.x.id)[0],ph[0],s.id,before.x.id); ph.forEach(x=>{ x.pp=before.x.id; }); U.custom=U.custom.filter(x=>x.id!==s.id); delete U.moved[s.id]; again(before.x); banner('Joined with '+before.x.name+'.',false,4000); }},'Join with the pin before'):null,
     map?el('button',{class:'btn sm',type:'button',onclick:()=>{ showLog(l,true); }},'Show the walk on the map'):null));
@@ -2134,7 +2179,8 @@ function mediaFull(l,m){ const old=document.getElementById('mfull'); if(old) old
   thumb(m,640).then(d=>{ if(!im.getAttribute('src')) im.src=d; },()=>{}); thumb(m,1600).then(d=>{ im.src=d; },()=>{});
   f.append(mediaNav(all,ix,d=>{ const n=all[ix+d]; if(n) goMedia(l,n); },()=>f.remove()));
   mediaSwipe(f,d=>{ const n=all[ix+d]; if(n) goMedia(l,n); },()=>f.remove()); document.body.appendChild(f); }
-function goMedia(l,m){ if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,false); if(view==='log') renderLog(); }
+function goMedia(l,m){ if(l.loose){ AT.call('openMedia',{id:m.id,kind:'image'}).catch(e=>banner((e&&e.message)||'Could not open it.',true,6000)); return; }      /* a photo with no walk: the phone shows it */
+  if(!map) return; if(rec!==l&&shownLog!==l.id){ showLog(l,false); if(view==='log') renderLog(); }
   const wasFull=!!document.getElementById('mfull'); closeMedia();
   const tm=new Date(m.t*1000).toLocaleTimeString([],{hour12:H12(),hour:'numeric',minute:'2-digit',second:'2-digit'}), box=el('div',{class:'ctx mpop'});
   /* everything shot on the walk in the order it was shot, with where each one was (the owner, November 28, 2026: "arrows on top of the
@@ -2398,7 +2444,7 @@ function renderLog0(){
   /* opening somebody's shared walk is rare: it sits under the walks, not over them */
   const opener=el('p',{class:'pad logopen'},el('button',{class:'btn sm',type:'button',onclick:()=>pick.click()},'Open a shared walk or GPX file'),pick);
   v.append(top);
-  const done=U.logs.filter(l=>l!==rec);
+  const done=U.logs.filter(l=>l!==rec&&!l.loose);
   if(!done.length){ v.append(el('p',{class:'pad',style:'color:var(--mute);padding-block:12px',text:rec?'':'No saved logs yet.'}),opener); return; }
   /* One line a walk, and the open one a card (the owner, December 5, 2026: "the clutter is crazy ... making a really long scroll list ... Less is
      more"). Every walk used to show eight buttons all the time: four walks, 99 buttons, and he had 27 walks. Now only the open walk has buttons,
@@ -3099,7 +3145,7 @@ function renderDetail(s){
 }
 function delBtn(s){ const b=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false;
   b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Really delete?'; setTimeout(()=>{armed=false;b.textContent='Delete';},4000); return; }
-    U.custom=U.custom.filter(x=>x.id!==s.id); if(Array.isArray(U.fav)) U.fav=U.fav.filter(i=>i!==s.id); delete U.status[s.id]; delete U.notes[s.id]; delete U.moved[s.id]; U.trip=U.trip.filter(i=>i!==s.id); save(); sel=null; drawSel(); showView('list'); refresh(); });
+    dropPin(s); sel=null; drawSel(); showView('list'); refresh(); });
   return b; }
 
 /* add / edit your own place */
@@ -3678,9 +3724,9 @@ function fixWords(o){ if(!o||!o.n) return 'no fixes written down (a recording fr
     +(o.off?'; smoothing moved a kept point '+o.off.med+' m in the middle, '+o.off.max+' m at most':'')+'; '+(o.jumps.length?o.jumps.length+' jump'+(o.jumps.length===1?'':'s')+': '+o.jumps.slice(0,6).map(j=>j.m+' m in '+j.s+' s at '+clock(j.t)+(j.acc>=0?' (claimed '+j.acc+' m)':'')).join(', ')+(o.jumps.length>6?' and more':''):'no jumps'); }
 /* the debug report: the diary, what made it, and the last three walks whole, with the walk shown on the map when that is an older one (track, notes, where and when each picture was taken and which
    pin it went to, the pins themselves), but no picture, not even a preview. It holds where the reader walked, and says so. */
-function debugReport(){ const done3=(U.logs||[]).filter(l=>l!==rec), seen=shownLog&&logById(shownLog), walks=done3.slice(0,3).concat(seen&&seen!==rec&&done3.indexOf(seen)>=3?[seen]:[]).map(l=>Object.assign({},l,{media:(l.media||[]).map(m=>{ const c=Object.assign({},m); delete c.th; return c; })})), ids=new Set(walks.map(l=>l.id));
+function debugReport(){ const done3=(U.logs||[]).filter(l=>l!==rec&&!l.loose), seen=shownLog&&logById(shownLog), walks=done3.slice(0,3).concat(seen&&seen!==rec&&done3.indexOf(seen)>=3?[seen]:[]).map(l=>Object.assign({},l,{media:(l.media||[]).map(m=>{ const c=Object.assign({},m); delete c.th; return c; })})), ids=new Set(walks.map(l=>l.id));
   const o={atlas:'debug',v:2,made:new Date().toISOString(),where:NATIVE?'android':'web',ua:navigator.userAgent,screen:[innerWidth,innerHeight,+(window.devicePixelRatio||1).toFixed(2)],data:(AT&&AT.dataV)||null,
-    set:U.set||{},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
+    set:U.set||{},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).filter(l=>!l.loose).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
     diary:dbg,walks:walks,pins:(U.custom||[]).filter(x=>x.from&&x.from.ph&&ids.has(x.from.log)).map(x=>U.moved[x.id]?Object.assign({},x,{to:U.moved[x.id]}):x)};   /* to: where the reader moved the pin, beside where the camera stood */
   const done=()=>JSON.stringify(o);
   if(!NATIVE) return Promise.resolve(done());
@@ -3707,7 +3753,7 @@ $('#rec-note').addEventListener('click',()=>{ const f=$('#rec-form'); f.hidden=!
 $('#rec-form').addEventListener('submit',e=>{ e.preventDefault(); addNote($('#rec-text').value); $('#rec-form').hidden=true; });
 { const b=$('#rec-stop'); let armed=false; b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Tap again to stop'; setTimeout(()=>{ armed=false; b.textContent='Stop'; },3500); return; } armed=false; b.textContent='Stop'; stopLog(); }); }
 $('#add-cancel').addEventListener('click',()=>{ adding=false; spotting=false; pickingHome=false; asking=false; stage.classList.remove('adding'); $('#addbar').hidden=true; addBar(); syncBar(); });
-$('#sheet-x').addEventListener('click',closeSheet); $('#sheet-set').addEventListener('click',()=>showSettings(sheetMode!=='set')); $('#scrim').addEventListener('click',closeSheet);
+$('#sheet-x').addEventListener('click',closeSheet); $('#sheet-set').addEventListener('click',()=>showSettings(sheetMode==='map'));      /* from Settings or the photo picker it is the way back */ $('#scrim').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('#sheet').hidden){ closeSheet(); } else if(adding||spotting||pickingHome||asking){ $('#add-cancel').click(); } else if($('#d-menu')&&!$('#d-menu').hidden){ menuShut(); } else if(view==='detail'&&sel&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))) backFromPlace(); } });
 if(window.matchMedia('(min-width:821px)').matches) $('#filters').open=false;
 
