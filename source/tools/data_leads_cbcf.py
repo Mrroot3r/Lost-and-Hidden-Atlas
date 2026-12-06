@@ -1,0 +1,67 @@
+# December 6, 2026: leads from the queue (tools/leadq.py), settled one at a time by a scheduled leads session.
+# Facts come from the pages named in each place's links: Wikipedia, National Register records and forms, the managing
+# agency's own page, and local history and news pages. Pins were looked at on the aerial, as each pin note says.
+from data_b import N
+from data_ma import W
+def L(t,u): return [t,u]
+BATCH={'key':'leads_cbcf','label':'Leads settled, December 6 (afternoon)','added':'2026-12-06 14:51'}
+NR=lambda n,t:L('National Register record: '+t,'https://npgallery.nps.gov/AssetDetail/NRIS/'+n)
+PLACES=[
+N('davol-school-fall-river','Davol School','Fall River','south','civic','standing',41.69300,-71.13529,'site','view','walk','','1892–2007',
+  'An eight-room brick elementary school at 112 Flint Street, built in 1892 to designs by the city architect Joseph M. Darling on the same plan as the Connell School on Plymouth Avenue, at a time when the city was adding a fifth to its classrooms. It was listed on the National Register in 1983. The city closed it in 2007 and sold it in 2014 to a neighbourhood association that planned a community centre; nine years later, with nothing built, the city moved to take it back, and a local radio station has since reported it sold to a developer for $150,000, with plans for apartments.',
+  'A two-storey Romanesque Revival brick school with a projecting entry under a square tower with an open belfry and a pyramid roof; the Register survey form adds a bracketed cornice, a Syrian-arched entrance, brownstone sills and a corbelled brick chimney. A news photograph of June 2023 shows it standing, and the news calls the property blighted. Interior not checked.',
+  '',
+  'Owned privately or by the city as the sale stands: look from Flint Street. Street parking in the neighbourhood was not checked.',
+  [W('Davol School'),NR('83000661','Davol School'),
+   L('Herald News via Yahoo: city to take back the former Davol School (2023)','https://news.yahoo.com/9-years-no-development-city-080127050.html'),
+   L('WSAR: former Davol School sold to a Fall River developer','https://wsar.com/wsar-news/900342/former-davol-school-sold-to-fall-river-developer-for-150-000')],
+  brick='?',arch='Joseph M. Darling',archw='Wikipedia and the Register survey form: designed by Joseph M. Darling, city architect.'),
+N('central-police-station-cleveland','Central Police Station (East 21st Street and Payne Avenue)','Cleveland','oh','civic','standing',41.50564,-81.67805,'site','view','walk','','1926–',
+  'Cleveland\'s Central Police Station, designed by the Cleveland architect Herman Kregelius and first occupied in 1926, beside the Cuyahoga County Criminal Courts Building, so that most of the police and court work of the city came together at East 21st Street. By the mid-1970s it drew the same complaints as the station it had replaced, and it was counted obsolete by 1976; the station carried on as the Third District headquarters and then became the headquarters of the city\'s emergency medical service. A 2022 article calls it the oldest police building in Cleveland and one of the oldest in the country still in daily use.',
+  'The 1926 station on the corner of East 21st Street and Payne Avenue: a photograph of 2018 on Wikimedia Commons shows a four-storey classical front of pale stone, with tall columns at the entrance and a copper cornice. What survives inside was not checked.',
+  '',
+  'A working city building (emergency medical service headquarters in 2022): look from the street. Parking not checked.',
+  [L('FreshWater Cleveland: If these walls could talk, history of the Cleveland Police Department headquarters (2022)','https://freshwatercleveland.com/breaking-ground/MasterworksCPDHeadquarters063022.aspx')],
+  brick='no',conf='mixed',arch='Herman Kregelius',archw='FreshWater Cleveland (2022): the new building designed by Cleveland architect Herman Kregulius (spelled so there).'),
+N('metz-willow-springs-brewery-omaha','Willow Springs and Metz brewery buildings (3rd and Hickory)','Omaha','ne','industry','standing',41.24291,-95.91956,'site','view','drive','','–1961',
+  'Omaha had four big breweries before Prohibition: Krug, Storz, Willow Springs and Metz, which Philip and Fred Metz ran from the 1860s at 6th and Leavenworth Streets. That first Metz brewery is gone. After repeal, a new brewery, Fontenelle, set up in the old Willow Springs plant at 3rd and Hickory Streets, bought the Metz name in 1936 and brewed under it until 1961 (Omaha Exploration). Wikipedia gives the Metz brewery\'s later home as 209 Hickory Street, in the former Willow Springs Distilling Company plant, without saying when it moved.',
+  'Omaha Exploration says the old Willow Springs and Metz plant at 3rd and Hickory still stands, though it "has clearly seen better days", and shows photographs of it from 2025. Which buildings of the block are left and what they are used for were not checked.',
+  '',
+  'Private property: look from Hickory Street and South 3rd Street. Parking not checked.',
+  [W('Metz Brewery'),L('Omaha Exploration: the Metz brothers and the name that survives (2025)','https://omahaexploration.com/2025/07/14/the-metz-brothers-brewing-company')],
+  brick='?',conf='mixed'),
+N('butler-island-plantation-ga','Butler Island Plantation rice mill chimney','Darien','ga','industry','ruins',31.35472,-81.44649,'area','public','drive','','1790s–',
+  'A rice plantation on the Altamaha River delta just south of Darien, owned from 1790 by Major Pierce Butler; Fanny Kemble, wife of his grandson and heir Pierce Mease Butler, came here in December 1838 and wrote of what she saw of slavery. T. L. Huston, a part owner of the New York Yankees, bought the island in 1926 and built a house in 1927; R. J. Reynolds Jr. owned it later. The Georgia Department of Natural Resources now manages it. The Huston House was destroyed by fire on June 26, 2024 (Wikipedia). The tall brick chimney of the steam rice mill is the plantation\'s best-known remain: the Smithsonian says the mill was built in 1833, a Georgia travel page says it was an 1850 mill.',
+  'The 75-foot brick chimney of the steam-powered rice mill, beside U.S. Highway 17, with a kiln nearby (Smithsonian, 2024), historical markers including one of 2019 for the enslaved people of Butler Island, and the remains of the rice-field dikes. Nature trails and observation towers look over the managed impoundments.',
+  '',
+  'Altamaha Wildlife Management Area, Georgia Department of Natural Resources (Wildlife Resources Division), on U.S. Highway 17 just south of Darien; the area office is at 2613 US Highway 17. The department\'s page lists nature trails and wildlife viewing, and says land access needs a hunting or fishing licence or a Lands Pass. Butler Island is also a quota waterfowl hunting unit: check the department\'s page for hunt dates. Daily hours not checked on the department\'s page.',
+  [W('Butler Island Plantation'),
+   L('Georgia DNR: Altamaha WMA','https://georgiawildlife.com/altamaha-wma'),
+   L('Smithsonian Magazine: the enduring spirit of Butler Island (2024)','https://www.smithsonianmag.com/history/enduring-spirit-butler-island-georgia-plantation-180985631/'),
+   L('Explore Southern History: Butler Island Plantation','https://exploresouthernhistory.com/butlerisland.html'),
+   L('Browse Georgia: Butler Island, Darien','https://www.n-georgia.com/darien-butler-island.html')],
+  brick='?',conf='mixed',th=[31.3511,-81.4476],thn='Altamaha WMA, 2613 US Highway 17 (the point the Georgia DNR gives)'),
+N('national-clothespin-factory-montpelier','National Clothespin Factory','Montpelier','vtc','industry','standing',44.25207,-72.57074,'site','view','walk','','1918–2003',
+  'A three-storey wood-frame factory at One Granite Street, built in 1918 for the National Clothespin Company, which was founded in 1887 and first worked at One Main Street. It made wooden clothespins here until 2003 and was the last of as many as fifteen clothespin factories in the country to close, after cheap imports and the electric clothes dryer took the trade. Wikipedia calls it one of Vermont\'s best-preserved wooden factories of the early twentieth century; it was listed on the National Register in 2005 and has been adapted for other uses.',
+  'The flat-roofed factory, twelve bays long, with three entrances on the street front and a short tower at the northeast corner, additions to the north and a one-storey office toward the river. An original freight elevator by the Energy Elevator Company of Philadelphia survives inside (Wikipedia, from the Register form). Present tenants not checked.',
+  '',
+  'Private building on Granite Street, between the railroad tracks and the Winooski River: look from the street. Parking not checked.',
+  [W('National Clothespin Factory'),NR('05001422','National Clothespin Factory')],
+  brick='no'),
+N('superintendents-residence-stockton-ca',"Superintendent's Residence, Stockton State Hospital",'Stockton','ca','landmark','standing',37.96350,-121.28646,'site','view','walk','','1900–',
+  'The house built in 1900 for the superintendent of the Stockton State Hospital, at a cost of $5,800, at 521 East Acacia Street across from the hospital grounds. It has sixteen rooms, and a local history page calls it an excellent example of a southern mansion; a quoted older description likened it to a Georgia or Louisiana plantation house in a palm garden, and a neighbour called it the Magnolia Mansion. The city put it on its own historic register in 1971.',
+  'A large house among palms on East Acacia Street, across from Doctors\' Row. Whether it is also on the National Register was not confirmed. What it is built of and the interior were not checked.',
+  '',
+  'A private house: look from East Acacia Street.',
+  [L('Wright Realtors: history of University Park and the state hospital','https://www.wrightrealtors.com/stockton/calif-university-park.htm'),
+   L('Wright Realtors: Stockton historic houses, midtown','https://www.wrightrealtors.com/stockton/houses-midtown.htm')],
+  brick='?',conf='mixed',apart=["doctors-row-stockton-ca: the superintendent's house of 1900 is its own house, across Acacia Street from the doctors' houses of 1870","stockton-state-hospital-ca: the superintendent's house is one house of the hospital, apart from the landmark plaque that stands for the whole hospital"]),
+]
+PIN_NOTES={
+ 'davol-school-fall-river':'Address lookup of 112 Flint Street; on the aerial it falls on a large square building with a central projection, set among houses.',
+ 'central-police-station-cleveland':'Address lookup of 2001 Payne Avenue, at East 21st Street; it falls on a tall building on the corner, which was not confirmed as the 1926 station.',
+ 'metz-willow-springs-brewery-omaha':'Address lookup of 209 Hickory Street, the address Wikipedia gives; it falls in a cluster of old industrial buildings beside the railroad.',
+ 'butler-island-plantation-ga':'Wikipedia\'s point for the plantation, in a clearing near the river west of U.S. 17; the chimney could not be picked out on the aerial, so the pin marks the plantation ground only.',
+ 'national-clothespin-factory-montpelier':'Address lookup of 1 Granite Street; it falls on a large flat-roofed building by the Winooski River and the Granite Street bridge.',
+ 'superintendents-residence-stockton-ca':'Address lookup of 521 East Acacia Street; it falls on a large house among trees.',
+}
