@@ -20,6 +20,7 @@ const fails=[]; const ok=(what,cond,got)=>{ console.log((cond?'ok   ':'FAIL ')+w
   await p.click('#lightf-b'); await p.waitForTimeout(500); S=await see();
   ok('the choice is kept, and is the one Map options shows',S.light==='ne'&&/NE/.test(S.label),JSON.stringify([S.light,S.label]));
   await p.click('#lb-opt'); await p.waitForTimeout(500);
+  ok('on the web page Map options does not offer "Make a place from a photo": only the Android app can read the phone\'s photos',await p.evaluate(()=>!document.querySelector('#photo-place')));
   ok('Map options has the same light chosen',await p.evaluate(()=>{ const s=document.querySelector('#lidar-light'); return !!s&&s.value==='ne'; }));
   await p.evaluate(()=>{ const s=document.querySelector('#lidar-light'); s.value='s'; s.dispatchEvent(new Event('change',{bubbles:true})); }); await p.waitForTimeout(400);
   await p.evaluate(()=>{ const x=document.querySelector('#sheet-x'); if(x) x.click(); }); await p.waitForTimeout(400); S=await see();

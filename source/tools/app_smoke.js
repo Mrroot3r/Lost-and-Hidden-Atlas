@@ -40,6 +40,11 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
       else if (m === 'targets') { s.targets = { r: o.r, n: (o.list || []).length, first: (o.list || [])[0] }; res({}); }   // Near me: what the recorder should buzz near
       else if (m === 'marks') res({ marks: (s.marks || []).slice(o.from || 0) })
       else if (m === 'saveBackup') res({ where: 'Download/Lost Hidden Atlas/' + o.name, bytes: o.text.length })
+      else if (m === 'recent') res({ access: 'all', items: [   // the phone's newest photos, newest first: one with a place in it, one without, and a screenshot that must be left out
+        { kind: 'image', id: 9002, name: 'IMG_NOPLACE.jpg', taken: 1796400200000, modified: 1796400200, bucket: 'Camera' },
+        { kind: 'image', id: 9003, name: 'Screenshot_20261204-150000.png', taken: 1796400100000, modified: 1796400100, bucket: 'Screenshots' },
+        { kind: 'image', id: 9001, name: 'IMG_PLACE.jpg', taken: 1796400000000, modified: 1796400000, bucket: 'Camera' }] })
+      else if (m === 'photoPlace') res(o.id === 9001 ? { la: 42.853300, lo: -73.894600 } : { none: true })   // where a photo says it was taken
       else if (m === 'thumb') res({ data: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' })
       else res({});
       put(s); }) };
@@ -114,6 +119,37 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
   { const ph = await page.evaluate(async () => { const b0 = window.ATLAS.base; window.ATLAS.setBase('http://localhost:8766/');
       try { const r = await window.ATLAS.fetch('data/photos.json'); const j = await r.json(); return { ok: r.ok, n: Object.keys(j.p || {}).length }; } catch (e) { return { err: String(e).slice(0, 80) }; } finally { window.ATLAS.setBase(b0); } });
     ok('the app gets the photo details from the Atlas address', ph.ok === true && ph.n > 100, JSON.stringify(ph)); }
+  // ---- a place from a photo, with no walk recorded (the owner, December 5, 2026: "a way to add places from photos when no log is running. I took a
+  //      photo of the playhouse after stopping the log and had no way to turn it into a place ... More, and then import photo")
+  { const mine = () => page.evaluate(() => window.__atlasNM.sites().filter(x => x.mine).map(x => ({ id: x.id, name: x.name, lat: x.lat, lon: x.lon, mv: x.mv })));
+    const far = (a, b) => Math.hypot((a[0] - b[0]) * 111195, (a[1] - b[1]) * 111195 * Math.cos(a[0] * Math.PI / 180));
+    await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
+    const n0 = (await mine()).length;
+    await page.click('#lb-opt'); await page.waitForTimeout(400);
+    ok('Map options has "Make a place from a photo"', await page.locator('#photo-place').count() === 1);
+    await page.click('#photo-place'); await page.waitForTimeout(600);
+    const pick = await page.evaluate(() => [...document.querySelectorAll('#sheet-b .pickph')].map(b => b.getAttribute('aria-label')));
+    ok('it shows the phone\'s newest photos, newest first, and leaves the screenshot out', pick.length === 2 && /IMG_NOPLACE/.test(pick[0]) && /IMG_PLACE/.test(pick[1]), pick.join(' | '));
+    await page.click('#sheet-b .pickph[data-id="9001"]'); await page.waitForTimeout(900);
+    let M = await mine(); const made = M[M.length - 1];
+    ok('picking a photo that says where it was taken makes a pin there', M.length === n0 + 1 && !!made && far([made.lat, made.lon], [42.8533, -73.8946]) < 2 && /^Photo spot/.test(made.name), JSON.stringify(made));
+    ok('the pin\'s page opens with the photo on it', await page.evaluate(id => { const b = document.querySelector('#v-detail #phpin'); return !!b && b.querySelectorAll('.phs .ph').length === 1 && !document.querySelector('#v-detail').hidden; }, made && made.id));
+    ok('and says the photo was added from the phone, with no walk to show', await page.evaluate(() => { const b = document.querySelector('#v-detail #phpin'); return !!b && /added from the phone/.test(b.textContent) && ![...b.querySelectorAll('button')].some(x => /Show the walk/.test(x.textContent)); }));
+    await page.click('#tab-log'); await page.waitForTimeout(400);
+    ok('no walk is listed for it in the Log tab', await page.evaluate(() => !/without a walk/i.test(document.querySelector('#v-log').textContent) && document.querySelectorAll('#v-log .logrow, #v-log .logitem').length === 0));
+    await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#photo-place'); await page.waitForTimeout(500);
+    await page.click('#sheet-b .pickph[data-id="9001"]'); await page.waitForTimeout(800);
+    ok('picking the same photo again opens its pin and makes no second one', (await mine()).length === n0 + 1 && await page.evaluate(id => location.hash === '#' + id, made.id));
+    const mid = await page.evaluate(() => { const c = window.__atlasMap.getCenter(); return [c.lat, c.lng]; });
+    await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#photo-place'); await page.waitForTimeout(500);
+    await page.click('#sheet-b .pickph[data-id="9002"]'); await page.waitForTimeout(900);
+    M = await mine(); const loose = M[M.length - 1];
+    ok('a photo with no place in it gets its pin in the middle of the map, to be moved', M.length === n0 + 2 && far([loose.lat, loose.lon], mid) < 30 && loose.mv === 1, JSON.stringify([loose, mid]));
+    ok('and the app says so', /no location/i.test(await page.locator('#banner').innerText()));
+    ok('the diary has both', (await page.evaluate(() => window.__atlasDbg.log().filter(x => x[1] === 'photo').map(x => x[2]))).filter(x => /IMG_PLACE|IMG_NOPLACE/.test(x)).length >= 2);
+    // deleting such a pin takes its photo with it: there is no walk left to show the photo on
+    const left = await page.evaluate(id => { window.__atlasTrack.unpin(id); const l = window.__atlasTrack.log('loose'); return { pins: window.__atlasNM.sites().filter(x => x.mine).length, media: l ? l.media.map(m => m.n) : null }; }, made.id);
+    ok('deleting the pin takes its photo out of the app too', left.pins === n0 + 1 && !!left.media && !left.media.includes('IMG_PLACE.jpg') && left.media.includes('IMG_NOPLACE.jpg'), JSON.stringify(left)); }
   ok('no script errors', errs.length === 0, errs.join(' | ').slice(0, 300));
   await browser.close(); console.log(fails.length ? fails.length + ' FAILED' : 'app smoke test passed'); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
