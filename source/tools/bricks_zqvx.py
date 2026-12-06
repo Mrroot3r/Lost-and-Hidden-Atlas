@@ -1,0 +1,32 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+# or ('?', 'Looked: <what was seen>', '', '') for a look that settled nothing (tools/brick.py unsure)
+BRICK={
+ 'austin-williams-house-farmington':('?', 'Looked: Photo shows wood-clad house and yellow carriage house half hidden by trees; the basement level looks brownish but is too distant and shaded to tell if it is brick', '', ''),
+ 'blue-fox-theatre-grangeville':('no', 'Photo shows white stucco upper walls with a red tile roof and dark brown brick at the ground-floor storefront; no red brick; https://commons.wikimedia.org/wiki/File:BLUE_FOX_THEATER,_GRANGEVILLE,_IDAHO_COUNTY.jpg', 'dark', ''),
+ 'chapel-st-peter-st-paul-concord-nh':('?', 'Looked: Small exterior photo shows uniformly red walls on a tall tower, but no courses can be made out, so brick cannot be told from red stone', '', ''),
+ 'confederation-life-building-winnipeg':('no', 'Evening photo shows a pale smooth stone or terracotta facade with a cornice; no red brick; https://en.wikipedia.org/wiki/Confederation_Building_%28Winnipeg%29', 'maybe', ''),
+ 'culbertson-mansion-new-albany':('no', 'Photo shows smooth yellow-painted walls with white stone trim and a slate mansard roof; no courses visible, no red brick; https://commons.wikimedia.org/wiki/File:Culbertson_Mansion_front.jpg', 'painted', ''),
+ 'eatons-neck-light':('?', 'Looked: Picture shows only the white-painted lighthouse tower, whose material under the paint cannot be told; the Coast Guard station in the same entry is not shown', '', ''),
+ 'erie-lock-52-port-byron':('?', 'Looked: Only picture shows the cut-stone lock walls; the place also includes the Erie House, whose walls are not shown', '', ''),
+ 'first-national-bank-rock-river':('no', 'Photo shows a cream-coloured terracotta or stucco front with a tan (buff) brick upper wall and side; no red brick; https://en.wikipedia.org/wiki/First_National_Bank_of_Rock_River', 'buff', ''),
+ 'flatiron-building-fort-worth':('no', 'Photo shows tan/buff brick walls with pale terracotta trim, no red brick; https://en.wikipedia.org/wiki/Flatiron_Building_(Fort_Worth,_Texas)', 'buff', ''),
+ 'fort-beausejour':('no', 'Photo of the ruins shows rubble stone foundations and walls on earthworks, no brick; https://en.wikipedia.org/wiki/Fort_Beauséjour', 'none', ''),
+ 'highland-avenue-historic-district-lexington-mo':('?', "Looked: Article's only picture is the Madonna of the Trail monument, not the district's houses; a whole district cannot be settled from it", '', ''),
+ 'immanuel-episcopal-church-winona':('?', 'Looked: Only picture is an old sepia postcard; wall material and colour cannot be told', '', ''),
+ 'jamesport-meeting-house':('no', 'Photo shows white painted wood clapboard walls, no brick; https://en.wikipedia.org/wiki/Jamesport_Meeting_House', 'none', ''),
+ 'joliet-iron-works':('?', 'Looked: Photos show grey concrete and stone rubble ruins and a 1901 b&w view; a few reddish fragments in the rubble cannot be told to be brick', '', ''),
+ 'new-jersey-state-house':('no', 'Photo shows pale smooth stone or rendered walls with a gilded dome; no brick courses visible, so no red brick; https://en.wikipedia.org/wiki/New_Jersey_State_House', 'maybe', ''),
+ 'north-truro-afs':('?', 'Looked: Only photos are a distant aerial view of radomes and small buildings and an interior of computer cabinets; wall material cannot be seen', '', ''),
+ 'old-main-bottineau':('?', 'Looked: Only picture is a sepia c.1911 postcard; wall colour cannot be told', '', ''),
+ 'old-stone-fort-schoharie':('no', 'Photo shows a church-form building with coursed grey limestone walls and a stone tower, sign reads Old Stone Fort; no brick; https://commons.wikimedia.org/wiki/File:Old_Stone_Fort_11Mar2008.jpg', 'none', ''),
+ 'palatine-house-schoharie':('no', 'Black-and-white survey photo shows a small house clad in wood clapboards with a shingled roof; no brick walls; https://en.wikipedia.org/wiki/Old_Lutheran_Parsonage', 'none', ''),
+ 'rockwell-museum-old-city-hall-corning':('yes', 'Photo (banner reads Rockwell Museum) shows red brick walls with a rusticated stone base and entrance arch; https://commons.wikimedia.org/wiki/File:Rockwell_Museum,_Corning,_NY.jpg', 'red', ''),
+ 'savannah-east-henry-street-carnegie-library':('yes', 'Photo shows red brick walls with dark blue-black brick bands and a limestone name plaque; https://en.wikipedia.org/wiki/East_Henry_Street_Carnegie_Library', 'red', ''),
+ 'stonefield-cassville':('yes', 'Photo of the Stonefield mansion: red brick walls on a stone foundation; https://en.wikipedia.org/wiki/Stonefield_(Wisconsin)', 'red', ''),
+ 'thomas-law-house-dc':('no', 'Photo shows tan-painted walls (faint brick courses may show under the paint) with white trim; no red brick shows; https://en.wikipedia.org/wiki/Thomas_Law_House', 'painted', ''),
+ 'tuskegee-va-hospital':('yes', 'Photo shows a large building with red brick walls and a white columned portico; https://en.wikipedia.org/wiki/Tuskegee_Veterans_Administration_Medical_Center', 'red', ''),
+ 'us-custom-house-philadelphia':('some', 'Photo shows upper tower walls of red brick between pale stone piers, stone lower block, red brick garden wall; https://en.wikipedia.org/wiki/United_States_Custom_House_(Philadelphia)', 'mixed', ''),
+ 'wellsburg-wharf':('no', 'Photo shows a cobblestone-paved riverbank landing, no brick; https://en.wikipedia.org/wiki/Wellsburg_Wharf', 'none', ''),
+ 'yates-county-courthouse-park':('yes', 'Photo shows a Greek Revival courthouse with red brick walls, white wooden columns and cupola, brick courses clear on the side wing; https://commons.wikimedia.org/wiki/File:Yates_County_Courthouse,_Penn_Yan_NY_01.JPG', 'red', ''),
+}
