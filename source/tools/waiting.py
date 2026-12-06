@@ -60,7 +60,13 @@ def counts(W, repo=None):
             m = re.search(r'^\s*all\s+\d+\s+(\d+)\s+\|\s+\d+\s+(\d+)', o, re.M); return int(m.group(1)) + int(m.group(2))
         tryit('hours', hours)
         def pictures():
-            import photo_find as P; return len(P._waiting(S))
+            import photo_find as P; n = len(P._waiting(S))
+            try:      # and the places the Library of Congress has candidates for (tools/loc_find.py): the pictures job looks at those too
+                import loc_find as L; qf = os.path.join(W, 'tools', 'loc_queue.json')
+                if os.path.exists(qf):
+                    have, pics = L._state(S); n += L.waiting(S, have, pics, json.load(open(qf)).get('q'))
+            except Exception: pass
+            return n
         tryit('pictures', pictures)
         def videos():
             import videos as V

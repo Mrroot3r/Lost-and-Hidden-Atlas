@@ -60,6 +60,11 @@ def candidates(results, s):
 def row(c, w, h, day): return (c['img'], int(w), int(h), c['by'], 'Public domain', c['page'], day, 'loc')
 def is_loc_none(v): return bool(v) and v[0] == '' and str(v[2]).startswith('Library of Congress:')
 
+def waiting(S, have, pics, queue):
+    """how many places on the queue still wait for somebody to look: on the map, with no picture, and no "none" for the Library"""
+    ids = {x['id'] for x in S}
+    return sum(1 for i in (queue or {}) if i in ids and not have.get(i) and not is_loc_none(pics.get(i)))
+
 def _get(u, raw=False):
     b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
     return b if raw else json.loads(b.decode('utf-8', 'replace'))
