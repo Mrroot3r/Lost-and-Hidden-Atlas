@@ -150,6 +150,11 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     // deleting such a pin takes its photo with it: there is no walk left to show the photo on
     const left = await page.evaluate(id => { window.__atlasTrack.unpin(id); const l = window.__atlasTrack.log('loose'); return { pins: window.__atlasNM.sites().filter(x => x.mine).length, media: l ? l.media.map(m => m.n) : null }; }, made.id);
     ok('deleting the pin takes its photo out of the app too', left.pins === n0 + 1 && !!left.media && !left.media.includes('IMG_PLACE.jpg') && left.media.includes('IMG_NOPLACE.jpg'), JSON.stringify(left)); }
+  // "Things to try" in Settings: in the app the list holds what only the app can do
+  await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
+  await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#sheet-set'); await page.waitForTimeout(400);
+  ok('in the app, "Things to try" lists what only the app has', await page.evaluate(() => { const ids = [...document.querySelectorAll('#try-sec .tryrow')].map(r => r.dataset.id); return ids.includes('photo-place') && ids.includes('blend-off'); }));
+  await page.click('#sheet-x');
   ok('no script errors', errs.length === 0, errs.join(' | ').slice(0, 300));
   await browser.close(); console.log(fails.length ? fails.length + ' FAILED' : 'app smoke test passed'); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
