@@ -12,6 +12,7 @@ on:
     paths:
       - 'source/src/**'
       - 'source/tools/**'
+      - 'source/receiver/**'
       - 'android-app/**'
       - '.github/workflows/full.yml'
       - '!source/src/photos.json'

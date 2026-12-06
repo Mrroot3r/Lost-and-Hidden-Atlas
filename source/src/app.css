@@ -718,6 +718,13 @@ details>.phs{margin:8px 0 0}
 .dtime{white-space:nowrap;color:var(--ink);font-weight:600}      /* no dot before it: bold sets it apart, and a line that wraps does not end in a dot */
 /* More photos: a small label on the picture's corner when there is a picture, a plain button when there is none */
 .dphotow{position:relative}
+/* "Add your photo": the button beside "More photos", and the box that opens under the picture */
+.phadd{display:inline-flex;margin-left:6px} .dmore>.phadd:first-child{margin-left:0}
+#sendph{margin:8px 0 4px} .sendph-ts{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 10px}
+.sendph-t{position:relative;display:inline-block} .sendph-t img{width:72px;height:72px;object-fit:cover;border-radius:6px;display:block}
+.sendph-x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;padding:0}
+.ph-okl{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;margin:0 0 8px;cursor:pointer} .ph-okl input{margin:1px 0 0;width:20px;height:20px;flex:none}
+#ph-credit{width:100%;box-sizing:border-box;margin:0 0 8px} .ph-done{margin:0 0 8px;font-weight:600;font-size:14px}
 .dphoto:not([hidden])+.dmore{position:absolute;top:16px;right:6px;margin:0}
 .dphoto:not([hidden])+.dmore .btn{background:rgba(0,0,0,.62);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none;padding:3px 8px;font-size:12px}
 .story{margin-top:10px} .story p{margin:0 0 8px;max-width:65ch} .story .stbody>p:last-child{margin-bottom:0}

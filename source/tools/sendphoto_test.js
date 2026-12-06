@@ -1,0 +1,132 @@
+// "Add your photo" (the owner, December 6, 2026: "I want to be able to have photos from other people and me. It needs to be easy. It
+// needs to be like select photo, upload, boom, boom, boom ... as minimal typing as possible").
+// On a place page: tap, pick photos in the phone's own picker, tap Send. The first time one tick for the licence; never any typing
+// that is not offered as optional. Each photo is made smaller and loses everything but its pixels on the device, then goes to the
+// receiver (source/receiver/photos.gs), which this test stands in for. With "Sign what I send" on, each photo is signed, and Python
+// checks the signature against the bytes that arrived.
+// Run it after changing phBtn(), phBox(), phShrink(), phPost() or the receiver's address:  node tools/sendphoto_test.js http://localhost:8766/index.html
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process'); const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto');
+const url = process.argv[2] || 'http://localhost:8766/index.html';
+const RULE = path.join(__dirname, 'sigrule.py'), TO = 'https://receiver.invalid/photos';
+const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' : 'FAIL ') + what + (cond || got === undefined ? '' : '  [' + String(got).slice(0, 600) + ']')); if (!cond) fails.push(what); };
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sendph-'));
+// three made-up photographs. The first is a wide camera picture turned on its side by its EXIF (orientation 6), with a camera name in it
+// that must not leave the device; the others are plain. And one file that is no picture at all.
+execFileSync('python3', ['-c', `
+import sys
+from PIL import Image, ImageDraw
+d = sys.argv[1]
+def pic(name, w, h, col, exif=None):
+    im = Image.new('RGB', (w, h), col); g = ImageDraw.Draw(im)
+    for i in range(0, max(w, h), 97): g.line([(i, 0), (w - i // 3, h)], fill=(i % 255, 90, 160), width=5)
+    im.save(d + '/' + name, 'JPEG', quality=92, **({'exif': exif} if exif else {}))
+ex = Image.Exif(); ex[0x010F] = 'SECRETCAMERA-42.6501'; ex[0x0112] = 6
+pic('wide.jpg', 3000, 2000, (120, 140, 90), ex.tobytes()); pic('two.jpg', 1200, 900, (90, 110, 150)); pic('three.jpg', 800, 1000, (150, 100, 90))
+open(d + '/notes.jpg', 'w').write('this is not a picture at all')
+`, dir]);
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await c.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e.message)));
+  // the stand-in receiver: it keeps what it was sent and answers as told
+  const got = []; let answer = () => ({ status: 200, body: { ok: true, id: 'abc123def456' } });
+  await c.route(TO, async route => { const r = route.request(); got.push({ method: r.method(), type: r.headers()['content-type'] || '', body: r.postData() || '' }); const a = answer(got.length);
+    if (a.abort) return route.abort(); await route.fulfill({ status: a.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(a.body) }); });
+  const open = async id => { await p.goto(url + '#' + id); await p.waitForFunction(() => window.__atlasNM && window.__atlasMap && window.__atlasNM.sites().length > 100, null, { timeout: 60000 }); await p.waitForTimeout(900); };
+  const on = async id => { await p.evaluate(u => window.__atlasPhotoTo(u), TO);      // the address is read when a place page is drawn: open another place, then this one
+    await p.evaluate(i => { location.hash = '#' + window.__atlasNM.sites().find(q => !q.mine && q.id !== i).id; }, id); await p.waitForTimeout(700); await p.evaluate(i => { location.hash = '#' + i; }, id); await p.waitForTimeout(900); };
+  const pick = async names => { await p.setInputFiles('#ph-file', names.map(n => path.join(dir, n))); await p.waitForFunction(() => { const x = document.querySelector('#sendph'); return x && !x.querySelector('.ph-wait'); }, null, { timeout: 20000 }); await p.waitForTimeout(200); };
+  const box = () => p.evaluate(() => { const x = document.querySelector('#sendph'); if (!x) return null; const s = x.querySelector('#ph-send'), k = x.querySelector('#ph-ok');
+    return { thumbs: x.querySelectorAll('.sendph-t img').length, tick: !!k, ticked: !!(k && k.checked), send: s ? s.textContent.trim() : '', off: !!(s && s.disabled), credit: !!x.querySelector('#ph-credit'), says: x.textContent.replace(/\s+/g, ' ').trim(), again: !!x.querySelector('#ph-again') }; });
+  const store = () => p.evaluate(() => JSON.parse(localStorage.getItem('lost-hidden-atlas-v1') || '{}'));
+  const sent = i => { const o = JSON.parse(got[i].body), bytes = Buffer.from(o.img || '', 'base64'); return { o, bytes }; };
+  const dims = b64 => p.evaluate(d => new Promise(res => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = 'data:image/jpeg;base64,' + d; }), b64);
+
+  await open('joliet-iron-works');
+  ok('with no receiver set up, a place page has no "Add your photo"', await p.locator('#d-addphoto').count() === 0);
+  await on('joliet-iron-works');
+  const where = await p.evaluate(() => { const a = document.querySelector('#d-addphoto'), m = document.querySelector('#d-morephotos'); return { there: !!a, label: a ? a.textContent.trim() : '', beside: !!(a && m && a.closest('.dmore') && a.closest('.dmore') === m.closest('.dmore')), rows: new Set([...document.querySelectorAll('#d-tabs button')].map(x => Math.round(x.getBoundingClientRect().top))).size, file: (document.querySelector('#ph-file') || {}).accept || '', many: !!(document.querySelector('#ph-file') || {}).multiple }; });
+  ok('with one, the page has "Add your photo" beside "More photos", and the block of buttons is no taller', where.there && where.label === 'Add your photo' && where.beside && where.rows <= 3, JSON.stringify(where));
+  ok('it opens the phone\'s own picker, for pictures, several at once', where.file === 'image/*' && where.many, JSON.stringify(where));
+
+  // the first time
+  await pick(['wide.jpg']);
+  let x = await box();
+  ok('picking a photo shows it, with one tick to give and a Send button that waits for it', !!x && x.thumbs === 1 && x.tick && !x.ticked && x.off && /^Send 1 photo$/.test(x.send), JSON.stringify(x));
+  ok('the tick says, in one line, that the photo is theirs and how it is shared', /I took/.test(x.says) && /CC BY 4\.0/.test(x.says) && /credit/i.test(x.says), x && x.says);
+  ok('a name to credit is offered, never demanded', x.credit && /optional/i.test(await p.evaluate(() => (document.querySelector('#ph-credit') || {}).placeholder || '')));
+  ok('nothing has been sent yet', got.length === 0);
+  await p.check('#ph-ok'); await p.click('#ph-send'); await p.waitForFunction(() => /Sent/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+  ok('one tap sends it: one message to the receiver, as plain text so the browser asks no leave first', got.length === 1 && got[0].method === 'POST' && /^text\/plain/.test(got[0].type), JSON.stringify(got.map(g => [g.method, g.type])));
+  let s = sent(0);
+  ok('it says which place: the id, the name and the position, the terms agreed to, and no name when none was given', s.o.v === 1 && s.o.place === 'joliet-iron-works' && /Joliet Iron Works/.test(s.o.name) && Math.abs(s.o.lat - 41.5) < 1 && Math.abs(s.o.lon + 88) < 1 && s.o.terms === 'p1' && s.o.credit === '' && /^web /.test(s.o.app), JSON.stringify(Object.assign({}, s.o, { img: '...' })));
+  const d0 = await dims(s.o.img);
+  ok('the picture is a JPEG made smaller on the device: 1600 on its long side, and upright (the camera had it on its side)', s.bytes[0] === 0xFF && s.bytes[1] === 0xD8 && !!d0 && d0[0] === 1067 && d0[1] === 1600 && s.bytes.length < 1500000 && s.bytes.length > 20000, JSON.stringify([d0, s.bytes.length]));
+  ok('nothing but pixels leaves: no camera data, no place the photo was taken', s.bytes.indexOf('Exif') < 0 && s.bytes.indexOf('SECRETCAMERA') < 0);
+  ok('unsigned, since signing is off unless switched on', !('p' in s.o) && !('s' in s.o), Object.keys(s.o).join());
+  x = await box();
+  ok('the page says it was sent and that it shows once it has been looked at', /Sent 1 photo/.test(x.says) && /looked at/.test(x.says), x.says);
+  let u = await store();
+  ok('the tick is remembered, and that a photo was sent for this place', (u.set || {}).photoOk === 'p1' && ((u.sentPh || {})['joliet-iron-works'] || {}).n === 1, JSON.stringify([u.set, u.sentPh]));
+  ok('the diary notes it, without the picture', await p.evaluate(() => { const L = window.__atlasDbg.log().filter(l => l[1] === 'photo' && /sent/.test(l[2])); return L.length === 1 && L[0][2].length < 300 && /joliet-iron-works/.test(L[0][2]); }));
+
+  // every time after: pick, send. Two at once, with a name typed once.
+  await pick(['two.jpg', 'three.jpg']);
+  x = await box();
+  ok('the second time there is no tick to give: pick, then Send', x.thumbs === 2 && !x.tick && !x.off && /^Send 2 photos$/.test(x.send), JSON.stringify(x));
+  await p.fill('#ph-credit', '  Test   Reader '); await p.click('#ph-send'); await p.waitForFunction(() => /Sent 2/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+  ok('two photos go as two messages, each credited to the name', got.length === 3 && sent(1).o.credit === 'Test Reader' && sent(2).o.credit === 'Test Reader' && sent(1).o.img !== sent(2).o.img, JSON.stringify(got.length));
+  const d2 = await dims(sent(2).o.img);
+  ok('a small photo is not blown up', !!d2 && d2[0] === 800 && d2[1] === 1000, JSON.stringify(d2));
+  u = await store();
+  ok('the name is kept in Settings, so it is typed once', (u.set || {}).creditName === 'Test Reader' && u.sentPh['joliet-iron-works'].n === 3, JSON.stringify([u.set, u.sentPh]));
+  await pick(['two.jpg']); x = await box();
+  ok('and after that the name is only stated, with nothing to fill in', !x.credit && /Test Reader/.test(x.says), JSON.stringify(x));
+
+  // the receiver says no, then the connection drops, then it works
+  answer = () => ({ status: 200, body: { ok: false, why: 'full', say: 'The Atlas has taken all the photos it can for today. Try again tomorrow.' } });
+  await p.click('#ph-send'); await p.waitForFunction(() => !!document.querySelector('#sendph #ph-again'), null, { timeout: 20000 });
+  x = await box(); u = await store();
+  ok('when the receiver says no, the page gives its words, counts nothing, and offers to try again', /all the photos it can for today/.test(x.says) && x.again && u.sentPh['joliet-iron-works'].n === 3 && !/Sent 1/.test(x.says), JSON.stringify([x, u.sentPh]));
+  answer = () => ({ abort: true }); const n0 = got.length;
+  await p.click('#ph-again'); await p.waitForTimeout(600); await p.waitForFunction(() => !!document.querySelector('#sendph #ph-again'), null, { timeout: 20000 });
+  x = await box();
+  ok('with no connection it says so in plain words and still offers to try again', x.again && /could not be sent|No connection/i.test(x.says) && got.length > n0, JSON.stringify(x));
+  answer = () => ({ status: 200, body: { ok: true, id: 'x' } });
+  await p.click('#ph-again'); await p.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+  u = await store();
+  ok('trying again sends it', u.sentPh['joliet-iron-works'].n === 4, JSON.stringify(u.sentPh));
+
+  // a file that is no picture
+  const n1 = got.length; await pick(['notes.jpg']); x = await box();
+  ok('a file that is not a picture is said to be unreadable, and there is nothing to send', !!x && x.thumbs === 0 && /could not be read/i.test(x.says) && (x.send === '' || x.off) && got.length === n1, JSON.stringify(x));
+
+  // signed
+  await p.evaluate(() => window.__atlasNM.setPref('sign', true)); await p.waitForTimeout(900);
+  const n2 = got.length; await pick(['two.jpg']); await p.click('#ph-send'); await p.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+  s = sent(n2);
+  ok('with "Sign what I send" on, the photo carries the device\'s key, the minute and a signature', /^[A-Za-z0-9_-]{87}$/.test(s.o.p || '') && /^[A-Za-z0-9_-]{86}$/.test(s.o.s || '') && typeof s.o.t === 'number' && Math.abs(s.o.t - Date.now() / 60000) < 3, JSON.stringify(Object.assign({}, s.o, { img: '...' })));
+  const keys = path.join(dir, 'keys.txt'); fs.writeFileSync(keys, execFileSync('python3', [RULE, 'id', s.o.p || 'x']).toString().trim() + ' ' + s.o.p + ' contributor: Test Reader\n');
+  const check = (row) => JSON.parse(execFileSync('python3', [RULE, 'photo', keys, JSON.stringify(row)]).toString());
+  const sha = crypto.createHash('sha256').update(s.bytes).digest('hex'), row = { place: s.o.place, lat: s.o.lat, lon: s.o.lon, sha: sha, key: s.o.p, t: s.o.t, sig: s.o.s };
+  let v = check(row);
+  ok('the checker finds the signature good for the bytes that arrived, and knows whose key it is', v.ok === true && v.who === 'contributor: Test Reader' && v.owner === false, JSON.stringify(v));
+  v = check(Object.assign({}, row, { sha: crypto.createHash('sha256').update(Buffer.concat([s.bytes, Buffer.from([0])])).digest('hex') }));
+  ok('another picture under the same signature does not pass', v.ok === false && v.tag === true, JSON.stringify(v));
+  v = check(Object.assign({}, row, { place: 'some-other-place' }));
+  ok('nor the same picture moved to another place', v.ok === false, JSON.stringify(v));
+  await p.evaluate(() => window.__atlasNM.setPref('sign', false));
+
+  // a pin of the reader's own
+  await p.evaluate(() => { const c = window.__atlasMap.getCenter(); window.__atlasNM.addMine({ id: 'my-tree', mine: true, name: 'Old tree by the house', name2: '', town: '', years: '', reg: '', cat: 'curio', st: 'standing', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: +(c.lat + 0.0131).toFixed(6), lon: +(c.lng + 0.0177).toFixed(6), tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); });
+  await on('my-tree');
+  const mine = await p.evaluate(() => { const a = document.querySelector('#d-addphoto'); return { there: !!a, label: a ? a.textContent.trim() : '', pin: window.__atlasNM.custom().find(q => q.id === 'my-tree') }; });
+  ok('a pin of my own has it too, worded as sending', mine.there && /Send a photo/.test(mine.label), JSON.stringify(mine));
+  const n3 = got.length; await pick(['three.jpg']); await p.click('#ph-send'); await p.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+  s = sent(n3);
+  ok('it goes with the pin\'s name and position and no place id, so it can be matched to the pin when that is sent', s.o.place === '' && s.o.name === 'Old tree by the house' && s.o.lat === mine.pin.lat && s.o.lon === mine.pin.lon, JSON.stringify(Object.assign({}, s.o, { img: '...' })));
+
+  ok('no script errors', errs.length === 0, JSON.stringify(errs));
+  await b.close(); fs.rmSync(dir, { recursive: true, force: true });
+  console.log(fails.length ? fails.length + ' FAILED' : 'send photo test passed'); process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.log('FAIL the test itself broke: ' + (e && e.message)); process.exit(1); });

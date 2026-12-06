@@ -51,6 +51,9 @@ V=os.environ.get('ATLAS_V') or datetime.datetime.now().strftime('%y%m%d%H%M')   
 import sys; sys.path.insert(0,R+'tools')
 from states import STATES
 data={'v':V,'states':[{'k':s['k'],'name':s['name'],'legal':s['legal'],'regions':[list(r) for r in s['regions']]} for s in STATES],'outlines':json.load(open(R+'build/states.json')),'batches':json.load(open(R+'build/batches.json')),'built':(os.environ.get('ATLAS_BUILT') or datetime.date.today().strftime('%B %-d, %Y')),'sites':S,'hubs':HUBS,'aerial':aerial,'toolkit':tk,'tells':tells,'rules':rules,'alias':(json.load(open(R+'build/alias.json')) if os.path.exists(R+'build/alias.json') else {})}
+# where "Add your photo" sends (tools/sendto.py): with no address the button is not shown
+import sendto as _sendto
+if _sendto.photo_to(): data['pto']=_sendto.photo_to()
 # The old rail and canal lines, cut up for the hosted copy: one file for each state, a thinned picture of them all, and
 # the index of both, which goes in the page data (tools/lines_split.py). The app uses the index only on the hosted copy.
 import lines_split

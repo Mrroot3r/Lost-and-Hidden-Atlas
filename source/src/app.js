@@ -3125,7 +3125,8 @@ function renderDetail(s){
       el('button',{class:'btn sm tripb'+(inTrip?' on':''),id:'d-trip',type:'button',onclick:()=>{ const i=U.trip.indexOf(s.id); if(i>=0) U.trip.splice(i,1); else U.trip.push(s.id); save(); $('#trip-n').textContent=U.trip.length; renderDetail(s); }},inTrip?'✓ In trip':'+ Add to trip')),
     s.mine?sendRow(s):null, twinNote(s), beenOffer(s),
     el('div',{class:'dphotow'},photoBox(s),
-      s.mine?null:(()=>{ const a=morePhotos(s); a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; return el('p',{class:'dmore'},a); })()),
+      (()=>{ const a=s.mine?null:morePhotos(s), add=phBtn(s); if(a){ a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; } return a||add?el('p',{class:'dmore'},a,add):null; })()),
+    el('div',{id:'sendph-at'}),      /* where the box of "Add your photo" opens */
     fl?photoPinBox(s,fl):null,      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
     s.mine?photoAdded(s,fl):null,   /* and the pictures put on it by hand, from the pin's menu */
     storyBox(s),
@@ -3364,6 +3365,86 @@ function signLink(a,L){ if(!a||!L||!L.form||!L.vals||!pref('sign')) return a;
   sigTag(v).then(tag=>{ const e=SHARE.ent, o={}; v.text=(v.text?v.text+' ':'')+tag; Object.keys(v).forEach(k=>{ if(e[k]&&v[k]) o[e[k]]=v[k]; });
     a.href=SHARE.form+(SHARE.form.indexOf('?')<0?'?':'&')+'usp=pp_url&'+Object.keys(o).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(o[k])).join('&'); a.dataset.signed=SIG.id; },()=>{});
   return a; }
+/* ---- photos for the public Atlas (the owner, December 6, 2026: "I want to be able to have photos from other people and me. It needs to
+   be easy. It needs to be like select photo, upload, boom, boom, boom ... as minimal typing as possible") ----
+   On a place page: tap, pick photos in the phone's own picker, tap Send. The first time there is one tick to give (the photo is theirs,
+   shared under CC BY 4.0) and a name to credit that may be left empty; both are remembered, so after that it is pick and Send. Each
+   photo is drawn onto a canvas at 1600 pixels at most and saved from there as a JPEG, so nothing but pixels leaves the device: no
+   place it was taken, no camera, no time. It goes as one message to the receiver, a script in the owner's Google account
+   (source/receiver/photos.gs) whose address comes with the place data (D.pto, from tools/sendto.py), so the address can change
+   without a new app; with no address the button is not there. Nothing sent is shown until a person has looked at it (GUIDE.md
+   section 15, "Photos people send"). With "Sign what I send" on, each photo is signed over the minute, the place and the picture's
+   own hash (tools/sigrule.py, photo_message). Tests: tools/sendphoto_test.js, tools/receiver_test.js. */
+const PH={terms:'p1',max:1600,q:0.85,most:6,room:1900000,about:'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/blob/main/LICENSE.md#photos-you-send'};      /* terms: the version of the photo terms in LICENSE.md the tick agrees to; a change of substance there gets a new version here and in the receiver's TERMS */
+SHARE.photo=(D&&D.pto)||'';
+try{ window.__atlasPhotoTo=u=>{ SHARE.photo=u||''; }; }catch(e){}
+const phCount=k=>k+' photo'+(k===1?'':'s');
+function phBtn(s){ if(!SHARE.photo||navigator.onLine===false) return null;
+  const inp=el('input',{type:'file',id:'ph-file',accept:'image/*',multiple:true,hidden:true,tabindex:'-1'}), b=el('button',{class:'btn sm',type:'button',id:'d-addphoto',title:'Send a photo of this place to the public Atlas'},s.mine?'Send a photo':'Add your photo');
+  b.addEventListener('click',()=>inp.click());
+  inp.addEventListener('change',()=>{ const fs=[...(inp.files||[])]; inp.value=''; if(fs.length) phBox(s,fs); });
+  return el('span',{class:'phadd'},b,inp); }
+async function phShrink(file){ const src=URL.createObjectURL(file);
+  try{ const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error('not a picture')); i.src=src; });
+    const W=img.naturalWidth, H=img.naturalHeight; if(!(W>0&&H>0)) throw new Error('not a picture');
+    const k=Math.min(1,PH.max/Math.max(W,H)), w=Math.max(1,Math.round(W*k)), h=Math.max(1,Math.round(H*k)), c=document.createElement('canvas'); c.width=w; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
+    let q=PH.q, blob=null; for(let i=0;i<4;i++){ blob=await new Promise(res=>c.toBlob(res,'image/jpeg',q)); if(blob&&blob.size<=PH.room) break; q-=0.15; }
+    if(!blob||blob.size>PH.room) throw new Error('too large');
+    return {blob:blob,w:w,h:h,url:URL.createObjectURL(blob)}; }
+  finally{ URL.revokeObjectURL(src); } }
+async function phBox(s,files){ const host=$('#sendph-at'); if(!host) return; host.textContent='';
+  const over=files.length>PH.most; files=files.slice(0,PH.most);
+  const box=el('div',{id:'sendph',class:'sharebox'},el('p',{class:'snote ph-wait',style:'display:block',text:'Getting the photo'+(files.length===1?'':'s')+' ready…'})); host.append(box);
+  const list=[]; let bad=0;
+  for(const f of files){ try{ list.push(await phShrink(f)); }catch(e){ bad++; } }
+  if(!box.isConnected){ list.forEach(ph=>URL.revokeObjectURL(ph.url)); return; }
+  phDraw(s,box,list,{bad:bad,over:over}); }
+function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===1, shut=()=>{ list.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
+  if(n){ const strip=el('div',{class:'sendph-ts'}); list.forEach(ph=>strip.append(el('span',{class:'sendph-t'},el('img',{src:ph.url,alt:''}),
+      el('button',{type:'button',class:'sendph-x','aria-label':'Leave this one out',title:'Leave this one out',onclick:()=>{ list.splice(list.indexOf(ph),1); URL.revokeObjectURL(ph.url); if(list.length) phDraw(s,box,list,o); else box.remove(); }},'×')))); box.append(strip); }
+  if(o.bad) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:(o.bad===1?'One file':o.bad+' files')+' could not be read as a picture.'}));
+  if(o.over) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:'Only the first '+PH.most+' are taken at a time.'}));
+  if(!n){ box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close'))); return; }
+  const need=pref('photoOk')!==PH.terms, name=String(pref('creditName')||'').trim();
+  const tick=need?el('input',{type:'checkbox',id:'ph-ok'}):null, cred=name?null:el('input',{type:'text',id:'ph-credit',maxLength:60,autocomplete:'off',placeholder:'Name to credit (optional)','aria-label':'Name to credit (optional)'});
+  const send=el('button',{class:'btn sm pri',type:'button',id:'ph-send',disabled:need},'Send '+phCount(n));
+  if(tick){ tick.addEventListener('change',()=>{ send.disabled=!tick.checked; });
+    box.append(el('label',{class:'ph-okl',for:'ph-ok'},tick,el('span',null,(one?'I took this photo and share it':'I took these photos and share them')+' under CC BY 4.0: anyone may use '+(one?'it':'them')+', with credit. ',ext(PH.about,'What that means')))); }
+  box.append(cred||el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:'Credited to '+name+'.'}));
+  box.append(el('div',{class:'row'},send,el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Cancel')),
+    el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Location and camera details are removed before '+(one?'it leaves':'they leave')+' this device. '+(one?'It shows':'They show')+' on the public Atlas once '+(one?'it has':'they have')+' been looked at.'+(need?'':' Shared under CC BY 4.0, as you agreed before.')}));
+  send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); phGo(s,box,list); }); }
+async function phGo(s,box,list){ box.textContent=''; const say=el('p',{id:'ph-say',class:'snote ph-wait',style:'display:block'}); box.append(say);
+  let done=0, why='', blind=0; const left=[];
+  for(let i=0;i<list.length;i++){ say.textContent='Sending '+(list.length>1?(i+1)+' of '+list.length:'the photo')+'…';
+    try{ const r=await phPost(s,list[i]);
+      if(r.ok){ done++; if(r.blind) blind++; URL.revokeObjectURL(list[i].url); }
+      else { why=r.say||'The Atlas did not take it.'; dlog('photo','not taken for '+s.id+': '+(r.why||'no reason given')); left.push(...list.slice(i)); break; } }
+    catch(e){ why=(e&&e.message)||'Try again in a moment.'; dlog('photo','could not be sent for '+s.id+': '+why); left.push(...list.slice(i)); break; } }
+  if(done){ if(!U.sentPh) U.sentPh={}; const q=U.sentPh[s.id]||{n:0}; U.sentPh[s.id]={n:(q.n||0)+done,d:new Date().toISOString().slice(0,10)}; saveNow();
+    dlog('photo',phCount(done)+' sent to the public Atlas for '+s.id+(blind?', '+blind+' without an answer the browser would show':'')); }
+  box.textContent=''; const shut=()=>{ left.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
+  if(done) box.append(el('p',{class:'ph-done',text:'Sent '+phCount(done)+'. Thank you. '+(done===1?'It shows':'They show')+' on the public Atlas once '+(done===1?'it has':'they have')+' been looked at.'}));
+  if(left.length) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:(left.length===1?(done?'One photo':'The photo'):left.length+' photos')+' could not be sent. '+why}),
+    el('div',{class:'row'},el('button',{class:'btn sm pri',type:'button',id:'ph-again',onclick:()=>phGo(s,box,left)},'Try again'),el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
+  else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close'))); }
+async function phPost(s,ph){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
+  const o={v:1,place:s.mine?'':s.id,name:cut(s.name||'',120),lat:+(+s.lat).toFixed(6),lon:+(+s.lon).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
+  if(pref('sign')){ try{ const S=await sigInit(), t=Math.floor(Date.now()/60000), sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      o.s=b64u(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},S.key,new TextEncoder().encode(['atlas-photo-v1',String(t),o.place||o.lat.toFixed(6)+','+o.lon.toFixed(6),sha].join('\n')))); o.p=S.pub; o.t=t; }
+    catch(e){ delete o.s; dlog('sign','a photo went unsigned: '+((e&&e.message)||e)); } }
+  const body=JSON.stringify(o), head={'Content-Type':'text/plain;charset=utf-8'}, ac=new AbortController(), timer=setTimeout(()=>ac.abort(),90000);      /* plain text: the browser then sends it without asking the receiver's leave first, which a Google script cannot give */
+  try{ let r;
+    try{ r=await fetch(SHARE.photo,{method:'POST',headers:head,body:body,redirect:'follow',signal:ac.signal}); }
+    catch(e){ /* Either there is no connection, or the browser sent it and would not show the answer. Sent once more in the way that asks for no
+                 answer: if that goes out there is a connection, and the receiver keeps a photo it has twice only once. */
+      try{ await fetch(SHARE.photo,{method:'POST',mode:'no-cors',headers:head,body:body,signal:ac.signal}); return {ok:true,blind:true}; }
+      catch(e2){ throw new Error('No connection to the Atlas. Try again when you have signal.'); } }
+    let j=null; try{ j=await r.json(); }catch(e){}
+    if(!j||typeof j.ok!=='boolean') throw new Error('The Atlas gave an answer that could not be read. Try again later.');
+    return j; }
+  finally{ clearTimeout(timer); } }
 /* one link that sends a spot, coordinates already filled in: from a field-log note or a long press on the map */
 /* one quiet line under the two kinds of button, so it is plain which is which */
 const WHICH=()=>el('p',{class:'which',text:'My places stay on this device. The public Atlas is the map everyone sees: what you send is checked before it goes on.'});

@@ -33,7 +33,7 @@ py lidar_test.py; py tidy_test.py; py leadq_test.py; py inboxrule_test.py; py si
 sec retry_test.sh 2 bash "$T/retry_test.sh"
 py brick_test.py; py fact_test.py; py waiting_test.py; py publish_test.py "$REPO"; py placepick_test.py; py spotlines_test.py; py videos_test.py
 py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; py arch_test.py; py stone_test.py; py builtrule_test.py
-js pins_test.js; js track_test.js; js debug_test.js; js logtab_test.js; js guide_test.js; js light_test.js; js sign_test.js; js try_test.js
+js pins_test.js; js track_test.js; js debug_test.js; js logtab_test.js; js guide_test.js; js light_test.js; js sign_test.js; js try_test.js; js sendphoto_test.js; js receiver_test.js 3
 sec smoke.js "${SMOKE_LINES:-12}" node "$T/smoke.js" $URL "${SMOKE_ID:-joliet-iron-works}"
 sec app_smoke.js 6 bash -c "cd '$REPO' && node '$T/app_smoke.js' http://localhost:8772/"
 sec app_pockets.js 16 bash -c "cd '$REPO' && node '$T/app_pockets.js' '$STAGE'"

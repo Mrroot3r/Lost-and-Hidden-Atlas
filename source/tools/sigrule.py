@@ -121,10 +121,38 @@ def read(f, K):
         out['why'] = 'signed by a device that is not on the list (key %s): a stranger\'s tip like any other' % out['k']; return out
     out['ok'] = True; out['who'] = K[out['k']][1]; out['owner'] = is_owner(out['who']); return out
 
+# ---- a photo sent with "Add your photo" (December 6, 2026) ----
+# The app sends the picture straight to the receiver, so nobody fills anything in between: the signature can cover the picture itself.
+def photo_anchor(place, lat, lon):
+    """What a sent photo is signed for besides the minute and the picture: the place's id, or the pin's position when it has none."""
+    return str(place) if place else '%.6f,%.6f' % (float(lat), float(lon))
+
+def photo_message(t, place, lat, lon, sha):
+    """The words that are signed: a first line, the minute, the place, and the SHA-256 of the JPEG that was sent (hex)."""
+    return '\n'.join(['atlas-photo-v1', str(int(t)), photo_anchor(place, lat, lon), str(sha).lower()])
+
+def photo_read(row, K):
+    """What a photo row's signature says. row: {place, lat, lon, sha, key, t, sig}, where sha is worked out from the file that arrived,
+    never taken from the row on trust. -> {tag, valid, ok, owner, who, k, why}, as read() gives for a form row."""
+    out = {'tag': False, 'valid': False, 'ok': False, 'owner': False, 'who': '', 'k': '', 'why': 'not signed'}
+    pub, sig = str(row.get('key') or ''), str(row.get('sig') or '').lstrip("'")      # the receiver writes a leading apostrophe before a signature that begins with a minus sign
+    if not (re.fullmatch(r'[A-Za-z0-9_-]{87}', pub) and re.fullmatch(r'[A-Za-z0-9_-]{86}', sig)): return out
+    out.update(tag=True, k=keyid(pub), why='')
+    try: msg = photo_message(int(float(row.get('t') or 0)), row.get('place') or '', row.get('lat') or 0, row.get('lon') or 0, row.get('sha') or '')
+    except (TypeError, ValueError): out['why'] = 'the row is not whole (its minute or position cannot be read)'; return out
+    if not verify(pub, sig, msg):
+        out['why'] = 'the signature is not for this picture at this place: the file, the place or the minute was changed after it was signed, or it is a forgery'; return out
+    out['valid'] = True
+    if out['k'] not in K or K[out['k']][0] != pub:
+        out['why'] = 'signed by a device that is not on the list (key %s): a stranger\'s photo like any other' % out['k']; return out
+    out['ok'] = True; out['who'] = K[out['k']][1]; out['owner'] = is_owner(out['who']); return out
+
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == 'id':
         k = keyid(sys.argv[2]); ok = verify(sys.argv[2], 'A' * 86, '') is False and len(_raw(sys.argv[2])) == 65
         print(k if ok else 'That is not a public key from the Atlas (65 bytes, base64url).'); sys.exit(0 if ok else 1)
     if len(sys.argv) == 4 and sys.argv[1] == 'check':      # check <keys file> <the six answers as JSON>: what read() says, as JSON (tools/sign_test.js)
         import json; print(json.dumps(read(json.loads(sys.argv[3]), keys(sys.argv[2])))); sys.exit(0)
+    if len(sys.argv) == 4 and sys.argv[1] == 'photo':      # photo <keys file> <a photo row as JSON>: what photo_read() says, as JSON (tools/sendphoto_test.js)
+        import json; print(json.dumps(photo_read(json.loads(sys.argv[3]), keys(sys.argv[2])))); sys.exit(0)
     print(__doc__)
