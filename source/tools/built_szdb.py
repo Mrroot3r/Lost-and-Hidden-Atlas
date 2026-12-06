@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'akron-carnegie-library-in':('', '', '', '', "Later: akron.lib.in.us/?p=1218 and /about-us both answered 404; Wikipedia's Indiana Carnegie list read, gives no start or finish dates.", ''),
+ 'central-king-building-newark-nj':('', '', '1912-01-31', 'dedicated', 'Wikipedia, Central King Building: the school was founded in 1911 but the building was not dedicated until January 31, 1912.', ''),
+ 'cypress-club-medicine-hat':('', '', '', '', 'Looked: Read Canadian Register of Historic Places entry: says only that it was built in 1907; no start or finish date.', ''),
+ 'dover-hotel-surrender-house':('', '', '', '', 'Looked: Read the NPS brochure and HMdb marker and NPS place page: all say only built between 1851 and 1853; no start or finish date.', ''),
+ 'dr-best-house-middleburgh':('', '', '', '', "Looked: Read Wikipedia's article on the Dr. Christopher S. Best House and Office: no start or finish date beyond the year built.", ''),
+ 'duvillard-mill':('', '', '', '', "Looked: Read Wikipedia's Duvillard Mill article and the Cape Vincent waterfront plan: only the year 1856; no start or finish date.", ''),
+ 'hill-hotel-omaha':('', '', '', '', 'Looked: Read Wikipedia article and National Register nomination: only that it was erected in 1919; no start or finish date.', ''),
+ 'immaculate-conception-church-sparks-nv':('', '', '', '', "Looked: Read Wikipedia's article on the old church: it gives no groundbreaking, cornerstone or dedication date for the 1932 building.", ''),
+ 'kingston-city-almshouse':('', '', '1874', 'completed', 'National Register nomination form (NPS, 100002082): the almshouse building was completed in 1874; the form says it was primarily constructed between 1872 and 1874.', ''),
+ 'larkin-hotel-blackwell':('', '', '1924-05-20', 'opened', 'National Register nomination form (NPS, 13000940): contract let June 8, 1923; by the end of June 1923 excavation at the site was underway; the formal opening reception was May 20, 1924.', 'Same form: the Larkin family moved in during the last week of February 1924 and the first two floors and dining room took guests in the second week of March 1924, before the formal opening.', '1923-06'),
+ 'lodi-methodist-church':('', '', '', '', "Looked: Read Wikipedia's Lodi Methodist Church article: it gives no cornerstone, groundbreaking, start or finish date, only that it was completed in 1880 (category).", ''),
+ 'market-house-fayetteville-nc':('', '', '', '', "Looked: Read Wikipedia's Market House article: no start or finish date beyond the year built.", ''),
+ 'mendota-state-hospital-madison-wi':('', '', '1860-07-14', 'opened', 'KirkbrideBuildings.com and Wikipedia (Mendota Mental Health Institute): the Wisconsin Hospital for the Insane opened on July 14, 1860; the west wing was added by 1862. Dates are for the 1860 main building, not the later Wisconsin Memorial Hospital.', ''),
+ 'nebraska-coliseum-lincoln':('1925', '', '1926', 'completed', 'UNL Archives, Coliseum page (archives-spec.unl.edu/unl-historic-buildings/coliseum): ground was broken in 1925 and it was completed in time for Commencement exercises in the spring of 1926.', 'Wikipedia (Nebraska Coliseum) says it broke ground in 1924, and that Nebraska played its first game in the unfinished arena on February 6, 1926, with construction completed months later.'),
+ 'nypl-columbus-library':('', '', '', '', 'Looked: Read Historic Districts Council page on the Columbus branch: no cornerstone, start or opening date found by the filter.', ''),
+ 'palais-de-justice-lisle-verte':('', '', '', '', 'Looked: Read Canadian Register of Historic Places entry: no start or finish date.', ''),
+ 'rutland-prison-camp':('', '', '', '', "Looked: Read Wikipedia's Rutland State Park article: no construction start or finish date for the camp.", ''),
+ 'scarritt-building-kc':('', '', '', '', 'Later: Wikipedia read, gives no dates; Clio (theclio.com) cannot be reached from the shell and Flatland KC not read.', ''),
+ 'st-alexander-nevsky-chapel-akutan':('', '', '', '', "Looked: Read Wikipedia article and the National Register form: only that the present church was built in 1918 from the 1878 church's lumber; no start or finish date.", ''),
+ 'st-elijah-romanian-church-lennard':('', '', '', '', 'Looked: Read Manitoba Historical Society page: gives only years (churches of 1903, 1908, 1952); no start or finish dates.', ''),
+ 'st-john-evangelist-tannersville':('', '', '1885-08', 'opened', 'Wikipedia, Church of St. John the Evangelist (Hunter, New York): the church opened on the tenth Sunday after Trinity, in early August 1885; it was not quite finished on its opening Sunday.', ''),
+ 'starksboro-village-meeting-house':('', '', '1840', 'completed', 'Wikipedia, Starksboro Village Meeting House: in 1838 the groups agreed on its construction, and it was completed in 1840.', ''),
+}
