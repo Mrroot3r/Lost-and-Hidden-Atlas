@@ -16,7 +16,8 @@ const { chromium } = require('playwright');
   const fails=[]; const ok=(name,cond,extra)=>{ console.log((cond?'ok   ':'FAIL ')+name+(extra!==undefined?'  ['+extra+']':'')); if(!cond) fails.push(name); };
   const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY||'http://x',bypass:'localhost,127.0.0.1'}});
   const errs=[];
-  const open=async(view,store)=>{ const c=await b.newContext(Object.assign({viewport:view},view.width<800?{hasTouch:true,isMobile:true}:{})); const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
+  const open=async(view,store,nofont)=>{ const c=await b.newContext(Object.assign({viewport:view},view.width<800?{hasTouch:true,isMobile:true}:{})); const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
+    if(nofont) await c.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());   // a phone with no signal: the app's own font never arrives and the phone's font is drawn
     await c.addInitScript(st=>{ try{ if(location.protocol!=='about:'&&!localStorage.getItem('lost-hidden-atlas-v1')) localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(st)); }catch(e){} },store);
     await p.goto(url); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(700); return {c,p}; };
   const go=async(p,id)=>{ await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForFunction(id=>{ const h=document.querySelector('#v-detail h2'); return h&&!document.querySelector('#v-detail').hidden&&location.hash==='#'+id; },id,{timeout:6000}).catch(()=>{}); await p.waitForTimeout(500); };
@@ -46,6 +47,17 @@ const { chromium } = require('playwright');
       shown:P.filter(q=>{ const n=document.querySelector('#v-detail '+q); return n&&n.offsetParent!==null; }).join(),there:P.filter(q=>document.querySelector('#v-detail '+q)).length,sum:[...document.querySelectorAll('#d-panels summary')].filter(x=>x.offsetParent!==null).length}; },PANELS);
     ok('under Directions the rest is one block of buttons: ten of them',t.labels==='+ I was here | Getting there | My notes | Building says | Legos | Maps & links | Whose land? | Offline | Sources (2) | Problem?',t.labels);
     ok('three rows at most on a phone, each button tall enough for a thumb',t.rows<=3&&t.h<=130&&t.small>=32,JSON.stringify([t.rows,t.h,t.small]));
+    // ... and on narrower phones too, three ways. (1) As it is here. (2) With the app's font kept from loading: the font comes from the web, so a phone
+    // with no signal draws its own, wider one. That was the whole of the failure on GitHub's machine, which measured before the font arrived, and it
+    // took four guesses about that machine's fonts to see it (December 6, 2026). (3) With the phone's own font and every letter a quarter of a pixel wider (about 4% more text; this machine's
+    // own font is already some 4% wider than the app's, and wider than Android's), so the check keeps room in hand. (2) and (3) never use the web font, so they come out the same on every machine; GitHub's cannot reach it at all.
+    for(const w of [390,384,375,360]) for(const how of ['','nofont','wide']){ const X=await open({width:w,height:800},HOME,how!==''); await go(X.p,EDU);
+      if(how==='wide') await X.p.addStyleTag({content:'#d-tabs .ptab{letter-spacing:.25px}'});
+      await X.p.evaluate(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))])); await X.p.waitForTimeout(150);
+      const r=await X.p.evaluate(()=>{ const bs=[...document.querySelectorAll('#d-tabs button')], R=document.querySelector('#d-tabs').getBoundingClientRect(), tops=[...new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top)))];
+        return {rows:tops.length,spare:Math.round(Math.min(...tops.map(t=>R.right-Math.max(...bs.filter(b=>Math.round(b.getBoundingClientRect().top)===t).map(b=>b.getBoundingClientRect().right))))),room:Math.round(R.width),
+          widths:bs.map(b=>Math.round(b.getBoundingClientRect().width*10)/10).join(' '),webfont:[...document.fonts].some(f=>f.status==='loaded'&&/Plex Sans$/.test(f.family.replace(/["']/g,'')))}; });
+      ok('three rows at most on a phone '+w+' wide'+(how==='nofont'?', with the phone\'s own font (no signal)':how==='wide'?', with the phone\'s own font running 4% wider':''),r.rows<=3&&(how===''||!r.webfont),JSON.stringify(r)); await X.c.close(); }
     ok('nothing is open at first, and every panel is in the page waiting',t.sel===0&&t.shown===''&&t.there===PANELS.length&&t.sum===0,JSON.stringify(t)); }
 
   // ---- badges: access is one of them; the pin's accuracy only when it is approximate

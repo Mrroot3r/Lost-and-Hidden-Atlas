@@ -6,14 +6,15 @@ picture is better than nothing". Commons first, tools/photo_find.py; this is the
    python3 tools/loc_find.py sweep [--n 300]     ask the Library about places with no picture; remembers what it asked (cache/loc/)
    python3 tools/loc_find.py queue                write tools/loc_queue.json: the places it has candidates for
    python3 tools/loc_find.py next [5]             places to look at, from that list
-   python3 tools/loc_find.py look <place id>      fetch its candidates to research/loc/<id>/ : open each with the Read tool
+   python3 tools/loc_find.py look <place id> [n]  fetch its candidates to research/loc/<id>/ : open each with the Read tool (ten at a time, from the nth)
    python3 tools/loc_find.py pick <place id> <n>  the nth candidate shows this place: write its picture row
    python3 tools/loc_find.py none <place id> "<why none of them fits>"
 
 The survey photographs were made for the U.S. Government and the Library says of them "No known restrictions on images made
 by the U.S. Government; images copied from other sources may be restricted" (loc.gov/rr/print/res/114_habs.html). So only
 the surveys' own photographs are offered: never a "photocopy of", a "photograph of a drawing", or anything "in possession
-of" somebody, and never a measured drawing. The tool decides that, and that the picture's own words name this place in its
+of" somebody, never a measured drawing, never a view dated before the surveys began (1933: an old picture they copied) and
+never one they call unidentified. The tool decides that, and that the picture's own words name this place in its
 town and state; a person still LOOKS, because a survey of a works has views of every shed in it. The picture, its page and
 the credit are copied from the Library by the tool, never typed. It waits four seconds between questions: the Library allows
 20 a minute and blocks an address that goes over for an hour. A sweep is slow on purpose and can be stopped and run again; it remembers.
@@ -41,6 +42,20 @@ def query(s):
     q = (pf.queries(s) or [''])[0] or '%s %s' % (s.get('name') or '', pf._town(s))
     return re.sub(r'\s+', ' ', re.sub(r'[^\w\s\'&.-]', ' ', q)).strip()[:88]
 
+def unfit(title):
+    """why this view is not the survey's own photograph of the place, or ''. A survey also copies old photographs without saying "photocopy"
+    (a bridge builder's album of 1896, a newspaper's picture of 1907) and files views of other, unnamed structures under a record's name."""
+    view = title.rsplit(' - ', 1)[0]
+    if COPY.search(view): return 'copied from somebody else\'s picture: may be restricted'
+    if re.search(r'\bunidentified\b', view, re.I): return 'the survey itself calls it unidentified'
+    ys = [int(y) for y in re.findall(r'\b(1[5-9]\d\d|20[0-2]\d)\b', view)]
+    if ys and max(ys) < 1933: return 'dated before the surveys began (1933): somebody else\'s photograph, copied'
+    return ''
+
+def page(C, first):
+    """the ten candidates look shows, starting at the one asked for: (its number, the ten)"""
+    k = first if 1 <= first <= len(C) else 1; return k, C[k - 1:k + 9]
+
 def candidates(results, s):
     """the Library's answers that may be offered for this place: [{pk, title, call, img, page, by}]"""
     out = []; ab = _abbr(s)
@@ -48,7 +63,7 @@ def candidates(results, s):
         pk = str(r.get('pk') or ''); t = str(r.get('title') or '')
         if '.photos.' not in pk or ' - ' not in t: continue                      # a measured drawing or a data page, not a photograph
         view, where = t.rsplit(' - ', 1)
-        if COPY.search(view): continue                                           # copied from somebody else's picture: may be restricted
+        if unfit(t): continue                                                    # a copy, an unidentified view, or older than the surveys
         if ab and not re.search(r',\s*%s\s*$' % ab, where): continue             # another state
         if pf.named(where, s) < 2: continue                                      # its own words must name this place and its town
         full = ((r.get('image') or {}).get('full') or '')
@@ -71,7 +86,7 @@ def _get(u, raw=False):
 
 def ask(s):
     c = os.path.join(W, 'cache', 'loc', s['id'] + '.json')
-    if os.path.exists(c): return json.load(open(c))
+    if os.path.exists(c): return [x for x in json.load(open(c)) if not unfit(x['title'])]      # an answer remembered from before a rule was added still obeys it
     j = _get('https://www.loc.gov/pictures/search/?' + urllib.parse.urlencode({'q': query(s), 'co': 'hh', 'fo': 'json', 'c': 60})); time.sleep(PAUSE)
     C = candidates(j.get('results'), s); os.makedirs(os.path.dirname(c), exist_ok=True); json.dump(C, open(c, 'w')); return C
 
@@ -101,7 +116,7 @@ if __name__ == '__main__':
         for s in todo():
             c = os.path.join(W, 'cache', 'loc', s['id'] + '.json')
             if os.path.exists(c):
-                C = json.load(open(c))
+                C = ask(s)
                 if C: Q[s['id']] = len(C)
         json.dump({'asof': datetime.date.today().isoformat(), 'q': Q}, open(qf, 'w'), indent=0, sort_keys=True); print('%d places with candidates written to tools/loc_queue.json' % len(Q)); sys.exit(0)
     if a[0] == 'next':
@@ -115,13 +130,14 @@ if __name__ == '__main__':
     if a[0] == 'look':
         if not C: print('The Library has no survey photograph whose words name %s in %s.' % (s['name'], pf._town(s))); sys.exit(0)
         os.makedirs(d, exist_ok=True); print('%s, %s: %d candidate(s). Open each picture with the Read tool and LOOK:' % (s['name'], pf._town(s), len(C)))
-        for k, c in enumerate(C[:10], 1):
-            f = os.path.join(d, '%02d.jpg' % k)
+        k0, P = page(C, int(a[2]) if len(a) > 2 and a[2].isdigit() else 1)
+        for k, c in enumerate(P, k0):
+            f = os.path.join(d, '%02d_%s.jpg' % (k, c['pk'].split('.')[-1]))            # the picture's own number in the name: a list that changed never shows an old file under a new number
             try:
                 if not os.path.exists(f): open(f, 'wb').write(_get(c['small'], raw=True)); time.sleep(0.5)
             except Exception as e: f = '(the picture did not download: %s)' % str(e)[:50]
             print(' %2d. %s\n     %s   %s\n     %s' % (k, c['title'][:200], c['call'], c['page'], f))
-        if len(C) > 10: print('  ... and %d more of the same structure.' % (len(C) - 10))
+        if k0 + 9 < len(C): print('  ... and %d more of the same structure:  python3 tools/loc_find.py look %s %d' % (len(C) - k0 - 9, s['id'], k0 + 10))
         print('Then:  python3 tools/loc_find.py pick %s <n>    or    python3 tools/loc_find.py none %s "<why none fits>"' % (s['id'], s['id'])); sys.exit(0)
     day = datetime.date.today().isoformat()
     if a[0] == 'pick':
