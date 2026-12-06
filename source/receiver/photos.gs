@@ -64,7 +64,7 @@ function take_(o) {
     var name = Utilities.formatDate(now, 'UTC', 'yyyy-MM-dd') + '_' + (place || 'pin') + '_' + sha.slice(0, 12) + '.jpg';
     var file = folder_().createFile(Utilities.newBlob(bytes, 'image/jpeg', name));
     var row = { 'When (UTC)': Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss'Z'"), 'Place id': place, 'Name': text_(o.name, 120), 'Lat': lat, 'Lon': lon, 'Credit': text_(o.credit, 60),
-      'Terms': String(o.terms), 'App': /^[0-9A-Za-z][0-9A-Za-z. -]{0,23}$/.test(String(o.app || '')) ? String(o.app) : '', 'Bytes': bytes.length, 'SHA-256': sha, 'Drive file': file.getId(), 'Key': key, 'T': t, 'Sig': /^[=+\-@]/.test(sig) ? "'" + sig : sig };      /* a leading apostrophe makes a cell plain words; tools/photo_inbox.py takes it off again */
+      'Terms': String(o.terms), 'App': /^[0-9A-Za-z][0-9A-Za-z. -]{0,23}$/.test(String(o.app || '')) ? String(o.app) : '', 'Bytes': bytes.length, 'SHA-256': sha, 'Drive file': safe_(file.getId()), 'Key': safe_(key), 'T': t, 'Sig': safe_(sig) };
     file.setDescription(JSON.stringify(row).slice(0, 4000));
     sheet.appendRow(COLS.map(function (c) { return row[c]; }));
     P.setProperty(ck, String(count + 1));
@@ -137,8 +137,10 @@ function folder_() {
 function text_(v, n) {
   var s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s=+\-@]+/, '').replace(/\s+$/, '');
   s = s.slice(0, n);
-  return /^[\d\s.,:\/-]+$/.test(s) ? "'" + s : s;      /* only figures: a leading apostrophe keeps it as words in the sheet */
+  return s ? "'" + s : s;      /* a leading apostrophe makes a cell plain words: a sheet would otherwise read "1850" as a number and "March 5" as a date. tools/photo_inbox.py takes it off again. */
 }
+/* a made-up word (an id, a key, a signature): only one that begins with a sign a sheet reads as a sum needs the apostrophe */
+function safe_(s) { s = String(s == null ? '' : s); return /^[=+\-@]/.test(s) ? "'" + s : s; }
 function num_(v, max) { return typeof v === 'number' && isFinite(v) && Math.abs(v) <= max ? Math.round(v * 1e6) / 1e6 : ''; }
 function hex_(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) { var b = (bytes[i] & 255).toString(16); s += b.length < 2 ? '0' + b : b; } return s; }
 function no_(why, say) { return { ok: false, why: why, say: say }; }
