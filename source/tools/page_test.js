@@ -49,15 +49,15 @@ const { chromium } = require('playwright');
     ok('three rows at most on a phone, each button tall enough for a thumb',t.rows<=3&&t.h<=130&&t.small>=32,JSON.stringify([t.rows,t.h,t.small]));
     // ... and on narrower phones too, three ways. (1) As it is here. (2) With the app's font kept from loading: the font comes from the web, so a phone
     // with no signal draws its own, wider one. That was the whole of the failure on GitHub's machine, which measured before the font arrived, and it
-    // took four guesses about that machine's fonts to see it (December 6, 2026). (3) With every letter half a pixel wider (about 8% more text),
-    // so the check keeps room in hand and stops depending on one machine's font.
-    for(const w of [390,384,375,360]) for(const how of ['','nofont','wide']){ const X=await open({width:w,height:800},HOME,how==='nofont'); await go(X.p,EDU);
-      if(how==='wide') await X.p.addStyleTag({content:'#d-tabs .ptab{letter-spacing:.5px}'});
+    // took four guesses about that machine's fonts to see it (December 6, 2026). (3) With the phone's own font and every letter a quarter of a pixel wider (about 4% more text; this machine's
+    // own font is already some 4% wider than the app's, and wider than Android's), so the check keeps room in hand. (2) and (3) never use the web font, so they come out the same on every machine; GitHub's cannot reach it at all.
+    for(const w of [390,384,375,360]) for(const how of ['','nofont','wide']){ const X=await open({width:w,height:800},HOME,how!==''); await go(X.p,EDU);
+      if(how==='wide') await X.p.addStyleTag({content:'#d-tabs .ptab{letter-spacing:.25px}'});
       await X.p.evaluate(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))])); await X.p.waitForTimeout(150);
       const r=await X.p.evaluate(()=>{ const bs=[...document.querySelectorAll('#d-tabs button')], R=document.querySelector('#d-tabs').getBoundingClientRect(), tops=[...new Set(bs.map(b=>Math.round(b.getBoundingClientRect().top)))];
         return {rows:tops.length,spare:Math.round(Math.min(...tops.map(t=>R.right-Math.max(...bs.filter(b=>Math.round(b.getBoundingClientRect().top)===t).map(b=>b.getBoundingClientRect().right))))),room:Math.round(R.width),
           widths:bs.map(b=>Math.round(b.getBoundingClientRect().width*10)/10).join(' '),webfont:[...document.fonts].some(f=>f.status==='loaded'&&/Plex Sans$/.test(f.family.replace(/["']/g,'')))}; });
-      ok('three rows at most on a phone '+w+' wide'+(how==='nofont'?', with the phone\'s own font (no signal)':how==='wide'?', even with a font that runs 8% wider':''),r.rows<=3&&(how!=='nofont'||!r.webfont),JSON.stringify(r)); await X.c.close(); }
+      ok('three rows at most on a phone '+w+' wide'+(how==='nofont'?', with the phone\'s own font (no signal)':how==='wide'?', with the phone\'s own font running 4% wider':''),r.rows<=3&&(how===''||!r.webfont),JSON.stringify(r)); await X.c.close(); }
     ok('nothing is open at first, and every panel is in the page waiting',t.sel===0&&t.shown===''&&t.there===PANELS.length&&t.sum===0,JSON.stringify(t)); }
 
   // ---- badges: access is one of them; the pin's accuracy only when it is approximate

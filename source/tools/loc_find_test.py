@@ -24,6 +24,19 @@ ok('nor a measured drawing, a place of the same name in another state, or anothe
 c = C[0]
 ok('the larger copy of the picture is the one asked for, and the page is the item\'s own', c['img'].endswith('114790pv.jpg') and c['page'] == 'https://www.loc.gov/pictures/item/ny1534.photos.114790p/', c)
 ok('the credit is the survey\'s name', c['by'] == 'Historic American Buildings Survey' and L.survey('HAER PA,2-PITBU,65-') == 'Historic American Engineering Record' and L.survey('HALS CA-1') == 'Historic American Landscapes Survey', c['by'])
+# A survey also copies old photographs without saying "photocopy" (a bridge builder's album of 1896, a newspaper's picture of 1907), and files
+# views of other, unnamed structures under a record's name. Neither is the survey's own photograph of this place (December 6, 2026).
+R2 = [res('ny1534.photos.200001p', 'CLEAR FORK OF THE BRAZOS SUSPENSION BRIDGE, CIRCA 1896, SHOWING INCLINED STAY CABLES.  3/4 VIEW FROM BELOW.' + TAIL),
+      res('ny1534.photos.200002p', '3.  Historic American Buildings Survey Photograph by New Harmony Register 1907 WEST (FRONT) ELEVATION' + TAIL),
+      res('ny1534.photos.200003p', 'UNIDENTIFIED CATENARY SUSPENSION BRIDGE ON RIVETED METAL PIERS, SHOWING HOWE PIPE TRUSS RAILING' + TAIL),
+      res('ny1534.photos.200004p', '2.  HISTORIC AMERICAN BUILDINGS SURVEY. HOMER FAUNTLEROY PHOTOGRAPHER. APRIL 7, 1934. VIEW FROM SOUTHWEST.' + TAIL),
+      res('ny1534.photos.200005p', '4.  VIEW OF EXTERIOR 1946' + TAIL),
+      res('ny1534.photos.200006p', '7.  WEST ELEVATION, HEADFRAME, c. 1977 APPEARANCE' + TAIL)]
+C2 = [c['pk'][-7:] for c in L.candidates(R2, S)]
+ok('a view dated before the surveys began (1933) is somebody else\'s photograph, copied: not offered', '200001p' not in C2 and '200002p' not in C2, C2)
+ok('nor a view the survey itself calls unidentified', '200003p' not in C2, C2)
+ok('a view dated 1934 or later, or one that names an earlier and a later year, still is', C2 == ['200004p', '200005p', '200006p'], C2)
+ok('look can start further down a long list: the first shown is the one asked for', L.page(list(range(1, 24)), 11) == (11, list(range(11, 21))) and L.page(list(range(1, 24)), 0) == (1, list(range(1, 11))) and L.page([1, 2], 9) == (1, [1, 2]), [L.page(list(range(1, 24)), 11)])
 row = L.row(c, 1024, 819, '2026-12-05')
 ok('and the row it writes passes the Atlas\'s own check', pf.row_problem(row) == '' and row[7] == 'loc' and row[4] == 'Public domain', [row, pf.row_problem(row)])
 ok('what the Library is asked is the place\'s name and its town', 'Watervliet Arsenal' in L.query(S) and 'Watervliet' in L.query(S) and len(L.query(S)) < 90, L.query(S))
