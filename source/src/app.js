@@ -3421,7 +3421,6 @@ function renderTrip(){
 }
 
 /* ---------- guide ---------- */
-let guideBuilt=false;
 /* Backups, where the app gets its places, and offline storage: shown at the end of Settings. */
 function dataSections(v){
   const sec=(title,open,kids)=>{ const b=el('div',{class:'gb'}); kids.forEach(k=>k&&b.append(k)); return el('details',{class:'pad',open:open},el('summary',{text:title}),b); };
@@ -3469,6 +3468,14 @@ function dataSections(v){
         AT.call('status').then(st=>{ last=JSON.stringify(Object.assign({data:AT.dataV,base:AT.base},st)); line.textContent='App '+(st.version||'?')+' · Android API '+st.android+' · '+st.phone+' · location '+(st.fine?'allowed':'NOT allowed')+(st.background?' (all the time)':'')+' · battery '+(st.battery?'unrestricted':'restricted')+' · photos '+(st.media||'?')+' · GPS '+(st.gps?'on':'OFF')+(st.recording?' · recording: '+st.fixes+' fixes, '+st.kept+' kept, last '+st.lastFixAgo+' s ago at '+Math.round(st.lastAccuracy)+' m':'')+(st.error?' · last error: '+st.error:''); },()=>{ line.textContent='App status could not be read.'; });
         cb.addEventListener('click',()=>copy(last||line.textContent,cb)); return el('div',null,line,el('div',{class:'row'},cb)); })():null,
       P('Change the address only if the Atlas moves to a new home. The new site must be a copy of this one and must allow other sites to read it (the Access-Control-Allow-Origin header).')])); }
+  /* where the places, the pictures of the ground and the lines come from: the credits their licences ask for, and the counts. It was "About this
+     data" at the foot of the Guide tab until December 5, 2026, and listed every research batch by name: 7,550 words. */
+  v.append(sec('Sources and credits',false,[
+    P(BASE.length+' places, built '+D.built+'. '+BASE.filter(s=>s.tm).length+' have an old USGS map overlay. Pins: '+BASE.filter(s=>s.prec==='exact').length+' exact, '+BASE.filter(s=>s.prec==='site').length+' on site, '+BASE.filter(s=>s.prec==='area').length+' approximate.'),
+    P('Drive times are by road with no traffic, so add a little. A place more than about 450 miles from your start, or with no road to it, shows a rough estimate marked ~.'),
+    P(BASE.filter(s=>s.new).length.toLocaleString()+' of the places were added in '+BATCHES.length.toLocaleString()+' research batches. Their pins come from the source named in each pin note and many were not checked on imagery, so read the pin note before you drive.'),
+    P('Histories come from the Lost & Hidden catalogue and its linked sources. "Lead" entries were not re-checked against a source. Hours, access rules and demolition schedules change, so confirm before you drive.'),
+    P('Imagery: New York State ITS Geospatial Services (orthoimagery and LiDAR), MassGIS and the Vermont Center for Geographic Information (their own spring flights and LiDAR), RIGIS and the University of Rhode Island Environmental Data Center (Rhode Island March 2026 aerials and 2022 LiDAR), the New Jersey Office of GIS (2020 aerials), CT ECO at the University of Connecticut (spring 2023 aerials and LiDAR), NH GRANIT at the University of New Hampshire (2021 and 2022 aerials, LiDAR), the Pennsylvania Emergency Management Agency through PASDA at Penn State (2021 to 2023 aerials), the Maine GeoLibrary (aerials and LiDAR), the Kansas NG911 program through the Kansas Geological Survey (2024 aerials), USGS (topographic maps, The National Map, and the 3DEP ground model: it is the LiDAR layer in every state without its own, and the stone walls and LiDAR finds in Massachusetts were read from it), Esri and its data partners (streets and satellite). Rail and canal lines: OpenStreetMap contributors and OpenHistoricalMap (old lines), U.S. DOT North American Rail Network (lines in use); volunteer-mapped, so a missing line does not mean no line. Historic pockets: marker titles and positions from HMdb.org, the Historical Marker Database (hmdb.org), which the Atlas holds only in part for the busiest counties; National Register of Historic Places listings from the National Park Service, with positions corrected from Wikidata; town and village centres from OpenStreetMap contributors. The score shown on a pocket is a rough guide worked out by the Atlas, not a rating from any of these sources. Old lines are drawn for New York, the six New England states, New Jersey and Pennsylvania so far; other places have none yet. Public land: USGS Protected Areas Database (PAD-US), which can miss small local parks and lags new purchases. Owners and lot lines: NYS tax parcel file, NYS DEC and MassGIS property tax parcels; not every New York county shares owner names, and none of it is a survey. Leads: OpenStreetMap contributors, unchecked. Vanished places: U.S. Board on Geographic Names, Geographic Names Information System file of August 2021, unchecked. Old mines and quarries: U.S. Geological Survey Mineral Resources Data System, unchecked. Vector outline: Natural Earth. Routing: OSRM and OpenStreetMap contributors.')]));
   const stor=el('p',{text:'Checking…'}), sl=el('ul',{class:'links'});
   const fillStor=async()=>{ await tcScan(); let q=''; try{ const e=await navigator.storage.estimate(); if(e&&e.quota) q=' This browser allows the Atlas about '+mb(e.quota)+'.'; }catch(x){}
     stor.textContent='Saved for offline: '+TC.pinN+' tiles, '+mb(TC.pinSize)+'. Recently viewed: '+mb(TC.size)+' (oldest dropped past 150 MB).'+q;
@@ -3482,104 +3489,113 @@ function dataSections(v){
     offSec.lastChild.append(el('p',{text:(AT?'The app opens with no signal: the place list, lines and leads are built in.':'This hosted copy keeps itself on the phone after the first visit, so it opens with no signal.')+' Old survey maps are fetched one place at a time as you open them; saving a place for offline keeps its old map too.'+(LX?' Old rail and canal lines are fetched one state at a time, when the map or a place page first goes there, and then kept; saving a place for offline fetches its state.':'')}),el('div',{class:'row'},ab,am)); }
   offSec.addEventListener('toggle',()=>{ if(offSec.open) fillStor(); }); v.append(offSec);
 }
+/* ---------- the Guide tab ----------
+   Two pages (the owner, December 5, 2026: "the guide ... really needs the fat trimmed ... the legend needs to be like right at the top ... Less is
+   more. A field handbook is fine ... second page. New York part, go away. No one wants that. Sources under settings").
+   The first page is the legend and what the app does, a line or two a feature: keep it under 700 words (tools/guide_test.js). The second, the
+   field handbook, is the long reading: how to find a ruin, reading LiDAR, old maps, research tools, access and safety. Nothing in either is about
+   one state or province: the Atlas covers a continent, and a reader in Oregon has no use for another state's statute numbers. The credits and
+   the counts ("About this data") are under Settings, "Sources and credits" (dataSections). It was 10,270 words, 7,550 of them a list of every
+   research batch. */
+let guideBuilt='', guidePage='main';
 function renderGuide(){
-  if(guideBuilt) return; guideBuilt=true;
-  const v=$('#v-guide'); const sec=(title,open,kids)=>{ const b=el('div',{class:'gb'}); kids.forEach(k=>k&&b.append(k)); return el('details',{class:'pad',open:open},el('summary',{text:title}),b); };
-  const P=t=>el('p',{text:t});
+  if(guideBuilt===guidePage) return; guideBuilt=guidePage;
+  const v=$('#v-guide'); v.textContent=''; v.scrollTop=0;
+  const sec=(title,open,kids)=>{ const b=el('div',{class:'gb'}); kids.forEach(k=>k&&b.append(k)); return el('details',{class:'pad',open:open},el('summary',{text:title}),b); };
+  const P=t=>el('p',{text:t}), UL=a=>el('ul',null,a.filter(Boolean).map(t=>el('li',{text:t})));
+  const links=list=>{ const d=el('div',{class:'tk'}); list.forEach(t=>d.append(el('div',null,ext(t[2],t[0]),el('span',{text:t[1]})))); return d; };
+  const go=pg=>{ guidePage=pg; renderGuide(); };
+  if(guidePage==='book'){ guideBook(v,sec,P,UL,links,go); return; }
+  /* the legend, first and in view */
   const cats=el('div',{class:'legend'}); Object.keys(CAT).forEach(k=>cats.append(el('span',null,el('span',{class:'dot',style:'--c:'+CAT[k][1]}),CAT[k][0])));
+  const ring=c=>el('span',{style:'flex:none;display:inline-block;width:11px;height:11px;border:2px dashed '+c+';border-radius:50%'});
   const shapes=el('div',{class:'legend',style:'margin-top:8px'},
     el('span',null,el('span',{class:'dot star',style:'--c:#666'}),'Star: still standing'),
-    el('span',null,el('span',{class:'dot',style:'--c:#666'}),'Solid circle: ruins or traces'),
-    el('span',null,el('span',{class:'dot hollow',style:'--c:#666'}),'Ring: nothing left, a marker, or under water'),
-    el('span',null,el('span',{class:'dot mine',style:'--c:#666'}),'Diamond: a place you added'));
-  v.append(sec('How to find a ruin with this',true,[
-    P('Every pin carries an honest rating. "Pin on the spot" means it sits on the structure or marker. "Pin within the site" means it is inside the footprint. "Pin approximate" means the right vicinity only, and the dashed ring on the map shows how far off it could be.'),
-    el('ul',null,
-      el('li',{text:'Pick a place, then tap "Old map" on the layer bar to lay its old USGS sheet over the map; a small slider beside the bar sets how strongly it shows. Sheets from the 1890s to 1930s draw the hotels, trolley spurs and villages that are gone.'}),
-      el('li',{text:'Switch the map to Leaf-off aerial. Where a state flies in early spring, foundations and cellar holes show through bare trees.'}),
-      el('li',{text:'Switch to LiDAR, zoom in, and change the light direction under More. Walls, canal prisms, rail grades and coaster footings stand out as straight lines no forest makes.'}),
-      el('li',{text:'Tap Compare to swipe aerial against LiDAR. Turn on Public land and tap Owner? to see whose ground it is before you go.'}),
-      el('li',{text:'Follow the lines. Old railroads, trolley lines and canals are drawn on the map; stations, mills, hotels and locks sat right beside them. Click a line to list the Atlas places along it in order, then walk the rest of it on LiDAR looking for platforms and foundations.'}),
-      el('li',{text:'On site, open the Log tab and start a field log. It draws where you walk and lets you drop timed notes, then exports the track (GPX) and a note list with times to match against your footage.'}),
-      el('li',{text:'Found the real spot? Tap the "\u22ef" button beside the place\u2019s name, choose "Move the pin," and drag it. Right-click (or long-press) anywhere on the map for coordinates and links.'}),
-      el('li',{text:'Been to a place? Open it and tap "I was here": say what you found, how you got in, and mark the true spot from where you stand. Then tap "Send to the public Atlas" on the report and the map gets corrected for everyone.'}),
-      el('li',{text:'Know a place that is not on the map? Tap "+ Add", put the cross on it, tap what it is, then open its pin and tap "Send to the public Atlas". You do not need to research it: the spot is enough, and it is looked into later. A place that began this way carries the badge "Sent in by a reader", and Filters can show only those. No name is ever shown.'})),
-    el('div',{id:'share-blank'},el('p',{class:'snote',style:'display:block;margin-top:8px',text:'Or send a place without a pin:'}),shareBox('lead',{place:'',where:'',text:'',source:'',access:''})),
-    cats,shapes,el('div',{class:'legend',style:'margin-top:8px'},Object.keys(LK).map(k=>el('span',null,el('span',{class:'sw'+(LK[k][2]?' dash':''),style:'--c:'+LK[k][1]}),LK[k][0])))]));
-  v.append(sec('Near me: what is close, and a buzz when you pass it',false,[
-    P('The Near tab lists everything on file within a few miles of where you stand, nearest first: the places, the unchecked leads, vanished places, old mines and quarries, and old town centres. Each row has an arrow, a distance and a compass direction. Tap a row and the top of the tab turns into one big arrow and distance for that spot, with a dashed line to it on the map. Tap Stop to let it go.'),
-    P('If the phone has a compass the arrows turn as you turn, so the arrow points the way to walk from the top of the phone. Without one, arrows are map directions: up is north, the same as the map.'),
-    P('With an alert distance set, the phone buzzes and a notice shows when you come within that distance of a place or lead. It fires once for each spot, and again only after you have walked well away and come back. Old town centres are listed but never set it off.'),
-    P(NATIVE?'With the screen off, the buzz works only while a field log is recording, because the recorder is what keeps the GPS running. The notification then names what you are near. The app gives the recorder everything within 25 miles each time it is opened.':'In a browser the alert works only while this page is open, the screen is on and location is switched on. In the Android app it also works with the screen off while a field log is recording.'),
-    P('Lead positions are rough. A vanished place or an old mine can be a hundred metres or more from its dot, so treat the buzz as "look around here", and check whose land it is before you leave the trail.')]));
-  v.append(sec('Episode kit: from a walk to a video',false,[
-    P('Every finished field log has an Episode kit button. It works out which Atlas places the walk came to, in the order you reached them, and puts the clips, photos and notes from the walk under each one.'),
-    el('ul',null,
-      el('li',{text:'YouTube chapters: where each place starts, counted as if your clips were joined end to end in the order shot with nothing cut. They are a draft; shift them to match your edit. With fewer than three places, your notes become chapters too.'}),
-      el('li',{text:'A description: what each place is, how far you walked, what to know before going, and the sources from each place page.'}),
-      el('li',{text:'The whole kit as one text file, with the time inside each clip where each place, photo and note falls.'}),
-      el('li',{text:'A route map picture, 1920 by 1080, with the stops numbered. It is drawn on the USGS base map, which is in the public domain, so it is safe to put in a video.'})),
-    P('The picture and the distance respect "Trim the ends of a shared walk" in Settings, so they need not show where you parked. Clips and photos are matched to a walk only in the Android app.')]));
-  const air=el('div',{class:'tk'}); D.aerial.forEach(t=>air.append(el('div',null,ext(t[2],t[0]),el('span',{text:t[1]}))));
-  v.append(sec('Old air photos and maps',false,[P('No free service streams 1940s–50s air photos for this region as a map layer, so the Atlas builds in what can be streamed (state flights back to the 1990s, LiDAR, and scanned USGS sheets) and links out for the rest. Every place page has an "Old air photos" link, under "Other maps and links", that opens the spot in Historic Aerials.'),air]));
-  const tk=el('div',{class:'tk'}); D.toolkit.forEach(t=>tk.append(el('div',null,ext(t[2],t[0]),el('span',{text:t[1]}))));
-  v.append(sec('Research toolkit',false,[tk,el('p',{style:'margin-top:10px'},el('b',{text:'Five tells of a lost building: '}),D.tells.join(' '))]));
-  const rules=el('ul'); D.rules.forEach(r=>rules.append(el('li',{text:r})));
-  v.append(sec('Rules of the road',false,[rules]));
-
-  const UL=a=>el('ul',null,a.map(t=>el('li',{text:t})));
-  v.append(sec('Access, permission and the law',false,[
-    P('Condensed from your field manual. General information, not legal advice; statutes change and the facts of each case matter.'),
-    UL(['Open land: under Penal Law §140.00(5) you are lawfully on "unimproved and apparently unused land" that is neither fenced nor posted, until the owner tells you to leave.',
-      'Fences, posted signs and buildings change that. Entering a building, or land fenced to keep people out, without permission is criminal trespass (§140.10, a class B misdemeanor). Plain trespass (§140.05) is a violation.',
-      'How it gets worse: taking a souvenir, forcing a door or carrying pry tools can turn a trespass into burglary (§140.20, a class D felony) or possession of burglar\'s tools (§140.35).',
-      'Posted land stays posted for a year even if someone tears the signs down (ECL §11-2111).',
-      'Railroads in use are private property with their own police. Stay off them, and out of tunnels.']),
-    el('p',null,el('b',{text:'Massachusetts is different: '}),'the open-land rule above is New York law and does not carry over. Massachusetts treats entering or staying on land or in buildings after being forbidden, in person or by a posted notice, as criminal trespass (M.G.L. c. 266, §120). State parks and forests there are run by DCR, which has its own permit rules for commercial filming and drones. Read the current text before a Massachusetts trip.'),
-    el('p',null,el('b',{text:'Rhode Island: '}),'the New York open-land rule does not carry over here either. Rhode Island makes it a crime to trespass willfully, or to stay on land with no legitimate purpose, after the owner or the owner\'s agent has forbidden it (R.I. Gen. Laws §11-44-26: up to a $1,000 fine, up to a year in jail, or both). State parks and management areas are run by DEM. Owner lookup and lot lines are not built for Rhode Island yet; ask the town assessor. Read the current text before a Rhode Island trip.'),
-    el('p',null,el('b',{text:'Everywhere else: '}),'the rules differ again in every other state and in each Canadian province. This guide has notes only for '+STATES.filter(st=>st.legal).map(st=>st.name).join(', ')+', so look up the trespass law of the state or province before a trip there.'),
-    el('p',null,el('b',{text:'Bright-line rules: '}),'No buildings without permission. Never cross a fence or pass a posted sign without permission. Never take anything. Carry nothing that looks like an entry tool. Leave as soon as you are asked.'),
-    el('p',null,el('b',{text:'If someone approaches: '}),'stop filming if asked, explain honestly what you are doing, show ID, and leave by the shortest route. Show your permission letter and the owner\'s number if you have them. Do not run, hide, argue or lie.'),
-    el('p',null,el('b',{text:'Asking: '}),'every place page has "Whose land is it?" with an owner lookup and a permission letter you can copy. Set the place to "Asked the owner" or "Have permission" under My notes to keep track.')]));
-  v.append(sec('State land, filming and drones',false,[
-    UL(['Nothing leaves state land. 6 NYCRR 190.8(g) bars removing or damaging anything of archaeological interest, so a bottle or a rail spike stays where it lies.',
-      'Monetized filming on DEC land needs a Temporary Revocable Permit: $25, applied for at least 30 days ahead, 60 for the Forest Preserve.',
-      'State parks and historic sites need a Photography/Film Permit for commercial or publicity filming; allow about 14 days.',
-      'Drones: a monetized channel flies under FAA Part 107 with Remote ID. DEC allows hobby flights over Wild Forest and State Forest, bans drones in Wilderness, Primitive and Canoe areas, and wants a permit for commercial flights. State parks need written approval for any launch or landing.',
-      'Respect closures and "do not enter the ruins" notices; DEC has asked visitors to stay out of the Overlook Mountain House shell.']),
-    P('Check the unit\'s own page before each trip. The Public land layer and the "Land" line under "Getting there" on a place page tell you which unit you are on.')]));
-  v.append(sec('Safety checklist',false,[
-    UL(['Never go alone. Leave a written plan with the site, the parking spot and a check-in time.',
-      'Expect no signal in the mountains and deep woods. Save the area offline from the bottom of the place page and carry a satellite messenger.',
-      'Stay out of mines, adits, tanks and other confined spaces.',
-      'Indoors, with permission: test floors near the walls, stay off roofs and stairs, and assume asbestos, lead paint, mold and guano. Wear a P100 half-face respirator, not a dust mask.',
-      'Check DEC remediation listings before visiting old industrial sites.',
-      'Blaze orange in the fall deer seasons. Tick check afterwards.',
-      'Boots with shank soles, gloves, a headlamp and a spare, and a first-aid kit.'])]));
-  const fo=el('div',{class:'tk'}); [
-    ['Old Fulton NY Post Cards','Millions of scanned New York newspaper pages. Search a mill or hotel name with "fire", "auction" or "abandoned".','https://fultonhistory.com/'],
-    ['NYS Historic Newspapers','Free county-by-county newspaper archive.','https://nyshistoricnewspapers.org/'],
-    ['CRIS: state historic records','National Register nominations and survey forms with plans, dates and owners. Enter as a guest.','https://cris.parks.ny.gov/'],
-    ['NYS entity search','Find the people behind an LLC that owns a site.','https://apps.dos.ny.gov/publicInquiry/'],
-    ['Abandoned Rails','Histories of abandoned lines, to pair with the rail layer.','https://www.abandonedrails.com/'],
-    ['OpenRailwayMap','Abandoned and razed lines as mapped by volunteers.','https://www.openrailwaymap.org/']
-  ].forEach(t=>fo.append(el('div',null,ext(t[2],t[0]),el('span',{text:t[1]}))));
-  v.append(sec('Finding owners and stories',false,[
-    P('Every New York city, town and village must appoint a historian. They know where the ruins are and usually who owns them, so ask "what was here?" rather than "how do I get in?"'),
-    fo,
-    el('p',null,el('b',{text:'Sharing locations: '}),'name public-land sites openly, since that sends viewers somewhere legal. For fragile private sites, name the region and not the route, or hold the video until the owner is on side.')]));
-  v.append(sec('Add places with your own Claude',false,[P('The Atlas grows by research sessions: a Claude session reads the sources, looks at every pin on the aerial and sends its places in. If you have Claude with Claude Code, yours can do the same for any town or county you choose, on your own account. Nothing of it reaches the map until the owner of the Atlas has looked at it. To tell us about a single place, "+ Add" and then "Send to the public Atlas" on its page is quicker.'),
-    el('div',{class:'row'},ext('https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/blob/main/CONTRIBUTING.md','How to add places with your own Claude','btn sm'))]));
-  v.append(sec('Settings, backups and storage',false,[P('Backups, restoring, offline map storage and the app\'s own settings are under the gear: tap More under the map, then the gear next to Done.'),
-    el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>openSettings()},'Open Settings')),P('Settings holds: colours, units and clock; how the map opens and your start place; Near me (how far to list, when to buzz); the field log; the episode kit; trimming a shared walk; backups; where the app gets its places; offline storage.'),
-    el('div',{class:'row'},el('button',{class:'btn sm',type:'button',onclick:()=>{ openSheet(); showSettings(true); }},'Open settings'))]));
-  v.append(sec('About this data',false,[
-    P(BASE.length+' places, built '+D.built+'. '+BASE.filter(s=>s.tm).length+' have an old USGS map overlay. Pins: '+BASE.filter(s=>s.prec==='exact').length+' exact, '+BASE.filter(s=>s.prec==='site').length+' on site, '+BASE.filter(s=>s.prec==='area').length+' approximate.'),
-    P('Drive times from the listed start cities were calculated by road with no traffic, so add a little. A place more than about 450 miles from your start city, or with no road to it, shows a rough estimate marked ~. Pick your own start point from "Drive times from."'),
-    P('Later batches added '+BASE.filter(s=>s.new).length+' places: '+BATCHES.map(b=>b.label+' ('+b.n+')').join(', ')+'. Their pins come from the source named in each pin note and many were not checked on imagery, so read the pin note before you drive.'),
-    P('Histories come from the Lost & Hidden catalogue and its linked sources. "Lead" entries were not re-checked against a source. Hours, access rules and demolition schedules change, so confirm before you drive.'),
-    P('Imagery: New York State ITS Geospatial Services (orthoimagery and LiDAR), MassGIS and the Vermont Center for Geographic Information (their own spring flights and LiDAR), RIGIS and the University of Rhode Island Environmental Data Center (Rhode Island March 2026 aerials and 2022 LiDAR), the New Jersey Office of GIS (2020 aerials), CT ECO at the University of Connecticut (spring 2023 aerials and LiDAR), NH GRANIT at the University of New Hampshire (2021 and 2022 aerials, LiDAR), the Pennsylvania Emergency Management Agency through PASDA at Penn State (2021 to 2023 aerials), the Maine GeoLibrary (aerials and LiDAR), the Kansas NG911 program through the Kansas Geological Survey (2024 aerials), USGS (topographic maps, The National Map, and the 3DEP ground model: it is the LiDAR layer in every state without its own, and the stone walls and LiDAR finds in Massachusetts were read from it), Esri and its data partners (streets and satellite). Rail and canal lines: OpenStreetMap contributors and OpenHistoricalMap (old lines), U.S. DOT North American Rail Network (lines in use); volunteer-mapped, so a missing line does not mean no line. Historic pockets: marker titles and positions from HMdb.org, the Historical Marker Database (hmdb.org), which the Atlas holds only in part for the busiest counties; National Register of Historic Places listings from the National Park Service, with positions corrected from Wikidata; town and village centres from OpenStreetMap contributors. The score shown on a pocket is a rough guide worked out by the Atlas, not a rating from any of these sources. Old lines are drawn for New York, the six New England states, New Jersey and Pennsylvania so far; other places have none yet. Public land: USGS Protected Areas Database (PAD-US), which can miss small local parks and lags new purchases. Owners and lot lines: NYS tax parcel file, NYS DEC and MassGIS property tax parcels; not every New York county shares owner names, and none of it is a survey. Leads: OpenStreetMap contributors, unchecked. Vanished places: U.S. Board on Geographic Names, Geographic Names Information System file of August 2021, unchecked. Old mines and quarries: U.S. Geological Survey Mineral Resources Data System, unchecked. Vector outline: Natural Earth. Routing: OSRM and OpenStreetMap contributors.')]));
+    el('span',null,el('span',{class:'dot',style:'--c:#666'}),'Circle: ruins or traces'),
+    el('span',null,el('span',{class:'dot hollow',style:'--c:#666'}),'Ring: nothing left'),
+    el('span',null,el('span',{class:'dot mine',style:'--c:#666'}),'Diamond: a place you added'),
+    el('span',null,ring('#888'),'Dashed ring: the pin is approximate'),
+    el('span',null,ring('#f59e0b'),'Amber ring: a walk passed it'),
+    el('span',null,el('span',{style:'flex:none',text:'🔥'}),'Flame: it burned'));
+  v.append(el('div',{class:'pad guide-legend'},el('h3',{text:'Legend'}),cats,shapes,
+    el('div',{class:'legend',style:'margin-top:8px'},Object.keys(LK).map(k=>el('span',null,el('span',{class:'sw'+(LK[k][2]?' dash':''),style:'--c:'+LK[k][1]}),LK[k][0])))));
+  v.append(sec('Find places',false,[UL([
+    'Search by name, town or any word. Filters narrows the map by kind, what is left, access, years, brick, architect and more.',
+    'Near lists what is close to where you stand. Trip keeps the places you pick and puts them in driving order.',
+    'Tap a pin or a row to open a place.'])]));
+  v.append(sec('A place’s page',false,[UL([
+    'Each pin says how sure it is: on the spot, within the site, or approximate.',
+    '"Old map" on the layer bar lays the old USGS sheet over the place.',
+    'The "⋯" button beside the name moves the pin or reports a problem.',
+    '"I was here" records what you found and marks the true spot. "Send to the public Atlas" passes it on.'])]));
+  v.append(sec('The map',false,[UL([
+    'Leaf-off: spring air photos, where foundations show through bare trees.',
+    'LiDAR: the bare ground. Change the light direction under More.',
+    'Compare swipes one layer against another. Public land and Owner? show whose ground it is.',
+    'Old railroads, trolley lines and canals are drawn as lines: tap one to list the places along it.',
+    'Push and hold anywhere for coordinates, links, and to add or move a pin.'])]));
+  v.append(sec('Near me',false,[UL([
+    'The Near tab lists what is within a few miles, each with an arrow and a distance. Tap a row for one big arrow to that spot.',
+    'Set an alert distance and the phone buzzes once when you come that close. '+(NATIVE?'With the screen off it buzzes only while a field log is recording.':'In a browser it works only while this page is open.'),
+    'Lead positions are rough: treat a buzz as "look around here".'])]));
+  v.append(sec('Field log and photo pins',false,[UL([
+    'Start a field log in the Log tab. It draws your walk and takes timed notes.',
+    'In the Android app, photos taken on the walk become pins: pictures within 25 m share one. Open a pin to name it, move it, or split and join its pictures.',
+    'With a walk on the map, an amber ring marks each place it passed. Tap the pin to mark it Visited.',
+    'More on a walk shares it, its GPX track or its notes. Episode kit lays the walk out place by place for editing a video.'])]));
+  v.append(sec('Add a place',false,[UL([
+    'Tap "+ Add", put the cross on the spot and say what it is. No research needed: it is looked into later.',
+    'Open its pin and tap "Send to the public Atlas". No name is ever shown.']),
+    el('div',{id:'share-blank'},el('p',{class:'snote',style:'display:block;margin-top:8px',text:'Or send a place without a pin:'}),shareBox('lead',{place:'',where:'',text:'',source:'',access:''}))]));
+  v.append(sec('Settings and backups',false,[P('Backups, offline maps, units, the debug report and the sources and credits are under the gear: tap More under the map, then the gear.'),
+    el('p',null,el('button',{class:'btn sm',type:'button',onclick:()=>openSettings()},'Open Settings'))]));
+  v.append(el('div',{class:'pad',style:'padding-block:14px'},el('button',{class:'btn',type:'button',id:'guide-book',onclick:()=>go('book')},'Field handbook'),
+    el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Finding ruins on LiDAR and old maps, research tools, access and safety.'})));
 }
+/* the field handbook: the Guide's second page */
+function guideBook(v,sec,P,UL,links,go){
+  v.append(el('div',{class:'pad',style:'padding-block:12px'},el('button',{class:'btn sm',type:'button',id:'guide-back',onclick:()=>go('main')},'← Back to the guide'),el('h3',{style:'margin-top:10px',text:'Field handbook'})));
+  v.append(sec('Finding a ruin',true,[UL([
+    'Lay the old USGS sheet over the map. Sheets from the 1890s to the 1930s draw the hotels, spurs and villages that are gone.',
+    'Switch to Leaf-off. Foundations and cellar holes show through bare trees.',
+    'Switch to LiDAR and zoom in. Walls, canal beds, rail grades and footings are straight lines no forest makes.',
+    'Follow the lines. Stations, mills, hotels and locks sat beside railroads and canals: tap a line, then walk the rest of it on LiDAR.',
+    'Check whose land it is before you go.']),
+    el('p',{style:'margin-top:10px'},el('b',{text:'Five tells of a lost building: '}),D.tells.join(' '))]));
+  v.append(sec('Reading LiDAR',false,[UL([
+    'Change the light direction under More: a wall that hides under one light stands out under another.',
+    'Look for what nature does not make: straight lines, right angles, level platforms, evenly spaced pits.',
+    'A cellar hole is a small square pit, often beside an old road. A rail grade keeps an even slope through cuts and fills.',
+    'Compare with Leaf-off and the old map. A shape that shows on all three is worth a walk.',
+    'LiDAR finds on the Atlas are unchecked leads, and many turn out to be modern.'])]));
+  v.append(sec('Old air photos and maps',false,[P('The Atlas streams what can be streamed: recent flights, LiDAR and scanned USGS sheets. For mid-century air photos every place page links to its own spot in Historic Aerials, under "Other maps and links".'),
+    links(D.aerial.filter(t=>/^(Historic Aerials|USGS)/.test(t[0])))]));
+  { const keep=['Sanborn fire insurance maps (Library of Congress)','Map Warper','David Rumsey Map Collection','Historical Marker Database','NPGallery (National Register)'];
+    v.append(sec('Research tools',false,[links(D.toolkit.filter(t=>keep.indexOf(t[0])>=0).concat([
+      ['Abandoned Rails','Histories of abandoned lines, to pair with the rail layer.','https://www.abandonedrails.com/'],
+      ['OpenRailwayMap','Abandoned and razed lines as mapped by volunteers.','https://www.openrailwaymap.org/']]))])); }
+  v.append(sec('Access and the law',false,[P('General information, not legal advice. Trespass law differs in every state and province: look it up before a trip.'),UL([
+    'No buildings without permission. Never cross a fence or pass a posted sign without it.',
+    'Never take anything. Carry nothing that looks like an entry tool.',
+    'Leave as soon as you are asked. Stop filming, say honestly what you are doing, and go by the shortest way.',
+    'Railroads in use are private property with their own police. Stay off them, and out of tunnels.',
+    'Most empty lots are private. Look from the public way unless you have permission.',
+    'On public land nothing leaves: no digging, no souvenirs. Filming for money and drones often need a permit, so check the unit’s own page.']),
+    P('Every place page has "Whose land is it?", and a permission letter you can copy.')]));
+  v.append(sec('Safety',false,[UL([
+    'Never go alone. Leave a written plan: the site, where you parked, when you will check in.',
+    'Expect no signal. Save the area offline from the bottom of the place page.',
+    'Stay out of mines, adits, tanks and other confined spaces.',
+    'Indoors, with permission: test floors near the walls, stay off roofs and stairs, and assume asbestos, lead paint and mold. Wear a P100 respirator, not a dust mask.',
+    'Old industrial ground may be contaminated: check the state’s cleanup listings first.',
+    'Blaze orange in hunting season. Tick check afterwards.',
+    'Boots, gloves, a headlamp and a spare, a first-aid kit.'])]));
+  v.append(sec('Owners and stories',false,[P('The town historian, the historical society and the assessor know where the ruins are and usually who owns them. Ask "what was here?", not "how do I get in?"'),
+    P('When you publish, name public-land sites openly. For fragile private sites, name the region and not the route.')]));
+  v.append(sec('Add places with your own Claude',false,[P('If you have Claude with Claude Code, it can research a town or county of your choosing and send its places in. Nothing reaches the map until the owner of the Atlas has looked at it.'),
+    el('p',null,ext('https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/blob/main/CONTRIBUTING.md','How to add places with your own Claude','btn sm'))]));
+}
+
 function fitVisible(){ if(!map||!visible.length) return; const b=L.latLngBounds(visible.map(s=>{const p=pos(s);return [p.lat,p.lon];})); map.fitBounds(b.pad(0.15),{maxZoom:14}); }
 
 /* ---------- wiring ---------- */
