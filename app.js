@@ -3504,9 +3504,36 @@ function renderTrip(){
 
 /* ---------- guide ---------- */
 /* Backups, where the app gets its places, and offline storage: shown at the end of Settings. */
+/* ---- things to try (the owner, December 5, 2026) ----
+   After a new build, a short list in Settings of what changed and what to tap. Each has "Works" and "Does not work"; the marks are kept on
+   the device (U.tried) and travel in the debug report, so a test on the phone leaves a record. The maintainer adds a line here with each
+   change the owner should try, and takes it out once a report shows it marked (MAINTAINING.md). app:1 is a thing only the Android app has. */
+const TRY=[
+  {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
+  {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
+  {id:'sign',since:'0.1.276',what:'Sign what you send',how:'Settings, "Signing what you send": switch it on, copy the public key and give it to whoever keeps the Atlas. Then send any spot as usual.'},
+  {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
+  {id:'been-rings',since:'0.1.270',what:'Places a walk passed, ringed',how:'Log tab, open a walk, tap "places passed and not marked Visited · show": each gets an amber ring on the map.'},
+  {id:'log-short',since:'0.1.270',what:'The short Log tab',how:'Log tab: one line a walk. Tap a walk to open its card, tap its name again to shut it. The page should not hop.'},
+  {id:'guide-short',since:'0.1.270',what:'The short Guide',how:'Guide tab: the legend is first, the rest folds. "Field handbook" at the bottom opens the longer advice.'},
+  {id:'drop-walk-pins',since:'0.1.262',what:'Deleting a walk takes its untouched photo pins',how:'Log tab, a walk, More, Delete. Photo pins from it that you never named or moved go with it; the ones you named stay.'}];
+const tryList=()=>TRY.filter(t=>NATIVE||!t.app), tryLeft=()=>tryList().filter(t=>!(U.tried||{})[t.id]);
+function tryBox(){ const d=el('details',{class:'pad',id:'try-sec'}), sum=el('summary'), body=el('div',{class:'gb'}); d.append(sum,body);
+  const draw=()=>{ const left=tryLeft().length; sum.textContent='Things to try ('+left+' not tried)'; body.textContent='';
+    body.append(el('p',{text:'New since your last builds. Try each on this device and mark it; the marks go into the debug report, so nothing has to be written down.'}));
+    tryList().forEach(t=>{ const m=(U.tried||{})[t.id], row=el('div',{class:'tryrow','data-id':t.id,'data-mark':m?m.r:''});
+      const set=(r)=>{ if(!U.tried) U.tried={}; if(r) U.tried[t.id]={r:r,x:(m&&m.x)||'',t:new Date().toISOString()}; else delete U.tried[t.id]; dlog('try',t.id+': '+(r==='ok'?'works':r==='bad'?'does not work':'mark taken back')); save(); draw(); };
+      row.append(el('b',{text:t.what}),el('small',{class:'trysince',text:' · build '+t.since}),el('p',{class:'tryhow',text:t.how}));
+      if(!m) row.append(el('div',{class:'row'},el('button',{class:'btn sm try-ok',type:'button',onclick:()=>set('ok')},'Works'),el('button',{class:'btn sm try-bad',type:'button',onclick:()=>set('bad')},'Does not work')));
+      else { row.append(el('div',{class:'row'},el('span',{class:'trymark '+m.r,text:m.r==='ok'?'✓ Works':'✗ Does not work'}),el('button',{class:'btn sm try-undo',type:'button',onclick:()=>set('')},'Undo')));
+        if(m.r==='bad'){ const n=el('input',{type:'text',class:'try-note',placeholder:'What happened?',maxLength:200,autocomplete:'off','aria-label':'What happened'}); n.value=m.x||'';
+          ['change','blur'].forEach(ev=>n.addEventListener(ev,()=>{ const v=n.value.trim(); if(U.tried[t.id]&&U.tried[t.id].x!==v){ U.tried[t.id].x=v; dlog('try',t.id+': "'+v+'"'); save(); } })); row.append(n); } }
+      body.append(row); }); };
+  draw(); d.open=tryLeft().length>0; return d; }
 function dataSections(v){
   const sec=(title,open,kids)=>{ const b=el('div',{class:'gb'}); kids.forEach(k=>k&&b.append(k)); return el('details',{class:'pad',open:open},el('summary',{text:title}),b); };
   const P=t=>el('p',{text:t});
+  if(tryList().length) v.append(tryBox());
   /* the debug report: with the other things about the app itself (it was in the Guide tab until December 5, 2026; the owner: "the debug thing
      should be in settings ... rather than guide") */
   { const cnt=el('p',{class:'mono',style:'font-size:12px'}), say=()=>{ cnt.textContent='The diary holds '+dbg.length.toLocaleString()+' line'+(dbg.length===1?'':'s')+(dbg.length?', the oldest from '+new Date(dbg[0][0]*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'. It keeps the last 1,500.'; };
@@ -3761,7 +3788,7 @@ function fixWords(o){ if(!o||!o.n) return 'no fixes written down (a recording fr
    pin it went to, the pins themselves), but no picture, not even a preview. It holds where the reader walked, and says so. */
 function debugReport(){ const done3=(U.logs||[]).filter(l=>l!==rec&&!l.loose), seen=shownLog&&logById(shownLog), walks=done3.slice(0,3).concat(seen&&seen!==rec&&done3.indexOf(seen)>=3?[seen]:[]).map(l=>Object.assign({},l,{media:(l.media||[]).map(m=>{ const c=Object.assign({},m); delete c.th; return c; })})), ids=new Set(walks.map(l=>l.id));
   const o={atlas:'debug',v:2,made:new Date().toISOString(),where:NATIVE?'android':'web',ua:navigator.userAgent,screen:[innerWidth,innerHeight,+(window.devicePixelRatio||1).toFixed(2)],data:(AT&&AT.dataV)||null,
-    set:U.set||{},sign:{on:!!pref('sign'),id:SIG.id,pub:SIG.pub},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).filter(l=>!l.loose).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
+    set:U.set||{},sign:{on:!!pref('sign'),id:SIG.id,pub:SIG.pub},tried:{marks:U.tried||{},left:tryLeft().map(t=>t.id)},counts:{places:sites().length,mine:(U.custom||[]).length,walks:(U.logs||[]).filter(l=>!l.loose).length,moved:Object.keys(U.moved||{}).length,status:Object.keys(U.status||{}).length},
     diary:dbg,walks:walks,pins:(U.custom||[]).filter(x=>x.from&&x.from.ph&&ids.has(x.from.log)).map(x=>U.moved[x.id]?Object.assign({},x,{to:U.moved[x.id]}):x)};   /* to: where the reader moved the pin, beside where the camera stood */
   const done=()=>JSON.stringify(o);
   if(!NATIVE) return Promise.resolve(done());
