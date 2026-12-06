@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'albert-marty-building-kc':('', '', '', '', 'Looked: The Creamery Package Register form only says the Marty building was completed in 1886; no start or exact date', ''),
+ 'daniels-county-courthouse-scobey':('', '', '', '', 'Looked: Wikipedia gives only 1913 for the building; no start or finish date', ''),
+ 'durand-carnegie-library':('', '', '', '', 'Wisconsin Historical Society National Register record: says the city got a Carnegie grant in 1906 and construction of the new library began the next year (1907); no finish date given', '', '1907'),
+ 'florida-pioneer-museum-florida-city':('', '', '', '', "Looked: Wikipedia article read; no start or finish date for the agent's house", ''),
+ 'homewood-carnegie-library':('', '', '1910-03-10', 'opened', 'Wikipedia, Homewood Branch of the Carnegie Library of Pittsburgh: says the library at 7101 Hamilton Avenue opened on March 10, 1910', 'The Atlas write-up records that the New Pittsburgh Courier gave March 14; not re-read this session'),
+ 'hotel-manning-keosauqua':('', '', '1899-04-27', 'opened', 'Wikipedia, Hotel Manning: says a grand-opening celebration was held April 27, 1899; the second and third stories were added between 1897 and 1899', ''),
+ 'jamesport-meeting-house':('', '', '', '', "Looked: Wikipedia and the meeting house's own site say built 1731; no cornerstone or finish date", ''),
+ 'kansas-city-athenaeum-kc':('', '', '1914-06-03', 'opened', 'Wikipedia, Kansas City Athenaeum: says the members held the grand opening on June 3, 1914', ''),
+ 'kansas-city-cold-storage-building-kc':('', '', '', '', 'Looked: Wikipedia says the first phase was completed in 1922; no month or start date', ''),
+ 'milltown-united-church-st-stephen':('', '', '', '', 'Looked: Canadian Register of Historic Places entry read; gives only the year 1879', ''),
+ 'okolona-carnegie-library-ms':('', '', '', '', 'Looked: Wikipedia says designed by Gaisford of Memphis with Carnegie funds; gives no start or finish dates', ''),
+ 'palm-tree-road-bridge-wi':('', '', '', '', 'Looked: Wisconsin Historical Society property record gives only c. 1900 and the contractor; no start or finish date', ''),
+ 'pine-grove-schoolhouse-avon':('', '', '', '', 'Looked: Wikipedia district article and Avon Historical Society page give no construction dates for the schoolhouse', ''),
+ 'portland-carnegie-library-mi':('', '', '', '', 'Portland Beacon essay (2021) on the Portland District Library: says that in July 1905 construction of the building began; no finish date given on that page', '', '1905-07'),
+ 'pulpit-rock-tower-rye':('', '', '', '', 'Looked: Wikipedia article read; no start or finish date found', ''),
+ 'rialto-theatre-monticello':('', '', '', '', 'Looked: Wikipedia gives only 1921 for the theatre; no start or finish date', ''),
+ 'rivington-street-carnegie-library':('', '', '', '', "Looked: NY YIMBY says 'completed around 1903'; 6tocelebrate gave no date; no cornerstone, start or exact opening date", ''),
+ 'st-nicholas-chapel-seldovia':('', '', '', '', 'Looked: Wikipedia article read; gives no cornerstone, start or finish date', ''),
+ 'st-peters-church-fort-wayne':('', '', '', '', 'Looked: Wikipedia gives the church only as 1892; the Register form text search found no cornerstone or dedication date', ''),
+ 'stantons-mill-grantsville':('', '', '', '', "Looked: Wikipedia gives no start or finish dates for the mill (only a completion year in categories, which conflicts with the Atlas's 'about 1797')", ''),
+ 'stone-arch-bridge-keeseville':('', '', '', '', 'Looked: Wikipedia and Lake Champlain Region page give only the year 1843; no start or finish day or month', ''),
+ 'strathcona-cpr-station':('', '', '1908-01-21', 'opened', 'Wikipedia, Strathcona Canadian Pacific Railway Station: says construction on the station started June 4, 1907 and it opened January 21, 1908', "Canadian Register of Historic Places gives only 'completed in 1908'", '1907-06-04'),
+ 'thompsons-opera-house-nv':('', '', '1873-09', 'opened', "Wikipedia, Thompson's Opera House: says Aleck Brown built the theater in September 1873 and it had an opening night with a San Francisco cast", 'Travel Nevada says it came onto the scene in 1870'),
+ 'torrey-log-church-schoolhouse':('', '', '1898', 'completed', 'HMdb marker text for Torrey Log Church/Schoolhouse: says it was completed in 1898', ''),
+}
