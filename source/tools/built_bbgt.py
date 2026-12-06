@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'augustana-old-main-sioux-falls':('', '', '1889-10-13', 'dedicated', "National Register nomination (npgallery 77001250): 'The building--and Lutheran Normal School--were dedicated on October 13, 1889'; Schwarz designed it in 1888; no start date given.", ''),
+ 'bloom-mansion-trinidad':('', '', '', '', 'Looked: Read Wikipedia (Frank G. Bloom House) and historycolorado.org: built 1882, no start or finish dates.', ''),
+ 'chapelle-saint-bernard-mont-tremblant':('', '', '', '', 'Looked: Read the Canadian Register record: no cornerstone, groundbreaking or finish date.', ''),
+ 'crescent-hill-library-louisville':('', '', '', '', 'Looked: Read lfpl.org Crescent Hill page and Wikipedia: no opening or construction dates given beyond year 1908 category.', ''),
+ 'downs-carnegie-library-ks':('', '', '1906', 'completed', "National Register nomination (npgallery 87000966): 'The community received their $6,140.00 Carnegie Library grant in 1905, library construction was completed in 1906'; no start date given.", ''),
+ 'erasmus-hall-academy-brooklyn':('', '', '', '', 'Looked: Read Wikipedia: wooden building opened 1787 (year only); the January 1905 cornerstone belongs to a later building.', ''),
+ 'fairholm-charlottetown':('', '', '', '', 'Looked: Read historicplaces.ca record: no construction or finish dates.', ''),
+ 'first-presbyterian-church-parkersburg':('', '', '', '', 'Looked: Read Wikipedia: built 1894, no other dates.', ''),
+ 'gainesville-carnegie-library-tx':('', '', '1914-10-10', 'opened', "Cooke County Library history page (cookecountylibrary.org/history): 'In 1913, a lot was donated and the Gainesville Public Library opened on Oct. 10, 1914'; no start date given.", ''),
+ 'galveston-causeway-1912':('', '', '', '', 'Looked: Read Wikipedia Galveston Causeway: opened 1912, year only.', ''),
+ 'good-will-hinckley-carnegie-library':('', '', '', '', 'Later: gwh.org answered 403; necarnegies.com reset the connection; Wikipedia gives no dates for the library', ''),
+ 'holmesburg-library-carnegie':('', '', '1907-06-26', 'opened', "PhillyHistory blog, March 31, 2019 (an architectural census of the 25 Carnegie branches): 'Holmesburg/Thomas Holme Branch, 7810 Frankford Avenue, opened June 26, 1907'; no start date given.", ''),
+ 'midway-park':('', '', '', '', 'Looked: Read Wikipedia and HMdb: opened/established 1898 as a picnic ground; no construction or finish dates.', ''),
+ 'montezuma-castle-nm':('', '', '', '', "Looked: Read the National Register nomination (74001203) and Wikipedia: nomination's account of openings (1880 Stone Hotel, April 1885 opened, burned Aug 1885, reopened Aug 16 1886, 1895) is confusing against the write-up; no clear cornerstone, groundbreaking or single finish for the 1886 building.", ''),
+ 'plant-city-high-school-1914':('', '', '1915-01-29', 'opened', "National Register nomination (npgallery 81000194): the opening of the new high school 'was held in the auditorium on January 29, 1915'; no start date given.", ''),
+ 'rapps-covered-bridge':('', '', '', '', 'Looked: Read Wikipedia Rapps Bridge: built 1866, year only.', ''),
+ 'slave-falls-generating-station':('', '', '1931-09-01', 'opened', "Manitoba Historical Society page: the plant 'was opened by Winnipeg Mayor Ralph H. Webb on 1 September 1931'; no start date given.", ''),
+ 'spokane-club-building':('', '', '', '', 'Looked: Read Wikipedia Riverside Avenue Historic District: built 1910, opened 1911; years only, no start or finish day.', ''),
+ 'st-johns-methodist-stamford':('', '', '', '', 'Looked: Read HMdb and Wikipedia: built 1910; no other dates.', ''),
+ 'st-louis-carpenter-carnegie-library-mo':('', '', '', '', 'Looked: Read slpl.org Carpenter page and St. Louis City Talk: no opening or construction dates found in the matching text.', ''),
+ 'st-pauls-lutheran-dansville':('', '', '', '', 'Looked: Read Wikipedia and HMdb: built 1847; no other dates.', ''),
+ 'sun-inn-bethlehem':('', '', '', '', 'Looked: Read suninnbethlehem.org front page and Wikipedia: no construction or finish dates beyond the year.', ''),
+ 'webber-lake-hotel':('', '', '', '', 'Looked: Read the National Register nomination (100003281), Wikipedia and the Atlas sources: all say built/opened 1860 only; no cornerstone, groundbreaking or finish date.', ''),
+ 'western-branch-library-louisville':('', '', '1908-10-29', 'dedicated', "National Register nomination (npgallery 75000771): 'The edifice, which cost $32,681.96 to erect, was dedicated for public use on October 29, 1908'; no start date given.", ''),
+}
