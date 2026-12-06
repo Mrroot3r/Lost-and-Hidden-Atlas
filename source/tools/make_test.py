@@ -25,6 +25,17 @@ except Exception: pass
 def cap(): resource.setrlimit(resource.RLIMIT_AS, (LIMIT_GB << 30, LIMIT_GB << 30))
 r = subprocess.run([sys.executable, MAKE], cwd=W, env=env, preexec_fn=cap, capture_output=True, text=True)
 ok('make.py builds with its memory held to %d GB (it once needed 6.2)' % LIMIT_GB, r.returncode == 0, (r.stderr or r.stdout).strip().split('\n')[-1][:160])
+# where "Add your photo" sends (tools/sendto.py): the built page carries the address the file holds, and only a real one
+sys.path.insert(0, os.path.join(W, 'tools')); import sendto, re
+def stops(v):
+    try: sendto.photo_to(v); return False
+    except SystemExit: return True
+ok('the receiver\'s address is taken only when it is a Google Apps Script web app\'s', sendto.photo_to('') == '' and sendto.photo_to('https://script.google.com/macros/s/AKfycbx_0123456789abcdefghij/exec').endswith('/exec')
+   and stops('http://script.google.com/macros/s/AKfycbx_0123456789abcdefghij/exec') and stops('https://example.com/macros/s/AKfycbx_0123456789abcdefghij/exec') and stops('https://script.google.com/macros/s/AKfycbx_0123456789abcdefghij/exec?x=1') and stops('soon'))
+if r.returncode == 0:
+    page = open(os.path.join(W, 'dist', 'web', 'index.html'), encoding='utf-8').read()
+    got = re.search(r'"pto":\s*"([^"]*)"', page)
+    ok('the built page carries the address the file holds, or none', (got.group(1) if got else '') == sendto.photo_to(), got.group(0)[:120] if got else 'no pto')
 if r.returncode == 0:
     full, art = os.path.join(W, 'dist', 'Lost-and-Hidden-Atlas.html'), os.path.join(W, 'dist', 'atlas-artifact.html')
     MARK = b'<script type="application/json" id="d-sites">'; END = b'</body>\n</html>\n'

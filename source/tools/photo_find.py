@@ -73,6 +73,7 @@ HOW=('pin','pin+name','name','category')+UNSURE+('loc','own')      # loc: the Li
 # Loose on how good the picture is, strict on the licence: each source has its own addresses and its own licence words, and a row
 # must be wholly from one of them. A source is added here only when its terms were read and say the pictures are free to show.
 OWN_BY=('mrrooterBOTG',)      # the credit the owner chose for his own photographs (December 5, 2026); they are CC BY 4.0, as the Atlas is
+# A photograph somebody sent goes in the same folder under the name its sender gave (how found: 'own' too); tools/ownphoto.py keeps the record of what they agreed to.
 SOURCES=(
  ('Wikimedia Commons', r'https://(upload|thumb)\.wikimedia\.org/[^\s<>"]+\.(jpe?g|png)$', r'https://commons\.wikimedia\.org/wiki/File:[^\s<>"]+$', None,
   'the picture must be an address at Wikimedia (upload.wikimedia.org)', 'the file page must be on commons.wikimedia.org'),
@@ -211,6 +212,11 @@ def thumb330(u):
     if not m: return u
     n=m.group(3); tif=n.lower().endswith(('.tif','.tiff'))
     return '%s/thumb/%s/%s/%s330px-%s%s'%(m.group(1),m.group(2),n,'lossy-page1-' if tif else '',n,'.jpg' if tif else '')
+def credit_ok(name):
+    """a credit the Atlas may print beside a photograph in its own folder: the owner's, or the plain name a sender gave (December 6,
+    2026: photographs people send). That a sender agreed to the terms is checked by tools/ownphoto.py against its record, not here."""
+    return isinstance(name,str) and 0<len(name.strip())<=60 and name==name.strip() and not re.search(r'[\x00-\x1f<>]|https?:|www\.',name)
+
 def row_problem(v):
     """'' when a pics file's row is one the Atlas may show or a well-formed "none"; else what is wrong with it (tools/check.py asks)"""
     if not isinstance(v,(list,tuple)) or not v: return 'is not a row'
@@ -225,7 +231,7 @@ def row_problem(v):
     if src[3]:
         if not re.match(src[3],v[4]): return "'%s' is not the licence pictures from %s carry"%(v[4],src[0])
     elif not FREE.match(v[4]): return "'%s' is not a free licence the Atlas shows"%v[4]
-    if src[0]=='Lost & Hidden Atlas' and (v[3] not in OWN_BY or v[0]!=v[5]): return 'an own photograph is credited to one of %s, and its page is its own address'%', '.join(OWN_BY)
+    if src[0]=='Lost & Hidden Atlas' and (v[0]!=v[5] or not credit_ok(v[3])): return 'a photograph in the Atlas\'s own folder is credited to its photographer by a plain name of 60 letters at most (the owner\'s: %s), and its page is its own address'%', '.join(OWN_BY)
     if len(v)==8 and (v[7]=='own')!=(src[0]=='Lost & Hidden Atlas'): return 'how it was found is "own" for an own photograph and for nothing else'
     if len(v)==8 and (v[7]=='loc')!=(src[0]=='Library of Congress'): return 'how it was found is "loc" for a Library of Congress picture and for nothing else'
     if not v[3].strip() or len(v[3])>80 or chr(64) in v[3]: return 'the photographer must be a name (no address), 80 characters at most'
