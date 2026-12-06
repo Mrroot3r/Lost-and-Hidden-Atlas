@@ -729,6 +729,11 @@ button.tag.acc.a-open,button.tag.acc.a-public{background:color-mix(in srgb,var(-
 /* the old map's strength, just above the layer bar while the old map is on (histFloat) */
 #histf{right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(var(--barh) + 22px + env(safe-area-inset-bottom,0px));padding:4px 5px 4px 10px;display:flex;gap:8px;align-items:center;font-family:var(--fc);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 #histf[hidden]{display:none}
+/* the LiDAR light, over the map while LiDAR shows: where the strength sliders sit, and above them when one is out */
+#lightf{right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(var(--barh) + 22px + env(safe-area-inset-bottom,0px));padding:4px 5px 4px 10px;display:flex;gap:8px;align-items:center;font-family:var(--fc);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+#lightf[hidden]{display:none}
+#lightf.up{bottom:calc(var(--barh) + 70px + env(safe-area-inset-bottom,0px))}
+#lightf .btn{padding:6px 9px;min-width:74px;justify-content:center;font-size:12px}
 #histf input{width:min(120px,30vw);accent-color:var(--accent);margin:0}
 #histf .btn{padding:6px 9px;min-width:46px;justify-content:center;font-size:12px}
 #histf .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}

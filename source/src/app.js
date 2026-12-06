@@ -531,6 +531,14 @@ const W=20037508.342789244;
 let FnLayer=null;
 const YEARS=['Latest','2025','2024','2023','2022','2021','2020','2018','2017','2016','2015','2014','2013','2012','2011','2010','2009','2008','2007','2006','2005','2004','2003','2002','2001','2000','napp'];
 const LIGHT={nw:['Sun from northwest',315,40,2],ne:['Sun from northeast',45,40,2],low:['Low evening sun',300,18,3],s:['Sun from south',180,35,2]};
+/* The LiDAR light, one tap away (the owner, December 5, 2026: "there should be a toggle for light direction that also pops up ... I haven't
+   actually tested that at all yet because it's buried in the settings"). While LiDAR shows, as the map or as the compared layer, a small bar
+   floats over the map above the layer bar (#lightf); its button names the light and each tap takes the next. Map options keeps its own list. */
+const LIGHT_SHORT={nw:'From NW',ne:'From NE',low:'Low sun',s:'From S'};
+function lightSet(k){ if(!LIGHT[k]) k='nw'; U.ui.light=k; save(); dlog('set','light='+k); if(U.ui.base==='lidar') setBase('lidar'); if(cmp.on&&cmp.key==='lidar') setCmp(); lightFloat(); const o=document.getElementById('lidar-light'); if(o) o.value=k; }
+function lightFloat(){ const f=document.getElementById('lightf'); if(!f) return; const on=!!map&&!schematic&&(U.ui.base==='lidar'||(cmp.on&&cmp.key==='lidar')); f.hidden=!on; if(!on) return;
+  document.getElementById('lightf-b').textContent=LIGHT_SHORT[U.ui.light]||LIGHT_SHORT.nw;
+  const fd=document.getElementById('fade'), hf=document.getElementById('histf'); f.classList.toggle('up',!!((fd&&!fd.hidden)||(hf&&!hf.hidden))); }      /* above the strength slider when that is out */
 /* which state a map tile is in: New York's eastern border as [latitude, longitude] steps */
 /* which state a point is in: point-in-polygon on simplified Census outlines (they include coastal water, so harbor islands count) */
 const OUTL=D.outlines||{}, regMemo=new Map();
@@ -870,7 +878,7 @@ function setBase(key,first){
   if(schematic) return;
   if(baseLayer) map.removeLayer(baseLayer);
   U.ui.base=key; save();
-  baseLayer=LD[key].mk('tilePane').addTo(map);
+  baseLayer=LD[key].mk('tilePane').addTo(map); lightFloat();
   if(first&&navigator.onLine===false){ banner('No signal. Switch to Leaf-off, LiDAR or Topo on the bar to see areas you saved.',true,12000); first=false; }
   if(first){ let ok=0,bad=0,told=false; const lyr=baseLayer;
     const judge=()=>{ if(ok) return; if(cspBlocked){ goSchematic(); return; }
@@ -882,12 +890,12 @@ function setBase(key,first){
 function setCmp(){
   if(cmpLayer){ map.removeLayer(cmpLayer); cmpLayer=null; }
   const sw=$('#swipe'), fd=$('#fade'); const pane=map.getPane('cmp');
-  if(!cmp.on||schematic){ sw.hidden=true; fd.hidden=true; pane.style.clip=''; pane.style.opacity=''; return; }
+  if(!cmp.on||schematic){ sw.hidden=true; fd.hidden=true; pane.style.clip=''; pane.style.opacity=''; lightFloat(); return; }
   if(!LD[cmp.key]||cmp.key===U.ui.base) cmp.key=U.ui.base==='lidar'?'leaf':'lidar';      /* a layer is not compared with itself */
   cmpLayer=LD[cmp.key].mk('cmp').addTo(map);
   if(cmp.mode==='swipe'){ fd.hidden=true; pane.style.opacity=''; sw.hidden=false; $('#swipe-l').textContent=LD[U.ui.base].n; $('#swipe-r').textContent=LD[cmp.key].n; placeSwipe(); }
   else { sw.hidden=true; pane.style.clip=''; pane.style.opacity=cmp.op; fd.hidden=false; $('#fade-l').textContent=LD[cmp.key].n; $('#fade-op').value=String(cmp.op); }
-  onZoom();
+  onZoom(); lightFloat();
 }
 function clipCmp(){ if(!map) return; const pane=map.getPane('cmp'); if(!cmp.on||cmp.mode!=='swipe'){ return; }
   const sz=map.getSize(),nw=map.containerPointToLayerPoint([0,0]); const x=nw.x+sz.x*cmp.x;
@@ -935,6 +943,7 @@ function setupSwipe(){
   const up=()=>{drag=false;}; g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
   g.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){cmp.x=Math.max(0.03,cmp.x-0.03);placeSwipe();} if(e.key==='ArrowRight'){cmp.x=Math.min(0.97,cmp.x+0.03);placeSwipe();} });
   /* Overlay's own slider, on the map, so the strength is set without opening Map options */
+  { const lb=document.getElementById('lightf-b'); if(lb) lb.addEventListener('click',()=>{ const ks=Object.keys(LIGHT); lightSet(ks[(ks.indexOf(U.ui.light)+1)%ks.length]); }); }
   $('#fade-op').addEventListener('input',e=>{ cmp.op=Math.min(1,Math.max(0.1,+e.target.value||0.6)); if(map&&cmp.on&&cmp.mode==='fade') map.getPane('cmp').style.opacity=cmp.op; cmpSave(); const o=document.getElementById('cmp-op'); if(o) o.value=String(cmp.op); });
 }
 /* layer bar: one row of icon buttons, plus an options sheet with a Done button that is always in reach */
@@ -1103,7 +1112,7 @@ function buildSheet(){
     const y=el('select',{id:'leaf-year','aria-label':'Flight year',onchange:e=>{ U.ui.year=e.target.value; save(); if(U.ui.base==='leaf') setBase('leaf'); if(cmp.on&&cmp.key==='leaf') setCmp(); }},YEARS.map(v=>el('option',{value:v,text:v==='napp'?'1990s infrared':v==='Latest'?'Latest flight':v})));
     y.value=U.ui.year; lb.append(el('div',{class:'lsub'},el('span',{text:'Flight year'}),y),note('The year applies to New York. Blank? That year skipped this county. Massachusetts, Vermont, New Jersey, Connecticut and New Hampshire show their own latest state flight (the Vermont one is not always leaf-off). Rhode Island, Kansas, Pennsylvania and Maine show theirs once you zoom in past town level. Pennsylvania\'s server is slow: the satellite picture shows first and the bare-tree flight takes its place after a few seconds. Everywhere else is satellite, usually with leaves on.'));
     lb.append(H('LiDAR light'));
-    const s=el('select',{id:'lidar-light','aria-label':'Light direction',onchange:e=>{ U.ui.light=e.target.value; save(); if(U.ui.base==='lidar') setBase('lidar'); if(cmp.on&&cmp.key==='lidar') setCmp(); }},Object.keys(LIGHT).map(v=>el('option',{value:v,text:LIGHT[v][0]})));
+    const s=el('select',{id:'lidar-light','aria-label':'Light direction',onchange:e=>lightSet(e.target.value)},Object.keys(LIGHT).map(v=>el('option',{value:v,text:LIGHT[v][0]})));
     s.value=U.ui.light; lb.append(el('div',{class:'lsub'},s),note('Changing the light makes faint walls and grades pop. It applies once you zoom in close, everywhere except Massachusetts, Vermont and Connecticut, which draw their LiDAR with a fixed light. Outside New York and New England the 1-metre LiDAR comes from the USGS at the last few zoom levels and takes a few seconds a tile; a coarser picture shows first.'));
     lb.append(H('Compare two layers'));
     lb.append(ck('cmp-on',cmp.on,'Show a second layer over the map','Drag a divider (Swipe), or lay one over the other (Overlay). The Compare button on the bar steps through both',v=>{ cmp.on=v; cmp.lap=0; setCmp(); cmpSave(); syncBar(); }));
@@ -2685,10 +2694,10 @@ function drawSel(){
    switch takes the sheet off and puts it back without the control going away. Map options keeps a Strength slider for good. */
 const HISTF_MS=6000; let histfT=null;      /* ten seconds at first; the owner, the same evening: "I think it could be lowered to 6" */
 function histFloat(show){ const f=$('#histf'); if(!f) return; clearTimeout(histfT);
-  if(!show||!sel||!sel.tm){ f.hidden=true; return; }
+  if(!show||!sel||!sel.tm){ f.hidden=true; lightFloat(); return; }
   f.querySelector('.hl').textContent=sel.tm.y+' map'; $('#histf-op').value=String(U.ui.histOp);
   const b=$('#histf-on'); b.setAttribute('aria-pressed',String(!!U.ui.hist)); b.textContent=U.ui.hist?'On':'Off'; b.title=U.ui.hist?'Take the old map off':'Lay the old map over the map';
-  f.hidden=false; histfT=setTimeout(()=>{ f.hidden=true; },HISTF_MS); }
+  f.hidden=false; lightFloat(); histfT=setTimeout(()=>{ f.hidden=true; lightFloat(); },HISTF_MS); }
 { const f=$('#histf'); if(f){
   $('#histf-op').addEventListener('input',e=>{ U.ui.histOp=Math.min(1,Math.max(0.1,+e.target.value||0.8)); save(); if(histLayer) histLayer.setOpacity(U.ui.histOp); const o=document.getElementById('hist-op'); if(o) o.value=String(U.ui.histOp); histFloat(true); });
   $('#histf-on').addEventListener('click',()=>{ U.ui.hist=!U.ui.hist; save(); showHist(); syncBar(); const c=document.getElementById('hist-on'); if(c) c.checked=!!U.ui.hist; histFloat(true); });
@@ -3530,7 +3539,7 @@ function renderGuide(){
     '"I was here" records what you found and marks the true spot. "Send to the public Atlas" passes it on.'])]));
   v.append(sec('The map',false,[UL([
     'Leaf-off: spring air photos, where foundations show through bare trees.',
-    'LiDAR: the bare ground. Change the light direction under More.',
+    'LiDAR: the bare ground. The Light button over the map changes the light direction.',
     'Compare swipes one layer against another. Public land and Owner? show whose ground it is.',
     'Old railroads, trolley lines and canals are drawn as lines: tap one to list the places along it.',
     'Push and hold anywhere for coordinates, links, and to add or move a pin.'])]));
@@ -3563,7 +3572,7 @@ function guideBook(v,sec,P,UL,links,go){
     'Check whose land it is before you go.']),
     el('p',{style:'margin-top:10px'},el('b',{text:'Five tells of a lost building: '}),D.tells.join(' '))]));
   v.append(sec('Reading LiDAR',false,[UL([
-    'Change the light direction under More: a wall that hides under one light stands out under another.',
+    'Tap Light over the map to change the light direction: a wall that hides under one light stands out under another.',
     'Look for what nature does not make: straight lines, right angles, level platforms, evenly spaced pits.',
     'A cellar hole is a small square pit, often beside an old road. A rail grade keeps an even slope through cuts and fills.',
     'Compare with Leaf-off and the old map. A shape that shows on all three is worth a walk.',
