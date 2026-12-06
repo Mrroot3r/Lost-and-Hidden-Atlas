@@ -28,4 +28,6 @@ row = L.row(c, 1024, 819, '2026-12-05')
 ok('and the row it writes passes the Atlas\'s own check', pf.row_problem(row) == '' and row[7] == 'loc' and row[4] == 'Public domain', [row, pf.row_problem(row)])
 ok('what the Library is asked is the place\'s name and its town', 'Watervliet Arsenal' in L.query(S) and 'Watervliet' in L.query(S) and len(L.query(S)) < 90, L.query(S))
 ok('a "none" for the Library is told from a "none" for Commons', L.is_loc_none(('', '2026-12-05', 'Library of Congress: three views, all of the wrong wing', 3)) and not L.is_loc_none(('', '2026-12-05', 'nothing on Commons', 3)))
+SS = [{'id': 'a'}, {'id': 'b'}, {'id': 'c'}, {'id': 'd'}]
+ok('the queue counts only places still on the map, with no picture and no "none" for the Library', L.waiting(SS, {'b': ['x']}, {'c': ('', '2026-12-05', 'Library of Congress: wrong wing', 3), 'd': ('', '2026-12-05', 'nothing on Commons', 3)}, {'a': 2, 'b': 1, 'c': 3, 'd': 1, 'gone-place': 4}) == 2)
 print('%d FAILED' % len(fails) if fails else 'loc_find test passed'); sys.exit(1 if fails else 0)
