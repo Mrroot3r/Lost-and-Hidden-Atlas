@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'antioch-christian-church-kansas-city-mo':('', '', '', '', 'Looked: Church history page and Wikipedia read: only the 1859 category year; no start or finish dates for the chapel.', ''),
+ 'ardmore-carnegie-library-ok':('', '', '1905', 'completed', "National Register nomination, Ardmore Carnegie Library: 'construction began in 1904 and was completed in 1905'.", 'The same nomination and Wikipedia say the library opened to the public on October 1, 1906.', '1904'),
+ 'atchison-memorial-hall-ks':('', '', '', '', 'Looked: City of Atchison page read: gives no construction dates.', ''),
+ 'boulder-carnegie-library-co':('', '', '', '', 'Looked: Wikipedia (1906) and the Register nomination (opened in 1907) read: bare years only, no start date, and the two disagree.', ''),
+ 'carnegie-library-tacoma':('', '', '1903-06-04', 'opened', "Wikipedia, Tacoma Public Library: 'The Main Library of Tacoma was opened on June 4, 1903'; no date for the start of work is given.", ''),
+ 'christ-church-walton':('', '', '', '', "Looked: Wikipedia and HMdb read: only years (1832 on the marker, 1834 in Wikipedia's category); no start or finish dates.", ''),
+ 'coos-bay-carnegie-library-or':('', '', '1915-03-13', 'opened', "National Register nomination: 'Erected in 1914, it was officially opened for use on March 13, 1915'; no start date is given.", ''),
+ 'crossroads-umc-canton':('', '', '', '', 'Looked: Wikipedia read: built 1881 only; no start or finish dates.', ''),
+ 'exchange-state-bank-la-crosse':('', '', '', '', 'Looked: WIZM news article read: gives no construction dates.', ''),
+ 'fox-theatre-atlanta':('', '', '1929-12-25', 'opened', "Wikipedia, Fox Theatre (Atlanta): 'The theater opened on December 25, 1929'; the page gives no date for the start of work.", "Wikipedia says the Shriners inaugurated their own 'mosque' in their part of the building a week later, on New Year's Day (1930)."),
+ 'glenn-thompson-plantation-pittsview':('', '', '', '', "Looked: Wikipedia read: only a 'completed in 1837' category; no start or finish dates.", ''),
+ 'government-house-pei':('', '', '', '', "Looked: Wikipedia read: infobox 'construction started 1834', a bare year, and no finish date.", ''),
+ 'greene-building-rpi':('', '', '', '', "Looked: RPI archives page read: 'completed in 1931' only, no start date.", ''),
+ 'hathorn-stone-house-warwick':('', '', '', '', "Looked: Wikipedia and HMdb read: 'built 1773' (house begun after his 1772 marriage, no day); no start or finish dates.", ''),
+ 'indiana-bell-building-evansville':('', '', '', '', 'Looked: Wikipedia and the Register form read: only the year 1929; no start or finish dates.', ''),
+ 'mechanics-engine-house-saint-john':('', '', '', '', 'Looked: Canadian Register page read: gives no start or finish date for the engine house.', ''),
+ 'monte-vista-carnegie-library-co':('', '', '1919-06', 'opened', "Colorado Carnegie Public Libraries history page: 'opened in June of 1919'.", ''),
+ 'nypl-115th-street-library':('', '', '1908-11-06', 'opened', "Wikipedia, 115th Street Library: 'built in 1907 – 1908 and opened on November 6, 1908'; the years give no start date.", ''),
+ 'nypl-fort-washington-library':('', '', '1914-04', 'opened', "Wikipedia, Fort Washington Library: 'designed by Cook & Welch and opened in April 1914'.", "The same Wikipedia page elsewhere says 'The branch opened in March 1914'."),
+ 'princes-bay-light-mount-loretto':('', '', '', '', "Looked: Wikipedia: the keeper's cottage was completed in 1868 and the lighthouse appears only in a 'completed in 1864' category; no start or exact finish for the lighthouse.", ''),
+ 'saratoga-gasholder-house':('', '', '', '', 'Looked: Wikipedia: the plant was begun in 1873 and opened 1874, but that is the whole works; no date is given for the surviving gasholder house itself.', ''),
+ 'st-nicholas-orthodox-church-caribou':('', '', '', '', "Looked: Wikipedia and the 1984 Register form read: only 'built in 1905'; no start or finish dates.", ''),
+ 'st-nicholas-tolentine-atlantic-city':('', '', '', '', "Looked: Wikipedia read: only a 'completed in 1905' category; no start or finish dates.", ''),
+ 'st-peters-episcopal-carson-city-nv':('', '', '1868-07', 'completed', "Wikipedia, St. Peter's Episcopal Church (Carson City): 'Construction work concluded in July 1868 at a cost of $5,500'; building plans were announced in July 1867 (not a start of work).", 'Wikipedia: the Corbett brothers had the walls and roof up by October 27 and the steeple finished November 3, 1867; first sermon in the building August 8, 1868; consecrated June 19, 1870.'),
+}
