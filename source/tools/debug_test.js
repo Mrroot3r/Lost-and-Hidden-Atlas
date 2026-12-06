@@ -79,7 +79,7 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   // tapping the tab you are already on leaves the page where it was (the owner, December 5, 2026: "If you tap log while it's already selected, it's going to scroll slightly")
   { await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.click('#tab-log'); await p.waitForTimeout(500);
     const y=await p.evaluate(async()=>{ const v=document.querySelector('#v-log'); v.scrollTop=140; const a=v.scrollTop; document.querySelector('#tab-log').click(); await new Promise(r=>setTimeout(r,500)); return [a,document.querySelector('#v-log').scrollTop,v.scrollHeight-v.clientHeight]; });
-    ok('tapping Log while Log is showing does not move the page',y[0]>=100&&y[1]===y[0],JSON.stringify(y)); }
+    ok('tapping Log while Log is showing does not move the page',y[0]>=40&&y[1]===y[0],JSON.stringify(y)); }      // the tab is short now: there is not much to scroll
   // the debug report sits in Settings, with the other things about the app itself (the owner, December 5, 2026: "the debug thing should be in settings ... rather than guide")
   await p.click('#tab-guide'); await p.waitForTimeout(400);
   ok('the Guide tab no longer holds the debug report',await p.evaluate(()=>![...document.querySelectorAll('#v-guide details summary')].some(x=>/^Debug report/.test(x.textContent))));

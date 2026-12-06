@@ -116,6 +116,7 @@ const { chromium } = require('playwright');
     const off=await p.evaluate(()=>{ const o=document.querySelector('#v-detail #been-offer'); return o?{t:o.textContent,btn:!!o.querySelector('#been-yes')}:null; });
     ok('the place\'s page offers it: how many pictures, which walk, and one button',!!off&&off.btn&&/1 picture/.test(off.t)&&/Made-up walk logE/.test(off.t),JSON.stringify(off));
     await p.click('#tab-log'); await p.waitForTimeout(500);
+    await p.evaluate(()=>window.__atlasTrack.open('logE')); await p.waitForTimeout(300);      // the Log tab shows one walk open at a time
     ok('the walk\'s card in the Log tab offers it too',await p.evaluate(id=>!!document.querySelector('#v-log .beenrow[data-id="'+id+'"] .been-yes'),PID));
     await p.evaluate(id=>window.atlasOpen(id),PID); await p.waitForTimeout(900); await p.click('#been-yes'); await p.waitForTimeout(500);
     ok('one tap marks it Visited, and the offer goes away',(await st())==='visited'&&!(await p.evaluate(()=>document.querySelector('#v-detail #been-offer'))),await st());
@@ -137,7 +138,7 @@ const { chromium } = require('playwright');
       await p.evaluate(()=>{ const x=document.querySelector('#mapback'); if(x&&!x.hidden) x.click(); }); await p.waitForTimeout(300);
       const r1=await see();
       ok('a walk shown on the map rings the places it passed that are not marked Visited',r1.passed.includes(P2)&&r1.rings>=1&&r1.rings===r1.passed.length,JSON.stringify(r1));
-      ok('the walk\'s card says how many, in one line',await p.evaluate(n=>{ document.querySelector('#tab-log').click(); const x=[...document.querySelectorAll('#v-log .beenpass')].map(e=>e.textContent).join(' | '); return new RegExp('passed '+n+' place').test(x)&&/ringed/.test(x); },r1.passed.length));
+      ok('the walk\'s card says how many, in one line',await p.evaluate(n=>{ document.querySelector('#tab-log').click(); window.__atlasTrack.open('logE'); const x=[...document.querySelectorAll('#v-log .beenpass')].map(e=>e.textContent).join(' | '); return new RegExp('\\b'+n+' places? passed').test(x)&&/ringed/.test(x); },r1.passed.length));
       await p.evaluate(async id=>{ window.atlasOpen(id); await new Promise(r=>setTimeout(r,800)); document.querySelector('#v-detail #been-yes').click(); await new Promise(r=>setTimeout(r,700)); },P2);
       const r2=await p.evaluate(()=>({passed:window.__atlasTrack.passed('logE'),rings:document.querySelectorAll('path.beenring').length}));
       ok('marking one Visited takes its ring away at once',!r2.passed.includes(P2)&&r2.rings===r1.rings-1,JSON.stringify(r2));

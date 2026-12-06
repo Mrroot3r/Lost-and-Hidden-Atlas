@@ -85,6 +85,7 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     ok('the debug report carries the fixes of each walk, and the phone\'s status', R.where === 'android' && R.walks.length === 1 && /,f,k,42\.85330/.test(R.walks[0].fx || '') && !!R.phone && R.phone.phone === 'Stand-in', JSON.stringify([R.where, (R.walks[0] || {}).fx, R.phone && R.phone.phone]).slice(0, 200)); }
   ok('photos and video from the walk are matched when it ends; screenshots are left out', l.media === 'i:P1.jpg,v:V1.mp4', l.media);
   ok('the log lists them', /1 photo · 1 video/.test(await page.locator('.logitem').first().innerText()));
+  await page.click('#v-log .logmore'); await page.waitForTimeout(300);      // sharing, the kit and Delete sit behind the open walk's More
   await page.getByRole('button', { name: 'Share route (GPX)' }).click(); await page.waitForTimeout(400);
   ok('GPX goes to the Android share sheet', (await phone()).calls.includes('share'));
   await page.getByRole('button', { name: 'Episode kit' }).click(); await page.waitForTimeout(400);

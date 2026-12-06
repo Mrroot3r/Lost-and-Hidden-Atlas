@@ -1998,7 +1998,7 @@ const ptsOf=l=>tidyOf(l).pts, staysOf=l=>tidyOf(l).stays;
 const stayAt=(l,t)=>staysOf(l).find(x=>t>=x.t0&&t<=x.t1)||null;
 /* where a photo or video is drawn: at the stay it was taken in, else where it was saved */
 function mPos(l,m){ const x=stayAt(l,m.t); return x?[x.la,x.lo]:(m.la!=null?[m.la,m.lo]:null); }
-try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),passed:id=>beenPassed(logById(id)).map(o=>o.s.id),hide:()=>hideLog(),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
+try{ window.__atlasTrack={clean:cleanTrack,pos:(l,t)=>trackPos(l,t),pins:id=>photoPins(logById(id)),log:id=>logById(id),been:id=>beenNear(logById(id)).map(o=>({id:o.s.id,n:o.n})),show:(id,fit)=>showLog(logById(id),!!fit),drop:id=>dropLog(logById(id)),passed:id=>beenPassed(logById(id)).map(o=>o.s.id),open:id=>{ logOpen=id; logAll=true; logMore=null; renderLog(); },hide:()=>hideLog(),media:(id,mid)=>{ const l=logById(id); goMedia(l,(l.media||[]).find(m=>m.id===mid)); }}; }catch(e){}
 function trackPos(l,t){ const p=ptsOf(l), n=p.length-1; if(n<0) return null; const end=l.t1||p[n][2];
   if(t<=p[0][2]) return t>=l.t0-90?[p[0][0],p[0][1]]:null; if(t>=p[n][2]) return t<=end+90?[p[n][0],p[n][1]]:null;
   let a=0,b=n; while(b-a>1){ const m=(a+b)>>1; if(p[m][2]<=t) a=m; else b=m; }
@@ -2362,16 +2362,17 @@ async function sendFile(name,text,type,btn){
   try{ const a=el('a',{href:URL.createObjectURL(blob),download:name}); document.body.append(a); a.click(); a.remove(); }catch(e){ copy(text,btn); } }
 /* The Log tab is drawn again after every button on it and when its own tab is tapped: it keeps its place (the owner, December 5, 2026:
    "If you tap log while it's already selected, it's going to scroll slightly. It should definitely not do that"). */
+let logOpen, logMore=null, logAll=false; const LOGCAP=8;      /* the Log tab: which walk is open (undefined: not chosen yet, so the newest), whose More is out, whether all are listed */
 let logTips=null, logTipsKey='';      /* the phone's last answer about what stands in a recording's way (drawn in the Log tab) */
 function renderLog(){ const v=$('#v-log'), y=v?v.scrollTop:0; renderLog0(); if(v&&y) v.scrollTop=y; }
 function renderLog0(){
   const v=$('#v-log'); if(!v) return; v.textContent=''; if(!Array.isArray(U.logs)) U.logs=[];
-  const top=el('div',{class:'sec pad'},el('h3',{text:'Field log'}));
+  const top=el('div',{class:'sec pad logtop'},el('h3',{text:'Field log'}));
   if(rec){ top.append(el('p',null,el('b',{text:'Recording: '}),rec.name),el('p',{class:'mono',id:'log-live',style:'font-size:13px',text:logSummary(rec)}),
       el('div',{class:'row'},el('button',{class:'btn pri',type:'button',onclick:()=>{ $('#rec-note').click(); }},'+ Note here'),el('button',{class:'btn',type:'button',onclick:stopLog},'Stop and save'))); }
-  else { top.append(el('p',{text:'Records where you walk and lets you drop timed notes on the spot. Afterwards you get the track for mapping and a note list with times to line up against your footage.'}),
+  else { top.append(el('p',{text:'Records your walk and the notes you drop along the way.'}),
       el('div',{class:'row'},el('button',{class:'btn pri',type:'button',onclick:()=>startLog(null)},'Start a field log'),sel?el('button',{class:'btn',type:'button',onclick:()=>startLog(sel)},'Start at '+sel.name):null)); }
-  if(NATIVE){ top.append(el('p',{class:'snote',style:'margin-top:8px',text:'Recording carries on with the screen off or the app in the background; Android shows a notification while it runs. If Android stops the app, the track so far is kept and the log picks up when you open the Atlas again.'}));
+  if(NATIVE){ top.append(el('p',{class:'snote',style:'margin-top:8px',text:'It keeps recording with the screen off or the app in the background.'}));
     /* what stands in a recording's way, by the phone's own word. Drawn at once from its last answer, and again only when the answer changes:
        drawn afresh from nothing at every redraw, these lines vanished and came back a moment later and the page under them hopped. */
     const tips=el('div',{id:'log-tips'}); top.append(tips);
@@ -2381,46 +2382,58 @@ function renderLog0(){
       if(st.battery===false) row.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('battery')},'Stop Android pausing it'));
       if(st.background===false) row.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('appSettings')},'Allow location all the time'));
       if(row.children.length) tips.append(row);
-      if(st.battery===false||st.background===false) tips.append(el('p',{class:'snote',style:'margin-top:6px',text:(st.battery===false?'"Stop Android pausing it" asks Android not to shut the app down to save battery, the usual reason a recording ends early. ':'')+(st.background===false?'"Allow location all the time" is optional: under Permissions, Location. It lets Android restart a recording by itself.':'')})); };
+      if(st.battery===false||st.background===false) tips.append(el('p',{class:'snote',style:'margin-top:6px',text:(st.battery===false?'Android shutting the app down to save battery is the usual reason a recording ends early. ':'')+(st.background===false?'"All the time" is optional: it lets Android restart a recording by itself.':'')})); };
     draw(logTips); AT.call('status').then(st=>{ const k=[st.gps,st.battery,st.background].join(); if(k!==logTipsKey){ logTipsKey=k; logTips=st; draw(st); } }).catch(()=>{}); }
-  else top.append(el('p',{class:'snote',style:'margin-top:8px',text:'It only records while this page is open and the screen is on. The Atlas keeps the screen awake while it records, where the phone allows. Logs are saved in this browser and are included in your backup.'}));
+  else top.append(el('p',{class:'snote',style:'margin-top:8px',text:'It records only while this page is open and the screen is on.'}));
   const pick=el('input',{type:'file',id:'walk-file',hidden:true,onchange:e=>{ const f=e.target.files[0]; e.target.value=''; if(f) openWalk(f); }});
-  top.append(el('div',{class:'row',style:'margin-top:10px'},el('button',{class:'btn sm',type:'button',onclick:()=>pick.click()},'Open a shared walk or GPX file'),pick));
+  /* opening somebody's shared walk is rare: it sits under the walks, not over them */
+  const opener=el('p',{class:'pad logopen'},el('button',{class:'btn sm',type:'button',onclick:()=>pick.click()},'Open a shared walk or GPX file'),pick);
   v.append(top);
   const done=U.logs.filter(l=>l!==rec);
-  if(!done.length){ v.append(el('p',{class:'pad',style:'color:var(--mute);padding-block:12px',text:rec?'':'No saved logs yet.'})); return; }
-  done.forEach(l=>{
+  if(!done.length){ v.append(el('p',{class:'pad',style:'color:var(--mute);padding-block:12px',text:rec?'':'No saved logs yet.'}),opener); return; }
+  /* One line a walk, and the open one a card (the owner, December 5, 2026: "the clutter is crazy ... making a really long scroll list ... Less is
+     more"). Every walk used to show eight buttons all the time: four walks, 99 buttons, and he had 27 walks. Now only the open walk has buttons,
+     the ones used least sit behind "More", and LOGCAP walks are listed until the rest are asked for. The newest walk starts open. */
+  if(logOpen===undefined) logOpen=done[0].id; if(logOpen&&!done.some(l=>l.id===logOpen)) logOpen='';
+  const list=logAll?done:done.slice(0,Math.max(LOGCAP,done.findIndex(l=>l.id===logOpen)+1)), nowS=Math.round(Date.now()/1000), many=(n,w)=>n+' '+w+(n===1?'':'s');
+  const when=l=>{ const d=new Date(l.t0*1000), o={hour12:H12(),month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}; if(d.getFullYear()!==new Date().getFullYear()) o.year='numeric'; return d.toLocaleString([],o); };
+  const holds=l=>{ const nv=vids(l).length, np=(l.media||[]).length-nv; return [fmtMi(trackMi(ptsOf(l)),2),hms((l.t1||nowS)-l.t0),l.notes.length?many(l.notes.length,'note'):'',np?many(np,'photo'):'',nv?many(nv,'video'):''].filter(Boolean).join(' \u00b7 '); };
+  list.forEach(l=>{
+    if(l.id!==logOpen){ v.append(el('button',{class:'logrow pad',type:'button','data-id':l.id,'aria-expanded':'false',onclick:()=>{ logOpen=l.id; logMore=null; renderLog(); }},
+        el('b',{text:l.name}),el('span',{class:'sub2',text:when(l)+' \u00b7 '+holds(l)+(shownLog===l.id?' \u00b7 on the map':'')}))); return; }
     const shown=shownLog===l.id, fn=l.name.replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'field-log';
-    const title=el('b',{text:l.name});
-    const ren=el('button',{class:'btn sm',type:'button',onclick:()=>{ const i=el('input',{type:'text','aria-label':'Log name'}); i.value=l.name; const ok=()=>{ l.name=i.value.trim()||l.name; saveNow(); renderLog(); }; i.addEventListener('keydown',e=>{ if(e.key==='Enter') ok(); }); i.addEventListener('blur',ok); title.replaceWith(i); i.focus(); }},'Rename');
+    const title=el('b',{text:l.name}), head=el('button',{class:'loghead',type:'button','aria-expanded':'true',title:'Shut this walk',onclick:()=>{ logOpen=''; logMore=null; renderLog(); }},title,el('span',{class:'sub2',text:when(l)+' \u00b7 '+holds(l)}));
+    const ren=el('button',{class:'btn sm',type:'button',onclick:()=>{ const i=el('input',{type:'text','aria-label':'Log name'}); i.value=l.name; const ok=()=>{ l.name=i.value.trim()||l.name; saveNow(); renderLog(); }; i.addEventListener('keydown',e=>{ if(e.key==='Enter') ok(); }); i.addEventListener('blur',ok); head.replaceWith(i); i.focus(); }},'Rename');
     const cp=el('button',{class:'btn sm',type:'button'},'Copy notes'); cp.addEventListener('click',()=>copy(notesText(l),cp));
     const gx=el('button',{class:'btn sm',type:'button'},NATIVE?'Share route (GPX)':'GPX track'); gx.addEventListener('click',()=>{ const tl=trimmed(l); if(!tl){ banner(TOOSHORT,true,10000); return; } sendFile(fn+'.gpx',gpx(tl),'application/gpx+xml',gx); });
     const sw=el('button',{class:'btn sm',type:'button'},'Share this walk'); sw.addEventListener('click',()=>{ const tl=trimmed(l); if(!tl){ banner(TOOSHORT,true,10000); return; } sw.disabled=true; sw.textContent='Packing…'; walkFile(tl).then(t=>sendFile(fn+'.atlas.json',t,'application/json',sw)).catch(()=>banner('The walk could not be packed.',true,6000)).then(()=>{ sw.disabled=false; sw.textContent='Share this walk'; }); });
     const es=vids(l).length?el('button',{class:'btn sm',type:'button'},'Edit sheet'):null; if(es) es.addEventListener('click',()=>sendFile(fn+'-edit-sheet.txt',editSheet(l),'text/plain',es));
     const ek=l.pts.length>1?el('button',{class:'btn sm'+(kitOpen===l.id?' on':''),type:'button','aria-expanded':String(kitOpen===l.id),onclick:()=>{ kitOpen=kitOpen===l.id?null:l.id; renderLog(); }},'Episode kit'):null;
     const del=el('button',{class:'btn sm',type:'button'},'Delete'); let armed=false; del.addEventListener('click',()=>{ if(!armed){ armed=true; const n=logPins(l).gone.length; del.textContent='Really delete?'+(n?' Its '+n+' unnamed photo pin'+(n===1?'':'s')+' go too':''); setTimeout(()=>{ armed=false; del.textContent='Delete'; },4000); return; } dropLog(l); renderLog(); });
-    const site=l.site&&byId(l.site);
-    const box=el('div',{class:'sec pad logitem'},title,el('p',{class:'sub2',text:new Date(l.t0*1000).toLocaleString([],{hour12:H12(),dateStyle:'medium',timeStyle:'short'})+' · '+logSummary(l)}),
-      el('div',{class:'row',style:'margin-top:6px'},map?el('button',{class:'btn sm'+(shown?' on':''),type:'button',onclick:()=>{ if(shown) hideLog(); else showLog(l,true); renderLog(); }},shown?'Hide on map':'Show on map'):null,map&&(l.media||[]).length?el('button',{class:'btn sm',type:'button',onclick:()=>{ goMedia(l,(l.media||[]).slice().sort((a,b)=>a.t-b.t)[0]); }},'Photos and videos'):null,sw,gx,cp,es,ek,ren,del),
+    const site=l.site&&byId(l.site), med=l.media||[], vd=vids(l), lp=loosePhotos(l), plural=many;
+    let fb=null; if(NATIVE&&!l.imp){ fb=el('button',{class:'btn sm',type:'button'},l.mscan?'Look again for photos':'Find photos and video');
+      fb.addEventListener('click',()=>{ fb.disabled=true; fb.textContent='Looking…'; scanMedia(l,true).then(m=>{ banner(m.length?'Found '+plural(m.filter(x=>x.k==='i').length,'photo')+' and '+plural(vids(l).length,'video')+' from this walk.':'No photos or videos from this walk were found on the phone.',false,6000); },
+        e=>{ banner((e&&e.message)||'The phone\'s photos could not be read.',true,10000); renderLog(); }); }); }
+    const moreOn=logMore===l.id, more=el('button',{class:'btn sm logmore'+(moreOn?' on':''),type:'button','aria-expanded':String(moreOn),onclick:()=>{ logMore=moreOn?null:l.id; renderLog(); }},'More');
+    const box=el('div',{class:'sec pad logitem','data-id':l.id},head,
+      el('div',{class:'row',style:'margin-top:8px'},map?el('button',{class:'btn sm'+(shown?' on':''),type:'button',onclick:()=>{ if(shown) hideLog(); else showLog(l,true); renderLog(); }},shown?'Hide on map':'Show on map'):null,map&&med.length?el('button',{class:'btn sm',type:'button',onclick:()=>{ goMedia(l,med.slice().sort((a,b)=>a.t-b.t)[0]); }},'Photos and videos'):null,fb&&!l.mscan?fb:null,more),
+      moreOn?el('div',{class:'row logmorerow',style:'margin-top:6px'},sw,gx,cp,es,ek,ren,fb&&l.mscan?fb:null,del):null,
       site?el('p',{style:'margin-top:6px'},el('button',{class:'btn sm',type:'button',onclick:()=>select(site,true)},'Open '+site.name)):null);
-    { const bn=l===rec?[]:beenNear(l).slice(0,6);      /* pictures taken by places on the Atlas: an offer to mark each Visited, one tap, never by itself */
-      if(bn.length) box.append(el('div',{class:'beenbox'},el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Your pictures were taken by '+(bn.length===1?'a place':'places')+' on the Atlas. Been there?'}),
+    { const bn=beenNear(l).slice(0,6);      /* pictures taken by places on the Atlas: an offer to mark each Visited, one tap, never by itself; folded away until asked for */
+      if(bn.length) box.append(el('details',{class:'beenbox'},el('summary',{text:'Been there? '+many(bn.length,'place')+' by your pictures'}),
         ...bn.map(o=>el('div',{class:'beenrow row','data-id':o.s.id},el('button',{class:'btn sm',type:'button',onclick:()=>select(o.s,true)},String(o.s.name).slice(0,34)),el('span',{class:'snote',style:'display:inline',text:o.n+' picture'+(o.n===1?'':'s')}),el('button',{class:'btn sm been-yes',type:'button',onclick:()=>{ beenYes(o.s); renderLog(); }},'Been here'))))); }
-    { const np=l===rec?0:beenPassed(l).length; if(np) box.append(el('p',{class:'snote beenpass',style:'display:block;margin-top:6px',text:'This walk passed '+np+' place'+(np===1?'':'s')+' you have not marked Visited. With the walk on the map '+(np===1?'it is':'they are')+' ringed in amber: tap one to say you were there.'})); }
+    { const np=beenPassed(l).length; if(np) box.append(el('button',{class:'beenpass',type:'button',onclick:()=>{ showLog(l,true); renderLog(); }},many(np,'place')+' passed and not marked Visited'+(shown?': ringed on the map':' \u00b7 show'))); }
     if(l.notes.length){ const ul=el('ul',{class:'lognotes'}); l.notes.forEach((n,i)=>{ const k=l.id+':'+i, li=el('li',{role:'button',tabindex:'0','data-k':k,class:(goNote.at===k?'on':'')+(n.la==null?' nopin':'')},el('span',{class:'num',text:String(i+1)}),el('span',{class:'mono',text:hms(n.t-l.t0)}),el('span',{class:'nx',text:n.x})); const cl=clipAt(l,n.t), ph=photosOf(l,n); if(cl) li.append(el('span',{class:'clip',title:'Position in video '+cl.n,text:'\u25B6'+cl.n+' '+hms(cl.at)})); if(ph.length) li.append(mediaStrip(l,ph)); const go=()=>goNote(l,n,li); li.addEventListener('click',go); li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); ul.append(li); });
       box.append(el('details',{open:shown},el('summary',{text:l.notes.length+(l.notes.length===1?' note':' notes')}),ul)); }
-    const med=l.media||[], vd=vids(l), lp=loosePhotos(l), np=med.length-vd.length, plural=(n,w)=>n+' '+w+(n===1?'':'s');
-    if((NATIVE&&!l.imp)||med.length){ const row=el('div',{class:'row',style:'margin-top:8px;align-items:center'});
-      if(NATIVE&&!l.imp){ const fb=el('button',{class:'btn sm',type:'button'},l.mscan?'Look again for photos':'Find photos and video');
-        fb.addEventListener('click',()=>{ fb.disabled=true; fb.textContent='Looking…'; scanMedia(l,true).then(m=>{ banner(m.length?'Found '+plural(m.filter(x=>x.k==='i').length,'photo')+' and '+plural(vids(l).length,'video')+' from this walk.':'No photos or videos from this walk were found on the phone.',false,6000); },
-          e=>{ banner((e&&e.message)||'The phone\'s photos could not be read.',true,10000); renderLog(); }); }); row.append(fb); }
-      row.append(el('span',{class:'snote',text:med.length?plural(np,'photo')+' · '+plural(vd.length,'video'):(l.mscan?'None found for this walk.':'')})); box.append(row);
-      if(NATIVE&&l.macc==='some') box.append(el('p',{class:'snote',style:'margin-top:6px'},'Android is only letting the Atlas see photos you picked by hand, so some may be missing. ',el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('appSettings')},'Open permissions'),' and set Photos and videos to "Allow all".')); }
+    if(NATIVE&&!l.imp&&l.mscan&&!med.length) box.append(el('p',{class:'snote',style:'margin-top:8px',text:'No photos or videos found for this walk.'}));
+    if(NATIVE&&l.macc==='some') box.append(el('p',{class:'snote',style:'margin-top:6px'},'Android is only letting the Atlas see photos you picked by hand, so some may be missing. ',el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('appSettings')},'Open permissions'),' and set Photos and videos to "Allow all".'));
     if(vd.length){ const ul=el('ul',{class:'lognotes'}); vd.forEach((m,i)=>{ const li=el('li',{role:'button',tabindex:'0'},el('span',{class:'num vn',text:'\u25B6'+(i+1)}),el('span',{class:'mono',text:hms(m.t-l.t0)}),el('span',{class:'nx',text:hms(m.d)+' long · '+m.n})); li.addEventListener('click',()=>goMedia(l,m)); ul.append(li); });
-      box.append(el('details',{open:shown},el('summary',{text:plural(vd.length,'video')+' (time shown is where each starts in the log)'}),ul)); }
+      box.append(el('details',{open:shown},el('summary',{text:plural(vd.length,'video')}),el('p',{class:'snote',style:'margin-top:4px',text:'The time is where each starts in the log.'}),ul)); }
     if(lp.length) box.append(el('details',{open:shown},el('summary',{text:plural(lp.length,'photo')+' not attached to a note'}),mediaStrip(l,lp)));
     if(kitOpen===l.id&&ek) box.append(kitPanel(l,fn));
     v.append(box); });
+  if(done.length>list.length) v.append(el('p',{class:'pad',style:'padding-block:10px'},el('button',{class:'btn sm',type:'button',onclick:()=>{ logAll=true; renderLog(); }},'Show all '+done.length+' walks')));
+  v.append(opener);
 }
 function resumeLog(){
   if(NATIVE){ AT.call('status').then(st=>{

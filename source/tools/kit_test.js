@@ -31,6 +31,7 @@ const { chromium, devices } = require('playwright'); const fs = require('fs');
   await inject(1,{logs:[made.log],set:{kitSign:'More walks: example.org/channel',kitBase:'air'}});
   await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(800);
   await p.click('#tab-log'); await p.waitForTimeout(400);
+  await p.click('#v-log .logmore'); await p.waitForTimeout(300);      // the kit sits behind the open walk's More
   await p.getByRole('button',{name:'Episode kit'}).click(); await p.waitForTimeout(500);
   const stops=await p.evaluate(()=>[...document.querySelectorAll('.kitstops li')].map(n=>n.querySelector('b').textContent+' | '+n.querySelector('small').textContent));
   ok('two stops, in the order walked, each with its clip, photo and note',stops.length===2&&stops[0].startsWith(made.A)&&stops[1].startsWith(made.B)&&stops.every(s=>/1 clip · 1 photo · 1 note/.test(s)),stops.join(' // '));
@@ -56,7 +57,7 @@ const { chromium, devices } = require('playwright'); const fs = require('fs');
   const mi=x=>+(/On foot: ([\d.]+) mi/.exec(x)||[0,0])[1]; ok('"Trim the ends" shortens the published distance',mi(kit2)<mi(kit)-0.5,mi(kit)+' -> '+mi(kit2)+' mi');
   // a walk nowhere near a place still gets a kit
   { const t0=made.log.t0, pts=[]; for(let i=0;i<200;i++) pts.push([+(44.9+i*0.00002).toFixed(6),-74.9,t0+i*2]); await inject(2,{logs:[{id:'logkit2',name:'Nowhere · Nov 16',site:null,t0:t0,t1:t0+400,pts:pts,notes:[],media:[]}],set:{trim:0}}); }
-  await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(()=>window.__atlasMap); await p.click('#tab-log'); await p.getByRole('button',{name:'Episode kit'}).click(); await p.waitForTimeout(400);
+  await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(()=>window.__atlasMap); await p.click('#tab-log'); await p.click('#v-log .logmore'); await p.getByRole('button',{name:'Episode kit'}).click(); await p.waitForTimeout(400);
   ok('a walk past no place still opens, and says so',/did not come within reach/.test(await p.innerText('.kit'))&&(await p.locator('.kitstops li').count())===0);
   ok('no script errors',errs.length===0,errs.join(' | ').slice(0,300));
   await b.close(); console.log(fails.length?fails.length+' FAILED':'kit test passed'); process.exit(fails.length?1:0);
