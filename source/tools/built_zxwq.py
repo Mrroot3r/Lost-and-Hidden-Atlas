@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ '759-madison-avenue-albany':('', '', '', '', 'Looked: Read Historic Albany Places in Peril: no construction dates for this house.', ''),
+ 'ashland-railroad-station':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone/construction dates matched.', ''),
+ 'belleville-public-library-carnegie':('', '', '', '', "Looked: Read Wikipedia: opened 1911, Carnegie grant April 28, 1909; no construction start date; the township's 1910 not confirmed here.", ''),
+ 'blaine-county-courthouse-hailey':('', '', '', '', 'Looked: Read Wikipedia and NRHP nomination: only 1883 category, no start/finish dates.', ''),
+ 'boston-building-denver':('', '', '', '', "NRHP nomination form (1978), Boston Building: 'Construction began in 1890'; the form gives no finish date in the text read.", '', '1890'),
+ 'bowersock-dam-lawrence':('', '', '1874-07', 'completed', "Bowersock Mills and Power history page: the dam was completed in July 1874 (built by Orlando Darling's company).", 'Wikipedia: Darling resigned before the dam was completed; the company finished it without him.'),
+ 'colora-meetinghouse':('', '', '', '', 'Looked: Read Wikipedia: built in 1841, no start or finish dates.', ''),
+ 'enosburg-opera-house':('', '', '', '', "Looked: Read Wikipedia: only 'completed in 1892' category, no day or start.", ''),
+ 'gardiner-church-battleford':('', '', '', '', 'Looked: Read Canadian Register page: no start or finish dates matched.', ''),
+ 'hutchinson-carnegie-library-mn':('', '', '1904-06', 'dedicated', 'Placeography, Hutchinson Free Public Library: formally dedicated and opened in June 1904.', ''),
+ 'lafayette-hotel-lexington':('', '', '', '', 'Looked: Read Kentucky Photo Archive page: no opening date beyond hotel closing 1963; no start/finish.', ''),
+ 'lakewood-cemetery-memorial-chapel':('', '', '1910', 'completed', "Lakewood Cemetery's own Memorial Chapel page: 'When it was completed in 1910'.", ''),
+ 'mills-house-springer-nm':('', '', '', '', "Looked: Read Wikipedia and the NPS record page: no cornerstone, groundbreaking or finish date, only 'built 1877'.", ''),
+ 'montgomery-worsted-mills':('', '', '', '', 'Looked: Read Wikipedia: completed 1892 category only, no start or finish dates.', ''),
+ 'norris-geyser-basin-museum':('', '', '', '', 'Looked: Read Wikipedia: no start/finish dates matched.', ''),
+ 'orient-point-light':('', '', '1899-11-10', 'opened', 'Wikipedia, Orient Point Light: construction of the cast-iron caisson tower on the reef began in October 1898, was halted a year by stormy weather, resumed in spring; the lamp was lit November 10, 1899.', '', '1898-10'),
+ 'point-of-rocks-stage-station':('', '', '', '', 'Looked: Read Wikipedia and WyoHistory: built 1862 (category only), no start or finish dates.', ''),
+ 'roy-williamson-house-edwardsville-ks':('', '', '', '', 'Looked: Read Kansas Historical Society summary: c. 1909 only.', ''),
+ 'st-annes-church-lennox-island':('', '', '', '', 'Looked: Read Canadian Register: the 1838-1842 dates belong to an earlier wooden church; none for the 1895 building.', ''),
+ 'tacoma-armory':('', '', '1908', 'completed', 'HistoryLink, National Guard armories in Washington: the Tacoma Armory at 715 S 11th Street was completed in 1908 (the first armories were completed in Spokane 1908, Tacoma 1908, Seattle 1909).', 'The City of Tacoma register gives 1909 (per the Atlas write-up; not re-read here).'),
+ 'trinity-church-holderness':('', '', '', '', 'Looked: Read Wikipedia: built 1797, no start/finish dates.', ''),
+ 'uchee-methodist-church':('', '', '', '', 'Looked: Read Wikipedia: completed 1859 category only.', ''),
+ 'wiedenmann-strang-line-waiting-station-lenexa-ks':('', '', '', '', 'Looked: Read Lenexa Historical Society wait-station page: no start or finish dates.', ''),
+}
