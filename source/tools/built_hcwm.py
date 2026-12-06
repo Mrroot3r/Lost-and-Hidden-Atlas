@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'beehive-house-slc':('', '', '', '', "Looked: Read Wikipedia's Beehive House article: gives only 1854 as the year, no start or finish date.", ''),
+ 'buffalo-township-library-polo':('', '', '', '', "Looked: Read Wikipedia's article: gives only 1904, no start date or day.", ''),
+ 'castle-on-19th-street':('', '', '', '', "Looked: Read Wikipedia's article: gives only 1914.", ''),
+ 'esquimalt-nanaimo-roundhouse':('', '', '', '', "Looked: Read Wikipedia's article: says only completed in 1913, no start date or day.", ''),
+ 'first-congregational-church-sioux-falls':('', '', '', '', 'Looked: Read Wikipedia and the National Register nomination: no cornerstone, start or dedication date found.', ''),
+ 'hamilton-county-courthouse-lake-pleasant':('', '', '', '', "Looked: Read Wikipedia's Hamilton County Courthouse Complex article: no jail start or finish date.", ''),
+ 'hotel-californian-fresno':('', '', '', '', "Looked: Read Historic Fresno's page: no start or finish date found by the filter.", ''),
+ 'hotel-metropole-cincinnati':('', '', '1913-04-01', 'opened', 'Wikipedia, Hotel Metropole (Cincinnati): the hotel targeted a September 1912 opening but was unable to open until April 1 of the following year because of labor disputes.', ''),
+ 'hotel-rietmann-troy-id':('', '', '', '', 'Looked: Read Wikipedia and the National Register nomination: give 1898 only, no start or finish date.', ''),
+ 'hyden-house-alcester':('', '', '1910-04-10', 'occupied', 'National Register nomination (96000742): the house was constructed in 1909 and the Hydens moved in on April 10, 1910.', ''),
+ 'ken-lockwood-gorge-bridge':('', '', '', '', 'Looked: Read HMdb marker The Gorge Bridge Train Wreck: about the 1885 wreck, no construction dates.', ''),
+ 'manchester-carnegie-library-ia':('', '', '', '', 'Looked: Read the Carnegie Libraries in Iowa page: grant April 11, 1902; cornerstone date field is empty; no opening date in the text read.', ''),
+ 'masonic-temple-providence':('', '', '', '', 'Wikipedia, Renaissance Providence Hotel: construction work began in 1927 and was halted in 1929 by the financial crisis; the building stayed unfinished until its conversion to a hotel, opened June 2007.', '', '1927'),
+ 'nypl-stapleton-library':('', '', '', '', 'Looked: Read the Historic Districts Council page: says only that it opened in 1907, no day or month.', ''),
+ 'old-stone-blacksmith-shop-cornwall':('', '', '', '', "Looked: Read Wikipedia's article: gives only a year (1791), no start or finish date.", ''),
+ 'pilgrim-lutheran-church-deaf-kansas-city-mo':('', '', '', '', "Looked: Read Wikipedia's article: gives only 1941, no cornerstone, start or dedication date.", ''),
+ 'pocahontas-exhibition-mine':('', '', '', '', "Looked: Read Wikipedia's article: no day-level date for opening or start found.", ''),
+ 'ricks-memorial-library-yazoo-city':('', '', '1902-01-01', 'dedicated', 'Wikipedia, Ricks Memorial Library: it opened in 1901 and had its formal dedication on January 1, 1902.', 'The same Wikipedia article says the library opened in 1901 (no day given).'),
+ 'rodgers-tavern-perryville':('', '', '', '', "Looked: Read Wikipedia's Rodgers Tavern article: built in stages from about 1750, no start or finish date.", ''),
+ 'st-andrews-rectory':('', '', '', '', 'Looked: Read the Manitoba Historical Society page: no start or finish date found.', ''),
+ 'trinity-episcopal-toledo':('', '', '', '', "Looked: Read Wikipedia's article: gives only 1863, no cornerstone or consecration date.", ''),
+}
