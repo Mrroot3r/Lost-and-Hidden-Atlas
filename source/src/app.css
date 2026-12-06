@@ -514,6 +514,13 @@ details>.phs{margin:8px 0 0}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.vid::after{content:'\25B6';position:absolute;right:4px;bottom:3px;color:#fff;font-size:12px;text-shadow:0 0 3px #000}
 .ph.gone{display:none}
+/* things to try, in Settings */
+.tryrow{padding:9px 0;border-top:1px solid var(--line)}
+.tryrow .tryhow{margin:3px 0 7px;font-size:13px;line-height:1.4}
+.tryrow .trysince{color:var(--mute);font-size:11.5px}
+.trymark{font-weight:600;font-size:13px;align-self:center}
+.trymark.bad{color:#b91c1c}
+.tryrow .try-note{margin-top:6px;width:100%}
 /* the photo picker in the sheet: four across on a phone */
 .pickp{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--mute)}
 .phs.pickgrid{margin:0;gap:6px}
