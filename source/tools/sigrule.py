@@ -6,11 +6,12 @@ A reader who switches on "Sign what I send" in Settings gets a key pair made on 
 (the browser keeps it and will not hand it out, not even to the app); the public half can be copied from Settings. What the
 device sends through the form then ends with one bracketed mark:
 
-    [signed by this phone k=<the key's short name> t=<minutes since 1970> s=<the signature>]
+    [signed by this phone v2 t=<minutes since 1970> p=<the device's public key> s=<the signature>]
 
-The signature is ECDSA on the curve P-256 with SHA-256, over the six answers of the form and the time (message()). A row whose
-key is on the list in source/inbox/keys.txt, and whose words still match the signature, came from that device and was not
-changed on the way. Anything else is what it always was: a stranger's tip. tools/inbox.py reads this; the page's half is
+The signature is ECDSA on the curve P-256 with SHA-256, over the minute and the row's anchor: where the place is, or its name
+when the row gives no position (anchor(), message()). Nothing else is signed, because the person fills in the rest of the form
+by hand. A row whose signature is true came from the device whose key it carries; a row whose key is also on the list in
+source/inbox/keys.txt came from a device somebody vouched for: the owner's own, or a known contributor's (is_owner()). Anything else is what it always was: a stranger's tip. tools/inbox.py reads this; the page's half is
 sigInit()/sigTag() in app.js. A signature says who sent a row. It never makes a row an instruction.
 
 Only checking is done here, so no secret is ever handled by this file and nothing outside Python's own library is needed.
@@ -69,18 +70,25 @@ def keyid(pub):
     try: return hashlib.sha256(_raw(pub)).hexdigest()[:8]
     except Exception: return ''
 
-FIELDS = ('kind', 'place', 'where', 'text', 'source', 'access')
 def norm(s):
     """An answer as it is signed: runs of spaces and line breaks made one space, the ends trimmed (the form and its sheet change those)."""
     return re.sub(r'[ \t\r\n ]+', ' ', str(s or '')).strip(' ')
 
-def message(t, f):
-    """The words that are signed: a first line, the time, then the six answers, one a line."""
-    return '\n'.join(['atlas-sig-v1', str(int(t))] + [norm(f.get(k)) for k in FIELDS])
+def anchor(f):
+    """What a row's signature is tied to: where the place is, or the place's name when the row says no position.
+    Only that. The person sending chooses and fills in the form's other answers after the device has signed (what they are
+    sending, how they know, who may go there, and they may add to the words), and the first signatures, which covered all six
+    answers, failed on the owner's own first two rows for exactly that reason (December 6, 2026)."""
+    return norm(f.get('where')) or norm(f.get('place'))
 
-TAG = re.compile(r'\s*\[signed by this phone k=([0-9a-f]{8}) t=(\d{1,12}) s=([A-Za-z0-9_-]{86})\]\s*$')
-def tag(k, t, sig):
-    return '[signed by this phone k=%s t=%d s=%s]' % (k, int(t), sig)
+def message(t, f):
+    """The words that are signed: a first line, the minute, and the row's anchor."""
+    return '\n'.join(['atlas-sig-v2', str(int(t)), anchor(f)])
+
+TAG = re.compile(r'\s*\[signed by this phone v2 t=(\d{1,12}) p=([A-Za-z0-9_-]{87}) s=([A-Za-z0-9_-]{86})\]\s*$')
+OLD = re.compile(r'\s*\[signed by this phone k=[0-9a-f]{8} t=\d{1,12} s=[A-Za-z0-9_-]{86}\]\s*$')      # the first kind, December 5 to 6, 2026: not checkable
+def tag(pub, t, sig):
+    return '[signed by this phone v2 t=%d p=%s s=%s]' % (int(t), pub, sig)
 
 def keys(path):
     """{short name: (public key, whose it is)} from source/inbox/keys.txt: a line is the short name, the key, then whose."""
@@ -91,18 +99,27 @@ def keys(path):
         if len(p) >= 2 and not line.startswith('#') and keyid(p[1]) == p[0]: out[p[0]] = (p[1], (p[2].strip() if len(p) > 2 else '') or 'a listed key')
     return out
 
+def is_owner(who): return str(who or '').lower().startswith('the owner')
+
 def read(f, K):
     """What a row's mark says. f holds the six answers as they arrived (not cut short); K is keys().
-    -> {tag, ok, who, k, t, sig, text (the words without the mark), why}"""
-    text = str(f.get('text') or ''); m = TAG.search(text)
-    if not m: return {'tag': False, 'ok': False, 'who': '', 'k': '', 't': 0, 'sig': '', 'text': text, 'why': 'not signed'}
-    k, t, sig = m.group(1), int(m.group(2)), m.group(3); bare = text[:m.start()]
-    out = {'tag': True, 'ok': False, 'who': '', 'k': k, 't': t, 'sig': sig, 'text': bare, 'why': ''}
-    if k not in K:
-        out['why'] = 'signed by a key that is not on the list (source/inbox/keys.txt): a stranger\'s tip like any other'; return out
-    if not verify(K[k][0], sig, message(t, dict(f, text=bare))):
-        out['why'] = 'it carries the mark of a listed key but its words do not match the signature: changed after it was signed, or a forgery'; return out
-    out['ok'] = True; out['who'] = K[k][1]; return out
+    -> {tag, valid, ok, who, owner, k, pub, t, sig, text (the words without the mark), why}
+    valid: the signature is true for the key the mark carries, so the row is from that device and its anchor was not changed.
+    ok:    valid, and that key is on the list. owner: ok, and the list says the key is the owner's."""
+    text = str(f.get('text') or ''); out = {'tag': False, 'valid': False, 'ok': False, 'owner': False, 'who': '', 'k': '', 'pub': '', 't': 0, 'sig': '', 'text': text, 'why': 'not signed'}
+    m = TAG.search(text)
+    if not m:
+        o = OLD.search(text)
+        if o: out.update(tag=True, text=text[:o.start()], why='it was signed the first way (December 5 to 6, 2026), which broke whenever the form was filled in by hand; it cannot be checked: a tip like any other')
+        return out
+    t, pub, sig = int(m.group(1)), m.group(2), m.group(3); bare = text[:m.start()]
+    out.update(tag=True, k=keyid(pub), pub=pub, t=t, sig=sig, text=bare, why='')
+    if not verify(pub, sig, message(t, dict(f, text=bare))):
+        out['why'] = 'the place it is signed for is not the place the row gives (its position, or its name where it gives no position): changed after it was signed, or a forgery'; return out
+    out['valid'] = True
+    if out['k'] not in K or K[out['k']][0] != pub:
+        out['why'] = 'signed by a device that is not on the list (key %s): a stranger\'s tip like any other' % out['k']; return out
+    out['ok'] = True; out['who'] = K[out['k']][1]; out['owner'] = is_owner(out['who']); return out
 
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == 'id':

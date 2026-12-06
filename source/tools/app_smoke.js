@@ -43,8 +43,9 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
       else if (m === 'recent') res({ access: 'all', items: [   // the phone's newest photos, newest first: one with a place in it, one without, and a screenshot that must be left out
         { kind: 'image', id: 9002, name: 'IMG_NOPLACE.jpg', taken: 1796400200000, modified: 1796400200, bucket: 'Camera' },
         { kind: 'image', id: 9003, name: 'Screenshot_20261204-150000.png', taken: 1796400100000, modified: 1796400100, bucket: 'Screenshots' },
-        { kind: 'image', id: 9001, name: 'IMG_PLACE.jpg', taken: 1796400000000, modified: 1796400000, bucket: 'Camera' }] })
-      else if (m === 'photoPlace') res(o.id === 9001 ? { la: 42.853300, lo: -73.894600 } : { none: true })   // where a photo says it was taken
+        { kind: 'image', id: 9001, name: 'IMG_PLACE.jpg', taken: 1796400000000, modified: 1796400000, bucket: 'Camera' },
+        { kind: 'image', id: 9005, name: 'IMG_ATPLACE.jpg', taken: 1796399000000, modified: 1796399000, bucket: 'Camera' }] })
+      else if (m === 'photoPlace') res(o.id === 9001 ? { la: 42.853300, lo: -73.894600 } : o.id === 9005 && window.__atPlace ? window.__atPlace : { none: true })   // where a photo says it was taken
       else if (m === 'thumb') res({ data: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' })
       else res({});
       put(s); }) };
@@ -129,7 +130,7 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     ok('Map options has "Make a place from a photo"', await page.locator('#photo-place').count() === 1);
     await page.click('#photo-place'); await page.waitForTimeout(600);
     const pick = await page.evaluate(() => [...document.querySelectorAll('#sheet-b .pickph')].map(b => b.getAttribute('aria-label')));
-    ok('it shows the phone\'s newest photos, newest first, and leaves the screenshot out', pick.length === 2 && /IMG_NOPLACE/.test(pick[0]) && /IMG_PLACE/.test(pick[1]), pick.join(' | '));
+    ok('it shows the phone\'s newest photos, newest first, and leaves the screenshot out', pick.length === 3 && /IMG_NOPLACE/.test(pick[0]) && /IMG_PLACE/.test(pick[1]) && /IMG_ATPLACE/.test(pick[2]), pick.join(' | '));
     await page.click('#sheet-b .pickph[data-id="9001"]'); await page.waitForTimeout(900);
     let M = await mine(); const made = M[M.length - 1];
     ok('picking a photo that says where it was taken makes a pin there', M.length === n0 + 1 && !!made && far([made.lat, made.lon], [42.8533, -73.8946]) < 2 && /^Photo spot/.test(made.name), JSON.stringify(made));
@@ -150,6 +151,17 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     // deleting such a pin takes its photo with it: there is no walk left to show the photo on
     const left = await page.evaluate(id => { window.__atlasTrack.unpin(id); const l = window.__atlasTrack.log('loose'); return { pins: window.__atlasNM.sites().filter(x => x.mine).length, media: l ? l.media.map(m => m.n) : null }; }, made.id);
     ok('deleting the pin takes its photo out of the app too', left.pins === n0 + 1 && !!left.media && !left.media.includes('IMG_PLACE.jpg') && left.media.includes('IMG_NOPLACE.jpg'), JSON.stringify(left)); }
+    // a photo taken at a place the Atlas already has, one sent in by a reader (the owner, December 6, 2026: his photo of the tiles in the park
+    // "did nothing", three times: each pick made a pin that stepped aside for the public place, so nothing opened and nothing could be found)
+    const tip = await page.evaluate(() => { const b = window.__atlasNM.sites().find(x => x.tip && !x.mine); window.__atPlace = { la: b.lat + 0.00018, lo: b.lon }; return { id: b.id, name: b.name }; });
+    await page.waitForTimeout(600);      // what is kept on the device is written a moment after a change
+    const nBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length);
+    for (let k = 0; k < 2; k++) { await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#photo-place'); await page.waitForTimeout(500); await page.click('#sheet-b .pickph[data-id="9005"]'); await page.waitForTimeout(900); }
+    await page.waitForTimeout(600);
+    const twin = await page.evaluate(() => ({ hash: location.hash, shown: !document.querySelector('#v-detail').hidden, banner: document.querySelector('#banner').textContent, kept: JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length, sheet: !document.querySelector('#sheet').hidden }));
+    ok('a photo taken at a place the Atlas already has opens that place, and says why no pin was made', twin.hash === '#' + tip.id && twin.shown && !twin.sheet && /already has/i.test(twin.banner), JSON.stringify(twin));
+    ok('and leaves no hidden pin behind, however often it is picked', twin.kept === nBefore, twin.kept + ' vs ' + nBefore);
+    ok('the diary says which place it was', await page.evaluate(id => window.__atlasDbg.log().some(x => x[1] === 'photo' && /IMG_ATPLACE/.test(x[2]) && x[2].indexOf(id) >= 0), tip.id));
   // "Things to try" in Settings: in the app the list holds what only the app can do
   await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
   await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#sheet-set'); await page.waitForTimeout(400);

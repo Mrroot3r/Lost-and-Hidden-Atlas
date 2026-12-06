@@ -70,7 +70,11 @@ const log={id:'logA',name:'Made-up walk',site:null,t0:T0,t1:at(300),pts:pts,note
   // deleting a walk takes its untouched photo pins with it; one the reader moved or named stays (his third pin, December 5, came from a walk he had deleted)
   { const G=await p.evaluate(()=>{ const before=window.__atlasNM.sites().filter(x=>x.mine).map(x=>x.id), n=window.__atlasTrack.drop('logA'); return {n:n,before:before,after:window.__atlasNM.sites().filter(x=>x.mine).map(x=>x.id),log:!!window.__atlasTrack.log('logA')}; }); d=await D();
     ok('deleting a walk takes the photo pin nobody touched, and keeps the one that was moved',G.n===1&&G.before.length===2&&G.after.length===1&&G.after[0]===mv.id&&!G.log,JSON.stringify(G));
-    ok('and the diary says so',d.some(x=>/^log deleted/.test(x)&&/Made-up walk/.test(x)&&/1 untouched/.test(x)&&/1 .*stay/.test(x)),d.filter(x=>/^log /.test(x)).join(' | ')); }
+    ok('and the diary says so',d.some(x=>/^log deleted/.test(x)&&/Made-up walk/.test(x)&&/1 untouched/.test(x)&&/1 .*stay/.test(x)),d.filter(x=>/^log /.test(x)).join(' | '));
+    // the pin that stays keeps its pictures (the owner, December 6, 2026: he deleted a walk and the church pin he had kept and sent lost its photo)
+    const K=await p.evaluate(id=>{ const pin=window.__atlasNM.sites().find(x=>x.id===id), h=window.__atlasTrack.log('loose'); return {from:pin&&pin.from, held:h?h.media.filter(m=>m.pp===id).map(m=>m.n||m.id):null, listed:[...document.querySelectorAll('#v-log .logrow,#v-log .logitem')].length}; },mv.id);
+    ok('the pin that stays keeps its pictures: they move to the holder for photos without a walk',!!K.held&&K.held.length>=1&&K.from&&K.from.log==='loose'&&K.from.ph===1,JSON.stringify(K));
+    ok('and the diary counts them',d.some(x=>/^log deleted/.test(x)&&/picture/.test(x)&&/kept/.test(x)),d.filter(x=>/^log /.test(x)).join(' | ')); }
   // an older walk comes with the report when it is the one shown on the map (the owner's Troy walk, December 5, 2026: by the time the report could
   // say where he had moved its pins, three newer walks had pushed it out)
   { const W=await p.evaluate(async()=>{ window.__atlasTrack.show('logO4'); const a=JSON.parse(await window.__atlasDbg.report()).walks.map(w=>w.id); window.__atlasTrack.hide(); const b=JSON.parse(await window.__atlasDbg.report()).walks.map(w=>w.id); return [a,b]; });
