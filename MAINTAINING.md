@@ -39,6 +39,7 @@ These were the ends of items that stay in `CLAUDE.md`, where the rule for sessio
 - **Plain words (`tools/plainwords.py`).** After changing `tools/plainwords.py` run `tools/plainwords_test.py`.
 - **Where the map opens, and drive times.** A reader with no start place is shown no drive time from anywhere and a card that asks for one; code that shows a time or distance from the start place asks `fromOK()` first (GUIDE.md section 8, "Where the map opens"). Drive times are not in the hosted page: they come one start city at a time from `data/dt/` (`dtLoad`, `dt()`, the `dtx` part of `make.py`; GUIDE.md section 8, "Drive times"); after changing that run `tools/places_test.js` and `tools/app_smoke.js`.
 - **Notes and the tidy job.** After changing `tidy.py`, the note template or how `start.py` reads a note, run `tools/tidy_test.py`.
+- **The Log tab** (`renderLog0()`: one line a walk, the open walk's card, More). After changing it run `tools/logtab_test.js`, and `pins_test.js`, `kit_test.js`, `track_test.js` and `app_smoke.js`, which press its buttons. Keep it short: a new button for a walk goes behind More unless it is used on most walks.
 - **The leads queue.** After changing `tools/leadrule.py` or `leadq.py` run `tools/leadq_test.py`.
 - **The inbox job's go-or-stop line.** After changing `tools/inboxrule.py` or `inbox.py --check` run `tools/inboxrule_test.py`, and try `python3 source/tools/inbox.py --check` from the clone: it must find `source/inbox/done.txt` there.
 - **Leads from videos.** After changing `videos.py` run `tools/videos_test.py`.
