@@ -76,7 +76,9 @@ if os.path.exists('build/sites.json'):
     c, o = run('python3 tools/hours.py'); m = re.search(r'^\s*all\s+\d+\s+(\d+)\s+\|\s+\d+\s+(\d+)', o, re.M)
     check('hours: the count the hours tool prints', bool(m) and n.get('hours') == int(m.group(1)) + int(m.group(2)), (n.get('hours'), o[-120:]))
     import photo_find as P
-    check('pictures: the places the picture finder would hand out', n.get('pictures') == len(P._waiting(json.load(open('build/sites.json', encoding='utf-8')))), n.get('pictures'))
+    import loc_find as LF; _S = json.load(open('build/sites.json', encoding='utf-8')); _have, _pics = LF._state(_S)
+    _q = json.load(open('tools/loc_queue.json')).get('q') if os.path.exists('tools/loc_queue.json') else {}
+    check('pictures: the places the picture finder would hand out, and the ones the Library of Congress has candidates for', n.get('pictures') == len(P._waiting(_S)) + LF.waiting(_S, _have, _pics, _q), (n.get('pictures'), len(P._waiting(_S)), LF.waiting(_S, _have, _pics, _q)))
     c, o = run('python3 tools/leadq.py'); m = re.match(r'(\d+) lead', o)
     check('leads: the count the leads queue prints', (n.get('leads') is None and not os.path.exists('.repo')) or (bool(m) and n.get('leads') == int(m.group(1))), (n.get('leads'), o[:80]))
     check('videos: counted when the clone is known, a whole number', (n.get('videos') is None) or (isinstance(n['videos'], int) and n['videos'] >= 0), n.get('videos'))

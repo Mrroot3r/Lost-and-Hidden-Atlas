@@ -56,6 +56,8 @@ jobs:
       - name: The fonts the page tests were measured with
         # The app asks for IBM Plex and falls back to the system's own font. The tests' sizes (rows of buttons, heights of bars) were
         # measured where that font is Inter; GitHub's machine has a wider one, and five layout checks failed on it (December 6, 2026).
+        # The probe (tools/fonts_probe.js) then showed the headings' list drawn with Liberation Sans where the tests were written and with
+        # a narrow face here, because an alias sent "Arial Narrow" to it: no such alias now. Compare the probe's lines before changing this.
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-dejavu-core fonts-texgyre fonts-liberation > /dev/null
           mkdir -p ~/.config/fontconfig
@@ -63,7 +65,6 @@ jobs:
             '<alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>' \
             '<alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias>' \
             '<alias binding="strong"><family>monospace</family><prefer><family>DejaVu Sans Mono</family></prefer></alias>' \
-            '<alias binding="strong"><family>Arial Narrow</family><prefer><family>TeX Gyre Heros Cn</family></prefer></alias>' \
             '</fontconfig>' > ~/.config/fontconfig/fonts.conf
           fc-cache -f > /dev/null; fc-match system-ui; fc-match sans-serif; fc-match "Arial Narrow"
       - name: A browser for the page tests
