@@ -173,6 +173,36 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     await pick9005();
     ok('and picking that photo again opens that pin, with no second one and no question', await page.evaluate(o => location.hash === '#' + o.id && !document.querySelector('#sheet-b #twin-make') && JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).custom.length === o.n, own));
     ok('the diary says which place it was, and what was chosen', await page.evaluate(id => { const L = window.__atlasDbg.log().filter(x => x[1] === 'photo' && /IMG_ATPLACE/.test(x[2])); return L.some(x => x[2].indexOf(id) >= 0) && L.some(x => /anyway/.test(x[2])); }, tip.id));
+  // A photo for a pin that is already there (the owner, December 6, 2026: the church pin he had made lost its photo with its walk, and there
+  // was no way to put one on it again). It is in the pin's own menu, so the page gains nothing until a photo is on it.
+  { await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
+    await page.evaluate(() => { const c = window.__atlasMap.getCenter(); window.__atlasNM.addMine({ id: 'my-church', mine: true, name: 'Church on the avenue', name2: '', town: '', years: '', reg: '', cat: 'worship', st: 'standing', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: c.lat + 0.0131, lon: c.lng + 0.0177, tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); location.hash = '#my-church'; });
+    await page.waitForTimeout(900);
+    const menuAdd = async () => { await page.click('#d-more'); await page.waitForTimeout(200); await page.locator('#d-menu [role=menuitem]', { hasText: 'Add a photo' }).click(); await page.waitForTimeout(700); };
+    const st = () => page.evaluate(() => { const u = JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')), l = (u.logs || []).find(x => x.loose);
+      return { hash: location.hash, on: ((l && l.media) || []).filter(m => m.pp === 'my-church').map(m => m.id), shown: document.querySelectorAll('#v-detail #phadd .phs .ph').length, says: (document.querySelector('#v-detail #phadd') || {}).textContent || '', sheet: !document.querySelector('#sheet').hidden }; });
+    ok('a pin of my own has "Add a photo" in its menu', await page.evaluate(() => location.hash === '#my-church' && !document.querySelector('#v-detail').hidden) && await page.locator('#d-menu [role=menuitem]', { hasText: 'Add a photo' }).count() === 1);
+    await menuAdd();
+    const pk = await page.evaluate(() => ({ t: document.querySelector('#sheet-t').textContent, n: document.querySelectorAll('#sheet-b .pickph').length, says: document.querySelector('#sheet-b .pickp').textContent, sheet: !document.querySelector('#sheet').hidden }));
+    ok('it opens the phone\'s photos, saying which pin they are for', pk.sheet && pk.t === 'Add a photo' && pk.n === 3 && /Church on the avenue/.test(pk.says), JSON.stringify(pk));
+    await page.click('#sheet-b .pickph[data-id="9002"]'); await page.waitForTimeout(900);
+    const a1 = await st();
+    ok('a tap puts the photo on the pin: the page shows it, no new pin is made', a1.hash === '#my-church' && a1.on.join() === '9002' && a1.shown === 1 && /Added from the phone/.test(a1.says) && !a1.sheet, JSON.stringify(a1));
+    await menuAdd(); await page.click('#sheet-b .pickph[data-id="9001"]'); await page.waitForTimeout(900);
+    const a2 = await st();
+    ok('a second photo joins the first', a2.on.sort().join() === '9001,9002' && a2.shown === 2, JSON.stringify(a2));
+    await menuAdd();
+    const used = await page.evaluate(() => [...document.querySelectorAll('#sheet-b .pickph.used')].map(b => b.dataset.id).sort().join());
+    await page.click('#sheet-b .pickph[data-id="9002"]'); await page.waitForTimeout(900);
+    const a3 = await st();
+    ok('the picker marks the photos already on the pin, and a tap on one takes it off again', used === '9001,9002' && a3.on.join() === '9001' && a3.shown === 1, JSON.stringify([used, a3]));
+    ok('the diary says what was added and taken off', await page.evaluate(() => { const L = window.__atlasDbg.log().filter(x => x[1] === 'photo' && /my-church/.test(x[2])); return L.some(x => /added/.test(x[2])) && L.some(x => /taken off/.test(x[2])); }));
+    await page.evaluate(() => window.__atlasTrack.unpin('my-church')); await page.waitForTimeout(700);
+    ok('deleting the pin takes its added photos out with it', await page.evaluate(() => { const u = JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')), l = (u.logs || []).find(x => x.loose); return !u.custom.some(x => x.id === 'my-church') && !((l && l.media) || []).some(m => m.pp === 'my-church'); }));
+    const pub = await page.evaluate(() => { const b = window.__atlasNM.sites().find(x => !x.mine); location.hash = '#' + b.id; return b.id; }); await page.waitForTimeout(900);
+    await page.click('#d-more'); await page.waitForTimeout(200);
+    ok('a place of the Atlas\'s own has no such item', await page.evaluate(id => location.hash === '#' + id, pub) && await page.locator('#d-menu [role=menuitem]', { hasText: 'Add a photo' }).count() === 0);
+    await page.keyboard.press('Escape'); await page.evaluate(() => { location.hash = ''; }); await page.waitForTimeout(300); }
   // "Things to try" in Settings: in the app the list holds what only the app can do
   await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
   await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#sheet-set'); await page.waitForTimeout(400);
