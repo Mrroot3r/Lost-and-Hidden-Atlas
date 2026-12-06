@@ -1,0 +1,14 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L1e5c607ee8':('nosource', '', 'Family Theater', 'Davenport, Iowa', 'Searches of Cinema Treasures and the web found no Family Theater in Davenport; the Family Theater that turns up is in Dubuque (Encyclopedia Dubuque); cannot tell which building is meant'),
+ 'L28039ef865':('nosource', '', 'Elks Building, 139 East South Temple', 'Salt Lake City, Utah', "Only Jacob Barlow's blog (built 1923 by Scott and Welch for Elks Lodge 85, six storeys, sold mid-1970s, now LDS Church offices) and photograph captions; no register record or other source found to carry an entry"),
+ 'L468295d796':('added', 'henry-ford-hospital-detroit', 'Henry Ford Hospital, original building', '2799 West Grand Boulevard, Detroit, MI (42.36703, -83.08431)', ''),
+ 'L5771060e07':('nosource', '', 'Park Cities Baptist Church', 'Dallas, Texas', 'Waymarking page only: the church was chartered October 26, 1939 and now has a sanctuary, two educational buildings and more; no source read dates or describes the sanctuary or says its style'),
+ 'L7119021fb3':('added', 'willowbrook-park-stone-chimney', 'Historic stone chimney, New Springville', 'Staten Island, NY (40.59683, -74.15429)', ''),
+ 'Laeb1b6e48a':('gone', '', 'Church of the Open Door', 'Los Angeles, California', 'Lost 1988 demolished. Wikipedia, Church of the Open Door: the original downtown Los Angeles church building was demolished in 1988; one of its two Jesus Saves signs now stands atop the Ace Hotel'),
+ 'Ld0604aef7a':('added', 'wyandotte-building-columbus', 'Wyandotte Building', '21 W Broad St, Columbus, OH (39.9619, -83.00134)', ''),
+ 'Le0acae0986':('gone', '', 'Old stone church (1800), Shenango Road', 'North of Beaver Falls, PA', 'HMdb, Chippewa United Methodist Church marker at Darlington Road and Shenango Road (PA 251): old stone church built 1800 north of here on Shenango Road; after a fire in 1848 and growth a red brick church was built in 1857 on the Old Sandusky Trail. Nothing read says the stone church stands; the Old Stone Methodist Cemetery is listed by the SAR'),
+ 'Lea0e37779d':('nosource', '', 'Scottish Rite building, Pueblo', 'Pueblo, Colorado', 'Searches found no Scottish Rite building in Pueblo; the only Masonic building found is the Mechanics (Masonic) Building of 1891, bought by a lodge in 1910, already on the map as mechanics-building-pueblo; cannot tell which building the video meant'),
+ 'Lf261cca0fc':('gone', '', 'Peter Smith School', 'Fort Worth, Texas', "Fort Worth's historic schools survey (City of Fort Worth) and Historic Fort Worth's history of the city's schools name only one school of the name, John Peter Smith, opened September 1910, and both mark it demolished"),
+}
