@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'dickman-house-ruskin':('', '', '', '', 'Looked: NRHP form and Wikipedia for the A. P. Dickman House give only the year 1911; no start or finish dates.', ''),
+ 'ebenezer-hills-farmhouse-colonie':('', '', '', '', 'Looked: Wikipedia gives only about 1785 as the year; no start or finish dates.', ''),
+ 'fernand-strong-house-lawrence-ks':('', '', '', '', 'Later: Kansas Historical Society county listing page opened but is only an index with no history of the house; no source with its history was read.', ''),
+ 'first-baptist-church-muncie':('', '', '', '', 'Looked: Wikipedia and the NRHP form for First Baptist Church Muncie give only 1929; no cornerstone or dedication dates found.', ''),
+ 'first-church-farmington':('', '', '', '', 'Looked: National Park Service page says designed by Judah Woodruff in 1771, Wikipedia gives no dated start or finish; no cornerstone or dedication date.', ''),
+ 'great-southern-hotel-theatre-columbus':('', '', '1896-09-21', 'opened', "Wikipedia, Great Southern Hotel & Theatre: 'Construction began in 1894' and it 'opened on September 21, 1896' (year only for the start).", '', '1894'),
+ 'haus-treuburg-port-hood':('', '', '', '', 'Looked: Canadian Register entry for Haus Treuburg gives no start or finish dates.', ''),
+ 'hunter-dawson-house':('', '', '', '', "Looked: Wikipedia on Hunter-Dawson State Historic Site (construction started after Hunter's death from yellow fever, completed by his wife; houses completed in 1860) and the Missouri State Parks page give no start or finish dates beyond the years.", ''),
+ 'leeshore-nativity-church-ab':('', '', '', '', 'Looked: Canadian Register of Historic Places entry says constructed in 1918 only; no start or finish dates.', ''),
+ 'maison-johan-beetz':('', '', '', '', 'Looked: Canadian Register of Historic Places entry says built in 1899 only; no start or finish dates.', ''),
+ 'merom-carnegie-library':('', '', '', '', "Looked: Indiana Landmarks article, Sullivan County library page and Wikipedia's Carnegie list (grant Nov 9, 1916 only) give no start or opening date.", ''),
+ 'minnesota-block-board-of-trade-superior':('', '', '', '', "Looked: NRHP inventory form 85001470 says it was erected by the F.A. Fisher company at $225,000 and 'took a full year to complete' with no dates; Wisconsin Historical Society record says only 'built in 1891'. No cornerstone, start or finish date.", ''),
+ 'montclair-bellevue-branch-carnegie':('', '', '1914-12-26', 'opened', "Wikipedia, Free Public Library Upper Montclair Branch timeline: 'The Bellevue Avenue Branch Library opened on December 26th' 1914; Montclair Public Library's page says it opened in 1914 with a $40,000 Carnegie grant. No start date read.", ''),
+ 'old-stone-church-kingwood':('', '', '', '', 'Looked: Wikipedia says only that it was built in 1837; no start or finish date.', ''),
+ 'ozark-trails-obelisk-langston':('', '', '', '', 'Looked: NRHP form 100001074 says the monument was constructed in 1922 (period of significance 1922); no month or day for start or finish.', ''),
+ 'paulsen-medical-and-dental-building-spokane':('', '', '', '', "Looked: Wikipedia pages on August Paulsen and Spokane's tallest buildings give only 1929 as the year; no start or finish date.", ''),
+ 'rainey-skarland-cabin-college':('', '', '', '', 'Looked: Wikipedia on the Rainey-Skarland Cabin gives only 1936; no dated start or finish.', ''),
+ 'savings-bank-of-utica':('', '', '', '', 'Looked: Downtown Genesee Street Historic District nomination says only that the bank moved into its new Gold Dome building in 1898; no cornerstone, start or opening date.', ''),
+ 'shreveport-municipal-building-1924':('', '', '1924-04-04', 'dedicated', "National Register form (1982, npgallery 82002761): 'The Old Shreveport Municipal Building was dedicated on April 4, 1924'; the form gives no cornerstone, groundbreaking or start date.", ''),
+ 'society-of-friends-hall-glens-falls':('', '', '', '', 'Looked: Wikipedia and the Register listing page give only 1875; no start or finish dates.', ''),
+ 'st-lukes-church-weiser-id':('', '', '', '', 'Looked: NPS NRIS record page for the listing gives no construction dates.', ''),
+ 'upper-iowa-henderson-carnegie-library-ia':('', '', '1902-11-11', 'opened', 'Carnegie Libraries in Iowa Project page for Upper Iowa University gives the opening date as Tuesday, November 11, 1902; its cornerstone date field is blank (0000-00-00), so no start is recorded.', ''),
+ 'western-state-hospital-bolivar-tn':('', '', '1889-11-22', 'opened', "Wikipedia, Western State Hospital Historic District: 'When officially opened on November 22, 1889, the institution accepted 156 patients'; it gives no start date.", ''),
+ 'womans-club-safford':('', '', '', '', "Looked: Wikipedia on the Woman's Club of Safford gives only 1930; no dated start or finish.", ''),
+}
