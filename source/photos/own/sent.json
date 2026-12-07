@@ -6,5 +6,37 @@
   "sha": "0a4b6134088d1ab27a6a0e0a9902e374f1412a2319da0f23d66d66347f2dfc63",
   "terms": "p1",
   "when": "2026-12-07T16:13:11Z"
+ },
+ "benjamin-walworth-arnold-house-albany--184c3eb5b35e": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 3,
+  "sha": "184c3eb5b35ee408e49ed7437bd3d22d87e61b513b0cf0d827148cc8fa9f44ff",
+  "terms": "p1",
+  "when": "2026-12-07T16:12:58Z"
+ },
+ "benjamin-walworth-arnold-house-albany--4b2e6afb5031": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 4,
+  "sha": "4b2e6afb5031fcb4020bc472ed87f0a774708fb062197128f66494d31cd7408a",
+  "terms": "p1",
+  "when": "2026-12-07T16:13:06Z"
+ },
+ "benjamin-walworth-arnold-house-albany--aafdc9dffd3b": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 7,
+  "sha": "aafdc9dffd3b2cd10a7ec6c79fa3376735c69818045e45b8a787543f4ab5d52e",
+  "terms": "p1",
+  "when": "2026-12-07T16:13:25Z"
+ },
+ "benjamin-walworth-arnold-house-albany--ee8cf6d72682": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 6,
+  "sha": "ee8cf6d726822fdec4997373c997b9a2145e1fa100e739d0c4b878c22c2db889",
+  "terms": "p1",
+  "when": "2026-12-07T16:13:16Z"
  }
 }

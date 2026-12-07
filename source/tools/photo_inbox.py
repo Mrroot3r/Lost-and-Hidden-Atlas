@@ -4,7 +4,8 @@
 
    PHOTO_KEY=<the review key>  python3 tools/photo_inbox.py list
    PHOTO_KEY=<the review key>  python3 tools/photo_inbox.py fetch <id>
-                               python3 tools/photo_inbox.py take <id> --nobody [--place <place id>] [--replace]
+                               python3 tools/photo_inbox.py take <id> --nobody [--place <place id>] [--replace] [--crop l,t,r,b]
+                               python3 tools/photo_inbox.py take <id> --nobody [--place <place id>] --more [--caption "<a few words>"] [--odd] [--at row|<lat>,<lon>] [--crop l,t,r,b]
                                python3 tools/photo_inbox.py skip <id> "<why it is not used>"
                                python3 tools/photo_inbox.py hold <id> "<why it is kept and not shown yet>"
    PHOTO_KEY=<the review key>  python3 tools/photo_inbox.py drop <id>
@@ -16,6 +17,12 @@ fetch  brings one picture to research/photos_in/<id>.jpg and says three things a
 take   after looking: the picture goes through tools/ownphoto.py (upright, 1280 on its long side, nothing in the file but pixels)
        and onto the place, credited to the name its sender gave, CC BY 4.0. --nobody is your word that you looked and nobody can be
        recognised in it. A photo sent for a pin of the sender's own has no place id: give the place it turned out to be with --place.
+       --more puts it in the place's gallery, after the photograph the place has (a place shows up to eight more). --caption says in
+       a few words what it shows, in your words from looking, not the sender's. --odd marks an odd find at the place: something of
+       its own beside or on the building (a statue by the door, a carved stone, a railing). --at gives the odd find its own dot on
+       the map, which shows when zoomed right in:  --at row  takes the position it was sent with (the sender's pin), or give one.
+       A photo the app sent as an odd find for the landmark beside it has the name "Odd find: <its name>".
+       --crop keeps part of the picture (left,top,right,bottom as parts of it): for one that is good but for what is at its edge.
 skip   it is not used; say why in a few plain words (they go in a public file: nothing about the sender).
 hold   it is good and there is no room for it yet (a place shows one photograph, and this is another view): it is kept. Its file
        stays in the folder, it is not listed as waiting ( list --held  shows the held ones), and it can be taken later. The sender's
@@ -130,6 +137,9 @@ def _cache(R=None):
 def _arg(a, flag):
     return a[a.index(flag) + 1] if flag in a and a.index(flag) + 1 < len(a) else None
 
+def _odd(r):
+    return bool(r['place']) and str(r['name']).lower().startswith('odd find:')
+
 def _line(r):
     return '%s  %s  %s  credit: %s  terms %s  %s  %s KB' % (r['id'], r['place'] or '(a pin of the sender\'s own, at %s, %s)' % (r['lat'], r['lon']), ('"%s"' % r['name'][:60]) if r['name'] else '', r['credit'] or '(no name)', r['terms'] or '?', r['when'], (int(float(r['bytes'] or 0)) // 1024))
 
@@ -147,7 +157,7 @@ if __name__ == '__main__':
         if '--held' in a:
             for r in Hd: print('  ' + _line(r) + '\n      held: ' + D[r['id']].split(' ', 3)[-1])
             sys.exit(0)
-        for r in Wt: print('  ' + _line(r) + '\n      ' + r['says'])
+        for r in Wt: print('  ' + _line(r) + '\n      ' + r['says'] + ('\n      sent as an odd find at that place: if it is one, take it with  --more --odd --caption "<what it is>" --at row' if _odd(r) else ''))
         if Wt: print('Next:  PHOTO_KEY=...  python3 tools/photo_inbox.py fetch <id>   then LOOK at the picture, then take or skip it.')
         sys.exit(0)
     if len(a) < 2 or not re.fullmatch(r'[0-9a-f]{12}', a[1]): sys.exit('Give the photo\'s id: the twelve letters photo_inbox.py list prints first.')
@@ -198,6 +208,10 @@ if __name__ == '__main__':
     import ownphoto, photo_find as pf
     credit = r['credit'] or NONAME; rank, says = signed(dict(r, got=r['sha']), K)
     if credit in pf.OWN_BY and rank != 0: sys.exit('The credit is the owner\'s own name (%s) and the photo is not signed by the owner\'s phone: anybody can type a name. It is not taken as his. Skip it, or ask the owner in the maintainer\'s chat.' % credit)
-    out = ownphoto.add(repo, pid, pic, nobody='--nobody' in a, replace='--replace' in a, by=credit,
+    at = _arg(a, '--at')
+    if at == 'row':
+        try: at = (float(r['lat']), float(r['lon']))
+        except (TypeError, ValueError): sys.exit('The row holds no position to take:  --at <lat>,<lon>')
+    out = ownphoto.add(repo, pid, pic, nobody='--nobody' in a, replace='--replace' in a, by=credit, more='--more' in a, cap=_arg(a, '--caption') or '', odd='--odd' in a, at=at, crop=_arg(a, '--crop'),
                        sent={'by': credit, 'terms': r['terms'], 'sha': r['sha'], 'when': r['when'], 'row': r['n'], 'key': sigrule.keyid(r['key']) if r['key'] and says.lower().startswith('signed') else ''})
     mark(repo, '%s taken %s %s' % (r['id'], day, pid)); print(out); print('Recorded. Look at the saved copy once more, publish, then  drop %s .' % r['id'])

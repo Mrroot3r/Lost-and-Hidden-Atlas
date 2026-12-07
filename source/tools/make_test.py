@@ -42,6 +42,11 @@ if r.returncode == 0:
     _repo = open(os.path.join(W, '.repo')).read().strip() if os.path.exists(os.path.join(W, '.repo')) else ''
     _want = _pi.outcomes(_repo) if _repo else {}; _m = re.search(r'"phd":\s*(\{[^{}]*\})', page); _have = json.loads(_m.group(1)) if _m else {}
     ok('the built page says what came of each sent photograph, as the repository\'s record has it (%d of them)' % len(_want), _have == _want, (_have, _want))
+    # a place's further photographs (its gallery): the photo list the app fetches carries them beside each place's first picture
+    import photo_find as _pf
+    _pj = json.load(open(os.path.join(W, 'dist', 'web', 'data', 'photos.json'), encoding='utf-8')); _ids = {x['id'] for x in json.load(open(os.path.join(W, 'build', 'sites.json'), encoding='utf-8'))}
+    _wx = _pf.merge_more(_pf.all_more(os.path.join(W, 'tools')), _ids)
+    ok('the photo list carries each place\'s further photographs (%d places with a gallery)' % len(_wx), 'x' in _pj and json.loads(json.dumps(_pj['x'])) == json.loads(json.dumps(_wx)), (list(_pj.get('x', {}))[:3], list(_wx)[:3]))
 if r.returncode == 0:
     full, art = os.path.join(W, 'dist', 'Lost-and-Hidden-Atlas.html'), os.path.join(W, 'dist', 'atlas-artifact.html')
     MARK = b'<script type="application/json" id="d-sites">'; END = b'</body>\n</html>\n'

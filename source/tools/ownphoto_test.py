@@ -62,4 +62,33 @@ ok('and a photograph credited to somebody with no such record fails the check', 
 json.dump(L, open(led, 'w'))
 r = run('add', 'old-kiln-example', src, '--clone', repo, '--nobody', '--replace')
 ok('the owner\'s own still go in as before, with no record needed', r.returncode == 0 and pf.all_pics(tools)['old-kiln-example'][3] == 'mrrooterBOTG' and run('check', '--clone', repo).returncode == 0, r.stdout + r.stderr)
+# ---- more than one photograph a place (the owner, December 7, 2026: "a small gallery would be good, id like to have multiple pictures
+#      per place"), and an odd find inside a place: a photograph with a few words, marked odd, with its own spot for a dot on the map
+im2 = Image.new('RGB', (2000, 1500), (30, 90, 160)); src2 = os.path.join(d, 'IMG_0002.jpg'); im2.save(src2, 'JPEG', quality=90)
+r = run('add', 'old-kiln-example', src2, '--clone', repo, '--nobody', '--more', '--caption', 'The iron door of the firebox', '--odd', '--at', '42.00012,-73.80005')
+M = pf.all_more(tools).get('old-kiln-example', []); G = [f for f in os.listdir(os.path.join(repo, 'source', 'photos', 'own')) if f.startswith('old-kiln-example--')]
+ok('a second photograph goes in beside the first, under a name of its own, and the first stays', r.returncode == 0 and len(G) == 1 and os.path.exists(out) and len(M) == 1 and pf.all_pics(tools)['old-kiln-example'][0].endswith('old-kiln-example.jpg'), r.stdout + r.stderr + str(G))
+ok('its row holds the words, that it is an odd find, and where it is', len(M) == 1 and M[0][8] == 'The iron door of the firebox' and M[0][9] == 1 and abs(M[0][10] - 42.00012) < 1e-9 and abs(M[0][11] + 73.80005) < 1e-9 and pf.more_problem(M[0]) == '', M)
+if G:
+    o2 = Image.open(os.path.join(repo, 'source', 'photos', 'own', G[0]))
+    ok('it is made ready like any other: 1280 on its long side, nothing in the file but pixels', max(o2.size) == 1280 and not len(o2.getexif()), o2.size)
+r = run('check', '--clone', repo)
+ok('the folder passes its check with a gallery in it', r.returncode == 0, r.stdout + r.stderr)
+r = run('add', 'old-kiln-example', src2, '--clone', repo, '--nobody', '--more')
+ok('the same picture is not added twice', r.returncode != 0 and len(pf.all_more(tools).get('old-kiln-example', [])) == 1, r.stdout + r.stderr)
+r = run('add', 'stone-arch-example', src2, '--clone', repo, '--nobody', '--more', '--caption', 'x' * 90)
+ok('a caption is a few words, not a paragraph', r.returncode != 0 and 'caption' in (r.stdout + r.stderr).lower(), r.stdout + r.stderr)
+r = run('add', 'old-kiln-example', src, '--clone', repo, '--nobody', '--replace')
+ok('replacing the first photograph leaves the gallery alone', r.returncode == 0 and len(pf.all_more(tools).get('old-kiln-example', [])) == 1 and run('check', '--clone', repo).returncode == 0, r.stdout + r.stderr)
+X = pf.merge_more(pf.all_more(tools), {'old-kiln-example'})
+ok('for the site: the place\'s extra photographs as [address, width, height, who, licence, page, words, odd, lat, lon]', list(X) == ['old-kiln-example'] and len(X['old-kiln-example'][0]) == 10 and X['old-kiln-example'][0][6] == 'The iron door of the firebox' and X['old-kiln-example'][0][7] == 1 and X['old-kiln-example'][0][8] == 42.00012, X)
+ok('a place that is gone has none', pf.merge_more(pf.all_more(tools), {'stone-arch-example'}) == {})
+bad = list(M[0]) if M else []
+if bad:
+    b1 = tuple(bad[:8] + ['fine', 2, None, None]); b2 = tuple(bad[:8] + ['fine', 1, 42.0, None]); b3 = tuple(['https://upload.wikimedia.org/x.jpg'] + bad[1:])
+    ok('a gallery row with a wrong mark, half a position or a picture from elsewhere is refused by the check', pf.more_problem(b1) != '' and pf.more_problem(b2) != '' and pf.more_problem(b3) != '', [pf.more_problem(b1), pf.more_problem(b2), pf.more_problem(b3)])
+# a crop, for a picture that is good but for what stands at its edge (the first sent photograph had a passer-by at one side)
+r = run('add', 'stone-arch-example', src2, '--clone', repo, '--nobody', '--more', '--crop', '0,0.25,0.5,1')
+M2 = pf.all_more(tools).get('stone-arch-example', [])
+ok('--crop keeps the part asked for (left, top, right, bottom, as parts of the picture)', r.returncode == 0 and len(M2) == 1 and (M2[0][1], M2[0][2]) == (1000, 1125), r.stdout + r.stderr + str(M2))
 print('%d FAILED' % len(fails) if fails else 'ownphoto test passed'); sys.exit(1 if fails else 0)

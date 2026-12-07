@@ -7,3 +7,7 @@
 ee8cf6d72682 held 2026-12-07 a close view of the cornice and its peg blocks on the same house; a place shows one photograph
 aafdc9dffd3b held 2026-12-07 a close view of a window head on the same house; a place shows one photograph
 13fe63528650 skipped 2026-12-07 a made-up test picture from the maintainer, not a photograph of the place
+184c3eb5b35e taken 2026-12-07 benjamin-walworth-arnold-house-albany
+4b2e6afb5031 taken 2026-12-07 benjamin-walworth-arnold-house-albany
+ee8cf6d72682 taken 2026-12-07 benjamin-walworth-arnold-house-albany
+aafdc9dffd3b taken 2026-12-07 benjamin-walworth-arnold-house-albany

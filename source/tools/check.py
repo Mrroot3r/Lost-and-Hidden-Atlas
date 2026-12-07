@@ -216,6 +216,13 @@ for f in sorted(glob.glob(os.path.join(T,'pics_*.py'))):
         if not photo_find.id_ok(i,ids): err.append(f'{nm}: {i} is not a place id'); continue      # a landmark pin (lm-...) is in no place list
         why=photo_find.row_problem(v)      # a picture only from Wikimedia, a free licence, a photographer's name with no address; or a well-formed "none"
         if why: err.append(f'{nm}: {i}: {why}')
+# ---- a place's further photographs (MORE in the pics files, tools/ownphoto.py add --more): own-folder pictures only, a few words, a small number ----
+for i,_rows in photo_find.all_more(T).items():
+    if not photo_find.id_ok(i,ids): err.append(f'gallery: {i} is not a place id'); continue
+    if len(_rows)>photo_find.MOST: err.append(f'gallery: {i} has {len(_rows)} further photographs; a place shows {photo_find.MOST} at most')
+    for v in _rows:
+        why=photo_find.more_problem(v)
+        if why: err.append(f'gallery: {i}: {why}')
 # ---- the owner's own photographs (source/photos/own/, tools/ownphoto.py): every row has its file, every file a row, and no file says where it was taken ----
 try:
     import ownphoto; ownphoto.TOOLS=T

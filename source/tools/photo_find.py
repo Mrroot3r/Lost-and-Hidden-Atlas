@@ -237,18 +237,54 @@ def row_problem(v):
     if not v[3].strip() or len(v[3])>80 or chr(64) in v[3]: return 'the photographer must be a name (no address), 80 characters at most'
     if not re.fullmatch(r'20\d\d-[01]\d-[0-3]\d',v[6]): return 'the day chosen must be YYYY-MM-DD'
     return ''
-def write_pick(path,pid,row):
-    """add or replace one place's row in a pics file, keeping the rest"""
-    P={}
+def _read(path):
+    """a pics file's two lists: PICS (one picture a place) and MORE (a place's further photographs)"""
+    P={}; M={}
     if os.path.exists(path):
         import ast
         for n in ast.parse(open(path,encoding='utf-8').read()).body:
             if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='PICS': P=dict(ast.literal_eval(n.value))
-    P[pid]=tuple(row)
+            if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='MORE': M={k:[tuple(r) for r in v] for k,v in ast.literal_eval(n.value).items()}
+    return P,M
+def _write(path,P,M):
     with open(path,'w',encoding='utf-8') as f:
         f.write('# Pictures found on Wikimedia Commons near a place\'s pin, chosen by looking (tools/photo_find.py). Data only.\n')
         f.write('# id: (picture address, width, height, photographer, licence, the file\'s page on Commons, day chosen, how it was found)   or   (\'\', day, why none fits, which search)\n')
         f.write('PICS={\n'+''.join(' %r:%r,\n'%(k,P[k]) for k in sorted(P))+'}\n')
+        if M:
+            f.write('# A place\'s further photographs, shown after its first (tools/ownphoto.py add --more). id: [the same eight, then a few words about\n')
+            f.write('# what it shows, 1 when it is an odd find at the place (0 when not), and its own latitude and longitude for a dot on the map, or None]\n')
+            f.write('MORE={\n'+''.join(' %r:[\n%s ],\n'%(k,''.join('  %r,\n'%(tuple(r),) for r in M[k])) for k in sorted(M))+'}\n')
+def write_pick(path,pid,row):
+    """add or replace one place's row in a pics file, keeping the rest"""
+    P,M=_read(path); P[pid]=tuple(row); _write(path,P,M)
+def write_more(path,pid,row):
+    """add one more photograph to a place's gallery in a pics file, keeping the rest"""
+    P,M=_read(path); M.setdefault(pid,[]).append(tuple(row)); _write(path,P,M)
+MOST=8      # the most further photographs a place shows: a small gallery, not an album
+def all_more(folder=None):
+    """{place id: [row, ...]}: every place's further photographs, in the order they were added (by file name, then within the file)"""
+    out={}; folder=folder or HERE
+    for f in sorted(glob.glob(os.path.join(folder,'pics_*.py'))):
+        for k,rows in _read(f)[1].items():
+            for r in rows:
+                if not any(o[0]==r[0] for o in out.get(k,[])): out.setdefault(k,[]).append(tuple(r))
+    return out
+def more_problem(v):
+    """'' when a gallery row may be shown; else what is wrong with it (tools/check.py asks). A gallery holds only photographs from the
+    Atlas's own folder: each was sent or handed over for this place, and somebody looked at it."""
+    if not isinstance(v,(list,tuple)) or len(v)!=12: return 'is not (address, width, height, photographer, licence, page, day, how found, words, odd, latitude, longitude)'
+    why=row_problem(tuple(v[:8]))
+    if why: return why
+    if source_of(tuple(v[:8]))!='Lost & Hidden Atlas': return 'a place\'s further photographs come only from the Atlas\'s own folder (source/photos/own/)'
+    if not isinstance(v[8],str) or len(v[8])>80 or '\n' in v[8]: return 'the words about the photograph are one line of 80 letters at most'
+    if v[9] not in (0,1): return 'the odd-find mark is 1 or 0'
+    if (v[10] is None)!=(v[11] is None): return 'a position is a latitude and a longitude, or neither'
+    if v[10] is not None and not (isinstance(v[10],(int,float)) and isinstance(v[11],(int,float)) and -90<=v[10]<=90 and -180<=v[11]<=180): return 'the position is not a latitude and a longitude'
+    return ''
+def merge_more(more,ids):
+    """what data/photos.json holds as 'x': {place id: [[address, width, height, who, licence, page, words, odd, lat, lon], ...]} for places that exist"""
+    return {k:[[r[0],r[1],r[2],r[3],r[4],r[5],r[8],r[9],r[10],r[11]] for r in rows[:MOST]] for k,rows in sorted(more.items()) if k in ids and rows}
 def merge(p,pics,ids):
     """what data/photos.json holds: the article pictures (p), then a found picture wherever a place has none. ids: the places that exist"""
     out={k:v for k,v in p.items() if k in ids}
