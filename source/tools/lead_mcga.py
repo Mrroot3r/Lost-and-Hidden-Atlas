@@ -1,0 +1,15 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L01601aa7a6':('added', 'eastern-market-lancaster-pa', 'Eastern Market, Lancaster', 'Lancaster, Pennsylvania', ''),
+ 'L3c8c3e7a3f':('nosource', '', 'first cabin in Denver (1858)', 'Denver, Colorado', 'HMdb marker 27493 (Denver City): 25 cabins in Denver the first winter of 1858; no source read names or places one first cabin, so the building meant cannot be told.'),
+ 'L3f4c86689d':('dropped', '', 'Southeast Greyhound Line Building', 'Lexington, Kentucky', 'National Register form (13001048) classes the 101 West Loudon Street bus building as Modern Movement: Moderne, a plain garage with a muted front and few decorative features, its rear covered in metal siding: not what the Atlas is after.'),
+ 'L4eeed1e9cf':('nosource', '', 'Michigan Central depot', 'Bay City, MI (east side, north of First Street between Monroe and Van Buren, per a railroad blog seen only in search results)', 'michiganrailroads.com station page (read with the web fetch tool): brick depot completed December 1874 on the east side of the Saginaw River, burned and rebuilt 1947; nothing says whether it stands or where exactly it was.'),
+ 'L6e62ea9236':('added', 'watson-curtze-mansion-erie', 'Pierre S. V. Hamot House, Dickson Tavern, Watson-Curtze Mansion, West 21st Street district', 'Erie, PA (Register list coordinates)', ''),
+ 'L7009665a99':('gone', '', 'First National Bank Building, 904 Fifth Avenue (1884)', 'San Diego, California', "City of San Diego digital archives, '1970 - The Site of the First National Bank': the 1884 bank at 904 Fifth Avenue was later demolished and replaced by the present building, now a restaurant at Fifth and E."),
+ 'L819af78ec7':('nosource', '', 'Janesville YMCA (1895)', 'Janesville, Wisconsin', 'Wisconsin Architecture and History Inventory HI48921: the YMCA at 54 South Franklin Street was built about 1925 (five stories of brick, Renaissance Revival); no source found for an 1895 YMCA building, so which building the video meant cannot be told.'),
+ 'L97dedf8bb7':('nosource', '', 'Old railway bridge at Lowery Mill Creek, Salem Lake', 'Salem Lake Trail, Winston-Salem, NC (about 36.0911, -80.1820 in a Backpacker trail log)', "A web search found only komoot and trail-guide write-ups for the bridge over Lowery Mill Creek at Salem Lake; no owner's page, railroad history or survey names the line or the bridge."),
+ 'Lcfacd253b4':('added', 'mackenzie-printery-queenston', 'Mackenzie Printery', 'Queenston', ''),
+ 'Le537df1cbc':('onmap', 'old-noxubee-county-jail-1870-macon', 'Old Noxubee County Jail of 1870 and the older jail', 'Macon, MS (33.1006, -88.5597; 33.1061, -88.5606)', ''),
+ 'Lf5b227e9f8':('gone', '', 'locks of the Erie Extension Canal', 'Erie, Pennsylvania', "Hagen History Center blog 'The Erie Extension Canal' (Jeff Sherry): remnants can be seen between Erie and Beaver, but Lock 10 at Sharpsville is the only remaining lock; nothing names a lock left at Erie."),
+}
