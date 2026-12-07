@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'first-presbyterian-church-spokane-wa':{'built_as':('church', 'Spokane Historical'), 'now':('church', "the church's own page"), 'style':('Gothic Revival', 'Spokane Historical: the grand building in the Gothic Revival style')},
+ 'h-j-heinz-company-complex-pittsburgh':{'built_as':('food factory', 'Wikipedia: built by the H. J. Heinz Company for its works, 1907 to 1958'), 'material':('brick; stone', 'Wikipedia: the contributing buildings other than the Administration Building and annex are built of red brick and stone'), 'now':('apartments', 'Wikipedia: Heinz Lofts since 2005'), 'style':('Romanesque Revival', 'Wikipedia: Romanesque Revival style')},
+ 'st-marys-catholic-church-davenport-ia':{'built_as':('church', 'Wikipedia: the parish church, built in 1867'), 'cost':('$25,000', 'Wikipedia: the church was built in 1867 for $25,000'), 'fire':('1947 damaged', 'Wikipedia: a fire on Christmas Eve 1947 did an estimated $50,000 in damage'), 'height':('135 ft', 'Wikipedia: a central bell tower that rises 135 ft'), 'laid_by':('Bishop John Hennessy', "Wikipedia, St. Mary's Catholic Church (Davenport, Iowa): Bishop John Hennessy laid the church's cornerstone on July 21, 1867"), 'material':('brick', 'Wikipedia: exteriors are all composed of dark red brick'), 'style':('Romanesque Revival', 'Wikipedia: built in the Romanesque Revival style')},
+}
