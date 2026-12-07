@@ -1,0 +1,20 @@
+# Architects run, December 7, 2026 (archs_dgyr)
+
+Scheduled architects job (job 11). 30 places were handed out by `archs.py next 30` and all 30 were looked at. One write-up spoke of a builder ("hand-built by pioneers and locals"), which is not a name, so every row comes from the place's own sources, read with page.py and form.py (Wikipedia, Park Service records and nominations, the Canadian Register, HMdb, a New Jersey Studies article, town and museum pages).
+
+- Got a name: 14.
+  - An architect (8): land-title-building-philadelphia (Daniel H. Burnham & Co.; Horace Trumbauer), livingston-carnegie-library-mt (Charles Bell), morningside-college-historic-district (Wilfred W. Beach; Charles P. Brown; builders J.M. Poorbaugh and Company; Gross Construction), sterling-carnegie-library-co (William Cowe; builder L.J. Brown), old-woodstock-town-hall (Anton Groble; builder David White), basilica-sts-peter-paul-chattanooga (Peter Dedericks, Jr.), watertown-masonic-temple (Charles E. Dewey; Fred A. Caswell), fort-barrancas-pensacola (Joseph Gilbert Totten).
+  - A builder only (6): chatanika-gold-camp (Fairbanks Exploration Company), mabou-lighthouse (Department of Marine and Fisheries), arkwright-bridge (Dean & Westbrook), phoenix-shot-tower (Jacob Wolfe), dutch-island-fort-greble (United States Army Corps of Engineers), mcgill-drugstore-nv (Nevada Consolidated Copper Company).
+- Recorded as looked, nobody named: 16 (pulp-mill-covered-bridge, coochs-bridge-historic-site, edmonston-house-vails-gate, mineral-point-depot, avon-public-library-carnegie, st-andrews-episcopal-atlantic-city-wy, twaddle-pedroli-ranch-nv, standrod-bank-blackfoot-id, fort-da-russell-warren-afb, zumbrota-carnegie-library-mn, catskill-game-farm, woodland-plantation-carlisle, salamanca-carnegie-library, elms-pump-house-well-carriage-house-excelsior-springs-mo, bloomvale-mill-ruins, skenesborough-museum-whitehall).
+- Later: 0. Wikipedia answered HTTP 429 to several pages fetched at once; fetched again one at a time a few seconds apart, they all opened (a few from page.py's archived copy).
+
+Places where I hesitated:
+- morningside-college-historic-district: Lewis Hall is two campaigns. The nomination says Charles P. Brown designed the 1890 quartzite foundation story (erected by J.M. Poorbaugh and Company) and Wilfred W. Beach the 1900 building above it (builder Gross Construction of Minneapolis). Both kept.
+- sterling-carnegie-library-co: the nomination says the design "is attributed to" William Cowe, but its Architect/Builder line names him plainly and later speaks of "Cowe's plans" let to L.J. Brown; recorded.
+- arkwright-bridge: Wikipedia's side box puts Dean & Westbrook under Architects, but the text says the bridge "was built ... by Dean & Westbrook", so they are recorded as the builder. A person may prefer them as architect (a bridge firm both designed and built).
+- mcgill-drugstore-nv: Wikipedia's side box (from the Register listing) gives "Architect: Nevada Consolidated Copper Company", the company of the company town. Recorded as builder; if the company was simply the owner, the row should go.
+- elms-pump-house-...: the district's architects (John O. Bradley; Jackson & McIlvain, et al.) and the hotel's (Jackson & McIlvain) are not said to have done the pump house, well or carriage house, so nobody is recorded.
+- bloomvale-mill-ruins: Wikipedia's side box names John Rowland and Edward Swezey for the 38-acre district without saying which building; the mill and dam stay unnamed. The Register nomination (91001874) may say; not read.
+- avon-public-library-carnegie: the Wikipedia list's "Francis Augustus Nelson, Architect" belongs to another library's row; Dubicki's article names Edward Tilton for Belmar, not Avon.
+- skenesborough-museum-whitehall: the Whitehall Fire Station nomination's architect, S.O. Burdick, is the fire station's, not the canal terminal's next door.
+- fort-da-russell-warren-afb: the National Historic Landmark form and Wikipedia name nobody for the post; SAH Archipedia's Freedom Hall entry (one building) was not read.
