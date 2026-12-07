@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alaska-governors-mansion-juneau':('', '', '1913-01-01', 'occupied', "National Register nomination (76000359): the governor and family occupied the mansion January 1, 1913; construction 'proceeded during the spring, summer and autumn of 1912' (no day given); plans signed July 7, 1911", ''),
+ 'arnot-art-museum-elmira':('', '', '', '', 'Later: Wikipedia answered HTTP 429 (rate limit); museum visit page gives no build dates', ''),
+ 'central-state-hospital-norman-ok':('', '', '', '', "Looked: Read Preservation Oklahoma and HMdb: Hope Hall 'construction began in 1928', a bare year with no finish date", ''),
+ 'charles-s-keith-house-kc-mo':('', '', '', '', 'Later: Wikipedia answered HTTP 429; only source', ''),
+ 'dalhousie-town-hall':('', '', '', '', 'Later: historicplaces.ca connection reset', ''),
+ 'elizabethton-covered-bridge':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone, start or opening date, only the 1882 completion year', ''),
+ 'fish-hatchery-superintendent-house-tupelo':('', '', '', '', 'Looked: Read the 1992 National Register nomination: no construction or completion date beyond the year of building', ''),
+ 'fundy-park-headquarters-alma':('', '', '', '', 'Later: historicplaces.ca connection reset; parks.canada.ca page not read', ''),
+ 'heflins-store-little-georgetown':('', '', '', '', 'Looked: Read the DHR nomination (2003): says only that the store was built/constructed in 1845 by stonemason John Fry; no month, cornerstone or finish date', ''),
+ 'jericho-covered-bridge':('', '', '', '', 'Looked: Read Wikipedia: no construction start or opening date beyond the year', ''),
+ 'john-hay-library-providence':('', '', '1910-11-10', 'dedicated', "Wikipedia, John Hay Library: 'opened on September 24 and dedicated on November 10, 1910'; no start date given on the page", 'Opened to readers September 24, 1910 (same Wikipedia sentence)'),
+ 'lexington-house':('', '', '', '', 'Later: Wikipedia answered HTTP 429; only source', ''),
+ 'massena-center-suspension-bridge':('', '', '', '', "Looked: Read Gribblenation, Bridgemeister, HMdb: built in 'just under six months' with a deadline of opening by January 1, 1910; no dated start or finish day, only years", ''),
+ 'mizpah-hotel-nv':('', '', '', '', "Later: Wikipedia answered HTTP 429; hotel's own site gave no dates", ''),
+ 'old-russell-county-courthouse-seale':('', '', '', '', "Looked: Read Wikipedia and the NPS record: courthouse 'completed in 1869', a bare year with no start or day", ''),
+ 'palmyra-masonic-lodge-baldwin-city-ks':('', '', '1894-06-26', 'dedicated', "Kansas Historical Society register summary: 'The new Italianate building was dedicated on June 26, 1894'; gives no start date", ''),
+ 'peck-memorial-library-marathon':('', '', '', '', "Looked: Read Wikipedia and the library's own page and HMdb: no cornerstone, groundbreaking or opening date, only the 1895 completion year category", ''),
+ 'piermont-bridge-old-pier':('', '', '', '', 'Later: Wikipedia answered HTTP 429 (rate limit); no other source tried', ''),
+ 'prince-georges-chapel-dagsboro':('', '', '1757-06-30', 'dedicated', "Wikipedia, Prince George's Chapel: 'On June 30, 1757, the completed chapel was received by the vestry, dedicated, and named Prince George's Chapel'; built from 1755 (year only, no start day)", ''),
+ 'st-pauls-anglican-churchill':('', '', '', '', "Looked: Read Manitoba heritage page and Manitoba Historical Society: 'rose over the course of two years and was ready for use in 1892'; years only, no dated start or finish", ''),
+ 'tate-county-courthouse-senatobia':('', '1875-06-24', '1876', 'opened', "Tate County government page 'courthouse history on display': 'the cornerstone was laid June 24, 1875'; 'The courthouse opened for business in 1876'", ''),
+ 'union-block-oskaloosa-ks':('', '', '', '', "National Register nomination (73000760): 'Excavations for the Union Block began around the first of June' 1892; the bank in it was still not finished inside at Christmas and was doing business there by early May of the next year; no finish date given", '', '1892-06'),
+}
