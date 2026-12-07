@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'airy-castle-paris':('', '', '', '', 'Looked: National Register record page read; gives no start or finish dates', ''),
+ 'blackstone-hotel-omaha':('', '', '', '', "Looked: Wikipedia page read; says only built 1915 (category 'completed in 1915'), no start or finish date", ''),
+ 'boutwell-auditorium-birmingham':('', '', '', '', 'Looked: Wikipedia page read; no cornerstone, groundbreaking or opening date given', ''),
+ 'clarkson-chapel-clermont':('', '', '', '', 'Looked: Wikipedia page read; says only built 1860, no start or finish date', ''),
+ 'crandell-theatre-chatham':('', '', '1926-12-25', 'opened', 'Wikipedia, Crandell Theatre: it opened on Christmas Day, 1926, with the silent film Michael Strogoff.', ''),
+ 'dauphin-cn-railway-station':('', '', '', '', 'Looked: Manitoba Provincial Heritage Site page, Manitoba Historical Society page and Tourism Dauphin page read; none gives a start or finish date for this station', ''),
+ 'david-allen-house-new-scotland':('', '', '', '', 'Looked: HMdb marker 97288 read; gives no start or finish dates', ''),
+ 'first-church-salem':('', '', '', '', 'Looked: Wikipedia page read; says only designed by Solomon Willard and built in 1836, no start or finish date', ''),
+ 'gallupville-lutheran-church':('', '', '', '', 'Looked: Wikipedia page and HMdb marker 131414 read; built 1853, first communion August 1854, no date for the start or the finish of work', ''),
+ 'gildersleeve-octagon-mattituck':('', '', '', '', 'Looked: Wikipedia page read; says only built in 1854, no start or finish date', ''),
+ 'grand-union-hotel-fort-benton':('', '', '1882', 'completed', 'Wikipedia, Grand Union Hotel (Fort Benton, Montana): construction began in 1881 and it was completed in 1882.', '', '1881'),
+ 'holy-trinity-anglican-georgetown':('', '', '1842', 'completed', 'Canadian Register of Historic Places: the current Anglican church was completed in 1842 on the southeast corner of Kent Square.', ''),
+ 'knox-united-church-calgary':('', '', '', '', 'Looked: Wikipedia page for the church read; it gives the 1912 completion only as a category and no start or finish date for this building', ''),
+ 'moravian-museum-gemeinhaus':('', '', '1743', 'completed', 'Historic Bethlehem Museums & Sites page for the Moravian Museum: the Gemeinhaus was built in two stages, the centre and west parts started in 1741 and the east section started in 1742 and completed in 1743.', '', '1741'),
+ 'notre-dame-mont-carmel':('', '', '', '', 'Looked: Canadian Register page read; says only built in 1898, no start or finish date', ''),
+ 'pad-factory-ticonderoga':('', '', '', '', "Looked: Wikipedia page read; only 'completed in 1893' as a category, no dates of work", ''),
+ 'pont-couvert-mcvetty-mckerry':('', '', '', '', 'Looked: Canadian Register page says built in 1893 only', ''),
+ 'public-school-10-troy':('', '', '', '', "Looked: Wikipedia page read; only 'completed in 1898' as a category, no dates of work", ''),
+ 'rosendale-trestle':('', '', '1872-04-06', 'opened', 'Wikipedia, Rosendale Trestle: construction on the trestle began in late 1870 and continued to early 1872; it opened to rail traffic on April 6, 1872.', 'The same Wikipedia article says construction on the abutments began in August 1870, with the superstructure not begun until the following year because of quicksand.', '1870'),
+ 'schmaling-memorial-library-fulton':('', '', '1909-10-27', 'opened', "Schmaling Memorial Public Library's own history page: the library was formally opened to the public on October 27, 1909.", ''),
+ 'spasa-muskalik-church-mundare':('', '', '', '', "Looked: Alberta Register and Grant's Tracks pages read; church built 1924 (National Trust says 1925), no start or finish date", ''),
+ 'st-georges-anglican-brigus':('', '', '', '', "Looked: Canadian Register page says constructed 1876-1877 and an earlier church's cornerstone is in it; Community Stories page gave no dates; no day or month for start or finish", ''),
+ 'superintendents-residence-stockton-ca':('', '', '', '', 'Looked: Wright Realtors pages say built in 1900 at a cost of $5,800; no start or finish dates', ''),
+ 'wyoming-state-hospital-evanston-wy':('', '', '1889', 'opened', 'SAH Archipedia, Wyoming State Hospital: construction on the hospital began in June 1888, and it opened in 1889.', '', '1888-06'),
+}
