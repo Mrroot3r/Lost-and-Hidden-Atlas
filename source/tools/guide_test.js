@@ -15,6 +15,7 @@ const ONE_STATE=/Penal Law|NYCRR|\bECL\b|\bDEC\b|\bDCR\b|\bDEM\b|M\.G\.L|R\.I\. 
   let G=await page();
   ok('the Guide opens on the legend: it is the first thing, in view, not folded away',/guide-legend/.test(G.firstCls)&&G.legendShown&&/still standing/.test(G.text)&&/railroad/i.test(G.text),JSON.stringify([G.firstCls,G.legendShown]));
   ok('the legend says what the rings and the flame mean',/approximate/.test(G.text)&&/walk passed/.test(G.text)&&/burned/.test(G.text));
+  ok('and what the small dot beside a pin is: an odd find at that place',/odd find at a place/i.test(G.text));
   ok('the whole Guide is at most 700 words: it was 10,270',G.words<=700,G.words+' words');
   ok('it is about what the app does: finding places, a place\'s page, the map, Near me, the field log, adding a place, settings',['Find places','A place’s page','The map','Near me','Field log and photo pins','Add a place','Settings and backups'].every(h=>G.heads.includes(h)),G.heads.join(' | '));
   ok('nothing in it is about one state',!ONE_STATE.test(G.text),(G.text.match(ONE_STATE)||[''])[0]);

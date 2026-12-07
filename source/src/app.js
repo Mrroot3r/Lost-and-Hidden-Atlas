@@ -503,6 +503,7 @@ function renderList(){
   { const o=$('#sort').options[0], n=homeObj().name||'your start'; o.textContent=nearAt?'Nearest to you':!homePicked()?'Nearest first':'Nearest to '+(n.length>20?n.slice(0,19)+'…':n); }
   { const slot=$('#startslot'); if(slot){ slot.textContent=''; if(!fromOK()&&!U.ui.noStart) slot.append(startCard()); } }
   visible=sortSites(sites().filter(match));
+  oddSync();      /* an odd find's dot goes with its place when the filters hide it */
   const ul=$('#list'); ul.textContent='';
   syncFcount();
   { const c=$('#count'), on=activeCount()>0; c.hidden=!on; c.textContent=on?visible.length+' match':visible.length+' places'; }      /* with nothing on there is no count above the list: the Filters panel's way out says how many places there are */
@@ -880,7 +881,7 @@ function initMap(){
   map.on('contextmenu',onContext);
   map.on('mousemove',e=>{ const r=$('#readout'); r.hidden=false; r.textContent=e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)+' · z'+map.getZoom(); });
   window.addEventListener('resize',debounce(()=>map.invalidateSize(),150));
-  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
+  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
   syncMarkers(); drawHome();
   map.on('dragstart',()=>{ dragging=true; }); map.on('dragend',()=>{ dragging=false; });
   if(U.last&&U.last.ll) placeDot(U.last.ll,false);
@@ -1409,6 +1410,21 @@ function drawLots(){
    map again at each zoom step, on screen or not, so a few thousand dots a long way off made every zoom step slow.
    V = viewDots(); viewSync(V, the items wanted now, make(item) -> layer) returns how many were added. */
 function viewDots(){ return {grp:L.layerGroup(),on:new Set(),mk:new Map()}; }
+/* An odd find inside a place (a photograph in its gallery marked odd, with a position of its own) is a small dot in the colour of the
+   curiosities from zoom ODDZ in, where the place's own pin no longer covers it (the owner, December 7, 2026: "they should still show
+   in map, the location data seems accurate enough its helpful"). A tap opens the place at that photograph. Only for places the filters show. */
+const ODDZ=17; let oddGrp=null, ODDS=null;
+function oddRows(){ if(!ODDS){ ODDS=[]; Object.keys(PHXX||{}).forEach(id=>(PHXX[id]||[]).forEach(v=>{ if(v[7]&&typeof v[8]==='number'&&typeof v[9]==='number') ODDS.push({id:id,lat:v[8],lon:v[9],cap:v[6]||'',src:phxAbs(v[0])}); })); } return ODDS; }
+function oddOpen(o){ const s=BASE.find(q=>q.id===o.id); if(!s) return; dlog('open','odd find at '+o.id+(o.cap?': '+o.cap:'')); GALWANT={id:o.id,src:o.src}; if(sel&&sel.id===s.id) renderDetail(s); else select(s,null); }
+function oddSync(){ if(!map||!oddGrp) return; const z=map.getZoom(), R=z<ODDZ?[]:oddRows(); let want=[];
+  if(R.length){ const b=map.getBounds().pad(0.2), vis=new Set(visible.map(x=>x.id)); want=R.filter(o=>vis.has(o.id)&&b.contains([o.lat,o.lon])); }
+  viewSync(oddGrp,want,o=>{ const m=L.circleMarker([o.lat,o.lon],{pane:'lines',renderer:lineCanvas,radius:6.5,color:'#fff',weight:2,fillColor:(CAT.curio||[0,'#7a3b8f'])[1],fillOpacity:1,bubblingMouseEvents:false});
+    m.on('click',e=>{ if(adding||pickingHome||asking){ onMapClick(e); return; } oddOpen(o); }); return m; }); }
+function drawOdd(){ if(!map||!oddRows().length&&!oddGrp) return; if(!lineCanvas){ map.createPane('lines').style.zIndex=380; lineCanvas=L.canvas({pane:'lines',tolerance:7}); }
+  if(!oddGrp){ oddGrp=viewDots(); oddGrp.grp.addTo(map); map.on('moveend',oddSync); }
+  oddSync(); }
+function oddReset(){ if(oddGrp){ viewSync(oddGrp,[],()=>null); oddGrp.mk.clear(); } ODDS=null; drawOdd(); }
+try{ window.__atlasOdd=()=>({all:oddRows().length,on:oddGrp?oddGrp.on.size:0,at:oddGrp?[...oddGrp.on].map(o=>[o.lat,o.lon]):[]}); window.__atlasOddTap=i=>{ const o=oddGrp&&[...oddGrp.on][i]; if(o) oddOpen(o); }; }catch(e){}
 function viewSync(V,want,make){ const w=new Set(want); let added=0;
   V.on.forEach(x=>{ if(!w.has(x)){ V.grp.removeLayer(V.mk.get(x)); V.on.delete(x); } });
   want.forEach(x=>{ if(V.on.has(x)) return; let m=V.mk.get(x); if(!m){ m=make(x); V.mk.set(x,m); } V.grp.addLayer(m); V.on.add(x); added++; });
@@ -2939,13 +2955,24 @@ function photoBy(h){ const d=new DOMParser().parseFromString('<body>'+String(h||
    whose it is, or 0 for "looked, nothing usable". The file is fetched once, in a quiet moment after the page opens, and then a
    place page shows its picture at once, with its room already kept, and asks Wikipedia nothing. A place the file does not
    hold (written since it was made) is asked for as before. */
-let PHX=null, phxWait=null;
-function phxLoad(){ if(!phxWait) phxWait=(AT?AT.fetch('data/photos.json'):fetch('data/photos.json'+VQ)).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>{ PHX=(j&&j.p)||{}; }).catch(()=>{ PHX={}; }); return phxWait; }
+let PHX=null, PHXX={}, phxWait=null;
+function phxLoad(){ if(!phxWait) phxWait=(AT?AT.fetch('data/photos.json'):fetch('data/photos.json'+VQ)).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>{ PHX=(j&&j.p)||{}; PHXX=(j&&j.x)||{}; }).catch(()=>{ PHX={}; }).then(()=>{ try{ oddReset(); }catch(e){} }); return phxWait; }
 /* Where a stored picture is from, by its page (tools/photo_find.py holds the list of sources and their rules). The owner's own
    photographs are kept in the repository (source/photos/own/), so their address is given from the Atlas's own, wherever the page runs. */
 const PHOTO_FROM=[[/commons\.wikimedia\.org/,'Wikimedia Commons'],[/(^|\.)loc\.gov\//,'Library of Congress'],[/^source\/photos\/own\//,'Lost & Hidden Atlas']];
 const phxAbs=u=>{ if(/^https?:/.test(u)) return u; try{ return new URL(u,(AT&&AT.base)||document.baseURI).href; }catch(e){ return u; } };
 const phxOf=s=>{ const v=PHX&&PHX[s.id]; return Array.isArray(v)?{src:phxAbs(v[0]),w:v[1],h:v[2],who:v[3],lic:v[4],page:phxAbs(v[5]),where:(PHOTO_FROM.find(x=>x[0].test(v[5]))||[0,'Wikipedia'])[1],title:v[6]}:v===0?0:undefined; };
+/* A place's gallery (the owner, December 7, 2026: "a small gallery would be good, id like to have multiple pictures per place"). The photo
+   list carries a place's further photographs as x: {place id: [[address, width, height, who, licence, page, words, odd, lat, lon], ...]}
+   (tools/ownphoto.py add --more; tools/photo_inbox.py take --more). They are shown after the place's first picture: a counter, two
+   arrows and a swipe on the page, the same in the large view. "odd" marks an odd find at the place (a statue by the door, a carved
+   stone, a railing): labelled on the page and, with a position of its own, a small dot on the map when zoomed right in (drawOdd),
+   which opens the place at that photograph. Test: tools/gallery_test.js. */
+const galRow=v=>({src:phxAbs(v[0]),w:v[1],h:v[2],who:v[3],lic:v[4],page:phxAbs(v[5]),where:(PHOTO_FROM.find(x=>x[0].test(v[5]))||[0,'Lost & Hidden Atlas'])[1],title:'',cap:v[6]||'',odd:!!v[7],lat:v[8],lon:v[9]});
+const galMore=s=>((PHXX&&PHXX[s.id])||[]).map(galRow);
+const GALI=new Map(); let GALWANT=null;      /* which photograph of a place was last shown; and the one a dot on the map asked for */
+const phAlt=ph=>ph.cap||(ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons'));
+try{ window.__atlasPhotoMore=(id,rows)=>{ PHXX[id]=rows; oddReset(); }; window.__atlasPhotoOf=s=>{ const k=phxOf(s); return k===0?0:k?1:undefined; }; }catch(e){}
 function placePhoto(s){ if(PHOTO.has(s.id)) return PHOTO.get(s.id);
   if(!PHX){ return phxLoad().then(()=>placePhoto(s)); }
   { const k=phxOf(s); if(k!==undefined) return Promise.resolve(k||null); }
@@ -2975,7 +3002,7 @@ function pzSet(k,x,y){ const n=$('#photobig'), i=n&&n.querySelector('img'); if(!
 /* make the picture k times its first size, keeping the point (fx,fy) of the screen under the finger */
 function pzAt(k,fx,fy){ const n=$('#photobig'), i=n.querySelector('img'); k=Math.max(1,Math.min(6,k));
   const cx=i.offsetLeft+i.offsetWidth/2, cy=i.offsetTop+i.offsetHeight/2, r=k/PZ.k; pzSet(k,fx-cx-(fx-cx-PZ.x)*r,fy-cy-(fy-cy-PZ.y)*r); }
-function photoBig(ph){ let n=$('#photobig');
+function photoBig(ph,list,ix,onStep){ let n=$('#photobig');
   if(!n){ n=el('div',{id:'photobig',hidden:true,role:'dialog','aria-label':'The photograph, larger'}); document.body.append(n);
     const shut=()=>{ n.hidden=true; PZ.pts.clear(); clearTimeout(PZ.tapT); };
     document.addEventListener('keydown',e=>{ if(e.key==='Escape') shut(); });
@@ -2992,26 +3019,42 @@ function photoBig(ph){ let n=$('#photobig');
     n.addEventListener('wheel',e=>{ e.preventDefault(); pzAt(PZ.k*(e.deltaY<0?1.25:.8),e.clientX,e.clientY); },{passive:false}); }
   n.textContent=''; PZ.pts.clear(); PZ.k=1; PZ.x=PZ.y=0; PZ.last=0; n.classList.remove('zoomed');
   const sized=/\/\d+px-[^/]+$/.test(ph.src), big=sized?ph.src.replace(/\/\d+px-([^/]+)$/,'/1280px-$1'):ph.src;
-  const img=el('img',{src:big,draggable:false,alt:ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons')}); img.addEventListener('error',()=>{ if(img.getAttribute('src')!==ph.src) img.src=ph.src; });
+  const img=el('img',{src:big,draggable:false,alt:phAlt(ph)}); img.addEventListener('error',()=>{ if(img.getAttribute('src')!==ph.src) img.src=ph.src; });
   if(sized) img.dataset.more=ph.src.replace(/\/\d+px-([^/]+)$/,'/1920px-$1');       /* a sharper copy, asked for only once the picture is pinched bigger */
   n.append(el('button',{class:'pbx',type:'button','aria-label':'Close the photograph',text:'✕'}),img,
-    el('p',null,'Photo: '+ph.who+' · '+ph.lic+' · ',ext(ph.page,ph.where),el('span',{class:'pbhint',text:' · Pinch to zoom · Tap to close'}))); n.hidden=false; }
+    el('p',null,(ph.odd?'Odd find · ':'')+(ph.cap?ph.cap+' · ':'')+'Photo: '+ph.who+' · '+ph.lic+' · ',ext(ph.page,ph.where),el('span',{class:'pbhint',text:' · Pinch to zoom · Tap to close'})));
+  if(list&&list.length>1){ const step=d=>{ const k=(ix+d+list.length)%list.length; if(onStep) onStep(k); photoBig(list[k],list,k,onStep); };      /* a gallery: the same two arrows as on the page, which follows */
+    n.append(el('span',{class:'pbn',text:(ix+1)+' of '+list.length}),el('button',{class:'pbprev',type:'button','aria-label':'The photograph before',onclick:()=>step(-1)},'\u2039'),el('button',{class:'pbnext',type:'button','aria-label':'The next photograph',onclick:()=>step(1)},'\u203a')); }
+  n.hidden=false; }
 /* pictures of the place from elsewhere: an image search by name in the reader's browser. Nothing of it comes into the Atlas. */
 const morePhotos=s=>ext('https://www.google.com/search?udm=2&q='+encodeURIComponent([s.name,s.town,STATE[REG_STATE[s.reg]]].filter(Boolean).join(' ')),'More photos','btn sm');
 function photoBox(s){ if(!pref('wikiPhotos')||s.mine||navigator.onLine===false) return null;
   /* a stored picture with no article title was found on Wikimedia Commons near the pin (tools/photo_find.py): such a place
-     needs no Wikipedia article of its own */
-  if(!wikiTitle(s)&&!phxOf(s)) return null;
+     needs no Wikipedia article of its own. Nor does one whose only pictures are in its gallery. */
+  if(!wikiTitle(s)&&!phxOf(s)&&!galMore(s).length&&PHX) return null;
   const box=el('figure',{class:'dphoto',hidden:true});
-  const fill=ph=>{ const img=el('img',{src:ph.src,alt:ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons'),decoding:'async'}); if(ph.w>0&&ph.h>0){ img.width=ph.w; img.height=ph.h; }
-    img.addEventListener('error',()=>{ box.hidden=true; });
-    img.title='Tap to see it larger'; img.addEventListener('click',()=>photoBig(ph));
-    box.append(img,el('figcaption',null,(ph.title?'From Wikipedia\'s article on '+ph.title+'. ':'')+'Photo: '+ph.who+' · '+ph.lic+' · ',ext(ph.page,ph.where)));
-    box.hidden=false; };
+  const cred=ph=>[(ph.title?'From Wikipedia\'s article on '+ph.title+'. ':'')+'Photo: '+ph.who+' · '+ph.lic+' · ',ext(ph.page,ph.where)];
+  const fill=first=>{ const list=(first?[first]:[]).concat(galMore(s)); if(!list.length) return; box.textContent='';
+    if(list.length===1){ const ph=list[0], img=el('img',{src:ph.src,alt:phAlt(ph),decoding:'async'}); if(ph.w>0&&ph.h>0){ img.width=ph.w; img.height=ph.h; }
+      img.addEventListener('error',()=>{ box.hidden=true; });
+      img.title='Tap to see it larger'; img.addEventListener('click',()=>photoBig(ph));
+      box.append(img); if(ph.cap||ph.odd) box.append(el('p',{class:'galw'},ph.odd?el('span',{class:'tag galodd',text:'Odd find'}):null,ph.odd&&ph.cap?' ':'',ph.cap));
+      box.append(el('figcaption',null,...cred(ph))); box.hidden=false; return; }
+    /* several: one box of one height, so the page does not hop from a wide picture to a tall one */
+    let at=Math.min(list.length-1,GALI.get(s.id)||0); if(GALWANT&&GALWANT.id===s.id){ const k=list.findIndex(ph=>ph.src===GALWANT.src); if(k>=0) at=k; GALWANT=null; }
+    const img=el('img',{alt:'',decoding:'async',draggable:'false',title:'Tap to see it larger'}), num=el('span',{class:'galn'}), words=el('p',{class:'galw'}), capn=el('figcaption'), bad=new Set();
+    const show=k=>{ at=(k+list.length)%list.length; const ph=list[at]; GALI.set(s.id,at); img.src=ph.src; img.alt=phAlt(ph); num.textContent=(at+1)+' of '+list.length;
+      words.textContent=''; if(ph.odd) words.append(el('span',{class:'tag galodd',text:'Odd find'}),' '); words.append(ph.cap||'\u00a0'); capn.textContent=''; capn.append(...cred(ph)); };
+    img.addEventListener('error',()=>{ bad.add(at); if(bad.size>=list.length){ box.hidden=true; return; } show(at+1); });      /* one that will not load is passed over; none at all, and the box goes */
+    const gb=el('div',{class:'galbox'},img,num,el('button',{class:'galprev',type:'button','aria-label':'The photograph before',onclick:()=>show(at-1)},'\u2039'),el('button',{class:'galnext',type:'button','aria-label':'The next photograph',onclick:()=>show(at+1)},'\u203a'));
+    mediaSwipe(gb,d=>show(at+d),()=>photoBig(list[at],list,at,show));
+    box.classList.add('gal'); box.append(gb,words,capn); show(at); box.hidden=false; };
+  if(!PHX){ phxLoad().then(()=>{ if(!box.isConnected) return; const k=phxOf(s); if(k||(k===0||!wikiTitle(s))) fill(k||null); else placePhoto(s).then(ph=>{ if(box.isConnected&&(ph||galMore(s).length)) fill(ph||null); }); }); return box; }
   const known=phxOf(s);
-  if(known===0) return null;                 /* looked up ahead of time: nothing usable */
+  if(known===0){ if(!galMore(s).length) return null; fill(null); return box; }      /* looked up ahead of time: nothing usable of its own; its gallery, if it has one */
   if(known){ fill(known); return box; }      /* known ahead of time: in the page from the first frame, so nothing moves */
-  placePhoto(s).then(ph=>{ if(!ph||!box.isConnected) return; fill(ph); });
+  if(!wikiTitle(s)){ fill(null); return box; }
+  placePhoto(s).then(ph=>{ if(!box.isConnected||(!ph&&!galMore(s).length)) return; fill(ph||null); });
   return box; }
 /* The head of a place page cuts a long name to two lines when the phone is on its side. When that happens the whole name
    is written at the top of the part that scrolls, so nothing is lost. Asked again when the window changes shape. */
@@ -3051,6 +3094,8 @@ const tipDay=s=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s.tip||''); return m?' 
 function sendRow(s){ const day=(U.sent||{})[s.id], wrap=el('div',{class:'sendrow'}), pub=day?nearPub(s,true,pinMade(s.id)):null;
   /* where it stands, in a line of its own (the owner, December 7, 2026: "it's not super clear if you've already sent a place ... and it
      hasn't been accepted yet"): sent and waiting, or on the public Atlas (a copy kept showing with "Show my copy") */
+  { const inId=((((U.sentPh||{})[s.id]||{}).h)||[]).map(h=>PHD[h]).find(v=>typeof v==='string'), inP=inId&&BASE.find(q=>q.id===inId);      /* a photo sent from this pin was taken for a place: an odd find, inside the landmark beside it */
+    if(inP&&!(pub&&pub.id===inP.id)) wrap.append(el('p',{id:'sent-in',class:'sstat on'},'Its photo is on the public Atlas, inside: '+inP.name),el('div',{class:'row',style:'margin-bottom:6px'},el('button',{class:'btn sm',type:'button',id:'sent-in-open',onclick:()=>select(inP,null)},'Open it'))); }
   if(day) wrap.append(el('p',{id:'sent-stat',class:'sstat '+(pub?'on':'wait')},pub?'On the public Atlas: '+pub.name:'Sent '+sentDay(day)+' \u00b7 waiting to be researched'));
   if(pub){ wrap.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'sent-open',onclick:()=>select(pub,null)},'Open it')),
       el('small',{class:'snote',style:'display:block;margin-top:4px',text:'The public Atlas has this place now; this is your own copy of it.'})); return wrap; }
@@ -3455,6 +3500,13 @@ async function phBox(s,files){ const host=$('#sendph-at'); if(!host) return; hos
   for(const f of files){ try{ list.push(await phShrink(f)); }catch(e){ bad++; } }
   if(!box.isConnected){ list.forEach(ph=>URL.revokeObjectURL(ph.url)); return; }
   phDraw(s,box,list,{bad:bad,over:over}); }
+/* An odd find's photo goes inside the landmark it stands beside (the owner, December 7, 2026: "Maybe they could be inside the pin or
+   something?"). The place offered: the nearest public place within 60 m of a pin whose kind is "Odd find". Sent for it, the photo
+   carries that place's id, the words "Odd find: <the pin's name>" and the pin's own position, and is put in that place's gallery when
+   somebody has looked (tools/photo_inbox.py take --more --odd --at row). */
+function phFor(s){ if(!s.mine||s.cat!=='curio') return null; const k=Math.cos(s.lat*Math.PI/180); let best=null, bd=60;
+  for(const b of BASE){ const dy=(b.lat-s.lat)*111320; if(dy>60||dy<-60) continue; const dx=(b.lon-s.lon)*111320*k; if(dx>60||dx<-60) continue; const d=Math.hypot(dx,dy); if(d<=bd){ bd=d; best=b; } }
+  return best; }
 function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===1, shut=()=>{ list.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
   if(n){ const strip=el('div',{class:'sendph-ts'}); list.forEach(ph=>strip.append(el('span',{class:'sendph-t'},el('img',{src:ph.url,alt:''}),
       el('button',{type:'button',class:'sendph-x','aria-label':'Leave this one out',title:'Leave this one out',onclick:()=>{ list.splice(list.indexOf(ph),1); URL.revokeObjectURL(ph.url); if(list.length) phDraw(s,box,list,o); else box.remove(); }},'×')))); box.append(strip); }
@@ -3467,13 +3519,15 @@ function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===
   if(tick){ tick.addEventListener('change',()=>{ send.disabled=!tick.checked; });
     box.append(el('label',{class:'ph-okl',for:'ph-ok'},tick,el('span',null,(one?'I took this photo and share it':'I took these photos and share them')+' under CC BY 4.0: anyone may use '+(one?'it':'them')+', with credit. ',ext(PH.about,'What that means')))); }
   box.append(cred||el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:'Credited to '+name+'.'}));
+  const near=phFor(s), forK=near?el('input',{type:'checkbox',id:'ph-for',checked:!o.own}):null;
+  if(forK){ forK.addEventListener('change',()=>{ o.own=!forK.checked; }); box.append(el('label',{class:'ph-okl',for:'ph-for'},forK,el('span',null,'Put '+(one?'it':'them')+' inside \u201c'+cut(near.name,48)+'\u201d, the place beside this odd find. Untick to send '+(one?'it':'them')+' as a place of its own.'))); }
   box.append(el('div',{class:'row'},send,el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Cancel')),
     el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Location and camera details are removed before '+(one?'it leaves':'they leave')+' this device. '+(one?'It shows':'They show')+' on the public Atlas once '+(one?'it has':'they have')+' been looked at.'+(need?'':' Shared under CC BY 4.0, as you agreed before.')}));
-  send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); phGo(s,box,list); }); }
-async function phGo(s,box,list){ box.textContent=''; const say=el('p',{id:'ph-say',class:'snote ph-wait',style:'display:block'}); box.append(say);
+  send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); phGo(s,box,list,forK&&forK.checked?near:null); }); }
+async function phGo(s,box,list,into){ box.textContent=''; const say=el('p',{id:'ph-say',class:'snote ph-wait',style:'display:block'}); box.append(say);
   let done=0, why='', blind=0; const left=[], hs=[], mids=[];
   for(let i=0;i<list.length;i++){ say.textContent='Sending '+(list.length>1?(i+1)+' of '+list.length:'the photo')+'…';
-    try{ const r=await phPost(s,list[i]);
+    try{ const r=await phPost(s,list[i],into);
       if(r.ok){ done++; if(r.blind) blind++; hs.push(r.h||''); if(list[i].mid) mids.push([list[i].mid,r.h||'']); URL.revokeObjectURL(list[i].url); }
       else { why=r.say||'The Atlas did not take it.'; dlog('photo','not taken for '+s.id+': '+(r.why||'no reason given')); left.push(...list.slice(i)); break; } }
     catch(e){ why=(e&&e.message)||'Try again in a moment.'; dlog('photo','could not be sent for '+s.id+': '+why); left.push(...list.slice(i)); break; } }
@@ -3481,15 +3535,15 @@ async function phGo(s,box,list){ box.textContent=''; const say=el('p',{id:'ph-sa
     hs.forEach(h=>{ if(h&&H.indexOf(h)>=0) return; n++; if(h) H.push(h); });      /* the same picture sent twice is one picture: the receiver keeps it once too */
     U.sentPh[s.id]=Object.assign({n:n,d:day},H.length?{h:H.slice(-80)}:{});
     mids.forEach(x=>{ if(!U.sentMv) U.sentMv={}; U.sentMv[x[0]]={d:day,h:x[1],to:s.id}; }); saveNow();
-    dlog('photo',phCount(done)+' sent to the public Atlas for '+s.id+(blind?', '+blind+' without an answer the browser would show':'')); }
+    dlog('photo',phCount(done)+' sent to the public Atlas for '+s.id+(into?', to go inside '+into.id:'')+(blind?', '+blind+' without an answer the browser would show':'')); }
   box.textContent=''; const shut=()=>{ left.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
   if(done) box.append(el('p',{class:'ph-done',text:'Sent '+phCount(done)+'. Thank you. '+(done===1?'It shows':'They show')+' on the public Atlas once '+(done===1?'it has':'they have')+' been looked at.'}));
   if(left.length) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:(left.length===1?(done?'One photo':'The photo'):left.length+' photos')+' could not be sent. '+why}),
-    el('div',{class:'row'},el('button',{class:'btn sm pri',type:'button',id:'ph-again',onclick:()=>phGo(s,box,left)},'Try again'),el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
+    el('div',{class:'row'},el('button',{class:'btn sm pri',type:'button',id:'ph-again',onclick:()=>phGo(s,box,left,into)},'Try again'),el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
   else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
   if(done) phStatDraw(s); }
-async function phPost(s,ph){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
-  const o={v:1,place:s.mine?'':s.id,name:cut(s.name||'',120),lat:+(+s.lat).toFixed(6),lon:+(+s.lon).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
+async function phPost(s,ph,into){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
+  const o={v:1,place:into?into.id:(s.mine?'':s.id),name:cut((into?'Odd find: ':'')+(s.name||''),120),lat:+(+s.lat).toFixed(6),lon:+(+s.lon).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
   let sha=''; try{ sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}      /* kept by its first twelve letters, to say later what came of it */
   const h12=sha.slice(0,12);
   if(pref('sign')){ try{ if(!sha) throw new Error('the picture could not be hashed'); const S=await sigInit(), t=Math.floor(Date.now()/60000);
@@ -3706,6 +3760,8 @@ const TRY=[
   {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
   {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
+  {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
+  {id:'odd-inside',since:'0.1.307',what:'An odd find goes inside the place beside it',how:'Make a pin next to a place the Atlas has and mark it "Odd find". Tap "Send a photo": the box offers to put it inside that place, already ticked. Once I have looked at it, the photo is in that place\u2019s gallery, marked Odd find, with a small dot on the map when you zoom right in; tap the dot to open it. Your pin then says "Its photo is on the public Atlas, inside: \u2026".'},
   {id:'odd-keeps-pin',since:'0.1.305',what:'An odd find keeps its pin beside a landmark',how:'Mark a pin "Odd find" next to a place the Atlas has, and send it. Its pin should stay on the map, and its page should say "Sent \u2026 waiting to be researched", not "On the public Atlas". An ordinary pin sent from the same spot still steps aside for the place.'},
   {id:'sent-status',since:'0.1.303',what:'What you sent, and where it stands',how:'Open a pin you sent to the Atlas: under its name it says "Sent \u2026 waiting to be researched", or "On the public Atlas". Send a photo from a place: the page then says how many you sent and what came of each. A walk photo you sent from its card says "Sent to the Atlas" where the button was. Settings has "What I\u2019ve sent" with all of it. Photos sent before this build are counted, but the app cannot tell what came of them.'},
   {id:'send-from-card',since:'0.1.301',what:'Send a walk\'s photo from its own card',how:'Open a walk, tap one of its photos that sits on a pin, and tap "Send to the Atlas" beside "Its pin". The pin should open with that photo already in the box: tap Send.',app:1},
@@ -3847,7 +3903,8 @@ function renderGuide(){
     el('span',null,el('span',{class:'dot mine',style:'--c:#666'}),'Diamond: a place you added'),
     el('span',null,ring('#888'),'Dashed ring: the pin is approximate'),
     el('span',null,ring('#f59e0b'),'Amber ring: a walk passed it'),
-    el('span',null,el('span',{style:'flex:none',text:'🔥'}),'Flame: it burned'));
+    el('span',null,el('span',{style:'flex:none',text:'🔥'}),'Flame: it burned'),
+    el('span',null,el('span',{style:'flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:'+CAT.curio[1]+';box-shadow:0 0 0 2px #fff,0 0 0 3px #999'}),'Small dot, zoomed right in: an odd find at a place'));
   v.append(el('div',{class:'pad guide-legend'},el('h3',{text:'Legend'}),cats,shapes,
     el('div',{class:'legend',style:'margin-top:8px'},Object.keys(LK).map(k=>el('span',null,el('span',{class:'sw'+(LK[k][2]?' dash':''),style:'--c:'+LK[k][1]}),LK[k][0])))));
   v.append(sec('Find places',false,[UL([

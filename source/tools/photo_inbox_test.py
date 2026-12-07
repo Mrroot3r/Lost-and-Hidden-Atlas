@@ -123,6 +123,18 @@ ok('what came of each photo, for the place data: the place it was taken for, 0 n
 r = run('fetch', ID['f-fake']); r2 = run('take', ID['f-fake'], '--nobody', '--replace')
 ok('a held photo can be taken later, and then counts as taken', r.returncode == 0 and r2.returncode == 0 and PI.outcomes(repo).get(ID['f-fake']) == 'mill-race-example', r2.all + str(PI.outcomes(repo)))
 ok('with nothing dealt with there is nothing to say', PI.outcomes(os.path.join(d, 'no-such-repo')) == {})
+# ---- a place's gallery, and an odd find sent for the landmark it stands beside (December 7, 2026). The app sends an odd find's photo
+#      with the landmark's id, the words "Odd find: <its name>" and the pin's own position; taking it with --more puts it in the gallery.
+PICS['f-odd'] = jpeg((40, 160, 90)); ROWS.append(row(9, '2026-06-30T09:00:00Z', 'old-kiln-example', 'Odd find: Iron door of the firebox', 42.00011, -73.80004, 'Example Walker', 'f-odd')); ID['f-odd'] = sha(PICS['f-odd'])[:12]
+r = run('list')
+ok('a photo sent as an odd find for a place is listed as one', ID['f-odd'] in r.stdout and 'odd find' in r.stdout.lower() and '--more' in r.stdout, r.stdout)
+r = run('fetch', ID['f-odd']); r2 = run('take', ID['f-odd'], '--nobody')
+ok('a place that has its photograph is not given another by accident: the tool names --replace and --more', r.returncode == 0 and r2.returncode != 0 and '--more' in r2.all and '--replace' in r2.all, r2.all)
+r = run('take', ID['f-odd'], '--nobody', '--more', '--caption', 'Iron door of the firebox', '--odd', '--at', 'row')
+M = pf.all_more(tools).get('old-kiln-example', []); L = json.load(open(os.path.join(repo, 'source', 'photos', 'own', 'sent.json')))
+ok('taken with --more it joins the place\'s gallery, with its words, the odd-find mark and the position it was sent with', r.returncode == 0 and len(M) == 1 and M[0][3] == 'Example Walker' and M[0][8] == 'Iron door of the firebox' and M[0][9] == 1 and abs(M[0][10] - 42.00011) < 1e-9 and abs(M[0][11] + 73.80004) < 1e-9, r.all + str(M))
+ok('the record of what its sender agreed to is kept under the photograph\'s own name', L.get('old-kiln-example--' + ID['f-odd'], {}).get('by') == 'Example Walker' and L.get('old-kiln-example', {}).get('by') == 'Example Walker', sorted(L))
+ok('and the sender\'s phone will be told it is on the Atlas, at that place', PI.outcomes(repo).get(ID['f-odd']) == 'old-kiln-example', PI.outcomes(repo))
 # a row that names one picture while the folder holds another under its file: the hash in the row is of a picture nobody sent
 PICS['f-swap'] = jpeg((1, 2, 3)); ghost = sha(b'a picture that was never sent'); ROWS.append({'n': 8, 'v': ['2026-06-29T16:00:00Z', 'old-kiln-example', 'Old kiln', 42.0, -73.8, 'Swapper', 'p1', 'web 1', 5000, ghost, 'f-swap', '', '', '']})
 bad = ghost[:12]; run('list'); r = run('fetch', bad)

@@ -100,7 +100,26 @@ pic('one.jpg', 1200, 900, (90, 110, 150)); pic('two.jpg', 800, 1000, (150, 100, 
     ok('a sent odd find on the spot of a public odd find still steps aside for it', !shown.c, JSON.stringify([odd, shown]));
     const flip = await p.evaluate(() => { const C = window.__atlasNM.custom(), o = C.find(q => q.id === 'my-oddj'), has = () => window.__atlasNM.sites().some(q => q.id === 'my-oddj'); o.cat = 'landmark'; const a = has(); o.cat = 'curio'; const b = has(); return [a, b]; });
     ok('the rule follows the pin\'s kind at once: made an ordinary place it steps aside, made an odd find again it is back', flip[0] === false && flip[1] === true, JSON.stringify(flip));
-    await patch("delete U.sent['my-oddj']; delete U.sent['my-oddc']; U.custom=(U.custom||[]).filter(x=>x.id!=='my-oddj'&&x.id!=='my-oddc');"); await open('joliet-iron-works'); await done({ '0123456789ab': 'joliet-iron-works' }); }
+    // ---- an odd find's photo goes inside the landmark beside it (December 7, 2026: "Maybe they could be inside the pin or something?").
+    //      Sending a photo from an odd-find pin that stands within 60 m of a public place offers that place, ticked: the photo then
+    //      goes with the place's id, the words "Odd find: <the pin's name>" and the pin's own position, to sit in that place's gallery
+    //      with a dot of its own. Unticked, it goes as the pin's own, as before. An ordinary pin gets no such offer.
+    const forBox = () => p.evaluate(() => { const k = document.querySelector('#sendph #ph-for'), l = k && k.closest('label'); return k ? { on: k.checked, says: l ? l.textContent.replace(/\s+/g, ' ').trim() : '' } : null; });
+    const oddPin = await p.evaluate(() => window.__atlasNM.custom().find(q => q.id === 'my-oddj'));
+    await pick(['three.jpg']); let F = await forBox();
+    ok('sending a photo from an odd find beside a place offers to put it inside that place, by name, already ticked', !!F && F.on && /Joliet Iron Works/i.test(F.says), JSON.stringify(F));
+    let g0 = got.length; await send(); let o = JSON.parse(got[got.length - 1] || '{}');
+    ok('ticked, it goes for that place, as an odd find with the pin\'s name and the pin\'s own position', got.length === g0 + 1 && o.place === 'joliet-iron-works' && o.name === 'Odd find: Carved keystone' && Math.abs(o.lat - oddPin.lat) < 1e-6 && Math.abs(o.lon - oddPin.lon) < 1e-6, JSON.stringify(Object.assign({}, o, { img: '...' })));
+    const oh = h12(got.length - 1);
+    await p.click('#ph-cancel'); await p.setInputFiles('#ph-file', [path.join(dir, 'one.jpg')]); await p.waitForFunction(() => { const x = document.querySelector('#sendph'); return x && !x.querySelector('.ph-wait'); }, null, { timeout: 20000 }); await p.waitForTimeout(200);
+    await p.uncheck('#ph-for'); g0 = got.length; await send(); o = JSON.parse(got[got.length - 1] || '{}');
+    ok('unticked, it goes as the pin\'s own photo, as before', got.length === g0 + 1 && o.place === '' && o.name === 'Carved keystone', JSON.stringify(Object.assign({}, o, { img: '...' })));
+    await p.click('#ph-cancel'); await done({ [oh]: 'joliet-iron-works' }); await go('my-oddj');
+    const ins = await p.evaluate(() => { const e = document.querySelector('#v-detail #sent-in'), b = document.querySelector('#v-detail #sent-in-open'); return { says: e ? e.textContent.replace(/\s+/g, ' ').trim() : null, cls: e ? e.className : '', open: !!b }; });
+    ok('once that photo has been taken, the pin\'s page says it is on the public Atlas inside that place, with a way there', /on the public Atlas/i.test(ins.says || '') && /Joliet Iron Works/i.test(ins.says || '') && /\bon\b/.test(ins.cls) && ins.open, JSON.stringify(ins));
+    await go('my-barn'); await pick(['two.jpg']);
+    ok('an odd find with no place near it gets no such offer', await forBox() === null, JSON.stringify(await forBox())); await p.click('#ph-cancel');
+    await patch("delete U.sent['my-oddj']; delete U.sent['my-oddc']; U.custom=(U.custom||[]).filter(x=>x.id!=='my-oddj'&&x.id!=='my-oddc'); delete (U.sentPh||{})['my-oddj'];"); await open('joliet-iron-works'); await done({ '0123456789ab': 'joliet-iron-works' }); }
 
   // ---- one list of it all, in Settings
   const settings = async () => { await p.click('#lb-opt'); await p.waitForTimeout(300); await p.click('#sheet-set'); await p.waitForTimeout(500); };
