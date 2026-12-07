@@ -122,14 +122,17 @@ const save=debounce(()=>{ try{ localStorage.setItem(LS,JSON.stringify(U)); }catc
 const pinMade=id=>{ const m=/^my-([0-9a-z]{8})/.exec(String(id||'')), t=m?parseInt(m[1],36):NaN; return t>1704067200000&&t<Date.now()+864e5?t:NaN; };
 const tipOld=(b,made)=>{ if(!(made>0)) return true; const t=Date.parse(b.tip); return !(t>0)||made<=t+2*864e5; };      /* could this pin be the one that place's tip came from? */
 let twinKey=null, twinMap=new Map();
-function twins(){ const C=U.custom||[], key=C.map(x=>x.id+':'+x.lat+','+x.lon).join('|')+'#'+Object.keys(U.sent||{}).join()+'#'+Object.keys(U.keep||{}).join();
+function twins(){ const C=U.custom||[], key=C.map(x=>x.id+':'+x.lat+','+x.lon+','+x.cat).join('|')+'#'+Object.keys(U.sent||{}).join()+'#'+Object.keys(U.keep||{}).join();
   if(key===twinKey) return twinMap; twinKey=key; twinMap=new Map();
   C.forEach(m=>{ if((U.keep||{})[m.id]) return; const best=nearPub(m,!!(U.sent||{})[m.id],pinMade(m.id)); if(best) twinMap.set(m.id,best.id); });
   return twinMap; }
 /* the public place a pin at m would step aside for: the nearest within 80 m that came from a reader's tip (and, when the pin's age is
-   given, a tip no older than the pin), or within 40 m of any public place once the pin was sent */
-function nearPub(m,sent,made){ const k=Math.cos(m.lat*Math.PI/180); let best=null, bd=1e9;
-  for(const b of BASE){ const dy=(b.lat-m.lat)*111320; if(dy>80||dy<-80) continue; const dx=(b.lon-m.lon)*111320*k; if(dx>80||dx<-80) continue; const d=Math.hypot(dx,dy);
+   given, a tip no older than the pin), or within 40 m of any public place once the pin was sent. For an odd find, only a public odd find. */
+function nearPub(m,sent,made){ const k=Math.cos(m.lat*Math.PI/180), odd=m.cat==='curio'; let best=null, bd=1e9;
+  /* An odd find (a pin the reader marked "Odd find": a statue by the door, a carved stone, a railing) is nearly always beside a building
+     the Atlas has, and is not that building: it steps aside only for a public odd find (the owner, December 7, 2026: "I want to make it
+     so odd finds automatically place anyways since they are often going right be around existing landmarks"). */
+  for(const b of BASE){ if(odd&&b.cat!=='curio') continue; const dy=(b.lat-m.lat)*111320; if(dy>80||dy<-80) continue; const dx=(b.lon-m.lon)*111320*k; if(dx>80||dx<-80) continue; const d=Math.hypot(dx,dy);
     if(d<bd&&((b.tip&&d<=80&&tipOld(b,made))||(sent&&d<=40))){ bd=d; best=b; } }
   return best; }
 const twinsOf=id=>{ const out=[]; twins().forEach((b,m)=>{ if(b===id) out.push(m); }); return out.map(m=>(U.custom||[]).find(x=>x.id===m)).filter(Boolean); };
@@ -3703,6 +3706,7 @@ const TRY=[
   {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
   {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
+  {id:'odd-keeps-pin',since:'0.1.305',what:'An odd find keeps its pin beside a landmark',how:'Mark a pin "Odd find" next to a place the Atlas has, and send it. Its pin should stay on the map, and its page should say "Sent \u2026 waiting to be researched", not "On the public Atlas". An ordinary pin sent from the same spot still steps aside for the place.'},
   {id:'sent-status',since:'0.1.303',what:'What you sent, and where it stands',how:'Open a pin you sent to the Atlas: under its name it says "Sent \u2026 waiting to be researched", or "On the public Atlas". Send a photo from a place: the page then says how many you sent and what came of each. A walk photo you sent from its card says "Sent to the Atlas" where the button was. Settings has "What I\u2019ve sent" with all of it. Photos sent before this build are counted, but the app cannot tell what came of them.'},
   {id:'send-from-card',since:'0.1.301',what:'Send a walk\'s photo from its own card',how:'Open a walk, tap one of its photos that sits on a pin, and tap "Send to the Atlas" beside "Its pin". The pin should open with that photo already in the box: tap Send.',app:1},
   {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
