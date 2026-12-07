@@ -148,6 +148,36 @@ const { chromium } = require('playwright');
   // ---- switched off in Settings, a walk's pictures make no pins
   await p.evaluate(()=>window.__atlasSet('photoPins',false)); const off=await p.evaluate(()=>window.__atlasTrack.pins('logC'));
   ok('with "Pictures taken on a walk make pins" off, none are made',off===0&&!(await mine()).some(x=>x.log==='logC'),String(off));
+  // ---- beside a place the Atlas got from a reader's tip (the owner's walk, December 6, 2026: "It wouldn't make a pin"). He was near
+  //      such a place. A reader's own pin steps aside for one within 80 m, so that the pin a tip came from does not sit on top of
+  //      the public place it became; but that hid every pin he made there that evening, new ones included. The viewer could not find a
+  //      photo's hidden pin, offered "Make a pin here" again, and each tap made one more pin nobody could see: five went with the walk.
+  //      A pin made after the tip cannot be the pin the tip came from: it is shown. The made-up walks here stand beside a real tip place.
+  { const tip=await p.evaluate(()=>{ const T=window.__atlasNM.sites().filter(x=>x.tip&&!x.mine).sort((a,b)=>a.tip<b.tip?-1:1)[0]; return {id:T.id,lat:T.lat,lon:T.lon,tip:T.tip}; });
+    const c2=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}), q=await c2.newPage(); q.on('pageerror',e=>errs.push(e.message));
+    const at2=(x,y)=>[+(tip.lat+y/111320).toFixed(6),+(tip.lon+x/(111320*Math.cos(tip.lat*Math.PI/180))).toFixed(6)], gif='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+    const T1=Math.round(Date.now()/1000)-3600, tpts=[]; for(let i=0;i<30;i++) tpts.push([...at2(20+i*2,30),T1+i*4]);
+    const pic=(n,tt,x,y,pp)=>Object.assign({k:'i',id:n,n:n+'.jpg',t:tt,la:at2(x,y)[0],lo:at2(x,y)[1],th:gif},pp?{pp:pp}:{});
+    const oldId='my-'+(Date.parse(tip.tip)-5*86400000).toString(36);      // a pin made five days before the tip: the one the tip came from
+    const logs=[{id:'logT',name:'Made-up walk by a tip place',site:null,t0:T1,t1:T1+120,pts:tpts,notes:[],media:[pic('t1',T1+20,30,30),pic('t2',T1+60,44,30)]},
+                {id:'logO',name:'Made-up walk, weeks ago',site:null,t0:T1-9000,t1:T1-8880,pts:tpts.map(z=>[z[0],z[1],z[2]-9000]),notes:[],media:[pic('o1',T1-8980,10,15,oldId)]}];
+    const old={id:oldId,mine:true,auto:0,mv:0,name:'The spot I sent in',name2:'',town:'',years:'',reg:'',cat:'curio',st:'standing',prec:'exact',acc:'view',eff:'walk',conf:'lead',lat:at2(10,15)[0],lon:at2(10,15)[1],tags:[],story:'',look:'',hook:'',accn:'',links:[],now:false,from:{log:'logO',ph:1}};
+    await c2.addInitScript(([logs,old])=>{ if(location.protocol==='about:'||sessionStorage.getItem('injT')) return; sessionStorage.setItem('injT','1'); const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')||'{}'); U.logs=logs; U.custom=[old]; localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify(U)); },[logs,old]);
+    await q.goto(url); await q.waitForFunction(()=>window.__atlasMap&&window.__atlasTrack&&window.__atlasNM.sites().length>100); await q.waitForTimeout(500);
+    const state=()=>q.evaluate(()=>{ const C=window.__atlasNM.custom(), S=window.__atlasNM.sites(); return {made:C.filter(x=>x.from&&x.from.log==='logT').map(x=>x.id), shown:C.filter(x=>S.some(y=>y.id===x.id)).map(x=>x.id), all:C.length}; });
+    const view2=()=>q.evaluate(()=>{ const v=document.querySelector('#mview'); return v?{pin:!!v.querySelector('#mv-pin'),mk:!!v.querySelector('#mv-mkpin'),twin:!!v.querySelector('#mv-twin'),says:(v.querySelector('#mv-twin')||{}).textContent||''}:null; });
+    const made2=await q.evaluate(()=>window.__atlasTrack.pins('logT')); await q.waitForTimeout(400); let st=await state();
+    ok('pictures taken 30 m from a place the Atlas got from a tip still make a pin, and the pin is shown',made2===1&&st.made.length===1&&st.shown.includes(st.made[0]),JSON.stringify([made2,st]));
+    ok('the pin the tip came from, made before the tip, still steps aside',!st.shown.includes(oldId)&&st.all===2,JSON.stringify(st));
+    await q.evaluate(()=>window.__atlasTrack.media('logT','t2')); await q.waitForTimeout(600); let V2=await view2();
+    ok('the viewer of a picture on that pin goes to its pin, and does not offer to make another',!!V2&&V2.pin&&!V2.mk,JSON.stringify(V2));
+    await q.evaluate(()=>window.__atlasTrack.media('logO','o1')); await q.waitForTimeout(600); V2=await view2();
+    ok('a picture whose pin has stepped aside says the Atlas has the place, and does not offer to make another pin',!!V2&&V2.twin&&!V2.mk&&!V2.pin&&/Atlas has/.test(V2.says),JSON.stringify(V2));
+    if(V2&&V2.twin){ await q.click('#mview #mv-twin'); await q.waitForTimeout(800); }
+    ok('that button opens the public place',(await q.evaluate(()=>location.hash.slice(1)))===tip.id&&!(await q.evaluate(()=>!!document.querySelector('#mview'))),await q.evaluate(()=>location.hash));
+    st=await state();
+    ok('and through all of it no pin was made that cannot be seen',st.all===2&&st.shown.length===1,JSON.stringify(st));
+    await c2.close(); }
   ok('no script errors',errs.length===0,errs.join(' | '));
   await b.close();
   if(fails.length){ console.log('\n'+fails.length+' FAILED'); process.exit(1); } console.log('\npins test passed');
