@@ -1,0 +1,3 @@
+# Photographs sent with "Add your photo" that have been dealt with (tools/photo_inbox.py): the first twelve letters of the
+# picture's hash, taken (and for which place) or skipped (and why), and the day. Nothing about the sender goes here.
+0a4b6134088d taken 2026-12-07 benjamin-walworth-arnold-house-albany
