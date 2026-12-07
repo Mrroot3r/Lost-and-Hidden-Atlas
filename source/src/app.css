@@ -725,6 +725,11 @@ details>.phs{margin:8px 0 0}
 .sendph-x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;padding:0}
 .ph-okl{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;margin:0 0 8px;cursor:pointer} .ph-okl input{margin:1px 0 0;width:20px;height:20px;flex:none}
 #ph-credit{width:100%;box-sizing:border-box;margin:0 0 8px} .ph-done{margin:0 0 8px;font-weight:600;font-size:14px}
+/* what was sent and where it stands (tools/sentstatus_test.js): waiting in the warning colour, on the Atlas in the good one */
+.sstat{margin:4px 0 6px;font-size:13px;line-height:1.35;color:var(--mute)} .sstat.wait{color:var(--warn);font-weight:600} .sstat.on{color:var(--ok);font-weight:600}
+#ph-stat-at:empty{display:none}
+.sentrow{padding:8px 0;border-top:1px solid var(--line)} .sentrow .sstat{display:block;margin:4px 0 0}
+.mpop .mvsent{align-self:center;font-size:12px;color:var(--mute)}
 .dphoto:not([hidden])+.dmore{position:absolute;top:16px;right:6px;margin:0}
 .dphoto:not([hidden])+.dmore .btn{background:rgba(0,0,0,.62);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none;padding:3px 8px;font-size:12px}
 .story{margin-top:10px} .story p{margin:0 0 8px;max-width:65ch} .story .stbody>p:last-child{margin-bottom:0}

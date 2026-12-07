@@ -1,3 +1,9 @@
 # Photographs sent with "Add your photo" that have been dealt with (tools/photo_inbox.py): the first twelve letters of the
-# picture's hash, taken (and for which place) or skipped (and why), and the day. Nothing about the sender goes here.
+# picture's hash, taken (and for which place), skipped (and why) or held (kept for later, and why), and the day. A later line for the
+# same photo is the one that stands. Nothing about the sender goes here.
 0a4b6134088d taken 2026-12-07 benjamin-walworth-arnold-house-albany
+184c3eb5b35e held 2026-12-07 a close view of a balcony railing on the same house; a place shows one photograph
+4b2e6afb5031 held 2026-12-07 a close view of a balcony railing on the same house; a place shows one photograph
+ee8cf6d72682 held 2026-12-07 a close view of the cornice and its peg blocks on the same house; a place shows one photograph
+aafdc9dffd3b held 2026-12-07 a close view of a window head on the same house; a place shows one photograph
+13fe63528650 skipped 2026-12-07 a made-up test picture from the maintainer, not a photograph of the place

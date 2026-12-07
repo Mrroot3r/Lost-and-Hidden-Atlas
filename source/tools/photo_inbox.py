@@ -6,6 +6,7 @@
    PHOTO_KEY=<the review key>  python3 tools/photo_inbox.py fetch <id>
                                python3 tools/photo_inbox.py take <id> --nobody [--place <place id>] [--replace]
                                python3 tools/photo_inbox.py skip <id> "<why it is not used>"
+                               python3 tools/photo_inbox.py hold <id> "<why it is kept and not shown yet>"
    PHOTO_KEY=<the review key>  python3 tools/photo_inbox.py drop <id>
    (every command takes  --clone <the repository> ; without it the usual clone is used)
 
@@ -16,6 +17,9 @@ take   after looking: the picture goes through tools/ownphoto.py (upright, 1280 
        and onto the place, credited to the name its sender gave, CC BY 4.0. --nobody is your word that you looked and nobody can be
        recognised in it. A photo sent for a pin of the sender's own has no place id: give the place it turned out to be with --place.
 skip   it is not used; say why in a few plain words (they go in a public file: nothing about the sender).
+hold   it is good and there is no room for it yet (a place shows one photograph, and this is another view): it is kept. Its file
+       stays in the folder, it is not listed as waiting ( list --held  shows the held ones), and it can be taken later. The sender's
+       phone says "kept for later", not "not used".
 drop   puts the sent file in the owner's Drive bin once it has been taken or skipped. The row on the sheet stays: it is the record
        of who sent what, and on which terms.
 
@@ -70,14 +74,27 @@ def done(repo):
     p = os.path.join(repo, 'source', 'inbox', 'photos_done.txt'); out = {}
     if os.path.exists(p):
         for line in open(p, encoding='utf-8'):
-            m = re.match(r'([0-9a-f]{12}) (taken|skipped) ', line)
-            if m: out[m.group(1)] = line.strip()
+            m = re.match(r'([0-9a-f]{12}) (taken|skipped|held) ', line)
+            if m: out[m.group(1)] = line.strip()      # a later line for the same photo is what stands (held, then taken)
     return out
+
+def held(D, i):
+    return bool(re.match(r'[0-9a-f]{12} held ', D.get(i, '')))
+
+def outcomes(repo):
+    """{the first twelve letters of a photo's hash: what came of it} for the place data (tools/make.py writes it as 'phd', and the app
+    tells the sender): the id of the place it was taken for, 0 when it is not used, 1 when it is kept for later. A photo that is not
+    here has not been looked at."""
+    out = {}
+    for i, line in done(repo).items():
+        w = line.split(' ', 3)
+        out[i] = (w[3].strip() if len(w) > 3 else '') if w[1] == 'taken' else (1 if w[1] == 'held' else 0)
+    return {i: v for i, v in out.items() if v != ''}
 
 def mark(repo, line):
     p = os.path.join(repo, 'source', 'inbox', 'photos_done.txt'); new = not os.path.exists(p)
     with open(p, 'a', encoding='utf-8') as f:
-        if new: f.write('# Photographs sent with "Add your photo" that have been dealt with (tools/photo_inbox.py): the first twelve letters of the\n# picture\'s hash, taken (and for which place) or skipped (and why), and the day. Nothing about the sender goes here.\n')
+        if new: f.write('# Photographs sent with "Add your photo" that have been dealt with (tools/photo_inbox.py): the first twelve letters of the\n# picture\'s hash, taken (and for which place), skipped (and why) or held (kept for later, and why), and the day. A later line for the\n# same photo is the one that stands. Nothing about the sender goes here.\n')
         f.write(line + '\n')
 
 def signed(r, K):
@@ -118,15 +135,18 @@ def _line(r):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('list', 'fetch', 'take', 'skip', 'drop'): sys.exit(__doc__)
+    if not a or a[0] not in ('list', 'fetch', 'take', 'skip', 'hold', 'drop'): sys.exit(__doc__)
     repo = _arg(a, '--clone') or os.environ.get('ATLAS_CLONE') or '/home/claude/lost-and-hidden-atlas'
     if not os.path.isdir(os.path.join(repo, 'source')): sys.exit('Say where the repository is:  --clone <path to the clone>')
     K = sigrule.keys(os.path.join(repo, 'source', 'inbox', 'keys.txt')); D = done(repo)
     if a[0] == 'list':
         ans = call({'do': 'list'})
         if not ans.get('ok'): sys.exit('The receiver said no: %s' % (ans.get('say') or ans.get('why')))
-        R = rows(ans); _cache(R); Wt = waiting(R, D, K)
-        print('%d photo(s) sent in all, %d waiting to be looked at.' % (len({r['id'] for r in R}), len(Wt)))
+        R = rows(ans); _cache(R); Wt = waiting(R, D, K); Hd = [r for r in waiting(R, {}, K) if held(D, r['id'])]
+        print('%d photo(s) sent in all, %d waiting to be looked at%s.' % (len({r['id'] for r in R}), len(Wt), ', %d kept for later (list --held shows them)' % len(Hd) if Hd else ''))
+        if '--held' in a:
+            for r in Hd: print('  ' + _line(r) + '\n      held: ' + D[r['id']].split(' ', 3)[-1])
+            sys.exit(0)
         for r in Wt: print('  ' + _line(r) + '\n      ' + r['says'])
         if Wt: print('Next:  PHOTO_KEY=...  python3 tools/photo_inbox.py fetch <id>   then LOOK at the picture, then take or skip it.')
         sys.exit(0)
@@ -156,14 +176,20 @@ if __name__ == '__main__':
         print('   saved to %s : open it with the Read tool and LOOK before anything else.' % pic); sys.exit(0)
     if a[0] == 'drop':
         if r['id'] not in D: sys.exit('Take or skip it first: a photo nobody has dealt with stays where it is.')
+        if held(D, r['id']): sys.exit('It is kept for later: its file is what is being kept. Take or skip it first.')
         ans = call({'do': 'drop', 'file': r['file']})
         print('The sent file is in the bin of the owner\'s Drive; its row stays on the sheet.' if ans.get('ok') else 'The receiver did not bin it: %s' % (ans.get('say') or ans.get('why'))); sys.exit(0 if ans.get('ok') else 1)
-    if r['id'] in D: sys.exit('Already dealt with: ' + D[r['id']])
+    if r['id'] in D and not held(D, r['id']): sys.exit('Already dealt with: ' + D[r['id']])
     day = datetime.date.today().isoformat()
     if a[0] == 'skip':
         why = re.sub(r'\s+', ' ', a[2] if len(a) > 2 and not a[2].startswith('--') else '').strip()
         if len(why) < 8: sys.exit('Say in a few plain words why it is not used (nothing about the sender: the file is public).')
         mark(repo, '%s skipped %s %s' % (r['id'], day, why[:160])); print('Recorded: %s is not used. Then  drop %s .' % (r['id'], r['id'])); sys.exit(0)
+    if a[0] == 'hold':
+        why = re.sub(r'\s+', ' ', a[2] if len(a) > 2 and not a[2].startswith('--') else '').strip()
+        if len(why) < 8: sys.exit('Say in a few plain words why it is kept and not shown yet (nothing about the sender: the file is public).')
+        if held(D, r['id']): sys.exit('Already kept for later: ' + D[r['id']])
+        mark(repo, '%s held %s %s' % (r['id'], day, why[:160])); print('Recorded: %s is kept for later. Its file stays in the folder.' % r['id']); sys.exit(0)
     # take
     if not os.path.exists(pic) or hashlib.sha256(open(pic, 'rb').read()).hexdigest() != r['sha']: sys.exit('Fetch it first (photo_inbox.py fetch %s) and look at it.' % r['id'])
     if r['terms'] not in TERMS: sys.exit('It came under terms "%s", which the Atlas does not know. It cannot be used.' % r['terms'])

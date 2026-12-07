@@ -54,6 +54,14 @@ data={'v':V,'states':[{'k':s['k'],'name':s['name'],'legal':s['legal'],'regions':
 # where "Add your photo" sends (tools/sendto.py): with no address the button is not shown
 import sendto as _sendto
 if _sendto.photo_to(): data['pto']=_sendto.photo_to()
+# what came of each photograph people sent (source/inbox/photos_done.txt in the repository this workspace was set up from, named in
+# .repo): {the first twelve letters of its hash: the place it was taken for | 1 kept for later | 0 not used}. The app remembers the hash
+# of what it sent and tells the sender where each one stands (tools/sentstatus_test.js). Left out when nothing has been dealt with.
+try:
+    import photo_inbox as _pin
+    _phd=_pin.outcomes(open(R+'.repo').read().strip()) if os.path.exists(R+'.repo') else {}
+except Exception as _e: print('make.py: what came of the sent photographs could not be read (%s); left out'%str(_e)[:80]); _phd={}
+if _phd: data['phd']=_phd
 # The old rail and canal lines, cut up for the hosted copy: one file for each state, a thinned picture of them all, and
 # the index of both, which goes in the page data (tools/lines_split.py). The app uses the index only on the hosted copy.
 import lines_split
