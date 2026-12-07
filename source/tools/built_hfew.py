@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'beaver-ple-stations':('', '', '', '', 'Looked: Read SAH Archipedia, Beaver Heritage Foundation about page and HMdb timeline: they give only 1897 for the passenger station and 1998/2015 museum and event center openings; no construction dates', ''),
+ 'bonneyville-mill-in':('', '', '', '', 'Looked: Read Wikipedia Bonneyville Mill: year 1832 only', ''),
+ 'cfi-steelworks-office-pueblo':('', '', '', '', 'Looked: Read Wikipedia (opened in 1902; built 1901) and steelworks.us archived page (built in 1901): years only, no construction dates', ''),
+ 'etowah-carnegie-library-tn':('', '', '', '', 'Looked: Read NR nomination: constructed 1915 to 1916 by years only, no days or months', ''),
+ 'first-broiler-house-georgetown':('', '', '', '', 'Looked: Read Wikipedia First Broiler House: no construction dates', ''),
+ 'havana-carnegie-library':('', '', '', '', 'Looked: Read Wikipedia Havana Public Library: Carnegie grant and the year 1902 only', ''),
+ 'hotel-kimball-springfield':('', '', '', '', 'Looked: Read Wikipedia: designed 1910, opened 1911, no month/day or construction start', ''),
+ 'mount-vernon-tavern-foster':('', '', '', '', 'Looked: Read Wikipedia Mount Vernon Tavern: no construction or completion dates', ''),
+ 'old-noxubee-county-jail-1870-macon':('', '', '', '', 'Looked: Read NR nomination: built 1870; commissioners appointed August 1870 to draft plans, no start or finish dates for the building', ''),
+ 'onesquethaw-reformed-church':('', '', '', '', 'Looked: Read HMdb marker: no construction dates', ''),
+ 'ruby-theatre-three-forks':('', '', '1916-11-08', 'opened', "National Register nomination form (NRIS 82003169): 'Construction began in May, 1916; the first show in the new building was given on November 8, 1916'", '', '1916-05'),
+ 'santarella-tyringham':('', '', '', '', 'Looked: Read HMdb and Housatonic Heritage pages: no construction or completion dates for the present building', ''),
+ 'shelter-island-windmill':('', '', '', '', 'Looked: Read Wikipedia Shelter Island Windmill: year 1810 only', ''),
+ 'spring-banke-clarksville':('', '', '', '', 'Looked: Read Wikipedia Spring Banke: no construction dates', ''),
+ 'tiffany-glass-building-cleveland':('', '', '1903-09-28', 'opened', "Wikipedia 'Tiffany Glass Building': infobox gives construction started April 1, 1901 (the text says razing of the old structure was scheduled to begin that day); opened to the public September 28, 1903 though not fully completed", 'Wikipedia: safe deposit boxes and vaults completed at end of October 1903', '1901-04-01'),
+ 'trinity-church-roslyn':('', '', '', '', 'Looked: Read Wikipedia: gives only 1906, no cornerstone or dedication dates', ''),
+ 'turlock-carnegie-library-ca':('', '', '', '', 'Looked: Read Wikipedia list of Carnegie libraries in California (grant date only, June 1915) and the NR cover document: no construction or opening dates for this building', ''),
+ 'vandalia-state-house':('', '', '', '', 'Looked: Read Wikipedia: gives only the year 1836, no construction dates', ''),
+ 'waddington-st-pauls-town-hall':('', '', '', '', 'Looked: Read Wikipedia/NY SHPO nomination excerpt, HMdb markers: only years (1818 church, 1884 town hall), no dates for start or finish', ''),
+ 'waverly-carnegie-library':('', '', '1913-04-14', 'completed', "City of Waverly library page: 'The building was completed April 14, 1913'; no start date given on the page", 'Same page, citing the Waverly Journal of July 4, 1913: formal opening June 28, 1913'),
+ 'wood-islands-lighthouse':('', '', '1876-11-01', 'opened', "Wikipedia 'Wood Islands Lighthouse': Parliament appropriated money in 1874 and the site was bought June 1875; finished in autumn 1876 and 'put into operation on 1 November 1876'", ''),
+}
