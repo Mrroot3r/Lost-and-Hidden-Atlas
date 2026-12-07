@@ -1,0 +1,60 @@
+# December 7, 2026: leads from the queue (tools/leadq.py), settled by a scheduled leads session. Five places:
+# St. Patrick Catholic Church (Walla Walla, Washington), the Chockoyotte Creek aqueduct of the Roanoke Canal (Weldon,
+# North Carolina), the Governor's Mansion and the Bremner Hotel (Miramichi, New Brunswick) and the Tong Wo Society
+# building (Kapaau, Hawaii). Sources were read in the session; nothing was checked on the ground.
+from data_b import N
+from data_ma import W
+def HP(t,i): return ['Canadian Register of Historic Places: '+t,'https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=%d'%i]
+BATCH={'key':'leads_dpcg','label':'Leads settled: Walla Walla, Weldon, Miramichi, Kohala','added':'2026-12-07 23:16'}
+PLACES=[
+N('st-patrick-church-walla-walla','St. Patrick Catholic Church','Walla Walla, Washington','wa','worship','standing',46.06304,-118.34373,'exact','open','walk','','1881',
+  'The Catholic parish of Walla Walla dates from 1859, and this Gothic Revival church was dedicated in 1881. Donald MacKay, who had come to the town as a builder in 1880, designed it as his first work as an architect before moving on to Seattle; it is one of only two of his buildings left. It was built as a plain rectangle meant to grow into a cross, and the transepts were added later.',
+  'A Gothic Revival church at West Poplar and Alder streets, with transepts added to the first rectangular nave. In 2023 the parish began a $1.5 million restoration of the sanctuary to its old layout, putting back the altar rail removed in the 1970s; original wood flooring was found under the later sanctuary floor (Walla Walla Union-Bulletin). Open for Mass.',
+  '',
+  'An active parish church, one of three Walla Walla Catholic parishes that share a website. The entrance address is 408 West Poplar Street; street parking. Mass times from the parishes\' own page: some Masses are in Spanish.',
+  [['Walla Walla Catholic Parishes: Mass times','https://wwcatholic.org'],
+   ['Walla Walla Union-Bulletin: Altar restorations underway at historic St. Patrick Catholic Church (2023)','https://www.union-bulletin.com/news/local/altar-restorations-underway-at-walla-walla-s-historic-st-patrick-catholic-church/article_1decea2a-4dcb-11ee-890d-9b0aacbea346.html'],
+   W('Donald MacKay (architect)')],
+  arch='Donald MacKay',archw="Wikipedia, Donald MacKay (architect): contracted to design Saint Patrick's Roman Catholic Church in Walla Walla in 1881",
+  brick='?',hours='Saturday 7 p.m. (Spanish); Sunday 7:30 a.m., 9:30 a.m., noon (Spanish); Tuesday noon; Wednesday and Thursday 5:30 p.m. (Spanish)'),
+N('roanoke-canal-chockoyotte-aqueduct','Roanoke Canal aqueduct over Chockoyotte Creek','Weldon, North Carolina','nc','canal','standing',36.43513,-77.60856,'site','public','walk','canal','1821–1823',
+  'The Roanoke Navigation Company built its canal round the falls of the Roanoke River mostly between 1819 and 1823 and finished it in 1834. Traffic was heavy only for a few years: by 1840 it hardly paid, and by 1860 few boats used it. The aqueduct that carried the canal over Chockoyotte Creek, built 1821 to 1823, survives; the state\'s highway marker calls it the architectural gem of the canal, and it is on the National Register with the canal.',
+  'The early 19th-century aqueduct over Chockoyotte Creek, in Edwin Akers Park on the Roanoke Canal Trail. The trail guide calls it one of the best preserved pieces of canal work of its time and says it is best seen from the observation deck on its south side.',
+  'The canal\'s one great bridge, two hundred years old, in the woods at Weldon.',
+  'On the Roanoke Canal Trail, about mile 6.25 of the 7.5-mile trail from Roanoke Rapids to Weldon. The trail guide on the trail\'s welcome panel says the Aqueduct parking lot (mile 6.1) is a four-minute walk west of it. The trail is run by the Roanoke Canal Commission; its hours were not checked when this was written.',
+  [W('Roanoke Canal'),['HMdb: Welcome to the Roanoke Canal Museum and Trail (trail guide panel)','https://www.hmdb.org/m.asp?m=180515'],
+   ['NC Department of Natural and Cultural Resources: Roanoke Canal (marker E-35)','https://www.dncr.nc.gov/blog/2023/12/12/roanoke-canal-e-35']],
+  th=[36.43394,-77.61108],thn='Aqueduct parking lot, Roanoke Canal Trail (off Aqueduct Road)',brick='?',hours='',
+  apart='roanoke-canal-trail: that entry is the whole canal trail, pinned at the museum in Roanoke Rapids; this is the aqueduct at the Weldon end'),
+N('governors-mansion-miramichi','Governor\'s Mansion (J. Leonard O\'Brien Residence)','Miramichi','nb','landmark','standing',46.98182,-65.55414,'exact','view','drive','','1880, 1896',
+  'A two-and-a-half-storey Classic Revival house built in 1880 by Thomas Dolan Jr. for the lumber company head John O\'Brien, with a matching wing added in 1896. His son J. Leonard O\'Brien, Speaker of the New Brunswick legislature at 26, later an MP and Lieutenant-Governor, lived here while he was Lieutenant-Governor, hence the name; he left nearby Beaubears Island to Parks Canada.',
+  'A two-and-a-half-storey house with a two-storey portico with columns and a pediment, an enclosed two-level veranda with square pillars and a balustrade, wide cornice with double brackets, and a front door with sidelights and fanlight, looking out over the Miramichi River to Beaubears Island. The Register (2008) links a bed and breakfast in the house; whether it still takes guests was not checked. Interior not checked.',
+  '',
+  'At 62 St. Patrick\'s Drive in the former village of Nelson-Miramichi, now part of the city of Miramichi. Look from the road; owner and present use not checked.',
+  [HP('Governor\'s Mansion',8866)],
+  builder='Thomas Dolan Jr.',archw='Canadian Register of Historic Places, Governor\'s Mansion: built in 1880 by Thomas Dolan Jr. for John O\'Brien',
+  brick='?'),
+N('bremner-hotel-miramichi','Bremner Hotel (Twin Elms Farm)','Miramichi','nb','hotel','standing',47.05176,-65.44328,'exact','view','drive','','c. 1824',
+  'A two-and-a-half-storey shingled house built about 1824 on the lot Philip Bremner, a Nova Scotian, took from the Crown early in the 1800s. In the 1830s it was the meeting place, hotel and tavern for the first sawmill and the fishery on nearby Middle Island. Later it was Twin Elms Farm, whose owner was president of the Canadian Jersey Cattle Association.',
+  'An early Maritime vernacular house on a rubble stone foundation, clad in wooden shingles, with its upper windows tight under the eaves, a gabled central porch on double wooden half-columns and a later ell, inside a large old cedar hedge. The Register says the outside has changed little. Interior not checked.',
+  '',
+  'At 2460 Water Street, Miramichi, looking over the river to Middle Island. A private property as far as is known: look from the street; owner and present use not checked.',
+  [HP('Bremner Hotel',5628)],
+  brick='no'),
+N('tong-wo-society-building-kapaau','Tong Wo Society Building','Kapaau, Hawaii','hi','worship','standing',20.22305,-155.76664,'exact','open','drive','','1884–1886',
+  'A Chinese society hall on a hill above the Akoni Pule Highway in North Kohala, where Hakka-speaking laborers came to work the sugar plantations. The society was organized in 1886; it gave its members company, aid, a Taoist place of worship and a place to die and be buried among friends. The society\'s caretaker told Ke Ola Magazine that the land was bought in 1883 and the hall was built in 1884 and completed and dedicated in 1886. Of the six buildings the society once had, only this main hall was left when it was listed on the National Register in 1978.',
+  'A two-storey wooden hall with beveled siding and a gable roof with shed extensions, open verandahs on both floors with turned balusters and thin square posts with scroll-sawn brackets, and calligraphic plaques framing the doors. It once sat on beach rock and now stands on posts and piers; the inside stair was replaced. Upstairs are the altars: in 1978 an older one to Kuan Ti (Kwan Kung), the society\'s patron, and a newer one to Kuan Yin. The society\'s burials were made on the hillside beside the hall; in 1978, 102 of the 600 plots were still filled (the Register form).',
+  '',
+  'Kept by the Tong Wo Society, whose caretaker opens it to the public once a year for the Lunar New Year celebration, a fundraiser (Ke Ola Magazine, 2020). At 53-4358 Akoni Pule Highway, Kapaau; street parking only. At other times look from the road.',
+  [['Ke Ola Magazine: Tong Wo Society\'s Historic Kapa\'au Building Opens Once a Year','https://keolamagazine.com/community/tong-wo-societys-kapaau-building/'],
+   ['National Register nomination form (1978)','https://npgallery.nps.gov/GetAsset/e54fd1e5-e8a3-4549-a340-0a4a5bd2315a'],
+   W('National Register of Historic Places listings on the island of Hawaii')],
+  brick='no',bcol='none',hours='Open to the public once a year, for the Lunar New Year celebration (10 a.m. to 2 p.m. in 2020)'),
+]
+PIN_NOTES={
+'st-patrick-church-walla-walla':'Address lookup (ArcGIS) for 408 West Poplar Street, the parish\'s own address for the church.',
+'roanoke-canal-chockoyotte-aqueduct':'Where the Roanoke Canal Trail crosses Chockoyotte Creek on a bridge in OpenStreetMap, about 250 m east of the Aqueduct parking lot; the trail guide puts the aqueduct a four-minute walk east of that lot.',
+'governors-mansion-miramichi':'Address lookup (ArcGIS) for 62 St. Patrick\'s Drive, the Register\'s address.',
+'bremner-hotel-miramichi':'Address lookup (ArcGIS) for 2460 Water Street, the Register\'s address.',
+'tong-wo-society-building-kapaau':'Address lookup (ArcGIS) for 53-4358 Akoni Pule Highway, the address Ke Ola Magazine gives; the Register list point is about 300 m away.',
+}
