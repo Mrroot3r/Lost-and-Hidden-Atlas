@@ -75,7 +75,7 @@ pic('one.jpg', 1200, 900, (90, 110, 150)); pic('two.jpg', 800, 1000, (150, 100, 
   ok('and the button no longer reads like a first call: "Send again", not highlighted', /^Send again$/.test(P.btn || '') && !P.pri, JSON.stringify(P));
 
   // ---- a pin whose place the public Atlas now has (kept showing with "Show my copy")
-  await p.evaluate(() => { const j = window.__atlasNM.sites().find(q => q.id === 'joliet-iron-works'); window.__atlasNM.addMine({ id: 'my-works', mine: true, name: 'Iron works ruin', name2: '', town: '', years: '', reg: '', cat: 'curio', st: 'ruins', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: +(j.lat + 0.00012).toFixed(6), lon: +(j.lon + 0.00010).toFixed(6), tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); });
+  await p.evaluate(() => { const j = window.__atlasNM.sites().find(q => q.id === 'joliet-iron-works'); window.__atlasNM.addMine({ id: 'my-works', mine: true, name: 'Iron works ruin', name2: '', town: '', years: '', reg: '', cat: 'landmark', st: 'ruins', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: +(j.lat + 0.00012).toFixed(6), lon: +(j.lon + 0.00010).toFixed(6), tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); });
   await patch("U.sent=U.sent||{}; U.sent['my-works']='2026-12-05'; U.keep=U.keep||{}; U.keep['my-works']=1; U.sentPh=U.sentPh||{}; U.sentPh['my-works']={n:1,d:'2026-12-06',h:['0123456789ab']};");
   await open('my-works'); await go('my-works'); P = await pin();
   ok('a sent pin on the spot of a public place says the place is on the public Atlas, by name', /On the public Atlas/.test(P.stat || '') && /Joliet Iron Works/i.test(P.stat || '') && /\bon\b/.test(P.cls) && !/waiting/.test(P.stat || ''), JSON.stringify(P));
@@ -85,6 +85,22 @@ pic('one.jpg', 1200, 900, (90, 110, 150)); pic('two.jpg', 800, 1000, (150, 100, 
   // the pin stepping aside: its photos are counted on the public place's page
   await patch("delete U.keep['my-works'];"); await open('joliet-iron-works'); await done({ '0123456789ab': 'joliet-iron-works' }); await go('joliet-iron-works');
   ok('photos sent from a pin that stepped aside are counted on the public place\'s page', /You sent 3 photos/.test(await stat() || '') && /1 on the Atlas/.test(await stat() || ''), await stat());
+
+  // ---- an odd find beside a landmark (the owner, December 7, 2026: "I want to make it so odd finds automatically place anyways since
+  //      they are often going right be around existing landmarks"). A sent pin within 40 m of a public place steps aside for it, as the
+  //      copy of a place the Atlas now has. An odd find beside a building is not that building: it keeps its pin, and its page does not
+  //      claim the building as its public entry. It steps aside only for a public odd find.
+  { const odd = await p.evaluate(() => { const S = window.__atlasNM.sites(), j = S.find(q => q.id === 'joliet-iron-works'), c = S.find(q => !q.mine && q.cat === 'curio');
+      const mk = (id, name, at, dy) => window.__atlasNM.addMine({ id: id, mine: true, name: name, name2: '', town: '', years: '', reg: '', cat: 'curio', st: 'standing', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: +(at.lat + dy).toFixed(6), lon: at.lon, tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false });
+      mk('my-oddj', 'Carved keystone', j, -0.00010); mk('my-oddc', 'The same curiosity', c, 0.00008); return { curio: c.id, name: c.name, jcat: j.cat }; });
+    await patch("U.sent=U.sent||{}; U.sent['my-oddj']='2026-12-07'; U.sent['my-oddc']='2026-12-07';"); await open('my-oddj'); await go('my-oddj');
+    const shown = await p.evaluate(() => { const S = window.__atlasNM.sites(); return { j: S.some(q => q.id === 'my-oddj'), c: S.some(q => q.id === 'my-oddc') }; }); P = await pin();
+    ok('a sent odd find 11 m from a building keeps its pin', odd.jcat !== 'curio' && shown.j, JSON.stringify([odd, shown]));
+    ok('and its page says it waits to be researched, not that the building beside it is its public entry', /^Sent /.test(P.stat || '') && /waiting to be researched/.test(P.stat || '') && !/On the public Atlas/.test(P.stat || ''), JSON.stringify(P));
+    ok('a sent odd find on the spot of a public odd find still steps aside for it', !shown.c, JSON.stringify([odd, shown]));
+    const flip = await p.evaluate(() => { const C = window.__atlasNM.custom(), o = C.find(q => q.id === 'my-oddj'), has = () => window.__atlasNM.sites().some(q => q.id === 'my-oddj'); o.cat = 'landmark'; const a = has(); o.cat = 'curio'; const b = has(); return [a, b]; });
+    ok('the rule follows the pin\'s kind at once: made an ordinary place it steps aside, made an odd find again it is back', flip[0] === false && flip[1] === true, JSON.stringify(flip));
+    await patch("delete U.sent['my-oddj']; delete U.sent['my-oddc']; U.custom=(U.custom||[]).filter(x=>x.id!=='my-oddj'&&x.id!=='my-oddc');"); await open('joliet-iron-works'); await done({ '0123456789ab': 'joliet-iron-works' }); }
 
   // ---- one list of it all, in Settings
   const settings = async () => { await p.click('#lb-opt'); await p.waitForTimeout(300); await p.click('#sheet-set'); await p.waitForTimeout(500); };
