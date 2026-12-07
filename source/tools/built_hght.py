@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'academy-of-music-philadelphia':('1855-06-18', '', '1857-01-26', 'opened', 'Wikipedia, Academy of Music (Philadelphia): the groundbreaking ceremony was held June 18, 1855, and the venue opened with a grand ball on January 26, 1857.', ''),
+ 'bailey-theatre-camrose':('', '', '', '', "Looked: Read the Canadian Register of Historic Places: 'Built in 1910-11'; years only, no start or opening date.", ''),
+ 'battery-steele':('', '', '', '', "Looked: Read Wikipedia's Battery Steele: 'Completed in 1942' (a bare year, no start date or day; 1940 there is the wider program's start).", ''),
+ 'beecher-bible-rifle-church':('', '', '', '', "Looked: Read Wikipedia's Beecher Bible and Rifle Church ('completed in 1862 after four years of construction') and the Wamego visitor page: a bare year and no start date.", ''),
+ 'belvedere-hotel-baltimore':('', '', '', '', "Looked: Read Wikipedia ('built in 1902-1903') and the NPS record (significant years only): years only, no cornerstone or opening date.", ''),
+ 'butler-island-plantation-ga':('', '', '', '', "Later: Wikipedia answered 429; the Smithsonian article gives only 'built in 1833' (a year), and other listed pages not read.", ''),
+ 'captain-meriwether-lewis-dredge':('', '', '', '', "Looked: Read Wikipedia: launched December 12, 1931 half-complete, and 'completed construction the following year' (1932): a bare year, no start; the launch is not a start.", ''),
+ 'church-of-the-redeemer-greensboro':('', '', '1868-06-14', 'dedicated', "National Register form 87001440 (npgallery): 'The structure was dedicated on June 14, 1868'; the lot was bought February 9, 1867; no start of construction stated.", ''),
+ 'copake-memorial-clock':('', '', '1944-10-29', 'dedicated', 'Wikipedia, Copake Memorial Clock: the date of the original dedication was October 29, 1944; no start date given.', ''),
+ 'fairchild-hall-ksu':('', '', '', '', "Looked: Read K-State's building page: 'Built in 1894 for $70,000'; a year only, no cornerstone, ground or opening date.", ''),
+ 'first-united-baptist-church-lowell':('', '', '', '', "Looked: Read Doors Open Lowell's building sheet ('built in 1826') and the program guide: a year only.", ''),
+ 'hamburg-carnegie-library-pa':('', '1903-10-12', '1904-11-05', 'opened', 'Berks County Public Libraries history of the Hamburg library (berkslibraries.org/branch/hamburg/about-us): the blue marble cornerstone was laid October 12, 1903, and the library opened to the public November 5, 1904.', ''),
+ 'hurley-heritage-museum':('', '', '', '', "Looked: Read the Hurley Heritage Society museum page and walking-tour brochure: no date for this house's building beyond approximate years, no start or finish.", ''),
+ 'monterosa-warrenton':('', '', '', '', 'Later: Wikipedia returned 429; the NPS form is a placeholder; Virginia DHR page gave no dates for the house (only an 1847 stable).', ''),
+ 'moose-jaw-cnr-station':('', '', '', '', "Looked: Read the Canadian Register entry: 'constructed in 1919'; year only, no start or opening date.", ''),
+ 'oakland-memorial-chapel':('', '', '', '', "Looked: Read Wikipedia ('Built in 1838') and two HMdb markers: years only, no cornerstone, ground or dedication date.", ''),
+ 'orland-carnegie-library-ca':('', '', '', '', "Looked: Read Wikipedia's list of California Carnegie libraries (a single date in a column that is not a completion date; not used) and the NPS cover document: no cornerstone, groundbreaking or opening date for Orland.", ''),
+ 'palace-theatre-canton':('', '', '1926-11', 'opened', "Wikipedia, Palace Theatre (Canton, Ohio): 'an atmospheric theater that opened in November 1926' (day not given). The theatre's own site returned 403, so not read. No start date.", ''),
+ 'palmer-island-light':('', '', '1849-08-30', 'occupied', "Lighthousefriends, Palmer Island: the tower 'was erected in 1849'; keeper William Sherman first lit the lamp on August 30, 1849 (first use). No start date given.", ''),
+ 'pima-county-courthouse-tucson':('', '', '', '', 'Looked: Read Wikipedia (designed 1928; categories say completed 1929) and the visitor-site page: years only, no cornerstone, groundbreaking or dedication date.', ''),
+ 'sierraville-school':('', '', '1931-01', 'completed', "National Register nomination (npgallery 100001666_text): 'The new Sierraville School was officially completed in January 1931'; working drawings were done by November 1930; no start date given.", 'The same form says the school was dedicated February 6, 1931 in its auditorium.'),
+ 'smith-baker-center-lowell':('', '', '', '', "Looked: Read MassDevelopment/Lowell Sun ('constructed in 1884'), the UMass Lowell guide ('in 1885, the new church was built') and InsideLowell: years only, no cornerstone or dedication date in the text read.", ''),
+ 'uline-arena-washington-coliseum':('', '', '1941-01-28', 'opened', "Wikipedia, Uline Arena: 'the Uline rink opened on January 28, 1941, with the Ice-Capades' (announced December 28, 1940 as the opening date); the arena was 'under construction' by early 1940, no start day given.", ''),
+ 'worcester-armory-salisbury-street':('', '', '', '', "Looked: Read Lost New England ('completion in 1890') and Historic Buildings of Massachusetts ('built in 1889-1890'): years only.", ''),
+}
