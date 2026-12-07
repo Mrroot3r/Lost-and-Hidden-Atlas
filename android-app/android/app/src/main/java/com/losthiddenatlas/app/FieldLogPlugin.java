@@ -542,7 +542,9 @@ public class FieldLogPlugin extends Plugin {
         return ContentUris.withAppendedId(video ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id.longValue());
     }
 
-    /** thumb({id, kind, size}) -> {data: "data:image/jpeg;base64,..."}: a small preview of one photo or video. */
+    /** thumb({id, kind, size}) -> {data: "data:image/jpeg;base64,..."}: a preview of one photo or video, small for the lists and up to
+     *  1600 on its long side for a photo sent to the public Atlas from its card. The picture is drawn afresh: nothing of the file's
+     *  own (where and when it was taken, the camera) is in it. */
     @PluginMethod
     public void thumb(PluginCall call) {
         Uri uri = mediaUri(call);
@@ -551,7 +553,7 @@ public class FieldLogPlugin extends Plugin {
             return;
         }
         Integer want = call.getInt("size", 256);
-        int size = Math.max(96, Math.min(1024, want == null ? 256 : want));
+        int size = Math.max(96, Math.min(1600, want == null ? 256 : want));
         try {
             Bitmap b;
             ContentResolver cr = getContext().getContentResolver();

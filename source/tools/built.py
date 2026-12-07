@@ -18,7 +18,9 @@ says what counts and holds the rules (the build time and the "Seems impossible" 
    python3 tools/built.py find     places whose write-up names a cornerstone or a groundbreaking and that have no dates yet
 Every date comes from a source opened in the session. Where sources disagree, record one and put the other in --note."""
 import sys,os,re,json,glob,ast,random
-HAND=12      # the most places `next` hands out at a time
+HAND=25      # the most places `next` hands out at a time. It was 12 for a day (December 6, 2026), on a note of December 2-3 that runs
+             # read about half of 25. The runs' own records said otherwise: 25 of 37 runs before the cut had finished all 25, and after it
+             # the runs asked twice and still did about 21. Count the records before changing a batch size (GUIDE.md section 6).
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
 import builtrule as R, normals as NM, lookrule as L
 HEAD='# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).\n# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])\n'
@@ -79,7 +81,7 @@ if __name__=='__main__':
         f=put(pid,row); n=R.merge(table())[1].get(pid,1)
         print('Recorded in %s: %s  a page would not open. %s'%(f,pid,'It will be handed out again another day.' if n<L.TRIES else 'That is the second time, so it will not be handed out again.')); sys.exit(0)
     if a[:1]==['next']:
-        n=min(int(a[1]) if len(a)>1 and a[1].isdigit() else 12,HAND)      # runs handed 25 read about 12 and left the rest (the job notes, December 2-3, 2026): ask again for more
+        n=min(int(a[1]) if len(a)>1 and a[1].isdigit() else 12,HAND)
         d=allrows(); W=R.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
         said=re.compile(r'[^.]*\b(corner-?stone|ground was broken|broke ground|begun|construction began|completed|finished|dedicated|consecrated|opened|built (?:in|between|from))\b[^.]*\.',re.I)
         print('%d place(s) wait for dates; %d of them were built within a year or three by their years and have a source to read. Here are %d:'%(len(W),sum(1 for s in W if R.rank(s)==0),min(n,len(W))))

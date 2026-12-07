@@ -147,6 +147,17 @@ _r=_run('set','e-church','--stone','1850-06-01','--how','The parish history: cor
 _fr=_LF.read(_ff,'FACTS')[0][1] if os.path.exists(_ff) else {}
 ok('set takes who laid the cornerstone along',_r.returncode==0 and _fr.get('e-church',{}).get('laid_by',('',))[0]=='the Grand Lodge of New York' and _fr['e-church']['masonic'][0]=='cornerstone',(_r.stdout+_r.stderr)[-300:])
 shutil.rmtree(_d)
+# ---- how many `next` hands out: 25 when a run asks for 25, and never more. It was cut to 12 for a day on a stale note; the runs' own records
+#      showed they finished 25, and at 12 they asked twice (December 7, 2026)
+_d=tempfile.mkdtemp(); _T=os.path.join(_d,'tools'); os.makedirs(_T); os.makedirs(os.path.join(_d,'build')); os.makedirs(os.path.join(_d,'src'))
+for _f in('built.py','builtrule.py','normals.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
+json.dump([],open(os.path.join(_d,'src','normals.json'),'w'))
+json.dump([dict(id='w-%02d'%i,name='W %d'%i,town='X',st='standing',cat='civic',years='1903–1904',lat=42,lon=-73,links=[['p','https://example.org/w%d'%i]]) for i in range(40)],open(os.path.join(_d,'build','sites.json'),'w'))
+_n=lambda o:len(_re.findall(r'^w-\d\d$',o,_re.M))
+_r=_run('next','25'); ok('next 25 hands out 25 places',_r.returncode==0 and _n(_r.stdout)==25 and 'Here are 25:' in _r.stdout,(_n(_r.stdout),_r.stderr[-200:]))
+_r=_run('next','40'); ok('next never hands out more than 25, whatever is asked',_r.returncode==0 and _n(_r.stdout)==25,(_n(_r.stdout),_r.stderr[-200:]))
+_r=_run('next','8'); ok('next hands out fewer when fewer are asked for',_r.returncode==0 and _n(_r.stdout)==8,(_n(_r.stdout),_r.stderr[-200:]))
+shutil.rmtree(_d)
 # ---- the weather station: none is better than one far away (the owner, November 30, 2026: "60 miles seems about good")
 import normals as NMt
 _N=[['Near Ap',42.0,-73.0,ALB],['Far Ap',45.0,-67.0,ALB]]

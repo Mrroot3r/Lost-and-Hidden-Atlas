@@ -575,7 +575,8 @@ const { chromium } = require('playwright');
         const name=Object.keys(n).sort((a,b)=>n[b]-n[a])[0], one=Object.keys(n).find(k=>n[k]===1); return {name:name,n:n[name],id:S.find(s=>(s.ar||[]).includes(name)).id,one:one,oneId:S.find(s=>(s.ar||[]).includes(one)).id,total:S.length}; });
       ok('architects: the place data names them, and some are on several places',!!pick.name&&pick.n>=5,JSON.stringify(pick));
       await p.goto(url+'#'+pick.id); await p.reload(); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(900);
-      const line=await p.evaluate(()=>{ const l=document.querySelector('#v-detail .archline'); return l?{t:l.textContent,btn:[...l.querySelectorAll('button')].map(b=>b.textContent)}:null; });
+      const line=await p.evaluate(()=>{ const l=[...document.querySelectorAll('#v-detail .archline')].find(x=>/^Architect/.test(x.textContent))||document.querySelector('#v-detail .archline');      /* the line about when it was built has the same look and may come first (it did on December 7, 2026, once the place picked here got a date) */
+        return l?{t:l.textContent,btn:[...l.querySelectorAll('button')].map(b=>b.textContent)}:null; });
       ok('architects: the place page says who, and how many more of theirs are on the Atlas',!!line&&/^Architect: /.test(line.t)&&line.btn.includes(pick.name)&&new RegExp((pick.n-1)+' more on the Atlas').test(line.t),JSON.stringify(line));
       await p.evaluate(n=>{ [...document.querySelectorAll('#v-detail .archline button')].find(b=>b.textContent===n).click(); },pick.name); await p.waitForTimeout(500);
       const got=await p.evaluate(()=>({n:+document.querySelector('#count').textContent.split(' ')[0],chip:(document.querySelector('#linechip')||{}).textContent||'',list:!!document.querySelector('#list li'),detail:(document.querySelector('#v-detail')||{}).hidden}));
