@@ -1,0 +1,15 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bartow-pell-mansion-bronx':{'style':('Greek Revival', "Wikipedia, Bartow-Pell Mansion: it is not known who designed the house (one historian's 1930 claim that his uncle John Bolton built it is reported only as a claim); National Register record 74001220 gives the architect as Unknown.")},
+ 'bass-perry-house-seale':{'style':('Greek Revival', "National Register record 76000355 gives the architect as Unknown; Wikipedia's Bass-Perry House article names nobody (only the Greek Revival style).")},
+ 'bloomville-methodist-church':{'style':('Late Victorian', "National Register record 06001080 lists Hughes, James and Hulselander, L.L. on its architect line; Wikipedia's infobox gives the same two names. Neither says which part each did.")},
+ 'dayton-depot-wa':{'style':('Stick/Eastlake', 'Dayton Chamber of Commerce, Historic Depot page, read: says it was built in 1881 in the Stick/Eastlake style, names no architect or builder.')},
+ 'loup-city-carnegie-library-ne':{'style':('Classical Revival', 'Wikipedia, Loup City Township Carnegie Library: designed in the Classical Revival style by Fiske & Meginnis, built by John Ohlson & Sons; the National Register record 07001326 gives the same (spelling the firm Fiske & Meginnes).')},
+ 'parish-church-st-helena-beaufort':{'style':('Georgian / Federal', "Wikipedia, Parish Church of St. Helena; hiltonhead-sc.com's St. Helena's page; the parish's own front page: read, none names an architect or builder.")},
+ 'sandisfield-arts-center':{'style':('Greek Revival', "National Register nomination (Park Service form, 06000936): the 1839 building contract names Calvin Barker and Munson Crittenden of Otis and Lester Barker and John P. Bentley of South Sandisfield, carpenters, as the contractors who built the meetinghouse to a draft annexed to the contract; the form's Architect/Builder line gives the same two pairs. (The Park Service's short record says Josiah Davis, whom the form itself does not mention.)")},
+ 'spencertown-academy':{'style':('Greek Revival', 'Wikipedia, Spencertown Academy: the local builder Benjamin Ambler did the construction for $2,459; the National Register record (73001174) lists Ambler, Benjamin on its architect line.')},
+ 'tarrytown-music-hall':{'style':('Queen Anne', 'Wikipedia, Tarrytown Music Hall: the infobox gives the architect as Philip Edmunds, and the text says his design exemplified the Queen Anne style.')},
+ 'united-waste-fortress-troy':{'style':('Romanesque', 'National Register nomination 13000054 (Park Service form): says research has yet to find the names of the designer and the contractors of the building; Wikipedia names nobody either.')},
+ 'waupaca-carnegie-library':{'style':('Tudor Revival', 'Wikipedia, Waupaca Free Public Library: built 1913 to 1914 and designed by the architects Parkinson and Dockendorff of La Crosse; the National Register record lists the same firm (and James Starmont, whose part neither source explains, so he is left out).')},
+}
