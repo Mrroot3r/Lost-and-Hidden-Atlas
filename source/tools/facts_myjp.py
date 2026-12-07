@@ -1,0 +1,12 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'banks-arcade-new-orleans':{'built_as':('commercial arcade', 'Wikipedia: two commercial blocks joined by a glass-covered promenade'), 'fire':('1851 damaged', 'Wikipedia: heavily damaged in a fire in 1851'), 'floors':('3', 'SAH Archipedia: three-story'), 'material':('brick', 'SAH Archipedia: three-story brick commercial and office structures'), 'now':('hotel', 'SAH Archipedia: renovated for use as a hotel in 1999')},
+ 'duxbury-pier-light':{'height':('47 ft', 'Wikipedia: the lighthouse stands 47 ft tall'), 'material':('cast iron', 'Plymouth Independent: the distinctive cast-iron lighthouse')},
+ 'hotel-moscow-idaho':{'built_as':('hotel', 'Wikipedia: built as a hotel'), 'fire':('1890 replaced', 'Wikipedia and Latah County Historic Places: built on the site of an earlier hotel that burned in 1890'), 'material':('brick', 'National Register form (1978): light red brick with sandstone trim'), 'style':('Romanesque Revival', 'Wikipedia: designed in the Romanesque Revival style')},
+ 'jenkins-trust-company-brooklyn':{'built_as':('bank and storage warehouse', 'nyc-architecture.com: originally Long Island Storage Warehouse and Jenkins Trust Company')},
+ 'licking-county-tb-sanatorium-newark':{'built_as':('tuberculosis sanatorium', 'HMdb marker 142456'), 'cost':('$250,000', 'HMdb marker 142456: constructed in 1931-1932 at a cost of $250,000'), 'now':('county health department offices', 'HMdb marker 142456')},
+ 'masonic-college-site-lexington-mo':{'built_as':('college', 'Wikipedia, Masonic College'), 'lost':('1932 fire', 'Wikipedia, Masonic College: the building burned on August 20, 1932')},
+ 'university-of-idaho-administration-building':{'fire':('1906 replaced', 'National Register form: replaced an early structure which burned in 1906'), 'floors':('3', 'National Register form: three story'), 'material':('brick', 'National Register form: red brick Tudor-Gothic building'), 'now':('university administration building', 'University of Idaho building page'), 'style':('Tudor Gothic', 'National Register form: Tudor-Gothic')},
+ 'western-female-high-school-baltimore':{'built_as':("girls' high school", 'Baltimore Heritage'), 'now':('middle school', 'Baltimore Heritage: Booker T. Washington Middle School'), 'style':('Romanesque Revival', 'Baltimore Heritage: a Romanesque Revival building')},
+}
