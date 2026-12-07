@@ -1,0 +1,32 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+# or ('?', 'Looked: <what was seen>', '', '') for a look that settled nothing (tools/brick.py unsure)
+BRICK={
+ 'basilica-national-shrine-immaculate-conception-dc':('no', 'Large church of pale cut stone with a blue and gold tiled dome; no brick walls; https://en.wikipedia.org/wiki/Basilica_of_the_National_Shrine_of_the_Immaculate_Conception', 'none', ''),
+ 'carnegie-building-rpi':('yes', 'Three-storey building of dark red-brown brick with pale stone trim and arched windows; https://en.wikipedia.org/wiki/Carnegie_Building_(Troy,_New_York)', 'red', ''),
+ 'fairbank-az':('?', 'Looked: Only picture is the Bureau of Land Management sign, no buildings; does not settle brick', '', ''),
+ 'fidelity-bank-909-walnut-kc':('no', 'Tall tower faced in pale, smooth tan stone or terracotta with green copper roofs; no brick courses to be seen; https://en.wikipedia.org/wiki/909_Walnut', 'maybe', ''),
+ 'fort-gorges':('no', 'Aerial view of a fort with walls of pale cut granite blocks; no brick visible; https://en.wikipedia.org/wiki/Fort_Gorges', 'none', ''),
+ 'glen-haven-village-sleeping-bear':('?', 'Looked: Picture is a road through the village with small wood buildings far off; no single building shown', '', ''),
+ 'hazelwood-green-bay':('some', 'White clapboard house with two red brick chimneys and a brick path; walls are wood; https://en.wikipedia.org/wiki/Hazelwood_(Green_Bay,_Wisconsin)', 'red', ''),
+ 'high-bridge-kentucky-river':('no', 'Aerial view of a steel truss railroad bridge on stone-looking piers; no brick; https://en.wikipedia.org/wiki/High_Bridge_of_Kentucky', 'none', ''),
+ 'hotel-kimball-springfield':('?', 'Looked: Only picture is a colour-tinted old postcard; its colours are not reliable evidence of brick colour', '', ''),
+ 'hudson-falls-village-park-courthouse':('?', 'Looked: Picture shows red-brick shopfronts of the historic district, not the park or the old courthouse; does not settle this place', '', ''),
+ 'hurley-historic-district':('some', 'Rubble stone houses along Main Street with red brick chimneys, and a red brick house at right; walls mostly stone; https://en.wikipedia.org/wiki/Hurley_Historic_District', 'red', ''),
+ 'lainhart-farm-altamont':('?', 'Looked: Article names no picture; none looked at', '', ''),
+ 'mccurdy-log-house-concord':('?', 'Looked: Article names no picture; none looked at', '', ''),
+ 'mission-san-luis-tallahassee':('?', 'Looked: Only picture is the interior of the reconstructed timber and thatch church; no exterior walls or original ruin shown, so it does not settle brick', '', ''),
+ 'noyes-house-museum':('?', 'Looked: Article names no picture; none looked at', '', ''),
+ 'red-hill-bullock':('?', 'Looked: Article names no picture; none looked at', '', ''),
+ 'rensselaerville-hamlet':('?', 'Looked: Picture shows a street of clapboard houses in a whole hamlet; mixed buildings, does not settle one', '', ''),
+ 'retreat-state-hospital-pa':('?', 'Looked: Article names no picture; none looked at', '', ''),
+ 'ruckle-heritage-farm':('?', 'Looked: Only picture is a panorama of an inlet, no buildings', '', ''),
+ 'rutger-park-mansions-utica':('?', 'Looked: Picture shows only the Conkling House (grey stone walls, one brick chimney); the place is two mansions and the other is not shown', '', ''),
+ 'shakespeare-nm':('?', 'Looked: Distant view of the whole ghost town; a few small buildings, walls too small to judge, and several are wood', '', ''),
+ 'shannondale-springs-ruins':('?', 'Looked: Article names no picture; none looked at', '', ''),
+ 'sherwood-jayne-farm-east-setauket':('no', 'Wood-shingled walls; only a sliver of chimney top is visible, too little to judge; https://en.wikipedia.org/wiki/Sherwood-Jayne_House', 'none', ''),
+ 'sleeping-giant-quarry':('?', 'Looked: Pictures are views of the mountain and traprock, not the quarry buildings', '', ''),
+ 'stockton-state-hospital-ca':('?', 'Looked: Only a tinted old postcard; its colours are not reliable, so brick colour cannot be told', '', ''),
+ 'washington-park-buried-brick-walk':('?', 'Looked: Only pictures are tulip-festival and map views of the whole park; the buried brick walk is not shown', '', ''),
+ 'waveland-marshall':('yes', 'Two-storey house with red-brown brick walls, white porch and trim; https://en.wikipedia.org/wiki/Waveland_(Marshall,_Virginia)', 'red', ''),
+}
