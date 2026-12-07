@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'anselm-lincoln-house-malone':('', '', '', '', 'Looked: Wikipedia: house completed 1830 per text/category; no dates of start or finish beyond the year.', ''),
+ 'burlington-depot-red-cloud':('', '', '', '', 'Looked: Wikipedia: constructed in 1897 for the Burlington and Missouri River Railroad; no start or finish date (the April 18 dedication it mentions is of the Cather sites in 1970s, not the construction).', ''),
+ 'chapman-hall-house':('', '', '', '', 'Looked: Wikipedia: built 1754; year only.', ''),
+ 'east-line-meeting-house':('', '', '', '', 'Later: HMdb page read gave no date text; Saratoga County History Center PDF not opened', ''),
+ 'firemans-fountain-chattanooga':('', '', '', '', 'Later: NRHP form at npgallery would not yield text via form.py/page.py; WUTC page not read', ''),
+ 'historic-adams-house-deadwood':('', '', '', '', 'Looked: Wikipedia and City of Deadwood: built in 1892 for Harris and Anna Franklin; year only.', ''),
+ 'kellys-westport-inn-kc':('', '', '', '', 'Looked: Wikipedia: built 1850; only later saloon opening in the Prohibition era; no construction dates.', ''),
+ 'lincoln-school-atchison-ks':('', '', '', '', 'Later: Only source is a Kansas Historical Society county search page that gives no building detail', ''),
+ 'little-falls-carnegie-library-mn':('', '', '1905-02-07', 'opened', "Wikipedia: 'Construction began in 1904 and the library first opened on February 7, 1905' (grant March 14, 1902).", '', '1904'),
+ 'manufacturers-club-philadelphia':('', '', '', '', 'Looked: PhillyHistory blog: no construction dates for the c.1912 building in the text read.', ''),
+ 'mineral-hall-kc':('', '', '', '', 'Looked: Wikipedia: built in fourteen months from 1903 to 1904 for William Rule; gives only years, no start or finish date.', ''),
+ 'mitchell-building-milwaukee':('', '', '', '', 'Looked: Wikipedia: built 1876 (category); no cornerstone, start or finish date in text.', ''),
+ 'old-third-district-courthouse':('', '', '', '', 'Looked: Wikipedia says only built in 1853 by Russell Warren; no cornerstone, start or finish date.', ''),
+ 'orne-covered-bridge':('', '', '', '', 'Looked: Wikipedia: present replica bridge completed in 2000, original burned 1997; year only, no day or start.', ''),
+ 'ponteix-notre-dame-auvergne':('', '', '', '', "Looked: Canadian Register of Historic Places: constructed 1928 to 1930 (register's year-range); no cornerstone or dedication date.", ''),
+ 'ronning-homestead':('', '', '', '', 'Looked: Canadian Register of Historic Places: constructed in 1914; year only.', ''),
+ 'st-johns-episcopal-highgate-falls':('', '', '1834-05-21', 'consecrated', 'Wikipedia: built 1829-1830 by Joel Whitney of Enosburg, consecrated May 21, 1834 by Bishop Hopkins (bare years for the building; only the consecration has a day).', ''),
+ 'st-johns-lutheran-ancram':('', '', '', '', 'Looked: Wikipedia: built in 1847, altered 1854, 1886, 1906; no start or finish date.', ''),
+ 'st-peters-church-wibaux':('', '', '', '', 'Looked: Wikipedia: church completed 1895 per category; text gives no start/finish date (only a window inscription about dedication to St. Peter, undated).', ''),
+ 'storm-lake-carnegie-library-ia':('', '1905-10-12', '1906-09-29', 'dedicated', 'Carnegie Libraries of Iowa project page for Storm Lake: cornerstone date October 12, 1905; opening date Saturday, September 29, 1906 (dedication at the Opera House); Wikipedia also says dedicated September 29, 1906.', ''),
+ 'tyndall-carnegie-library-sd':('', '', '', '', 'Looked: NRHP nomination text: construction in 1917 with Carnegie money; year only. (A line mentions a cornerstone on the building, with no date in the text read.)', ''),
+ 'warrensburg-depot-mo':('', '', '', '', 'Looked: Wikipedia: station opened in 1890 by Missouri Pacific; year only.', ''),
+}
