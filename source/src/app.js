@@ -2101,6 +2101,18 @@ function photoAdd(s,x){ const l=looseLog(), nm=x.name||'photo', on=l.media.find(
 function photoAdded(s,fl){ const l=logById(LOOSE); if(!l||l===fl) return null; const ph=pinPhotos(l,s.id); if(!ph.length) return null;
   const strip=el('div',{class:'phs'}); ph.forEach(m=>strip.append(thumbBtn(l,m)));
   return el('div',{id:'phadd'},el('p',{class:'snote',style:'display:block;margin-top:8px',text:'Added from the phone: '+ph.length+' picture'+(ph.length===1?'':'s')+'. Tap '+(ph.length===1?'it':'one')+' to open it.'}),strip); }
+/* "Send to the Atlas" on the card of a walk's photo that sits on a pin (the owner, December 7, 2026: "my field log from that location
+   needs to have a picture to submit photos right from the photo menu. Because right now I have to go and scroll ... through all my
+   photos and find it"). The phone hands the photo over at the size a sent photo has, the card closes, and the page of its pin (or
+   of the public place its pin stepped aside for) opens with the photo already in the "Add your photo" box: the tick, the name, the
+   sending and the trying again are that box's own. What the phone hands over is a picture drawn afresh, with nothing of the file's. */
+function mvSend(m,to){ const b=el('button',{class:'btn sm',id:'mv-send',type:'button',title:'Send this photo to the public Atlas, for '+to.name},'Send to the Atlas');
+  b.addEventListener('click',()=>{ if(b.disabled) return; b.disabled=true; b.textContent='Getting it ready\u2026';
+    AT.call('thumb',{id:m.id,kind:'image',size:PH.max}).then(r=>fetch(r.data)).then(r=>r.blob()).then(blob=>{
+      dlog('photo',m.n+': to be sent to the public Atlas from its card, for '+to.id); closeMedia(); select(to,null);
+      let n=0; const go=()=>{ const h=$('#sendph-at'); if(h){ phBox(to,[blob]); try{ h.scrollIntoView({block:'center'}); }catch(e){} } else if(++n<40) setTimeout(go,50); }; setTimeout(go,30); })
+    .catch(e=>{ b.disabled=false; b.textContent='Send to the Atlas'; dlog('photo',m.n+': the phone did not hand it over ('+((e&&e.message)||e)+')'); banner('The phone could not hand that photo over.',true,6000); }); });
+  return b; }
 function photoTwin(o,nm,m){ const b=(U.keep||{})[o.id]?null:nearPub(o,!!(U.sent||{})[o.id]); if(!b) return null;      /* asked beside any place from a tip, whatever the pin's age: it is a question, and hides nothing */
   /* The reader is asked (the owner, the same day: "I'd like ... an option to make a new pin anyways, because it is a slightly different
      spot"). Nothing is kept while the question stands: the pin and its photo are taken out, and put back only if the reader says so,
@@ -2248,7 +2260,8 @@ function goMedia(l,m){ if(l.loose){ AT.call('openMedia',{id:m.id,kind:m.k==='v'?
   if(m.k==='i'){ const s=m.pp&&byId(m.pp), tw=m.pp&&!s&&twins().get(m.pp), pub=tw&&BASE.find(q=>q.id===tw);
     if(s) row.append(el('button',{class:'btn sm',id:'mv-pin',type:'button',onclick:()=>{ closeMedia(); select(s,null); }},s.auto?'Its pin':'Its pin: '+String(s.name).slice(0,28)));
     else if(pub) row.append(el('button',{class:'btn sm',id:'mv-twin',type:'button',title:'Your own pin for this photo stepped aside when the public Atlas got the place. Its page can show your copy again.',onclick:()=>{ closeMedia(); select(pub,null); }},'The Atlas has this place: '+String(pub.name).slice(0,24)));      /* its pin is there, stepped aside for the public place: never the offer to make another */
-    else if(l!==rec&&!l.imp&&mPos(l,m)&&!l.notes.some(n=>n.t===m.nt)) row.append(el('button',{class:'btn sm',id:'mv-mkpin',type:'button',onclick:()=>{ const o=photoPinNew(l,m); dlog('hand','pin made by hand for '+m.n+', which had none'); m.pp=o.id; saveNow(); refresh(); closeMedia(); if(shownLog===l.id) showLog(l,false); const y=byId(o.id); if(y) select(y,null); }},'Make a pin here')); }
+    else if(l!==rec&&!l.imp&&mPos(l,m)&&!l.notes.some(n=>n.t===m.nt)) row.append(el('button',{class:'btn sm',id:'mv-mkpin',type:'button',onclick:()=>{ const o=photoPinNew(l,m); dlog('hand','pin made by hand for '+m.n+', which had none'); m.pp=o.id; saveNow(); refresh(); closeMedia(); if(shownLog===l.id) showLog(l,false); const y=byId(o.id); if(y) select(y,null); }},'Make a pin here'));
+    { const to=s||pub; if(to&&NATIVE&&!m.x&&SHARE.photo&&navigator.onLine!==false) row.append(mvSend(m,to)); } }
   if(row.childNodes.length) box.append(row);
   if(m.k==='i'&&l.notes.length){ const sl=el('select',{'aria-label':'Attach this photo to a note'},el('option',{value:''},'Not attached to a note')); l.notes.forEach((x,i)=>sl.append(el('option',{value:String(x.t)},(i+1)+'. '+x.x)));
     sl.value=l.notes.some(x=>x.t===m.nt)?String(m.nt):''; sl.addEventListener('change',()=>{ if(sl.value) m.nt=+sl.value; else delete m.nt; m.fx=1; saveNow(); closeMedia(); if(shownLog===l.id) showLog(l,false); if(view==='log') renderLog(); });
@@ -3654,7 +3667,8 @@ const TRY=[
   {id:'kept-photos',since:'0.1.282',what:'A kept pin keeps its photos',how:'Record a short walk with a photo, name the photo\u2019s pin, then delete the walk. The pin should still show its photo.',app:1},
   {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
-  {id:'pins-by-tip',since:'0.1.297',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
+  {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
+  {id:'send-from-card',since:'0.1.300',what:'Send a walk\'s photo from its own card',how:'Open a walk, tap one of its photos that sits on a pin, and tap "Send to the Atlas" beside "Its pin". The pin should open with that photo already in the box: tap Send.',app:1},
   {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
   {id:'been-rings',since:'0.1.270',what:'Places a walk passed, ringed',how:'Log tab, open a walk, tap "places passed and not marked Visited · show": each gets an amber ring on the map.'},
   {id:'log-short',since:'0.1.270',what:'The short Log tab',how:'Log tab: one line a walk. Tap a walk to open its card, tap its name again to shut it. The page should not hop.'},

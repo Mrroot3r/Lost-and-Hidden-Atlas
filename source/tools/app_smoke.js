@@ -46,7 +46,9 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
         { kind: 'image', id: 9001, name: 'IMG_PLACE.jpg', taken: 1796400000000, modified: 1796400000, bucket: 'Camera' },
         { kind: 'image', id: 9005, name: 'IMG_ATPLACE.jpg', taken: 1796399000000, modified: 1796399000, bucket: 'Camera' }] })
       else if (m === 'photoPlace') res(o.id === 9001 ? { la: 42.853300, lo: -73.894600 } : o.id === 9005 && window.__atPlace ? window.__atPlace : { none: true })   // where a photo says it was taken
-      else if (m === 'thumb') res({ data: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' })
+      else if (m === 'thumb') { s.thumbs = (s.thumbs || []).concat([o.size]).slice(-6);   // a preview is a dot; asked for at full size (to send a photo to the Atlas) it is a real picture
+        if (o.size > 1024) { const c = document.createElement('canvas'); c.width = 1200; c.height = 900; const g = c.getContext('2d'); g.fillStyle = '#7a8a6a'; g.fillRect(0, 0, 1200, 900); g.fillStyle = '#a5503c'; g.fillRect(200, 250, 800, 500); res({ data: c.toDataURL('image/jpeg', 0.9) }); }
+        else res({ data: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }); }
       else res({});
       put(s); }) };
   }, URL0);
@@ -91,6 +93,37 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
     ok('the debug report carries the fixes of each walk, and the phone\'s status', R.where === 'android' && R.walks.length === 1 && /,f,k,42\.85330/.test(R.walks[0].fx || '') && !!R.phone && R.phone.phone === 'Stand-in', JSON.stringify([R.where, (R.walks[0] || {}).fx, R.phone && R.phone.phone]).slice(0, 200)); }
   ok('photos and video from the walk are matched when it ends; screenshots are left out', l.media === 'i:P1.jpg,v:V1.mp4', l.media);
   ok('the log lists them', /1 photo · 1 video/.test(await page.locator('.logitem').first().innerText()));
+  // A walk's photo sent to the public Atlas from its own card (the owner, December 7, 2026: "my field log from that location needs to
+  // have a picture to submit photos right from the photo menu. Because right now I have to go and scroll ... through all my photos").
+  // The card of a photo that sits on a pin gets "Send to the Atlas": the phone hands the photo over at full size, and the place's
+  // own "Add your photo" box opens with it in, so the tick, the name, the sending and the trying again are the same.
+  { const TO = 'https://receiver.invalid/photos', got = [];
+    await ctx.route(TO, async route => { got.push(route.request().postData() || ''); await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true,"id":"x"}' }); });
+    await page.evaluate(u => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); location.hash = ''; window.__atlasPhotoTo(u); }, TO); await page.waitForTimeout(300);
+    const w = await page.evaluate(() => { const U = JSON.parse(localStorage.getItem('lost-hidden-atlas-v1') || '{}'), l = (U.logs || []).find(x => !x.loose && (x.media || []).some(m => m.k === 'i')); if (!l) return null;
+      const L = window.__atlasTrack.log(l.id), m = L.media.find(q => q.k === 'i'), v = L.media.find(q => q.k === 'v');
+      if (m.la == null && L.pts.length) { m.la = L.pts[0][0]; m.lo = L.pts[0][1]; } delete m.nt;      // whatever the timing of this run: the photo has a place, and belongs to no note (a note's photo gets no pin of its own)
+      window.__atlasTrack.pins(l.id); return { log: l.id, pic: m.id, pp: m.pp || '', vid: v ? v.id : null, pin: m.pp ? window.__atlasNM.custom().find(q => q.id === m.pp) : null }; });
+    ok('the walk of this test has a photo, and the photo has its pin', !!w && !!w.pp && !!w.pin, JSON.stringify(w));
+    if (w && w.pp) {
+      await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(600);
+      const card = await page.evaluate(() => { const v = document.querySelector('#mview'), b = v && v.querySelector('#mv-send'); return v ? { send: !!b, says: b ? b.textContent.trim() : '', pin: !!v.querySelector('#mv-pin') } : null; });
+      ok('the card of a photo on a pin has "Send to the Atlas" beside the way to its pin', !!card && card.send && card.says === 'Send to the Atlas' && card.pin, JSON.stringify(card));
+      await page.click('#mview #mv-send'); await page.waitForFunction(() => !!document.querySelector('#sendph #ph-send'), null, { timeout: 15000 }); await page.waitForTimeout(300);
+      const st = await page.evaluate(() => ({ viewer: !!document.querySelector('#mview'), hash: location.hash.slice(1), thumbs: document.querySelectorAll('#sendph .sendph-t img').length, send: (document.querySelector('#ph-send') || {}).textContent, asked: JSON.parse(localStorage.getItem('mock-phone') || '{}').thumbs }));
+      ok('a tap closes the card, opens the pin, and puts the photo in the box ready to send: no hunting through the phone\'s photos', !st.viewer && st.hash === w.pp && st.thumbs === 1 && /^Send 1 photo$/.test(st.send || ''), JSON.stringify(st));
+      ok('the phone was asked for the photo at full size, not for a preview', (st.asked || []).includes(1600), JSON.stringify(st.asked));
+      if (await page.locator('#ph-ok').count()) await page.check('#ph-ok');
+      await page.click('#ph-send'); await page.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+      const o = got.length ? JSON.parse(got[0]) : {}, dims = await page.evaluate(d => new Promise(res => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = 'data:image/jpeg;base64,' + d; }), o.img || '');
+      ok('it goes as one photo for that pin: its name and position, and the picture the phone handed over', got.length === 1 && o.place === '' && o.name === w.pin.name && Math.abs(o.lat - w.pin.lat) < 1e-5 && Math.abs(o.lon - w.pin.lon) < 1e-5 && !!dims && dims[0] === 1200 && dims[1] === 900, JSON.stringify(Object.assign({}, o, { img: (o.img || '').length })) + ' ' + JSON.stringify(dims));
+      ok('the diary says the photo was sent from its card', await page.evaluate(() => window.__atlasDbg.log().some(x => x[1] === 'photo' && /from its card/.test(x[2]))));
+      if (w.vid != null) { await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.vid]); await page.waitForTimeout(500);
+        ok('a video\'s card has no such button', await page.evaluate(() => !!document.querySelector('#mview') && !document.querySelector('#mview #mv-send'))); await page.keyboard.press('Escape'); }
+      await page.evaluate(() => window.__atlasPhotoTo('')); await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(500);
+      ok('with no receiver there is no such button either', await page.evaluate(() => !!document.querySelector('#mview') && !document.querySelector('#mview #mv-send')));
+      await page.evaluate(() => { const v = document.querySelector('#mview'); if (v) v.remove(); location.hash = ''; }); await page.waitForTimeout(300); }
+    await ctx.unroute(TO); await page.click('#tab-log'); await page.waitForTimeout(600); }      // back to the Log tab, where the next checks carry on
   await page.click('#v-log .logmore'); await page.waitForTimeout(300);      // sharing, the kit and Delete sit behind the open walk's More
   await page.getByRole('button', { name: 'Share route (GPX)' }).click(); await page.waitForTimeout(400);
   ok('GPX goes to the Android share sheet', (await phone()).calls.includes('share'));
