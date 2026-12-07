@@ -1,0 +1,60 @@
+# December 7, 2026: leads from the queue (tools/leadq.py), settled by a scheduled leads session. Five places:
+# Immaculate Conception Academy (Davenport, Iowa), the Tacoma Building (Tacoma, Washington), the Reno School and the
+# Lincoln Theatre (Washington, D.C.) and the Lukens Historic District with the National Iron & Steel Heritage Museum
+# (Coatesville, Pennsylvania). Sources were read in the session; nothing was checked on the ground.
+from data_b import N
+from data_ma import W
+BATCH={'key':'leads_qrvk','label':'Leads settled: Davenport, Tacoma, Washington, Coatesville','added':'2026-12-07 13:51'}
+PLACES=[
+N('immaculate-conception-academy-davenport','Immaculate Conception Academy (ICA)','Davenport','ia','civic','standing',41.52833,-90.575,'area','view','walk','','1884–1909',
+  'A Catholic girls\' high school run by the Sisters of Charity of the Blessed Virgin Mary, who opened the academy in 1859 and moved it to Eighth and Main Streets in the 1860s. The Davenport architect Victor Huot designed the present building in the Second Empire style to be built in stages: the first section opened in 1884, a wing replaced a frame building in 1906, and a second addition facing Eighth Street followed in 1909. The academy merged with St. Ambrose Academy in 1958 to form Assumption High School, and Palmer College of Chiropractic took the building.',
+  'The Second Empire building of three stages at Eighth and Main Streets, used as a classroom building by Palmer College of Chiropractic. Look from the street. Interior not checked.',
+  '',
+  'Owned by Palmer College of Chiropractic (Wikipedia); a working college building, not open as a museum. Look from Main Street or Eighth Street. Parking not checked: street parking round the campus.',
+  [W('Immaculate Conception Academy (Davenport, Iowa)')],
+  arch='Victor Huot',archw='Wikipedia: "Davenport architect Victor Huot was chosen to design the new building"',
+  brick='?'),
+N('tacoma-building-weyerhaeuser','Tacoma Building (Commercial Club and Weyerhaeuser building)','Tacoma','wa','civic','standing',47.25389,-122.43693,'site','view','walk','','1910–1957',
+  'A ten-storey office block at the foot of 11th Street, built in 1910 for the Weyerhaeuser Timber Company and the Commercial Club, a club of Tacoma businessmen who shared the tenth floor with Weyerhaeuser. The Tacoma firm Potter and Merrill won the design in a competition and put French Renaissance detail on a Chicago-style frame; the contract went to Hurley-Mason on May 1, 1910, and nobody liked "Weyerhaeuser-Commercial Club building", so it was named the Tacoma Building that November and spelt TACOMA BVILDING over the door. In 1957 a twelve-storey modern addition more than doubled it and took away the old entrance and lobby.',
+  'The 1910 block of 1015 to 1021 A Street, with pilasters and stacked windows in blond terra cotta and a cornice; the 1957 tower beside it is the later addition. Look from A Street or 11th Street. Interior not checked.',
+  '',
+  'A private office building: look from the street. Downtown street parking or a public garage; parking not checked.',
+  [['National Register of Historic Places: Tacoma Building (form, 2001)','https://npgallery.nps.gov/GetAsset/4c323625-8004-45f3-bbfb-0ec907957aa3'],
+   ['National Register record: Tacoma Building','https://npgallery.nps.gov/AssetDetail/NRIS/01001162'],
+   W('National Register of Historic Places listings in Pierce County, Washington')],
+  arch='Potter and Merrill',builder='Hurley-Mason',archw='National Register form (2001): the competition was won by "Potter & Merrill"; the construction contract was awarded to Hurley-Mason on May 1, 1910',
+  brick='no',bcol='maybe'),
+N('reno-school-dc','Reno School (Jesse Reno School)','Washington','dc','civic','standing',38.95343,-77.07412,'site','view','walk','','1903–1904',
+  'A small school for the African American children of Reno, the settlement of freed people that grew up round Fort Reno, on the highest ground in the District. Snowden Ashford, the city\'s first Municipal Architect, designed it in a plain Renaissance Revival style. When it was finished is not settled: Wikipedia says 1903, while the Register form says it was built in 1904 and cites a Washington Post report of its opening of November 5, 1904. The government razed the homes of Reno for Fort Reno Park and a new junior high school, and the school closed in 1950. It was a civil defence office, then a special education school, stood empty for decades, and in 2015 was restored as a wing of Alice Deal Middle School.',
+  'A small Renaissance Revival school with walls of pebble-dash stucco over a brick foundation, at 4820 Howard Street NW behind Deal Middle School. The Register form of 2010 says it cannot readily be seen from the public street. Interior not checked.',
+  '',
+  'Part of a District of Columbia public school (Alice Deal Middle School): not open to visitors. Look from Howard Street NW or from Fort Reno Park, a public park beside it. Street parking; the Tenleytown-AU Metro station is nearby.',
+  [['National Register of Historic Places: Jesse Reno School (form, 2010)','https://npgallery.nps.gov/GetAsset/70d69edc-568a-41ed-bdd5-ad4172b3545a'],
+   W('Reno School')],
+  arch='Snowden Ashford',archw='National Register form (2010): the design was done in-house "with Snowden Ashford acting as the principal designer"; Wikipedia names him as architect',
+  brick='no',bcol='maybe',conf='mixed'),
+N('lincoln-theatre-dc','Lincoln Theatre','Washington','dc','civic','standing',38.91741,-77.02899,'site','open','walk','','1921–1922',
+  'A movie and vaudeville house on U Street, "Washington\'s Black Broadway", built from the summer of 1921 and opened in 1922 for the city\'s Black community when segregation kept it out of other theatres. Reginald Geare designed it with the theatre man Harry Crandall. After a sale in 1927 it became a grand picture house with a ballroom, the Lincoln Colonnade, and Duke Ellington, Louis Armstrong, Ella Fitzgerald, Cab Calloway and Billie Holiday played there. The Colonnade was pulled down in the late 1950s; the theatre declined after 1968 and was shut for years, and was restored and reopened in 1994.',
+  'A brick theatre front at 1215 U Street NW, next to Ben\'s Chili Bowl and across from the U Street Metro station. Inside, the restored house of about 1,250 seats, seen when there is a show. Interior details not checked.',
+  '',
+  'A working theatre run by I.M.P. (Wikipedia): the inside is seen with a ticket to a show; the calendar is on the theatre\'s own page. Look at the front from U Street any time. The U Street Metro station is across the street; street parking is scarce.',
+  [W('Lincoln Theatre (Washington, D.C.)'),['The Lincoln Theatre: shows','https://www.thelincolndc.com/']],
+  arch='Reginald Geare',archw='Wikipedia: "The theatre was designed by Reginald Geare, in collaboration with Harry Crandall"',
+  brick='?',hours='Open for ticketed shows; doors most evenings at 6 to 7 p.m., some matinees (the theatre\'s calendar)'),
+N('lukens-historic-district-coatesville','Lukens Historic District (National Iron & Steel Heritage Museum)','Coatesville','pae','industry','standing',39.98183,-75.82322,'site','open','walk','','1739–1916',
+  'Four places on South First Street that stand for the Lukens iron and steel works and Rebecca Lukens, who took over her father\'s ironworks after her husband died in 1825 and became the first woman to head a major American industrial firm. Brandywine, her family\'s Georgian stone homestead, dates from about 1739. Terracina is a Carpenter Gothic house she built for her son on his marriage, Graystone a Tudor Revival mansion of her grandson Abram Huston (1899 in Wikipedia, 1889 on the museum\'s page), and across the street stands the Lukens Executive Office Building (1902 and 1916); Graystone and the office were designed by Cope and Stewardson. The district became a National Historic Landmark in 1994, and the National Iron & Steel Heritage Museum shows it.',
+  'Guided walks take in the Visitor Center, the inside of the Lukens Executive Office Building and the 120-inch mill motor house of 1942; Terracina and Graystone are seen on add-on tours, and Brandywine Mansion was under reconstruction and not open (museum page, December 2026). Outdoor panels round the 20-acre grounds, a Lukens steam locomotive by the office building, and a steelworkers memorial.',
+  '',
+  'Run by the National Iron & Steel Heritage Museum (The Graystone Society), 50 South First Avenue, Coatesville. Guided walking tours at 10 a.m., 12:30 and 2:30 p.m. ($15 to $25); tickets at the door. The grounds may be walked on a free self-guided tour from sunrise to sunset. Parking not checked.',
+  [W('Lukens Historic District'),['National Iron & Steel Heritage Museum','https://www.steelmuseum.org/'],
+   ['National Iron & Steel Heritage Museum: plan your visit','https://www.steelmuseum.org/visit.cfm']],
+  arch='Cope and Stewardson',archw='Wikipedia: Graystone and the Lukens Main Office Building "were designed by the architectural firm of Cope & Stewardson"',
+  brick='?',conf='mixed',hours='Monday to Saturday 10 a.m. to 4 p.m.; guided walks at 10, 12:30 and 2:30; grounds sunrise to sunset'),
+]
+PIN_NOTES={
+ 'immaculate-conception-academy-davenport':'Coordinate from the Wikipedia article (Eighth and Main Streets). On the satellite picture it falls on a lawn beside a road among the Palmer College buildings, and which of them is the academy could not be told, so the pin marks the area only.',
+ 'tacoma-building-weyerhaeuser':'Address lookup (ArcGIS) for 1015 A Street; the point in the Wikipedia list of Register listings fell in the bay and was not used. On the satellite picture the pin is on a tall block at the corner of A Street and the 11th Street bridge.',
+ 'reno-school-dc':'Address lookup (ArcGIS) for 4820 Howard Street NW; the Wikipedia point is about 270 m west, by the reservoir. On the satellite picture the pin is on a small building joined to the east side of the middle school.',
+ 'lincoln-theatre-dc':'Address lookup (ArcGIS) for 1215 U Street NW; the Wikipedia point is in the street crossing. On the satellite picture the pin is on the long roof of the theatre on the north side of U Street.',
+ 'lukens-historic-district-coatesville':'Address lookup (ArcGIS) for the museum at 50 South First Avenue; the district\'s other buildings are along the same street. On the aerial the pin is on a large mansion with a parking lot beside it.',
+}
