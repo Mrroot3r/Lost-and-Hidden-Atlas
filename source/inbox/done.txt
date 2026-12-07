@@ -33,3 +33,13 @@ form-239af57203  lead "Photo spot", Englewood Place, Albany: no words; Reader's 
 form-804b193228  lead "Photo spot", Englewood Place, Albany: no words; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
 form-0aa0fbde5f  lead "Photo spot", Western Avenue at Englewood Place, Albany: no words; Reader's tip row in notes/alb_inbox_qmzr.md, December 6, 2026
 form-b5b2f37c9a  lead "Photo spot", State Street at Sprague Place, Albany, signed by the owner's phone: the Benjamin Walworth Arnold House, added as benjamin-walworth-arnold-house-albany with one of the photographs sent for it, December 7, 2026
+form-3ff469ac5f  visit report "Doorway cool decoration", State Street near Western Avenue, Albany: no building named, no source; dropped, December 7, 2026
+form-68507e5809  lead "Cool railing odd find", State Street near Western Avenue, Albany: no building named, no source; dropped, December 7, 2026
+form-09b5533abf  lead "Downspouts", 12 m from benjamin-walworth-arnold-house-albany: a detail no source describes on a place already on the map; dropped, December 7, 2026
+form-09df16d0e5  lead "House of favor", Albany: added as st-pauls-lutheran-church-western-ave-albany (Albany Grave Digger blog), December 7, 2026
+form-2b30b2a6bb  lead "Firehouse", Albany: added as albany-engine-1-firehouse-washington-western (Times Union, City of Albany), December 7, 2026
+form-7ec2198634  lead "Bridge", Washington Park, Albany: added as washington-park-lake-footbridge-albany (Wikipedia), December 7, 2026
+form-82938c3a8b  lead "Photo spot · church", Madison Avenue, Albany: added as madison-avenue-presbyterian-church-albany (Hoxsie), December 7, 2026
+form-61a8ec735c  lead "Photo spot", Madison Avenue, Albany, same point as form-82938c3a8b: same place, December 7, 2026
+form-b6782b25f4  visit report "Photo spot", 5 Englewood Place, Albany: added as 5-englewood-place-albany (Wikipedia), December 7, 2026
+form-ec4a1dbefb  lead "Photo spot · huge tree", 5 Englewood Place, Albany, same point as form-b6782b25f4: same place, December 7, 2026
