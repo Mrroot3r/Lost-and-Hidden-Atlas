@@ -114,15 +114,24 @@ const save=debounce(()=>{ try{ localStorage.setItem(LS,JSON.stringify(U)); }catc
    public Atlas has it: their own copy would then sit on top of the public pin. So a place of the reader's own steps aside,
    kept but not shown, when a public place stands on the same spot: within 80 m of one marked "sent in by a reader", or within
    40 m of any public place once the reader has pressed Send for it (U.sent). "Show my copy" on the public place's page
-   (U.keep) brings it back. The answer is worked out once and kept until the reader's places change. */
+   (U.keep) brings it back. The answer is worked out once and kept until the reader's places change.
+   A pin made after the tip is not the pin the tip came from, and is shown (the owner's walk, December 6, 2026: he was near a place
+   the Atlas had from a reader's tip of weeks before, and every pin he made there was hidden; the viewer, finding no
+   pin for a photo, offered "Make a pin here" again, and each tap made one more pin nobody could see). When a pin was made is read
+   from its id (pinMade); one whose id does not say steps aside as before. Two days of grace cover a tip dated the day it was sent. */
+const pinMade=id=>{ const m=/^my-([0-9a-z]{8})/.exec(String(id||'')), t=m?parseInt(m[1],36):NaN; return t>1704067200000&&t<Date.now()+864e5?t:NaN; };
+const tipOld=(b,made)=>{ if(!(made>0)) return true; const t=Date.parse(b.tip); return !(t>0)||made<=t+2*864e5; };      /* could this pin be the one that place's tip came from? */
 let twinKey=null, twinMap=new Map();
 function twins(){ const C=U.custom||[], key=C.map(x=>x.id+':'+x.lat+','+x.lon).join('|')+'#'+Object.keys(U.sent||{}).join()+'#'+Object.keys(U.keep||{}).join();
   if(key===twinKey) return twinMap; twinKey=key; twinMap=new Map();
-  C.forEach(m=>{ if((U.keep||{})[m.id]) return; const sent=!!(U.sent||{})[m.id], k=Math.cos(m.lat*Math.PI/180); let best=null, bd=1e9;
-    for(const b of BASE){ const dy=(b.lat-m.lat)*111320; if(dy>80||dy<-80) continue; const dx=(b.lon-m.lon)*111320*k; if(dx>80||dx<-80) continue; const d=Math.hypot(dx,dy);
-      if(d<bd&&((b.tip&&d<=80)||(sent&&d<=40))){ bd=d; best=b; } }
-    if(best) twinMap.set(m.id,best.id); });
+  C.forEach(m=>{ if((U.keep||{})[m.id]) return; const best=nearPub(m,!!(U.sent||{})[m.id],pinMade(m.id)); if(best) twinMap.set(m.id,best.id); });
   return twinMap; }
+/* the public place a pin at m would step aside for: the nearest within 80 m that came from a reader's tip (and, when the pin's age is
+   given, a tip no older than the pin), or within 40 m of any public place once the pin was sent */
+function nearPub(m,sent,made){ const k=Math.cos(m.lat*Math.PI/180); let best=null, bd=1e9;
+  for(const b of BASE){ const dy=(b.lat-m.lat)*111320; if(dy>80||dy<-80) continue; const dx=(b.lon-m.lon)*111320*k; if(dx>80||dx<-80) continue; const d=Math.hypot(dx,dy);
+    if(d<bd&&((b.tip&&d<=80&&tipOld(b,made))||(sent&&d<=40))){ bd=d; best=b; } }
+  return best; }
 const twinsOf=id=>{ const out=[]; twins().forEach((b,m)=>{ if(b===id) out.push(m); }); return out.map(m=>(U.custom||[]).find(x=>x.id===m)).filter(Boolean); };
 const sites=()=>{ const T=twins(); return T.size?BASE.concat(U.custom.filter(x=>!T.has(x.id))):BASE.concat(U.custom); };
 /* Ids that gave way to a fuller entry for the same place: {old id: new id} (was= in a place list). What a reader had saved
@@ -2092,7 +2101,7 @@ function photoAdd(s,x){ const l=looseLog(), nm=x.name||'photo', on=l.media.find(
 function photoAdded(s,fl){ const l=logById(LOOSE); if(!l||l===fl) return null; const ph=pinPhotos(l,s.id); if(!ph.length) return null;
   const strip=el('div',{class:'phs'}); ph.forEach(m=>strip.append(thumbBtn(l,m)));
   return el('div',{id:'phadd'},el('p',{class:'snote',style:'display:block;margin-top:8px',text:'Added from the phone: '+ph.length+' picture'+(ph.length===1?'':'s')+'. Tap '+(ph.length===1?'it':'one')+' to open it.'}),strip); }
-function photoTwin(o,nm,m){ const t=twins().get(o.id), b=t&&BASE.find(q=>q.id===t); if(!b) return null;
+function photoTwin(o,nm,m){ const b=(U.keep||{})[o.id]?null:nearPub(o,!!(U.sent||{})[o.id]); if(!b) return null;      /* asked beside any place from a tip, whatever the pin's age: it is a question, and hides nothing */
   /* The reader is asked (the owner, the same day: "I'd like ... an option to make a new pin anyways, because it is a slightly different
      spot"). Nothing is kept while the question stands: the pin and its photo are taken out, and put back only if the reader says so,
      marked to be shown beside the public place (U.keep, as "Show my copy" does). */
@@ -2236,8 +2245,9 @@ function goMedia(l,m){ if(l.loose){ AT.call('openMedia',{id:m.id,kind:m.k==='v'?
   if(NATIVE&&!m.x) row.append(el('button',{class:'btn sm',type:'button',onclick:()=>AT.call('openMedia',{id:m.id,kind:m.k==='v'?'video':'image'}).catch(e=>banner((e&&e.message)||'Could not open it.',true,6000))},m.k==='v'?'Play the video':'Open the photo'));
   /* a picture that sits on a pin: the way to its pin, whose card has the name, the move and the menu (the owner's walk, December 1,
      2026: "I didn't get the menu I was expecting"). One with no pin, and not a note's: the offer to make it one. */
-  if(m.k==='i'){ const s=m.pp&&byId(m.pp);
+  if(m.k==='i'){ const s=m.pp&&byId(m.pp), tw=m.pp&&!s&&twins().get(m.pp), pub=tw&&BASE.find(q=>q.id===tw);
     if(s) row.append(el('button',{class:'btn sm',id:'mv-pin',type:'button',onclick:()=>{ closeMedia(); select(s,null); }},s.auto?'Its pin':'Its pin: '+String(s.name).slice(0,28)));
+    else if(pub) row.append(el('button',{class:'btn sm',id:'mv-twin',type:'button',title:'Your own pin for this photo stepped aside when the public Atlas got the place. Its page can show your copy again.',onclick:()=>{ closeMedia(); select(pub,null); }},'The Atlas has this place: '+String(pub.name).slice(0,24)));      /* its pin is there, stepped aside for the public place: never the offer to make another */
     else if(l!==rec&&!l.imp&&mPos(l,m)&&!l.notes.some(n=>n.t===m.nt)) row.append(el('button',{class:'btn sm',id:'mv-mkpin',type:'button',onclick:()=>{ const o=photoPinNew(l,m); dlog('hand','pin made by hand for '+m.n+', which had none'); m.pp=o.id; saveNow(); refresh(); closeMedia(); if(shownLog===l.id) showLog(l,false); const y=byId(o.id); if(y) select(y,null); }},'Make a pin here')); }
   if(row.childNodes.length) box.append(row);
   if(m.k==='i'&&l.notes.length){ const sl=el('select',{'aria-label':'Attach this photo to a note'},el('option',{value:''},'Not attached to a note')); l.notes.forEach((x,i)=>sl.append(el('option',{value:String(x.t)},(i+1)+'. '+x.x)));
@@ -3644,6 +3654,7 @@ const TRY=[
   {id:'kept-photos',since:'0.1.282',what:'A kept pin keeps its photos',how:'Record a short walk with a photo, name the photo\u2019s pin, then delete the walk. The pin should still show its photo.',app:1},
   {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
+  {id:'pins-by-tip',since:'0.1.297',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
   {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
   {id:'been-rings',since:'0.1.270',what:'Places a walk passed, ringed',how:'Log tab, open a walk, tap "places passed and not marked Visited · show": each gets an amber ring on the map.'},
   {id:'log-short',since:'0.1.270',what:'The short Log tab',how:'Log tab: one line a walk. Tap a walk to open its card, tap its name again to shut it. The page should not hop.'},
