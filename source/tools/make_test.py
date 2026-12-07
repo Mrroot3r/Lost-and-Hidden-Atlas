@@ -36,6 +36,12 @@ if r.returncode == 0:
     page = open(os.path.join(W, 'dist', 'web', 'index.html'), encoding='utf-8').read()
     got = re.search(r'"pto":\s*"([^"]*)"', page)
     ok('the built page carries the address the file holds, or none', (got.group(1) if got else '') == sendto.photo_to(), got.group(0)[:120] if got else 'no pto')
+    # what came of the photographs people sent (source/inbox/photos_done.txt in the repository the workspace was set up from): the app
+    # tells a sender whether a photo is on the Atlas, kept for later or not used, by the first twelve letters of its hash
+    import photo_inbox as _pi
+    _repo = open(os.path.join(W, '.repo')).read().strip() if os.path.exists(os.path.join(W, '.repo')) else ''
+    _want = _pi.outcomes(_repo) if _repo else {}; _m = re.search(r'"phd":\s*(\{[^{}]*\})', page); _have = json.loads(_m.group(1)) if _m else {}
+    ok('the built page says what came of each sent photograph, as the repository\'s record has it (%d of them)' % len(_want), _have == _want, (_have, _want))
 if r.returncode == 0:
     full, art = os.path.join(W, 'dist', 'Lost-and-Hidden-Atlas.html'), os.path.join(W, 'dist', 'atlas-artifact.html')
     MARK = b'<script type="application/json" id="d-sites">'; END = b'</body>\n</html>\n'

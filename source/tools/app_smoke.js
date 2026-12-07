@@ -109,6 +109,9 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
       await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(600);
       const card = await page.evaluate(() => { const v = document.querySelector('#mview'), b = v && v.querySelector('#mv-send'); return v ? { send: !!b, says: b ? b.textContent.trim() : '', pin: !!v.querySelector('#mv-pin') } : null; });
       ok('the card of a photo on a pin has "Send to the Atlas" beside the way to its pin', !!card && card.send && card.says === 'Send to the Atlas' && card.pin, JSON.stringify(card));
+      await page.evaluate(() => window.__atlasPhotoTo('')); await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(500);
+      ok('with no receiver there is no such button', await page.evaluate(() => !!document.querySelector('#mview') && !document.querySelector('#mview #mv-send')));
+      await page.evaluate(u => window.__atlasPhotoTo(u), TO); await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(500);
       await page.click('#mview #mv-send'); await page.waitForFunction(() => !!document.querySelector('#sendph #ph-send'), null, { timeout: 15000 }); await page.waitForTimeout(300);
       const st = await page.evaluate(() => ({ viewer: !!document.querySelector('#mview'), hash: location.hash.slice(1), thumbs: document.querySelectorAll('#sendph .sendph-t img').length, send: (document.querySelector('#ph-send') || {}).textContent, asked: JSON.parse(localStorage.getItem('mock-phone') || '{}').thumbs }));
       ok('a tap closes the card, opens the pin, and puts the photo in the box ready to send: no hunting through the phone\'s photos', !st.viewer && st.hash === w.pp && st.thumbs === 1 && /^Send 1 photo$/.test(st.send || ''), JSON.stringify(st));
@@ -120,9 +123,17 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
       ok('the diary says the photo was sent from its card', await page.evaluate(() => window.__atlasDbg.log().some(x => x[1] === 'photo' && /from its card/.test(x[2]))));
       if (w.vid != null) { await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.vid]); await page.waitForTimeout(500);
         ok('a video\'s card has no such button', await page.evaluate(() => !!document.querySelector('#mview') && !document.querySelector('#mview #mv-send'))); await page.keyboard.press('Escape'); }
-      await page.evaluate(() => window.__atlasPhotoTo('')); await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(500);
-      ok('with no receiver there is no such button either', await page.evaluate(() => !!document.querySelector('#mview') && !document.querySelector('#mview #mv-send')));
-      await page.evaluate(() => { const v = document.querySelector('#mview'); if (v) v.remove(); location.hash = ''; }); await page.waitForTimeout(300); }
+      // sent already: the card says so and where it stands, and offers no second send (the owner, December 7, 2026: "it's not super
+      // clear if you've already sent ... same with pictures")
+      const card2 = () => page.evaluate(() => { const v = document.querySelector('#mview'), t = v && v.querySelector('#mv-sent'); return v ? { send: !!v.querySelector('#mv-send'), says: t ? t.textContent.replace(/\s+/g, ' ').trim() : '' } : null; });
+      await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(600);
+      let again = await card2();
+      ok('opened again, the card says the photo was sent and that it waits to be looked at, and has no second Send', !!again && !again.send && /^Sent to the Atlas /.test(again.says) && /waiting to be looked at/.test(again.says), JSON.stringify(again));
+      const h12 = require('crypto').createHash('sha256').update(Buffer.from(o.img || '', 'base64')).digest('hex').slice(0, 12);
+      await page.evaluate(x => window.__atlasPhotoDone({ [x]: 'joliet-iron-works' }), h12); await page.evaluate(([l, m]) => window.__atlasTrack.media(l, m), [w.log, w.pic]); await page.waitForTimeout(600);
+      again = await card2();
+      ok('once somebody has taken it for a place, the card says it is on the Atlas', !!again && !again.send && /on the Atlas$/.test(again.says), JSON.stringify(again) + ' ' + h12);
+      await page.evaluate(() => { window.__atlasPhotoDone({}); const v = document.querySelector('#mview'); if (v) v.remove(); location.hash = ''; }); await page.waitForTimeout(300); }
     await ctx.unroute(TO); await page.click('#tab-log'); await page.waitForTimeout(600); }      // back to the Log tab, where the next checks carry on
   await page.click('#v-log .logmore'); await page.waitForTimeout(300);      // sharing, the kit and Delete sit behind the open walk's More
   await page.getByRole('button', { name: 'Share route (GPX)' }).click(); await page.waitForTimeout(400);

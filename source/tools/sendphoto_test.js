@@ -22,7 +22,7 @@ def pic(name, w, h, col, exif=None):
     for i in range(0, max(w, h), 97): g.line([(i, 0), (w - i // 3, h)], fill=(i % 255, 90, 160), width=5)
     im.save(d + '/' + name, 'JPEG', quality=92, **({'exif': exif} if exif else {}))
 ex = Image.Exif(); ex[0x010F] = 'SECRETCAMERA-42.6501'; ex[0x0112] = 6
-pic('wide.jpg', 3000, 2000, (120, 140, 90), ex.tobytes()); pic('two.jpg', 1200, 900, (90, 110, 150)); pic('three.jpg', 800, 1000, (150, 100, 90))
+pic('wide.jpg', 3000, 2000, (120, 140, 90), ex.tobytes()); pic('two.jpg', 1200, 900, (90, 110, 150)); pic('three.jpg', 800, 1000, (150, 100, 90)); pic('four.jpg', 1000, 800, (70, 70, 140))
 open(d + '/notes.jpg', 'w').write('this is not a picture at all')
 `, dir]);
 (async () => {
@@ -80,7 +80,7 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   ok('a small photo is not blown up', !!d2 && d2[0] === 800 && d2[1] === 1000, JSON.stringify(d2));
   u = await store();
   ok('the name is kept in Settings, so it is typed once', (u.set || {}).creditName === 'Test Reader' && u.sentPh['joliet-iron-works'].n === 3, JSON.stringify([u.set, u.sentPh]));
-  await pick(['two.jpg']); x = await box();
+  await pick(['four.jpg']); x = await box();
   ok('and after that the name is only stated, with nothing to fill in', !x.credit && /Test Reader/.test(x.says), JSON.stringify(x));
 
   // the receiver says no, then the connection drops, then it works
@@ -96,6 +96,10 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   await p.click('#ph-again'); await p.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
   u = await store();
   ok('trying again sends it', u.sentPh['joliet-iron-works'].n === 4, JSON.stringify(u.sentPh));
+  // the same picture sent a second time is one picture: it goes out (the receiver keeps it once), and the count of what was sent does not grow
+  { const g0 = got.length; await p.click('#ph-cancel'); await pick(['two.jpg']); await p.click('#ph-send'); await p.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+    u = await store(); const q = u.sentPh['joliet-iron-works'];
+    ok('a picture sent a second time is not counted twice', got.length === g0 + 1 && q.n === 4 && Array.isArray(q.h) && q.h.length === 4 && new Set(q.h).size === 4, JSON.stringify(q)); }
 
   // a file that is no picture
   const n1 = got.length; await pick(['notes.jpg']); x = await box();

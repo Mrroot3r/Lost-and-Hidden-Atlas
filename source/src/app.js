@@ -2108,7 +2108,7 @@ function photoAdded(s,fl){ const l=logById(LOOSE); if(!l||l===fl) return null; c
    sending and the trying again are that box's own. What the phone hands over is a picture drawn afresh, with nothing of the file's. */
 function mvSend(m,to){ const b=el('button',{class:'btn sm',id:'mv-send',type:'button',title:'Send this photo to the public Atlas, for '+to.name},'Send to the Atlas');
   b.addEventListener('click',()=>{ if(b.disabled) return; b.disabled=true; b.textContent='Getting it ready\u2026';
-    AT.call('thumb',{id:m.id,kind:'image',size:PH.max}).then(r=>fetch(r.data)).then(r=>r.blob()).then(blob=>{
+    AT.call('thumb',{id:m.id,kind:'image',size:PH.max}).then(r=>fetch(r.data)).then(r=>r.blob()).then(blob=>{ try{ blob.mid=m.id; }catch(e){}      /* so the card can say afterwards that this one was sent */
       dlog('photo',m.n+': to be sent to the public Atlas from its card, for '+to.id); closeMedia(); select(to,null);
       let n=0; const go=()=>{ const h=$('#sendph-at'); if(h){ phBox(to,[blob]); try{ h.scrollIntoView({block:'center'}); }catch(e){} } else if(++n<40) setTimeout(go,50); }; setTimeout(go,30); })
     .catch(e=>{ b.disabled=false; b.textContent='Send to the Atlas'; dlog('photo',m.n+': the phone did not hand it over ('+((e&&e.message)||e)+')'); banner('The phone could not hand that photo over.',true,6000); }); });
@@ -2261,7 +2261,9 @@ function goMedia(l,m){ if(l.loose){ AT.call('openMedia',{id:m.id,kind:m.k==='v'?
     if(s) row.append(el('button',{class:'btn sm',id:'mv-pin',type:'button',onclick:()=>{ closeMedia(); select(s,null); }},s.auto?'Its pin':'Its pin: '+String(s.name).slice(0,28)));
     else if(pub) row.append(el('button',{class:'btn sm',id:'mv-twin',type:'button',title:'Your own pin for this photo stepped aside when the public Atlas got the place. Its page can show your copy again.',onclick:()=>{ closeMedia(); select(pub,null); }},'The Atlas has this place: '+String(pub.name).slice(0,24)));      /* its pin is there, stepped aside for the public place: never the offer to make another */
     else if(l!==rec&&!l.imp&&mPos(l,m)&&!l.notes.some(n=>n.t===m.nt)) row.append(el('button',{class:'btn sm',id:'mv-mkpin',type:'button',onclick:()=>{ const o=photoPinNew(l,m); dlog('hand','pin made by hand for '+m.n+', which had none'); m.pp=o.id; saveNow(); refresh(); closeMedia(); if(shownLog===l.id) showLog(l,false); const y=byId(o.id); if(y) select(y,null); }},'Make a pin here'));
-    { const to=s||pub; if(to&&NATIVE&&!m.x&&SHARE.photo&&navigator.onLine!==false) row.append(mvSend(m,to)); } }
+    { const to=s||pub, was=(U.sentMv||{})[m.id];      /* sent already: the card says so and what came of it, and offers no second send */
+      if(was) row.append(el('span',{id:'mv-sent',class:'mvsent'},'Sent to the Atlas '+sentDay(was.d)+(was.h?' \u00b7 '+phSaidOne(was.h):'')));
+      else if(to&&NATIVE&&!m.x&&SHARE.photo&&navigator.onLine!==false) row.append(mvSend(m,to)); } }
   if(row.childNodes.length) box.append(row);
   if(m.k==='i'&&l.notes.length){ const sl=el('select',{'aria-label':'Attach this photo to a note'},el('option',{value:''},'Not attached to a note')); l.notes.forEach((x,i)=>sl.append(el('option',{value:String(x.t)},(i+1)+'. '+x.x)));
     sl.value=l.notes.some(x=>x.t===m.nt)?String(m.nt):''; sl.addEventListener('change',()=>{ if(sl.value) m.nt=+sl.value; else delete m.nt; m.fx=1; saveNow(); closeMedia(); if(shownLog===l.id) showLog(l,false); if(view==='log') renderLog(); });
@@ -3043,13 +3045,18 @@ const tipDay=s=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s.tip||''); return m?' 
 /* A place of the reader's own: the button that sends it to the public Atlas is at the top of its page, not far down under
    My notes (the owner, November 21, 2026). Pressing a Send link is remembered (U.sent), so the page can say so and so that
    the copy steps aside once the public Atlas has the place (twins()). */
-function sendRow(s){ const day=(U.sent||{})[s.id], wrap=el('div',{class:'sendrow'});
-  const b=el('button',{class:'btn sm'+(day?'':' pri'),type:'button',id:'lead-send','aria-expanded':'false'},day?'Send to the public Atlas again':'Send to the public Atlas');
+function sendRow(s){ const day=(U.sent||{})[s.id], wrap=el('div',{class:'sendrow'}), pub=day?nearPub(s,true,pinMade(s.id)):null;
+  /* where it stands, in a line of its own (the owner, December 7, 2026: "it's not super clear if you've already sent a place ... and it
+     hasn't been accepted yet"): sent and waiting, or on the public Atlas (a copy kept showing with "Show my copy") */
+  if(day) wrap.append(el('p',{id:'sent-stat',class:'sstat '+(pub?'on':'wait')},pub?'On the public Atlas: '+pub.name:'Sent '+sentDay(day)+' \u00b7 waiting to be researched'));
+  if(pub){ wrap.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'sent-open',onclick:()=>select(pub,null)},'Open it')),
+      el('small',{class:'snote',style:'display:block;margin-top:4px',text:'The public Atlas has this place now; this is your own copy of it.'})); return wrap; }
+  const b=el('button',{class:'btn sm'+(day?'':' pri'),type:'button',id:'lead-send','aria-expanded':'false'},day?'Send again':'Send to the public Atlas');
   b.addEventListener('click',()=>{ const old=wrap.querySelector('.sharebox'); if(old){ old.remove(); b.setAttribute('aria-expanded','false'); return; }
     const box=shareBox('lead',{place:s.name,where:[s.town,s.lat.toFixed(5)+', '+s.lon.toFixed(5)].filter(Boolean).join(' \u00b7 '),text:[s.story,s.years?'Years: '+s.years:'',(STS[s.st]||'')+', '+((CAT[s.cat]||[''])[0])].filter(Boolean).join('. '),source:(s.links&&s.links[0]&&s.links[0][1])||'',access:(ACC[s.acc]||'')});
     box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ if(!U.sent) U.sent={}; U.sent[s.id]=new Date().toISOString().slice(0,10); save(); }));
     wrap.append(box); b.setAttribute('aria-expanded','true'); });
-  wrap.append(b); if(day) wrap.append(el('small',{class:'snote',style:'display:block;margin-top:4px',text:'Sent on '+day+'. It shows on the public Atlas once it has been researched; this copy then steps aside.'}));
+  wrap.append(b); if(day) wrap.append(el('small',{class:'snote',style:'display:block;margin-top:4px',text:'It shows on the public Atlas once it has been researched; this copy then steps aside.'}));
   return wrap; }
 function twinNote(s){ if(s.mine) return null; const T=twinsOf(s.id); if(!T.length) return null; const m=T[0];
   return el('div',{id:'twin-note',class:'sendrow'},el('small',{class:'snote',style:'display:block',text:'Your own place "'+m.name+'" is on this spot, so its pin is hidden: this is the public Atlas\u2019s entry for it.'}),
@@ -3150,6 +3157,7 @@ function renderDetail(s){
     el('div',{class:'dphotow'},photoBox(s),
       (()=>{ const a=s.mine?null:morePhotos(s), add=phBtn(s); if(a){ a.id='d-morephotos'; a.title='Search the web for pictures of this place by its name. Opens outside the Atlas.'; } return a||add?el('p',{class:'dmore'},a,add):null; })()),
     el('div',{id:'sendph-at'}),      /* where the box of "Add your photo" opens */
+    (()=>{ const h=el('div',{id:'ph-stat-at'}), t=phTally(phIds(s)); if(t) h.append(el('p',{id:'ph-stat',class:'sstat'},phSaid(t))); return h; })(),      /* what was sent from here, and what came of it */
     fl?photoPinBox(s,fl):null,      /* a pin made from the pictures of a walk: its pictures and its few questions come first */
     s.mine?photoAdded(s,fl):null,   /* and the pictures put on it by hand, from the pin's menu */
     storyBox(s),
@@ -3402,6 +3410,27 @@ const PH={terms:'p1',max:1600,q:0.85,most:6,room:1900000,about:'https://github.c
 SHARE.photo=(D&&D.pto)||'';
 try{ window.__atlasPhotoTo=u=>{ SHARE.photo=u||''; }; }catch(e){}
 const phCount=k=>k+' photo'+(k===1?'':'s');
+/* What has been sent, and where it stands (the owner, December 7, 2026: "it's not super clear if you've already sent a place to the atlas
+   and it hasn't been accepted yet, or if it like is in progress. Same with pictures"). A photo is known by the first twelve letters of
+   the SHA-256 of the bytes that were sent: the phone works that out itself and keeps it (U.sentPh[<place or pin>].h, and U.sentMv[<a walk's
+   photo>] when it was sent from its card), and the place data says what came of every photo somebody has looked at (D.phd, written by
+   tools/make.py from source/inbox/photos_done.txt): a place id when it was taken for that place, 1 when it is kept for later, 0 when it
+   is not used. A hash the data does not have is still waiting. Photos sent by builds 0.1.295 to 0.1.301 were counted and not hashed:
+   the page says how many and that it cannot tell what came of them. Test: tools/sentstatus_test.js. */
+let PHD=(D&&D.phd)||{};
+try{ window.__atlasPhotoDone=o=>{ PHD=o||{}; }; }catch(e){}
+const sentDay=d=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||''); if(!m) return String(d||''); return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(undefined,Object.assign({month:'short',day:'numeric'},+m[1]===new Date().getFullYear()?{}:{year:'numeric'})); };
+const phSaidOne=h=>{ const v=PHD[h]; return !h?'':v===undefined?'waiting to be looked at':v===0?'not used':v===1?'kept for later':'on the Atlas'; };
+function phTally(ids){ const t={n:0,d:'',on:0,held:0,no:0,wait:0,old:0};
+  ids.forEach(id=>{ const q=(U.sentPh||{})[id]; if(!q||!q.n) return; const H=Array.isArray(q.h)?q.h:[]; t.n+=q.n; if(String(q.d||'')>t.d) t.d=String(q.d); t.old+=Math.max(0,q.n-H.length);
+    H.forEach(h=>{ const v=PHD[h]; if(v===undefined) t.wait++; else if(v===0) t.no++; else if(v===1) t.held++; else t.on++; }); });
+  return t.n?t:null; }
+function phSaid(t,bare){ const parts=[]; if(t.on) parts.push(t.on+' on the Atlas'); if(t.held) parts.push(t.held+' kept for later'); if(t.no) parts.push(t.no+' not used'); if(t.wait) parts.push(t.wait+' waiting to be looked at');
+  const head=(bare?'':'You sent ')+phCount(t.n)+(t.d?(t.n===1?' on ':', the last on ')+sentDay(t.d):'');
+  if(!parts.length) return head+'. That was before the app kept track of each one, so it cannot say what came of '+(t.n===1?'it':'them')+'.';
+  return head+': '+parts.join(', ')+(t.old?', '+t.old+' from before the app kept track':'')+'.'; }
+const phIds=s=>[s.id].concat(s.mine?[]:twinsOf(s.id).map(m=>m.id));      /* a public place's page counts the photos sent from a pin that stepped aside for it */
+function phStatDraw(s){ const host=$('#ph-stat-at'); if(!host) return; host.textContent=''; const t=phTally(phIds(s)); if(t) host.append(el('p',{id:'ph-stat',class:'sstat'},phSaid(t))); }
 function phBtn(s){ if(!SHARE.photo||navigator.onLine===false) return null;
   const inp=el('input',{type:'file',id:'ph-file',accept:'image/*',multiple:true,hidden:true,tabindex:'-1'}), b=el('button',{class:'btn sm',type:'button',id:'d-addphoto',title:'Send a photo of this place to the public Atlas'},s.mine?'Send a photo':'Add your photo');
   b.addEventListener('click',()=>inp.click());
@@ -3414,7 +3443,7 @@ async function phShrink(file){ const src=URL.createObjectURL(file);
     const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
     let q=PH.q, blob=null; for(let i=0;i<4;i++){ blob=await new Promise(res=>c.toBlob(res,'image/jpeg',q)); if(blob&&blob.size<=PH.room) break; q-=0.15; }
     if(!blob||blob.size>PH.room) throw new Error('too large');
-    return {blob:blob,w:w,h:h,url:URL.createObjectURL(blob)}; }
+    return {blob:blob,w:w,h:h,url:URL.createObjectURL(blob),mid:(file&&file.mid)||''}; }
   finally{ URL.revokeObjectURL(src); } }
 async function phBox(s,files){ const host=$('#sendph-at'); if(!host) return; host.textContent='';
   const over=files.length>PH.most; files=files.slice(0,PH.most);
@@ -3439,22 +3468,28 @@ function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===
     el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Location and camera details are removed before '+(one?'it leaves':'they leave')+' this device. '+(one?'It shows':'They show')+' on the public Atlas once '+(one?'it has':'they have')+' been looked at.'+(need?'':' Shared under CC BY 4.0, as you agreed before.')}));
   send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); phGo(s,box,list); }); }
 async function phGo(s,box,list){ box.textContent=''; const say=el('p',{id:'ph-say',class:'snote ph-wait',style:'display:block'}); box.append(say);
-  let done=0, why='', blind=0; const left=[];
+  let done=0, why='', blind=0; const left=[], hs=[], mids=[];
   for(let i=0;i<list.length;i++){ say.textContent='Sending '+(list.length>1?(i+1)+' of '+list.length:'the photo')+'…';
     try{ const r=await phPost(s,list[i]);
-      if(r.ok){ done++; if(r.blind) blind++; URL.revokeObjectURL(list[i].url); }
+      if(r.ok){ done++; if(r.blind) blind++; hs.push(r.h||''); if(list[i].mid) mids.push([list[i].mid,r.h||'']); URL.revokeObjectURL(list[i].url); }
       else { why=r.say||'The Atlas did not take it.'; dlog('photo','not taken for '+s.id+': '+(r.why||'no reason given')); left.push(...list.slice(i)); break; } }
     catch(e){ why=(e&&e.message)||'Try again in a moment.'; dlog('photo','could not be sent for '+s.id+': '+why); left.push(...list.slice(i)); break; } }
-  if(done){ if(!U.sentPh) U.sentPh={}; const q=U.sentPh[s.id]||{n:0}; U.sentPh[s.id]={n:(q.n||0)+done,d:new Date().toISOString().slice(0,10)}; saveNow();
+  if(done){ if(!U.sentPh) U.sentPh={}; const q=U.sentPh[s.id]||{n:0}, H=Array.isArray(q.h)?q.h.slice():[], day=new Date().toISOString().slice(0,10); let n=q.n||0;
+    hs.forEach(h=>{ if(h&&H.indexOf(h)>=0) return; n++; if(h) H.push(h); });      /* the same picture sent twice is one picture: the receiver keeps it once too */
+    U.sentPh[s.id]=Object.assign({n:n,d:day},H.length?{h:H.slice(-80)}:{});
+    mids.forEach(x=>{ if(!U.sentMv) U.sentMv={}; U.sentMv[x[0]]={d:day,h:x[1],to:s.id}; }); saveNow();
     dlog('photo',phCount(done)+' sent to the public Atlas for '+s.id+(blind?', '+blind+' without an answer the browser would show':'')); }
   box.textContent=''; const shut=()=>{ left.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
   if(done) box.append(el('p',{class:'ph-done',text:'Sent '+phCount(done)+'. Thank you. '+(done===1?'It shows':'They show')+' on the public Atlas once '+(done===1?'it has':'they have')+' been looked at.'}));
   if(left.length) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:(left.length===1?(done?'One photo':'The photo'):left.length+' photos')+' could not be sent. '+why}),
     el('div',{class:'row'},el('button',{class:'btn sm pri',type:'button',id:'ph-again',onclick:()=>phGo(s,box,left)},'Try again'),el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
-  else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close'))); }
+  else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
+  if(done) phStatDraw(s); }
 async function phPost(s,ph){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
   const o={v:1,place:s.mine?'':s.id,name:cut(s.name||'',120),lat:+(+s.lat).toFixed(6),lon:+(+s.lon).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
-  if(pref('sign')){ try{ const S=await sigInit(), t=Math.floor(Date.now()/60000), sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  let sha=''; try{ sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}      /* kept by its first twelve letters, to say later what came of it */
+  const h12=sha.slice(0,12);
+  if(pref('sign')){ try{ if(!sha) throw new Error('the picture could not be hashed'); const S=await sigInit(), t=Math.floor(Date.now()/60000);
       o.s=b64u(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},S.key,new TextEncoder().encode(['atlas-photo-v1',String(t),o.place||o.lat.toFixed(6)+','+o.lon.toFixed(6),sha].join('\n')))); o.p=S.pub; o.t=t; }
     catch(e){ delete o.s; dlog('sign','a photo went unsigned: '+((e&&e.message)||e)); } }
   const body=JSON.stringify(o), head={'Content-Type':'text/plain;charset=utf-8'}, ac=new AbortController(), timer=setTimeout(()=>ac.abort(),90000);      /* plain text: the browser then sends it without asking the receiver's leave first, which a Google script cannot give */
@@ -3462,11 +3497,11 @@ async function phPost(s,ph){ const buf=await ph.blob.arrayBuffer(), b64=await ne
     try{ r=await fetch(SHARE.photo,{method:'POST',headers:head,body:body,redirect:'follow',signal:ac.signal}); }
     catch(e){ /* Either there is no connection, or the browser sent it and would not show the answer. Sent once more in the way that asks for no
                  answer: if that goes out there is a connection, and the receiver keeps a photo it has twice only once. */
-      try{ await fetch(SHARE.photo,{method:'POST',mode:'no-cors',headers:head,body:body,signal:ac.signal}); return {ok:true,blind:true}; }
+      try{ await fetch(SHARE.photo,{method:'POST',mode:'no-cors',headers:head,body:body,signal:ac.signal}); return {ok:true,blind:true,h:h12}; }
       catch(e2){ throw new Error('No connection to the Atlas. Try again when you have signal.'); } }
     let j=null; try{ j=await r.json(); }catch(e){}
     if(!j||typeof j.ok!=='boolean') throw new Error('The Atlas gave an answer that could not be read. Try again later.');
-    return j; }
+    j.h=h12; return j; }
   finally{ clearTimeout(timer); } }
 /* one link that sends a spot, coordinates already filled in: from a field-log note or a long press on the map */
 /* one quiet line under the two kinds of button, so it is plain which is which */
@@ -3668,6 +3703,7 @@ const TRY=[
   {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
   {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
+  {id:'sent-status',since:'0.1.303',what:'What you sent, and where it stands',how:'Open a pin you sent to the Atlas: under its name it says "Sent \u2026 waiting to be researched", or "On the public Atlas". Send a photo from a place: the page then says how many you sent and what came of each. A walk photo you sent from its card says "Sent to the Atlas" where the button was. Settings has "What I\u2019ve sent" with all of it. Photos sent before this build are counted, but the app cannot tell what came of them.'},
   {id:'send-from-card',since:'0.1.301',what:'Send a walk\'s photo from its own card',how:'Open a walk, tap one of its photos that sits on a pin, and tap "Send to the Atlas" beside "Its pin". The pin should open with that photo already in the box: tap Send.',app:1},
   {id:'light',since:'0.1.272',what:'The LiDAR light button',how:'Switch LiDAR on. A small "Light" button floats over the map: each tap turns the light to the next of four directions.'},
   {id:'been-rings',since:'0.1.270',what:'Places a walk passed, ringed',how:'Log tab, open a walk, tap "places passed and not marked Visited · show": each gets an amber ring on the map.'},
@@ -3687,10 +3723,25 @@ function tryBox(){ const d=el('details',{class:'pad',id:'try-sec'}), sum=el('sum
           ['change','blur'].forEach(ev=>n.addEventListener(ev,()=>{ const v=n.value.trim(); if(U.tried[t.id]&&U.tried[t.id].x!==v){ U.tried[t.id].x=v; dlog('try',t.id+': "'+v+'"'); save(); } })); row.append(n); } }
       body.append(row); }); };
   draw(); d.open=tryLeft().length>0; return d; }
+/* Everything this device has sent, in one folded list (Settings): each pin with where it stands, each place photos were sent for with
+   what came of them. A row opens the pin or the place. Not there at all for somebody who has sent nothing. */
+function sentBox(){ const P=Object.keys(U.sent||{}).map(id=>(U.custom||[]).find(x=>x.id===id)).filter(Boolean), F=Object.keys(U.sentPh||{}).filter(id=>(U.sentPh[id]||{}).n>0);
+  if(!P.length&&!F.length) return null;
+  const nph=F.reduce((a,id)=>a+U.sentPh[id].n,0), body=el('div',{class:'gb'});
+  const d=el('details',{class:'pad',id:'sent-sec'},el('summary',{text:'What I\u2019ve sent ('+[P.length?P.length+' place'+(P.length===1?'':'s'):'',nph?phCount(nph):''].filter(Boolean).join(', ')+')'}),body);
+  const ids=P.map(m=>m.id).concat(F.filter(id=>!P.some(m=>m.id===id)));      /* one row for a pin and its photos */
+  ids.forEach(id=>{ const m=P.find(x=>x.id===id), x=m||BASE.find(q=>q.id===id)||(U.custom||[]).find(q=>q.id===id), t=phTally([id]);
+    const pub=x&&x.mine?nearPub(x,!!(U.sent||{})[id],pinMade(id)):null, to=x?(byId(x.id)||pub||(x.mine?null:x)):null, name=cut(x?x.name:'A pin since deleted',40);
+    const r=el('div',{class:'sentrow'},to?el('button',{class:'btn sm',type:'button',onclick:()=>{ closeSheet(); select(to,null); }},name):el('b',{text:name}));
+    if(m) r.append(el('span',{class:'sstat '+(pub?'on':'wait'),text:pub?'On the public Atlas: '+pub.name:'Sent '+sentDay(U.sent[id])+' \u00b7 waiting to be researched'}));
+    if(t) r.append(el('span',{class:'sstat',text:phSaid(t,true)}));
+    body.append(r); });
+  return d; }
 function dataSections(v){
   const sec=(title,open,kids)=>{ const b=el('div',{class:'gb'}); kids.forEach(k=>k&&b.append(k)); return el('details',{class:'pad',open:open},el('summary',{text:title}),b); };
   const P=t=>el('p',{text:t});
   if(tryList().length) v.append(tryBox());
+  { const sb=sentBox(); if(sb) v.append(sb); }
   /* the debug report: with the other things about the app itself (it was in the Guide tab until December 5, 2026; the owner: "the debug thing
      should be in settings ... rather than guide") */
   { const cnt=el('p',{class:'mono',style:'font-size:12px'}), say=()=>{ cnt.textContent='The diary holds '+dbg.length.toLocaleString()+' line'+(dbg.length===1?'':'s')+(dbg.length?', the oldest from '+new Date(dbg[0][0]*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'. It keeps the last 1,500.'; };
