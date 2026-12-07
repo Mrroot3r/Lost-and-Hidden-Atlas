@@ -1,8 +1,8 @@
 # brick-bazg (brick job)
 
-Looked at 12 places from the brick queue, one picture at a time.
+Looked at 14 places from the brick queue, one picture at a time.
 
-Answers: yes 1 (Old Colony House, Newport), some 1 (Strand Theater, Washington), no 4 (Candler Building, Spadina House, Ebenezer Mill, Pantages Playhouse), parked 5.
+Answers: yes 1 (Old Colony House, Newport), some 1 (Strand Theater, Washington), no 4 (Candler Building, Spadina House, Ebenezer Mill, Pantages Playhouse), parked 4.
 Colours: red 1, mixed 1, buff 1, none 2, maybe 1.
 Left unset (no picture to read, not parked): Isaac Haswell House, Fulton Public Library, Anna State Hospital, Whitney Mansion (articles name no picture).
 
