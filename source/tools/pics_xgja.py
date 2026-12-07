@@ -1,0 +1,8 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'forbes-textile-mill-hespeler':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Forbes_Textile_Mill_-_Hespeler%2C_ON_%286622459385%29.jpg/960px-Forbes_Textile_Mill_-_Hespeler%2C_ON_%286622459385%29.jpg', 900, 675, 'JasonParis from Toronto, Canada', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Forbes_Textile_Mill_-_Hespeler,_ON_(6622459385).jpg', '2026-12-07', 'pin+name'),
+ 'jung-hotel-new-orleans':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Jung_Hotel%2C_Canal_Street%2C_New_Orleans%2C_January_2021_-_01.jpg/960px-Jung_Hotel%2C_Canal_Street%2C_New_Orleans%2C_January_2021_-_01.jpg', 900, 675, 'Infrogmation of New Orleans', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Jung_Hotel,_Canal_Street,_New_Orleans,_January_2021_-_01.jpg', '2026-12-07', 'name'),
+ 'odd-fellows-hall-denver':('', '2026-12-07', 'Commons near the pin showed street crowds, a restaurant interior and neighbouring buildings; the name matches were the Odd Fellows Hall at Hahnville, Louisiana', 3),
+ 'rapp-owen-granary-new-harmony':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Rapp_Granary_1818_in_New_Harmony%2C_Indiana.jpg/960px-Rapp_Granary_1818_in_New_Harmony%2C_Indiana.jpg', 900, 813, 'Michael Gäbler', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Rapp_Granary_1818_in_New_Harmony,_Indiana.jpg', '2026-12-07', 'pin'),
+}
