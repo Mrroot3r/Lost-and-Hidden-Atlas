@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'all-saints-katepwa':('', '', '', '', 'Looked: Read Canadian Register page: construction 1887 only.', ''),
+ 'arneys-mount-meeting-house':('', '', '', '', 'Looked: Read Wikipedia: built about 1775, no start or finish dates.', ''),
+ 'assateague-light':('', '', '', '', 'Looked: Read Wikipedia Assateague Light: year 1867 only, no start or finish dates.', ''),
+ 'bayonne-public-library-carnegie':('', '', '', '', 'Looked: Read Wikipedia Bayonne Public Library: completed 1904 only, no start or finish dates.', ''),
+ 'brentmoor-warrenton':('', '', '', '', 'Looked: Read Wikipedia and Virginia DHR pages: neither gives a start or finish date.', ''),
+ 'calexico-carnegie-library-ca':('', '', '', '', 'Looked: Read Wikipedia and library page: built 1918 only, no start or finish dates.', ''),
+ 'corydon-old-capitol-in':('', '', '', '', 'Later: Wikipedia Corydon Historic District would not open (error); Indiana Museum page not read.', ''),
+ 'denver-decker-carnegie-library-co':('', '', '', '', "Looked: Read Denver Public Library history page: general history, nothing on Decker's start or finish dates.", ''),
+ 'friend-humphrey-house-colonie':('', '', '', '', 'Looked: Read Wikipedia: completed 1841 only.', ''),
+ 'hilo-federal-building':('', '', '', '', 'Looked: Read NPS record page: gives no construction dates.', ''),
+ 'hotel-symmes-aylmer':('', '', '', '', 'Later: Wikipedia Symmes Hotel page would not open (error); Canadian Register gave the year 1831 only.', ''),
+ 'micheel-gothic-barn-white':('', '', '', '', 'Looked: Read the National Register nomination: gives construction in 1920 only, no start or finish dates.', ''),
+ 'new-york-life-building-kc':('', '', '1889-08', 'completed', 'Wikipedia, New York Life Building (Kansas City): site bought in 1886 and work began in early 1887; the building was completed in August 1889.', 'Wikipedia also says the city approved a construction permit in October 1887.', '1887'),
+ 'noble-hill-school-cassville':('', '', '', '', 'Later: Explore Georgia page would not open (error); NPS record page gave no dates.', ''),
+ 'nypl-96th-street-library':('', '', '', '', 'Later: HDC page would not open (error).', ''),
+ 'sioux-city-railroad-museum':('', '', '1918', 'completed', 'Wikipedia, Milwaukee Railroad Shops Historic District: construction began in 1916 and it was completed two years later (years only).', '', '1916'),
+ 'st-marks-episcopal-hoosick-falls':('', '', '1860', 'consecrated', "Wikipedia, St. Mark's Episcopal Church (Hoosick Falls): construction began on the main block in 1858; it was completed and consecrated two years later (years only).", '', '1858'),
+ 'st-mary-church-janesville':('', '', '', '', 'Looked: Read Wisconsin Historical Society record and Clio: no construction start or finish dates for the church.', ''),
+ 'stone-church-heward':('', '', '', '', "Looked: Read Canadian Register page: 'begun by the congregation in 1918', year only, no finish.", ''),
+ 'sweeney-store-east-charleston':('', '', '', '', 'Looked: Read Wikipedia: dating from about 1860, no start or finish dates.', ''),
+ 'terminal-refrigerating-warehouse-dc':('', '', '', '', "Looked: Read Wikipedia Museum of the Bible page: gives museum dates (2017), nothing on the 1922-23 building's start or finish.", ''),
+ 'ticonderoga-community-building':('', '', '', '', 'Looked: Read Wikipedia Community Building page: gives completion year 1927 only.', ''),
+ 'winterholme-stjohns':('', '', '', '', 'Looked: Read Canadian Register and Heritage NL pages: construction years only (1905 to 1907; c. 1904-1906), no dated start or finish.', ''),
+ 'wpa-beach-house-gardner-lake':('', '', '', '', 'Later: Living New Deal page would not open (error); NPS record page gave no dates.', ''),
+}
