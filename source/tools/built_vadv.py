@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'axa-building-leavenworth-ks':('', '', '', '', 'Looked: Read Wikipedia: built in 1905; no start or finish date.', ''),
+ 'bears-mill-greenville':('', '', '', '', 'Looked: Read Wikipedia: built 1849 by Manning Hart, bought before completion by Gabriel Bear who completed and opened it in 1849; year only.', ''),
+ 'denniston-steidle-house-new-windsor':('', '', '', '', 'Looked: Read Wikipedia: built about 1875, ell 1915; no dates of start or finish.', ''),
+ 'dodge-county-courthouse-mantorville':('', '', '', '', 'Looked: Read the Wikipedia article (short) and the county home page: neither gives a cornerstone, groundbreaking or finish date, only built 1865.', ''),
+ 'first-national-bank-rochester':('', '', '', '', 'Looked: Read Wikipedia: built in 1924; no start or finish date.', ''),
+ 'fort-moultrie-sc':('', '', '', '', 'Looked: Read Wikipedia: rebuilt 1808-09 under Macomb; years only, no dates of start or finish.', ''),
+ 'gary-union-station':('', '', '', '', 'Looked: Read Wikipedia: station built 1910 and opened 1910; only a bare year, no start date.', ''),
+ 'hathaways-tavern-st-albans':('', '', '', '', 'Looked: Read Wikipedia: built 1793; year only.', ''),
+ 'leduc-no-1-oil-well-site':('', '', '', '', 'Looked: Read Wikipedia: article gives no build or drilling dates for this well site in the passages read; not a building.', ''),
+ 'means-house-jonesville':('', '', '', '', 'Looked: Read Wikipedia and the Register record: built 1821; year only.', ''),
+ 'mo-ark-baptist-academy-blue-eye':('', '', '1918', 'completed', 'National Register nomination (npgallery 96001030_text): work on the new two-story building was begun immediately in 1918 from bricks made on site, and it was completed by the end of the year; no month or day given.', 'Classes first met in the fall of 1918 in the Missionary Church because the building was not yet finished (same form).', '1918'),
+ 'morristown-centennial-library-carnegie':('', '', '1913-07', 'opened', "New England Carnegies page on the Morrisville Centennial Library: 'The building opened in July' 1913; no start date given.", ''),
+ 'oakland-temescal-carnegie-library-ca':('', '', '', '', "Looked: Read the library's page and the Register cover document: constructed 1918 for $35,000; no start or finish date.", ''),
+ 'old-engine-company-26-dc':('', '', '', '', 'Looked: Read the Register nomination (07000536): constructed 1908; no start or finish date.', ''),
+ 'rosalie-natchez':('', '', '', '', 'Looked: Read Wikipedia and the Rosalie page: built in 1823; year only, no start or finish date.', ''),
+ 'second-national-bank-toledo':('', '', '', '', "Looked: Read Wikipedia (Riverfront Apartments): only the category 'completed in 1913'; no start or finish date.", ''),
+ 'sembrich-opera-museum':('', '', '', '', 'Looked: Read Wikipedia and the museum visit page: built 1922-24 as a studio; only a range of years, no cornerstone or finish date.', ''),
+ 'trenton-state-hospital-nj':('', '', '1848-05-15', 'opened', 'Wikipedia article Trenton Psychiatric Hospital, infobox: opened May 15, 1848; no start date in the pages read.', ''),
+ 'weaverville-joss-house':('', '', '', '', 'Looked: Read Wikipedia: present temple built 1874 after fires; no start or finish date.', ''),
+ 'will-rogers-memorial-center-fort-worth':('', '', '', '', 'Looked: Read Wikipedia: built in 1936; no start or finish date.', ''),
+ 'willard-bunnell-house-homer':('', '', '', '', 'Looked: Read Wikipedia: built sometime in the 1850s; no dates.', ''),
+ 'yankton-state-hospital-mead-building-sd':('', '', '', '', "Looked: Read SDPB, SAH Archipedia and the South Dakota History article: Mead Building opened/erected 1909 as the women's receiving hospital; no start date, cornerstone or finish day given.", ''),
+}
