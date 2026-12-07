@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bucknell-carnegie-building':('', '', '', '', "Later: Bucknell History Department page would not open (connection error); the university news page gives only 'opened in 1905', a bare year.", ''),
+ 'cottonwood-paper-mill':('', '', '', '', 'Looked: Read Wikipedia and the Preservation Utah page: only 1883 as the year built; no start or finish dates.', ''),
+ 'crompton-loom-works':('', '', '', '', 'Looked: Read Wikipedia: only the 1860 category year; no start or finish date.', ''),
+ 'first-presbyterian-port-gibson':('', '', '', '', "Looked: Read HMdb, SAH Archipedia and the EP Connection article: only 'finished' 1860 as a bare year; no start date.", ''),
+ 'fitches-bridge':('', '', '', '', 'Looked: Read Wikipedia: erected 1870, moved 1885; bare years only, no start or finish date.', ''),
+ 'french-house-lawrence-ks':('', '', '', '', "Kansas Historical Society register summary: Charles and Elizabeth Haskell French 'built this house over many years beginning in 1869'; no finish is given.", '', '1869'),
+ 'hays-house-bel-air':('', '', '', '', 'Looked: Read the Historical Society of Harford County page and Wikipedia: built in 1788 only; no start or finish date.', ''),
+ 'hill-auditorium-ann-arbor':('', '', '', '', 'Looked: Read Wikipedia (opened 1913, no day or start) and SAH Archipedia (no dates of work); no start date.', ''),
+ 'homan-gerard-house-mills-yaphank':('', '', '', '', 'Looked: Read Wikipedia and the Yaphank Historical Society page: rebuilt 1790 only; no dates of work for the present house.', ''),
+ 'independence-state-hospital-ia':('', '', '1873-05-01', 'opened', "Buchanan County history page: 'the doors opened and patients admitted on May 1, 1873'; no start date in the passages read.", ''),
+ 'john-m-stone-cotton-mill-starkville':('', '', '', '', 'Later: SAH Archipedia page reset the connection and the MSU page was not read; Wikipedia gave no dates.', ''),
+ 'madison-state-hospital-in':('', '', '', '', 'Looked: Read Asylum Projects: opened 1910 only, no start of work date.', ''),
+ 'maison-dumulon-rouyn-noranda':('', '', '', '', 'Looked: Read the Canadian Register of Historic Places page: no start or finish date matched in the text.', ''),
+ 'mccoy-house-franklin':('', '', '', '', 'Looked: Read Wikipedia: built in 1848 only; no start or finish date.', ''),
+ 'rockefeller-hall-bryn-mawr':('', '', '', '', "Looked: Read Bryn Mawr College page: 'completed in 1904', a bare year; no start date.", ''),
+ 'sacramento-valley-station':('', '', '1926-02-27', 'opened', "Wikipedia, Sacramento Valley Station: infobox 'Opened February 27, 1926'; no start date found in the passages read.", ''),
+ 'st-marys-anglican-summerside':('', '', '1909-09-12', 'dedicated', "Canadian Register of Historic Places: 'Dedication services were held on Sunday the 12th of September 1909'; tenders were called in May 1908 (not a start of work).", ''),
+ 'todd-house-eastport':('', '', '', '', "Looked: Read Wikipedia (only 'completed in 1781' category) and the NR form (built as early as c.1781); no start or finish date.", ''),
+ 'vang-lutheran-church-manfred':('', '1907-07-07', '1910-06-26', 'dedicated', "NPS National Register nomination form (npgallery 01000674): 'The cornerstone was laid on July 7, 1907'; the building was dedicated June 26, 1910 (Ladies Aid prepared the chancel for the dedication).", 'The same form says the crew finished constructing the building on August 21, 1906 and the first divine service was held there September 9, 1906, before the cornerstone was laid.'),
+ 'varnum-house-east-greenwich':('', '', '', '', 'Looked: Read Wikipedia and the NR form: built in 1773 only; no start or finish date.', ''),
+ 'wagoner-carnegie-library-ok':('', '', '1913-10', 'completed', "City of Wagoner historic landmarks page: 'The library was completed in October of 1913'.", "The same page and the city's other text say the library was built in 1912 (no day or start given)."),
+ 'whitestown-town-hall':('', '', '', '', 'Looked: Read Wikipedia: built in 1807 only; no start or finish date.', ''),
+ 'windsor-station-montreal':('', '', '1889-02-04', 'opened', "Wikipedia, Windsor Station (Montreal): 'In 1887, the Canadian Pacific Railway began to build a railway station in Montreal'; 'the first trains departed February 4, 1889'.", '', '1887'),
+ 'zion-episcopal-church-charles-town':('', '', '1851-12-06', 'opened', "Zion Episcopal Church's own history page: the present structure was built on the same spot and 'opened for services on December 6, 1851'; no start date given.", ''),
+}

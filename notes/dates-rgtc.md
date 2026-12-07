@@ -1,0 +1,8 @@
+# dates-rgtc: dates job (job 10), 24 places
+
+- Dated: 8 places. Vang Lutheran Church, Manfred (cornerstone 1907-07-07, dedicated 1910-06-26, from the Register form; first service 1906 in the note); St. Mary's Anglican, Summerside (dedicated 1909-09-12); Wagoner Carnegie Library (completed 1913-10; city also says built 1912); Windsor Station, Montreal (begun 1887, first trains 1889-02-04); Charles and Elizabeth Haskell French House (begun 1869, no finish); Sacramento Valley Station (opened 1926-02-27); Zion Episcopal, Charles Town (opened 1851-12-06); Independence State Hospital (opened 1873-05-01).
+- Looked, none: 14 places whose sources read give only a bare year (Todd House, Hill Auditorium, Varnum House, Cottonwood Paper Mill, Homan-Gerard House, Madison State Hospital, First Presbyterian Port Gibson, Hays House, McCoy House, Fitch's Bridge, Whitestown Town Hall, Rockefeller Hall, Crompton Loom Works, Maison Dumulon).
+- Later (page would not open): Bucknell Carnegie Building (Bucknell History Dept page: connection error); John M. Stone Cotton Mill (SAH Archipedia: connection reset).
+- Marked "Seems impossible": none. No fast builds recorded.
+- Hesitations: Vang's form says construction was finished in August 1906 and the cornerstone laid in 1907, so the clock runs cornerstone to dedication (about 3 years); St. Mary's tenders in May 1908 are not a start. Port Gibson's 1860 finish is a bare year with no start, so it was closed as none. A fire fact (1906 replaced) was recorded for St. Mary's.
+- Tip: Wikipedia pages mostly give only a year; Register forms (tools/form.py) and parish or city history pages give the days.
