@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bank-of-bowdle':('', '', '', '', "Looked: Read Wikipedia's Bank of Bowdle: only a category 'completed in 1908'; no start or finish date.", ''),
+ 'carpenter-theatre-richmond':('', '', '1928-04-09', 'opened', "Wikipedia, Dominion Energy Center: 'The building's construction began in 1927, with its doors opening in 1928'; quoting Calder Loth, Loew's 'opened on April 9, 1928'.", '', '1927'),
+ 'chateau-ramezay':('', '', '', '', "Looked: Read the Canadian Register entry and Wikipedia: 'built in 1705'; no start or finish date.", ''),
+ 'ellsworth-power-house-and-dam':('', '', '', '', "Looked: Read Wikipedia's Ellsworth Power House and Dam: only a category 'completed in 1907'; no start or finish date in its text.", ''),
+ 'essex-county-courthouse-elizabethtown':('', '', '', '', 'Looked: Read the National Register form for the Essex County Municipal Complex: courthouse erected 1824 after a fire the year before; no cornerstone, start or finish date.', ''),
+ 'georgetown-historic-inn':('', '', '', '', "Looked: Read the Canadian Register entry: 'Built in 1840' only; no start or finish date.", ''),
+ 'harrison-grist-mill-morley':('', '', '', '', "Looked: Read Wikipedia's Harrison Grist Mill page: only a category line 'completed in 1840'; no start or finish date in its text.", ''),
+ 'hawkins-hall-plattsburgh':('', '', '', '', "Looked: Read Wikipedia's Hawkins Hall and the HMdb marker: no cornerstone, start or opening date for the 1932 building (dates found were for 1990s renovations and the 1955 renaming).", ''),
+ 'king-william-training-school':('', '', '', '', "Looked: Read Wikipedia and the Virginia DHR page: 'built in 1922-23'; no start or finish date.", ''),
+ 'lackawanna-county-prison-scranton':('', '', '1886-12-27', 'opened', "City of Scranton landmark buildings PDF: 'Lackawanna County Prison first opened its doors for inspection on December 27, 1886'. No start date given.", 'Same source: prisoners were transferred from the old building on January 3, 1887.'),
+ 'livestock-exchange-building-fort-worth':('', '', '', '', "Looked: Read the Texas Historical Commission atlas entry ('erected in 1902-03') and the Stockyards page (Stockyards opened 1890); no cornerstone, start or finish date.", ''),
+ 'longview-farm':('', '', '1914', 'completed', "Wikipedia, Longview Farm: 'Construction started in 1913 and completed in 1914 taking just 18 months to complete'.", "Same page: the farm's church opened in 1915 as Longview Chapel Christian Church.", '1913'),
+ 'lyric-baltimore':('', '', '1894-10-31', 'opened', "Wikipedia, Lyric Baltimore: infobox 'Opened October 31, 1894' (as the Music Hall). No start date given.", ''),
+ 'michigan-central-depot-ann-arbor':('', '', '1886', 'completed', "Wikipedia, Ann Arbor station (Michigan Central Railroad): 'The station was built by Gearing and Sons, also of Detroit, and completed in 1886'. No start date given.", ''),
+ 'mount-moriah-presbyterian-port-henry':('', '', '', '', "Looked: Read the Lakes to Locks Passage page on Port Henry: nothing found on this church's construction dates.", ''),
+ 'olympia-theater-miami':('1925-05-27', '', '1926-01', 'completed', "Wikipedia, Olympia Theater (Miami): infobox groundbreaking May 27, 1925; text 'The venue was completed in January 1926'; 'Construction began in May 1925'.", 'Opened to the public February 18, 1926 (same page).'),
+ 'pennsylvania-railroad-station-newark-oh':('', '', '', '', 'Looked: Read the Clio entry and the west2k station page on Licking County: they give 1875 maps and other stations, no cornerstone, start or finish date for this station; the NPS form text was not readable.', ''),
+ 'provincial-normal-school-victoria':('', '', '1915', 'opened', "Canadian Register of Historic Places: 'The school was opened in 1915 for the purpose of training teachers' for all of B.C. except the Lower Mainland. No start date given.", ''),
+ 'sacred-heart-cathedral-davenport':('', '1890-04-27', '1891', 'completed', "Wikipedia, Sacred Heart Cathedral (Davenport): 'On April 27, 1890, the cornerstone for the new cathedral was laid' (the 1856 cornerstone was the earlier church's); 'The new cathedral was finished in 1891, and it was dedicated on November 15 of that year by Bishop Cosgrove'.", 'Dedicated November 15, 1891 (same page).'),
+ 'washoe-county-courthouse-reno-nv':('', '', '', '', "Looked: Read Wikipedia and the National Register form: 'built ... during 1910-11 at a cost of $250,000'; no cornerstone, start or finish date.", ''),
+ 'wassweiler-hotel-helena':('', '', '', '', "Looked: Read the National Register form: 'built in 1883 as a small hotel' and 'in 1883 ... erected a new hotel and bath house'; year only, no start or finish dates.", ''),
+ 'westminster-presbyterian-church-cedar-rapids':('', '', '', '', 'Later: SAH Archipedia node 11248 and crwpc.org opened but showed no dates in the filtered text; not read in full.', ''),
+ 'william-sidney-mount-house-stony-brook':('', '', '', '', "Looked: Read Wikipedia's William Sidney Mount House: only a category 'completed in 1725'; no start or finish date in its text.", ''),
+ 'wpa-stonework-memorial-park-calvary-cemetery-grand-forks':('', '', '', '', "Looked: Read the National Register form: a group of structures built under the WPA 1936-37, Roosevelt's visit October 4, 1937; no start or finish dates for the structures themselves.", ''),
+}
