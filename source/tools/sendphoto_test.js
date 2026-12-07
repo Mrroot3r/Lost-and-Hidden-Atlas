@@ -33,7 +33,7 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   await c.route(TO, async route => { const r = route.request(); got.push({ method: r.method(), type: r.headers()['content-type'] || '', body: r.postData() || '' }); const a = answer(got.length);
     if (a.abort) return route.abort(); await route.fulfill({ status: a.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(a.body) }); });
   const open = async id => { await p.goto(url + '#' + id); await p.waitForFunction(() => window.__atlasNM && window.__atlasMap && window.__atlasNM.sites().length > 100, null, { timeout: 60000 }); await p.waitForTimeout(900); };
-  const on = async id => { await p.evaluate(u => window.__atlasPhotoTo(u), TO);      // the address is read when a place page is drawn: open another place, then this one
+  const on = async (id, to) => { await p.evaluate(u => window.__atlasPhotoTo(u), to === undefined ? TO : to);      // the address is read when a place page is drawn: open another place, then this one
     await p.evaluate(i => { location.hash = '#' + window.__atlasNM.sites().find(q => !q.mine && q.id !== i).id; }, id); await p.waitForTimeout(700); await p.evaluate(i => { location.hash = '#' + i; }, id); await p.waitForTimeout(900); };
   const pick = async names => { await p.setInputFiles('#ph-file', names.map(n => path.join(dir, n))); await p.waitForFunction(() => { const x = document.querySelector('#sendph'); return x && !x.querySelector('.ph-wait'); }, null, { timeout: 20000 }); await p.waitForTimeout(200); };
   const box = () => p.evaluate(() => { const x = document.querySelector('#sendph'); if (!x) return null; const s = x.querySelector('#ph-send'), k = x.querySelector('#ph-ok');
@@ -42,7 +42,7 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   const sent = i => { const o = JSON.parse(got[i].body), bytes = Buffer.from(o.img || '', 'base64'); return { o, bytes }; };
   const dims = b64 => p.evaluate(d => new Promise(res => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = 'data:image/jpeg;base64,' + d; }), b64);
 
-  await open('joliet-iron-works');
+  await open('joliet-iron-works'); await on('joliet-iron-works', '');      // the built site may carry the real receiver's address: this test never sends to it
   ok('with no receiver set up, a place page has no "Add your photo"', await p.locator('#d-addphoto').count() === 0);
   await on('joliet-iron-works');
   const where = await p.evaluate(() => { const a = document.querySelector('#d-addphoto'), m = document.querySelector('#d-morephotos'); return { there: !!a, label: a ? a.textContent.trim() : '', beside: !!(a && m && a.closest('.dmore') && a.closest('.dmore') === m.closest('.dmore')), rows: new Set([...document.querySelectorAll('#d-tabs button')].map(x => Math.round(x.getBoundingClientRect().top))).size, file: (document.querySelector('#ph-file') || {}).accept || '', many: !!(document.querySelector('#ph-file') || {}).multiple }; });

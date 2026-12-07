@@ -7,7 +7,7 @@ Only the owner gives this address, in the maintainer's chat. It is not a secret:
 Test: tools/make_test.py.
 """
 import re
-PHOTO_TO = ''
+PHOTO_TO = 'https://script.google.com/macros/s/AKfycbzcx_lJ_zON5SqE6OIhoLhZj07scjGlWLLgLHxzzLYoOKJGqFTk-OsrhAAKWRSGFtQtZA/exec'      # given by the owner in the maintainer's chat, December 7, 2026
 
 def photo_to(v=None):
     """The address as the build may use it: '' when none is set, and the build stops on anything that is not a Google Apps Script
