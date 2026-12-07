@@ -5,7 +5,7 @@ file: bricks_wjcf.py
 ## What this batch is
 A scheduled brick session (PROMPTS.md job 6). 16 places were looked at, one picture at a time; 9 got an answer and 7 were parked.
 
-Answers: yes 1, some 6, no 2 (nine in all, counted by red brick).
+Answers: yes 1, some 5, no 3 (nine in all).
 Colours: red 4 (Bodie, Columbia Canal, Garrison School, Gaslamp Quarter), mixed 2 (Springfield Union Station, Wesleyan Chapel), none 2 (Wiawaka, Mount Riga), maybe 1 (Kirby Building).
 Parked 7: Noanet, Jayville, Pahaquarry, First African Baptist (Georgetown), Brownington Congregational Church, Oglethorpe University, Meyer Sugar Mill. Each had only a picture of something else (a view, a seal, a portrait, another building, a rock adit) or could not settle brick.
 Left unset: about 10 more whose Wikipedia article names no picture (Menand Park, Holy Fellowship Church, Amos Bristol Tavern, Lexington MO district, Criddle/Vane, Anoka, Ostertag House, Hicklin Hearthstone, Westinghouse Jones House, Bost Mill) and Washington College (HTTP 429, not a look). Lock 12 Park's fetch timed out and was not retried.
