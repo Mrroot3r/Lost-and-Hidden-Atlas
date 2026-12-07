@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ '475-loudon-road-farmhouse-loudonville':('', '', '', '', "Looked: Read Governor's nomination list: circa 1832 only.", ''),
+ 'bolduc-house-ste-genevieve':('', '', '', '', "Looked: Read Wikipedia: tree-ring dating gives 1793-94 for the south room and 'early to mid-1790s' for the house; no start or finish of work stated.", ''),
+ 'caroline-church-setauket':('', '', '1729-01-25', 'consecrated', "Caroline Church of Setauket's own site: the Anglican mission grew enough to build the church, which was consecrated on January 25, 1729. No start date given.", ''),
+ 'dorchester-penitentiary':('', '', '1880-07-14', 'opened', 'Wikipedia, Dorchester Penitentiary: opened on 14 July 1880 as a maximum security penitentiary. No start date given; the 1909-1916 construction dates on the Canadian Register page are later work and not used.', ''),
+ 'english-lutheran-church-lawrence-ks':('', '', '1870-12-18', 'dedicated', 'Lawrence Journal-World local history column (Oct 20, 2023): the church was dedicated on Dec. 18, 1870; no start date given.', ''),
+ 'enterprise-carnegie-library-or':('', '', '1914-03-31', 'completed', 'National Register form (2013): contract approved in late summer 1913 and work on the site started immediately (no day given; foundation poured and walls nearly up by September); completed for $5,912 and accepted by the library board and City Council on March 31, 1914.', 'The Enterprise Record Chieftain, March 12, 1914, said the collection and furniture had already been moved into the building.', '1913'),
+ 'first-national-bank-janesville':('', '', '', '', 'Looked: Read J. P. Cullen page: built by Cullen in 1912, year only.', ''),
+ 'goodnow-house-manhattan':('', '', '', '', 'Looked: Read Wikipedia: built in 1857 only.', ''),
+ 'gumbel-building-kc':('', '', '', '', "Looked: Read the Clio entry: 'built in 1904', no start or finish date.", ''),
+ 'hotel-baxter-bozeman':('', '', '1929-03', 'opened', 'National Register form (1984): grand opening of the hotel held on March 16, 1929 with a dinner dance for stockholders and guests; no start date given. Month only because the two sources differ on the day.', 'Wikipedia says it opened for business on March 2, 1929; the Register form says the grand opening was March 16, 1929.'),
+ 'hunt-house-waterloo':('', '', '', '', 'Looked: Read Wikipedia: built about 1830 only.', ''),
+ 'mccarthy-power-plant':('', '', '', '', 'Looked: Read Wikipedia: built in 1917 only.', ''),
+ 'mount-view-sheridan-wy':('', '', '', '', "Looked: Read the Register form and Wikipedia: built 1911-1912; the architect's commission of January 10, 1910 is not a start of work.", ''),
+ 'munson-diner-liberty':('', '', '', '', 'Looked: Read Wikipedia and River Reporter: diner manufactured in 1945 by Kullman; no date for its opening in Liberty.', ''),
+ 'old-town-hall-wilmington':('', '', '', '', 'Looked: Read the Register form, Delaware Historical Society page: built in 1798 only.', ''),
+ 'perry-point-mansion-house-and-mill':('', '', '', '', 'Looked: Read Wikipedia: built about 1750; the 1918 groundbreaking there is the later hospital.', ''),
+ 'riley-allen-cobblestone-house':('', '', '', '', 'Looked: Read HMdb marker: gives no construction dates.', ''),
+ 'st-matthews-lutheran-rose-bay':('', '', '', '', "Looked: Read the Canadian Register page: 'built in 1897' only.", ''),
+ 'st-peters-quappelle':('', '', '1885-06-30', 'consecrated', "Canadian Register of Historic Places: built in 1885 and consecrated on June 30, the church became the first Pro-Cathedral of the Diocese of Qu'Appelle.", ''),
+ 'studebaker-stowe-hardware-building-kc':('', '', '', '', 'Looked: Read Clio: completed in 1903, year only, no start.', ''),
+ 'travelers-hotel-sacramento':('', '', '1914-05', 'opened', "National Register nomination: the Travelers' opened in May, 1914. No start date given.", ''),
+ 'truxton-depot':('', '', '', '', 'Looked: Read Wikipedia: built about 1872 only.', ''),
+ 'union-station-worcester':('', '', '1911-06-04', 'opened', 'Wikipedia, Union Station (Worcester): construction of the new station began in 1909 as part of a grade separation project; the new station opened on June 4, 1911.', '', '1909'),
+ 'zadock-pratt-museum':('', '', '', '', "Looked: Read Wikipedia, the HMdb marker and the museum home page: only 'built in 1828', no start or finish date.", ''),
+}
