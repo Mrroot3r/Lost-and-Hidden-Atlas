@@ -2,9 +2,9 @@
 
 21 places looked at from the 2,900 that waited. No new places, no pins.
 
-**Red brick:** yes 1 (Warren's Store), some 1 (Philip Foster Farm: red brick chimneys on a clapboard house), no 7. Left unset 0 beyond the parked ones below.
+**Red brick:** yes 1 (Warren's Store), some 1 (Philip Foster Farm: red brick chimneys on a clapboard house), no 6.
 
-**Colour:** red 2, none 3 (stone ruins and cut-stone cathedral), maybe 4 (Kingsley Plantation, Magnolia Grove, Old Stone Church at Kingwood, United Lutheran Church at Grand Forks: covered or pale walls with no courses visible).
+**Colour:** red 2, none 2 (stone ruins and cut-stone cathedral), maybe 4 (Kingsley Plantation, Magnolia Grove, Old Stone Church at Kingwood, United Lutheran Church at Grand Forks: covered or pale walls with no courses visible).
 
 **Materials recorded** (`facts_rfcz.py`): wood 2, stone 3, brick 1.
 
