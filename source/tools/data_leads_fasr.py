@@ -1,0 +1,71 @@
+# December 8, 2026: places taken from the leads queue (names heard in walk-through videos, rows of the leads list
+# and earlier notes' leads), each checked in sources opened for this batch. Nothing comes from a video.
+from data_b import N
+from data_ma import W
+def L(t,u): return [t,u]
+
+BATCH={'key':'leads_fasr','label':'Leads: a Galveston synagogue, the Star-Telegram building, the Belgravia and three more','added':'2026-12-08 14:51'}
+
+PLACES=[
+N('beth-jacob-synagogue-galveston','Congregation Beth Jacob','Galveston','tx','worship','standing',29.29849,-94.79302,'site','open','walk','','1932–',
+  "A synagogue at Avenue K and 24th Street, built for Congregation Beth Jacob, which two Orthodox congregations of Russian and of Austro-Hungarian Jews formed by merging on February 15, 1931. The local architect Raymond R. Rapp, Sr. designed it as a plain, modern take on the Moorish Revival, and it was dedicated in April 1932 (Wikipedia gives the building as 1931). In 1963 a larger addition by Benjamin J. Kotin and Tibor E. Beerman, in the modern style of its day, wrapped round the back with a new sanctuary, and the old sanctuary became classrooms. The congregation, now Conservative, still meets here; the building was added to the National Register in 2024.",
+  "The 1932 front on Avenue K: buff brick with simple corbelled brick, round-arched, square and round windows set in recessed bays, and a deep pointed entrance reached by low red brick steps. Inside, a stained-glass Star of David survives in the third-floor stairwell, and the congregation keeps the original stained-glass window over the place where the first ark stood (the ark itself moved to the chapel in 1963). The modern 1963 wing stands behind and to the west.",
+  '',
+  "An active synagogue at 2401 Avenue K. The congregation invites everyone to its Saturday morning Shabbat service and the kosher lunch after it, and asks visitors to telephone ahead (409-762-4545). The hall can be toured by arrangement with the office. Street parking.",
+  [W('Congregation Beth Jacob (Galveston, Texas)'),
+   L('National Register nomination (Texas Historical Commission)','https://atlas.thc.texas.gov/NR/pdfs/100009737/100009737.pdf'),
+   L('Congregation Beth Jacob','https://www.galvestonshul.org/')],
+  conf='mixed',th=None,thn=None,brick='no',bcol='buff',
+  arch='Raymond R. Rapp, Sr.; Kotin and Beerman',archw='National Register nomination: Rapp for the 1932 synagogue, Kotin and Beerman for the 1963 addition',
+  hours='Shabbat service Saturday 10 a.m.; visitors are asked to call ahead'),
+N('star-telegram-building-fort-worth','Fort Worth Star-Telegram Building','Fort Worth','tx','civic','standing',32.75157,-97.33242,'site','view','walk','','1921–',
+  "The home of the Fort Worth Star-Telegram, Texas's largest newspaper before the Second World War, built in 1921 for its publisher Amon G. Carter to designs by the Fort Worth firm of Sanguinet and Staats, with W. C. Hedrick Construction Co. as contractor. The presses were in the basement and the newsroom, engravers and composing room on the floors above; a drive-through loading bay at the back let the delivery trucks leave by Seventh Street without turning. Additions followed in 1940, 1947 to 1949 and 1967 to 1970, the last bridging Sixth Street. Over the years the old building was 'modernized'; a rehabilitation begun in 2011 worked from the 1919 plans and 1920s photographs to put back its lost details.",
+  "A four-storey building of reinforced concrete: limestone on the ground floor, brick above with terra cotta trim, and a terra cotta frieze along the top with a medallion bearing the Star-Telegram's insignia. The restored stone walls and granite base of the tall first floor are recent copies of the originals. Amon Carter's office and conference room survive inside (Historic Fort Worth); interior not open to the public as far as any source read says.",
+  '',
+  "Private offices at 400 West Seventh Street, downtown: seen from the street.",
+  [L('Historic Fort Worth: Star-Telegram Building, 400 W. Seventh Street','https://historicfortworth.org/property/fort-worth-star-telegram-bldg-seventh'),
+   L('Historic Fort Worth: the rehabilitation','https://historicfortworth.org/historic-star-telegram-building/')],
+  conf='',th=None,thn=None,brick='?',
+  arch='Sanguinet and Staats',builder='W. C. Hedrick Construction Co.',archw='Historic Fort Worth: "constructed in 1921 by the noted Fort Worth architectural firm of Sanguinet and Staats. W.C. Hedrick Construction Co. was the general contractor"'),
+N('belgravia-hotel-philadelphia','Belgravia Hotel (Peale House)','Philadelphia','pae','hotel','standing',39.95204,-75.17089,'site','view','walk','','1902–',
+  "A Beaux-Arts hotel of 1902 at 1811 Chestnut Street, near Rittenhouse Square, designed by Fredrick Milligan and Samuel Webber according to the National Register record. Among those who lived in it were the violist William Primrose and the violinist Efrem Zimbalist. It was listed on the National Register and the Philadelphia Register in 1982, and has since been made into condominiums.",
+  "A Beaux-Arts front on Chestnut Street. Now private flats: seen from the street, interior not checked.",
+  '',
+  "Private condominiums at 1811 Chestnut Street: seen from the street.",
+  [W('Belgravia Hotel'),
+   L('National Register record 82001543','https://npgallery.nps.gov/AssetDetail/NRIS/82001543')],
+  conf='',th=None,thn=None,brick='?',
+  arch='Fredrick Milligan; Samuel Webber',archw='National Register record 82001543 (architects: Milligan, Fredrick; Webber, Samuel)'),
+N('miller-homestead-au-sable','Miller Homestead','Au Sable','adk','landmark','standing',44.52141,-73.56003,'site','view','drive','','1822–',
+  "A stone farmhouse of 1822 at 664 Hallock Hill Road, a one-and-a-half-storey, five-by-two-bay Federal house; the National Register record names Thomas Miller. The property also holds the foundation of a large nineteenth-century barn and a stone wall. It was listed on the National Register in 1999. Wikipedia says it is open as a local history museum, but no current page of whoever runs it was found, so that is not confirmed.",
+  "The stone house, side-gabled, with the barn foundation and a stone wall on the property. Interior not checked.",
+  '',
+  "664 Hallock Hill Road, in the town of Au Sable. Who owns it now, and whether it still opens as a museum, was not confirmed when this was written: see it from the road unless a current page says it opens.",
+  [W('Miller Homestead (Au Sable, New York)'),
+   L('National Register record 99000910','https://npgallery.nps.gov/AssetDetail/NRIS/99000910')],
+  conf='mixed',th=None,thn=None,brick='no',
+  arch='Thomas Miller',archw='National Register record 99000910 (architect: Miller, Thomas)'),
+N('brothers-spring-african-school-winston-salem','The Brothers\' Spring and the African School','Winston-Salem','nc','civic','marker',36.08022,-80.23823,'site','public','walk','','1867–about 1890',
+  "On this hill in 1867 freedmen of the area and the Salem African Church (St. Philips Moravian) opened the first school for Black children in the county, on land given by the Salem Moravian Congregation; the building was known as the Freedmen's School, the Colored School and the African School. It was a one-storey school with a bell tower, used until a new school opened about 1890. Down the slope was the Brothers' Spring, a source of clean water, a campsite and a park in the eighteenth and nineteenth centuries.",
+  "A marker put up by the City of Winston-Salem in 2017 at the corner of Alder and Mock streets. The school is gone; whether anything of the spring can still be seen down the slope was not checked.",
+  '',
+  "The marker stands on the street corner at Alder and Mock streets. Who owns the slope below, and whether there is a public way down to the spring, was not checked.",
+  [L('Historical Marker Database: The Brothers\' Spring and The African School','https://www.hmdb.org/m.asp?m=136558')],
+  conf='',th=None,thn=None,brick='?'),
+N('transcona-cordite-plant','Transcona Cordite Plant (Cordite Ditch)','Winnipeg (Transcona)','mb','industry','traces',49.90875,-96.9767,'area','public','walk','','1941–1945',
+  "A wartime explosives works of some 800 acres in Transcona and the neighbouring municipality of Springfield, built by the Canadian and British governments in 1941 and run by Defence Industries Limited. Its 230 buildings made nitric and sulphuric acid, guncotton and nitroglycerine and packed 65,300 tons of cordite; up to 4,200 people worked there. Production ended on August 23, 1945; the main plant was blown up on November 15, 1945 as too contaminated to save, and the power plant's stacks came down in June 1948. Waste water ran to the Red River in a channel still called the Cordite Ditch.",
+  "Information panels put up by the City of Winnipeg in 2010 where the Transcona Trail crosses the Cordite Ditch. The Manitoba Historical Society says all that remains of the plant are some sections of railway, wire fencing, the ditch itself and Cordite Road; the plant site lies about four kilometres east of the panels.",
+  '',
+  "The pin marks the panels on the Transcona Trail, a City of Winnipeg trail. The plant site itself was not checked for access: keep to the trail and public roads.",
+  [L('Manitoba Historical Society: Transcona Cordite Plant','https://www.mhs.mb.ca/docs/sites/corditeplant.shtml')],
+  conf='',th=None,thn=None,brick='?'),
+]
+
+PIN_NOTES={
+ 'beth-jacob-synagogue-galveston':'Address search for 2401 Avenue K; Wikipedia gives nearly the same point. The aerial shows the pin on the synagogue\'s flat-roofed block at the corner.',
+ 'star-telegram-building-fort-worth':'Address search for 400 West Seventh Street; the aerial shows it on the corner building.',
+ 'belgravia-hotel-philadelphia':'Address search for 1811 Chestnut Street; the aerial shows it on the building.',
+ 'miller-homestead-au-sable':'Address search for 664 Hallock Hill Road; the aerial shows a small building with a drive on the north side of the road at the pin.',
+ 'brothers-spring-african-school-winston-salem':'The marker position given by the Historical Marker Database; the aerial shows a street corner at the edge of a wooded slope.',
+ 'transcona-cordite-plant':'The position of the commemorative panels given by the Manitoba Historical Society; the plant site it gives is at 49.89394, -96.92578. The aerial shows the ditch running diagonally across a grass strip, with the trail crossing it just south of the pin.',
+}
