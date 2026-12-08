@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'boise-city-national-bank':{'built_as':('bank', 'Wikipedia: built for the Boise City National Bank'), 'floors':('4', 'Wikipedia: three storeys, a fourth added from 1904'), 'material':('sandstone', 'Wikipedia: the whole facade was completed in sandstone'), 'style':('Richardsonian Romanesque', 'Wikipedia calls it a Richardsonian Romanesque commercial structure')},
+ 'bradford-house-kingston-ma':{'material':('wood', 'National Register form: wood-frame house covered in wood shingles'), 'now':('house museum', 'Wikipedia: operated by the Jones River Village Historical Society as a historic house museum')},
+ 'lafayette-hotel-portland-me':{'built_as':('hotel', 'Wikipedia: designed to be a luxury hotel'), 'now':('apartments', 'Wikipedia and Maine Memory Network: converted to apartments in the 1960s')},
+ 'milwaukee-county-courthouse':{'cost':('over 7 million dollars', 'Wisconsin Historical Society record: over 7 million dollars to complete'), 'floors':('11', 'Wikipedia says it is eleven stories'), 'height':('174 ft', 'Wikipedia gives its height as 174 feet'), 'material':('limestone', 'Wikipedia and the Wisconsin Historical Society: clad in Bedford limestone, over 36,000 blocks'), 'style':('Neoclassical', 'Wikipedia and the Wisconsin Historical Society record call it neoclassical')},
+ 'peekskill-post-office':{'built_as':('post office', "Wikipedia: built as the city's post office, still serving ZIP code 10566"), 'material':('brick; limestone', 'Wikipedia: sided in brick laid in English bond with limestone and wood trim'), 'style':('Colonial Revival', 'Wikipedia: a brick building in the Colonial Revival style')},
+ 'soldiers-monument-davenport-ia':{'cost':('$8,000', 'Wikipedia, citing Western Illinois University: built for 8,000 dollars'), 'height':('50 ft', 'Wikipedia: the obelisk rises 50 feet'), 'material':('granite', 'Wikipedia: an obelisk of English granite')},
+}
