@@ -1,0 +1,9 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'edgecliff-sanatorium-spokane-valley-wa':{'built_as':('county tuberculosis sanatorium', 'Wikipedia, Edgecliff Hospital'), 'cost':('$80,000', 'Spokesman-Review Then and Now: Spokane County allotted $80,000 to build it'), 'fire':('1961-02 damaged', 'Wikipedia, Edgecliff Hospital: construction began in 1914 and the sanatorium was officially opened on October 9, 1915'), 'now':('senior living community', 'Wikipedia and the Spokesman-Review: Park Place senior living')},
+ 'gooding-college-idaho-state-tb-hospital-id':{'built_as':("college boys' dormitory", 'Gooding College Campus inventory form: plans labeled Boys Dormitory'), 'material':('brick; stone', 'Gooding College Campus inventory form: two-story buff-colored brick on tall stone basements'), 'style':('Second Renaissance Revival', 'Asylum Projects: architecture style Second Renaissance Revival')},
+ 'kula-sanatorium-kula-hospital-hi':{'floors':('5', 'SAH Archipedia: five-story'), 'material':('concrete', 'SAH Archipedia: a five-story reinforced-concrete hospital'), 'now':('hospital and clinic', 'Images of Old Hawaii: Kula Hospital and Clinic'), 'style':('Moderne', 'SAH Archipedia: Moderne motifs adapted to a Hawaiian setting')},
+ 'schimmel-hall-oregon-state-tb-hospital-salem-or':{'built_as':('school for deaf-mutes', 'SHINE on Salem: built in 1894 for the Oregon Institute for Deaf-Mutes'), 'now':('university hall', 'SHINE on Salem: as Schimmel Hall it serves several purposes for Corban')},
+ 'seattle-naval-hospital-chapel-firland-shoreline-wa':{'built_as':('naval hospital chapel', 'Washington State nomination'), 'material':('brick', 'Washington State nomination: brick walls, wood shake roof, concrete foundation'), 'style':('Tudor Revival', 'Washington State nomination: modified Tudor Revival')},
+}
