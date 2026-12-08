@@ -1,0 +1,30 @@
+# sanat_plns_pohu: Tuberculosis sanatoriums, Nebraska
+state: Nebraska
+region: ne
+date: 2026-12-08
+places: 2
+file: data_sanat_plns_pohu.py
+
+## What this batch is
+
+Two places in Kearney, Nebraska, for the Nebraska State Hospital for Tuberculosis (opened 1912, closed 1972): the George W. Frank House, the 1886–89 sandstone mansion the hospital began in, now the university's G.W. Frank Museum; and the hospital's own buildings on the University of Nebraska at Kearney's West Campus (the 1914 brick hospital, now the Communications Building, and the East Sun building of about 1925, now West Center). Sources: Wikipedia's George W. Frank House and University of Nebraska at Kearney articles, the National Register record and 1973 nomination form for the Frank House (73001054), and the museum's front page. Both pins were looked at on the aerial. The state sanatoria of Iowa, Missouri, Kansas, North Dakota and South Dakota could not be written up: the session had no web search left, the shell could reach only Wikipedia and the Park Service, Asylum Projects answered for Missouri alone, and none of those states' state sanatoria is on the National Register (the Register list for all six states was searched by name). They are in the Leads table. Not checked: the museum's days and hours (its front page gives none), parking, whether visitors may enter the West Campus buildings, which parts of West Center are the 1925 building, the brick colour of the hospital buildings, and the date the house passed to the state (Wikipedia says 1911, the Register form 1907).
+
+## Leads
+
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Missouri State Sanatorium (Missouri State Chest Hospital, Missouri Rehabilitation Center) | Mount Vernon, Missouri | Asylum Projects: first building Gupton Villa, first patient August 17, 1907, on Chigger Hill; planned as 12 buildings in a Maltese-cross layout; six-storey Hearnes building by 1970; renamed Chest Hospital 1971, Rehabilitation Center by 1985; given to University of Missouri Health Care in 1996; "all but one" original patient building demolished | Which building survives; the campus location from a source (a hospital campus with a tall cross-shaped block shows on the aerial at the north end of town, about 37.1114, -93.8211, but no source read ties it to the sanatorium); whether it is still in use |
+| Iowa State Sanatorium | Oakdale, Coralville, Iowa (Wikipedia 41.7064, -91.6031) | Wikipedia: founded 1908, peak about 400 patients in the 1940s, nearly 500 acres, own railway depot, power plant and dairy; to the University of Iowa in 1965, last TB patient moved 1981; now the Oakdale research campus | Whether any sanatorium building survives (the aerial at the article's point shows modern labs and a water tower); the iagenweb postcard page cited by Wikipedia would not open |
+| Kansas State Sanatorium for Tuberculosis | Norton, Kansas | Now Norton Correctional Facility, a state prison (the geocoder finds it at 39.8422, -99.8175) | Any source for the sanatorium's dates and surviving buildings; none could be opened |
+| South Dakota State Tuberculosis Sanitarium | Sanator, Custer County, South Dakota (Wikipedia 43.6967, -103.6058) | Wikipedia: Sanator post office 1921–1962, named for the sanitarium. The STAR Academy juvenile corrections campus, 4.5 miles south of Custer on US 385, closed April 2016, sits about 1 km away | Any source that the STAR campus is the old sanitarium, its buildings and present owner |
+| San Haven (North Dakota Tuberculosis Sanitarium) | Near Dunseith, North Dakota (Wikipedia 48.8347, -100.0389) | Authorized 1909, opened November 1912, closed December 1987; sold to the Turtle Mountain Band of Chippewa in 1992; main hospital demolished 2024–25 with EPA brownfields money; the Tribe plans a heritage park on the 600 acres, with a memorial area (Prairie Public, 2025) | What is left after the cleanup, and whether the Tribe invites visitors; the aerial shows cleared ground. Tribal land: write up only if the Tribe's own page invites visitors |
+| Robert Koch Hospital | 4101 Koch Road, Oakville, St. Louis County, Missouri | National Register district 84000206 (listed 1984, 19 contributing; E. E. Christopher, A. A. Osburg); Wikipedia: a St. Louis city quarantine and tuberculosis hospital, demolished 1989, with a "Quarantine Cemetery" on the grounds | Missouri's copy of the form (its index did not answer); whether the cemetery is reachable; the aerial at the GNIS point shows woods only |
+| Sioux San Hospital (Sioux Sanitarium) | Rapid City, South Dakota | Wikipedia: the Rapid City Indian School of 1898, a tuberculosis sanitarium for Native American patients from 1939 (infobox 1933), an Indian Health Service hospital since 1966; unmarked graves on the campus; 2016 plans to demolish some historic buildings | Which old buildings stand after the new health centre was built; a Native American heritage site with graves, to be written up only where those who look after it invite visitors |
+| Fargo City Detention Hospital | 57 Eleventh Avenue North, Fargo, North Dakota | National Register 86003741, 1910, Frank Anders and C. H. Johnson; an isolation hospital for contagious disease | Whether it took tuberculosis patients (the form read here holds only photo captions) |
+
+## Tips
+
+- The National Register points for every state are in the Atlas's own built marker files (build/pock/<state>.json, key "r": point, reference number, name): searching names there in seconds replaces scanning Wikipedia's county lists, and works when the Park Service's map service is refused (mapservices.nps.gov answered 403 to the shell).
+- Wikipedia's category pages (en.wikipedia.org/wiki/Category:…) read with a plain request when the API answers 429; "Tuberculosis sanatoria in the United States" and "Hospitals in <state>" were the useful ones.
+- The ArcGIS geocoder's "Missouri Rehabilitation Center Library" point (37.0692, -93.8502) is in a housing area 4 km from the town: do not trust it.
+- Asylum Projects pages open with the web fetch tool only at the exact address Wikipedia cites; guessed page names came back as errors.
