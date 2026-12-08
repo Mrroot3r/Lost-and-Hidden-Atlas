@@ -1,0 +1,7 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'leitner-building-elgin':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Leitner_Bros._Building._201-203_E._Chicago_St._Elgin%2C_IL.jpg/960px-Leitner_Bros._Building._201-203_E._Chicago_St._Elgin%2C_IL.jpg', 900, 1091, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Leitner_Bros._Building._201-203_E._Chicago_St._Elgin,_IL.jpg', '2026-12-08', 'pin+name'),
+ 'madison-elementary-school-davenport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Madison_Elementary_School%2C_Davenport_1.jpg/960px-Madison_Elementary_School%2C_Davenport_1.jpg', 900, 675, 'Mx. Granger', 'CC0', 'https://commons.wikimedia.org/wiki/File:Madison_Elementary_School,_Davenport_1.jpg', '2026-12-08', 'pin+name'),
+ 'old-yale-wagon-road-yarrow':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Old_Yale_Wagon_Road_Trail_now_Majuba_Hill_Rd_and_Wilson_Rd_in_Yarrow_Chilliwack_2020.jpg/960px-Old_Yale_Wagon_Road_Trail_now_Majuba_Hill_Rd_and_Wilson_Rd_in_Yarrow_Chilliwack_2020.jpg', 900, 675, 'Thats Just Great', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_Yale_Wagon_Road_Trail_now_Majuba_Hill_Rd_and_Wilson_Rd_in_Yarrow_Chilliwack_2020.jpg', '2026-12-08', 'name'),
+}
