@@ -1,0 +1,11 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'buzbys-general-store-chatsworth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/BUZBY%27S_GENERAL_STORE%2C_BURLINGTON_COUNTY%2C_NEW_JERSEY.JPG/960px-BUZBY%27S_GENERAL_STORE%2C_BURLINGTON_COUNTY%2C_NEW_JERSEY.JPG', 900, 597, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:BUZBY%27S_GENERAL_STORE,_BURLINGTON_COUNTY,_NEW_JERSEY.JPG', '2026-12-08', 'name'),
+ 'camp-toumey-ccc-cornwall':('', '2026-12-08', 'Moths and frogs photographed in the state park; no picture of the camp', 3),
+ 'central-methodist-church-spokane':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/NewCommunityChurchSpokane.jpg/960px-NewCommunityChurchSpokane.jpg', 900, 599, 'T85cr1ft19m1n', 'CC0', 'https://commons.wikimedia.org/wiki/File:NewCommunityChurchSpokane.jpg', '2026-12-08', 'name'),
+ 'menifee-high-school-gymnasium':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Menifee_High_School.JPG/960px-Menifee_High_School.JPG', 900, 600, 'Cid.williams', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Menifee_High_School.JPG', '2026-12-08', 'pin+name'),
+ 'middle-creek-tributary-bridge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Middle_Creek_Tributary_Bridge_Franklin_Co_KS_south_side_looking_northwest_wide_view.jpg/960px-Middle_Creek_Tributary_Bridge_Franklin_Co_KS_south_side_looking_northwest_wide_view.jpg', 900, 598, 'SharonPapierdreams', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Middle_Creek_Tributary_Bridge_Franklin_Co_KS_south_side_looking_northwest_wide_view.jpg', '2026-12-08', 'category'),
+ 'plumerville-school-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Plumerville_School_Building.jpg/960px-Plumerville_School_Building.jpg', 900, 675, 'Iam67Faja', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Plumerville_School_Building.jpg', '2026-12-08', 'pin+name'),
+ 'scottish-rite-center-fort-wayne':('', '2026-12-08', "Nearby apartment towers, office blocks and houses, and other cities' Scottish Rite buildings; none shows the Berry Street hall", 3),
+}
