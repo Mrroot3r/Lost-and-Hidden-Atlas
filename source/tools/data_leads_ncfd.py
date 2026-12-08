@@ -1,0 +1,60 @@
+# December 7, 2026: leads from the queue (tools/leadq.py), settled one at a time by a scheduled leads session.
+# Facts come from the pages named in each place's links, read when the entry was written. Pins are looked at on
+# the aerial, as each pin note says.
+from data_b import N
+from data_ma import W
+def L(t,u): return [t,u]
+BATCH={'key':'leads_ncfd','label':'Leads settled, December 7','added':'2026-12-07 23:51'}
+PLACES=[
+N('gaston-avenue-baptist-church-dallas','Gaston Avenue Baptist Church (Criswell College)','Dallas','tx','worship','standing',32.79361,-96.77677,'exact','view','walk','','1904–',
+  'A domed classical church at Gaston Avenue and Haskell Avenue in Old East Dallas, built for the Gaston Avenue Baptist Church to designs by C. W. Bulger, a Baptist architect who drew many churches in Texas. Flashback Dallas gives it as opened to its congregation in 1904; a Dallas architecture history says Bulger came to Dallas in 1905 to design it, so the year is not settled. Old photographs show the dome gone by about 1961; a gilded dome is on it again now. The congregation moved in 1990 and became Gaston Oaks Baptist Church, and Criswell College, which bought the Gaston Avenue property in 1989, remodelled it and moved its campus here in January 1991.',
+  'A neoclassical church with Corinthian columns and a gold-coloured dome, now part of the Criswell College campus at 4010 Gaston Avenue. The tall flight of steps to the door went when Gaston Avenue was widened in the 1950s, and the entrance was redone. A 1906 postcard says it was built of brick and cemented outside. Interior not checked.',
+  '',
+  'Criswell College owns the building; look from Gaston Avenue and Haskell Avenue, public streets. It is a working college campus: hours not checked.',
+  [L('Flashback Dallas: Dome, No Dome, Dome (2024)','https://flashbackdallas.com/2024/10/28/dome-no-dome-dome/'),
+   L('Dallas County Pioneer Association: C. W. Bulger, architect','https://dallaspioneer.org/c-w-bulger-architect/'),
+   L('Doug Newby: Neo-Classical Sacred Design','https://dougnewby.com/neo-classical-sacred-design/'),
+   L('Criswell College: History and heritage','https://www.criswell.edu/?p=188'),
+   L('Texas Baptists: the Gaston Christian Center (Gaston Oaks)','https://www.texasbaptists.org/article/the-reimagined-ministry-of-the-gaston-christian-center')],
+  brick='?',conf='mixed',arch='C. W. Bulger',archw='Flashback Dallas and the Dallas County Pioneer Association: the church was designed by architect C. W. Bulger.'),
+N('spaniards-bay-united-church-nl','Spaniard\'s Bay United Church',"Spaniard's Bay",'nl','worship','standing',47.62102,-53.27522,'site','view','walk','','1894–',
+  'A wooden Gothic Revival church with a pointed spire on a tower, at 6 Church Hill. It was the first Methodist church in Spaniard\'s Bay, built in 1894 by local builders with timber taken from the town\'s first meeting house. A time capsule set in the foundation when it was built holds church papers, a copy of the Monthly Greeting, an account of the cornerstone ceremony, colonial coins and the names of the trustees. The Heritage Foundation of Newfoundland and Labrador made it a Registered Heritage Structure in 2007.',
+  'Narrow wooden clapboard, arched wooden windows and doors, and the original stained glass windows; the main door is in the tower. It stands on a small lot inside a picket fence, beside a stream with flagstone walls. Interior not checked.',
+  '',
+  'Look from Church Hill, a public street. Services were not checked: no page of the congregation\'s own was found.',
+  [L('Canada\'s Historic Places: Spaniard\'s Bay United Church Registered Heritage Structure','https://historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7783')],
+  brick='no',bcol='none'),
+N('marshlands-inn-sackville-nb','Marshlands Inn','Sackville','nb','hotel','standing',45.89658,-64.36413,'site','open','walk','','1850s–',
+  'A large house at 55 Bridge Street, a block from Sackville\'s main street, that has been an inn since 1935. The Canadian Register gives it as built in 1850 by the merchant and politician William Crane as a wedding present for his daughter Ruth and her husband Edward Cogswell; the Tantramar Heritage Trust says later research shows Cogswell himself built it in 1854, and so does the present owner\'s history. Henry C. Read, a stone merchant, bought it in 1895, named it Marshlands after the Tantramar marshes, and enlarged it in 1905–08. Herbert Read and his wife Anne opened it as an inn in 1935; the family kept it until 1984, and the carriage house was later made into more guest rooms.',
+  'The porch has wooden columns with Ionic capitals; the side facing Bridge Street has an unusual arrangement of windows with a decorative arch over the small lower ones. The carriage house behind is now guest rooms. Atlantic Business Magazine (2025) says the owners have kept its Victorian rooms, with no television in the rooms; it has parlours with fireplaces and a dining room.',
+  '',
+  'A working inn with rooms and a licensed dining room. Tourism New Brunswick lists it as open year round; the inn\'s own website could not be opened when this was written, so hours were not checked there.',
+  [L('Canada\'s Historic Places: Marshlands Inn','https://historicplaces.ca/en/rep-reg/place-lieu.aspx?id=4099'),
+   L('Tantramar Heritage Trust: Marshlands Inn','https://tantramarheritage.ca/marshlands-inn/'),
+   L('Atlantic Business Magazine: Marshlands Inn dates back 171 years (2025)','https://atlanticbusinessmagazine.ca/?p=30536'),
+   L('Tourism New Brunswick: Marshlands Inn','https://tourismnewbrunswick.ca/listing/marshlands-inn')],
+  brick='?',conf='mixed',hours='?'),
+N('hotel-somerset-boston','Hotel Somerset (The Somerset)','Boston (Back Bay)','bos','hotel','standing',42.34840,-71.09150,'site','view','walk','','1897–',
+  'A six-storey hotel built in 1897–99 on Charlesgate East between Commonwealth Avenue and Newbury Street, round three sides of a courtyard, to designs by the architect Arthur Bowditch, with the Webb Granite and Construction Company of Worcester as builder. It opened on March 1, 1899, taking both travellers and permanent guests, and an annex at 400 Commonwealth Avenue was added in 1901–02. The hotel closed on March 31, 1972, was made into 187 apartments, shops and a night club over the next three years, and later became the Somerset Condominium.',
+  'A long stone front with a red tile roof facing Charlesgate East, and the 1901–02 annex along Commonwealth Avenue. Sources differ on the stone: a newspaper description of the plans in 1897 said Indiana limestone, and the Boston Globe at the opening said grey sandstone. Private homes now: interior not checked.',
+  '',
+  'Private condominium: look from Commonwealth Avenue, Charlesgate East and Newbury Street, public streets.',
+  [L('Back Bay Houses: 400-416 Commonwealth (Hotel Somerset)','https://backbayhouses.org/400-416-commonwealth/')],
+  brick='no',conf='mixed',arch='Arthur Bowditch',builder='Webb Granite and Construction Company',archw='Back Bay Houses: Arthur Bowditch was the architect; the building permit of October 14, 1897 named the Webb Granite & Construction Company of Worcester as builder.'),
+N('fort-lyon-kit-carson-chapel-co','Fort Lyon and the Kit Carson Memorial Chapel','Las Animas','co','fort','standing',38.07648,-103.13577,'area','ask','drive','','1867–',
+  'The second Fort Lyon was built in 1867–68 about 20 miles upstream of the first, to guard the Mountain Branch of the Santa Fe Trail along the Arkansas River. Kit Carson, who lived at nearby Boggsville, died here in 1868 in the quarters of the post surgeon. The army left in 1897; the post then served as a navy hospital, which began the cemetery in 1907 that is now Fort Lyon National Cemetery, a veterans\' hospital, a minimum-security prison until 2011, and since 2013 a recovery centre run by the Colorado Coalition for the Homeless. The Veterans Administration built the Kit Carson Memorial Chapel from the stones of the surgeon\'s quarters, and in 2000 the chapel was moved to just inside the Fort Lyon gate.',
+  'The stone Kit Carson Memorial Chapel, with stained glass windows that tell the post\'s story, about 50 yards beyond the main gate on the right, at the turn to the national cemetery. The Park Service says the remains of the second fort are in a field nearby. Old trees planted in the early 1900s arch over the road in from the gate.',
+  '',
+  'The grounds at 15700 County Road HH are privately run by the Colorado Coalition for the Homeless (719-662-1100). To tour the chapel, call the Bent County Historical Society (719-456-6066). Fort Lyon National Cemetery, reached through the same gate, is open year round.',
+  [L('National Park Service: Kit Carson Chapel and Second Fort Lyon','https://www.nps.gov/places/kit-carson-chapel-and-second-fort-lyon.htm'),
+   L('Bent County Historical Society: Fort Lyon','https://www.bentcountyheritage.org/?p=271'),
+   L('Bent County Historical Society: More about Fort Lyon','https://www.bentcountyheritage.org/?p=3178')],
+  brick='?'),
+]
+PIN_NOTES={
+  'gaston-avenue-baptist-church-dallas':'Moved from the street intersection of Gaston Avenue and North Haskell Avenue, the corner Flashback Dallas gives, onto the round domed roof the aerial shows just southwest of it.',
+  'spaniards-bay-united-church-nl':'The ArcGIS geocoder\'s point for 6 Church Hill, the address the Canadian Register gives. The aerial there is too soft to pick out the church among the buildings, so the pin marks the address.',
+  'marshlands-inn-sackville-nb':'The ArcGIS geocoder\'s point for 55 Bridge Street, the address the Canadian Register gives; the aerial shows a large house with outbuildings on the lot.',
+  'hotel-somerset-boston':'Placed on the Charlesgate East front between Commonwealth Avenue and Newbury Street, where Back Bay Houses puts the original hotel; the 2023 aerial shows the large courtyard building there.',
+  'fort-lyon-kit-carson-chapel-co':'The address lookup for 15700 County Road HH fell in an empty field a kilometre north, so the pin was moved to the north edge of the Fort Lyon campus, where the tree-lined road from the north meets the housing on the aerial. The pin marks the campus, not the chapel: the gate and the chapel could not be picked out on the aerial, and the chapel may be several hundred metres from it.',
+}
