@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'armada-carnegie-library':('', '', '1915-04-03', 'opened', "Waymarking, Armada Free Public Library (quoting the library's history): the red brick and limestone Carnegie library on Church Street opened 3 April 1915.", ''),
+ 'brayton-grist-mill-pomfret':('', '', '', '', 'Looked: Read Wikipedia; no start or finish date beyond a category year.', ''),
+ 'cape-pine-lighthouse':('', '', '', '', 'Looked: Read the Canadian Register page; says only built in 1851.', ''),
+ 'carnegie-library-colorado-springs':('', '', '', '', 'Looked: Read SAH Archipedia; no cornerstone or opening date.', ''),
+ 'cnor-station-radville':('', '', '', '', 'Looked: Read the Canadian Register page; says only built in 1912.', ''),
+ 'edwards-gillette-barn-cambridge-id':('', '', '', '', 'Looked: Read the NPS record; no start or finish date.', ''),
+ 'ferndale-carnegie-library-ca':('', '', '1910-04-02', 'opened', 'Wikipedia, Ferndale Public Library: the library formally opened on 2 April 1910.', 'The same article says it was built in 1909 and its category says completed in 1909.'),
+ 'hartford-museum-enlistment-center':('', '', '', '', "Looked: Read the Town of Hartford page and Wikipedia's Elisha Straight House; no construction dates.", ''),
+ 'harvard-carnegie-library-ne':('', '', '', '', 'Looked: Read the City of Harvard page (built 1914, opened 1915) and the 2018 Nebraska Carnegie nomination (year only, 1916); no day or start date.', ''),
+ 'headquarters-house-fayetteville':('', '', '1853', 'completed', 'Wikipedia, Headquarters House (Fayetteville, Arkansas): constructed by Judge Jonas Tebbetts in the Greek Revival style and completed by 1853.', "The same article's infobox and category say built 1850."),
+ 'holden-leonard-mill-bennington':('', '', '', '', 'Looked: Read Wikipedia and the NRHP record; says built in 1865, no start or finish date.', ''),
+ 'isaac-eddy-house-waterford':('', '', '', '', 'Looked: Read the HMdb marker; no construction or finish dates.', ''),
+ 'jennings-carnegie-library-la':('', '', '', '', "Looked: Read Wikipedia and the City of Jennings page; only 'built in 1908', no start or finish date.", ''),
+ 'lexington-carnegie-library-ne':('', '', '', '', 'Looked: Read the 2018 Nebraska Carnegie Libraries nomination table; gives only the year 1919, no start or finish date.', ''),
+ 'mount-locust-ms':('', '', '', '', 'Looked: Read the NPS page; no build start or finish date.', ''),
+ 'nar-station-peace-river':('', '', '', '', 'Looked: Read the Canadian Register and Town of Peace River pages; they say built in 1916 with no start or finish date.', ''),
+ 'north-branch-library-nashville':('', '', '', '', 'Later: library.nashville.gov/locations/north and /about/library-history answered 403.', ''),
+ 'oldest-house-fort-ann':('', '', '', '', 'Looked: Read the HMdb marker; no construction dates.', ''),
+ 'otsego-hotel-jackson-mi':('', '', '1904', 'opened', 'Wikipedia, Otsego Apartments: the investors began constructing a new hotel in 1902; construction took longer than expected and the hotel opened in early 1904.', '', '1902'),
+ 'totem-bight-state-historical-park-ketchikan':('', '', '', '', 'Looked: Read the NPS record, Wikipedia and the Alaska State Parks page; none gives a groundbreaking, cornerstone or opening date.', ''),
+ 'valley-city-carnegie-library-nd':('', '', '', '', 'Looked: Read the NRHP nomination form; no cornerstone, groundbreaking or opening date.', ''),
+ 'victoria-county-court-house-perth-andover':('', '', '', '', 'Looked: Read the Canadian Register page; says only built in 1878.', ''),
+ 'waterbury-white-meeting-house':('', '', '', '', "Looked: Read the town walking tour and Wikipedia; only 'built in 1824'.", ''),
+ 'zion-church-rome':('', '', '', '', "Looked: Read Wikipedia; only 'built in 1850', no start or finish date.", ''),
+}
