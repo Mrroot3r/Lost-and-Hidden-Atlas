@@ -162,7 +162,7 @@ _BUILT=builtrule.merge([(f,importlib.import_module(os.path.basename(f)[:-3]).BUI
 for s in sites:
     v=_BUILT.get(s['id'])
     if v and not builtrule.row_problem(v):
-        _st=_normals.nearest(_NORM,s['lat'],s['lon']); _bd=builtrule.site(v,_st[3] if _st else None,_st[0] if _st else '')
+        _st=_normals.nearest(_NORM,s['lat'],s['lon']); _bd=builtrule.site(v,_st[3] if _st else None,_st[0] if _st else '',(_FACTS.get(s['id'],{}).get('material') or ('',))[0])      # walls on record as wood, log or canvas carry no "Seems impossible"
         if _bd: s['bd']=_bd      # None for a row that only records that somebody looked (built.py none)
 _one=archrule.unify([s.get('ar',[])+s.get('bb',[]) for s in sites])      # one spelling for one name across the whole map, so a tap on it finds every place
 for s in sites:

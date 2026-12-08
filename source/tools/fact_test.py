@@ -126,6 +126,7 @@ if os.path.exists(WS+'/build/sites.json') and os.path.exists(HERE+'/build_sites.
     tf=HERE+'/facts_zzzz.py'
     bs=lambda: subprocess.run([sys.executable,'tools/build_sites.py'],cwd=WS,capture_output=True,text=True)
     try:
+        bs()      # a plain build first, to compare like with like: straight after all.sh the places also carry drive times and public-land status, which a plain build does not put on
         S0=json.load(open(WS+'/build/sites.json',encoding='utf-8')); a_,b_=[x['id'] for x in S0 if x['st']=='standing' and 'fi' not in x and not x['id'].startswith('lm-')][:2]
         open(tf,'w').write('FACTS={\n %r:{\'fire\':(\'1871 rebuilt; 1904 damaged\',%r),\'material\':(\'brick\',%r)},\n %r:{\'material\':(\'wood\',%r),\'style\':(\'Greek Revival\',%r)},\n}\n'%(a_,H,H,b_,H,H))
         o=bs(); S1={x['id']:x for x in json.load(open(WS+'/build/sites.json',encoding='utf-8'))}; B0={x['id']:x for x in S0}
