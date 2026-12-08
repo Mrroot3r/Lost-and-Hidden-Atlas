@@ -1,0 +1,20 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L080624f4aa':('added', 'intramural-sports-building-ann-arbor', 'Intramural Sports Building', 'Ann Arbor, Michigan', ''),
+ 'L0c3d9efd99':('added', 'baldwin-branch-bridge-ticonderoga', 'Baldwin Branch of the D&H', 'Lake George outlet to Baldwin, Ticonderoga, NY (HMdb 158379, 43.83682, -73.43035)', ''),
+ 'L0de5bfa961':('added', 'st-hedwig-church-south-bend', 'St. Hedwig Church', '331 S. Scott St., South Bend, IN', ''),
+ 'L317201e7a9':('added', 'st-roch-chapel-cemetery-new-orleans', 'St. Roch Chapel and Cemetery', 'New Orleans, Louisiana', ''),
+ 'L56e2809eba':('gone', '', 'Hotel Westminster, Copley Square', 'Boston, Massachusetts', 'Lost New England (Hotel Westminster, Boston): the hotel at the southeast corner of Copley Square, whose cornice was cut down in 1903 after the height-limit cases, was demolished in the late 1960s to build the John Hancock Tower.'),
+ 'L5983cff3fa':('nosource', '', 'Sacramento County Hall of Records', 'Sacramento, California', "Read: Calisphere's c. 1890 postcard record (Sacramento Public Library) puts the courthouse and the Hall of Records at the northwest corner of Seventh and I Streets; PCAD says the second courthouse there was razed in 1909 and the third in 1970; the HMdb marker for Landmark 869 says the County Jail (1989) now stands on the site. No page read says when or whether the Hall of Records itself came down, or whether a later Hall of Records was meant."),
+ 'L6b7085af2f':('dropped', '', 'Mary Carrol Griffin neighbours: Roberts-Luther-Mitchell House', '1313 Massachusetts St, Lawrence, KS', 'Read the 2022 Register nomination (Kansas Historical Society copy): a modest 1870 one-and-a-half-storey frame National Folk house with additions of 1874 to 1927, a private home listed for its type; an ordinary house with nothing to see beyond the street front, which the Atlas leaves out. Its neighbour the Castle is on the map.'),
+ 'L887844930c':('added', 'mcclelland-orphanage-pueblo', 'McClelland Orphanage', 'Pueblo, CO, 415 East Abriendo Avenue (38.256111, -104.616667, Register list point)', ''),
+ 'L8fac2d765b':('onmap', 'yellow-meeting-house-cemetery-stillwater', 'Yellow Meeting House and cemetery', 'Stillwater, Route 75 at Van Ness Road (HMdb 133867 at 42.93928, -73.69729)', ''),
+ 'L9d323565d0':('added', 'taos-pueblo-nm', 'Taos Pueblo', 'Taos, NM (36.43918, -105.54560)', ''),
+ 'La5f798e8b3':('added', 'center-of-progress-building-nys-fairgrounds', "a manufacturers' building at the New York State Fairgrounds, Geddes", 'Syracuse, New York', ''),
+ 'La6659291a3':('added', 'holley-depot-museum', 'Holley Village Historic District and the Holley depot', 'Holley, NY (43.225767, -78.0266787, Register list)', ''),
+ 'Lbac86a575b':('later', '', 'Walla Walla High School (old building)', 'Walla Walla, Washington', "Wikipedia (Walla Walla High School) says the first real high school building went up in 1904 and the school moved to its present campus in 1963, but not where the 1904 building stood or whether it stands; the school district's Lincoln High School pages (wwps.org/2018bond/projects/lincoln-high-school-renovation, wwps.org/prebondplanning/scope-of-projects/lincoln-high-school), which may say whether Lincoln is the old high school building, answered HTTP 403; the state's 2002 historic schools report names no old high school there"),
+ 'Lce8755ab55':('onmap', 'gabrielle-roy-house-winnipeg', 'Maison Gabrielle-Roy', 'Winnipeg (St. Boniface)', ''),
+ 'Lda57f314ac':('nosource', '', 'South Methodist Church', 'Parkersburg, West Virginia', "Read electricearl.com's Parkersburg churches page: after the 1844 split the Southern Methodist congregation 'eventually became St. Paul's at Eleventh and Market' (photographed 1907); no page read names a 'South Methodist Church' or says which building the video meant, or whether St. Paul's stands. A web search found nothing more."),
+ 'Lecf37687c5':('added', 'north-high-school-denver', 'North Side High School (old building)', 'Denver, Colorado', ''),
+}
