@@ -2,8 +2,8 @@
 
 Dates job, 25 places handed out.
 
-- Dated: 9 (Oregon State Capitol, Tampa Theatre, Michigan Theatre at Jackson, King Edward Hotel at Jackson, St. Louis Cathedral, Mount Carroll library, Fayette County jail, State Bank of Eudora; counts include finish-only rows).
-- Recorded as looked, no date: 14 (sources give only a year or nothing).
+- Dated: 8 (Oregon State Capitol, Tampa Theatre, Michigan Theatre at Jackson, King Edward Hotel at Jackson, St. Louis Cathedral, Mount Carroll library, Fayette County jail, State Bank of Eudora; some have a finish only).
+- Recorded as looked, no date: 15 (sources give only a year or nothing).
 - Recorded as later: 2 (Title Building, Birmingham: bhamwiki answered 403; Lillian Marrero Library, Philadelphia: freelibrary.org answered 403).
 - Marked "Seems impossible": none.
 
