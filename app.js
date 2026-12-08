@@ -80,7 +80,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -3771,7 +3771,8 @@ const TRY=[
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
   {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
   {id:'photo-marks',since:'0.1.309',what:'Mark one photo as a sign or an odd find',how:'On a place the Atlas has, tap "Add your photo" and pick two or three. Under each one is "Sign" and "Odd". Tap Sign under a plaque, a cornerstone or a house number (I read it; it is shown only if it is a good picture). Tap Odd under an odd find at that place. Then send. Also: a walk photo sent from its card should now arrive full size; the first one came through small.'},
-  {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.'},
+  {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.',app:1},
+  {id:'test-builds',since:'0.1.313',what:'Test builds: the switch, the TEST tag, and not being pulled off a test',how:'Settings, near the bottom, "Where the app gets its places": switch "Offer test builds too" on. Nothing happens until I put a test out for you. Then a box should say "A TEST build is out" and what it tries; install it. The app should now wear a small TEST tag in the top corner, and it should NOT ask you to update to a normal app while the test is still open. Send a debug report from the test build.',app:1},
   {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
   {id:'odd-inside',since:'0.1.307',what:'An odd find goes inside the place beside it',how:'Make a pin next to a place the Atlas has and mark it "Odd find". Tap "Send a photo": the box offers to put it inside that place, already ticked. Once I have looked at it, the photo is in that place\u2019s gallery, marked Odd find, with a small dot on the map when you zoom right in; tap the dot to open it. Your pin then says "Its photo is on the public Atlas, inside: \u2026".'},
   {id:'odd-keeps-pin',since:'0.1.305',what:'An odd find keeps its pin beside a landmark',how:'Mark a pin "Odd find" next to a place the Atlas has, and send it. Its pin should stay on the map, and its page should say "Sent \u2026 waiting to be researched", not "On the public Atlas". An ordinary pin sent from the same spot still steps aside for the place.'},
@@ -3866,7 +3867,9 @@ function dataSections(v){
       NATIVE?(()=>{ const line=el('p',{class:'mono',style:'font-size:12px',text:'App status: reading…'}), cb=el('button',{class:'btn sm',type:'button'},'Copy app status'); let last='';
         AT.call('status').then(st=>{ last=JSON.stringify(Object.assign({data:AT.dataV,base:AT.base},st)); line.textContent='App '+(st.version||'?')+' · Android API '+st.android+' · '+st.phone+' · location '+(st.fine?'allowed':'NOT allowed')+(st.background?' (all the time)':'')+' · battery '+(st.battery?'unrestricted':'restricted')+' · photos '+(st.media||'?')+' · GPS '+(st.gps?'on':'OFF')+(st.recording?' · recording: '+st.fixes+' fixes, '+st.kept+' kept, last '+st.lastFixAgo+' s ago at '+Math.round(st.lastAccuracy)+' m':'')+(st.error?' · last error: '+st.error:''); },()=>{ line.textContent='App status could not be read.'; });
         cb.addEventListener('click',()=>copy(last||line.textContent,cb)); const nw=el('p',{id:'appnew-set',style:'font-size:12.5px'}); appNewSet(nw); if(Date.now()-APPNEW.at>APPREL.again) APPNEW.look();
-        return el('div',null,line,nw,el('div',{class:'row'},cb)); })():null,
+        /* test builds: off unless the reader asks; turning it either way asks GitHub again at once */
+        const beta=el('label',{class:'lopt',for:'set-beta'},el('input',{type:'checkbox',id:'set-beta',checked:!!pref('beta'),onchange:e=>{ setPref('beta',e.target.checked); APPNEW.look(); }}),el('span',null,'Offer test builds too',el('small',null,'Off: only finished releases. On: also a build that tries one unfinished change, when one is put out for testers. The box always says TEST, and a test build wears a TEST tag.')));
+        return el('div',null,line,nw,beta,el('div',{class:'row'},cb)); })():null,
       P('Change the address only if the Atlas moves to a new home. The new site must be a copy of this one and must allow other sites to read it (the Access-Control-Allow-Origin header).')])); }
   /* where the places, the pictures of the ground and the lines come from: the credits their licences ask for, and the counts. It was "About this
      data" at the foot of the Guide tab until December 5, 2026, and listed every research batch by name: 7,550 words. */
@@ -4126,35 +4129,77 @@ if(AT){ const look=()=>AT.check().then(r=>{ if(r.state==='updated'){ banner('New
   setTimeout(look,5000); window.addEventListener('online',()=>{ if(Date.now()-AT.checked>36e5) look(); });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-AT.checked>6*36e5) look(); }); }
 /* in the app: is a newer app out? (The owner, December 8, 2026: "I open the app and think I'm updated, and then I forget and I
-   go out".) GitHub is asked for the newest release shortly after the app starts, and again when the app is brought back after
-   a quarter of an hour; the website never asks. A release's tag is app-<number> and the app's own version 0.1.<number>
-   (.github/workflows/app.yml); a pull request's test build is app-test-<number>, which GitHub never calls the latest and
-   which is refused here too. A higher number puts a box at the top (#appnew: both numbers, Update, Later) and a line in
-   Settings; the same number, a test build that is ahead, no answer or a refusal shows nothing. Later is kept for the run of
-   the app (sessionStorage, so a reload to load new places does not bring the box back) and holds for three hours for that
-   release; a still newer release is offered at once. */
-const APPREL={api:'https://api.github.com/repos/Mrroot3r/Lost-and-Hidden-Atlas/releases/latest',from:'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/',apk:'lost-hidden-atlas.apk',again:15*6e4,quiet:3*36e5,key:'atlas-appnew-later'};
-const APPNEW={at:0,state:'',mine:'',n:0,v:'',url:'',look:null};
+   go out".) GitHub is asked shortly after the app starts, and again when the app is brought back after a quarter of an hour;
+   the website never asks. A release's tag is app-<number> and the app's own version 0.1.<number>; a pull request's test
+   build is tagged app-test-<number>, names its pull request in its title and calls itself 0.1.<number>-test<pull request>
+   (.github/workflows/app.yml). An offer puts a box at the top (#appnew: what is out, this app's number, a button to the
+   download, Later) and a line in Settings; no offer, no answer or a refusal shows nothing. Later is kept for the run of the
+   app (sessionStorage, so a reload to load new places does not bring the box back) and holds for three hours for that
+   build; a still newer build is offered at once.
+   TEST BUILDS (the owner, the same night: "as long as it's clear I'm updating to a beta ... by the time I got to test, I'd
+   updated again and that didn't have the changes from the beta version. And then I mistested it"). The rules:
+   - A normal app is offered a test build only with "Offer test builds too" on (pref beta, off unless switched on), only
+     for an open pull request that carries the label beta, and only when no normal release has a higher number. The box
+     calls it a TEST build and says what it tries (the pull request's title).
+   - An app that is a test build wears a tag (#apptest) and is never offered a normal app that lacks its changes while
+     its pull request is open. It is offered: a newer build of the same pull request; the newest normal release once the
+     pull request is merged AND that release holds the merge (GitHub's compare says so); the newest normal release once
+     the pull request is closed without a merge. Each box says which of the three it is. */
+const APPREL={api:'https://api.github.com/repos/Mrroot3r/Lost-and-Hidden-Atlas/',from:'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/',apk:'lost-hidden-atlas.apk',label:'beta',again:15*6e4,quiet:3*36e5,key:'atlas-appnew-later'};
+const APPNEW={at:0,state:'',mine:'',pr:0,n:0,v:'',url:'',kind:'',title:'',pull:'',norm:'',normUrl:'',look:null};
+function appVer(v){ const m=/^(\d+(?:\.\d+)*)\.(\d+)(?:-test(\d+))?$/.exec(String(v||'')); return m?{v:m[0],pre:m[1],n:+m[2],pr:+(m[3]||0)}:null; }
+/* one release in GitHub's answer: a normal one, or a test build with its pull request; anything else is nothing */
+function appRel(j){ const t=String(j&&j.tag_name||''), m=/^app-(test-)?(\d+)$/.exec(t); if(!m) return null;
+  const f=(Array.isArray(j.assets)?j.assets:[]).find(x=>x&&x.name===APPREL.apk&&String(x.browser_download_url||'').indexOf(APPREL.from+'download/')===0), pr=m[1]?+((/pull request #(\d+)/.exec(String(j.name||''))||[])[1]||0):0;
+  if(m[1]&&(!pr||!f)) return null;
+  return {n:+m[2],test:!!m[1],pr:pr,sha:String(j.target_commitish||''),url:f?f.browser_download_url:APPREL.from+'download/'+t+'/'+APPREL.apk}; }
+function appGh(path){ const ac=typeof AbortController==='function'?new AbortController():null, t=ac&&setTimeout(()=>ac.abort(),10000);
+  return fetch(APPREL.api+path,{cache:'no-store',headers:{Accept:'application/vnd.github+json'},signal:ac?ac.signal:undefined}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(j=>{ clearTimeout(t); return j; },e=>{ clearTimeout(t); throw e; }); }
+/* what, if anything, to offer this app: {kind,rel,title} for an offer; pull (open, merged, dropped) and norm (the newest normal release above this build) for the line in Settings */
+function appNewAsk(me){ const top=a=>a.reduce((b,x)=>!b||x.n>b.n?x:b,null);
+  if(!me.pr&&!pref('beta')) return appGh('releases/latest').then(j=>{ const r=appRel(j); if(!r||r.test) throw new Error('not an app release'); return r.n>me.n?{kind:'release',rel:r}:{}; });
+  return appGh('releases?per_page=40').then(list=>{ if(!Array.isArray(list)) throw new Error('not a list of releases');
+    const rels=list.map(appRel).filter(Boolean), R=top(rels.filter(x=>!x.test&&x.n>me.n)), plain=R?{kind:'release',rel:R}:{};
+    if(!me.pr){ const T=rels.filter(x=>x.test&&x.n>me.n&&(!R||x.n>R.n)); if(!T.length) return plain;
+      return appGh('issues?labels='+APPREL.label+'&state=open&per_page=30').then(a=>{ const ok={}; (Array.isArray(a)?a:[]).forEach(x=>{ if(x&&x.pull_request&&x.state==='open') ok[x.number]=String(x.title||''); });
+        const t=top(T.filter(x=>x.pr in ok)); return t?{kind:'test',rel:t,title:ok[t.pr]}:plain; }); }
+    return appGh('pulls/'+me.pr).then(q=>{ const o={title:String(q&&q.title||''),norm:R};
+      if(q&&q.state==='open'){ o.pull='open'; const t=top(rels.filter(x=>x.test&&x.pr===me.pr&&x.n>me.n)); if(t){ o.kind='testnewer'; o.rel=t; } return o; }
+      if(q&&q.merged){ o.pull='merged'; if(!R||!q.merge_commit_sha||!R.sha) return o;
+        return appGh('compare/'+encodeURIComponent(q.merge_commit_sha)+'...'+encodeURIComponent(R.sha)).then(c=>{ if(c&&(c.status==='ahead'||c.status==='identical')){ o.kind='merged'; o.rel=R; } return o; }); }
+      o.pull='dropped'; if(R){ o.kind='dropped'; o.rel=R; } return o; }); }); }
 function appNewQuiet(){ try{ const q=JSON.parse(sessionStorage.getItem(APPREL.key)||'null'); return !!q&&q.n===APPNEW.n&&Date.now()-q.t<APPREL.quiet; }catch(e){ return false; } }
-function appNewGo(id){ const a=ext(APPNEW.url,'Update','btn sm pri'); if(id) a.id=id; return a; }
+const APPSAY={release:['A newer app is out: {v}.','Update'],test:['A TEST build is out: {v}.{t}','Install the test'],testnewer:['A newer build of the test you are on is out: {v}.','Update the test'],
+  merged:['The test you are on is now part of the normal app, {v}.','Update'],dropped:['The test you are on was dropped. The normal app is {v}.','Update']};
+function appNewWords(){ const s=APPSAY[APPNEW.kind]||APPSAY.release; return s[0].replace('{v}',()=>APPNEW.v).replace('{t}',()=>APPNEW.title?' It tries: '+cut(APPNEW.title,80)+'.':''); }
+function appNewGo(id){ const a=ext(APPNEW.url,(APPSAY[APPNEW.kind]||APPSAY.release)[1],'btn sm pri'); if(id) a.id=id; return a; }
 function appNewBox(){ let b=$('#appnew'); if(!APPNEW.n||appNewQuiet()){ if(b) b.hidden=true; return; }
   if(!b){ b=el('div',{id:'appnew',role:'status'}); document.body.append(b); }
-  b.replaceChildren(el('span',{class:'appnew-t',text:'A newer app is out: '+APPNEW.v+'. This one is '+APPNEW.mine+'.'}),appNewGo('appnew-go'),
+  b.replaceChildren(el('span',{class:'appnew-t',text:appNewWords()+' This one is '+APPNEW.mine+'.'}),appNewGo('appnew-go'),
     el('button',{class:'btn sm',id:'appnew-later',type:'button',onclick:()=>{ try{ sessionStorage.setItem(APPREL.key,JSON.stringify({n:APPNEW.n,t:Date.now()})); }catch(e){} b.hidden=true; }},'Later'));
   b.hidden=false; }
+/* a test build says so, on every screen, connection or not */
+function appTestTag(){ if(!APPNEW.pr||$('#apptest')) return; const m=appVer(APPNEW.mine); document.body.append(el('div',{id:'apptest',title:'This app is a test build, '+APPNEW.mine+', of pull request #'+APPNEW.pr,text:'TEST build '+(m?m.n:'')})); }
 /* the line in Settings, under the app's own number */
-function appNewSet(n){ n=n||$('#appnew-set'); if(!n) return; const st=APPNEW.state;
-  if(st==='newer') n.replaceChildren('A newer app is out: '+APPNEW.v+'. ',appNewGo());
-  else n.textContent=st==='same'?'This is the newest app.':st==='failed'?'Could not ask whether a newer app is out (no connection, or GitHub did not answer).':''; }
+function appNewSet(n){ n=n||$('#appnew-set'); if(!n) return; const A=APPNEW, st=A.state, out=[];
+  if(A.pr){ out.push('This is a TEST build, '+A.mine+', of pull request #'+A.pr+(A.title?': '+cut(A.title,80):'')+'. ');
+    if(st==='newer') out.push(appNewWords()+' ',appNewGo());
+    else if(st==='failed') out.push('Could not ask GitHub about it (no connection, or GitHub did not answer).');
+    else if(A.pull==='open'&&A.norm) out.push('The normal app '+A.norm+' is newer, but it does not have this test’s changes. Stay on the test until you have tried it. ',ext(A.normUrl,'Leave the test for '+A.norm));
+    else if(A.pull==='open') out.push('It is the newest build of this test.');
+    else if(A.pull==='merged') out.push('Its changes were merged. The normal app that has them is not out yet.');
+    else if(A.pull==='dropped') out.push('The test was dropped. The next normal app will replace it.'); }
+  else if(st==='newer') out.push(appNewWords()+' ',appNewGo());
+  else if(st==='same') out.push('This is the newest app.');
+  else if(st==='failed') out.push('Could not ask whether a newer app is out (no connection, or GitHub did not answer).');
+  n.replaceChildren.apply(n,out); }
 if(NATIVE){ APPNEW.look=()=>{ APPNEW.at=Date.now();
-    return AT.call('status').then(st=>{ const mine=/^(\d+(?:\.\d+)*)\.(\d+)$/.exec(String(st&&st.version||'')); if(!mine) return;      /* a build with no release number has nothing to compare */
-      APPNEW.mine=mine[0]; const ac=typeof AbortController==='function'?new AbortController():null, t=ac&&setTimeout(()=>ac.abort(),10000);
-      return fetch(APPREL.api,{cache:'no-store',headers:{Accept:'application/vnd.github+json'},signal:ac?ac.signal:undefined}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(j=>{ clearTimeout(t);
-        const m=/^app-(\d+)$/.exec(String(j&&j.tag_name||'')); if(!m) throw new Error('not an app release');
-        if(+m[1]>+mine[2]){ const f=(Array.isArray(j.assets)?j.assets:[]).find(x=>x&&x.name===APPREL.apk&&String(x.browser_download_url||'').indexOf(APPREL.from+'download/')===0);
-          APPNEW.n=+m[1]; APPNEW.v=mine[1]+'.'+m[1]; APPNEW.url=f?f.browser_download_url:APPREL.from+'latest/download/'+APPREL.apk; APPNEW.state='newer'; dlog('appnew','newer app '+APPNEW.v+', this is '+APPNEW.mine); }
+    return AT.call('status').then(st=>{ const me=appVer(st&&st.version); if(!me) return;      /* a build with no release number has nothing to compare */
+      APPNEW.mine=me.v; APPNEW.pr=me.pr; appTestTag(); const ver=r=>me.pre+'.'+r.n+(r.test?'-test'+r.pr:'');
+      return appNewAsk(me).then(o=>{ o=o||{}; const r=o.rel||null; APPNEW.kind=r?o.kind:''; APPNEW.pull=o.pull||''; if(o.title!==undefined) APPNEW.title=o.title; APPNEW.norm=o.norm?ver(o.norm):''; APPNEW.normUrl=o.norm?o.norm.url:'';
+        if(r){ APPNEW.n=r.n; APPNEW.v=ver(r); APPNEW.url=r.url; APPNEW.state='newer'; dlog('appnew',APPNEW.kind+' '+APPNEW.v+', this is '+APPNEW.mine); }
         else{ APPNEW.n=0; APPNEW.state='same'; }
-        appNewBox(); appNewSet(); },e=>{ clearTimeout(t); throw e; }); }).catch(e=>{ if(APPNEW.state!=='newer') APPNEW.state='failed'; dlog('appnew','could not ask: '+(e&&e.message||e)); appNewSet(); }); };
+        appNewBox(); appNewSet(); }); }).catch(e=>{ if(APPNEW.state!=='newer') APPNEW.state='failed'; dlog('appnew','could not ask: '+(e&&e.message||e)); appNewSet(); }); };
   window.__atlasAppNew=()=>APPNEW;
   setTimeout(APPNEW.look,3000); window.addEventListener('online',()=>{ if(APPNEW.state===''||APPNEW.state==='failed') APPNEW.look(); });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-APPNEW.at>APPREL.again) APPNEW.look(); }); }
