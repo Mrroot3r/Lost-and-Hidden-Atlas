@@ -1,0 +1,24 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'broad-street-umc-columbus':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'cambria-library-johnstown-flood-museum':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'cottonwood-ranch-studley':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'custom-house-sag-harbor':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'fairview-odessa':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'holy-fellowship-church-greenwood':('', '', '', '', 'Later: Wikipedia page answered HTTP 429', ''),
+ 'hughes-house-independence-mo':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'knight-grain-elevator':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'lamoille-county-courthouse':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'lehigh-gap-toll-house':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'lowell-observatory-flagstaff':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'middle-creek-tributary-bridge':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'north-point-water-tower-milwaukee':('', '', '1874-09-14', 'opened', 'Wikipedia: North Point Water Tower says it was built in 1873 and 1874 and first put in service on September 14, 1874', ''),
+ 'palace-theatre-albany':('', '', '1931-10-23', 'opened', 'Wikipedia: construction took place from June 1930 to October 1931; opened October 23, 1931', '', '1930-06'),
+ 'scottish-rite-temple-guthrie':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'sioux-falls-light-power-plant':('', '', '1908', 'completed', 'Wikipedia: construction on the new hydroelectric plant building was finished in 1908; no start date given', ''),
+ 'springfield-science-museum':('', '', '1899-10-16', 'opened', 'Wikipedia: collections began moving to its own building in February 1899; it opened October 16, 1899', ''),
+ 'stillwater-overlook':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'union-hotel-sackets-harbor':('', '', '', '', "Looked: Read the place's Wikipedia/Register/local page(s) for cornerstone, groundbreaking, begun, completed, dedicated, opened; they give only build years or no dated start or finish for the building", ''),
+ 'united-artists-theatre-los-angeles':('1927-03-05', '', '1927-12-26', 'opened', 'Wikipedia infobox for the United Artists Theatre gives groundbreaking March 5, 1927 and opening December 26, 1927', ''),
+}
