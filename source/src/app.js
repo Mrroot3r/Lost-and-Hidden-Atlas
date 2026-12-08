@@ -3771,6 +3771,7 @@ const TRY=[
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
   {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
   {id:'photo-marks',since:'0.1.309',what:'Mark one photo as a sign or an odd find',how:'On a place the Atlas has, tap "Add your photo" and pick two or three. Under each one is "Sign" and "Odd". Tap Sign under a plaque, a cornerstone or a house number (I read it; it is shown only if it is a good picture). Tap Odd under an odd find at that place. Then send. Also: a walk photo sent from its card should now arrive full size; the first one came through small.'},
+  {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.'},
   {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
   {id:'odd-inside',since:'0.1.307',what:'An odd find goes inside the place beside it',how:'Make a pin next to a place the Atlas has and mark it "Odd find". Tap "Send a photo": the box offers to put it inside that place, already ticked. Once I have looked at it, the photo is in that place\u2019s gallery, marked Odd find, with a small dot on the map when you zoom right in; tap the dot to open it. Your pin then says "Its photo is on the public Atlas, inside: \u2026".'},
   {id:'odd-keeps-pin',since:'0.1.305',what:'An odd find keeps its pin beside a landmark',how:'Mark a pin "Odd find" next to a place the Atlas has, and send it. Its pin should stay on the map, and its page should say "Sent \u2026 waiting to be researched", not "On the public Atlas". An ordinary pin sent from the same spot still steps aside for the place.'},
@@ -3864,7 +3865,8 @@ function dataSections(v){
         el('button',{class:'btn sm',type:'button',onclick:()=>{ AT.setBase(AT.def); addr.value=AT.base; run(); }},'Back to the original')),
       NATIVE?(()=>{ const line=el('p',{class:'mono',style:'font-size:12px',text:'App status: reading…'}), cb=el('button',{class:'btn sm',type:'button'},'Copy app status'); let last='';
         AT.call('status').then(st=>{ last=JSON.stringify(Object.assign({data:AT.dataV,base:AT.base},st)); line.textContent='App '+(st.version||'?')+' · Android API '+st.android+' · '+st.phone+' · location '+(st.fine?'allowed':'NOT allowed')+(st.background?' (all the time)':'')+' · battery '+(st.battery?'unrestricted':'restricted')+' · photos '+(st.media||'?')+' · GPS '+(st.gps?'on':'OFF')+(st.recording?' · recording: '+st.fixes+' fixes, '+st.kept+' kept, last '+st.lastFixAgo+' s ago at '+Math.round(st.lastAccuracy)+' m':'')+(st.error?' · last error: '+st.error:''); },()=>{ line.textContent='App status could not be read.'; });
-        cb.addEventListener('click',()=>copy(last||line.textContent,cb)); return el('div',null,line,el('div',{class:'row'},cb)); })():null,
+        cb.addEventListener('click',()=>copy(last||line.textContent,cb)); const nw=el('p',{id:'appnew-set',style:'font-size:12.5px'}); appNewSet(nw); if(Date.now()-APPNEW.at>APPREL.again) APPNEW.look();
+        return el('div',null,line,nw,el('div',{class:'row'},cb)); })():null,
       P('Change the address only if the Atlas moves to a new home. The new site must be a copy of this one and must allow other sites to read it (the Access-Control-Allow-Origin header).')])); }
   /* where the places, the pictures of the ground and the lines come from: the credits their licences ask for, and the counts. It was "About this
      data" at the foot of the Guide tab until December 5, 2026, and listed every research batch by name: 7,550 words. */
@@ -4123,6 +4125,39 @@ window.atlasBack=()=>{
 if(AT){ const look=()=>AT.check().then(r=>{ if(r.state==='updated'){ banner('New places downloaded'+(r.places?' ('+r.places+' in all)':'')+'. Tap here to load them.',false); $('#banner').onclick=()=>location.reload(); } },()=>{});
   setTimeout(look,5000); window.addEventListener('online',()=>{ if(Date.now()-AT.checked>36e5) look(); });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-AT.checked>6*36e5) look(); }); }
+/* in the app: is a newer app out? (The owner, December 8, 2026: "I open the app and think I'm updated, and then I forget and I
+   go out".) GitHub is asked for the newest release shortly after the app starts, and again when the app is brought back after
+   a quarter of an hour; the website never asks. A release's tag is app-<number> and the app's own version 0.1.<number>
+   (.github/workflows/app.yml); a pull request's test build is app-test-<number>, which GitHub never calls the latest and
+   which is refused here too. A higher number puts a box at the top (#appnew: both numbers, Update, Later) and a line in
+   Settings; the same number, a test build that is ahead, no answer or a refusal shows nothing. Later is kept for the run of
+   the app (sessionStorage, so a reload to load new places does not bring the box back) and holds for three hours for that
+   release; a still newer release is offered at once. */
+const APPREL={api:'https://api.github.com/repos/Mrroot3r/Lost-and-Hidden-Atlas/releases/latest',from:'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/',apk:'lost-hidden-atlas.apk',again:15*6e4,quiet:3*36e5,key:'atlas-appnew-later'};
+const APPNEW={at:0,state:'',mine:'',n:0,v:'',url:'',look:null};
+function appNewQuiet(){ try{ const q=JSON.parse(sessionStorage.getItem(APPREL.key)||'null'); return !!q&&q.n===APPNEW.n&&Date.now()-q.t<APPREL.quiet; }catch(e){ return false; } }
+function appNewGo(id){ const a=ext(APPNEW.url,'Update','btn sm pri'); if(id) a.id=id; return a; }
+function appNewBox(){ let b=$('#appnew'); if(!APPNEW.n||appNewQuiet()){ if(b) b.hidden=true; return; }
+  if(!b){ b=el('div',{id:'appnew',role:'status'}); document.body.append(b); }
+  b.replaceChildren(el('span',{class:'appnew-t',text:'A newer app is out: '+APPNEW.v+'. This one is '+APPNEW.mine+'.'}),appNewGo('appnew-go'),
+    el('button',{class:'btn sm',id:'appnew-later',type:'button',onclick:()=>{ try{ sessionStorage.setItem(APPREL.key,JSON.stringify({n:APPNEW.n,t:Date.now()})); }catch(e){} b.hidden=true; }},'Later'));
+  b.hidden=false; }
+/* the line in Settings, under the app's own number */
+function appNewSet(n){ n=n||$('#appnew-set'); if(!n) return; const st=APPNEW.state;
+  if(st==='newer') n.replaceChildren('A newer app is out: '+APPNEW.v+'. ',appNewGo());
+  else n.textContent=st==='same'?'This is the newest app.':st==='failed'?'Could not ask whether a newer app is out (no connection, or GitHub did not answer).':''; }
+if(NATIVE){ APPNEW.look=()=>{ APPNEW.at=Date.now();
+    return AT.call('status').then(st=>{ const mine=/^(\d+(?:\.\d+)*)\.(\d+)$/.exec(String(st&&st.version||'')); if(!mine) return;      /* a build with no release number has nothing to compare */
+      APPNEW.mine=mine[0]; const ac=typeof AbortController==='function'?new AbortController():null, t=ac&&setTimeout(()=>ac.abort(),10000);
+      return fetch(APPREL.api,{cache:'no-store',headers:{Accept:'application/vnd.github+json'},signal:ac?ac.signal:undefined}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(j=>{ clearTimeout(t);
+        const m=/^app-(\d+)$/.exec(String(j&&j.tag_name||'')); if(!m) throw new Error('not an app release');
+        if(+m[1]>+mine[2]){ const f=(Array.isArray(j.assets)?j.assets:[]).find(x=>x&&x.name===APPREL.apk&&String(x.browser_download_url||'').indexOf(APPREL.from+'download/')===0);
+          APPNEW.n=+m[1]; APPNEW.v=mine[1]+'.'+m[1]; APPNEW.url=f?f.browser_download_url:APPREL.from+'latest/download/'+APPREL.apk; APPNEW.state='newer'; dlog('appnew','newer app '+APPNEW.v+', this is '+APPNEW.mine); }
+        else{ APPNEW.n=0; APPNEW.state='same'; }
+        appNewBox(); appNewSet(); },e=>{ clearTimeout(t); throw e; }); }).catch(e=>{ if(APPNEW.state!=='newer') APPNEW.state='failed'; dlog('appnew','could not ask: '+(e&&e.message||e)); appNewSet(); }); };
+  window.__atlasAppNew=()=>APPNEW;
+  setTimeout(APPNEW.look,3000); window.addEventListener('online',()=>{ if(APPNEW.state===''||APPNEW.state==='failed') APPNEW.look(); });
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-APPNEW.at>APPREL.again) APPNEW.look(); }); }
 /* a link to a place, opened by the Android app (MainActivity.java hands over what follows the # of the link): open that place.
    Returns false while the places are not loaded yet or when nobody has that id, and the app asks again. */
 window.atlasOpen=function(id){ try{ id=decodeURIComponent(String(id||'').replace(/^#/,'')); }catch(e){ id=String(id||''); } const s=id&&(byId(id)||byId(ALIAS[id])); if(!s) return false; select(s,true); return true; };
