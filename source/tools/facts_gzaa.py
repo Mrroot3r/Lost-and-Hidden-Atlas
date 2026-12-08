@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'columbus-ironworks-ga':{'built_as':('iron works', 'Wikipedia and the Georgia marker (HMdb 43729): an iron works established 1853'), 'fire':('1865-04 rebuilt; 1902 replaced', 'HMdb 101522 (riverwalk marker): burned by Federal troops in April 1865 and working again by September; the plant burned again in 1902 and the company built the structure which still stands'), 'now':('convention and trade centre', 'Wikipedia: also known as the Columbus Georgia Convention & Trade Center, used as an event center')},
+ 'first-congregational-church-elgin':{'built_as':('church', "The church's own history page"), 'cost':('$35,000', "The church's own history page: constructed in 1889 at a cost of $35,000"), 'material':('brick', "The church's own history page: red pressed brick with brownstone trim"), 'now':('church', "The church's own site: weekly Sunday worship")},
+ 'henderson-castle-kalamazoo':{'built_as':('house', 'Wikipedia: built for Frank Henderson as his home'), 'cost':('$72,000', 'Wikipedia: the $72,000 building costs'), 'material':('sandstone; brick', 'Wikipedia: exterior of Lake Superior sandstone and brick'), 'now':('inn and restaurant', "The castle's own site: bed and breakfast rooms, the h Chop House restaurant, tours"), 'style':('Queen Anne', 'Wikipedia: the Queen Anne style house')},
+ 'the-montague-105-montague-street-brooklyn':{'built_as':('apartment house', 'Brownstoner: fourteen apartments for William Ziegler'), 'now':('co-op apartments', 'Brownstoner: today an eight story, 25 unit co-op'), 'style':('Queen Anne', 'Brownstoner, Building of the Day: Architectural Style: Queen Anne')},
+}
