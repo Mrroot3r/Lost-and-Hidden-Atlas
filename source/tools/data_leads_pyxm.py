@@ -1,0 +1,63 @@
+# December 8, 2026: leads from the queue (tools/leadq.py), settled by a scheduled leads session. Five places:
+# the Leitner Building (Elgin, Illinois), the 1925-1927 campus of the Masonic Widows and Orphans Home (Louisville, Kentucky),
+# Madison Elementary School (Davenport, Iowa), First Church of Christ, Scientist (Tacoma, Washington) and the one
+# near-original stretch of the Old Yale Wagon Road (Chilliwack, British Columbia). Sources were read in the session;
+# nothing was checked on the ground.
+from data_b import N
+from data_ma import W
+BATCH={'key':'leads_pyxm','label':'Leads settled: Elgin, Louisville, Davenport, Tacoma, Chilliwack','added':'2026-12-08 06:09'}
+PLACES=[
+N('leitner-building-elgin','Leitner Building (Leitner Bros. meat market)','Elgin','il','civic','standing',42.03707,-88.28237,'exact','view','walk','','1904',
+  'Edward and Henry Leitner, butchers in business since 1891, had this three-storey building put up in 1904 for their meat market, on a lot where an 1843 masonry building had stood. The Elgin architect David E. Postle designed it; Smith & Wilkening built it for $12,000. The family kept it until 1950, and it was never a meat market again: shops took the ground floor and the upper floors became apartments.',
+  'A plain red brick building on the corner, set off by a two-storey turret with a conical "witch\'s cap", curved glass windows with floral work between them, and the name "Leitner Bros." in block letters on the tower. Historic Elgin says traces of the meat business remain in the basement. Interior not checked.',
+  '',
+  'Privately owned, with shops on the ground floor and apartments above: look from East Chicago Street. Street parking downtown.',
+  [['Historic Elgin: 201-203 E. Chicago Street, Leitner Building','https://historicelgin.com/201-203-e-chicago-street']],
+  brick='yes',bcol='red',hours='',arch='David E. Postle',builder='Smith & Wilkening',
+  archw='Historic Elgin (from the 1999 heritage plaque application): the Leitners "sought out David E. Postle, notable, local architect, to design the building"; "The builder/carpenter was Smith & Wilkening".'),
+N('masonic-widows-orphans-home-louisville','Masonic Widows and Orphans Home (Masonic Homes Kentucky, Louisville campus)','Louisville','ky','inst','standing',38.25444,-85.6675,'site','view','drive','','1925–1927',
+  'Kentucky\'s Masons founded a home for the widows and orphans of Master Masons in 1867, after the Civil War, in a building in Louisville finished in 1873. Overcrowding after the First World War led them to build this larger home on 176 acres on Frankfort Avenue: work began in 1925 and the residents moved in on August 15, 1927. Fourteen brick buildings of 1925 to 1927, by the Louisville firm Joseph and Joseph, stand in grounds laid out by the Olmsted Brothers in 1927 and 1928. The orphans once learned trades on the campus (a cannery, a farm, a print shop, a shoe shop); it is now a retirement community open to all, and it was placed on the National Register of Historic Places in 2002.',
+  'Paired, ornate entrance gates on Frankfort Avenue, tree-lined drives and wide lawns, and the brick halls in Colonial Revival and Neoclassical dress: Johnson Hall (now The Olmsted, used for events) in the middle facing Frankfort Avenue, Hepburn, Heuser, Davies, Morris, Holland, Wilson and Vogt halls, the Grand Lodge building, the infirmary with its Corinthian portico, an Art Deco school (Garnett Hall), print shop and power plant, and the superintendent\'s house. Interiors not checked.',
+  '',
+  'A working retirement and care community owned by Masonic Homes Kentucky at 3701 Frankfort Avenue. Look from Frankfort Avenue; the parking lots and drives inside the gates serve residents and visitors to the community. The Olmsted (Johnson Hall) is hired for events; whether anyone else may walk the grounds was not checked.',
+  [W('Masonic Widows and Orphans Home'),
+   ['National Register of Historic Places: Masonic Widows and Orphans Home (02000916)','https://npgallery.nps.gov/AssetDetail/NRIS/02000916'],
+   ['National Register nomination form (text)','https://npgallery.nps.gov/GetAsset/13cf8d4c-9f1b-44cc-947b-3785e05759f1'],
+   ['Masonic Homes Kentucky: Our History','https://masonichomesky.com/?p=248']],
+  brick='?',hours='',arch='Joseph and Joseph; Olmsted Brothers',
+  archw='National Register record: architects Joseph and Joseph, Olmsted Brothers; the nomination form says the 14 original buildings, 1925 to 1927, are by Joseph and Joseph and the site was designed in 1927-28 by Olmsted Brothers.'),
+N('madison-elementary-school-davenport','Madison Elementary School','Davenport','ia','civic','standing',41.53893,-90.5733,'exact','view','walk','','1939–1940',
+  'In 1936 Davenport decided to close twelve old elementary schools and build six new ones, with the federal Public Works Administration paying 45 per cent. Madison, at Locust Street and Brady, was one: the Chicago firm Childs and Smith drew the plan shared by all six, and the Davenport architect Arthur H. Ebeling the outside. T. S. Willis built it; ground was broken in 1939 and classes began in 1940. An addition followed in 1953. It was nominated to the National Register in 2002 but not listed.',
+  'A red brick Tudor or Collegiate Gothic school (a 2016 photograph on Wikimedia Commons shows the brick and its light stone trim) scaled down for small children, with oriel and bay windows on the upper floor at the ends of its two low front wings. Interior not checked.',
+  '',
+  'Built as a public elementary school at 116 East Locust Street; whether it is still a school was not checked. Look from Locust Street and Brady Street. Street parking.',
+  [W('Madison Elementary School (Davenport, Iowa)'),
+   ['SAH Archipedia: Madison Elementary School','https://archipediavm.upress.virginia.edu/buildings/IA-01-ME135'],
+   ['Davenport Public Library: the six PWA schools in 1940','https://blogs.davenportlibrary.com/sc/wp-json/wp/v2/posts/6380']],
+  brick='yes',bcol='red',hours='',arch='Childs and Smith; Arthur H. Ebeling',builder='T. S. Willis',
+  archw='Wikipedia: floor plans by the Chicago firm Smith & Childs, exterior by Davenport architect Arthur H. Ebeling, "constructed by T.S. Willis"; SAH Archipedia names Childs and Smith with Arthur H. Ebeling.'),
+N('first-church-christ-scientist-tacoma','First Church of Christ, Scientist','Tacoma','wa','worship','standing',47.26162,-122.45135,'exact','view','walk','','1908–1911',
+  'The congregation, founded in 1894, built a wooden church seating 300 on this corner of Division Avenue and I Street in 1901 and pulled it down in 1908 to build this one, a Greek-cross church with a copper dome at the crossing, designed by the Tacoma architect Frederick Heath and built by Edward Young. Wikipedia gives the building as 1908 to 1911 at a cost of $45,000, with the first service on June 2, 1911 and the dedication in 1921, once it was out of debt; the University of Washington\'s building database gives 1910 to 1911, with the first service and the dedication on December 31, 1911. It is still a Christian Science church.',
+  'The copper dome over a classical, Ionic church. A Tacoma paper of 1911 called it the first church in the city with hollow tile walls. Interior not checked.',
+  '',
+  'An active church at 902 Division Avenue: look from Division Avenue and I Street. Service times not checked. Street parking.',
+  [W('First Church of Christ, Scientist (Tacoma, Washington)'),
+   ['Pacific Coast Architecture Database: First Church of Christ, Scientist #2, Tacoma','https://pcad.lib.washington.edu/building/13316']],
+  conf='mixed',brick='?',hours='?',arch='Frederick Heath',builder='Edward Young',
+  archw='Wikipedia: designed by Tacoma architect Frederick Heath; Pacific Coast Architecture Database: Frederick Heath, architect, and Edward Young, building contractor.'),
+N('old-yale-wagon-road-yarrow','Old Yale Wagon Road (Yarrow section)','Chilliwack (Yarrow)','bc','landmark','traces',49.07905,-122.04002,'site','public','walk','','1860–1865',
+  'The wagon road from New Westminster to Yale ran along the slopes of Vedder Mountain south of Sumas Lake, crossed Vedder Creek and went on through Centerville (now Chilliwack) toward Yale. When the Chilliwack River was turned into Vedder Creek late in the 1800s the crossing moved upstream and the new road became Yale Road. The City of Chilliwack says the one piece of the original road left in close to its first condition runs east from Wilson Road to Vedder Mountain Road in Yarrow, about 700 m long; it went on the city\'s heritage register in 2024.',
+  'A walking and cycling trail along the line of the 1860s wagon road, with an Old Yale Wagon Road sign (the city\'s trail plan shows it). What survives of the old road bed beyond the line of the trail was not checked.',
+  '',
+  'A trail in the City of Chilliwack\'s trail network, used for walking and biking, between Wilson Road and Vedder Mountain Road in Yarrow. Where to park was not checked: OpenStreetMap maps a small lot near the Vedder Mountain Road end, but the aerial does not show it plainly. Rules and hours not checked.',
+  [['Canadian Register of Historic Places: Old Yale Wagon Road','https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=25189'],
+   ['City of Chilliwack: Greenspace Plan 2018, Trail Network Plan','https://www.chilliwack.com/main/attachments/Files/2650/Chilliwack%20Greenspace%20Plan%202018%20-%20Appendix%20B%20Trail%20Network%20-%20Web%20v01%2020180718.pdf']],
+  brick='no',bcol='none',hours=''),
+]
+PIN_NOTES={
+ 'leitner-building-elgin':'The address point for 201 East Chicago Street from the ArcGIS geocoder; on the aerial it falls on the corner building.',
+ 'masonic-widows-orphans-home-louisville':'Wikipedia\'s coordinate for the listing; on the aerial it falls on one of the campus buildings near Frankfort Avenue, so the pin marks the campus, not one hall.',
+ 'madison-elementary-school-davenport':'The address point for 116 East Locust Street from the ArcGIS geocoder; on the aerial it falls on the school building.',
+ 'first-church-christ-scientist-tacoma':'The address point for 902 Division Avenue from the ArcGIS geocoder; on the aerial it falls on the domed church.',
+ 'old-yale-wagon-road-yarrow':'A point on the path OpenStreetMap names Old Yale Wagon Road; the trail runs between Wilson Road and Vedder Mountain Road, under trees on the aerial, so the path itself cannot be seen there.',
+}
