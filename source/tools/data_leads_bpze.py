@@ -1,0 +1,62 @@
+# December 8, 2026: leads from the queue (tools/leadq.py), settled by a scheduled leads session. Five places:
+# the Walnut Street Bridge at Harrisburg, Reedy Chapel A.M.E. Church at Galveston, the old Confederate Printing Plant
+# at Columbia, the Wardlaw-Smith House at Madison, Florida, and the Forum Theatre at Binghamton.
+# Sources were read in the session; nothing was checked on the ground.
+from data_b import N
+from data_ma import W
+BATCH={'key':'leads_bpze','label':'Leads settled: Harrisburg, Galveston, Columbia, Madison, Binghamton','added':'2026-12-08 05:02'}
+PLACES=[
+N('walnut-street-bridge-harrisburg','Walnut Street Bridge (the People\'s Bridge)','Harrisburg','pac','landmark','standing',40.2575,-76.886,'site','public','walk','','1890–',
+  'A wrought-iron truss bridge over the Susquehanna, built by the Phoenix Bridge Company in 1890 to break the toll hold of the older Camelback Bridge. It had fifteen spans in two parts: seven from downtown Harrisburg to City Island and seven more from the island to Wormleysburg. It was closed to cars after the Agnes flood of 1972 and kept as a footbridge. On January 20, 1996 flood water and an ice jam lifted western spans off their piers and carried them downstream: the American Society of Civil Engineers and Wikipedia\'s body text say two spans, Wikipedia\'s opening says three. Since then the bridge reaches only City Island.',
+  'The eastern part, seven Phoenix truss spans on stone piers from Front Street at Walnut Street to City Island, is walked and cycled; it is outlined in lights at night. West of the island the remaining spans stand cut off from the far shore, with the gap where the lost spans were. The bridge is a National Register listing and a Historic Civil Engineering Landmark.',
+  '',
+  'A footbridge and bike path between the riverfront park at Front and Walnut streets in Harrisburg and City Island, a city park; no fee. Who owns the bridge itself was not checked. Parking on City Island (the Station Road lot shown here) or on downtown streets. Whether it is closed at any hours or for repairs was not checked on a page of the city\'s; the Historic Harrisburg Association (2019) says it is used by over a million people a year.',
+  [W('Walnut Street Bridge (Harrisburg, Pennsylvania)'),
+   ['American Society of Civil Engineers: Walnut Street Bridge','https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/walnut-street-bridge'],
+   ['Historic Harrisburg Association: Walnut Street Bridge (2019)','https://historicharrisburg.org/2019/06/19/walnut-street-bridge/']],
+  conf='mixed',th=[40.25542,-76.88916],thn='City Island lot, Station Road',builder='Phoenix Bridge Company',archw='Wikipedia and the American Society of Civil Engineers: built by the Phoenix Bridge Company in 1890',brick='no',bcol='none',hours=''),
+N('reedy-chapel-ame-church-galveston','Reedy Chapel A.M.E. Church','Galveston','tx','worship','standing',29.30062,-94.78901,'exact','open','walk','','1886–',
+  'The Mother Church of African Methodism in Texas. The congregation began before emancipation and was organised as the first A.M.E. church in Texas in 1866; Wikipedia says it was one of the places where General Order No. 3 was read on June 19, 1865, the day kept as Juneteenth. Its first church on this lot burned in the great Galveston fire of 1885, and the present Gothic Revival church went up in 1886, named for an early pastor, Houston Reedy. It was badly damaged in the 1900 hurricane and again in 1915, and the congregation repaired it both times.',
+  'A storey-and-a-half church of load-bearing brick covered with stucco, with brick buttresses and a square tower at one front corner. Over the double doors is a stained-glass transom of five lancets forming one pointed arch, with a round stained-glass window above; the side bays each hold a lancet of stained glass. Inside (per the Register nomination of 1984) a varnished timber-truss ceiling, two ranges of pews and a pipe organ of the 1870s; some lancets in the tower and gable have been closed, and iron grilles guard the front doors and window. The church holds a Juneteenth march and block party each year.',
+  '',
+  'A working church at 2013 Broadway (Avenue J). The church\'s own page gives Sunday service times; at other times look from the street. A small lot beside the church on Broadway is mapped; street parking otherwise.',
+  [W('Reedy Chapel A.M.E. Church'),
+   ['National Register nomination (Texas Historical Commission copy)','https://atlas.thc.state.tx.us/NR/pdfs/84001717/84001717.pdf'],
+   ['Reedy Chapel: service times','https://reedychapel.com/?p=856']],
+  brick='no',bcol='maybe',hours='Sunday school 10 a.m., service 11 a.m.'),
+N('confederate-printing-plant-columbia','Confederate Printing Plant (State Dispensary warehouse)','Columbia','sc','industry','standing',33.99819,-81.04467,'exact','open','walk','','1864–',
+  'Evans and Cogswell, the Charleston firm that printed the Confederacy\'s bonds and currency, moved to Columbia in April 1864 and worked here with 102 presses until February 1865, when Union troops burned the building. It was rebuilt after the war, enlarged to two storeys and used as a warehouse for carriage, seed and cotton firms; after a fire in 1898 it was rebuilt again and held liquor for the South Carolina State Dispensary until 1907. Empty for years, it was made into a Publix supermarket in 2004, with seven town houses in the eastern part in 2010.',
+  'A long two-storey Greek Revival brick building at Gervais and Huger streets in the Vista. The supermarket fills most of it and is open to shoppers; the town houses at the east end are private.',
+  '',
+  'Publix Gervais Place, 501 Gervais Street, a working supermarket: walk in during store hours, which the store\'s own page did not show in text and were not checked. The store\'s lot; street parking in the Vista.',
+  [W('Confederate Printing Plant'),
+   ['Historic Columbia: 501 Gervais Street','https://www.historiccolumbia.org/tour-locations/501-gervais-street'],
+   ['National Register record 79002393','https://npgallery.nps.gov/AssetDetail/NRIS/79002393'],
+   ['Publix: Gervais Place store','https://www.publix.com/locations/1095-gervais-place']],
+  brick='?',hours='?'),
+N('wardlaw-smith-house-madison-fl','Wardlaw-Smith House (Smith Mansion)','Madison','fl','landmark','standing',30.46989,-83.41527,'exact','view','walk','','1860s–',
+  'A two-storey Classical Revival house of wood begun for Benjamin F. Wardlaw, a Confederate colonel; the Register form says it was probably not finished when he sold the land in November 1863, and a travel write-up says it was built in 1860. Unfinished or not, it served as a hospital for Confederate wounded after the Battle of Olustee in February 1864. Chandler Holmes Smith\'s family owned it until 1971, and in 1988 it was given to North Florida College, which uses it as the Wardlaw-Smith-Goza Conference Center. Local tradition credits William Archer Hammerly as its builder.',
+  'Twenty fluted wooden columns of the Roman Doric order carry a two-storey portico round the house, standing on brick piers, with an ornamented frieze in the entablature and balconies at the centre doors of each front. The columns are twentieth-century replacements, per the Register form. Interior not checked.',
+  '',
+  'Owned by North Florida College, 103 North Washington Street, and used for its meetings and events. Look from Washington Street; a travel write-up says visits can be arranged by telephone, which was not checked on the college\'s own page. Street parking.',
+  [W('Wardlaw–Smith House'),
+   ['National Register record and form 72000339','https://npgallery.nps.gov/AssetDetail/NRIS/72000339'],
+   ['Florida Back Roads Travel: Wardlaw-Smith House','https://www.florida-backroads-travel.com/wardlaw-smith-house.html']],
+  conf='mixed',arch='William Archer Hammerly',archw='The National Register record names Hammerly; the form says he is given credit locally and calls him more a master builder than an architect',brick='some',bcol='red',hours=''),
+N('broome-county-forum-theatre-binghamton','Broome County Forum Theatre (the Binghamton Theatre)','Binghamton','cny','civic','standing',42.10142,-75.91217,'exact','open','walk','','1919–',
+  'Built in 1919 as the Binghamton Theatre for vaudeville and silent films. It was refurbished as a cinema in 1946, closed in 1951, and reopened after a full renovation in 1960 as the Capri. A local opera group, the Tri-Cities Opera Workshop, then set about making it a stage for live performance, and the county runs it today as the Forum, home of the Binghamton Philharmonic and Tri-Cities Opera. The new entrance and lobby were added in 1981.',
+  'The 1919 theatre block of brick and cast stone, with about 1,500 seats and a Robert Morton theatre pipe organ that the Binghamton Theater Organ Society plays for silent films. The entrance and lobby on Washington Street are of 1981.',
+  '',
+  'A working theatre owned by Broome County, 236 Washington Street: the inside is seen at performances. Box-office hours were not given on any page read. Street and lot parking downtown, including a lot on Water Street close by.',
+  [W('Broome County Forum Theatre'),
+   ['Broome County Arena and Forum: about the Forum','https://broomearenaforum.com/forum-about/'],
+   ['National Register record 07001451 (Binghamton Theatre)','https://npgallery.nps.gov/AssetDetail/NRIS/07001451']],
+  th=[42.10143,-75.91322],thn='Water Street lot',arch='Herbert Brewster',archw='The National Register record (Binghamton Theatre, 07001451) names Herbert Brewster',brick='?',hours='?'),
+]
+PIN_NOTES={
+ 'walnut-street-bridge-harrisburg':'Wikipedia\'s coordinate, on the eastern spans between Front Street and City Island.',
+ 'reedy-chapel-ame-church-galveston':'Wikipedia\'s coordinate for 2013 Broadway.',
+ 'confederate-printing-plant-columbia':'Historic Columbia\'s point for 501 Gervais Street.',
+ 'wardlaw-smith-house-madison-fl':'Wikipedia\'s coordinate, moved about 20 m north onto the house as seen on the aerial.',
+ 'broome-county-forum-theatre-binghamton':'The address 236 Washington Street, found with the ArcGIS geocoder; Wikipedia\'s coordinate fell about 275 m north, on the railway viaduct.',
+}
