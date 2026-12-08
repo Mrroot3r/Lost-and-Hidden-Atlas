@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alaskan-hotel-juneau':('', '', '1913-09-16', 'opened', "The Alaskan Hotel's own history page: opening on Tuesday, September 16, 1913. No start date given.", ''),
+ 'brown-tavern-burlington':('', '', '', '', 'Looked: Wikipedia says built about 1809-10, believed; no cornerstone, start or finish date.', ''),
+ 'burden-iron-works-office-troy':('', '', '1882-12', 'occupied', 'Hudson Mohawk Industrial Gateway page on the Burden Iron Company office: construction began in August 1881 and the building was occupied in December 1882.', '', '1881-08'),
+ 'chinese-free-masons-lethbridge':('', '', '', '', 'Looked: Canadian Register: built in 1924; no start or finish date.', ''),
+ 'dayton-ymca-building':('', '', '', '', "Looked: Wikipedia Landing Apartments gives only the category 'completed in 1928'; no cornerstone, start or dedication date in the text.", ''),
+ 'doctors-building-cincinnati':('', '', '1923', 'completed', "Wikipedia, Doctors' Building (Cincinnati): designed by Tietig and Lee, it was completed in 1923. No start date.", ''),
+ 'downieville-foundry':('', '', '', '', "Looked: HMdb: 'Built in 1855'; no start or finish date.", ''),
+ 'edgartown-carnegie-library':('', '', '1904', 'opened', 'Vineyard Preservation Trust page: the Carnegie opened its doors as a public library in 1904. No start date.', ''),
+ 'elmira-college-old-campus':('', '', '', '', 'Later: Wikipedia page answered HTTP 429', ''),
+ 'elmwood-grafton':('', '', '', '', 'Looked: NR nomination: house built in 1895 by C.A.M. Spencer; no start or finish date.', ''),
+ 'fremont-meeting-house':('', '', '', '', "Looked: Wikipedia gives only the category 'completed in 1800'; no day or start.", ''),
+ 'gage-hotel-marathon':('', '', '1927', 'opened', 'Wikipedia, Marathon, Texas: the Gage Hotel opened in 1927. No start date.', ''),
+ 'idaho-falls-carnegie-library-id':('', '', '1916', 'completed', 'Wikipedia, Idaho Falls Public Library: the building was completed in 1916. No start date.', ''),
+ 'jim-thorpe-cnj-station':('', '', '1888', 'opened', "Wikipedia, CNJ Station (Jim Thorpe): infobox 'Opened 1888'; built in 1888 by the railroad. No start date.", ''),
+ 'kaukauna-carnegie-library':('', '', '1906', 'opened', 'WNCY: the previous library, funded by Carnegie, opened in 1906. No start date.', ''),
+ 'keepers-house-williamsbridge':('', '', '', '', 'Looked: Wikipedia: built in 1889; no cornerstone, start or finish date.', ''),
+ 'montgomery-birthplace-new-london':('', '', '', '', 'Looked: Canadian Register page read; gives no construction dates.', ''),
+ 'old-gillett-jail':('', '', '', '', 'Looked: NR nomination: built in 1922; no dates within the year.', ''),
+ 'osgood-carnegie-library':('', '', '1914-08', 'dedicated', "Osgood Public Library's own history page: Carnegie grant, and in August of 1914 the building was dedicated. No start date.", ''),
+ 'reedy-chapel-ame-church-galveston':('', '', '', '', "Looked: Texas NR nomination read (no cornerstone/dedication date found by search) and Wikipedia gives only category 'completed in 1886'.", ''),
+ 'sterling-carnegie-library-il':('', '', '', '', "Looked: Shaw Local gives only 'the 1905 Carnegie library'; Wikipedia list no dates; no start or finish day.", ''),
+ 'warren-carnegie-library':('', '', '', '', 'Later: warren.lib.in.us/about/history connection reset', ''),
+}
