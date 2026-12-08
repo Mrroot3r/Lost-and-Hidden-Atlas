@@ -1,0 +1,88 @@
+# Leads queue, December 8, 2026: places from the leads list, the notes and video names, each from sources read for it.
+from data_b import N
+from data_ma import W
+
+BATCH={'key':'leads_tzte','label':'Leads: Snowflake, Humboldt AZ, Frelighsburg, Portland ME, Perryville, Shelbyville','added':'2026-12-08 15:53'}
+
+PLACES=[
+N('james-m-flake-house-snowflake','James M. Flake House','Snowflake','az','landmark','standing',34.51172,-110.07762,'site','view','walk','','1895–1896',
+  'The home of James Madison Flake, eldest son of William J. Flake, who bought the Stinson ranch about 1878 and founded the Latter-day Saint town of Snowflake on it. The Register form of 1971 says the town was laid out from this very spot and dates the house to 1896; a 2025 Deseret News article says James Flake built it in 1895 in a Victorian style he took home from his mission in England, and that the family called it "The Big House": sixteen rooms on three floors, with a fireplace in every room.',
+  look='A square house of locally made red brick on a sandstone foundation, with round brick arches over the windows and doors, sawtooth brickwork under the cornice and brick ornament round the first-floor windows that the form likens to horseshoes. A two-storey wooden porch on the east front carries a room-sized dormer; the main roof is a mansard with wooden cresting. In the dormer gable hangs a life-size carved horse\'s head, which the Deseret News says was carved by Ralph Ramsay, who carved the Eagle Gate in Salt Lake City. Interior not checked.',
+  hook='A pioneer\'s brick "Big House" with a carved horse\'s head in its gable.',
+  accn='Private house on the block of the Stinson Museum, at Stinson and Hunt streets in the Register\'s old street names; look from the street. It is a stop on the Snowflake Heritage Foundation\'s walking tour of the pioneer houses (Deseret News, 2025); tour times not checked. Street parking.',
+  links=[['National Register record 71000113','https://npgallery.nps.gov/AssetDetail/NRIS/71000113'],
+         ['National Register nomination (1971)','https://npgallery.nps.gov/GetAsset/499eb460-0637-4431-8d23-00407b862eb8'],
+         ['Deseret News: Snowflake shows off its pioneer heritage (2025)','https://www.deseret.com/politics/2025/11/29/snowflake-arizona-shows-off-its-pioneer-heritage/']],
+  conf='mixed', brick='yes', bcol='red', hours=''),
+
+N('woolsey-ranch-ruins-humboldt','Woolsey Ranch House Ruins (Agua Frio Ranch)','Humboldt','az','landmark','ruins',34.511944,-112.231111,'area','view','drive','','1863–1897',
+  'What is left of King S. Woolsey\'s ranch on the Agua Fria, begun in 1863 and, according to the Sharlot Hall Museum, the first building in the valley and long a landmark for it. Woolsey lost it in 1867 when a court judgment for a debt to Herbert and Nathan Bowers led to a sheriff\'s sale; the Bowers brothers farmed it, leased it, and Nathan Bowers later lived there. The house burned in 1897 and the land was sold to a mining company in 1902. A 0.8-acre site was put on the National Register in 1977.',
+  look='The museum\'s article says only a few stone walls remain, a minimal reminder, and that they can be seen to the east of Arizona Highway 69 when driving south toward Cordes Junction, as you near Humboldt. Their exact place was not confirmed on the aerial.',
+  hook='The ruin of the first house in the Agua Fria valley, seen from the highway.',
+  accn='No source read says who owns the land or that the public may walk to the ruin; look across the fields from Arizona Highway 69 north of Humboldt (the site is about 700 m east of the road) and do not go onto the property. Stop only where it is safe and lawful to pull off.',
+  links=[W('Woolsey Ranchhouse Ruins'),
+         ['Sharlot Hall Museum: The Bowers Brothers and the Agua Frio Ranch','https://archives.sharlothallmuseum.org/articles/days-past-articles/1/the-bowers-brothers-and-the-agua-frio-ranch'],
+         ['National Register record 77000240','https://npgallery.nps.gov/AssetDetail/NRIS/77000240']],
+  brick='no', bcol='none'),
+
+N('moulin-freligh-frelighsburg','Moulin Freligh','Frelighsburg','qc','industry','standing',45.05528,-72.83944,'site','view','walk','','1839',
+  'A stone grist mill built in 1839 by Richard Freligh, son of Abram Freligh, the doctor from New York who bought the earlier mill and 200 acres here in 1800 and gave the village its name. It stands where the river drops more than seven metres above a rocky spur, on the site of an older mill of about 1790. It ground grain until 1964, when a spring flood carried away the dam; it was a warehouse for a time, and in 1967 it was bought, restored and made into a private home. It was classed a historic monument by Quebec in 1973. In the 1890s it was turned into a power plant that could light the whole village.',
+  look='A two-storey mill with an attic, about 13 by 11 metres, of irregular fieldstone in many shades with cut-stone corners, on the riverbank in the village. French Wikipedia\'s description says the wheel, of which traces remain, was fed by a race about 150 feet long from the dam. Interior not open.',
+  hook='Quebec\'s Loyalist-country stone mill that lit a village.',
+  accn='Private home: look from the street and the village. The municipality of Frelighsburg calls the mill a registered historic monument. Street parking in the village.',
+  links=[['Wikipédia : Moulin Freligh','https://fr.wikipedia.org/wiki/Moulin_Freligh'],
+         ['Grand Québec : Moulin de Freligh','https://grandquebec.com/monteregie/moulin-freligh/'],
+         ['Frelighsburg: a bit of history','https://frelighsburg.ca/en/municipalite/un-peu-dhistoire/']],
+  brick='no', bcol='none'),
+
+N('cumberland-county-courthouse-portland-me','Cumberland County Courthouse','Portland','mes','civic','standing',43.65933,-70.25395,'site','view','walk','','1910',
+  'The county courthouse of Cumberland County, built after Portland City Hall, where the courts had sat, burned in 1908. It was designed by the Portland architect George Burnham with the Boston architect Guy Lowell and completed in 1910, of granite. A rear addition of 1991 is named for Vincent L. McKusick, chief justice of Maine from 1977 to 1992.',
+  look='The granite front on Federal Street, facing Lincoln Park and across Pearl Street from the federal courthouse. Interior not checked.',
+  hook='',
+  accn='A working court building; look from Federal Street and Lincoln Park, which is a public park. The entrance is now at the back, 205 Newbury Street (Wikipedia). Visitor rules not checked. Street and garage parking downtown.',
+  links=[W('Cumberland County Courthouse (Maine)')],
+  apart='gignoux-courthouse-portland: the federal courthouse across Pearl Street is another building',
+  brick='no', bcol='none', arch='George Burnham; Guy Lowell',
+  archw='Wikipedia: designed by the local architect George Burnham in partnership with the Boston architect Guy Lowell.'),
+
+N('bottom-house-perryville','H. P. Bottom House','Perryville','ky','landmark','standing',37.66459,-84.97019,'site','view','drive','','early 1800s',
+  'The farmhouse of Henry P. "Squire" Bottom, on whose farm much of the Battle of Perryville was fought on October 8, 1862; the house stood at the key point of the Union position, near a road and Doctor\'s Creek. His barn burned in the battle, and he later buried hundreds of Confederate dead on his land, the start of the Confederate cemetery. The house stood empty for years and was used to store hay; members of the Perryville Battlefield Preservation Association bought and restored it.',
+  look='A story-and-a-half log house covered in clapboard on a stone foundation, with a big stone chimney at each end, rebuilt in brick above the first-floor fireplaces; a porch with turned posts and spindlework. The 1976 Register form found it little changed from a sketch of 1885. A stone fence runs along the creek. Interior not checked.',
+  hook='The farmhouse at the centre of the fighting at Perryville.',
+  accn='On the Perryville battlefield on Old Mackville Road, north-west of Perryville. Who owns the house was not checked: the federal land map draws the edge of Perryville Battlefield State Historic Site (1825 Battlefield Road), whose grounds and trails are open to the public, just beside it. Look from the park\'s land or from Old Mackville Road; do not go onto private ground.',
+  links=[W('Perryville Battlefield State Historic Site'),
+         ['National Register record 76000851','https://npgallery.nps.gov/AssetDetail/NRIS/76000851'],
+         ['American Battlefield Trust: Perryville then and now','https://www.battlefields.org/learn/articles/perryville-then-now'],
+         ['Perryville Battlefield Preservation Association: history','https://perryvillebattlefield.org/html/more_history.html']],
+  apart='perryville-battlefield: the park is the whole battlefield; this is one farmhouse on it',
+  brick='?'),
+
+N('crawford-house-perryville','Crawford House (Bragg\'s headquarters)','Perryville','ky','landmark','standing',37.66095,-84.93996,'site','view','drive','','',
+  'A house on the hill just west of the Harrodsburg pike that the Confederate general Braxton Bragg used as his headquarters during the Battle of Perryville, October 8, 1862. Crawford Spring, behind the house, gave water to Confederate troops on a battlefield parched by drought. It was put on the National Register in 1976.',
+  look='The house faces the highway from the brow of the hill, with the spring behind it; the Register photographs of 1975 show a two-storey frame wing at the back, then modern. A photograph of 2025 on HMdb is captioned as the restored house, after one of 2019 captioned as fallen into disrepair. Material and interior not checked.',
+  hook='Bragg\'s headquarters at Perryville, by the spring that watered his army.',
+  accn='The federal land map puts the house inside Perryville Battlefield State Historic Site; whether it is ever opened was not checked. Look from U.S. 68 (Harrodsburg Road) north-east of Perryville, where the state\'s historical marker stands on the roadside south of South Braxton Drive.',
+  links=[['National Register record 76000852','https://npgallery.nps.gov/AssetDetail/NRIS/76000852'],
+         ['Kentucky Historical Society marker 193','https://history.ky.gov/markers/crawford-house'],
+         ['HMdb: Crawford House','https://www.hmdb.org/m.asp?m=46248']],
+  brick='?'),
+N('science-hill-shelbyville','Science Hill (Science Hill Female Academy)','Shelbyville','ky','civic','standing',38.21222,-85.21694,'site','open','walk','','1825–1939',
+  'Julia A. Tevis opened the Science Hill Female Academy here on March 25, 1825, in a two-storey brick house she and her husband had bought, laid in Flemish bond. It was one of the first schools for girls west of the Alleghenies, named for her belief that girls could master the sciences as well as young men, and by about 1850 it had two hundred pupils, half of them boarders. Tevis sold it in 1879 to Wiley Taul Poynter, whose family ran it as a preparatory school until the Depression closed it in 1939, then the oldest Protestant girls\' academy in continuous operation in the country. In the early 1950s Mark J. Scearce bought the buildings, turned the old chapel into an antiques gallery and let the dormitories as apartments; the old dining room was the Science Hill Inn restaurant from 1978 until the pandemic.',
+  look='The school buildings in the middle of Shelbyville, grown out of the 1825 brick house; Wikipedia says an inner courtyard was enclosed in 1861 with a balcony on chamfered posts. The old chapel holds the Wakefield-Scearce Galleries, a dealer in English antiques, and a pub, the Red Lion, opened on the back of the building in 2017. Inside beyond the shops not checked.',
+  hook='A girls\' school of 1825 that taught science, now an antiques gallery.',
+  accn='Wakefield-Scearce Galleries, 525 Washington Street, Shelbyville (its own site): a shop open to the public. The gallery\'s own page gives no hours that could be read; call ahead. Street parking downtown.',
+  links=[W('Science Hill School (Shelbyville, Kentucky)'),
+         ['Wakefield-Scearce Galleries','https://wakefieldscearce.com/'],
+         ['National Register record 75000831','https://npgallery.nps.gov/AssetDetail/NRIS/75000831']],
+  brick='?', hours='?'),
+]
+
+PIN_NOTES={
+'science-hill-shelbyville':'Coordinate from the Wikipedia article and the Register list; checked on the aerial.',
+'james-m-flake-house-snowflake':'National Register list point (Wikipedia list of Navajo County listings).',
+'woolsey-ranch-ruins-humboldt':'National Register list point, in farm fields by the Agua Fria about 700 m east of Highway 69; no walls could be made out on the aerial, so the pin marks the area only.',
+'moulin-freligh-frelighsburg':'Coordinates from French Wikipedia (45 03 19 N, 72 50 22 W).',
+'cumberland-county-courthouse-portland-me':'Coordinate from the Wikipedia article.',
+'bottom-house-perryville':'Moved about 36 m from the National Register list point onto the small building at the end of the farm track, which the aerial shows alone in the battlefield fields; the federal land map draws the state historic site\'s boundary just beside it.',
+'crawford-house-perryville':'Moved about 22 m from the state marker\'s position on HMdb (on U.S. 68) onto the house just west of the road that the aerial shows there.',
+}
