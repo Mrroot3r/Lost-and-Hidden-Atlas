@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'agnes-scott-hall-decatur':('', '', '', '', "Looked: Read Wikipedia article on the college: no dates for the hall's start or finish beyond 1891 year.", ''),
+ 'barnes-museum-southington':('', '', '', '', 'Looked: Read CTvisit page: c.1836 only; no dated start or finish.', ''),
+ 'belger-cartage-building-kc':('', '', '', '', 'Looked: Read Clio tour page: built 1919; no start or finish date.', ''),
+ 'bishop-lustron-house-glenville':('', '', '', '', 'Looked: Read Wikipedia: Lustron house completed in 1949 (category/year only); no dated start or finish.', ''),
+ 'canisteo-living-sign':('', '', '', '', 'Later: Wikipedia page answered HTTP 429 (rate limit); no other source read.', ''),
+ 'cape-spear-lighthouse':('', '', '', '', 'Looked: Read Parks Canada lighthouse page: gives no cornerstone, start or finish dates.', ''),
+ 'desmet-schoolhouse-missoula':('', '', '', '', 'Looked: Read National Register nomination: bids accepted April 1896, built that spring and summer, school in use September 1896; no dated start or finish.', ''),
+ 'heyfield-memorial-united-hearts-content':('', '', '1878-11-12', 'dedicated', "Heritage Foundation of Newfoundland and Labrador (heritagenl.ca): in 1877 the church was 'planned and started' under builder Robert Horwood; construction was completed the following year, and it was dedicated on November 12, 1878.", '', '1877'),
+ 'lahave-islands-marine-museum':('', '', '1913-10-12', 'dedicated', "LaHave Islands Marine Museum's own history page: the church was built in 1913 by the Boehner Brothers; the dedication service took place on October 12, 1913. No start date given.", ''),
+ 'lanesville-christadelphian-church':('', '', '', '', 'Looked: Read Wikipedia and Virginia DHR page: c. 1875 only; no dated start or finish.', ''),
+ 'mangohick-church':('', '', '', '', 'Looked: Read Wikipedia and Virginia DHR page: c. 1730-1732 only; no dated start or finish.', ''),
+ 'new-scotland-presbyterian-church':('', '', '', '', 'Looked: Read Wikipedia and HMdb marker: church 1849 (year only); no dated start or finish.', ''),
+ 'old-logan-county-courthouse-russell-springs':('', '', '', '', 'Looked: Read Wikipedia: built 1887; no cornerstone, groundbreaking or dedication date.', ''),
+ 'ottumwa-carnegie-library-ia':('', '1901-09-21', '1902-09-24', 'dedicated', "Ottumwa Public Library's own history page: 'The cornerstone for the new library was laid on September 21, 1901, and the library was dedicated on September 24, 1902'.", 'The Carnegie Libraries in Iowa Project (carnegielibrariesiowa.org) gives the cornerstone date as September 1, 1901; it agrees on the opening, Wednesday September 24, 1902.'),
+ 'santa-monica-ocean-park-carnegie-library-ca':('', '', '', '', 'Later: Wikipedia list of Carnegie libraries in California answered HTTP 429; NPS cover document not opened.', ''),
+ 'scottish-rite-cathedral-galveston':('', '', '', '', 'Looked: Read Wikipedia: built 1928 (year only); no cornerstone or dedication date.', ''),
+ 'st-pauls-lutheran-church-liberty':('', '', '', '', 'Looked: Read Wikipedia: built 1908 (year only); no dated start or finish.', ''),
+ 'stoughton-carnegie-library':('', '', '', '', 'Looked: Read Wisconsin Library Heritage Center page: library dedicated 1908 (year only), no cornerstone, ground or start date.', ''),
+ 'stutsman-county-courthouse-jamestown':('', '', '', '', "Looked: Read SHSND page ('completed in less than a year', no dates) and Wikipedia (built 1883): no dated start or finish.", ''),
+ 'surf-ballroom-clear-lake':('', '', '1948-07-01', 'opened', 'Wikipedia, Surf Ballroom: the original ballroom burned in 1947; it reopened on July 1, 1948, rebuilt across the street from its original location. No start date given.', ''),
+ 'western-state-hospital-wa':('', '', '', '', 'Looked: Read Wikipedia and PCAD: asylum opened 1871, new facilities completed 1887 (years only); a many-building site with no single dated start or finish.', ''),
+}
