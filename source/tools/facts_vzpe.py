@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'allis-chalmers-tractor-offices-west-allis':{'built_as':('factory offices and showroom', 'Wisconsin Historical Society inventory 145103: tractor division offices with a machinery showroom'), 'floors':('5', 'Wisconsin Historical Society inventory 145103: five-story, brick-faced structure'), 'material':('brick', 'Wisconsin Historical Society inventory 145103 and 232217: brick-faced buildings'), 'now':('school district buildings', 'Wisconsin Historical Society inventory 145103 and 232217: owned by the West Allis-West Milwaukee School District')},
+ 'old-yale-library-dwight-hall':{'built_as':('college library', 'Wikipedia: built as the Yale College Library'), 'material':('brownstone', 'SAH Archipedia: constructed of brownstone from Portland, Connecticut'), 'now':('chapel and offices', "SAH Archipedia: houses the Center for Public Service and Social Justice and the University Chaplain's Office; Wikipedia: Dwight Chapel"), 'style':('Gothic Revival', 'Wikipedia: designed by Henry Austin in the Gothic Revival style')},
+ 'paris-mason-building-grafton':{'built_as':('house and warehouse', 'Wikipedia: used by Paris Mason as a house and warehouse'), 'material':('limestone', 'Wikipedia: built with rock-faced limestone')},
+ 'reader-rock-garden-calgary':{'built_as':("superintendent's garden", "City of Calgary: gardens for the private residence of Calgary's Superintendent of Parks and Cemeteries"), 'now':('city park', 'City of Calgary: Reader Rock Garden Historic Park')},
+}
