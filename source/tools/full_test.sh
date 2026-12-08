@@ -36,6 +36,7 @@ py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; 
 js pins_test.js; js track_test.js; js debug_test.js; js logtab_test.js; js guide_test.js; js light_test.js; js sign_test.js; js try_test.js; js sendphoto_test.js; js sentstatus_test.js; js gallery_test.js; js receiver_test.js 3
 sec smoke.js "${SMOKE_LINES:-12}" node "$T/smoke.js" $URL "${SMOKE_ID:-joliet-iron-works}"
 sec app_smoke.js 6 bash -c "cd '$REPO' && node '$T/app_smoke.js' http://localhost:8772/"
+sec appupdate_test.js 3 bash -c "cd '$REPO' && node '$T/appupdate_test.js' http://localhost:8772/ $URL"
 sec app_pockets.js 16 bash -c "cd '$REPO' && node '$T/app_pockets.js' '$STAGE'"
 js near_test.js; sec kit_test.js 3 bash -c "cd '${TMPDIR:-/tmp}' && node '$T/kit_test.js' $URL"; js settings_test.js 3; js visit_test.js 3; js spots_test.js 3; js trip_test.js 3; js tiles_test.js 3; js places_test.js 3
 js overlay_test.js 3; js lines_test.js 3; js theme_test.js 3; js nothing_test.js 3; js photo_test.js 3; js page_test.js 3; js land_test.js 3
