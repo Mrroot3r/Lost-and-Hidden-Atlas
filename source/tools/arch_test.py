@@ -39,7 +39,7 @@ ok('handed out: a place nobody looked at and one whose page failed once; not one
 ok('"maybe" inside a name is not a guess: Bernard Maybeck can be recorded',A.row_problem(('Bernard Maybeck','',"Wikipedia's article says Bernard Maybeck designed the house in 1907")) is None and bool(A.row_problem(('Louis Curtiss','','maybe Curtiss, from the look of it'))),A.row_problem(('Bernard Maybeck','',"Wikipedia's article says Bernard Maybeck designed the house in 1907")))
 # ---- the tool, in a scratch copy
 d=tempfile.mkdtemp(); T=os.path.join(d,'tools'); os.makedirs(T); os.makedirs(os.path.join(d,'build'))
-for f in('archs.py','archrule.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(W,'tools',f),T)
+for f in('steady.py','archs.py','archrule.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(W,'tools',f),T)
 json.dump([dict(id='a-bank',name='A Bank',town='X',st='standing',cat='civic'),dict(id='b-house',name='B House',town='X',st='standing',cat='landmark'),dict(id='c-hall',name='C Hall',town='X',st='standing',cat='civic',ar=['Louis Curtiss']),
            dict(id='d-mill',name='D Mill',town='X',st='ruins',cat='industry',story='Built by the millwright Amos Reed in 1850.',links=[['A page','https://example.org/d']]),dict(id='e-depot',name='E Depot',town='X',st='standing',cat='rail',links=[['A page','https://example.org/e']])],open(os.path.join(d,'build','sites.json'),'w'))
 def run(*a): return subprocess.run([sys.executable,os.path.join(T,'archs.py')]+list(a),capture_output=True,text=True,cwd=d)

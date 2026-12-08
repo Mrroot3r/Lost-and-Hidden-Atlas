@@ -32,8 +32,8 @@ def table(): return [(f,read(f)) for f in files()]
 def allrows(): return A.merge(table())[0]      # a name wins over a look, whatever the file (tools/lookrule.py)
 def myfile():
     kf='tools/.archs_key'
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return 'tools/archs_%s.py'%open(kf).read().strip()
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return 'tools/archs_%s.py'%steady.key(kf)
 def write(f,d): open(f,'w',encoding='utf-8').write(HEAD+'ARCH={\n'+''.join(' %r:%r,\n'%(k,tuple(d[k])) for k in sorted(d))+'}\n')
 def put(rows):
     """write rows {id: row}: a place that has a row keeps it in its file; the rest go in this workspace's own"""

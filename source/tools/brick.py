@@ -76,8 +76,8 @@ def parked(): return [s for s in S if s['st'] in ASK and 'bk' not in s and not s
 def colourless(): return [s for s in S if s['st'] in ASK and s.get('bk') in ('s','n') and 'bc' not in s and not s['id'].startswith('lm-')]      # red brick settled before colours were recorded (November 26, 2026): 'some' may be red or mixed, 'no' may be buff, dark, glazed, painted or no brick at all
 def myfile():
     kf=os.path.join(W,'.brickkey')
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return 'tools/bricks_%s.py'%open(kf).read().strip()
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return 'tools/bricks_%s.py'%steady.key(kf)
 def put(pid,row):
     """write one row into this workspace's own file; returns (file, how many rows it holds)"""
     f=myfile(); cur={}

@@ -6,7 +6,7 @@
    python3 tools/form.py mo "Temple Block"              by state and part of the name
    python3 tools/form.py --ladder <address>             what to try when a page will not open
 It never gives up at the first dead address. For each listing it tries, in this order:
-  1. THE PARK SERVICE'S RECORD (npgallery.nps.gov/AssetDetail/NRIS/<number>). It is always there, and it is a source: the
+  1. THE PARK SERVICE'S RECORD (npgallery.nps.gov/AssetDetail/NRIS/<number>). It is nearly always there, and it is a source: the
      name, the street address, the architect or builder, the style, the significant years and the day of listing. A place
      can be written up from this and a look at the building, when the form itself cannot be read.
   2. THE PARK SERVICE'S FORM. Many are only a one-page placeholder ("has not yet been digitized"); the tool says so.
@@ -196,7 +196,7 @@ def mo_index():
     for p in pages:
         r=_get('https://mostateparks.com/'+p)
         if r.status_code==200: ix+=parse_mo_index(r.text)
-    if len(ix)>500: os.makedirs(os.path.dirname(f),exist_ok=True); json.dump(ix,open(f,'w',encoding='utf-8'))
+    if len(ix)>500: import steady; os.makedirs(os.path.dirname(f),exist_ok=True); steady.dump(ix,f)      # whole or not at all: helpers side by side read this cache
     return ix
 
 def ny_copy(name,loc,ref,out):
@@ -258,7 +258,7 @@ def look(ref,st=None,name=None):
             try:
                 from states import STATES; st=next((s['k'] for s in STATES if s['name'].lower()==m.group(1).strip().lower()),None)
             except Exception: pass
-    elif r.status_code==200: print('1. PARK SERVICE RECORD: it has no record page for this number (listings of the last ten years or so often have none). The state\'s copy is the road for these.')
+    elif r.status_code==200: print('1. PARK SERVICE RECORD: it has no record page for this number (listings of the last ten years or so often have none, and so do some older ones: 85003101 and 98000586 had none on December 8, 2026). The state\'s copy is the road for these.')
     else: print('1. PARK SERVICE RECORD: did not answer (HTTP %s). Try again; it is seldom down for long.'%r.status_code)
     txt=None
     for a in rec.get('assets',[])[:3]:

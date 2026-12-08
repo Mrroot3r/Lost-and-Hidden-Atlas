@@ -82,7 +82,7 @@ ok('no tool or test is named facts_<something>.py, which would be read as a list
 T=tempfile.mkdtemp(prefix='factstest_')
 try:
     os.makedirs(T+'/tools'); os.makedirs(T+'/build')
-    for f in ('facts.py','factrule.py','lookrule.py'): shutil.copy(os.path.join(HERE,f),T+'/tools/'+f)
+    for f in ('steady.py','facts.py','factrule.py','lookrule.py'): shutil.copy(os.path.join(HERE,f),T+'/tools/'+f)
     json.dump([dict(id='aa',name='Old Jail',town='Town',st='standing'),dict(id='bb',name='Mill',town='Town',st='gone')],open(T+'/build/sites.json','w'))
     open(T+'/.factskey','w').write('test')
     run=lambda *a: subprocess.run([sys.executable,T+'/tools/facts.py']+list(a),capture_output=True,text=True)

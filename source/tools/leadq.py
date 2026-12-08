@@ -25,8 +25,8 @@ def repo():
 def table(): return L.read('tools/lead_*.py', 'LEAD')
 def myfile():
     kf = 'tools/.lead_key'
-    if not os.path.exists(kf): open(kf, 'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return 'tools/lead_%s.py' % open(kf).read().strip()
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return 'tools/lead_%s.py' % steady.key(kf)
 def put(k, row):
     f = myfile(); d = {}
     if os.path.exists(f):

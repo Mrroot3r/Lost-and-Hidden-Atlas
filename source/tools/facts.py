@@ -19,8 +19,8 @@ import factrule as R, lookrule as L
 def table(): return L.read(os.path.join(W,'tools','facts_*.py'),'FACTS')
 def myfile():
     kf=os.path.join(W,'.factskey')
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return os.path.join(W,'tools','facts_%s.py'%open(kf).read().strip())
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return os.path.join(W,'tools','facts_%s.py'%steady.key(kf))
 HEAD='# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).\n# id: {key: (value, how it is known)}\n'
 def put(pid,facts):
     """add {key: (value, how)} for one place to this workspace's own file; returns (file, how many places it holds)"""

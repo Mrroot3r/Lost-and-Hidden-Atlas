@@ -357,8 +357,8 @@ def _sites():
     return json.load(open('build/sites.json',encoding='utf-8'))
 def _myfile():
     kf=os.path.join(W,'.picskey')
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return os.path.join(W,'tools','pics_%s.py'%open(kf).read().strip())
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return os.path.join(W,'tools','pics_%s.py'%steady.key(kf))
 def _waiting(S):
     ph=json.load(open('src/photos.json',encoding='utf-8'))['p'] if os.path.exists('src/photos.json') else {}
     done=all_pics()

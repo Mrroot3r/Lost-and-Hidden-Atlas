@@ -100,7 +100,7 @@ import tempfile,shutil,subprocess,json
 T=tempfile.mkdtemp(prefix='bricktest_')
 try:
     os.makedirs(T+'/tools'); os.makedirs(T+'/build')
-    for f in ('brick.py','brickrule.py','lookrule.py','states.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),T+'/tools/'+f)
+    for f in ('steady.py','brick.py','brickrule.py','lookrule.py','states.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),T+'/tools/'+f)
     import states as _S
     reg=_S.STATES[0]['regions'][0][0]
     mk=lambda i,**k: dict(dict(id=i,name='Place '+i,town='Town',st='standing',reg=reg,links=[['w','https://en.wikipedia.org/wiki/'+i]]),**k)

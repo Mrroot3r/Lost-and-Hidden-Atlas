@@ -6,6 +6,15 @@ if not _os.environ.get('ATLAS_BUILD_LOCKED'):      # run by itself: wait for a b
     except Exception: pass
 import brickrule, legorule, archrule, stonerule
 sys.path.insert(0,'tools')
+import steady
+# A place list that another session moved away while this build was reading the folder (seen in the sanatorium pass, December 8,
+# 2026, with helpers side by side in one workspace): start once more, by itself. Anything else is a real fault and is shown.
+def _gone(t,e,tb):
+    if steady.vanished(e) and not _os.environ.get('ATLAS_BUILD_AGAIN'):
+        import time; print('build_sites.py: %s went missing while the folder was being read (another session moved it); starting once more'%(getattr(e,'name',None) or _os.path.basename(str(getattr(e,'filename','')))),file=sys.stderr)
+        time.sleep(2); _os.environ['ATLAS_BUILD_AGAIN']='1'; sys.stdout.flush(); sys.stderr.flush(); _os.execv(sys.executable,[sys.executable]+sys.argv)
+    sys.__excepthook__(t,e,tb)
+sys.excepthook=_gone
 # Before a single place list is run: prove that each one is only data (tools/safe_data.py says why this matters).
 import safe_data; safe_data.must('tools')
 from data_a import A
@@ -186,13 +195,13 @@ if ALIAS:
             # it was 600 m; some thin landmark pins sit over a kilometre from the place they name (Oakwood Cemetery's), and a full entry could not replace them
             if m>1500: raise SystemExit(f"{n} says it replaces '{o}', but that pin is {int(m)} m away: was= is for the same place only")
     sites=[s for s in sites if s['id'] not in ALIAS]
-json.dump(ALIAS,open('build/alias.json','w'),indent=0,sort_keys=True)
+steady.dump(ALIAS,'build/alias.json',indent=0,sort_keys=True)
 ids=[s['id'] for s in sites]
 dup=sorted({i for i in ids if ids.count(i)>1})
 if dup: raise SystemExit('Duplicate place ids: '+', '.join(dup)+'. Ids are shared across every state, so add a town or state suffix to the NEW one (queens-fort-exeter). Never rename an id that is already published.')
 import plainwords      # workshop talk out of what a reader sees ("in this session", a tool's name in a pin note): wording only
 sites=[plainwords.site(x) for x in sites]
-json.dump(sites,open('build/sites.json','w'),indent=1,ensure_ascii=False)
+steady.dump(sites,'build/sites.json',indent=1,ensure_ascii=False)      # whole or not at all: facts.py, nearby.py and the rest read it while builds run
 from collections import Counter
 print(len(sites),Counter(s['cat'] for s in sites),Counter(s['st'] for s in sites),Counter(s['prec'] for s in sites),Counter(s['reg'] for s in sites))
 miss=[e['i'] for e in E if e['i'] not in {r[0] for r in A} and e['i'] not in {b['p'] for b in B}]

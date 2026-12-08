@@ -31,8 +31,8 @@ def table(): return [(f,read(f)) for f in files()]
 def allrows(): return R.merge(table())[0]      # dates win over a look, whatever the file (tools/lookrule.py)
 def myfile():
     kf='tools/.built_key'
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return 'tools/built_%s.py'%open(kf).read().strip()
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return 'tools/built_%s.py'%steady.key(kf)
 def write(f,d): open(f,'w',encoding='utf-8').write(HEAD+'BUILT={\n'+''.join(' %r:%r,\n'%(k,tuple(d[k])) for k in sorted(d))+'}\n')
 def put(pid,row):
     # A place whose row has dates keeps that row's file (a correction). Anything else goes in this workspace's own file: a
