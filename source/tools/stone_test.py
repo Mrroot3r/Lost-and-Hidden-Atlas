@@ -27,7 +27,7 @@ c=R.report_cmd('a-church','ERECTED 1892','cornerstone','North-east corner','a re
 ok('the command to record it says who saw it, when and where',c=='python3 tools/stones.py set a-church "ERECTED 1892" "Seen on the ground by a reader, 2026-11-28: cornerstone. North-east corner"',c)
 # ---- the tool, in a scratch copy
 d=tempfile.mkdtemp(); T=os.path.join(d,'tools'); os.makedirs(T); os.makedirs(os.path.join(d,'build'))
-for f in('stones.py','stonerule.py'): shutil.copy(os.path.join(W,'tools',f),T)
+for f in('steady.py','stones.py','stonerule.py'): shutil.copy(os.path.join(W,'tools',f),T)
 json.dump([dict(id='a-church',name='A Church',town='X',story='The cornerstone was laid in 1890.',look=''),dict(id='b-house',name='B House',town='X',story='A plain house.',look='')],open(os.path.join(d,'build','sites.json'),'w'))
 def run(*a): return subprocess.run([sys.executable,os.path.join(T,'stones.py')]+list(a),capture_output=True,text=True,cwd=d)
 r=run('set','a-church','ERECTED 1892',HOW); fs=[f for f in os.listdir(T) if re.fullmatch(r'stones_[a-z]{4}\.py',f)]

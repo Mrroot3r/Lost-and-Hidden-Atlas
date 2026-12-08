@@ -22,8 +22,8 @@ def allrows():
     return d
 def myfile():
     kf='tools/.legos_key'
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return 'tools/legos_%s.py'%open(kf).read().strip()
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return 'tools/legos_%s.py'%steady.key(kf)
 def write(f,d):
     open(f,'w',encoding='utf-8').write(HEAD+'LEGO={\n'+''.join(' %r:%r,\n'%(k,tuple(d[k])) for k in sorted(d))+'}\n')
 def sites(): return json.load(open('build/sites.json',encoding='utf-8'))

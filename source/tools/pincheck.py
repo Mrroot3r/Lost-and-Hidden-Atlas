@@ -9,6 +9,8 @@ Each tile is a 300 m square centred on the pin, with a 30 m ring. A place with a
 tile for that point, titled TRAILHEAD in blue: check it is a lot or a road shoulder and not somebody's house or yard. Sheets go to research/pincheck_*.jpg.
 LOOK at every tile: is the ring on the structure, the ruin or the documented footprint? If not, move the pin
 only when you can see the right spot; otherwise keep it, set prec='area', and say what you saw in the pin note."""
+import sys
+if any(x in('-h','--help') for x in sys.argv[1:]): print(__doc__); sys.exit(0)      # before anything is read or fetched; -h used to be taken for a place id
 import sys,json,io,math,os,requests
 from PIL import Image,ImageDraw
 S={s['id']:s for s in json.load(open('build/sites.json'))}

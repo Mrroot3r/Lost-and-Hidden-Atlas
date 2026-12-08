@@ -31,8 +31,8 @@ from states import STATES
 REGST={c:st['k'] for st in STATES for c,l in st['regions']}; STNAME={st['k']:st['name'] for st in STATES}
 def myfile():
     kf=os.path.join(W,'.hourskey')
-    if not os.path.exists(kf): open(kf,'w').write(''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)))
-    return 'tools/hours_%s.py'%open(kf).read().strip()
+    import steady      # a helper named in ATLAS_HELPER keeps key files of its own (tools/steady.py)
+    return 'tools/hours_%s.py'%steady.key(kf)
 def tried():
     import glob; t=set()
     for f in glob.glob('tools/hours_*.py'): t|=set(importlib.import_module(os.path.basename(f)[:-3]).HOURS)

@@ -104,7 +104,7 @@ open(os.path.join(repo, 'source', 'videos', 'README.md'), 'w').write('# Records\
 json.dump([dict(id='smithville-stone-arch-bridge', name='Smithville Stone Arch Bridge', town='Smithville', st='standing', cat='landmark', lat=42.5001, lon=-73.5001),
            dict(id='a-new-mill', name='Sheridan Flouring Mills', town='Sheridan', st='standing', cat='industry', lat=44.7742, lon=-106.9417)], open(os.path.join(ws, 'build', 'sites.json'), 'w'))
 open(os.path.join(ws, '.repo'), 'w').write(repo)
-for f in ('leadq.py', 'leadrule.py', 'lookrule.py', 'factrule.py'): shutil.copy(os.path.join(HERE, f), os.path.join(ws, 'tools'))
+for f in ('steady.py', 'leadq.py', 'leadrule.py', 'lookrule.py', 'factrule.py'): shutil.copy(os.path.join(HERE, f), os.path.join(ws, 'tools'))
 
 
 def run(*a):

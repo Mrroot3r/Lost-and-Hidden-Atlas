@@ -103,7 +103,7 @@ ok('handed out: a place nobody looked at, and one whose page failed once; not on
 # ---- the tool's two commands for the hourly job, in a scratch copy
 import tempfile,shutil,subprocess,json,re as _re
 _d=tempfile.mkdtemp(); _T=os.path.join(_d,'tools'); os.makedirs(_T); os.makedirs(os.path.join(_d,'build')); os.makedirs(os.path.join(_d,'src'))
-for _f in('built.py','builtrule.py','normals.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
+for _f in('steady.py','built.py','builtrule.py','normals.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
 json.dump([],open(os.path.join(_d,'src','normals.json'),'w'))
 json.dump([dict(id='a-library',name='A Library',town='X',st='standing',cat='civic',years='1903–1904',lat=42,lon=-73,links=[['Wikipedia: A Library','https://example.org/a']],story='The cornerstone was laid in 1903.'),
            dict(id='b-mill',name='B Mill',town='X',st='ruins',cat='industry',years='1850–1890',lat=42,lon=-73,links=[['A page','https://example.org/b']]),
@@ -150,7 +150,7 @@ shutil.rmtree(_d)
 # ---- how many `next` hands out: 25 when a run asks for 25, and never more. It was cut to 12 for a day on a stale note; the runs' own records
 #      showed they finished 25, and at 12 they asked twice (December 7, 2026)
 _d=tempfile.mkdtemp(); _T=os.path.join(_d,'tools'); os.makedirs(_T); os.makedirs(os.path.join(_d,'build')); os.makedirs(os.path.join(_d,'src'))
-for _f in('built.py','builtrule.py','normals.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
+for _f in('steady.py','built.py','builtrule.py','normals.py','lookrule.py','facts.py','factrule.py'): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),_f),_T)
 json.dump([],open(os.path.join(_d,'src','normals.json'),'w'))
 json.dump([dict(id='w-%02d'%i,name='W %d'%i,town='X',st='standing',cat='civic',years='1903–1904',lat=42,lon=-73,links=[['p','https://example.org/w%d'%i]]) for i in range(40)],open(os.path.join(_d,'build','sites.json'),'w'))
 _n=lambda o:len(_re.findall(r'^w-\d\d$',o,_re.M))

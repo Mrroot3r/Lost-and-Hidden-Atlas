@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Checks for tools/steady.py: the small things that keep sessions and helpers working side by side in one workspace from
+tripping over each other (the sanatorium pass, December 8, 2026: three research helpers in one workspace all wrote one
+built_ file and one facts_ file; a tool reading build/sites.json while another build was writing it died on half a file;
+a build died when a place list was moved while it read the folder; pincheck.py -h was read as a place id).
+   python3 tools/steady_test.py        (from the workspace; it writes only in a temporary folder)"""
+import sys,os,json,tempfile,subprocess,threading
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.dont_write_bytecode=True
+fails=[]
+def ok(name,cond,detail=''):
+    print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(detail)+']') if detail!='' else ''))
+    if not cond: fails.append(name)
+import steady
+T=tempfile.mkdtemp(); kf=os.path.join(T,'.built_key')
+def key(helper=None):
+    if helper is None: os.environ.pop('ATLAS_HELPER',None)
+    else: os.environ['ATLAS_HELPER']=helper
+    try: return steady.key(kf)
+    finally: os.environ.pop('ATLAS_HELPER',None)
+
+# 1. a workspace's own four letters, as before
+k=key()
+ok('a workspace gets four letters of its own, kept in the key file',len(k)==4 and k.isalpha() and k.islower() and open(kf).read().strip()==k,k)
+ok('asked again, the same letters',key()==k)
+# 2. a helper named in ATLAS_HELPER has letters of its own, and they stay its own
+a=key('h1'); b=key('h2')
+ok('two helpers in one workspace get different letters, and neither gets the workspace\'s',len({k,a,b})==3,[k,a,b])
+ok('a helper asked again gets its own letters again',key('h1')==a and key('h2')==b)
+ok('the workspace\'s own letters are untouched by the helpers',key()==k and open(kf).read().strip()==k)
+ok('a helper\'s key file sits beside the workspace\'s and begins with a dot, so a resync keeps it',os.path.exists(kf+'.h1') and os.path.basename(kf+'.h1').startswith('.'))
+for bad in ('Has Space','../x','UPPER','a'*13,'h_1'):
+    try: key(bad); ok('a helper name like %r is refused'%bad,False)
+    except SystemExit as e: ok('a helper name like %r is refused, with words'%bad,'ATLAS_HELPER' in str(e))
+# 3. many at once asking for a key that does not exist yet all get the same one
+kf2=os.path.join(T,'.facts_key'); got=[]
+ts=[threading.Thread(target=lambda: got.append(steady.key(kf2))) for _ in range(24)]
+[t.start() for t in ts]; [t.join() for t in ts]
+ok('two dozen asking at once for a new key all get the same letters',len(set(got))==1 and len(got)==24,set(got))
+
+# 4. a file written whole or not at all: a reader never sees half of it
+p=os.path.join(T,'sites.json'); steady.dump([{'id':'first'}],p,indent=1)
+big=[{'id':'place-%d'%i,'story':'x'*400} for i in range(20000)]; seen=[]; stop=[]
+def reader():
+    while not stop:
+        try: seen.append(len(json.load(open(p,encoding='utf-8'))))
+        except Exception as e: seen.append(repr(e)[:60])
+r=threading.Thread(target=reader); r.start()
+for i in range(6): steady.dump(big if i%2==0 else [{'id':'first'}],p,indent=1,ensure_ascii=False)
+stop.append(1); r.join()
+ok('a reader during six rewrites of a large file only ever reads a whole file',len(seen)>0 and all(x in (1,20000) for x in seen),sorted(set(map(str,seen)))[:4])
+ok('nothing is left behind beside the file',sorted(os.listdir(T))==sorted(set(os.listdir(T))) and not [f for f in os.listdir(T) if 'sites.json' in f and f!='sites.json'],os.listdir(T))
+ok('what is written is what json.dump would write',open(p,encoding='utf-8').read()==json.dumps([{'id':'first'}],indent=1,ensure_ascii=False))
+
+# 5. a list that went missing while the build read the folder is told apart from a real fault
+try: open(os.path.join(T,'tools','data_gone_abcd.py'))
+except FileNotFoundError as e: ok('a place list that is no longer there counts as moved away',steady.vanished(e))
+try: __import__('facts_gone_wxyz')
+except ModuleNotFoundError as e: ok('a facts list that cannot be imported any more counts as moved away',steady.vanished(e))
+try: __import__('requestz_not_a_list')
+except ModuleNotFoundError as e: ok('a missing library does not',not steady.vanished(e))
+try: open(os.path.join(T,'src','normals.json'))
+except FileNotFoundError as e: ok('a missing file that is not a list does not',not steady.vanished(e))
+ok('nor does any other fault',not steady.vanished(ValueError('data_x.py is wrong')))
+
+# 6. the tools that keep a key file ask steady.py for it, so a helper's name works in every one of them
+for f in ('built','facts','archs','stones','legos','leadq','brick','hours','photo_find'):
+    s=open(os.path.join(HERE,f+'.py'),encoding='utf-8').read()
+    ok(f+'.py takes its letters from steady.key()','steady.key(' in s and "SystemRandom().choice('abcdefghjkmnpqrstvwxyz')" not in s)
+s=open(os.path.join(HERE,'build_sites.py'),encoding='utf-8').read()
+ok('build_sites.py writes sites.json and alias.json whole',"open('build/sites.json','w')" not in s and "open('build/alias.json','w')" not in s and s.count('steady.dump(')>=2)
+
+# 7. pincheck.py -h prints how to use it and looks nothing up
+W=os.path.dirname(HERE)
+for flag in ('-h','--help'):
+    r=subprocess.run([sys.executable,os.path.join(HERE,'pincheck.py'),flag],cwd=W,capture_output=True,text=True,timeout=60)
+    ok('pincheck.py %s prints its help and stops'%flag,r.returncode==0 and 'Contact sheets' in r.stdout and '--lidar' in r.stdout and 'unknown id' not in (r.stdout+r.stderr),(r.stdout+r.stderr)[:80])
+print('%d FAILED'%len(fails) if fails else 'steady test passed'); sys.exit(1 if fails else 0)

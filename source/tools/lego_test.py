@@ -39,7 +39,7 @@ r=subprocess.run([sys.executable,os.path.join(W,'tools','visits.py'),'/dev/stdin
 ok('tools/visits.py prints the owner\'s Legos marks as commands',"legos.py set a-church pegs" in r.stdout and 'six by three' in r.stdout,(r.stdout+r.stderr)[-300:])
 # ---- the tool and the build, in a scratch copy of the workspace's tools
 d=tempfile.mkdtemp(); T=os.path.join(d,'tools'); os.makedirs(T); os.makedirs(os.path.join(d,'build'))
-for f in('legos.py','legorule.py'): shutil.copy(os.path.join(W,'tools',f),T)
+for f in('steady.py','legos.py','legorule.py'): shutil.copy(os.path.join(W,'tools',f),T)
 json.dump([dict(id='a-church',name='A Church',town='X',st='standing',story='Doric portico with triglyphs and mutules.',look=''),dict(id='b-house',name='B House',town='X',st='standing',story='A plain house.',look=''),
            dict(id='c-bank',name='C Bank',town='X',st='standing',story='x',look='',lg='p')],open(os.path.join(d,'build','sites.json'),'w'))
 def run(*a): return subprocess.run([sys.executable,os.path.join(T,'legos.py')]+list(a),capture_output=True,text=True,cwd=d)
