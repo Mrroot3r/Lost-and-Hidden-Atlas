@@ -1,0 +1,58 @@
+# December 8, 2026: leads from the queue (tools/leadq.py), settled by a scheduled leads session.
+# Sources were read in the session; nothing was checked on the ground.
+from data_b import N
+from data_ma import W
+def NR(n,label='National Register record'): return [label,'https://npgallery.nps.gov/AssetDetail/NRIS/%s' % n]
+BATCH={'key':'leads_fwma','label':'Leads settled: Bicknell, Cap-Saint-Ignace, Superior, Brooklyn and others','added':'2026-12-08 01:52'}
+PLACES=[
+N('nielson-gristmill-bicknell','Hans Peter Nielson Gristmill (Bicknell Gristmill)','Bicknell','ut','industry','standing',38.30806,-111.51056,'site','view','drive','','1890–1935',
+  'A wooden grist mill near the Fremont River about three miles southeast of Bicknell, built around 1890 for Hans Peter Nielson, a Danish-born miller, by the Danish-born carpenter Niels Hansen. It took the place of an 1883 log mill nearby that burned. Water drove it through a turbine. Nielson ran it until his death in 1909, the Syrett brothers until 1921, and others until 1935; better roads in the 1930s ended its trade. It was listed on the National Register in 1975.',
+  'The timber mill building. The Daughters of Utah Pioneers marker on the north side of Utah Highway 24, about halfway between Bicknell and Torrey, stands on a dressed-stone monument topped by a model of the mill; its text says the dust collector and turbine, with belting and wooden pulleys, were still inside. In 1998 the Deseret News called the mill deteriorating. Interior not checked.',
+  'A Danish miller\'s wooden mill still standing by the Fremont River.',
+  'Who owns the mill was not checked: treat it as private and look from the highway. Park at the marker pull-off on Utah 24.',
+  [W('Hans Peter Nielson Gristmill'),NR('75001835'),
+   ['Deseret News (1998): Grist mill symbolized pioneer survival','https://www.deseret.com/1998/7/25/19392981/grist-mill-symbolized-pioneer-survival/'],
+   ['Waymarking: Nielsen Grist Mill marker','https://www.waymarking.com/waymarks/WMFPZB_Nielsen_Grist_Mill']],
+  brick='no',bcol='none',builder='Niels Hansen',archw='Wikipedia and the National Register record: constructed by the Danish-born carpenter Niels Hansen'),
+N('moulin-vincelotte-cap-saint-ignace','Moulin à vent de Vincelotte','Cap-Saint-Ignace','qc','industry','standing',47.06306,-70.45295,'site','view','drive','','1690–1691',
+  'A stone windmill built in 1690 and 1691 as the seigneurial grist mill of Charles-Joseph Amyot de Vincelotte, seigneur of Cap-Saint-Ignace, who was bound to give his tenants a mill and took a share of their grain for grinding it. It stands by the St. Lawrence at the east end of the Anse-à-Gilles. The Quebec register says it is the only windmill still standing on the south shore of the river between Bécancour and Gaspé. It was classed as a heritage building in 1957.',
+  'A round tower of stone masonry under an eight-sided roof. Its turning cap, its original roof and its machinery are gone. Interior not checked.',
+  'A windmill of 1690, the last one standing on the south shore below Bécancour.',
+  'At 641 chemin des Pionniers Est. Who owns it and whether it opens to visitors was not checked: look from the road, the public way on its south side.',
+  [['Canadian Register of Historic Places: Moulin à vent de Vincelotte','https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=4457']],
+  brick='no',bcol='none'),
+N('nelson-dewey-school-superior','Nelson Dewey School (1934)','Superior','wi','civic','standing',46.70206,-92.04960,'site','view','drive','','1934–',
+  'The second Nelson Dewey School in East Superior, built in 1934 to replace the first school of that name, which dated from 1888. The Wisconsin Historical Society\'s survey records it as a brick school in the Late Gothic Revival style by the architect Harold Hansen, and notes a miniature Tudor cottage playhouse built into one end of the gymnasium. The Douglas County Historical Society says it was used as an alternative school from 1995 to 2002. The survey, last updated in 2019, does not list it as demolished.',
+  'A square clock tower with a Tudor-arched entry, limestone sills, lintel courses and window and door surrounds on the brick walls, and a many-sided first-storey bay carrying a name stone. What the building is used for now was not checked. Interior not checked.',
+  '',
+  'At 611 East 24th Avenue, between East 6th and 7th streets. Owner and present use not checked: look from the street.',
+  [['Wisconsin Historical Society property record 17453','https://www.wisconsinhistory.org/Records/Property/HI17453'],
+   ['Douglas County Historical Society: Nelson Dewey','https://douglashistory.org/nelson-dewey/']],
+  brick='?',arch='Harold Hansen',archw='Wisconsin Historical Society property record 17453: "Architect: Harold Hansen (Dedication Program, Public Library)"'),
+N('clova-station','Clova railway station','Clova (La Tuque)','qc','rail','standing',48.10957,-75.35967,'exact','view','drive','','1915–1920',
+  'A one-and-a-half-storey wooden station built between 1915 and 1920 on the western trunk line of the National Transcontinental Railway across northern Quebec, now Canadian National. The hamlet of Clova grew round it: Canadian International Paper set up a logging station and company town here soon after, and a waiting room was added at the west end for loggers going to and from the camps. The paper company closed its works in 1965. The Canadian Register calls it a rare survivor of the Grand Trunk Railway\'s standard plan type F, little altered, and it was designated a heritage railway station in 1995.',
+  'A steep hipped roof with wide overhanging eaves that make a canopy all round, on long slender wooden brackets; hipped dormers; clapboard walls with shingled dormers; the operator\'s bay on the track side; the original wooden freight door with its transom. The later west waiting-room wing is plainer. Interior not checked.',
+  'A logging hamlet\'s 1915 station on the line through the northern bush.',
+  'VIA Rail\'s Montreal to Senneterre train stops at Clova on request, but VIA says there is no station or shelter for passengers there now, only a sign post, and no staff. Who owns the building was not checked: look from outside. The tracks are an active Canadian National line: keep off them. Road access to Clova not checked.',
+  [W('Clova, Quebec'),
+   ['Canadian Register of Historic Places: Canadian National Railways/VIA Rail Station, Clova','https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=4580'],
+   ['VIA Rail: Clova','https://viarail.ca/en/explore-our-destinations/stations/quebec/clova']],
+  brick='no',bcol='none'),
+N('brooklyn-municipal-building','Brooklyn Municipal Building (Ruth Bader Ginsburg Municipal Building)','Brooklyn (Downtown)','nyc','civic','standing',40.6921,-73.9905,'exact','public','walk','','1923–1926',
+  'The city\'s office building for Brooklyn, at Joralemon and Court streets, designed by McKenzie, Voorhees & Gmelin, whose plan was chosen over ones by McKim, Mead & White and Lord & Hewlett. It cost $5,800,000. Wikipedia and the city give 1924 as the year it was built or finished; Brownstoner gives 1923 to 1926. It took the place of an earlier municipal building of 1876 to 1878 on the same spot, a four-storey marble building in the Second Empire style. It was drawn to answer Borough Hall across the street, with a high middle section, end pavilions, a cupola and a big colonnade on Joralemon Street. In 2021 it was renamed for Justice Ruth Bader Ginsburg, who grew up in Brooklyn.',
+  'The classical colonnade along Joralemon Street, with the subway entrance under it, and the cupola on top. Shops took over part of the ground floor at the Court Street corner. The city clerk\'s office (with a marriage bureau) and other city offices are inside. Interior not checked.',
+  '',
+  'Owned by the City of New York and run by its Department of Citywide Administrative Services. Seen from the street and Columbus Park any time; the offices inside keep their own hours, not checked. Borough Hall subway station is beneath it.',
+  [W('Brooklyn Municipal Building'),
+   ['Brownstoner: Building of the Day, 210 Joralemon Street','https://www.brownstoner.com/architecture/building-of-the-day-210-joralemon-street'],
+   ['NYC DCAS: Brooklyn Municipal Building','https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/brooklyn-municipal-building.page']],
+  conf='mixed',brick='?',arch='McKenzie, Voorhees & Gmelin',archw='Wikipedia, Brownstoner and the city\'s DCAS page: designed by McKenzie, Voorhees & Gmelin',
+  apart='brooklyn-borough-hall: Borough Hall is the older city hall across Court Street'),
+]
+PIN_NOTES={
+ 'nielson-gristmill-bicknell':'The National Register list coordinate, on a small farmstead by the Fremont River about 200 m north of Utah 24; the mill itself could not be told apart on the aerial. The marker given by Waymarking is at 38.30698, -111.50808 on the highway.',
+ 'moulin-vincelotte-cap-saint-ignace':'Address lookup for 641 chemin des Pionniers Est, between the road and the shore. The tower could not be picked out with certainty on the aerial, so the pin marks the lot.',
+ 'nelson-dewey-school-superior':'Address lookup for 611 East 24th Avenue.',
+ 'clova-station':'OpenStreetMap\'s station building at 5 rue Latagne; the aerial shows a hip-roofed building with dormers beside the tracks there.',
+ 'brooklyn-municipal-building':'Wikipedia\'s coordinate.',
+}
