@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bowen-branch-detroit-carnegie':('', '', '', '', "Looked: Detroit Public Library 1914 report: Bowen Branch 'Erected 1911-12'; years only, no start or finish date.", ''),
+ 'buffalo-savings-bank-dome':('', '', '1901-05', 'opened', "Wikipedia 'Buffalo Savings Bank': the building opened in May 1901. No start date given.", ''),
+ 'colton-carnegie-library-ca':('', '', '', '', "Later: coltonareamuseum.com reset the connection; Wikipedia gives only 'built in 1908'.", ''),
+ 'eldon-house-london':('', '', '', '', "Looked: Wikipedia 'Eldon House': built in 1834; no start or finish date.", ''),
+ 'electric-park-pavilion-blackwell':('', '', '1913-03-23', 'dedicated', "Wikipedia 'Electric Park Pavilion': designed in 1912; dedicated March 23, 1913. No start date given.", ''),
+ 'hale-halawai-holualoa':('', '', '1855', 'completed', "Wikipedia 'Hale Halawai O Holualoa': coral lime and stone building about 30 by 60 feet, finished by 1855 under Rev. John D. Paris.", "Wikipedia's category says 'Churches completed in 1852'."),
+ 'jethro-wood-house-poplar-ridge':('', '', '', '', 'Looked: Wikipedia says only that it was built by 1800 and bought by Wood about 1800; HMdb page not read for a date. No start or finish date.', ''),
+ 'lafayette-street-bridge-tampa':('', '', '', '', "Looked: Register nomination form: 'originally constructed in 1913'; no start or finish date for this bridge (the 1889 finish in it belongs to an earlier bridge on the site).", ''),
+ 'log-hotel-blue-mountain-lake':('', '', '', '', "Looked: Wikipedia 'Blue Mountain House Annex' says only that it was built in 1876; no start or finish date.", ''),
+ 'magnolia-grove-greensboro':('', '', '', '', 'Looked: Wikipedia: built in 1840 for Isaac Croom; no start or finish date.', ''),
+ 'mckennon-house-clarksville':('', '', '', '', 'Looked: Register nomination: built in 1868; no start or finish date.', ''),
+ 'myers-newhoff-house-janesville':('', '', '', '', 'Looked: Wisconsin Historical Society record: built in about 1848; no start or finish date.', ''),
+ 'navy-ymca-sands-street-brooklyn':('', '', '', '', "Looked: Forgotten New York Sands Street page gives no start or finish date for this building; the Brownstoner passage about 'begun 1901, finished 1905' is for the Bedford Avenue Y, not this one.", ''),
+ 'odd-fellows-block-sioux-falls':('', '', '', '', 'Looked: Register nomination: only that it was perhaps not yet completed by December 1888; no start or finish date.', ''),
+ 'old-kamloops-courthouse':('', '', '1909', 'completed', 'Canadian Register of Historic Places: the Courthouse and its perimeter wall were completed in 1909; the Land Registry was added at the rear in 1911.', ''),
+ 'old-tampa-childrens-home':('', '', '1923-01', 'completed', 'National Register nomination form: construction on the existing building began in 1922 and the work was completed in January 1923.', 'Same form: builder George A. Miller was given the contract on January 10, 1922 (not a start of work).', '1922'),
+ 'pittsfield-public-library-me-carnegie':('', '', '1904-06', 'opened', "Wikipedia 'Pittsfield Public Library': erected in 1903 by contractor M. C. Foster & Son and opened to the public in June 1904. No start date given.", ''),
+ 'quincy-market-boston':('', '1825-04-27', '1826-08-26', 'opened', "Wikipedia 'Quincy Market': a formal cornerstone-laying ceremony for the central building took place April 27, 1825; the complex formally opened August 26, 1826.", 'Same page: the central building and streets were substantially completed by mid-1826; the opening was delayed by repairs to Long Wharf.'),
+ 'reinbeck-carnegie-library-ia':('', '', '1917-11-07', 'opened', 'Carnegie Libraries in Iowa Project page for Reinbeck: opening date Wednesday, November 7, 1917; cornerstone date field is blank.', ''),
+ 'second-national-bank-new-haven':('', '', '', '', 'Looked: I Love New Haven: built in 1912; Historic Buildings of Connecticut page gave no date sentence. No start or finish date.', ''),
+ 'st-francis-de-sales-paducah':('', '', '', '', "Later: Wikipedia page answered HTTP 429; Register nomination says only 'erected during 1899-1900'.", ''),
+ 'st-peters-catholic-church-jefferson':('', '', '', '', "Looked: Wikipedia and the Register nomination give only 'built in 1891' (erected 1891); no start or finish date.", ''),
+ 'west-side-market-cleveland':('', '', '1912', 'completed', "Wikipedia 'West Side Market': after nearly a decade of planning and construction the building was completed in 1912 at nearly $680,000. No month or start date.", ''),
+ 'williston-memorial-library-carnegie':('', '', '', '', 'Looked: necarnegies.com page and Waymarking page gave no start or finish date; Mount Holyoke architects page does not date it.', ''),
+}
