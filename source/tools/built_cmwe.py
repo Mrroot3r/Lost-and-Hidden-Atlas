@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'andrew-drumm-institute-independence-mo':('', '', '', '', 'Looked: Read Wikipedia; no construction dates found.', ''),
+ 'ballinger-carnegie-library-tx':('', '', '1911', 'completed', "City of Ballinger page: 'Completed in 1911, Ballinger's Carnegie Library was one of 32 library buildings in Texas funded by the Carnegie Foundation'.", "Wikipedia's category says completed in 1909; the write-up gives 1909-1911."),
+ 'christ-church-kildare-capes':('', '', '', '', 'Looked: Read Canadian Register page; no construction dates found.', ''),
+ 'discovery-saloon-nome':('', '', '', '', 'Looked: Read Wikipedia and NPS record page; only the year 1901.', ''),
+ 'doukhobor-prayer-home-blaine-lake':('', '', '', '', 'Looked: Read Canadian Register page; no start or finish date.', ''),
+ 'fourth-ward-school-seneca-falls':('', '', '', '', 'Looked: Read Wikipedia and HMdb; no construction dates found.', ''),
+ 'gila-valley-bank-globe':('', '', '', '', 'Looked: Read NPS record page; no start or finish date.', ''),
+ 'lyon-mountain-station':('', '', '', '', 'Looked: Read Wikipedia and the museum blog; no dates beyond opening in 1903.', ''),
+ 'macphail-homestead':('', '', '', '', 'Looked: Read Canadian Register: 1856 house; no start or finish date.', ''),
+ 'oakland-melrose-carnegie-library-ca':('', '', '', '', 'Looked: Read Oakland Public Library page; no construction dates.', ''),
+ 'orleans-county-grammar-school':('', '', '', '', 'Looked: Read HMdb: built in 1823; no start or finish date.', ''),
+ 'orpheum-theatre-vancouver':('', '', '1927-11-08', 'opened', "Wikipedia, Orpheum (Vancouver): first shows November 7, 1927 and 'officially opened as a vaudeville house the next day'.", 'Wikipedia: first shows on November 7, 1927.'),
+ 'peleg-brown-ranch-reno-nv':('', '', '', '', 'Looked: Read Wikipedia and NPS record page; only the year 1864.', ''),
+ 'platte-county-courthouse-mo':('', '', '1867', 'completed', "Platte County Landmark (2025): 'By May, 1867, contractor J.A. McGonigle finished building' the courthouse that replaced the one burned in 1861.", ''),
+ 'powers-building-rochester':('', '', '1871-01-18', 'dedicated', "Wikipedia, Powers Building: 'Construction began in 1865, and the original building was completed and dedicated on January 18, 1871'; designed by A. J. Warner.", '', '1865'),
+ 'prairie-homestead-sod-house':('', '', '', '', 'Looked: Read Wikipedia; only the year 1909.', ''),
+ 'rattling-bridge-weybridge':('', '', '', '', 'Looked: Read Wikipedia: built in 1908 by the American Bridge Company; no start or finish date.', ''),
+ 'raymond-buddhist-church':('', '', '1903', 'completed', "Wikipedia, Raymond Buddhist Church: 'begun in 1902 and ... completed in 1903'; Canadian Register of Historic Places says construction of the schoolhouse began in 1902 and was completed in 1903.", '', '1902'),
+ 'troy-armory-fifteenth-street':('', '', '', '', 'Looked: Read Wikipedia, RPI archives and NY Military Museum pages; no start or finish date found.', ''),
+ 'valley-queen-mill-west-warwick':('', '', '', '', 'Looked: Read Wikipedia and NPS record page; only the year 1834.', ''),
+ 'washburn-carnegie-library-topeka-ks':('', '', '', '', 'Looked: Read Wikipedia and the Register nomination text; no dated start or finish found.', ''),
+ 'wrights-back-range-light-victoria':('', '', '', '', 'Looked: Read Canadian Register: tower built in 1894; no start or finish date.', ''),
+}
