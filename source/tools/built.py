@@ -40,9 +40,16 @@ def put(pid,row):
     f=next((g for g in files() if pid in read(g) and R.cls(read(g)[pid])==2),None) or myfile()
     d=read(f) if os.path.exists(f) else {}; d[pid]=row; write(f,d); return f
 def sites(): return json.load(open('build/sites.json',encoding='utf-8'))
+_MAT=None
+def material(pid):
+    """the place's wall-material fact, if it has one: walls on record as wood, log or canvas carry no "Seems impossible" (builtrule.light)"""
+    global _MAT
+    if _MAT is None:
+        import factrule; _MAT=factrule.merge(L.read('tools/facts_*.py','FACTS'))
+    return (_MAT.get(pid,{}).get('material') or ('',))[0]
 def mark(row,s,N):
     st=NM.nearest(N,s['lat'],s['lon']) if s else None
-    return R.site(row,st[3] if st else None,st[0] if st else '')
+    return R.site(row,st[3] if st else None,st[0] if st else '',material(s['id']) if s else '')
 if __name__=='__main__':
     a=sys.argv[1:]
     import facts as _F

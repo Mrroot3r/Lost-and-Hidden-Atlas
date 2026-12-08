@@ -35,7 +35,7 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
 
 The numbers are kept raw. No arithmetic is done on them here, and nothing on the map explains a build time with them."""
 import re
-MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slate','fieldstone','cobblestone','stone','wood','log',
+MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slate','fieldstone','cobblestone','stone','wood','log','canvas',
            'adobe','tabby','earth','concrete','concrete block','cast iron','steel','terracotta','stucco','tile','glass')
 FIRE=('rebuilt','damaged','replaced','ruin')
 LOST=('demolished','fire','flood','storm','collapse','moved','other')

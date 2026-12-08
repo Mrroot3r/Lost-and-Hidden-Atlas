@@ -56,6 +56,20 @@ ok('not for one cold month at the edge',not R.seems(row(c='1892-03',f='1892-10')
 ok('not for a slow build, however cold',not R.seems(row(c='1892-06',f='1894-02'),ALB))
 ok('not where it is warm',not R.seems(row(c='1892-06',f='1893-02'),[60]*12))
 ok('and not with no station to go by',not R.seems(row(c='1892-06',f='1893-02'),None))
+# The mark is about mortar in the cold, so it is not for a building a source says is wood, log or canvas (the owner, December 8,
+# 2026, of the Modern Woodmen Sanatorium's tent cottages: "that was only applying for stone and masonry constructions, not wood
+# cabins and cottages"). A wall with any masonry in it, or no material on record, is judged as before.
+_W=row(c='1892-06',f='1893-02')
+ok('walls on record as wood, log or canvas and nothing else are light',all(R.light(m) for m in ('wood','log','log; wood','wood; canvas','canvas')))
+ok('any masonry among them, or nothing on record, is not',not any(R.light(m) for m in ('stone; wood','brick','wood; brick','concrete block','',None)))
+ok('no mark for a fast winter build that is all wood',not R.seems(_W,ALB,'wood') and not R.seems(_W,ALB,'wood; canvas'))
+ok('the mark stays where the walls have stone or brick in them',R.seems(_W,ALB,'stone; wood') and R.seems(_W,ALB,'brick'))
+ok('and stays where no material is on record',R.seems(_W,ALB,'') and R.seems(_W,ALB))
+_bw=R.site(_W,ALB,'Albany Ap, NY','wood'); _bb=R.site(_W,ALB,'Albany Ap, NY','brick')
+ok('a wooden building still shows its build time, that it was fast, and the cold months; only the mark is left off',_bw.get('q')==1 and len(_bw.get('cm') or [])>=2 and _bw.get('i') is None and _bw['t']==_bb['t'],_bw)
+ok('the same dates on a brick building carry the mark',_bb.get('i')==1)
+import factrule as _FR
+ok('canvas can be recorded as a wall material, and tent is not a word for it',_FR.clean('material','wood; canvas')=='wood; canvas' and _FR.clean('material','tent') is None and R.light(_FR.clean('material','canvas; wood')))
 # ---- what the site carries
 b=R.site(row('1892-04','1892-06-14','1893-02',note='A marker gives 1894.'),ALB,'Albany Ap, NY')
 ok('the site record has the dates, the finish word, how it is known and the note',b['g']=='1892-04' and b['c']=='1892-06-14' and b['f']=='1893-02' and b['k']=='dedicated' and b['w']==HOW and b['n']=='A marker gives 1894.',b)

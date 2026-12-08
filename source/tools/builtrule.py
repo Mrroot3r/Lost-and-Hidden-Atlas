@@ -26,10 +26,16 @@ Worked out here, never typed:
   the cold months (cold): the months from start to finish whose normal temperature at the nearest weather station is
     under 40 F, the masonry trade's own line for cold-weather work (TMS 602). Known only with a month at both ends.
   "Seems impossible" (seems): fast, with two or more cold building months. It is a JUDGEMENT and always says "seems":
-    the temperatures are today's 30-year normals (tools/normals.py), not a record of that winter, and the mark says so."""
+    the temperatures are today's 30-year normals (tools/normals.py), not a record of that winter, and the mark says so.
+    The mark is about mortar in the cold, so it is NOT put on a building whose walls are on record (the fact 'material',
+    tools/facts_*.py) as wood, log or canvas and nothing else (light()): the owner, December 8, 2026, of a sanatorium of
+    tent cottages put up from July to December: "that was only applying for stone and masonry constructions, not wood
+    cabins and cottages". Any masonry among the materials, or no material on record, is judged as before. The build
+    time, "fast" and the cold months are worked out and shown either way; only the mark is left off."""
 import re,datetime
 DONE=('opened','dedicated','completed','occupied','consecrated')
 COLD_F=40.0; FAST_MONTHS=12; COLD_NEEDED=2
+LIGHT=('wood','log','canvas')      # walls with no mortar in them
 MON=('January','February','March','April','May','June','July','August','September','October','November','December')
 _D=re.compile(r'^(1[5-9]\d\d|20[0-2]\d)(?:-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?)?$')
 def parse(d):
@@ -130,8 +136,12 @@ def cold(row,normals):
         if normals[m-1]<COLD_F and m not in out: out.append(m)
         k+=1
     return out
-def seems(row,normals):
-    c=cold(row,normals); return fast(row) and c is not None and len(c)>=COLD_NEEDED
+def light(material):
+    """are the walls on record, and on record as nothing but wood, log or canvas? (material: the fact's value, several with '; ')"""
+    m=[x.strip() for x in str(material or '').split(';') if x.strip()]
+    return bool(m) and all(x in LIGHT for x in m)
+def seems(row,normals,material=None):
+    c=cold(row,normals); return fast(row) and c is not None and len(c)>=COLD_NEEDED and not light(material)
 def _date_words(d):
     y,m,da=parse(d); return ('%s %d, %d'%(MON[m-1],da,y)) if da else (('%s %d'%(MON[m-1],y)) if m else str(y))
 def _long(s):
@@ -150,8 +160,8 @@ def words(row):
     s=span(row)
     if s: return 'Built in '+_long(s)+': '+', '.join(bits)
     t=', '.join(bits); return t[:1].upper()+t[1:]
-def site(row,normals,station):
-    """what build_sites.py puts on a place as 'bd' (the app shows it and filters by it)"""
+def site(row,normals,station,material=None):
+    """what build_sites.py puts on a place as 'bd' (the app shows it and filters by it); material is the place's wall-material fact, if it has one"""
     g,c,f,k,how,note,bg=_parts(row)
     if not (g or c or f or bg): return None      # somebody looked and found no date: nothing goes on the place
     b={'t':words(row),'w':how}
@@ -165,5 +175,5 @@ def site(row,normals,station):
         cm=cold(row,normals)
         if cm is not None:
             b['cm']=cm; b['st']=station or ''
-            if seems(row,normals): b['i']=1
+            if seems(row,normals,material): b['i']=1
     return b
