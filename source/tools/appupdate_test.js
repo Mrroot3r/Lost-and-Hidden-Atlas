@@ -3,6 +3,11 @@
    asks GitHub for the newest release and compares its number with its own. A newer one puts a box at the top with both
    numbers, an Update link straight to the download, and Later. Nothing shows when the app is the newest, when it is a
    test build that is ahead, when GitHub does not answer, or on the website.
+   Test builds (the owner, December 8, 2026: "as long as it's clear I'm updating to a beta ... I updated again and that
+   didn't have the changes from the beta version. And then I mistested it"): a pull request's build calls itself
+   0.1.<number>-test<pull request>. With "Offer test builds too" on, a test build of a pull request labelled beta is
+   offered, in those words. An app that is a test build shows a TEST tag, is never offered a normal app that lacks the
+   test's changes while the test is open, and is told when the test has a newer build, was merged or was dropped.
      cd android-app && node scripts/make-www.js && python3 -m http.server -d www 8772 &
      node source/tools/appupdate_test.js http://localhost:8772/ [http://localhost:8766/index.html]
    GitHub is never asked for real: its address is answered here. Exits 1 on any failure. */
@@ -15,17 +20,32 @@ const release = n => ({ tag_name: 'app-' + n, name: 'Atlas app 0.1.' + n, prerel
   const browser = await chromium.launch(proxy); const errs = [], fails = [];
   const ok = (name, cond, detail) => { console.log((cond ? 'ok   ' : 'FAIL ') + name + (detail !== undefined ? '  [' + detail + ']' : '')); if (!cond) fails.push(name); };
   /* a phone that says which app it is; gh.answer is what GitHub says next (a function of the route), gh.hits how often it was asked */
-  const phone = async (version, answer) => {
-    const ctx = await browser.newContext({ ...devices['Pixel 7'] }), gh = { hits: 0, answer };
-    await ctx.addInitScript(([base, v]) => {
-      try { localStorage.setItem('atlas-base', base); } catch (e) {}
+  const json = (r, o, status) => r.fulfill({ status: status || 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(o) });
+  /* GitHub as a small world: w.rel = release numbers, w.test = [[number, pull request]], w.marked = {pull request: title} (open and labelled beta),
+     w.pulls = {number: {state, merged, merged_at, merge_commit_sha, title}}, w.has = {release number: true} (that release holds the merged test) */
+  const TAPK = n => 'https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/download/app-test-' + n + '/lost-hidden-atlas.apk';
+  const world = (w, r, u, k) => {
+    const rels = (w.rel || []).map(n => Object.assign(release(n), { target_commitish: 'sha' + n, published_at: '2026-12-08T0' + (n % 10) + ':00:00Z' }))
+      .concat((w.test || []).map(([n, pr]) => ({ tag_name: 'app-test-' + n, name: 'TEST build 0.1.' + n + ' (pull request #' + pr + ', not merged)', prerelease: true, target_commitish: 'tsha' + n, published_at: '2026-12-08T00:00:00Z', assets: [{ name: 'lost-hidden-atlas.apk', browser_download_url: TAPK(n) }] })))
+      .sort((a, b) => +b.tag_name.replace(/\D/g, '') - +a.tag_name.replace(/\D/g, ''));
+    if (k === 'latest') { const top = rels.find(x => !x.prerelease); return top ? json(r, top) : json(r, { message: 'Not Found' }, 404); }
+    if (k === 'list') return json(r, rels);
+    if (k === 'marked') return json(r, Object.keys(w.marked || {}).map(n => ({ number: +n, title: w.marked[n], state: 'open', pull_request: {}, labels: [{ name: 'beta' }] })).concat([{ number: 9, title: 'An issue, not a pull request', state: 'open', labels: [{ name: 'beta' }] }]));
+    if (k === 'pull') { const n = /\/pulls\/(\d+)/.exec(u)[1], q = (w.pulls || {})[n]; return q ? json(r, Object.assign({ number: +n }, q)) : json(r, { message: 'Not Found' }, 404); }
+    if (k === 'compare') { const m = /\/compare\/([^.]+)\.\.\.sha(\d+)/.exec(u); return json(r, { status: m && (w.has || {})[m[2]] ? 'ahead' : 'diverged' }); }
+    return json(r, { message: 'Not Found' }, 404); };
+  const phone = async (version, answer, beta) => {
+    const ctx = await browser.newContext({ ...devices['Pixel 7'] }), gh = { hits: 0, answer, asked: {} };
+    await ctx.addInitScript(([base, v, beta]) => {
+      try { localStorage.setItem('atlas-base', base); if (beta && !localStorage.getItem('lost-hidden-atlas-v1')) localStorage.setItem('lost-hidden-atlas-v1', JSON.stringify({ set: { beta: true } })); } catch (e) {}
       window.Capacitor = { isNativePlatform: () => true, nativePromise: (plugin, m) => new Promise((res, rej) => {
         if (plugin !== 'FieldLog') { rej(new Error('no such plugin')); return; }
         if (m === 'status') res({ recording: false, running: false, logId: '', started: 0, count: 0, fine: true, background: false, gps: true, battery: false, version: v, android: 36, phone: 'Stand-in', fixes: 0, kept: 0, error: '' });
         else if (m === 'points') res({ points: [] }); else if (m === 'marks') res({ marks: [] }); else if (m === 'fixes') res({ text: '' });
         else if (m === 'media' || m === 'recent') res({ access: 'all', items: [] }); else res({}); }) };
-    }, [APP, version]);
-    await ctx.route(/api\.github\.com\//, r => { gh.hits++; return gh.answer(r); });
+    }, [APP, version, !!beta]);
+    await ctx.route(/api\.github\.com\//, r => { gh.hits++; const u = r.request().url(), k = /\/releases\/latest/.test(u) ? 'latest' : /\/releases\?/.test(u) ? 'list' : /\/issues\?/.test(u) ? 'marked' : /\/pulls\/\d+/.test(u) ? 'pull' : /\/compare\//.test(u) ? 'compare' : 'other'; gh.asked[k] = (gh.asked[k] || 0) + 1;
+      return typeof gh.answer === 'function' ? gh.answer(r) : world(gh.answer, r, u, k); });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(version + ': ' + e.message));
     await p.goto(APP); return { ctx, p, gh };
   };
@@ -92,6 +112,87 @@ const release = n => ({ tag_name: 'app-' + n, name: 'Atlas app 0.1.' + n, prerel
   { const ctx = await browser.newContext({ ...devices['Pixel 7'] }); let hits = 0; await ctx.route(/api\.github\.com\//, r => { hits++; return r.abort(); });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push('web: ' + e.message)); await p.goto(WEB); await p.waitForTimeout(7000);
     ok('the website asks GitHub nothing and has no box', hits === 0 && !(await shown(p)), hits);
+    await ctx.close(); }
+
+  /* ---- test builds ---- */
+  const box = p => p.evaluate(() => { const b = document.querySelector('#appnew'); if (!b || b.hidden) return null; const a = b.querySelector('#appnew-go'); return { text: b.querySelector('.appnew-t').textContent, href: a.href, go: a.textContent }; });
+  const tag = p => p.evaluate(() => { const t = document.querySelector('#apptest'); return t && !t.hidden && t.getBoundingClientRect().height > 0 ? t.textContent : ''; });
+  const setline = async p => { await p.click('#lb-opt'); await p.waitForTimeout(300); await p.click('#sheet-set'); await p.waitForTimeout(700);   // the line and the switch are in the folded section "Where the app gets its places"
+    return p.evaluate(() => { const n = document.querySelector('#appnew-set'), d = n && n.closest('details'); if (d) { d.open = true; n.scrollIntoView({ block: 'center' }); } return n ? n.textContent : ''; }); };
+  const settle = async (p, gh, n) => { await asked(p, gh, n || 1); await p.waitForTimeout(900); };
+
+  /* 6. the switch is off: a test build is never offered, and GitHub is asked one thing only */
+  { const { ctx, p, gh } = await phone('0.1.311', { rel: [311], test: [[312, 1820]], marked: { 1820: 'GPS: try the blended position' } });
+    await settle(p, gh);
+    ok('with the switch off a test build is not offered', !(await box(p)) && !(await tag(p)));
+    ok('with the switch off GitHub is asked for the latest release and nothing else', gh.asked.latest >= 1 && !gh.asked.list && !gh.asked.marked && !gh.asked.pull, JSON.stringify(gh.asked));
+    /* the switch is in Settings, off, and turning it on asks again and offers the test */
+    await setline(p);
+    const sw = await p.evaluate(() => { const i = document.querySelector('#set-beta'); return i ? { on: i.checked, words: i.closest('label').textContent } : null; });
+    ok('Settings has the switch "Offer test builds too", off to begin with', !!sw && sw.on === false && /test builds/i.test(sw.words), sw && sw.words);
+    await p.click('#set-beta'); await p.waitForTimeout(1500);
+    const b = await box(p);
+    ok('switching it on offers the marked test build at once', !!b && /TEST/.test(b.text), b && b.text);
+    await ctx.close(); }
+
+  /* 7. the switch is on: a marked test build is offered as a test, with what it tries */
+  { const { ctx, p, gh } = await phone('0.1.311', { rel: [311], test: [[312, 1820], [310, 1816]], marked: { 1820: 'GPS: try the blended position' } }, true);
+    await settle(p, gh, 2); const b = await box(p);
+    ok('a marked test build is offered, called a TEST build, with both numbers', !!b && /TEST build/.test(b.text) && /0\.1\.312-test1820/.test(b.text) && /0\.1\.311/.test(b.text), b && b.text);
+    ok('it says what the test tries', !!b && /GPS: try the blended position/.test(b.text), b && b.text);
+    ok('its button says it installs the test and goes to the test build\'s download', !!b && /test/i.test(b.go) && b.href === TAPK(312), b && [b.go, b.href].join(' '));
+    await p.screenshot({ path: '/tmp/appupdate_testbox.png' });
+    await ctx.close(); }
+  /* a test build nobody marked, and a release that overtook a marked test */
+  { const { ctx, p, gh } = await phone('0.1.311', { rel: [311], test: [[312, 1821]], marked: { 1820: 'GPS' } }, true);
+    await settle(p, gh, 2);
+    ok('a test build of a pull request not marked beta is not offered', !(await box(p)), JSON.stringify(gh.asked));
+    await ctx.close(); }
+  { const { ctx, p, gh } = await phone('0.1.311', { rel: [311, 313], test: [[312, 1820]], marked: { 1820: 'GPS' } }, true);
+    await settle(p, gh, 1); const b = await box(p);
+    ok('a normal release newer than the marked test is offered instead, as a normal update', !!b && /0\.1\.313\./.test(b.text) && !/TEST/.test(b.text) && b.href === APK(313), b && b.text);
+    await ctx.close(); }
+
+  /* 8. on a test build whose pull request is still open: the tag, and no offer of a normal app that lacks the test */
+  { const { ctx, p, gh } = await phone('0.1.312-test1820', { rel: [311, 313], test: [[312, 1820]], pulls: { 1820: { state: 'open', merged: false, title: 'GPS: try the blended position' } } });
+    await settle(p, gh, 2);
+    const t = await tag(p);
+    ok('a test build wears a TEST tag with its number', /TEST/.test(t) && /312/.test(t), t);
+    ok('on an open test, a newer normal app that lacks the test is NOT offered', !(await box(p)), JSON.stringify(gh.asked));
+    await p.screenshot({ path: '/tmp/appupdate_testtag.png' });
+    const line = await setline(p);
+    ok('Settings says this is a test build, of which pull request, and that the normal app lacks its changes', /TEST build/.test(line) && /1820/.test(line) && /GPS: try the blended position/.test(line) && /0\.1\.313/.test(line) && /does not have/.test(line), line);
+    await p.screenshot({ path: '/tmp/appupdate_testset.png' });
+    await ctx.close(); }
+  /* a newer build of the same test */
+  { const { ctx, p, gh } = await phone('0.1.312-test1820', { rel: [311, 313], test: [[312, 1820], [314, 1820], [315, 1830]], pulls: { 1820: { state: 'open', merged: false, title: 'GPS' } } });
+    await settle(p, gh, 2); const b = await box(p);
+    const over = await p.evaluate(() => { const t = document.querySelector('#apptest').getBoundingClientRect(), b = document.querySelector('#appnew').getBoundingClientRect(); return t.bottom > b.top && t.top < b.bottom && t.right > b.left && t.left < b.right; });
+    ok('the box does not cover the TEST tag', over === false);
+    await p.screenshot({ path: '/tmp/appupdate_testnewer.png' });
+    ok('a newer build of the same test is offered, said to be the same test', !!b && /newer build of the test you are on/i.test(b.text) && /0\.1\.314-test1820/.test(b.text) && b.href === TAPK(314), b && b.text);
+    await ctx.close(); }
+
+  /* 9. the test was merged: the normal app that holds it is offered, and only that one */
+  { const { ctx, p, gh } = await phone('0.1.312-test1820', { rel: [311, 313, 315], has: { 315: true }, test: [[312, 1820]], pulls: { 1820: { state: 'closed', merged: true, merged_at: '2026-12-08T04:30:00Z', merge_commit_sha: 'abc123', title: 'GPS' } } });
+    await settle(p, gh, 3); const b = await box(p);
+    ok('a merged test is told the normal app now has its changes, and is given the release that holds them', !!b && /now part of the normal app/i.test(b.text) && /0\.1\.315/.test(b.text) && b.href === APK(315), b && b.text);
+    await ctx.close(); }
+  { const { ctx, p, gh } = await phone('0.1.312-test1820', { rel: [311, 313], has: {}, test: [[312, 1820]], pulls: { 1820: { state: 'closed', merged: true, merged_at: '2026-12-08T04:30:00Z', merge_commit_sha: 'abc123', title: 'GPS' } } });
+    await settle(p, gh, 3);
+    ok('a merged test is offered nothing while no release holds its changes yet', !(await box(p)) && gh.asked.compare >= 1, JSON.stringify(gh.asked));
+    await ctx.close(); }
+
+  /* 10. the test was dropped: the normal app is offered, and it says the test was dropped */
+  { const { ctx, p, gh } = await phone('0.1.312-test1820', { rel: [311, 313], test: [[312, 1820]], pulls: { 1820: { state: 'closed', merged: false, title: 'GPS' } } });
+    await settle(p, gh, 2); const b = await box(p);
+    ok('a dropped test is told so and given the normal app', !!b && /dropped/i.test(b.text) && /0\.1\.313/.test(b.text) && b.href === APK(313), b && b.text);
+    await ctx.close(); }
+
+  /* 11. a test build with no connection still wears its tag and is offered nothing */
+  { const { ctx, p, gh } = await phone('0.1.312-test1820', r => r.abort());
+    await settle(p, gh, 1);
+    ok('offline, a test build still wears its tag and is offered nothing', /TEST/.test(await tag(p)) && !(await box(p)));
     await ctx.close(); }
 
   ok('no script errors', errs.length === 0, errs.join(' | ').slice(0, 300));

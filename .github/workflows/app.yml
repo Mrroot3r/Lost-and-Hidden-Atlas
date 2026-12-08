@@ -64,7 +64,12 @@ jobs:
           ATLAS_KEYSTORE_PASSWORD: ${{ secrets.ATLAS_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease -PatlasVersionCode=$((100 + GITHUB_RUN_NUMBER)) -PatlasVersionName=0.1.$GITHUB_RUN_NUMBER
+          # A pull request's build calls itself a test: 0.1.<number>-test<pull request>. The app reads that to wear its TEST
+          # tag and to keep from offering a normal release that lacks the test's changes (appVer() in source/src/app.js;
+          # source/tools/appupdate_test.js). A release is 0.1.<number>. Change the two together.
+          NAME="0.1.$GITHUB_RUN_NUMBER"
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then NAME="$NAME-test${{ github.event.pull_request.number }}"; fi
+          ./gradlew --no-daemon assembleRelease -PatlasVersionCode=$((100 + GITHUB_RUN_NUMBER)) -PatlasVersionName="$NAME"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/lost-hidden-atlas.apk"
       - uses: actions/upload-artifact@v4
         with:
