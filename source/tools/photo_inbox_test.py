@@ -135,6 +135,10 @@ M = pf.all_more(tools).get('old-kiln-example', []); L = json.load(open(os.path.j
 ok('taken with --more it joins the place\'s gallery, with its words, the odd-find mark and the position it was sent with', r.returncode == 0 and len(M) == 1 and M[0][3] == 'Example Walker' and M[0][8] == 'Iron door of the firebox' and M[0][9] == 1 and abs(M[0][10] - 42.00011) < 1e-9 and abs(M[0][11] + 73.80004) < 1e-9, r.all + str(M))
 ok('the record of what its sender agreed to is kept under the photograph\'s own name', L.get('old-kiln-example--' + ID['f-odd'], {}).get('by') == 'Example Walker' and L.get('old-kiln-example', {}).get('by') == 'Example Walker', sorted(L))
 ok('and the sender\'s phone will be told it is on the Atlas, at that place', PI.outcomes(repo).get(ID['f-odd']) == 'old-kiln-example', PI.outcomes(repo))
+# ---- a photo marked as a sign or plaque: for reading, not (necessarily) for showing
+PICS['f-sign'] = jpeg((90, 90, 30)); ROWS.append(row(10, '2026-06-30T10:00:00Z', 'old-kiln-example', 'Sign: The old kiln', 42.0, -73.8, 'Example Walker', 'f-sign')); ID['f-sign'] = sha(PICS['f-sign'])[:12]
+r = run('list')
+ok('a photo sent as a sign or plaque is listed as one, to be read for what it says', ID['f-sign'] in r.stdout and 'sign or plaque' in r.stdout.lower() and 'read' in r.stdout.lower(), r.stdout)
 # a row that names one picture while the folder holds another under its file: the hash in the row is of a picture nobody sent
 PICS['f-swap'] = jpeg((1, 2, 3)); ghost = sha(b'a picture that was never sent'); ROWS.append({'n': 8, 'v': ['2026-06-29T16:00:00Z', 'old-kiln-example', 'Old kiln', 42.0, -73.8, 'Swapper', 'p1', 'web 1', 5000, ghost, 'f-swap', '', '', '']})
 bad = ghost[:12]; run('list'); r = run('fetch', bad)

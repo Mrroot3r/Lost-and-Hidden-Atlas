@@ -2127,7 +2127,7 @@ function photoAdded(s,fl){ const l=logById(LOOSE); if(!l||l===fl) return null; c
    sending and the trying again are that box's own. What the phone hands over is a picture drawn afresh, with nothing of the file's. */
 function mvSend(m,to){ const b=el('button',{class:'btn sm',id:'mv-send',type:'button',title:'Send this photo to the public Atlas, for '+to.name},'Send to the Atlas');
   b.addEventListener('click',()=>{ if(b.disabled) return; b.disabled=true; b.textContent='Getting it ready\u2026';
-    AT.call('thumb',{id:m.id,kind:'image',size:PH.max}).then(r=>fetch(r.data)).then(r=>r.blob()).then(blob=>{ try{ blob.mid=m.id; }catch(e){}      /* so the card can say afterwards that this one was sent */
+    AT.call('thumb',{id:m.id,kind:'image',size:PH.max}).then(r=>fetch(r.data)).then(r=>r.blob()).then(blob=>{ try{ blob.mid=m.id; if(m.la!=null&&m.lo!=null){ blob.la=m.la; blob.lo=m.lo; } }catch(e){}      /* so the card can say afterwards that this one was sent */
       dlog('photo',m.n+': to be sent to the public Atlas from its card, for '+to.id); closeMedia(); select(to,null);
       let n=0; const go=()=>{ const h=$('#sendph-at'); if(h){ phBox(to,[blob]); try{ h.scrollIntoView({block:'center'}); }catch(e){} } else if(++n<40) setTimeout(go,50); }; setTimeout(go,30); })
     .catch(e=>{ b.disabled=false; b.textContent='Send to the Atlas'; dlog('photo',m.n+': the phone did not hand it over ('+((e&&e.message)||e)+')'); banner('The phone could not hand that photo over.',true,6000); }); });
@@ -2227,7 +2227,7 @@ function photoPinBox(s,l){ const ph=pinPhotos(l,s.id), box=el('div',{id:'phpin'}
     QWHAT.forEach(w=>q.append(el('button',{class:'btn sm',type:'button','data-st':w[0],onclick:()=>{ if(nm.value.trim()) s.name=nm.value.trim(); if(w[0]==='curio'){ s.cat='curio'; s.st='standing'; } else s.st=w[0]; s.auto=0; again(); banner('Saved: '+s.name+'.',false,3000); }},w[1])));
     box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:'What is it? A name and one tap are enough.'}),nm,q,
       el('div',{class:'row',style:'margin-top:6px'},el('button',{class:'btn sm',id:'ph-more',type:'button',onclick:()=>openForm(s)},'More details'))); }
-  const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); handLog('split',l,ph.slice(i),ph[0],m,s.id,o.id); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702')); strip.append(thumbBtn(l,m)); });
+  const strip=el('div',{class:'phs'}); ph.forEach((m,i)=>{ if(i) strip.append(el('button',{class:'phsplit',type:'button','data-i':String(i),title:'Split here: this picture and the ones after it get a pin of their own','aria-label':'Split here',onclick:()=>{ const o=photoPinNew(l,m); handLog('split',l,ph.slice(i),ph[0],m,s.id,o.id); ph.slice(i).forEach(x=>{ x.pp=o.id; }); again(); banner('Split: the later picture'+(ph.length-i>1?'s have':' has')+' a pin of '+(ph.length-i>1?'their':'its')+' own.',false,4000); }},'\u2702',el('span',{class:'phsplit-w',text:'Split'}))); strip.append(thumbBtn(l,m)); });
   box.append(el('p',{class:'snote',style:'display:block;margin-top:8px',text:l.loose?(ph.some(m=>m.w)?'Kept from a walk you deleted. Tap a picture to open it.':'Made from a photo added from the phone, not from a walk. Tap it to open the photo.'):ph.length+' picture'+(ph.length===1?'':'s')+' from your field log "'+l.name+'".'+(ph.length>1?' The scissors between two pictures split neighbours onto their own pin.':'')}),strip);
   if(l.loose) return box;      /* no walk to show and no pin before it to join */
   const t0=ph.length?ph[0].t:0, before=pinsOf(l).filter(x=>x.id!==s.id).map(x=>({x:x,t:(pinPhotos(l,x.id)[0]||{}).t||0})).filter(o=>o.t&&o.t<t0).sort((a,b)=>b.t-a.t)[0];
@@ -3491,7 +3491,7 @@ async function phShrink(file){ const src=URL.createObjectURL(file);
     const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
     let q=PH.q, blob=null; for(let i=0;i<4;i++){ blob=await new Promise(res=>c.toBlob(res,'image/jpeg',q)); if(blob&&blob.size<=PH.room) break; q-=0.15; }
     if(!blob||blob.size>PH.room) throw new Error('too large');
-    return {blob:blob,w:w,h:h,url:URL.createObjectURL(blob),mid:(file&&file.mid)||''}; }
+    return {blob:blob,w:w,h:h,url:URL.createObjectURL(blob),mid:(file&&file.mid)||'',la:file&&file.la,lo:file&&file.lo}; }
   finally{ URL.revokeObjectURL(src); } }
 async function phBox(s,files){ const host=$('#sendph-at'); if(!host) return; host.textContent='';
   const over=files.length>PH.most; files=files.slice(0,PH.most);
@@ -3508,8 +3508,17 @@ function phFor(s){ if(!s.mine||s.cat!=='curio') return null; const k=Math.cos(s.
   for(const b of BASE){ const dy=(b.lat-s.lat)*111320; if(dy>60||dy<-60) continue; const dx=(b.lon-s.lon)*111320*k; if(dx>60||dx<-60) continue; const d=Math.hypot(dx,dy); if(d<=bd){ bd=d; best=b; } }
   return best; }
 function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===1, shut=()=>{ list.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
-  if(n){ const strip=el('div',{class:'sendph-ts'}); list.forEach(ph=>strip.append(el('span',{class:'sendph-t'},el('img',{src:ph.url,alt:''}),
-      el('button',{type:'button',class:'sendph-x','aria-label':'Leave this one out',title:'Leave this one out',onclick:()=>{ list.splice(list.indexOf(ph),1); URL.revokeObjectURL(ph.url); if(list.length) phDraw(s,box,list,o); else box.remove(); }},'×')))); box.append(strip); }
+  /* A mark on one picture of several (the owner, December 7, 2026: a "sign or plaque" mark, "make sure it works for multiple send ...
+     to only mark the one"; and for an odd find at a place, "click the place, add a photo to the place ... and mark it as an odd find.
+     And like maybe that should be the way to do it"). Under each picture: "Sign" (a plaque, a cornerstone, a house number: it is read
+     for what it says, and shown only if it is a good picture) and, on a place's page, "Odd find" (something of its own at the place:
+     it goes in the place's gallery, labelled). One or neither. The mark goes in front of the name the photo is sent with, which the
+     receiver takes as it is; a walk's photo sent from its card goes with where it was taken, for the odd find's dot. */
+  if(n){ const strip=el('div',{class:'sendph-ts'}); list.forEach(ph=>{ const mk=(k,cls,label,tip)=>el('button',{type:'button',class:'phm '+cls,'aria-pressed':String(ph.mark===k),title:tip,onclick:()=>{ ph.mark=ph.mark===k?'':k; phDraw(s,box,list,o); }},label);
+      strip.append(el('span',{class:'sendph-t'},el('img',{src:ph.url,alt:''}),
+        el('button',{type:'button',class:'sendph-x','aria-label':'Leave this one out',title:'Leave this one out',onclick:()=>{ list.splice(list.indexOf(ph),1); URL.revokeObjectURL(ph.url); if(list.length) phDraw(s,box,list,o); else box.remove(); }},'×'),
+        el('span',{class:'phms'},mk('sign','phm-sign','Sign','A sign, plaque, cornerstone or house number: it is read for what it says'),s.mine?null:mk('odd','phm-odd','Odd','An odd find at this place: it goes in the place\u2019s photos, labelled')))); });
+    box.append(strip,el('p',{class:'snote',style:'display:block;margin:0 0 6px',text:s.mine?'Tap Sign under a photo of a plaque or a house number.':'Tap Sign under a photo of a plaque or a house number, Odd under an odd find at this place.'})); }
   if(o.bad) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:(o.bad===1?'One file':o.bad+' files')+' could not be read as a picture.'}));
   if(o.over) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:'Only the first '+PH.most+' are taken at a time.'}));
   if(!n){ box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close'))); return; }
@@ -3535,7 +3544,7 @@ async function phGo(s,box,list,into){ box.textContent=''; const say=el('p',{id:'
     hs.forEach(h=>{ if(h&&H.indexOf(h)>=0) return; n++; if(h) H.push(h); });      /* the same picture sent twice is one picture: the receiver keeps it once too */
     U.sentPh[s.id]=Object.assign({n:n,d:day},H.length?{h:H.slice(-80)}:{});
     mids.forEach(x=>{ if(!U.sentMv) U.sentMv={}; U.sentMv[x[0]]={d:day,h:x[1],to:s.id}; }); saveNow();
-    dlog('photo',phCount(done)+' sent to the public Atlas for '+s.id+(into?', to go inside '+into.id:'')+(blind?', '+blind+' without an answer the browser would show':'')); }
+    dlog('photo',phCount(done)+' sent to the public Atlas for '+s.id+(into?', to go inside '+into.id:'')+' ('+list.map(ph=>ph.w+'x'+ph.h+(ph.mark?' '+ph.mark:'')).join(', ')+')'+(blind?', '+blind+' without an answer the browser would show':'')); }
   box.textContent=''; const shut=()=>{ left.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
   if(done) box.append(el('p',{class:'ph-done',text:'Sent '+phCount(done)+'. Thank you. '+(done===1?'It shows':'They show')+' on the public Atlas once '+(done===1?'it has':'they have')+' been looked at.'}));
   if(left.length) box.append(el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:(left.length===1?(done?'One photo':'The photo'):left.length+' photos')+' could not be sent. '+why}),
@@ -3543,7 +3552,8 @@ async function phGo(s,box,list,into){ box.textContent=''; const say=el('p',{id:'
   else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
   if(done) phStatDraw(s); }
 async function phPost(s,ph,into){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
-  const o={v:1,place:into?into.id:(s.mine?'':s.id),name:cut((into?'Odd find: ':'')+(s.name||''),120),lat:+(+s.lat).toFixed(6),lon:+(+s.lon).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
+  const odd=ph.mark==='odd'||(into&&ph.mark!=='sign'), at=odd&&!s.mine&&ph.la!=null&&ph.lo!=null?[ph.la,ph.lo]:[s.lat,s.lon];      /* an odd find from a walk goes with where it was taken */
+  const o={v:1,place:into?into.id:(s.mine?'':s.id),name:cut((ph.mark==='sign'?'Sign: ':odd?'Odd find: ':'')+(s.name||''),120),lat:+(+at[0]).toFixed(6),lon:+(+at[1]).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
   let sha=''; try{ sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}      /* kept by its first twelve letters, to say later what came of it */
   const h12=sha.slice(0,12);
   if(pref('sign')){ try{ if(!sha) throw new Error('the picture could not be hashed'); const S=await sigInit(), t=Math.floor(Date.now()/60000);
@@ -3760,6 +3770,7 @@ const TRY=[
   {id:'add-photo',since:'0.1.290',what:'Add a photo to a pin you already have',how:'Open one of your own pins, tap the three dots beside the heart, then "Add a photo". Tap a photo: it should show on the pin. Do it again and tap the same photo to take it off.',app:1},
   {id:'send-photo',since:'0.1.295',what:'Send a photo to the public Atlas',how:'On a place page tap "Add your photo" (it is there once the photo receiver is switched on), pick a photo or several, tick the box the first time, and tap Send. It should say Sent. Keep "Sign what I send" on, so the photo is known as yours.'},
   {id:'pins-by-tip',since:'0.1.298',what:'Photo pins beside a place you sent in',how:'Stand near a place the Atlas has from your own tip, record a short walk, take a photo and stop. The photo\'s pin should be on the map, and the photo\'s card should say "Its pin", not "Make a pin here".',app:1},
+  {id:'photo-marks',since:'0.1.309',what:'Mark one photo as a sign or an odd find',how:'On a place the Atlas has, tap "Add your photo" and pick two or three. Under each one is "Sign" and "Odd". Tap Sign under a plaque, a cornerstone or a house number (I read it; it is shown only if it is a good picture). Tap Odd under an odd find at that place. Then send. Also: a walk photo sent from its card should now arrive full size; the first one came through small.'},
   {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
   {id:'odd-inside',since:'0.1.307',what:'An odd find goes inside the place beside it',how:'Make a pin next to a place the Atlas has and mark it "Odd find". Tap "Send a photo": the box offers to put it inside that place, already ticked. Once I have looked at it, the photo is in that place\u2019s gallery, marked Odd find, with a small dot on the map when you zoom right in; tap the dot to open it. Your pin then says "Its photo is on the public Atlas, inside: \u2026".'},
   {id:'odd-keeps-pin',since:'0.1.305',what:'An odd find keeps its pin beside a landmark',how:'Mark a pin "Odd find" next to a place the Atlas has, and send it. Its pin should stay on the map, and its page should say "Sent \u2026 waiting to be researched", not "On the public Atlas". An ordinary pin sent from the same spot still steps aside for the place.'},

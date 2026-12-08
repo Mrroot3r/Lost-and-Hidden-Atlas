@@ -1,4 +1,20 @@
 {
+ "759-madison-avenue-albany": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 9,
+  "sha": "01c0098e663db5f5d73203ae057189cd5c807c3dea62d872b89c097241158af3",
+  "terms": "p1",
+  "when": "2026-12-07T21:28:30Z"
+ },
+ "759-madison-avenue-albany--c4f3c25da4a9": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 14,
+  "sha": "c4f3c25da4a938b04452e2623682ec42abe8a199168bd1361408b2572d1b9273",
+  "terms": "p1",
+  "when": "2026-12-08T03:57:20Z"
+ },
  "benjamin-walworth-arnold-house-albany": {
   "by": "MrRooterBOTG",
   "key": "d35472d4",
@@ -38,5 +54,29 @@
   "sha": "ee8cf6d726822fdec4997373c997b9a2145e1fa100e739d0c4b878c22c2db889",
   "terms": "p1",
   "when": "2026-12-07T16:13:16Z"
+ },
+ "st-pauls-lutheran-church-western-ave-albany": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 11,
+  "sha": "e5895b1ad09c92f199846ab7f89e9004feaabf709a47954c400dcba4931ff733",
+  "terms": "p1",
+  "when": "2026-12-07T21:33:40Z"
+ },
+ "st-pauls-lutheran-church-western-ave-albany--46702eb5c992": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 12,
+  "sha": "46702eb5c99290a108fda3b0139d5368ba1fb5deca410ce6a797f41b4d628e62",
+  "terms": "p1",
+  "when": "2026-12-07T21:33:49Z"
+ },
+ "state-education-building-albany--51839f7e5c25": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 8,
+  "sha": "51839f7e5c25290ae21bcf66937e1ef6c5e4c26179152196f8fb24e5240340cb",
+  "terms": "p1",
+  "when": "2026-12-07T21:26:20Z"
  }
 }

@@ -557,7 +557,12 @@ public class FieldLogPlugin extends Plugin {
         try {
             Bitmap b;
             ContentResolver cr = getContext().getContentResolver();
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            if (size > 512 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && !"video".equals(call.getString("kind"))) {
+                // A large copy is drawn from the picture itself. The phone's own thumbnail is 512 at most on some phones whatever
+                // size is asked for: the first photo sent from its card (December 7, 2026) arrived 512 by 384.
+                b = large(cr, uri, size);
+                if (b == null) b = cr.loadThumbnail(uri, new Size(size, size), null);
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 b = cr.loadThumbnail(uri, new Size(size, size), null);
             } else {
                 long id = ContentUris.parseId(uri);
@@ -576,6 +581,20 @@ public class FieldLogPlugin extends Plugin {
             call.resolve(o);
         } catch (Exception e) {
             call.reject("No preview: " + e.getMessage());
+        }
+    }
+
+    /** The picture at uri, upright, no longer than size on its long side, decoded from the file itself; null when it cannot be read. */
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.P)
+    private static Bitmap large(ContentResolver cr, Uri uri, final int size) {
+        try {
+            return android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(cr, uri), (decoder, info, source) -> {
+                int w = info.getSize().getWidth(), h = info.getSize().getHeight(), longest = Math.max(w, h);
+                if (longest > size) decoder.setTargetSize(Math.max(1, Math.round(w * (size / (float) longest))), Math.max(1, Math.round(h * (size / (float) longest))));
+                decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+            });
+        } catch (Exception e) {
+            return null;
         }
     }
 

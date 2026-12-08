@@ -101,6 +101,26 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
     u = await store(); const q = u.sentPh['joliet-iron-works'];
     ok('a picture sent a second time is not counted twice', got.length === g0 + 1 && q.n === 4 && Array.isArray(q.h) && q.h.length === 4 && new Set(q.h).size === 4, JSON.stringify(q)); }
 
+  // ---- a mark on one photo of several (the owner, December 7, 2026: a "sign or plaque" mark, and "make sure it works for multiple
+  //      send ... to only mark the one as, because I was often selecting multiple pictures"; and of an odd find at a place: "click the
+  //      place, add a photo to the place, and then put the picture on there and mark it as an odd find. And like maybe that should be
+  //      the way to do it"). Under each picture in the box: "Sign" (a plaque, a cornerstone, a house number: for reading, not for
+  //      showing) and, on a place's page, "Odd find". One or neither, each picture by itself; it goes in front of the name.
+  { await p.click('#ph-cancel'); await pick(['wide.jpg', 'two.jpg', 'three.jpg']);
+    const marks = () => p.evaluate(() => [...document.querySelectorAll('#sendph .sendph-t')].map(t => { const a = t.querySelector('.phm-sign'), b = t.querySelector('.phm-odd'); return (a ? (a.getAttribute('aria-pressed') === 'true' ? 'S' : 's') : '-') + (b ? (b.getAttribute('aria-pressed') === 'true' ? 'O' : 'o') : '-'); }).join(' '));
+    const tap = (i, c) => p.evaluate(([i, c]) => document.querySelectorAll('#sendph .sendph-t')[i].querySelector(c).click(), [i, c]);
+    ok('each picture in the box has its own Sign and Odd find marks, none set', await marks() === 'so so so', await marks());
+    await tap(1, '.phm-sign'); await tap(2, '.phm-odd');
+    ok('a mark is set on the one picture tapped and no other', await marks() === 'so So sO', await marks());
+    await tap(2, '.phm-sign'); const m1 = await marks(); await tap(2, '.phm-odd');
+    ok('a picture is a sign or an odd find, not both: one mark takes the other off', m1 === 'so So So' && await marks() === 'so So sO', m1 + ' / ' + await marks());
+    await p.evaluate(() => document.querySelector('#sendph .sendph-t .sendph-x').click()); await p.waitForTimeout(200);
+    ok('leaving a picture out keeps the marks on the others', await marks() === 'So sO', await marks());
+    const g1 = got.length; await p.click('#ph-send'); await p.waitForFunction(() => /Sent/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 });
+    const a = sent(g1).o, b2 = sent(g1 + 1).o;
+    ok('each goes with its mark in front of the place\'s name: "Sign: ..." and "Odd find: ..."', got.length === g1 + 2 && /^Sign: Joliet Iron Works/.test(a.name) && /^Odd find: Joliet Iron Works/.test(b2.name) && a.place === 'joliet-iron-works' && b2.place === 'joliet-iron-works', JSON.stringify([a.name, b2.name, a.place]));
+    await p.click('#ph-cancel'); }
+
   // a file that is no picture
   const n1 = got.length; await pick(['notes.jpg']); x = await box();
   ok('a file that is not a picture is said to be unreadable, and there is nothing to send', !!x && x.thumbs === 0 && /could not be read/i.test(x.says) && (x.send === '' || x.off) && got.length === n1, JSON.stringify(x));
@@ -130,6 +150,9 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   s = sent(n3);
   ok('it goes with the pin\'s name and position and no place id, so it can be matched to the pin when that is sent', s.o.place === '' && s.o.name === 'Old tree by the house' && s.o.lat === mine.pin.lat && s.o.lon === mine.pin.lon, JSON.stringify(Object.assign({}, s.o, { img: '...' })));
 
+  await p.click('#ph-cancel'); await pick(['two.jpg']);
+  ok('on a pin of my own a picture can be marked a sign; "Odd find" is the pin\'s own kind, not a mark here', await p.evaluate(() => { const t = document.querySelector('#sendph .sendph-t'); return !!t.querySelector('.phm-sign') && !t.querySelector('.phm-odd'); }));
+  await p.click('#ph-cancel');
   ok('no script errors', errs.length === 0, JSON.stringify(errs));
   await b.close(); fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails.length ? fails.length + ' FAILED' : 'send photo test passed'); process.exit(fails.length ? 1 : 0);
