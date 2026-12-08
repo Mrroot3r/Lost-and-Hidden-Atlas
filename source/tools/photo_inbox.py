@@ -140,6 +140,9 @@ def _arg(a, flag):
 def _odd(r):
     return bool(r['place']) and str(r['name']).lower().startswith('odd find:')
 
+def _sign(r):
+    return str(r['name']).lower().startswith('sign:')
+
 def _line(r):
     return '%s  %s  %s  credit: %s  terms %s  %s  %s KB' % (r['id'], r['place'] or '(a pin of the sender\'s own, at %s, %s)' % (r['lat'], r['lon']), ('"%s"' % r['name'][:60]) if r['name'] else '', r['credit'] or '(no name)', r['terms'] or '?', r['when'], (int(float(r['bytes'] or 0)) // 1024))
 
@@ -157,7 +160,8 @@ if __name__ == '__main__':
         if '--held' in a:
             for r in Hd: print('  ' + _line(r) + '\n      held: ' + D[r['id']].split(' ', 3)[-1])
             sys.exit(0)
-        for r in Wt: print('  ' + _line(r) + '\n      ' + r['says'] + ('\n      sent as an odd find at that place: if it is one, take it with  --more --odd --caption "<what it is>" --at row' if _odd(r) else ''))
+        for r in Wt: print('  ' + _line(r) + '\n      ' + r['says'] + ('\n      sent as an odd find at that place: if it is one, take it with  --more --odd --caption "<what it is>" --at row' if _odd(r) else '')
+                         + ('\n      sent as a sign or plaque: read it for what it says about the place; show it (--more) only if it is a good picture, else  hold  it' if _sign(r) else ''))
         if Wt: print('Next:  PHOTO_KEY=...  python3 tools/photo_inbox.py fetch <id>   then LOOK at the picture, then take or skip it.')
         sys.exit(0)
     if len(a) < 2 or not re.fullmatch(r'[0-9a-f]{12}', a[1]): sys.exit('Give the photo\'s id: the twelve letters photo_inbox.py list prints first.')
