@@ -1,0 +1,14 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'burton-hall-north-easton':{'built_as':('town hall', 'The National Register nomination (15000610) says Burton Hall was designed by Saratoga Springs architect R. Newton Brezee and built by local carpenter and contractor Horace Dodds of Center Cambridge'), 'style':('Colonial Revival; Classical Revival', 'The National Register nomination (15000610) says Burton Hall was designed by Saratoga Springs architect R. Newton Brezee and built by local carpenter and contractor Horace Dodds of Center Cambridge')},
+ 'dh-canal-linear-park-mamakating':{'built_as':('canal', "Wikipedia's article on the Delaware and Hudson Canal says the company hired Benjamin Wright, engineer of the Erie Canal, and his assistant John B. Jervis to survey and plan the route; Sullivan County's page says the canal was built by hand in three years. They are the canal's engineers, not of the Boothroyd house")},
+ 'dodge-city-carnegie-library-ks':{'built_as':('library', 'The National Register nomination says C. W. Squires of Emporia was the architect and William Foley the contractor; the HMdb marker says the same'), 'style':('Free Eclectic', 'The National Register nomination says C. W. Squires of Emporia was the architect and William Foley the contractor; the HMdb marker says the same')},
+ 'martha-poe-dogtrot-house':{'style':('Dogtrot', "Looked: Wikipedia's article and the National Register nomination (98000569) were read; neither names an architect or builder")},
+ 'pabst-brewery-complex-milwaukee':{'built_as':('brewery', "Wikipedia's article on the Pabst Brewery Complex lists architects Charles Hoffmann and Otto Strack; it says Strack designed the 1892 corner tower and Hoffmann the 1891 malt elevator (a 1933 visitors building by Thomas Van Alyea is a later addition)")},
+ 'ritz-ybor-rivoli-theatre-tampa':{'built_as':('theatre', "Wikipedia's article on the Ritz Ybor gives Bonfoey and Elliott as architect; AIA Tampa Bay's architecture tour page names M. Leo Elliot and B. C. Bonfoey (a later renovation by Alfonso Architects is left out)")},
+ 'st-james-cathedral-seattle':{'style':('Renaissance Revival', "Wikipedia's article on St. James Cathedral (Seattle) gives Heins & LaFarge as architect, style Renaissance Revival")},
+ 'st-james-catholic-church-madison-wi':{'style':('Romanesque', "Looked: Historic Madison's page and both St. James School history pages (1912 decision to draw up plans; Romanesque church finished 1924); none names an architect or builder")},
+ 'st-marys-anglican-church-maple-creek':{'built_as':('church', 'Looked: the Canadian Register of Historic Places entry; its Architect / Designer field is empty and its text names nobody')},
+ 'union-station-pine-bluff':{'built_as':('railroad station', "Wikipedia's article on Union Station (Pine Bluff) gives Gibbs & Sanders as architect")},
+}
