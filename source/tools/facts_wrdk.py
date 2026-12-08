@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bridge-a-249-cloudcroft-nm':{'built_as':('railroad trestle', 'National Register form'), 'material':('wood', 'National Register form: a wood-frame trestle; principal materials wood, metal'), 'now':('part of a hiking trail', 'National Register form: the trestle and railbed are part of the Cloud-Climbing Trestle Trail')},
+ 'mary-reed-hall-denver':{'built_as':('library', 'Wikipedia: built in 1932 as a new library'), 'height':('126 ft', 'Wikipedia: a 126 ft central tower'), 'material':('brick; limestone', 'Wikipedia, Mary Reed Hall: red bricks made by Denver Sewer Pipe and Clay Company and Indiana limestone'), 'now':('university offices', 'Wikipedia: now houses administrative offices, including the chancellor and provost'), 'style':('Collegiate Gothic', 'Wikipedia: a modified collegiate gothic style')},
+ 'st-james-catholic-church-madison-wi':{'built_as':('church', 'St. James School history'), 'style':('Romanesque', 'St. James School history: the new church, Romanesque in architecture, completed in 1924')},
+ 'troop-c-armory-brooklyn':{'built_as':('National Guard armory', 'Wikipedia and Brownstoner: built for Squadron C, a cavalry unit'), 'material':('brick; stone', 'Wikipedia, Bedford Union Armory: a brick and stone castle-like structure'), 'now':('community recreation center and housing', 'Wikipedia: the Major R. Owens Health and Wellness Community Center opened October 27, 2021'), 'style':('Castellated armory', 'Brownstoner: Architectural Style: Castellated armory')},
+}
