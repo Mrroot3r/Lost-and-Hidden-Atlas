@@ -1,0 +1,8 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'cedar-point-furnace-port-henry':('', '2026-12-09', 'Only the Port Henry railroad station, a locomotive and the Moriah town hall: nothing of the marina or its warehouse', 3),
+ 'hughes-ame-chapel-bucktown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Hughes_AME_Chapel_Blackwater_MD1.jpg/960px-Hughes_AME_Chapel_Blackwater_MD1.jpg', 900, 602, 'Acroterion', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Hughes_AME_Chapel_Blackwater_MD1.jpg', '2026-12-09', 'pin+name'),
+ 'macdonald-stewart-library-mcgill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Universit%C3%A9_McGill%2C_MacDonald_Physics_Building%2C_809%2C_rue_Sherbrooke_Ouest%2C_Montr%C3%A9al_face_lat%C3%A9rale_gauche_11-d.na.civile-91-886.jpg/960px-Universit%C3%A9_McGill%2C_MacDonald_Physics_Building%2C_809%2C_rue_Sherbrooke_Ouest%2C_Montr%C3%A9al_face_lat%C3%A9rale_gauche_11-d.na.civile-91-886.jpg', 900, 545, 'Groupe de recherche en art du Québec', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Universit%C3%A9_McGill,_MacDonald_Physics_Building,_809,_rue_Sherbrooke_Ouest,_Montr%C3%A9al_face_lat%C3%A9rale_gauche_11-d.na.civile-91-886.jpg', '2026-12-09', 'pin+name'),
+ 'old-bethel-cemetery-stony-brook':('', '2026-12-09', 'The three pictures that name it are of the Bethel AME Church cemetery about 370 m away by the later church, a different burying ground; the fourth is a road in ', 3),
+}
