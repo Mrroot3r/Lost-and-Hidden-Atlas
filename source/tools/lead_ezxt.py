@@ -1,0 +1,20 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L1f7b3ec587':('gone', '', 'Denver Theatre', 'Denver, Colorado', 'Lost c1980 demolished. Cinema Treasures, Denver Theatre (theatre 15683): opened by Publix on November 19, 1927, closed by Highland Theatres in July 1977, and demolished around 1980 for a parking lot.'),
+ 'L26b6eb8127':('added', 'old-bethel-cemetery-stony-brook', 'Old Bethel Cemetery and Bethel AME Church', 'Setauket, NY (40.93157, -73.13307)', ''),
+ 'L4167fe0e74':('onmap', 'denver-city-and-county-building', 'Denver City and County Building', 'Civic Center, Denver', ''),
+ 'L493ee09ba4':('nosource', '', 'Traverse Creek mill and spring house sites', 'Raccoon Creek State Park, PA', "DCNR's Raccoon Creek State Park hiking page: the Lake Trail (1.9 miles, blue blazes) follows an old road along Traverse Creek to Raccoon Lake's north shore, and 'during the 1800s a gristmill, stone spring house and several homesteads were along Traverse Creek and the trail'. It says they were there, not what is left, and gives no spot; the park's history page does not mention them. Nothing read says what can be seen or where."),
+ 'L5298c876ae':('gone', '', 'Builders Exchange building', 'Buffalo, New York', "Lost 1976 demolished. Preservation Ready Sites, Andrews Building / Builders' Exchange, 31 Court Street, Buffalo: designed by Cyrus K. Porter, likely late 1800s; demolished in 1976 with the whole city block for the convention center, the site now an empty plaza behind it."),
+ 'L5f6a63b391':('gone', '', 'First National Bank of Tampa', 'Tampa, Florida', "Lost 1993 demolished. TampaPix, 'Locations history of the First National Bank of Tampa': the bank's 1895 Romanesque building at Franklin and Madison was taken down in 1925, re-erected on North Franklin Street, burned April 5, 1977 and demolished; its 13-storey successor of 1925-26 on the same corner (later the Lykes Building) was torn down in July 1993 after the Tampa Gas building beside it. Nothing of either stands."),
+ 'L6f8de6b022':('added', 'macdonald-stewart-library-mcgill', 'Macdonald-Stewart Library Building, McGill', 'Montreal, Quebec', ''),
+ 'L8425b9e73d':('onmap', 'george-vanderbilt-hotel-asheville', 'George Vanderbilt Hotel, Haywood Street', 'Asheville, North Carolina', ''),
+ 'L95433b8c62':('added', 'donnelly-house-mount-dora', 'Donnelly House; Purdy Villa; Pendleton House', 'Mount Dora; Eustis', ''),
+ 'L97566c46a8':('added', 'hughes-ame-chapel-bucktown', 'Hughes A.M.E. Chapel', 'Bucktown, MD (Register 38.44806, -76.07528; Wikipedia 38.33933, -76.07144)', ''),
+ 'Lacd97986a1':('onmap', 'bennett-hill-farm-new-scotland', 'Bennett Hill House and Preserve', 'Feura Bush, NY (42.57089, -73.96047)', ''),
+ 'Lb25a7e39b1':('added', 'cedar-point-furnace-port-henry', 'Cedar Point furnace site', 'Port Henry, NY (Van Slooten Harbor Marina, about 44.0417, -73.4572)', ''),
+ 'Lb47c598eea':('onmap', 'marycrest-college-davenport', 'Marycrest College Historic District', 'Davenport, IA (41.531049, -90.598555)', ''),
+ 'Lb9ddb9fc5a':('nosource', '', 'OSF Saint Francis Medical Center', 'Peoria, Illinois', "OSF HealthCare's own history of Saint Francis (osfhealthcare.org/saint-francis/about/history) lists the Underhill mansion hospital of 1878 at 248 Bluff Street, wings of 1885 and 1902, a chapel of 1909 and the A Building of 1918, but says nothing of which of these still stand inside today's working medical centre; no old building can be picked out to write up."),
+ 'Lbd65b46927':('nosource', '', 'the Springfield Sunday News building (fire of 1902)', 'Springfield, Ohio', "Searched for a Springfield Sunday News building and a fire of 1902: the Springfield Fire Journal's list of the city's fires of the 1900s gives the East Street Shops fire of February 10, 1902 and no newspaper building; no page read names the Sunday News building, its address or what became of it, so no building can be told apart to write up."),
+ 'Lc38cef3a49':('added', 'new-haven-armory-goffe-street', "Second Company Governor's Foot Guard armory", 'New Haven, Connecticut', ''),
+}
