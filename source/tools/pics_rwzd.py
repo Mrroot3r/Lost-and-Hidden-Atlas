@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'arlington-rock-creek-stage-station-wy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Arlington%2C_Wyoming%2C_USA.JPG/960px-Arlington%2C_Wyoming%2C_USA.JPG', 900, 600, 'UltraSparky', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Arlington,_Wyoming,_USA.JPG', '2026-12-09', 'pin'),
+ 'cuthbert-chapel-berthierville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Chapelle_des_Cuthbert.JPG/960px-Chapelle_des_Cuthbert.JPG', 900, 675, 'Fralambert', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Chapelle_des_Cuthbert.JPG', '2026-12-09', 'pin+name'),
+ 'farmers-state-bank-platte':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Farmers_State_Bank_%28Platte%2C_South_Dakota%29_from_E_1.JPG/960px-Farmers_State_Bank_%28Platte%2C_South_Dakota%29_from_E_1.JPG', 900, 1103, 'Ammodramus', 'CC0', 'https://commons.wikimedia.org/wiki/File:Farmers_State_Bank_(Platte,_South_Dakota)_from_E_1.JPG', '2026-12-09', 'name'),
+ 'marquette-hall-loyola-new-orleans':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Marquette_Hall_construction_15_1916-1918.jpg/960px-Marquette_Hall_construction_15_1916-1918.jpg', 900, 892, 'Loyola University New Orleans', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Marquette_Hall_construction_15_1916-1918.jpg', '2026-12-09', 'pin+name'),
+ 'methodist-church-coeymans':('', '2026-12-09', 'Every candidate is another Methodist Episcopal church elsewhere (North Braddock, Pittsburgh, Oakland, Sodus, Greensboro, Bishopville)', 3),
+ 'ymca-tacoma-market-street':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/YMCA_Building_-Tacoma.jpg/960px-YMCA_Building_-Tacoma.jpg', 900, 675, 'Murderbike', 'Public domain', 'https://commons.wikimedia.org/wiki/File:YMCA_Building_-Tacoma.jpg', '2026-12-09', 'pin+name'),
+}

@@ -1,0 +1,13 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'arlington-rock-creek-stage-station-wy':{'built_as':('stage station', 'Wyoming SHPO and SAH Archipedia'), 'material':('log', 'Register form: all of the structures are peeled log buildings'), 'now':('ranch', 'Register form: most buildings used for ranching or storage; present use private residence')},
+ 'black-rock-great-salt-lake':{'built_as':('bathing resort', 'Register nomination'), 'fire':('1934 damaged', 'Register nomination: in 1934 the majority of the resort burned and reopened the next year'), 'material':('limestone', "KSL 2022: 'that massive lump of limestone'")},
+ 'cuthbert-chapel-berthierville':{'built_as':('burial chapel', 'Société des musées du Québec: originally serving as a burial chapel'), 'material':('stone', "Canadian Register: 'sa nef en pierre'"), 'now':('museum', 'Société des musées du Québec')},
+ 'farmers-state-bank-platte':{'built_as':('bank', 'National Register record'), 'style':('Renaissance', 'National Register record')},
+ 'marquette-hall-loyola-new-orleans':{'material':('brick; limestone', 'Buildings of the United States: red brick with limestone details'), 'style':('Tudor Gothic Revival', 'Buildings of the United States')},
+ 'methodist-church-coeymans':{'built_as':('church', 'district form'), 'cost':('$15,000', 'district form'), 'material':('brick', 'Coeymans Landing district form'), 'now':('apartments', 'district form: converted into multiple housing units in the 1970s'), 'style':('Greek Revival', 'district form')},
+ 'sioux-city-fire-station-3':{'built_as':('fire station', 'Wikipedia: Sioux City Fire Station Number 3, completed 1929'), 'material':('brick', 'Wikipedia: basket weave brick panels'), 'now':('bar', 'Wikipedia: the building now houses a bar')},
+ 'st-vincent-villa-fort-wayne':{'built_as':('orphanage', 'Register form'), 'material':('brick; limestone', 'Register form: rough-textured yellow/ochre brick with limestone detailing'), 'style':('Mission Revival', 'Register record: Mission/Spanish Revival, Romanesque, Bungalow/Craftsman')},
+ 'ymca-tacoma-market-street':{'built_as':('YMCA', 'National Register record: Y.M.C.A. Building'), 'cost':('$150,000', 'PCAD: cost approximately $150,000 to erect in 1909'), 'floors':('6', 'PCAD: constructed 1908-1909, 6 stories'), 'material':('stone; brick', 'PCAD: six-story, stone and brick YMCA'), 'now':('apartments', 'City of Tacoma register: YMCA (The Kensington Apartments)'), 'style':('Italianate', 'National Register record: style Italianate')},
+}
