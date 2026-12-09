@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'belton-carnegie-library-tx':('', '', '1905', 'completed', "Bell County Museum history page: 'The building was completed in 1905'; no start date.", "The Atlas write-up and other listings say built 1904; the museum's page says completed 1905."),
+ 'belton-historical-railroad-mo':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; no other source read.', ''),
+ 'burlington-aylett':('', '', '', '', 'Looked: Wikipedia and Virginia DHR: erected in 1842; year only, no start or finish.', ''),
+ 'east-cleveland-public-library-carnegie':('', '', '1916', 'opened', "Waymarking page: 'In 1916, the Dutch Revival building was opened'; the library's own history page would not open (connection reset).", ''),
+ 'fort-benton-carnegie-library-mt':('', '', '1918-10-04', 'opened', "Chouteau County Library, About page: 'On October 4th, 1918, the Chouteau County Carnegie library opened'; no start date given.", ''),
+ 'friendship-baptist-church-blind-whino-dc':('', '', '', '', 'Looked: Wikipedia and the National Register form: constructed 1886, building permit issued October 1, 1886; a permit is not a start of work. No cornerstone, start or finish date.', ''),
+ 'goodrich-memorial-library':('', '', '1899-09-01', 'dedicated', "Wikipedia, Goodrich Memorial Library: 'Construction was started in 1898' and 'It dedicated on September 1, 1899'; the year of the start only.", '', '1898'),
+ 'government-house-edmonton':('', '', '', '', "Looked: Canadian Register of Historic Places: construction 1912 to 1913 (register's date range, not stated dates of start and finish); no more.", ''),
+ 'guilford-memorial-library-carnegie':('', '', '', '', 'Looked: Wikipedia and the National Register nomination: no cornerstone, start or finish date found; necarnegies page had no usable text.', ''),
+ 'hunters-home-park-hill':('', '', '', '', 'Looked: Wikipedia and Oklahoma Historical Society: house completed 1845 by category only; no start or finish dates in text.', ''),
+ 'madison-hotel-atlantic-city':('', '', '', '', 'Looked: Wikipedia: built in 1929 and opened as a hotel at the start of the Depression; no month or day, no start date.', ''),
+ 'navy-yard-car-barn-dc':('', '', '', '', 'Looked: Wikipedia: built 1893; no cornerstone, start or finish date in the matching sentences.', ''),
+ 'ocean-springs-ln-depot':('', '', '', '', "Looked: National Register form: 'Built in 1907'; Wikipedia page is about a 2026 temporary Amtrak stop. No start or finish dates.", ''),
+ 'overton-corners-border-station':('', '', '', '', 'Looked: Wikipedia: construction table lists original construction 1931; text says finished mid-way among the stations; no dates for start or finish.', ''),
+ 'rock-presbyterian-church-elkton':('', '', '', '', 'Looked: Wikipedia and the National Register form: built in 1761 (and session house 1762); no dates of start or finish.', ''),
+ 'rockwells-mills-old-mill':('', '', '', '', "Looked: Wikipedia's Rockwells Mills Historic District page: no matching sentence about start or finish.", ''),
+ 'rocky-hill-glastonbury-ferry':('', '', '', '', 'Looked: Wikipedia: ferry started operating 1655; a service, not a building with start and finish dates.', ''),
+ 'snohomish-carnegie-library':('', '', '', '', 'Looked: Lynnwood Times: erected as the Carnegie Public Library in 1910; year only, no start date.', ''),
+ 'southern-market-lancaster-pa':('', '', '1888-09-23', 'opened', "Lancaster County Magazine: construction 'progressed so rapidly that a grand opening was held September 23-24' 1888; Historic Preservation Trust of Lancaster County: demolition of existing buildings started April 1, 1888 and the market house was ready five months later.", 'Demolition of the old buildings began April 1, 1888 (Preservation Trust); not recorded as a start of construction. Planning began 1883.'),
+ 'st-joe-mna-depot-ar':('', '', '', '', 'Looked: Wikipedia and Encyclopedia of Arkansas: depot of 1902/1912 with no start or finish dates; the 2009-2011 dates are a restoration.', ''),
+ 'st-lukes-episcopal-beacon':('', '', '', '', "Looked: Wikipedia: church and rectory 'built from 1868 to 1870' (bare years, no dates); consecrated 1879 is a different event. No cornerstone, ground or finish date read.", ''),
+}
