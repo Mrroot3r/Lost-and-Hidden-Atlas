@@ -1,0 +1,9 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'cathedral-of-the-rockies-boise':{'style':('Gothic Revival', 'Idaho Architecture Project: Architectural Style Gothic Revival')},
+ 'luna-theater-clayton-nm':{'built_as':('theatre and store', 'Register form 2007: built as a theatre with an adjoining store'), 'fire':('1915 replaced', 'Register form 2007: built on the site of a mercantile store destroyed by fire in 1915'), 'material':('brick; stucco', 'Register form 2007: brick walls faced with pebble-dash stucco'), 'now':('cinema', 'Cinema Treasures: open, showing movies'), 'style':('Mission Revival', 'Register form 2007: Mission Revival')},
+ 'masonic-temple-temple-theater-tacoma':{'built_as':('Masonic hall and theatre', 'Wikipedia: built as a Masonic meeting hall and theater'), 'now':('convention centre', 'Wikipedia: converted into a commercial catering and convention center'), 'style':('Renaissance Revival', 'National Register record 93000357: Late 19th and 20th Century Revivals, Renaissance')},
+ 'roger-gaudry-building-montreal':{'floors':('22', "Canada's Historic Places: a 22 story central tower"), 'height':('82 m', 'Parks Canada: an 82 metre high central tower'), 'style':('Beaux-Arts; Art Deco', "Canada's Historic Places: combines modern, Beaux-Arts and Art Deco architecture")},
+ 'samuel-i-fox-building-san-diego':{'built_as':('clothing store', 'Gaslamp Gazette 2018: built for the Lion Clothing Company'), 'cost':('$500,000', 'Gaslamp Gazette 2018: total cost $500,000'), 'floors':('4', 'Gaslamp Gazette 2018: four stories'), 'now':('lofts and restaurant', 'Gaslamp Gazette 2018: 23 loft units upstairs, a restaurant on the first level'), 'style':('Mission Revival; Mediterranean', 'Gaslamp Gazette 2018: a combination of Mission Revival and Mediterranean architecture')},
+}
