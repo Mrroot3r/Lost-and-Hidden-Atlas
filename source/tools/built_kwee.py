@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'amos-bristol-tavern-west-meredith':('', '', '', '', 'Looked: Read Wikipedia: built c.1800 only; no start or finish dates', ''),
+ 'baker-ranger-station-nv':('', '', '', '', 'Looked: Read the Register form and Wikipedia: a compound of several buildings put up 1935-1936 by relief labour; no start or finish day for any building', ''),
+ 'baldwin-city-santa-fe-depot':('', '', '1907-01', 'completed', "Wikipedia, Baldwin City station: 'Construction began in July 1906 and finished in January 1907'", '', '1906-07'),
+ 'bellinger-dutton-house-middleburgh':('', '', '', '', 'Later: Wikipedia answered HTTP 429; no other source listed', ''),
+ 'carnegie-building-rpi':('', '', '1906-09', 'completed', 'RPI Institute Archives building history and Wikipedia both say the Carnegie Building was finished/completed in September 1906 at a cost of $133,000; no start date given', 'Dedicated with the Walker Laboratory on June 12, 1907 (RPI Institute Archives)'),
+ 'carnegie-hall-tuskegee':('', '', '', '', 'Looked: Read SAH Archipedia: built 1901-1902; no start or finish days', ''),
+ 'cathedral-st-paul-detroit':('', '', '', '', 'Looked: Read Wikipedia: built 1907-8; no start or finish days', ''),
+ 'cobalt-mining-museum':('', '', '', '', 'Later: Wikipedia Cobalt, Ontario answered HTTP 429; and it is a mining district, not one building', ''),
+ 'coughlin-campanile-brookings':('', '1929-06-10', '1930', 'completed', "National Register nomination form: Charles Coughlin laid the cornerstone on June 10, 1929; 'erected in 1929 and completed in 1930'", 'Inaugural chimes concert December 15, 1929 (same form)'),
+ 'deuel-county-courthouse-clear-lake':('', '', '', '', 'Looked: Read Register nomination text: no construction start or finish dates found', ''),
+ 'dexter-universalist-church':('', '', '', '', 'Looked: Read Wikipedia: built 1841 only; no start or finish dates', ''),
+ 'first-methodist-church-shreveport':('', '', '', '', 'Looked: Read Wikipedia: current church completed 1913; no start or day', ''),
+ 'fort-de-chartres':('', '', '1754', 'completed', "Wikipedia, Fort de Chartres: 'Construction began in 1753 and was mostly completed in 1754' (the stone fort, third on the site)", '', '1753'),
+ 'franklin-school-superior':('', '', '', '', 'Looked: Read Douglas County Historical Society page: no construction or dedication dates found in the text', ''),
+ 'louis-curtiss-studio-building-kc':('', '', '', '', 'Looked: Read Wikipedia: completed 1909 only; no start or finish dates', ''),
+ 'marshlands-inn-sackville-nb':('', '', '', '', 'Looked: Read Canadian Register and Tantramar Heritage Trust: built 1850 (Register) or 1854 (Trust), renovations 1905-08; no start or finish dates', ''),
+ 'miss-amelias-cottage-amagansett':('', '', '', '', 'Looked: Read Wikipedia and East Hampton Star: built 1725, moved 1794; no start or finish dates', ''),
+ 'moore-house-smyrna':('', '', '', '', 'Looked: Read the Register form: house built 1868-1869 on lots bought May 1868; no start or finish day', ''),
+ 'oakhurst-emelle':('', '', '', '', 'Looked: Read Wikipedia: built 1854 for Augustus Winston; no start or finish dates', ''),
+ 'old-hillsborough-county-high-school':('', '', '', '', 'Looked: Read the Register form and Wikipedia: first section built 1911 and opened 1911, second phase 1923; years only, no days', ''),
+ 'old-orange-county-courthouse':('', '', '', '', 'Later: Wikipedia answered HTTP 429; no other source listed', ''),
+ 'opera-house-miramichi':('', '', '1904-03-14', 'opened', "Canadian Register of Historic Places: 'It opened on March 14, 1904'; no start date given (significant date shown as 1903)", ''),
+ 'rockefeller-physics-building-case':('', '', '', '', "Looked: Read Case archives page: 'Constructed 1905-1906', contractor and cost given; no day or month for start or finish", ''),
+ 'wentworth-coolidge-mansion':('', '', '', '', 'Looked: Read Wikipedia: built c.1750, occupied from about 1759; no start or finish dates', ''),
+}
