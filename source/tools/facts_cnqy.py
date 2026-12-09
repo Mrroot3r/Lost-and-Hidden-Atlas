@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'belchertown-state-school':{'style':('Colonial Revival', 'Register nomination 94000688 (the record itself says Unknown): the building list gives Kendall, Taylor & Co as architect of the administration building and wards B to F (1921-1930); Wikipedia says the ten main buildings were built in Colonial Revival style by Kendall, Taylor, and Co')},
+ 'gilligan-stevens-block-ticonderoga':{'style':('Italianate; Queen Anne', 'Read the National Register record 88002193 (architect: Unknown) and Wikipedia: built 1882-1884, nobody named')},
+ 'jerome-grand-hotel':{'built_as':('hospital', "Read Wikipedia, Jerome Grand Hotel and the hotel's own site: poured-concrete hospital of 1926, Mission Revival; neither names an architect or builder"), 'now':('hotel', "Read Wikipedia, Jerome Grand Hotel and the hotel's own site: poured-concrete hospital of 1926, Mission Revival; neither names an architect or builder"), 'style':('Mission Revival', "Read Wikipedia, Jerome Grand Hotel and the hotel's own site: poured-concrete hospital of 1926, Mission Revival; neither names an architect or builder")},
+ 'kennedy-house-st-andrews':{'style':('Gothic Revival', 'Read Manitoba Provincial Heritage Site No. 16 and Manitoba Historical Society, Kennedy House: built 1866 for Captain William Kennedy of river stone; neither names an architect or builder')},
+ 'schoharie-county-courthouse':{'style':('Italianate', "National Register record 95001010 (Schoharie County Courthouse Complex) lists the architect as Cornelius, John; Wikipedia's infobox gives the same; neither says which of the two buildings (1870 courthouse, 1914 clerk's office) he designed")},
+ 'st-pauls-episcopal-watertown':{'style':('Romanesque Revival', "Wikipedia, St. Paul's Episcopal Church (Watertown, New York): the infobox, from the Register listing, gives the architects as L.B. Valk & Sons and John Hose; built 1889-1891")},
+}
