@@ -1,0 +1,24 @@
+# leads_wkrt: Leads settled: a 1925 Florida land-boom fountain, an abolitionist mansion, a log hall, a Brooklyn armory and Mother Cabrini's chapel
+state: California, Florida, Montana, New York, Ohio
+region: ca, fl, mt, nyc, oh
+date: 2026-12-09
+places: 5
+file: data_leads_wkrt.py
+
+## What this batch is
+A scheduled leads session (December 9, 2026) handed sixteen leads by `leadq.py next 16`. Added: the Fulford-by-the-Sea Entrance (North Miami Beach, from the 2010 Register form), Prospect Place (Trinway, Ohio, from Wikipedia, the Register record and the G. W. Adams Educational Center's FAQ), Lincoln Community Hall (Lincoln, Montana, from Historic Montana's Register sign text and the Blackfoot Valley Dispatch), the 47th Regiment Armory on Marcy Avenue (Brooklyn, from the New York State Military Museum's page and survey sheet, read with the web fetch tool), and Mother Cabrini's 1916 chapel, moved in 1973 to St. Robert Bellarmine in Burbank (from the Italian Catholic Federation's page, which gives its opening days, and the Burbank Historical Society). Build dates recorded for Fulford and Lincoln; walls and other facts from the same sources; pictures for three (Cabrini none fits). Not checked: any of it on the ground; interiors; Prospect Place's tour hours (its own tours page reset the connection, and the web fetch tool's approval for it went unanswered, so `hours='?'` and the access note gives Wikipedia's version, `conf='mixed'`); where on the Burbank parish grounds the chapel stands (the pin is the parish address); the red brick of Fulford, Prospect Place and the chapel (`'?'`). The armory's red brick is from its Commons picture.
+
+Counts: handed 16. Added 5 (Fulford, Prospect Place, Lincoln Community Hall, Marcy Avenue Armory, the Cabrini chapel for the preventorium lead). Onmap 1 (Cokedale coke ovens: `cokedale-coal-camp` already names and pins them). Gone 1 (William W. Cargill House, La Crosse: demolished 1976, Wisconsin Historical Society). Dropped 3 (Sea Horse Gully Remains: an Indigenous archaeological site with no visitor invitation; Lane Opera House site: the row itself parks it as marker-only; La Crosse's replacement post office: a building of the late 1970s). Nosource 3 (Thornton Gore; St. John's Academy, Jackson; the Janesville roundhouse of the 1860s photograph). Later 2 (St. Boniface, Evansville: Indiana Memory answered 429, USI library 202; Standard Oil tanks, Salem: PEM 403, Papers Past block page, the Secretary of State's page empty). Not got to: 1 (First Christian Church, Asheville: read only a UNC Asheville photo record, "Late Gothic Revival, rock-faced grey granite", on Oak Street, and an NCSU record naming James M. McMichael; no date or address yet, left in the queue unrecorded).
+
+Hesitations: Thornton Gore has a good history (White Mountain History, citing the unpublished 1988 Register nomination) but no source gives where a cellar hole or cemetery is, and the federal land map shows neither Thornton Gore Road nor the Tripoli Road lot as public land (a house-like clearing sits at the road's OpenStreetMap point), so it was written and then taken out and closed as nosource. The La Crosse post office was dropped as late-modern on the strength of its 1978 rebuild date, not a source naming its style. The Janesville roundhouse rests on a blog reader's comment ("gone by 1915"), so it was closed as nosource, not gone. The Lincoln hall's builder is "Tom Hensley" on the state sign and "Hensler, Tom et al." in the Park Service record: both are in `archw`.
+
+## Leads
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Relics wall of the old La Crosse post office | La Crosse, WI, at the entrance of the present post office | La Crosse Public Library Archives, "Relics of the Old Post Office": terra-cotta panels, lanterns and brass lettering from the 1889 Federal Building, demolished 1978, are on display near the post office entrance | Whether the display is still there today, and its exact spot; a possible `curio` |
+| First Christian Church | Oak Street, Asheville, NC | UNC Asheville photo record: Late Gothic Revival, rock-faced grey granite with smooth granite trim; NCSU's North Carolina Architects names James M. McMichael | Date, address, present use; whether it is in a Register district |
+
+## Tips
+- `leadq.py` reads any 400 or 500 number in a reason as an HTTP error (`lookrule._FAILED`): "500 to 130 BCE" in a closing reason was refused as a failed page. Write such numbers in words.
+- The web fetch tool asked for approval, and waited five minutes before giving up, on `gwacenter.org`'s front page and on the redirect target `historicprospectplace.org/visit/daylight-tours/`; only addresses that came back from a web search opened without a prompt.
+- museum.dmna.ny.gov (the state military museum's armory pages and their PDF survey sheets) reads well with the web fetch tool when the address came from a search.
