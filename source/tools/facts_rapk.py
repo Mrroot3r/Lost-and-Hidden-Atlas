@@ -1,0 +1,13 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'benedum-center-pittsburgh':{'built_as':('movie theatre', 'Wikipedia: opened as the Stanley Theatre, a movie palace'), 'cost':('$3 million', 'Pittsburgh Cultural Trust: built in 1927 at a cost of $3 million'), 'now':('performing arts centre', 'Wikipedia: reopened in 1987 as the Benedum Center for the Performing Arts')},
+ 'cape-lookout-lighthouse-nc':{'cost':('$45,000', 'Wikipedia: completed in 1859 at a cost of $45,000'), 'height':('163 ft', 'Wikipedia: a 163-foot-high lighthouse'), 'material':('brick', 'NPS 2026 update: historic brick of the tower is being cleaned and reused; Wikipedia compares it to the unpainted brick Currituck light')},
+ 'falstaff-brewery-galveston':{'built_as':('brewery', 'National Register form'), 'floors':('11', 'National Register form: the 11-story concrete Brewhouse Tower (1962)'), 'material':('brick; concrete; stucco', 'National Register record and form: principal exterior materials brick, concrete, stucco')},
+ 'mollohan-mill-replete-wv':{'built_as':('grist mill', 'National Register form'), 'material':('wood', 'National Register form: two-storey frame mill of hewn post and beam on a cut sandstone foundation')},
+ 'parachute-jump-coney-island':{'built_as':('amusement ride', "Wikipedia: built as a parachute ride for the 1939 World's Fair"), 'height':('250 ft', 'Wikipedia: a 250 ft tower, 262 ft with its flagpole at the 1939 fair'), 'material':('steel', 'Wikipedia: an open-frame steel parachute tower')},
+ 'st-mary-star-of-the-sea-jackson-mi':{'material':('limestone', 'SAH Archipedia: a hammer-dressed limestone church'), 'style':('Romanesque Revival', 'SAH Archipedia: Romanesque Revival, reminiscent of German Rundbogenstil')},
+ 'union-church-presbyterian-ms':{'material':('wood', 'National Register form: a one-story clapboard building on brick piers')},
+ 'us-post-office-courthouse-dallas':{'built_as':('post office and federal courthouse', 'Wikipedia: built as the post office, courthouse and federal offices'), 'cost':('$2,300,000', 'Wikipedia: the allocation was raised to $2,300,000'), 'floors':('5', 'Wikipedia: 5 floors plus a basement'), 'material':('limestone', 'Wikipedia: steel-framed and clad in Indiana limestone'), 'now':('post office and apartments', 'Wikipedia: post office on the ground floor, apartments above since 2011'), 'style':('Renaissance Revival', 'Wikipedia: built in a Renaissance Revival style popular with the Treasury')},
+ 'wassaic-charcoal-kilns':{'built_as':('charcoal kilns', 'Millerton News'), 'material':('stone', 'Millerton News: two restored stone kilns with an inner lining of rock and concrete')},
+}
