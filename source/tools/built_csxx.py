@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bank-of-sparks-nv':('', '', '', '', 'Later: NPS record page npgallery 07001013 returned only 873 chars with no history text; form not read', ''),
+ 'church-of-the-blessed-sacrament-albany':('', '', '', '', "Later: parish history page blessedsacramentalbany.org/history: connection reset; The Evangelist gives only 'a year later' for the dedication", ''),
+ 'conser-building-overland-park-ks':('', '', '', '', 'Looked: Clio entry says built by Grant Conser in 1911 after an earlier building burned; no start or finish date', ''),
+ 'farmers-state-bank-ryckerts-lenexa-ks':('', '', '1923-05-14', 'opened', "Lenexa Historical Society page on the Ryckert's Market building: after 10 months of construction the new Farmer's State Bank building opened May 14, 1923; no start date given.", ''),
+ 'fine-arts-building-los-angeles':('', '', '', '', 'Looked: Wikipedia gives only completed in 1925 as a category; no dated start or finish in the text read', ''),
+ 'first-methodist-st-johnsville':('', '', '', '', 'Looked: Wikipedia says church built in 1879; no dated start or finish', ''),
+ 'griers-presbyterian-church-frogsboro':('', '', '', '', 'Looked: Wikipedia gives only a completion year (1856) in a category; no dated start or finish', ''),
+ 'keesler-bridge-greenwood':('', '', '', '', 'Looked: Greenwood Commonwealth and Delta Daily News say it opened in 1925 and give no start or finish date; NRHP form not read', ''),
+ 'mellenville-station':('', '', '', '', "Looked: Wikipedia gives only 'opened 1900'; no start or finish date", ''),
+ 'menifee-high-school-gymnasium':('', '', '', '', 'Looked: National Register form says constructed 1938 by the WPA; no dated start or finish', ''),
+ 'oneill-carnegie-library-ne':('', '', '', '', 'Looked: NRHP nomination: contract let April 23, 1913, excavation done early June 1913, keys handed over early February 1914, opened 1914; no groundbreaking, cornerstone, or exact opening day', ''),
+ 'peoria-lincoln-branch-carnegie-library':('', '', '1911-06-16', 'dedicated', 'Wikipedia, Lincoln Branch Peoria Public Library: construction began in 1910 and was completed the following year; the new building was dedicated June 16, 1911.', '', '1910'),
+ 'pond-meeting-house-china':('', '', '', '', 'Looked: Wikipedia text gives only a year (1807) as completed; no construction dates', ''),
+ 'roaring-run-furnace':('', '', '', '', 'Looked: Wikipedia gives only completed 1832 (category); no dated start or finish', ''),
+ 'rocklyn-chandler-house-dorchester':('', '', '', '', 'Looked: Canadian Register page says built in 1831; no start or finish date', ''),
+ 'st-barnabas-episcopal-troy':('', '', '', '', 'Looked: Wikipedia says built in 1895; no dated start or finish', ''),
+ 'sturgeon-point-light-harrisville':('', '', '', '', 'Looked: Wikipedia says the station was built in 1869; no day or month of start or finish found in the text', ''),
+ 'tom-porter-root-cellar-elliston':('', '', '', '', 'Looked: Canadian Register page says built in 1879 by Porter; no month, cornerstone or finish date', ''),
+ 'union-chapel-shelter-island-heights':('', '', '', '', 'Looked: Wikipedia says built in 1875; no start or finish date', ''),
+ 'warren-house-and-store-prospect-hill':('', '', '', '', 'Looked: Wikipedia gives only completed 1858 (category); no dated start or finish', ''),
+ 'waterford-historical-museum':('', '', '', '', 'Looked: HMdb marker says erected 1830 by Hugh White; marker text only, no dated start or finish', ''),
+ 'wyman-tavern-keene':('', '', '', '', 'Looked: Wikipedia says built in 1762 by Isaac Wyman; no dated start or finish', ''),
+}
