@@ -1,0 +1,11 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'ash-fork-bainbridge-steel-dam':{'built_as':('railroad water-supply dam', 'Wikipedia: built by the ATSF to supply water for railway operations'), 'cost':('$63,519', 'Wikipedia: total cost of US$63,519'), 'height':('46 ft', 'Route 66 News: the dam is 46 feet high'), 'material':('steel', 'Route 66 News: 24 curved 3/8 inch steel plates')},
+ 'covington-house-washington-ut':{'built_as':('house', 'Wikipedia: built for Mormon bishop Robert D. Covington'), 'floors':('2', 'Wikipedia: two stories and a basement'), 'material':('sandstone', 'Wikipedia: built of local red sandstone')},
+ 'german-methodist-church-la-crosse':{'built_as':('German Methodist church', 'La Crosse Public Library Archives: built in 1894 for the German Methodist Church'), 'material':('stone', 'La Crosse Public Library Archives (Crocker): rough stone used for the exterior'), 'now':('church', 'La Crosse Public Library Archives: Neighborhood City Church inhabits it'), 'style':('Romanesque', 'La Crosse Public Library Archives: discussed as one of the best Romanesque examples')},
+ 'springfield-post-office-1932-oh':{'built_as':('post office', 'Greater Springfield historic architecture page: Springfield Post Office'), 'now':('post office', 'Springfield News-Sun: the current post office opened in 1932')},
+ 'swansonville-church-port-ludlow':{'built_as':('community church', 'Peninsula Daily News: land given in 1903 for a nondenominational church')},
+ 'washington-relief-society-hall-ut':{'built_as':('Relief Society hall', 'Wikipedia: built for the local chapter of the Relief Society'), 'material':('adobe; stucco', 'Wikipedia: built as an adobe building in 1875, stuccoed in 1904'), 'style':('Greek Revival', 'Wikipedia and the Register record: Greek Revival')},
+ 'washington-school-utah':{'built_as':('elementary school', 'Register form'), 'floors':('2', 'Register form: a two-story stone structure'), 'material':('sandstone', 'Register form and Wikipedia: built of sandstone, rough-faced ashlar'), 'now':('museum', 'Wikipedia: the Washington City Historical Museum since 2003')},
+}
