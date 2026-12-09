@@ -1,0 +1,20 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L08c9b9fc64':('added', 'cuthbert-chapel-berthierville', 'Chapelle Cuthbert', 'Berthierville (46.0899, -73.1777)', ''),
+ 'L0ee6eab7cd':('nosource', '', 'Fall River City Hospital', 'Fall River, Massachusetts', "A video said only 'the city hospital' in Fall River; web searches found no source naming a Fall River City Hospital building, its site or its fate (only a discussion forum, which is not a source, and Truesdale Hospital, a different hospital), so which building is meant cannot be told"),
+ 'L225a24ff1d':('added', 'st-vincent-villa-fort-wayne', 'St. Vincent Villa (orphanage), North Wells Street', 'Fort Wayne, Indiana', ''),
+ 'L2d32969ff5':('added', 'arlington-rock-creek-stage-station-wy', 'Arlington (Rock Creek stage station)', 'I-80 and WY 13, Carbon County, WY (41.595, -106.2094)', ''),
+ 'L5277e19094':('added', 'sioux-city-fire-station-3', 'Sioux City Fire Station No. 3', 'Sioux City, IA (42.49552, -96.39433)', ''),
+ 'L595a11865d':('added', 'marquette-hall-loyola-new-orleans', 'Loyola College (now Loyola University)', 'New Orleans, Louisiana', ''),
+ 'L61ea0e28a3':('gone', '', 'Industrial Exposition Building, Minneapolis (or a Saint Paul hall; he was unsure)', 'Minneapolis, Minnesota', "Lost 1940 demolished. Wikipedia, Industrial Exposition Building: it stood from 1886 to 1940 by Main Street SE and Central Avenue SE, was torn down in 1940 for a Coca-Cola bottling plant, itself torn down in the 1980s, and the site is now condominiums. The video's speaker was unsure whether he meant a Saint Paul hall; none was identified"),
+ 'La64da67835':('added', 'black-rock-great-salt-lake', 'Black Rock resort ruins', 'Great Salt Lake, Tooele and Salt Lake counties (40.72503, -112.22774)', ''),
+ 'Ld6b972e51f':('gone', '', 'Deseret Gymnasium', 'Salt Lake City, Utah', "MormonWiki's Deseret Gym page: the first Deseret Gymnasium (completed 1910, where the Church Office Building now stands) was razed in 1965, and the second, built one block north of Temple Square, was torn down in 1997 for the Conference Center; the Mystery of Utah History blog agrees on the 1910 building's site. Nothing of either is left to see"),
+ 'Ldbc37a14b7':('added', 'farmers-state-bank-platte', 'Farmers State Bank of Platte', 'Platte, SD (43.3868, -98.8450)', ''),
+ 'Ldd1eff80c7':('gone', '', 'Drexel Building', 'Philadelphia, Pennsylvania', "Lost c1955 demolished. Drexel University's 'Drexel in Philly: The Founder's Old City' (2025): the Drexel Building at Fifth and Chestnut (1885, opened as the Drexel Building 1888) was bought by the federal government in the 1950s and demolished for Independence National Historical Park; the 1791 Library Hall was later rebuilt on its site. Drexel's 1854 Third Street bank was razed in 1976 for a parking lot. Nothing of either is left"),
+ 'Le02eaba7e0':('onmap', 'cleveland-state-hospital-oh', 'Cleveland State Hospital (asylum)', 'Cleveland, Ohio', ''),
+ 'Le716b317cc':('added', 'methodist-church-coeymans', 'Former Methodist Episcopal church (1836)', '36 Church Street, Coeymans (42.47454, -73.79567)', ''),
+ 'Lfa0e39679e':('added', 'ymca-tacoma-market-street', 'YMCA, perhaps the 1909–1910 building on Market Street', 'Tacoma, Washington', ''),
+ 'Lfb8fc93be0':('gone', '', 'Wyoming State Tuberculosis Sanitarium', 'Basin, WY, beside the Wyoming Retirement Center', "Asylum Projects' page on the Wyoming Tuberculosis Sanitorium gives its status as demolished and says the site is now the State Retirement Center; it says the door arch and emblem 'will be preserved' in a memorial garden, but no page found (Wyoming Department of Health, news) shows that the garden was made, so nothing is known to be there to see"),
+ 'Lff2d385400':('later', '', 'Site archéologique des Forges-Grondin', 'Saint-Boniface, QC (46.5036, -72.8689)', 'historicplaces.ca place-lieu.aspx?id=15241 reset the connection (Connection reset by peer) and the web fetch tool asked for approval; a web search for Forges-Grondin found nothing else'),
+}
