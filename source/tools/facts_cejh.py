@@ -1,0 +1,17 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'colora-meetinghouse':{'built_as':('Friends meeting house', 'Looked: the National Register record lists the architect as Unknown; the 1977 nomination form says the young men of the congregation built it under a stone mason and a carpenter it does not name')},
+ 'confederate-state-capitol-washington-ar':{'style':('Greek Revival', "Wikipedia's article on the Confederate State Capitol building at Washington, Arkansas gives Tillman L. Patterson as its architect (infobox)")},
+ 'edelman-schoolhouse-moore':{'built_as':('school', "Looked: the 2019 National Register nomination form says the designer and/or builder is not known (the design follows a plan in Burrowes' Pennsylvania School Architecture)")},
+ 'elmira-college-old-campus':{'style':('Classical Revival; Late Gothic Revival; Romanesque', "Looked: Wikipedia's Elmira College Old Campus article gives the architect only as Multiple and names nobody")},
+ 'henry-clay-furnace-coopers-rock':{'built_as':('iron furnace', 'The 1970 National Register nomination form: the furnace was built by Leonard Lamb for Tassie and Bissell (the Park Service record lists Lamb, Leonard; Wikipedia says built between 1834 and 1836 by Leonard Lamb)')},
+ 'ilfeld-memorial-chapel-las-vegas':{'style':('Tudor Revival', "Looked: the National Register record lists the architect as Unknown; the 1985 nomination sheet and Wikipedia's article name nobody")},
+ 'longmont-carnegie-library-co':{'style':('Renaissance Revival', "Wikipedia's article on the Longmont Carnegie Library: Benjamin C. Viney was its supervising architect, and the infobox says it was built by Wiggins & Sprague")},
+ 'minto-school-walsh-county-museum':{'built_as':('school', 'The 1991 National Register nomination form: architect John W. Ross of Grand Forks, assistant architect Ole A. Braseth of Grand Forks (his building superintendent); the building contractors were Anderson and Hunter of Grand Forks'), 'style':('Queen Anne; Romanesque', 'The 1991 National Register nomination form: architect John W. Ross of Grand Forks, assistant architect Ole A. Braseth of Grand Forks (his building superintendent); the building contractors were Anderson and Hunter of Grand Forks')},
+ 'mulford-farm-east-hampton':{'style':('English Colonial', "Looked: Wikipedia's Mulford Farmhouse article gives Josiah Hobart as builder/owner (the owner who had it built, not a named architect or tradesman) and names nobody else")},
+ 'sites-homestead-seneca-rocks':{'style':('Vernacular, log I house', "Looked: Wikipedia's article says the log house was built by Jacob Sites, the family who lived there, about 1839, and names no architect or other builder; the Forest Service's Sites Homestead page names nobody")},
+ 'six-principle-baptist-church':{'style':('Greek Revival', "Looked: Wikipedia's Six Principle Baptist Church article leaves the architect empty and names no builder")},
+ 'waterloo-village-nj':{'style':('Late Victorian', "Looked: Wikipedia's Waterloo Village article and the two HMdb markers on the canal features and the Morris Canal's inclined planes name no architect, engineer or builder of the village or Plane 4 West (the state parks page gave almost no text)")},
+ 'wells-memorial-library':{'style':('Tudor Revival; Arts and Crafts', "Looked: Wikipedia's Wells Memorial Library article, the Park Service's place page and the National Register record (11000289) name no architect or builder")},
+}
