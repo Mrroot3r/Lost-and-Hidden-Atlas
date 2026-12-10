@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'belmar-public-library-carnegie':{'style':('Colonial', "Belmar Public Library's own history page: 'The building is Colonial in style and Edward Tilton of New York was the architect', and the Carnegie Corporation adopted the plans as a standard. (Wikipedia's page on the library answered 429.)")},
+ 'cfi-steelworks-office-pueblo':{'style':('Mission/Spanish Revival', "Wikipedia, Minnequa Steel Works Office Building and Dispensary: the infobox (from the Register listing) gives the architects as 'Stickney, William W., Frederick Sterner'. (The Steelworks Center's own site answered 403.)")},
+ 'de-soto-high-school-city-hall-ks':{'style':('Collegiate Gothic', 'Read the Johnson County historic resources survey report (2009, Kansas Historical Society PDF), its paragraph on the 1919 brick De Soto High School: dedicated February 8, 1919, Collegiate Gothic; it names no architect or builder.')},
+ 'sanford-stower-houses-queensbury':{'style':('Federal', "Wikipedia, Sanford House (Queensbury): the infobox (from the Register listing) gives the architect as 'Jenkins, De Witt C.'; this is for the Sanford House only. Wikipedia's Asa Stower House page and the two historypointer records name nobody for the Stower House.")},
+ 'union-station-louisville':{'style':('Richardsonian Romanesque', 'Wikipedia, Union Station (Louisville): the infobox gives the architects as F.W. Mowbray and Col. Henry C. Wolters; the text says Wolters is credited with the design and supervision of the original structure and Mowbray was hired for the project, in the Richardsonian Romanesque style. Local contractors (not named) built all but the clock tower.')},
+ 'van-cortlandtville-schoolhouse':{'style':('Gothic Revival', "Read Wikipedia (Van Cortlandtville School; Gothic Revival) and the Van Cortlandtville Historical Society's about page: neither names an architect or builder.")},
+}
