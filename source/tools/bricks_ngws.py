@@ -1,0 +1,31 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+# or ('?', 'Looked: <what was seen>', '', '') for a look that settled nothing (tools/brick.py unsure)
+BRICK={
+ 'abandoned-pa-turnpike':('?', 'Looked: Picture shows only a stretch of weedy pavement; the place is a whole road with tunnels, so one view does not settle brick', '', ''),
+ 'allegheny-furnace-altoona':('?', 'Looked: Black-and-white 1989 photo: stone stack, a small arch that may be brick; colour cannot be told', '', ''),
+ 'bare-cove':('?', 'Looked: Pictures are pier pilings and a colorized aerial; no walls to judge', '', ''),
+ 'christman-sanctuary':('?', 'Looked: Only picture is a waterfall on the trail; no farm buildings', '', ''),
+ 'commercial-community-district-lexington-mo':('?', 'Looked: Article names no picture', '', ''),
+ 'county-fairgrounds-wpa-structures-grand-forks':('no', 'Entrance arches, gate pillars and walls built of rounded fieldstone/cobbles; no brick visible; https://commons.wikimedia.org/wiki/File:Grand_Forks_County_WPA_Structures.jpg', 'none', ''),
+ 'ebenezer-hills-farmhouse-colonie':('?', 'Looked: Article names no picture', '', ''),
+ 'epping-forest-duval-fl':('no', 'Mansion walls are yellow stucco under a clay-tile roof; no brick courses visible; https://en.wikipedia.org/wiki/Epping_Forest_(Jacksonville)', 'maybe', ''),
+ 'free-will-baptist-church-islesboro':('?', 'Looked: Article names no picture', '', ''),
+ 'gainesville-historic-district-sumter':('?', 'Looked: Picture shows one painted frame house in a whole district; does not settle the district', '', ''),
+ 'gila-pueblo-globe':('?', 'Looked: Only picture is a logo, not at Commons', '', ''),
+ 'gilboa-museum':('?', 'Looked: Article is about the reservoir; its pictures show the dam and flooded-town foundations, not the museum building', '', ''),
+ 'glendon-iron-works-hugh-moore-park':('?', 'Looked: Article names no picture', '', ''),
+ 'kiel-mill':('some', 'Fieldstone walls with a tall red brick octagonal chimney and a brick-pattern band under the eaves; https://commons.wikimedia.org/wiki/File:Kiel_Mill_(1).jpg', 'red', ''),
+ 'lawton-house-colonie':('?', 'Looked: Article names no picture', '', ''),
+ 'lock-12-historical-park-cheshire':('no', 'Lock chamber walled in dressed and rubble stone with wooden gates; neighbouring house is clapboard; no brick; https://commons.wikimedia.org/wiki/File:Farmington_canal_lock_12.jpg', 'none', ''),
+ 'manzanar-auditorium':('?', 'Looked: Pictures are 1942 barracks, entrance and aqueduct, not the auditorium; mostly black and white', '', ''),
+ 'moonville-tunnel':('no', 'West portal is grey cut stone/masonry with arch, no brick visible; https://commons.wikimedia.org/wiki/File:Moonville_tunnel.jpg', 'none', ''),
+ 'national-realty-building-tacoma':('?', "Looked: Only picture is a tinted c.1910s postcard drawing; colours are printer's, not a photograph of the walls", '', ''),
+ 'november-33-launch-facility':('?', "Looked: Article's only picture is Oscar-Zero, a different Minuteman site, so it does not show this place", '', ''),
+ 'onesquethaw-valley':('?', 'Looked: Only picture is a roadside marker in a field; no buildings shown', '', ''),
+ 'pine-ridge-presbyterian-church':('?', 'Looked: Article names no picture', '', ''),
+ 'rosendale-common-school-niskayuna':('?', 'Looked: Article names no picture', '', ''),
+ 'ruffner-mine-3-crusher':('?', 'Looked: Only picture is the quarry cliff, not the crusher', '', ''),
+ 'st-johns-church-williamsboro':('?', 'Looked: Article names no picture', '', ''),
+ 'strong-leather-mill-bainbridge':('?', 'Looked: Only picture is the Hovey house (clapboard, b&w), not the mill', '', ''),
+}
