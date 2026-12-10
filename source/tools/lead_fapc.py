@@ -1,0 +1,20 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L022879e58f':('nosource', '', 'Convent and Academy of the Holy Child Jesus', 'Cheyenne, Wyoming', "Read: the Wyoming SHPO booklet Historic Schools of Wyoming (2011) says the Academy of the Holy Child Jesus built its school just east of the Capitol in 1886 (1906 Stimson photo); Laramie County Library says it was founded 1884 in the first St. John's church at 21st and O'Neil and renamed St. Mary's; Wyoming State Archives finding aid and the Cornelia Connelly Library list (school 1884-1933). None says whether the 1886 building stands or gives its address"),
+ 'L03c4ce2ab8':('added', 'temple-emanuel-pearl-street-denver', 'Temple Emanuel (Denver has two, on Curtis Street and on Pearl Street)', 'Denver, Colorado', ''),
+ 'L10baaf9af8':('onmap', 'first-florence-courthouse', 'McFarland State Historic Park (first Pinal County Courthouse, 1877)', 'Florence, AZ', ''),
+ 'L12f8270d0c':('nosource', '', 'North Main Street well sites', 'Excelsior Springs, MO', "The 2012 Register multiple-property form for Excelsior Springs' mineral water resources says only that two of the most significant city-owned wells are at the end of N. Main Street and keep concrete well pads and metal manholes from 1935; it names neither well, gives no address or map spot, and says nothing of what a visitor can see from a public way. No other source found"),
+ 'L148f4ab315':('added', 'atlanta-municipal-auditorium-dahlberg-hall', 'Atlanta Auditorium-Armory', 'Atlanta, Georgia', ''),
+ 'L27f5022362':('onmap', 'st-andrews-episcopal-atlantic-city-wy', "St. Andrew's Episcopal Church", 'Atlantic City, Fremont County (42.4969, -108.7308 from the Register list)', ''),
+ 'L2b2c8691db':('added', 'kimballs-store-anchorage', "Fourth Avenue Theatre, Kimball's Store, Leopold David House, AEC cottages 23 and 25", 'Anchorage', ''),
+ 'L524d09093e':('added', 'mansfield-battlefield-la', 'Mansfield State Historic Site', 'DeSoto Parish, LA (32.01091, -93.66498)', ''),
+ 'L5759ec9034':('gone', '', 'Park School', 'Parkersburg, West Virginia', "Lost 1994 demolished. Parkersburg's Park School stood on the northeast corner of Seventh and Park, opened 1913; a local history site (electricearl.com/parkersburg/elementary.html, Jim Dawson) says it was demolished in the early 1990s and a photo caption says razed in 1994"),
+ 'L86ccc67e12':('onmap', 'lake-scranton-dam', 'gatehouse at the Lake Scranton dam', 'Scranton, Pennsylvania', ''),
+ 'L8cd4cdabfe':('added', 'st-james-ame-church-newark', 'High Street Presbyterian Church', 'Newark, New Jersey', ''),
+ 'L958b5577b0':('dropped', '', 'Homewood Iron Furnace', 'Homewood, PA (marker 40.81367, -80.32962)', "Beaver County Historical Research and Landmarks Foundation, Milestones vol. 24 no. 2 (1999), 'Iron Furnace Found': the stack is gone (its stone likely carried off); the writer found what he took to be the furnace's stone foundation, slag and coke mounds about 100 yards below the former Ellwood City dump near the Koppel Bridge, then Townsend Company property. Only one writer's identification, on company land with no public way described; HMdb 167530 says nothing survives at the marker"),
+ 'L9802c0c23f':('added', 'union-avenue-district-pueblo', 'Pueblo Union Avenue Historic Commercial District', 'Pueblo, CO (38.264167, -104.613333)', ''),
+ 'Lb6f5bec944':('onmap', 'north-high-school-denver', 'North High School, Denver', 'Denver, Colorado', ''),
+ 'Lcc2b22ef50':('later', '', 'University of Cincinnati College of Law', 'Cincinnati, Ohio', "UC News 'Bidding Farewell to the Corner…an Ode to the College of Law Building' (uc.edu/news/articles/2021/12/..., three addresses) and law.uc.edu/corner.html all answered HTTP 404 with no archived copy; Wikipedia only says the college was at Clifton Avenue and Calhoun Street until 2022, so which building and its fate were not read"),
+ 'Ld04e78e6e7':('added', 'goehners-marbleworks-lexington-mo', "Franklin Diner (about 1900), Goehner's Marbleworks (about 1857), Wright House (about 1840)", 'Lexington, MO', ''),
+}
