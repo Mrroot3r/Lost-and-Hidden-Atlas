@@ -1,0 +1,12 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bingham-hall-yale':{'built_as':('dormitory', 'Historic Buildings of Connecticut'), 'floors':('5', 'Buildings of New England: five stories with a nine-story corner tower'), 'material':('brownstone', 'Historic Buildings of Connecticut: Longmeadow brownstone and cast stone'), 'style':('Collegiate Gothic', 'Buildings of New England')},
+ 'columbia-richmond-college':{'built_as':('house', 'Virginia DHR: built for Philip Haxall'), 'material':('brick', 'Wikipedia: Federal style brick dwelling'), 'now':('apartments', 'Richmond BizSense 2016: the Columbia Apartments'), 'style':('Federal', 'Wikipedia and Virginia DHR')},
+ 'fort-harmony-site':{'built_as':('fort', 'National Register form: Fort Harmony constructed 1854'), 'lost':('1862 storm', 'HMdb marker text: abandoned in February 1862 following heavy storms that caused the walls to crumble'), 'material':('adobe; sandstone', 'National Register form: adobe brick with some rock in the foundation; interior foundations of local red sandstone')},
+ 'jacob-spears-house-distillery':{'built_as':('house; distillery', 'National Register records: Spears, Jacob, House and Spears, Jacob, Distillery'), 'material':('stone', 'Kentucky stone house survey sheets in the Register forms; ExploreKYHistory: stone storage barn for whiskey')},
+ 'jefferson-memorial-dc':{'built_as':('memorial', 'Wikipedia: a national memorial built in honor of Thomas Jefferson'), 'material':('marble', 'Wikipedia: white Imperial Danby marble from Vermont'), 'style':('Neoclassical', 'Wikipedia: built in neoclassical style')},
+ 'moulin-du-petit-pre-chateau-richer':{'built_as':('flour mill', 'Wikipedia: a water-powered flour mill'), 'fire':('1759 rebuilt', 'Wikipedia: burned by Wolfe in 1759, rebuilt by the Jesuits over the next five years')},
+ 'old-trails-bridge-topock':{'built_as':('road bridge', 'Wikipedia and Park Service'), 'material':('steel', 'Wikipedia: steel brace-ribbed through arch'), 'now':('pipeline bridge', 'Park Service: natural gas pipeline, which it still carries')},
+ 'our-lady-of-limerick-glenns-ferry':{'built_as':('church', 'National Register form'), 'material':('brick', 'National Register form: a rectangular white brick structure'), 'now':('church', 'Diocese of Boise list of churches'), 'style':('Late Gothic Revival; Romanesque', 'National Register record: styles Late Gothic Revival, Romanesque')},
+}
