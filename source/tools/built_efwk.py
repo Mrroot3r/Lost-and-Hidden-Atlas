@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'cedarmere-roslyn-harbor':('', '', '', '', 'Looked: Read the Roslyn Landmark Society profile and the Friends of Cedarmere page: only the 1994 museum opening and a restoration; no start or finish date for the house.', ''),
+ 'conimicut-light':('', '', '', '', 'Looked: Read Wikipedia: lists the lighthouse as completed in 1883 by category only; no cornerstone, start or finish day given in the text read.', ''),
+ 'culbertson-mansion-new-albany':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the Indiana Museum visit page read gave no building dates.', ''),
+ 'davenport-city-hall':('', '', '', '', 'Looked: Read Wikipedia: building listed as completed in 1895 by category; no cornerstone or finish date in the sentences read.', ''),
+ 'dayton-community-hall-wy':('', '', '', '', 'Looked: Read the Park Service record and form text: only significant year 1936; no start or finish day found.', ''),
+ 'helmcken-house':('', '', '', '', "Looked: Read Wikipedia: only 'built 1852' (category); no start or finish date.", ''),
+ 'ironmasters-mansion-pine-grove':('', '', '', '', 'Looked: Read Appalachian Trail Museum history and FAQ pages: only the 2011 hostel reopening; no building dates.', ''),
+ 'martinez-store-benson-museum':('', '', '', '', 'Looked: Read the Register form 94000073: only the 1921 year; no start or finish day.', ''),
+ 'mennonite-heritage-farm-croghan':('', '', '', '', "Looked: Read Wikipedia and the NYGenWeb page: only 'completed in 1845' by category; no dates of start or finish.", ''),
+ 'municipal-auditorium-kansas-city-mo':('', '', '', '', 'Looked: Read Wikipedia: says only that it opened in 1935 (a year, no start); no other source read.', ''),
+ 'nypl-morrisania-library':('', '', '', '', 'Looked: Read Historic Districts Council and Six to Celebrate pages: no cornerstone, start or opening date found.', ''),
+ 'ofarrell-cabin-boise':('', '', '', '', "Looked: Read HMdb marker page and the National Register nomination: no start or finish dates beyond 'built in 1863'; later restorations only.", ''),
+ 'red-lodge-carnegie-library-mt':('', '', '1920-03', 'occupied', 'Montana historic sign page (historicmt.org): construction began in 1919, and in March of 1920 the city library moved into its new quarters.', '', '1919'),
+ 'rollins-carnegie-hall-winter-park':('', '', '1909-02-18', 'opened', "University of North Florida digital commons page on Andrew Carnegie Hall: built between 1908 and 1909 and formally opened as the school's first dedicated library building on February 18, 1909.", ''),
+ 'scottish-rite-temple-kck':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the Kansas register summary was not read.', ''),
+ 'spencer-carnegie-library-ne':('', '', '', '', 'Looked: Read the Boyd County NEGenWeb page: only the $8,000 Carnegie grant of 1915; no start or finish for the building. The Nebraska Carnegie nomination was searched and its text has no Spencer entry dates.', ''),
+ 'st-pauls-church-new-haven':('', '', '', '', 'Looked: Read Buildings of New England page: no cornerstone or dedication date found in the text read.', ''),
+ 'tocoma-netherlands-hotel-kc':('', '', '', '', 'National Register form (Missouri State Historic Preservation Office copy): the Netherlands Hotel began construction in June of 1927 as the Tocoma; the form gives 1927 and 1928 as its dates and does not name a day or a finish.', 'Form says the buildings were not totally completed when the present owners bought them; no finish date given.', '1927-06'),
+ 'troy-manufacturing-mill-cohoes':('', '', '', '', 'Looked: Read HMdb marker for the first power mill: no cornerstone, start or finish date.', ''),
+ 'union-county-jail-union':('', '', '', '', "Looked: Read Wikipedia: only 'completed in 1823' by category; no start or day.", ''),
+ 'wymore-carnegie-library-ne':('', '', '', '', 'Later: libraries.ne.gov/wymore reset the connection; the Nebraska Carnegie nomination text had no Wymore dates.', ''),
+}
