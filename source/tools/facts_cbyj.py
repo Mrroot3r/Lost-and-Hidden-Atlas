@@ -1,0 +1,14 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bank-of-pilot-mountain':{'style':('Queen Anne', 'Wikipedia article and the National Register record 97001497 (no architect listed; the form is not digitized): neither names an architect or builder.')},
+ 'east-village-meetinghouse':{'style':('Greek Revival', 'Wikipedia, East Village Meetinghouse: the building team that put it up in 1833-34 was led by Truman and Stillman Kelton (its infobox lists them under architects); no designer is named apart from them.')},
+ 'estherville-carnegie-library-ia':{'style':('Classical Revival', 'Carnegie Libraries in Iowa Project, Estherville page: gives the architect as A. M. Jefferis and the contractor as D. E. Stoner.')},
+ 'holland-congregational-church-vt':{'style':('Greek Revival', 'Wikipedia, Holland Congregational Church: its infobox (National Register 86003411) lists William Hall and Martin Ferrin as architects.')},
+ 'oliver-bates-house-henderson':{'style':('Federal', 'Wikipedia (Cyrus Bates House; infobox architect blank) and the HMdb page: neither names an architect or builder.')},
+ 'queensbury-hotel-glens-falls':{'style':('Colonial Revival', 'Wikipedia (Queensbury Hotel) and the GlensFalls.com history page: neither names an architect or builder.')},
+ 'scotia-post-office':{'style':('Colonial Revival', 'Wikipedia, United States Post Office (Scotia, New York): Louis A. Simon, then Supervising Architect at the Treasury Department, handled the design.')},
+ 'st-augustine-water-works':{'built_as':('water works pumping station', "National Register nomination 13001134: Architect/Builder 'Hazelhurst, J.N., P.E./Guild and White Inc'; J. N. Hazelhurst was the supervising engineer of the 1896-98 works, the Chattanooga contracting firm Guild and White (Jo Conn Guild) built them, and the St. Augustine architect Francis A. Hollingsworth designed the 1928 conversion to a community center."), 'style':('Masonry Vernacular', "National Register nomination 13001134: Architect/Builder 'Hazelhurst, J.N., P.E./Guild and White Inc'; J. N. Hazelhurst was the supervising engineer of the 1896-98 works, the Chattanooga contracting firm Guild and White (Jo Conn Guild) built them, and the St. Augustine architect Francis A. Hollingsworth designed the 1928 conversion to a community center.")},
+ 'thomasville-depot':{'style':('Mission/Spanish Revival', "National Register record 88000609 lists as architects/builders the Atlantic Coast Line Railroad and W.H. Little & W.C. Philips; Wikipedia's infobox gives Atlantic Coast Line Railroad as architect and Little and Philips as the builders.")},
+ 'union-church-pocantico-hills':{'style':('Late Gothic Revival', 'Wikipedia, Union Church of Pocantico Hills: its infobox (from the National Register listing 02000447) gives the architect as Ludwig W. Eisinger.')},
+}
