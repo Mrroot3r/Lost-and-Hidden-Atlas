@@ -1,0 +1,20 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L2e335a9849':('added', 'merchant-hotel-shanghai-tunnels-portland', 'the Shanghai tunnels (Old Portland Underground), Old Town Chinatown', 'Portland, Oregon', ''),
+ 'L580bab3af1':('nosource', '', 'post office of about 1905', 'Atlantic City, New Jersey', "Preservation New Jersey's page on the Atlantic City Post Office: the main post office there was a New Deal building of 1935-1937, demolished from April 2010 for the widening of Martin Luther King Jr. Boulevard; no source read names a post office of about 1905 or says whether one stands, so which building the video meant cannot be told"),
+ 'L58ec147a44':('onmap', 'mobile-ohio-depot-aberdeen', 'Mobile and Ohio Railroad Depot', 'Aberdeen, MS (33.8261, -88.5514)', ''),
+ 'L5d3be05a5a':('nosource', '', 'First Baptist Church Dallas, Sunday school building', 'Dallas, Texas', 'Texas Historical Commission marker text (Atlas 5113006689) and the Dallas Morning News (January 5, 2025) cover the 1890 red-brick sanctuary, burned July 19, 2024 and mostly demolished in 2025 with two walls kept for a rebuild due about 2028; neither names a separate historic Sunday school building, so which building the video meant cannot be told'),
+ 'L6c48b940d1':('gone', '', 'Orpheum Theatre', 'Kansas City, Missouri', 'Lost 1961 demolished. Legends of America, Lost Orpheum Theatres in Kansas City: the first Orpheum on 9th Street (opened 1898) was razed in 1922; the second, at 1212 Baltimore (opened December 26, 1914), was razed in 1961 and the Muehlebach convention center took its place'),
+ 'L87cd7be613':('gone', '', 'Parkis Mills', 'Galway, NY (HMdb 313675, 43.03965, -74.01266)', 'Lost 1980 fire. HMdb marker 313675 quotes the Galway Preservation Society Journal (May 2016): the mill closed in 1931 and the vacant building was burned by the Galway Fire Department in 1980; only the marker at Parkis Mill Road and Alexander Road and the creek remain to see'),
+ 'L9048c323be':('onmap', 'doheny-memorial-library-usc', 'Doheny Memorial Library, USC', 'Los Angeles, California', ''),
+ 'La4be6edeaa':('gone', '', 'Site of Iron Forge, Bellvale', 'Warwick, NY (HMdb 301891, 41.25293, -74.30769)', 'HMdb marker 301891: a 1932 state marker at Iron Forge Road and Lower Wisner Road says the forge was built 1745 and closed about 1750; no source found describing any remains, so there is nothing beyond the roadside marker'),
+ 'La7340408f7':('onmap', 'okak-mission-labrador', 'Okak Moravian mission', 'Labrador coast (57.5648, -61.9809)', ''),
+ 'Ld78a11cc7b':('added', 'sofia-hotel-pickwick-san-diego', 'Pickwick Hotel', 'San Diego, California', ''),
+ 'Le01d216c49':('nosource', '', "Chaddock Boys' School (Chaddock College)", 'Quincy, Illinois', "Wikipedia (Chaddock College) gives the school's history (Methodist academy 1853, Chaddock College 1878, Chaddock Boys' School 1899, a three-storey brick building paid for by Vickers) but no address, no date for the present buildings and nothing on whether they stand; searches found no register listing, Illinois recordation or owner's page for the campus, which closed as a school in 2023"),
+ 'Le457a56f65':('onmap', 'iron-hill-ore-pits', 'Iron Hill ore pit (exact spot)', 'Newark, DE (39.6395, -75.7555, about 100 m NE of the trail lot)', ''),
+ 'Le519391368':('onmap', 'fort-plain-museum', "Fort Plain Conservation Area and the fort's earthworks", 'Fort Plain (OSM fort point 42.93912, -74.63221)', ''),
+ 'Lec64395cd3':('onmap', 'lehigh-canal-lock-22-mud-run', 'Mud Run disaster (1888)', 'Lehigh Gorge near Lock 22, PA (40.9877, -75.7135)', ''),
+ 'Lecdfac781c':('onmap', 'cecils-mill-great-mills', "Cecil's Mill, Point No Point", 'MD', ''),
+ 'Lf2bbdd5a8f':('nosource', '', 'Phi Kappa Psi fraternity house', 'Ann Arbor, Michigan', "Ann Arbor District Library pages (node 2711, 111264) say only that Phi Kappa Psi moved in 1892 into merchant Chauncey Millen's house at Washtenaw and Hill; no source read says whether that house stands, when the present chapter house was built, or which building the video showed"),
+}
