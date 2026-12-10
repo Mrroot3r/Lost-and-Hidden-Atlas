@@ -33,8 +33,8 @@ was cleared, but no page said this building went); SD School for the Deaf (likel
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| California State Bank Building (old Sutter Club rooms) | Sacramento, CA (NW corner 4th and J) | Nacht & Lewis: opened 1890, Ione stone, Sutter Club on top three floors, Hemmings rooms of 1910 | Whether it stands (West End redevelopment cleared that area) |
-| Columbia Theatre remnant | Columbia, MO, 1103 E. Broadway | Cinema Treasures: 1907 theatre, top two floors lost to fire 1929, ground floor kept | A second source and what stands today |
+
+None new: every lead handed out was closed in tools/lead_cvaa.py.
 
 ## Tips
 - The Lockhouse 28 HMdb marker page gives a position in degrees and minutes; page.py --all prints it.
