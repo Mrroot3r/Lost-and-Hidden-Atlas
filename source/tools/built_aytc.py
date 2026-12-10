@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'beardstown-carnegie-library-city-hall':('', '', '', '', 'Looked: Read Wikipedia Carnegie list: grant January 22, 1903 only; no build dates.', ''),
+ 'belfast-st-johns-church':('', '', '', '', "Looked: Read Canadian Register of Historic Places: project advertised and awarded in 1824; no start or finish date; the church's own page gave no build dates.", ''),
+ 'belmont-house-lincoln':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: largely constructed about 1820; no dates.', ''),
+ 'carey-dome-lookout-id':('', '', '', '', 'Looked: Read Wikipedia and NRHP record/form: tower assembled 1934 (year only), cabin 1943; no dates.', ''),
+ 'central-fire-station-davenport':('', '', '1902', 'opened', "Wikipedia, Central Fire Station (Davenport, Iowa): 'The building was opened in 1902'; no start date given.", ''),
+ 'central-wisconsin-state-fair-round-barn':('', '', '1916', 'completed', "National Register form (97000269): 'The round barn was completed in time for the first fair held from August 29 through September 1, 1916'; built 1915-1916 with no start day given.", "Wikipedia (World's Largest Round Barn) also says construction completed in 1916."),
+ 'first-old-school-baptist-denver':('', '', '', '', "Looked: Read the Roxbury town history page and Wikipedia county list: no clear date for this church's start or finish (a 1894 dedication on the page belongs to another church).", ''),
+ 'german-methodist-church-la-crosse':('', '', '', '', 'Looked: Read two La Crosse Public Library Archives pages: built in 1894; no cornerstone or finish date.', ''),
+ 'gilbert-stuart-birthplace':('', '', '', '', "Looked: Read Wikipedia: house of 1751, restored 1930 and opened as museum 1931 (a restoration, not the building's finish); no dates for the original build.", ''),
+ 'harrisburg-technical-high-school':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; the NRHP record read gave no dates.', ''),
+ 'harrisburg-transportation-center':('', '', '1887-11-23', 'opened', "Wikipedia, Harrisburg Transportation Center: the infobox says 'Opened November 23, 1887' and the text says the building was constructed by 1887; no start date given.", ''),
+ 'hund-school-leavenworth-ks':('', '', '1939', 'completed', "National Register form (00000158): 'This building burned in 1939, and the current Hund School ... was completed by the fall of that same year'.", ''),
+ 'ivy-green-tuscumbia':('', '', '', '', 'Looked: Read Wikipedia and the admission page: house of 1820; no start or finish date.', ''),
+ 'john-hancock-warehouse-york':('', '', '', '', 'Looked: Read Wikipedia and the admission page: mid-1700s; no dates.', ''),
+ 'keith-branch-ford-upper-jay':('', '', '', '', 'Looked: Read Wikipedia and NRHP record/form: circa 1920 only; no dates.', ''),
+ 'ket-hing-society-hall-keokea':('', '', '', '', "Looked: Read Wikipedia Chinese Society Halls on Maui ('erected in 1907') and the NRHP record: bare year only.", ''),
+ 'kirby-building-dallas':('', '', '1913', 'completed', "Wikipedia, Kirby Building: 'The structure was completed in 1913 by beer magnate Adolphus Busch'; no start date given.", ''),
+ 'liberty-monument-ticonderoga':('', '', '', '', 'Looked: Read Wikipedia: completed 1924 only (category line); no dates.', ''),
+ 'mill-valley-carnegie-library-ca':('', '', '', '', 'Looked: Read Wikipedia Carnegie list (grant January 18, 1910 only, a grant not a build date) and the NRHP record: no start or finish.', ''),
+ 'sag-harbor-whaling-museum':('', '', '', '', 'Looked: Read Wikipedia and the museum visit page: built 1845 as a house; no cornerstone or finish date.', ''),
+ 'stetson-sampson-hall-deland':('', '', '', '', 'Looked: Read Wikipedia Stetson campus district page: no dates for the library.', ''),
+ 'torreon-lincoln-nm':('', '', '', '', 'Looked: Read the Lincoln Historic District nomination and HMdb marker: built circa 1850s; no dates.', ''),
+ 'uw-music-hall-madison':('', '', '', '', 'Looked: Read Wikipedia Bascom Hill section on Music Hall (1879): gives only the year and later renamings; no cornerstone or finish date.', ''),
+ 'villa-zorayda':('', '', '', '', 'Looked: Read Wikipedia and the St. Augustine visitor bureau page: built 1883 for Franklin Smith, museum from 1933; no start or finish date.', ''),
+}
