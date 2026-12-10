@@ -7,4 +7,4 @@
 - Recorded as later: 2. Sanctuary River Cabin: Wikipedia answered HTTP 429. Zimmerman House, Lawrence: its source was not read this run; no page failed.
 - Not reached: Silvers Garage, Excelsior Springs; Sitka Pioneers' Home (Wikipedia's 1913 opening is the earlier home, not left on the record).
 - Marked "Seems impossible": none.
-- Hesitations: Jefferson City start is a bare year ("construction began in 1900", Clio). Lethbridge finish is "riveting completed August 1909"; Wikipedia's infobox says opened 1909 (in the note). Trinity Lutheran start is "spring 1790", recorded as April, which may be wrong by a month; the source gives no month.
+- Hesitations: Jefferson City start is a bare year ("construction began in 1900", Clio). Lethbridge finish is "riveting completed August 1909"; Wikipedia's infobox says opened 1909 (in the note). Trinity Lutheran start is "spring 1790", recorded as 1790 only (the source says spring).

@@ -21,7 +21,7 @@ BUILT={
  'stewartfield-spring-hill-mobile':('', '', '', '', "Looked: Read Wikipedia: only a category 'completed in 1849'; no dated start or finish given.", ''),
  'summerside-law-courts':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: built 1873 (listed span 1873-1874), designer and builder named; no day or month for start or finish.', ''),
  'tredegar-iron-works':('', '', '', '', 'Looked: Read Wikipedia: works opened 1837 (year only); no start date.', ''),
- 'trinity-lutheran-stone-arabia':('', '', '1792-07-01', 'dedicated', 'Montgomery County Historian article: work began on the present structure in the spring of 1790; Rev. Grotz oversaw dedication of the new wooden-framed church July 1, 1792.', '', '1790-04'),
+ 'trinity-lutheran-stone-arabia':('', '', '1792-07-01', 'dedicated', 'Montgomery County Historian article: work began on the present structure in the spring of 1790; Rev. Grotz oversaw dedication of the new wooden-framed church July 1, 1792.', '', '1790'),
  'vilna-pool-hall-and-barbershop':('', '', '', '', 'Looked: Read Canadian Register and Lakeland Today: built 1921 by Steve Pawluk, year only.', ''),
  'zimmerman-house-lawrence-ks':('', '', '', '', 'Later: NRHP form not read this run (ran out of time).', ''),
 }
