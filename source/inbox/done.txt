@@ -43,3 +43,4 @@ form-82938c3a8b  lead "Photo spot · church", Madison Avenue, Albany: added as m
 form-61a8ec735c  lead "Photo spot", Madison Avenue, Albany, same point as form-82938c3a8b: same place, December 7, 2026
 form-b6782b25f4  visit report "Photo spot", 5 Englewood Place, Albany: added as 5-englewood-place-albany (Wikipedia), December 7, 2026
 form-ec4a1dbefb  lead "Photo spot · huge tree", 5 Englewood Place, Albany, same point as form-b6782b25f4: same place, December 7, 2026
+form-b6adaaab84  visit report "Photo spot · bricks" (signed by the owner's phone), at 761 Madison Avenue, Albany, 20 m from 759-madison-avenue-albany: no source says what the bricks are; nothing changed on the map, kept as a lead in notes/inbox_albany_2026-12-10.md, December 10, 2026
