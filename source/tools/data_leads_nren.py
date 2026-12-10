@@ -46,7 +46,7 @@ N('maison-racine-sainte-anne-de-beaupre','Maison Racine','Sainte-Anne-de-Beaupr�
   links=[['Canadian Register of Historic Places: Maison Racine','https://historicplaces.ca/en/rep-reg/place-lieu.aspx?id=1739']],
   brick='no',bcol='none',conf='mixed'),
 
-N('phillis-wheatley-school-willis-chapel-kc','Phillis Wheatley School and Willis Chapel AME Church, Kansas City','Kansas City','kcmo','civic','standing',39.02628,-94.55237,'exact','view','drive','','1928–',
+N('phillis-wheatley-school-willis-chapel-kc','Phillis Wheatley School and Willis Chapel AME Church, Kansas City','Kansas City','kcmo','worship','standing',39.02628,-94.55237,'exact','view','drive','','1928–',
   'The old Wheatley public school of the 54th Street neighbourhood, a Black community platted as Mozier Place in 1887 and Dunbar Park in 1911. The school began at 54th Street and Prospect Avenue on land given by Ann Mozier; in 1928 its two one-room buildings were moved here to 54th Street and South Benton and a two-room school was added beside them. After the school closed in the 1950s, Willis Chapel AME Church bought the buildings. It was listed on the National Register in January 2026 under the study of African American heritage in Kansas City.',
   look='The school buildings at 5332 South Benton Avenue, used by the church; all three show in the 1940 tax photographs. A recent photograph on Wikimedia Commons shows the church as a long low building in grey siding with a slender steeple and a covered entrance; how much of each school building is inside it, and the interior, were not checked.',
   accn='An active church: look from South Benton Avenue. Service times not checked.',
