@@ -1,0 +1,22 @@
+# leads_cjqq: Leads settled: a 1704 stone house, a Worcester YWCA, a Vancouver bank, an Idaho depot, a Bozeman mansion
+state: British Columbia, Idaho, Massachusetts, Montana, Pennsylvania
+region: bc, id, mt, pae, worc
+date: 2026-12-10
+places: 5
+file: data_leads_cjqq.py
+
+## What this batch is
+A scheduled leads run: sixteen leads handed out by `leadq.py next 16`. 5 added, 0 onmap, 5 gone, 2 dropped, 3 nosource, 1 later, 0 not reached. Added: the William Brinton 1704 House near Chadds Ford (Wikipedia and the Brinton Association's own front page, which gave the hours and admission); the former Worcester YWCA at 6 Chatham Street (no Park Service record or form online for 100009287; read in the Massachusetts Historical Commission's minutes of June 14, 2023, which summarise the nomination, and Wikipedia); the Merchants Bank at 1 West Hastings, Vancouver (Vancouver Heritage Foundation site finder only; Canada's Historic Places reset the connection; `conf='mixed'`); the Blackfoot Railway Depot, now the Idaho Potato Museum (Wikipedia and the Park Service record 74000731; the museum's own site answered 403, so `hours='?'`); the Story Mansion, Bozeman (the Montana Historical Society marker on HMdb and the Friends of the Story Mansion events page). Gone: the Pincolini Hotel, Reno (fire 2006); the First Methodist Episcopal Church, Akron, the Akron Plan church (burned 1911, Downtown Akron Partnership's High Street page); the Arcade Building, Philadelphia (HABS PA-1083: demolished 1969); the 1896 Fresno High School on O Street (PCAD: demolished, no year); Captain John Young's home at the end of the Million Dollar Pier, Atlantic City (demolished 1953, Atlantic City Weekly). Dropped: the Jeremiah Fowler House, Lubec (an ordinary private house); the Athelstan Club, Mobile (the 1875 building survives only as a 1930s remodel, the 1902 clubhouse was wrecked in 1970, the present clubhouse is a 1971 modern building of a private club). Nosource: the "Old Iron Works" point near Spragueville (nothing ties the OpenStreetMap point to a ruin); Lewis Hall at St. Ambrose (only a catalog sentence: 1930, four storeys); Warehouse Row, Fresno (what stands of 754 and 764 P Street is not said anywhere read, and the satellite shows a large new building on the stretch, so it was written up and then taken out). Later: the Frisco depot, Wichita (the downtown tour's stop "Frisco Depot and the Wichita Eagle" is drawn by script and gave no text). Not checked: red brick for all five (no source gives the colour; no Commons picture fitted the bank or the mansion); parking at the Brinton house; the Story Mansion open house is from the Friends' events page, whose other events are of earlier years, so the monthly open house may have changed. The Blackfoot depot earns the "Seems impossible" mark from Wikipedia's dates (work began October 1912, finished August 15, 1913).
+
+Pages that failed: historicplaces.ca (connection reset), idahopotatomuseum.com (403), akron.thomconte.com (reset), skyrisecities.com (403), nhturnbulls.org (503), design.upenn.edu (403), pocketsights.com (drawn by script).
+
+Hesitated: the Merchants Bank rests on one page, which spells the architects "Someroell and Putnam" (recorded as Somervell and Putnam, with the page's spelling in `archw`); the Story Mansion's architect is C. S. Haire on the marker, while an earlier note said the district form names Fred F. Willson among others (not read here); the Athelstan Club as dropped rather than onmap or added; Fresno High as gone although PCAD calls the building on that block "the White School" (Wikipedia places the 1896 building on the same block).
+
+## Leads
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Warehouse Row (Western Meat Co. 754, Wormser Furniture 764) | Fresno, CA (702 to 764 P Street) | Historic Fresno tour: 1903 to 1910; ice plant brick parts demolished 2008, its 1928 concrete section left | Whether 754 and 764 still stand; the satellite shows a large new building on the stretch |
+
+## Tips
+- `photo_find.py look` on two places took about six minutes unlogged: start it in the background at once and write the note meanwhile.
+- For a Register listing with no Park Service record (recent listings such as 100009287 in Massachusetts), the Massachusetts Historical Commission's meeting minutes PDFs summarise each nomination presented, with architects and dates; search the listing's name with "meeting minutes" on sec.state.ma.us.
