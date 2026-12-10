@@ -35,7 +35,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   full:
-    runs-on: ubuntu-latest
+    # A named image, not ubuntu-latest: on December 10, 2026 some machines of the newest ubuntu-26.04 image had no list of
+    # Ubuntu's own packages (actions/runner-images issue 15501), the test browser's fonts could not be installed, and a
+    # finished pull request sat open. Move to a newer image on purpose, with a full run (source/tools/workflow_test.py).
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
       contents: read

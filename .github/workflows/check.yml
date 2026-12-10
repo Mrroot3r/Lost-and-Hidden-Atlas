@@ -8,7 +8,10 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # A named image, not ubuntu-latest: on December 10, 2026 some machines of the newest ubuntu-26.04 image had no list of
+    # Ubuntu's own packages (actions/runner-images issue 15501), the test browser's fonts could not be installed, and a
+    # finished pull request sat open. Move to a newer image on purpose, with a full run (source/tools/workflow_test.py).
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     # This job runs the pull request's own files (the place lists are Python), so it gets a token that can only read.
     permissions:
@@ -23,6 +26,7 @@ jobs:
           python3 source/tools/plainwords_test.py | tail -1
           python3 source/tools/placepick_test.py
           python3 source/tools/spotlines_test.py
+          python3 source/tools/workflow_test.py | tail -1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,7 +58,7 @@ jobs:
   merge:
     needs: check
     if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
@@ -84,5 +88,11 @@ jobs:
             sleep $((i*20))
           done
           echo "Merged #$PR as research only, labelled not double-checked."
-          # a merge made by a workflow starts no other workflow, so ask for the site build by name
-          gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "Started the site build."
+          # a merge made by a workflow starts no other workflow, so ask for the site build by name. GitHub now and then answers
+          # that with a 500 (December 10, 2026: #1998 had merged, this job ended red and no site build was started), so ask
+          # up to three times. Two builds started by mistake do no harm: the later one publishes.
+          for i in 1 2 3; do
+            if gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main; then echo "Started the site build."; break; fi
+            if [ "$i" = 3 ]; then echo "::error::#$PR is merged, but GitHub refused three times to start the site build. The next merge starts one, or start it by hand: gh workflow run site.yml --ref main"; exit 1; fi
+            sleep $((i*20))
+          done

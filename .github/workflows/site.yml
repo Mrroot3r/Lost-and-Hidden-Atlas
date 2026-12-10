@@ -17,7 +17,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # A named image, not ubuntu-latest: on December 10, 2026 some machines of the newest ubuntu-26.04 image had no list of
+    # Ubuntu's own packages (actions/runner-images issue 15501), the test browser's fonts could not be installed, and a
+    # finished pull request sat open. Move to a newer image on purpose, with a full run (source/tools/workflow_test.py).
+    runs-on: ubuntu-24.04
     timeout-minutes: 45          # a build takes about five minutes; one that hangs would hold up every later merge
     steps:
       - uses: actions/checkout@v4
@@ -91,4 +94,4 @@ jobs:
           # a change to source/src/app.css alone (the sideways-phone layout, November 2026) changes none of the three
           # built scripts, and without this line the phone would never get it.
           if [ -z "$APP" ] && [ -n "$BEFORE" ] && gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.files[].filename' 2>/dev/null | grep -q '^android-app/\|^source/src/'; then APP=yes; fi
-          if [ "$APP" = "yes" ]; then gh workflow run app.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "Started the app build."; else echo "The app's code did not change."; fi
+          if [ "$APP" = "yes" ]; then bash source/tools/retry.sh gh workflow run app.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "Started the app build."; else echo "The app's code did not change."; fi      # tried again when GitHub answers with a 500

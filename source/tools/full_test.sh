@@ -31,6 +31,7 @@ cd "${TMPDIR:-/tmp}"
 sec "check.py (sources)" 4 python3 "$T/check.py" "$REPO" --sources
 py lidar_test.py; py tidy_test.py; py leadq_test.py; py inboxrule_test.py; py sigrule_test.py; py inbox_sig_test.py; py form_test.py; py health_test.py; py photo_find_test.py; py ownphoto_test.py; py photo_inbox_test.py; py loc_find_test.py; py make_test.py
 sec retry_test.sh 2 bash "$T/retry_test.sh"
+py workflow_test.py "$REPO"
 py brick_test.py; py fact_test.py; py waiting_test.py; py publish_test.py "$REPO"; py placepick_test.py; py spotlines_test.py; py videos_test.py
 py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; py arch_test.py; py stone_test.py; py builtrule_test.py; py steady_test.py
 js pins_test.js; js track_test.js; js debug_test.js; js logtab_test.js; js guide_test.js; js light_test.js; js sign_test.js; js try_test.js; js sendphoto_test.js; js sentstatus_test.js; js gallery_test.js; js receiver_test.js 3
