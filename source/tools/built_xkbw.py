@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bennington-railroad-station':('', '', '1898', 'completed', "National Register nomination: 'The new station was then erected and completed in 1898'; no start date.", ''),
+ 'copake-falls-methodist-church-museum':('', '', '', '', 'Looked: Wikipedia page read: only a category year (1892); no dedication date in the text matched.', ''),
+ 'fort-mackenzie-sheridan-wy':('', '', '', '', 'Looked: Wikipedia and NPS record read; neither gives a start or finish date for the buildings.', ''),
+ 'gaines-cobblestone-schoolhouse':('', '', '', '', 'Looked: Wikipedia page read: gives only 1832 as the year in a category; no start or finish date.', ''),
+ 'haliburton-house-woody-point':('', '', '', '', 'Looked: Canadian Register page read: gives only the span 1898 to 1900 as significant dates; no start or finish date.', ''),
+ 'jerusalem-mill-village':('', '', '1772', 'completed', "Wikipedia (Jerusalem Mill Village): 'The fourth mill, Jerusalem Mill, was completed in 1772'; no start date.", ''),
+ 'kansas-city-southern-railway-building-mo':('', '', '', '', 'Later: Wikipedia answered 429 and no other source was read', ''),
+ 'lancaster-county-courthouse-sc':('', '', '', '', 'Looked: Wikipedia page read: only says courthouse completed 1828 listing category and 2012 new courthouse; no start or finish date in text matched.', ''),
+ 'leland-hotel-detroit':('', '', '', '', 'Later: Wikipedia answered 429 on two tries', ''),
+ 'mckay-avenue-school-edmonton':('', '1904', '1905-09-01', 'opened', 'Wikipedia (McKay Avenue School): Lord Minto laid the cornerstone in 1904; construction was completed and the building opened on 1 September 1905. Canadian Register of Historic Places agrees: built 1904-1905, cornerstone laid 1904.', ''),
+ 'morse-federal-building-lowell':('', '', '1932-01', 'opened', 'City of Lowell Historic Board page: construction began on the post office in August 1930; it opened in January 1932.', '', '1930-08'),
+ 'morse-house-lawrence-ks':('', '', '', '', "National Register nomination: 'In 1888 began work on the 1041 Tennessee Street house'; the nomination dates the house 1888-1889 but gives no finish date.", '', '1888'),
+ 'navajo-bridge-marble-canyon':('', '', '', '', 'Later: Wikipedia answered 429; NPS record not read for dates', ''),
+ 'old-national-bank-building-spokane':('1910-03', '', '1910', 'completed', "Wikipedia (U.S. Bank Building, Spokane): 'broke ground in March 1910 and was completed a mere eight months later, opening its doors to the public in January 1911'; also 'completed in 1910'.", 'Same Wikipedia page: opened to the public in January 1911.'),
+ 'old-post-office-lynn':('', '', '', '', 'Looked: Wikipedia page read: only a category year (1896); no start or finish date.', ''),
+ 'ray-house-wilsons-creek':('', '', '', '', "Looked: NPS page says the house was 'completed about 1852'; no exact date or start.", ''),
+ 'schroeder-hotel-milwaukee':('', '', '1928', 'opened', 'Historic Hotels of America history page: the hotel opened its doors in 1928 as the Schroeder Hotel; no start date.', ''),
+ 'skene-manor':('', '', '', '', 'Later: Wikipedia Skene Manor answered 429; skenemanor.org gives no date', ''),
+ 'tahlequah-carnegie-library-ok':('', '', '1907-03', 'completed', 'National Register nomination: library construction began in 1905; the building was completed around the end of March 1907 but fund shortages kept it closed.', 'The same nomination says the library finally opened to the public in February 1908.', '1905'),
+ 'trinity-memorial-church-binghamton':('', '', '1897', 'completed', "Wikipedia (Trinity Memorial Church, Binghamton): 'It was completed in 1897'; no start date given.", ''),
+ 'vancouver-carnegie-library-wa':('', '', '', '', 'Later: cchmuseum.org answered 403; Wikipedia pages for the museum and the Washington Carnegie list give no opening date.', ''),
+ 'yosemite-museum':('', '', '1925-04', 'completed', 'NPS Yosemite Museum page: construction began in 1924, was completed in April 1925, and the museum opened to the public on May 29, 1926.', 'Opened to the public May 29, 1926 (same NPS page).', '1924'),
+}
