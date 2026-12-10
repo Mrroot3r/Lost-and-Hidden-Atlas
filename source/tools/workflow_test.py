@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Checks on GitHub's workflow files (.github/workflows/*.yml), for two faults that left research unmerged or a job red
+on December 10, 2026:
+
+1. A workflow that installs system packages (the test browser's, with apt) must name its runner image. "ubuntu-latest" is
+   whatever GitHub is rolling out that week: on some machines of the ubuntu-26.04 image of December 7 the list of Ubuntu's
+   own packages was empty (actions/runner-images issue 15501), "playwright install --with-deps" found no font package,
+   and a finished pull request (#2034) sat open. Nothing in the pull request was wrong.
+2. Asking GitHub to start another workflow ("gh workflow run") must be tried again when GitHub refuses: one HTTP 500 made
+   the merge job of #1998 end red AFTER it had merged, and no site build was started for that merge.
+
+   python3 source/tools/workflow_test.py [<the clone>]      (reads files only)"""
+import sys,os,re,glob
+HERE=os.path.dirname(os.path.abspath(__file__))
+REPO=sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(HERE))
+fails=[]
+def ok(name,cond,detail=''):
+    print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(detail)+']') if detail!='' else ''))
+    if not cond: fails.append(name)
+files=sorted(glob.glob(os.path.join(REPO,'.github','workflows','*.yml')))
+ok('the workflow files are there',len(files)>=4,[os.path.basename(f) for f in files])
+PACKAGES=re.compile(r'playwright install|apt-get|\bapt install')
+for f in files:
+    name=os.path.basename(f); L=open(f,encoding='utf-8').read().split('\n')
+    code=[(i+1,x) for i,x in enumerate(L) if not x.strip().startswith('#')]
+    runs=[(i,x.split('runs-on:')[1].strip()) for i,x in code if 'runs-on:' in x]
+    ok(name+': every job says where it runs',len(runs)>=1,runs)
+    if any(PACKAGES.search(x) for _,x in code):
+        loose=[(i,r) for i,r in runs if not re.fullmatch(r'ubuntu-\d\d\.\d\d',r)]
+        ok(name+': it installs system packages, so every job names its runner image (ubuntu-24.04, never ubuntu-latest)',not loose,loose)
+    for i,x in code:
+        if 'gh workflow run' not in x or re.search(r'echo\s+"[^"]*gh workflow run',x): continue      # the words inside a printed message are not the command
+        before=' '.join(y for _,y in code if i-4<=_<i)
+        again='retry.sh gh workflow run' in x or (re.search(r'\bif gh workflow run\b',x) and re.search(r'for i in 1 2 3',before))
+        ok('%s line %d: starting another workflow is tried again when GitHub refuses'%(name,i),bool(again),x.strip()[:90])
+print('%d FAILED'%len(fails) if fails else 'workflow test passed'); sys.exit(1 if fails else 0)
