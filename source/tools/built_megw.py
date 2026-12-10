@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'butler-hospital-ri':('', '', '', '', 'Looked: Read Wikipedia: complex built beginning with 1844 founding; year only, many buildings.', ''),
+ 'chazy-central-rural-school':('', '', '', '', 'Looked: Read HMdb marker: opened in 1916; year only.', ''),
+ 'glenwood-carnegie-library-mn':('', '', '1908-08-01', 'opened', 'Placeography page: library officially opened to the public on August 1, 1908.', ''),
+ 'grey-owl-cabin-ajawaan':('', '', '', '', 'Looked: Read Canadian Register page; no start or finish dates in the text read.', ''),
+ 'hill-stead-museum':('', '', '', '', "Looked: Read Wikipedia: only category 'completed in 1901'; no dated start/finish.", ''),
+ 'hynds-lodge':('', '', '1922', 'completed', 'Wikipedia (Hynds Lodge): the cabin was completed in the summer of 1922.', ''),
+ 'jefferson-city-carnegie-library-mo':('', '', '1902-12-23', 'dedicated', 'Missouri River Regional Library history page: Carnegie Free Public Library formally dedicated December 23, 1902; The Clio: construction began in 1900 and was completed in 1902.', '', '1900'),
+ 'lethbridge-viaduct':('', '', '1909-08', 'completed', 'Wikipedia (Lethbridge Viaduct): construction began in summer 1907; last girder placed June 1909 and riveting completed August 1909.', 'Wikipedia infobox says opened 1909.', '1907'),
+ 'leyden-common-school-2-talcottville':('', '', '', '', 'Looked: Read NRHP form (16000392): built 1870, year only.', ''),
+ 'locust-creek-covered-bridge':('', '', '1870', 'completed', 'Wikipedia (Locust Creek Covered Bridge, WV): R. N. Bruce was contracted in 1870; the bridge was completed later that year.', ''),
+ 'miners-hat-kellogg':('', '', '', '', 'Looked: Read Wikipedia and Idaho NRHP nomination text: period of significance 1940; no start/finish dates found by the filter.', ''),
+ 'old-allen-county-jail-iola':('', '', '1869-10', 'completed', 'Wikipedia (Allen County Jail): contractors White and Hays finished the building in October of the year after the 1868 bond, at $8,400.', 'City of Iola page says it opened in 1869.'),
+ 'sanctuary-river-cabin-denali':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; NPS page gave no date.', ''),
+ 'sandy-furnace-boyd':('', '', '', '', "Looked: Read HMdb marker: 'Built 1853'; no start or finish dates.", ''),
+ 'sherburne-high-school':('', '', '', '', 'Looked: Read Wikipedia page for Sherburne High School; gives no start or finish date beyond a completed-1925 category.', ''),
+ 'sheringham-point-lighthouse':('', '', '', '', 'Looked: Read Wikipedia and preservation society page: built 1912; no start or finish dates.', ''),
+ 'southwestern-state-hospital-marion-va':('', '', '', '', 'Looked: Read Wikipedia and Virginia DHR: built 1887, hospital opened 1887 (year only); no day or start date for this building.', ''),
+ 'stewartfield-spring-hill-mobile':('', '', '', '', "Looked: Read Wikipedia: only a category 'completed in 1849'; no dated start or finish given.", ''),
+ 'summerside-law-courts':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: built 1873 (listed span 1873-1874), designer and builder named; no day or month for start or finish.', ''),
+ 'tredegar-iron-works':('', '', '', '', 'Looked: Read Wikipedia: works opened 1837 (year only); no start date.', ''),
+ 'trinity-lutheran-stone-arabia':('', '', '1792-07-01', 'dedicated', 'Montgomery County Historian article: work began on the present structure in the spring of 1790; Rev. Grotz oversaw dedication of the new wooden-framed church July 1, 1792.', '', '1790'),
+ 'vilna-pool-hall-and-barbershop':('', '', '', '', 'Looked: Read Canadian Register and Lakeland Today: built 1921 by Steve Pawluk, year only.', ''),
+ 'zimmerman-house-lawrence-ks':('', '', '', '', 'Later: NRHP form not read this run (ran out of time).', ''),
+}
