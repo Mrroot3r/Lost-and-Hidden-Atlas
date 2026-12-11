@@ -1,0 +1,29 @@
+# sanat_east3_qmvb: Tuberculosis sanatoriums, Maine and Tennessee
+state: Maine, Tennessee
+region: men, mes, tn
+date: 2026-12-11
+places: 3
+file: data_sanat_east3_qmvb.py
+
+## What this batch is
+
+A last look at Maine, Delaware and Tennessee, the three eastern states with no tuberculosis sanatorium on the Atlas after two earlier tries. It adds three places: the ruins of the Western Maine Sanatorium on Greenwood Mountain in Hebron (Maine Sanatorium Association 1904, state from 1915, closed 1959); the Northern Maine Sanatorium on Reach Road north of Presque Isle (opened October 1920, closed 1961, now apartments); and the Home for Aged Masons in Nashville (Asmus and Norton, cornerstone 1913, the Middle Tennessee Tuberculosis Hospital from 1941, empty since about 1990). The earlier blocker for both Maine places was position: both were found on the USGS topographic maps of the 1950s (Poland 1956 labels "Western Maine Sanatorium"; Mars Hill 1951 shows the Reach Road group), fetched from the National Map's historical topo service, and then on the state aerial and LiDAR. The Nashville blocker was a wrong point: the earlier helpers looked at Wikipedia's point and the new state laboratory's building site; the Register form's UTM point is 450 m south-east, where the aerial shows the long hipped roof with dormers in the bend of R.S. Gass Boulevard. Sources: the Sun Journal (three articles, undated), Maine Memory Network, Asylum Projects, the Maine Legislature's LD 563 of 1965, the Presque Isle Historical Society's column in the Star-Herald, Wikipedia (Maine State Route 210; Home for Aged Masons), the Register record and form 08001086, WPLN (2018), the Nashville Scene (2009), Freemasonry Matters (2016), ConstructConnect (2023 demolition bid for the Masonic schoolhouse), the University of Memphis photograph record for Oakville, and the 1958 and 1965 USGS sheets for Chattanooga and Memphis. Not checked: what still stands at Hebron (the Sun Journal articles are undated and Asylum Projects says demolished; the state's bare-ground map shows platforms and drives, and one large old building stands about 150 m north of the pin); which Reach Road buildings are the sanatorium's own; whether the Home for Aged Masons still stands today (the aerial's date is not known; no source read says it was pulled down; the 2023 bid names only the schoolhouse); red brick at all three (the Nashville home is cut limestone). Delaware still has none.
+
+## Leads
+
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Brandywine Sanatorium (Emily P. Bissell Hospital) | 3000 Newport Gap Pike, near Wilmington, DE (address point 39.75014, -75.65162, on the main block) | 1907 shack in Timiken Woods, Hope Farm sanatorium 1910 (Asylum Projects, Mill Creek Hundred blog); $25,000 appropriated April 22, 1937 for "certain buildings" (Delaware session laws); renamed 1955/1957; closed 2015; Delaware Public Archives has photographs titled "Dedication of Main Building of the Brandywine Sanitorium" and "Childrens' Building" | Date and style of the flat-roofed main block that stands (it may be mid-century); the archives' photograph pages give no dates |
+| Edgewood Sanatorium | Lancaster Pike at Newport Gap Pike, DE | 20 beds for Black patients by 1919; the archives hold a photograph of Governor McMullen (1937–41) signing the bill for a new Edgewood building | Whether anything stands |
+| Young Surgical Building, Central Maine Sanatorium (Mountain View Apartments) | 50 Mountain Avenue, Fairfield, ME | Built 1955, Register 2021 (100006674, two contributing buildings); renovated for $9 million and opened October 2023 as 28 senior apartments (Press Herald and Morning Sentinel, November 29, 2023) | Style: a 1955 "fireproof" hospital may be mid-century modern, which is not wanted; the form is not online at the Park Service |
+| Oakville Sanatorium (Oakville Memorial Hospital) | Old Getwell Road, Memphis, TN | Founded 1902; a 1945 photograph record says it "still stands but has long been abandoned" | Gone or not wanted: the 1965 USGS sheet puts the old buildings at about 35.0571, -89.9373, now a scraped, cleared lot on the aerial; the address point (3335 Old Getwell) is the 1965 map's Tall Trees School; the other big block marked by the hospital label is a flat-roofed modern building. Close the lead unless a source says otherwise |
+| Pine Breeze Sanatorium | Off Pine Breeze Road, Chattanooga, TN | Named on the 1958 USGS Chattanooga sheet on the ridge south of White Oak (about 35.0838, -85.3069) | Gone: the spot is a housing subdivision on the aerial |
+| Western Maine Sanatorium, the superintendent's house | Greenwood Mountain Road, Hebron, ME | Bought and restored as a private home (Sun Journal, undated) | Private; not added |
+
+## Tips
+
+- The National Map's historical topo service answers from the shell: `https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Historical%20Topographic%20Maps&bbox=W,S,E,N&prodFormats=GeoTIFF&outputFormat=JSON` lists the sheets, the GeoTIFFs download from prd-tnm.s3.amazonaws.com, and `tools/topocrop.py`'s `crop(tif, lat, lon, half_width_m, size)` cuts a Web Mercator square to read. The 1940s–60s sheets label sanatoriums by name: this settled both Maine positions and closed two Tennessee leads in minutes.
+- A Register form's UTM reference (Section 10) can be turned into a point and beats Wikipedia's coordinates for a building inside a big campus.
+- The pin check's "land at the pin" line reads PAD-US: at Hebron it says Town of Hebron land closed to the public, which fits the 1965 bill to deed the sanatorium to the town.
+- The shell cannot reach www.tn.gov, www.tennessee.gov or www.sunjournal.com; the web fetch tool reads sunjournal.com but most tn.gov PDFs failed there too (client_error).
+- collections.chattlibrary.org answered with an Anubis bot check; not read.
