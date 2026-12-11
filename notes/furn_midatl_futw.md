@@ -1,0 +1,27 @@
+# furn_midatl_futw: Iron furnaces, New Jersey, Maryland and West Virginia
+state: Maryland, New Jersey, West Virginia
+region: md, njc, njn, njs, wv
+date: 2026-12-11
+places: 12
+file: data_furn_midatl_futw.py
+
+## What this batch is
+Twelve places of the charcoal and early hot-blast iron era in New Jersey, Maryland and West Virginia: seven in New Jersey (Oxford Furnace and the ironmaster's house Shippen Manor, Allaire Village on the Howell Works, Ringwood Manor, Clinton Furnace, Wawayanda Furnace, the Weymouth Furnace ruins), three in Maryland (the Antietam iron furnace site and village, the Elkridge Furnace complex, Hampton National Historic Site as the house the Northampton Ironworks paid for) and two in West Virginia (Virginia Furnace near Albright, Bloomery Iron Furnace). Read from the National Register records and forms (Oxford, Clinton, Antietam, Elkridge and Virginia Furnace forms; the Clinton and Antietam forms hold only photograph pages), the Maryland Historical Trust's Register pages, Wikipedia, and the operators' own pages: Warren County's Explore Warren tour listing, Allaire Village Inc., the North Jersey Highlands Historical Society's Ringwood Manor tour page, Atlantic County Parks, the National Park Service's Hampton pages, the City of Newark's watershed permit page, the Vernon Historical Society's Wawayanda page and Historic Hampshire County's Bloomery study. NOT checked: Delaware has no place in the batch (both of its Register furnace sites, Deep Creek and Pine Grove, are address-restricted archaeological sites with nothing found to visit; Iron Hill's ore pits are already on the map); the New Jersey state park pages (Ringwood, Wawayanda, Allaire) could not be read, so park hours and fees there are from the operators' own pages or not given; the Elkridge Furnace Inn's own page was not read (hours '?'); red brick was not settled for any place from a picture; whether Clinton Furnace can be seen from Clinton Road without a Newark watershed permit; which of two houses on the Oxford hillside is Shippen Manor (the pin was left on the Wikipedia point between them); Maryland and West Virginia pins were looked at only on Esri satellite imagery with leaves on, and the Virginia and Bloomery stacks were not seen through the trees.
+
+## Leads
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Principio Furnace | Principio Furnace Road (MD 7) at Principio Creek, Perryville, Cecil County, MD | Register 72000575 (address restricted); ironworks of 1719, burned 1813, rebuilt 1836 or 1837, in blast to 1894 or later; part of the stone furnace stands (Wikipedia; Maryland Historical Trust NRID 76); the Principio Furnace Historical Society lists 1748 Philadelphia Road, Perryville | The stack could not be found on the aerial (the list coordinate falls on house lots), and nobody says whether the public may see it; the society's own page was not read |
+| Waterloo Village (Andover Forge) | Byram Township, Sussex County, NJ | Register 77000909 and 15000176, "also known as Andover Forge"; restored canal village in Allamuchy Mountain State Park, open sunrise to sunset (Wikipedia) | Nothing read on what is left of the forge itself; the village's present operator and hours |
+| Harford Furnace Historic District | Creswell Road (MD 543) and Goat Hill Road, Abingdon, Harford County, MD | Register 90001020; charcoal furnace about 1830 to 1876; a charcoal shed, a store and a stone workers' barracks survive as private houses (Maryland Historical Trust NRID 1063) | All private houses; no furnace remains described |
+| Hanover Furnace | Browns Mills, Burlington County, NJ | Register 74001155, listed with no coordinates | Not read; nothing known about what is left or whether it can be reached |
+| Deep Creek Furnace Site and Pine Grove Furnace Site | Near Middleford and Concord, Sussex County, DE | Register 77000396 and 78000917, Delaware's two oldest bog-iron blast furnaces, begun about 1763 and 1765 (Wikipedia) | Address restricted; no marker or public site found |
+| Antietam Furnace Complex Archeological Site | Washington County, MD | Register 83002963 (address restricted); Maryland's archaeology pages (18WA288) describe digs and stove plates | Not read; the visible remains are covered by the Antietam village entry |
+| Keep Tryst Furnace, Shannondale furnace, Avalon (Patapsco), Charlotteburg, Mount Hope, Hacklebarney | MD, WV and NJ | Names on the starting list of the pass | Not looked up for want of time |
+
+## Tips
+- The shell here could not connect to allairevillage.org, nps.gov, hmdb.org, dnr.maryland.gov, wvculture.org or history.delaware.gov (the agent proxy refused them); the web fetch tool read allairevillage.org, nps.gov, newarknj.gov, atlanticcountynj.gov, apps.mht.maryland.gov and hmdb.org marker pages.
+- The Maryland Historical Trust's Register pages (apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=<n>) summarise Maryland nominations whose Park Service forms are photo pages only or not digitised; a web search for the listing's name finds the NRID.
+- pincheck.py draws Esri satellite for Maryland and West Virginia pins (no state aerial), with leaves on; it was still enough to move the Hampton pin and to see that the Principio list coordinate falls on house lots.
+- "Mount Etna Furnace" on the starting list is in Pennsylvania (Allegheny Portage Railroad), not Maryland, and "LaGrange iron furnace" is in Ohio.
+- tools/geo.py placed 1748 Philadelphia Road, Perryville on Old Philadelphia Road in North East, 3.5 km away: check the town in its answer.
