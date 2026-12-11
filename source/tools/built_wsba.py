@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alibi-club-dc':('', '', '', '', 'Looked: Wikipedia, Alibi Club: gives only 1869 as the year built; no start or finish date.', ''),
+ 'assiniboia-court-house':('', '', '1930', 'completed', 'Canadian Register of Historic Places: the designation applies to a two-storey brick building completed in 1930. No start date given.', ''),
+ 'aurora-carnegie-library-ne':('', '', '', '', 'Looked: Nebraska Carnegie libraries Register form: lists Aurora among communities, no construction dates for this building.', ''),
+ 'big-stone-beach-fire-control-tower-de':('', '', '', '', 'Looked: Delaware marker and Wikipedia on Fort Saulsbury: batteries completed 1920, but nothing dates this tower itself.', ''),
+ 'bois-blanc-lighthouse-amherstburg':('', '', '', '', 'Looked: Wikipedia: the tower was built in 1836 and the blockhouse erected in 1838, years only, no start or finish dates.', ''),
+ 'bridge-house-albany':('', '', '', '', 'Looked: Wikipedia: built in 1858, year only; no start or finish date.', ''),
+ 'dubuque-county-courthouse':('', '1891-07-11', '1893', 'completed', "Wikipedia, Dubuque County Courthouse: bonds were sold in April 1891 and the cornerstone was laid July 11, 1891; the building was completed two years later (the page's category says completed in 1893).", ''),
+ 'forbes-textile-mill-hespeler':('', '', '', '', 'Later: CambridgeToday answered 403; Parks Canada page opened but lists only 1863 as construction year.', ''),
+ 'gila-pueblo-globe':('', '', '', '', 'Looked: Wikipedia, Gila Pueblo Archaeological Foundation: no construction dates for the building.', ''),
+ 'gold-brook-covered-bridge':('', '', '', '', 'Looked: Wikipedia and Vermont Historical Society page: built (about) 1844 by John W. Smith; no start or finish date.', ''),
+ 'goodfellow-lodge-tonto-natural-bridge':('', '', '', '', 'Looked: Arizona State Parks history says the lodge was built in 1925-1926, a span of years with no start or finish stated.', ''),
+ 'hermiston-carnegie-library-or':('', '', '', '', 'Looked: East Oregonian article read; it gives no construction dates for the library.', ''),
+ 'jefferson-branch-cleveland-carnegie':('', '', '1918', 'opened', "Cleveland Public Library's Jefferson page: in 1918 the branch opened its doors in Tremont. No start date given.", ''),
+ 'lafayette-life-building':('', '', '', '', 'Looked: Lafayette visitors bureau downtown architecture PDF and the NPS record page: the building is only listed, no construction dates given.', ''),
+ 'lawtons-mill':('', '', '', '', "Looked: Wikipedia, Lawton's Mill: says only that the mill building was built c. 1820 (a circa year); no start or finish date.", ''),
+ 'lebanon-public-library-nh-carnegie':('', '', '', '', 'Looked: New England Carnegies and Lebanon Historical Society: Carnegie gave the grant in 1907 and the library was built in 1909; a grant is not a start, no start or finish date.', ''),
+ 'mill-of-kintail':('', '', '', '', 'Looked: Wikipedia and Mississippi Valley Conservation pages read; no dated start or finish for the mill.', ''),
+ 'national-cloak-suit-kc':('', '', '1920', 'completed', 'National Register form (2018): designed in 1919 and completed in 1920, in just six months; it opened as the mail-order center in 1920. No start day is given.', ''),
+ 'old-fayette-county-courthouse-lexington':('', '', '1900-02', 'completed', 'Wikipedia, Old Fayette County Courthouse: construction started in 1898 and the building was finished at the start of February 1900.', 'The same page says it was dedicated in February 1900.', '1898'),
+ 'rock-island-stone-arch-shelby-ia':('', '', '', '', 'Looked: Wikipedia and John Marvig bridge page: give 1868 as year built only; no start or finish date.', ''),
+ 'rock-mill-maribel':('', '', '', '', 'Looked: Register form text and Travel Wisconsin page: no construction start or finish date given for the mill (Wikipedia page was 404).', ''),
+ 'selkirk-dominion-post-office':('', '', '1909', 'completed', 'Manitoba Historical Society, Historic Sites of Manitoba: the building was constructed between 1907 and 1909 by Brown and Garson Construction (years only, no days).', '', '1907'),
+ 'silver-palm-schoolhouse-redland':('', '', '1904', 'opened', 'Wikipedia, Silver Palm Schoolhouse: the school opened in 1904 and operated as a school until 1916. No start date given.', ''),
+ 'steamboat-house-new-iberia':('', '', '', '', 'Later: Wikipedia answered 429 (rate limit); the NPS record page opened but gives no construction dates.', ''),
+}
