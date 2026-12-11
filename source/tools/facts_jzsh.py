@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'brownsport-furnace':{'built_as':('iron furnace', "Decatur County's attractions page")},
+ 'carpenter-paper-company-billings':{'built_as':('warehouse', 'Western Montana News, September 2025'), 'material':('brick', 'Commons picture 2019MontanaAvBillings.jpg shows red brick walls')},
+ 'fidelity-philadelphia-trust-building':{'floors':('30', "Wikipedia, Wells Fargo Building (Philadelphia): 'Construction began in 1927 and the building was opened on June 1, 1928.'"), 'height':('405 ft', "Wikipedia, Wells Fargo Building (Philadelphia): 'Construction began in 1927 and the building was opened on June 1, 1928.'"), 'material':('limestone; granite', "Wikipedia, Wells Fargo Building (Philadelphia): 'Construction began in 1927 and the building was opened on June 1, 1928.'"), 'style':('Beaux-Arts', "Wikipedia, Wells Fargo Building (Philadelphia): 'Construction began in 1927 and the building was opened on June 1, 1928.'")},
+ 'philadelphia-high-school-for-girls-1933':{'built_as':("girls' high school", 'Wikipedia, Philadelphia High School for Girls'), 'material':('brick', 'Commons picture Masterman School Philly.JPG shows red brick walls with stone trim'), 'now':('Julia R. Masterman School', 'Wikipedia, Julia R. Masterman School'), 'style':('Classical Revival', 'National Register record 86003302: architectural style Classical Revival')},
+ 'smyrna-opera-house-old-town-hall':{'fire':('1948 damaged', "HMdb marker KC-77 (Delaware Public Archives): 'Ground was broken on July 15, 1869, and the building was opened the following spring.'"), 'material':('brick', "HMdb marker KC-77 (Delaware Public Archives): 'Ground was broken on July 15, 1869, and the building was opened the following spring.'")},
+ 'st-pauls-memorial-episcopal-las-vegas-nm':{'material':('sandstone', "Wikipedia: 'Construction took place from 1886 to 1888 ... it was not completed until 1950.'")},
+}
