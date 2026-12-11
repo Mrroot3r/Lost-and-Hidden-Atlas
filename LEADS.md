@@ -1303,7 +1303,6 @@ Places someone read about while researching but did not add, with what is missin
 | Forty Mile Point Light, Tawas Point Light, Hartwick Pines logging museum | Presque Isle, Iosco and Crawford counties, MI | Read as Wikipedia articles only | Managers' pages, hours, pins |
 | Quincy Mining Company stamp mills | Osceola Township, MI (47.146667, -88.46) | Register list: stamp mill first built in the 1880s on Torch Lake | Owner and whether the public may visit |
 | Calumet and Hecla Industrial District | Calumet, MI (47.2425, -88.45) | Register list: ten structures of the Calumet and Hecla mines | Which buildings stand and which are open (Keweenaw National Historical Park pages) |
-| Schoolcraft Furnace Site | Munising, MI (46.423889, -86.6225) | Register list: iron furnace begun 1867 | What is left to see and who owns it |
 | Ardis Furnace | Iron Mountain, MI (45.836944, -88.052778) | Register list: experimental blast furnace built 1908 by John T. Jones | What is left and access |
 | Alabaster Historic District | Alabaster, MI (44.186667, -83.567778) | Register list: open-pit gypsum mine, processing buildings, company town | Owner and access |
 | Mission Point Light | Old Mission Point, MI (44.99131, -85.47947) | Wikipedia: 1870 wooden light, copy of the Mama Juda Light | The township's page for hours |
