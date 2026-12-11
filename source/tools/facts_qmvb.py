@@ -1,0 +1,6 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'home-for-aged-masons-nashville-tn':{'built_as':('home for elderly Masons', 'National Register nomination form (2008), Home for Aged Masons: built for the Free and Associated Masons to provide a home for elderly Masonic members'), 'laid_by':('Grand Master Charles Comstock', "National Register nomination form (2008), Home for Aged Masons: Grand Master Charles Comstock laid the cornerstone for the Aged Masons' Home on November 27, 1913"), 'masonic':('cornerstone', 'National Register nomination form (2008), Home for Aged Masons: laid by the Grand Master of the Grand Lodge of Tennessee'), 'material':('limestone', 'National Register nomination form (2008), Home for Aged Masons: a large cut-limestone building with solid stone walls'), 'style':('Colonial Revival', 'National Register nomination form (2008), Home for Aged Masons: an excellent example of institutional Colonial Revival style')},
+ 'northern-maine-sanatorium-presque-isle-me':{'now':('apartments', 'Presque Isle Historical Society column (Star-Herald): today, the buildings are an apartment complex; Wikipedia, Maine State Route 210: now in use as apartments')},
+}
