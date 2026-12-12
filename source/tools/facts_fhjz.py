@@ -1,0 +1,9 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'beech-grove-school-cataloochee':{'built_as':('two-room school', 'NPS, Beech Grove School: a small, two-room schoolhouse')},
+ 'clark-memorial-clubhouse-clarkdale':{'built_as':('clubhouse for the company town', 'National Register nomination 1982'), 'cost':('$100,000', 'National Register nomination 1982: built with a $100,000 bequest; the family added $50,000 for furnishings and a pool'), 'material':('concrete; stucco', 'National Register nomination 1982: concrete masonry units made by the United Verde Copper Company, finished with Portland cement plaster'), 'style':('Spanish Colonial Revival', 'National Register nomination 1982: Spanish Colonial Revival with a few Neo-Classical elements')},
+ 'colebrook-iron-masters-house':{'built_as':("ironmaster's house of Colebrook Furnace", 'HMdb excerpt of the Register nomination'), 'material':('brownstone', "Wikipedia, Colebrook Iron Master's House: a brownstone residence"), 'style':('Georgian', 'Wikipedia: vernacular Georgian style; Park Service record: Georgian')},
+ 'memorial-hall-philadelphia':{'built_as':('art gallery of the Centennial Exposition', 'Wikipedia: built as the art gallery for the 1876 Centennial Exposition'), 'cost':('$1.5 million', 'Wikipedia: the building cost $1.5 million to construct'), 'material':('granite', 'Wikipedia, Memorial Hall (Philadelphia): the exterior is finished with granite'), 'now':('Please Touch Museum', 'Wikipedia: since October 18, 2008 home to the Please Touch Museum'), 'style':('Beaux-Arts', 'Wikipedia: a Beaux-Arts style building')},
+ 'palmer-chapel-cataloochee':{'built_as':('Methodist chapel', 'OpenStreetMap names it Palmer Chapel Methodist Church; NPS history page says residents were mostly Baptist or Methodist')},
+}
