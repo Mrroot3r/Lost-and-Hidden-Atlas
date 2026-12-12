@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alabama-state-capitol':('', '', '1851-10-01', 'occupied', "Wikipedia, Alabama State Capitol: the first Montgomery capitol burned December 14, 1849 and the ruins were cleared by March 1850; the replacement 'was built from 1850 to 1851'; both chambers of the legislature first occupied it October 1, 1851.", "Wikipedia also says the current building was 'completed in 1851' (no day). Its 1847 date belongs to the earlier capitol.", '1850'),
+ 'bragg-mitchell-mansion-mobile':('', '', '', '', 'Looked: Encyclopedia of Alabama: says whether built 1847 or 1855 is uncertain, conflicting accounts; no start or finish date.', ''),
+ 'buckland-station-nv':('', '', '', '', 'Looked: Wikipedia (Buckland Station): built c. 1870 from salvaged Fort Churchill lumber; no start or finish dates.', ''),
+ 'canal-lake-concrete-arch-bridge':('', '', '', '', 'Looked: Wikipedia (Canal Lake Concrete Arch Bridge): built in 1905; no start or finish dates.', ''),
+ 'columbia-richmond-college':('', '', '', '', "Looked: Wikipedia (Columbia, Richmond): 'built in 1817-18' for Philip Haxall; a range of years, not a stated start and finish.", ''),
+ 'dickinson-house-alloway':('', '', '', '', 'Looked: Wikipedia and the 1975 National Register form: built 1754 only; no start or finish date.', ''),
+ 'edgerton-grange-hall-ks':('', '', '', '', 'Later: Johnson County 2009 survey read; no Edgerton Grange dates in matching text, other source not found', ''),
+ 'freeman-house-guilderland':('', '', '', '', 'Looked: Wikipedia (Freeman House): no construction dates beyond the description.', ''),
+ 'inland-empire-substation-coeur-dalene':('', '', '', '', 'Looked: NR form (1975), 4 pages read: no construction start or finish dates.', ''),
+ 'keystone-implement-building-kc':('', '', '1895', 'completed', "Clio, Keystone Implement Company: 'This West Bottoms structure, completed in 1895'. No start date given.", ''),
+ 'memorial-chapel-fort-leavenworth-ks':('', '', '', '', "Looked: Wikipedia (Fort Leavenworth): nothing on the chapel's construction dates.", ''),
+ 'methodist-church-coeymans':('', '', '', '', 'Looked: Coeymans Landing Historic District National Register form: church dated 1836 only.', ''),
+ 'oakland-bo-station':('', '', '', '', 'Looked: Wikipedia (Oakland station): built in 1884 by the B&O; no start or finish date.', ''),
+ 'pine-creek-gristmill':('', '', '', '', 'Looked: Wikipedia (Pine Creek Gristmill): no construction dates in the text read beyond a category year.', ''),
+ 'pony-express-stables':('', '', '', '', 'Looked: Wikipedia (Pony Express Museum): built as a wood-frame stable in 1858, walls rebuilt in brick 1888; only a bare year, no start or finish date.', ''),
+ 'sixteen-tunnel-sunbright':('', '', '', '', "Looked: NR form (2017): says construction of the railway began 1870s, line completed December 1879, tunnel arching completed 1888; no dates for the tunnel's own start or opening.", ''),
+ 'spade-ranch-store-ellsworth':('', '', '', '', 'Looked: Wikipedia (Spade Ranch Store): built in 1898; no dates.', ''),
+ 'st-patricks-church-new-orleans':('', '', '1840', 'completed', "Wikipedia, St. Patrick's Church (New Orleans): 'construction of a permanent church building began later in the decade and was completed in 1840' (no start year given).", ''),
+ 'stissing-house-pine-plains':('', '', '', '', 'Looked: Wikipedia and stissinghouse.com: built or completed 1782 (or 1783); bare year only.', ''),
+ 'summerside-railway-station':('', '', '', '', "Looked: Canadian Register of Historic Places: 'Built in 1927'; no start or finish dates.", ''),
+ 'superior-carnegie-library-ne':('', '', '', '', 'Later: libraries.ne.gov history page: connection reset by peer', ''),
+ 'thinkers-lodge-pugwash':('', '', '', '', 'Looked: Canadian Register of Historic Places: no construction dates found in the text.', ''),
+ 'weston-historical-museum-mo':('', '', '', '', 'Later: westonhistoricalmuseum.org answered 403; Wikipedia Weston Historic District had no dates', ''),
+}
