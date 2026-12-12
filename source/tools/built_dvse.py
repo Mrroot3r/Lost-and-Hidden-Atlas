@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'abraham-best-house-clifton-park':('', '', '', '', 'Looked: HMdb marker read, no dates', ''),
+ 'aztec-theater-shawnee-ks':('', '', '', '', 'Later: Clio (only listed source) is not reachable from the shell', ''),
+ 'barron-flour-mill':('', '', '', '', "Looked: NRHP form 78002788: mill built by J. G. Porter 'during the late summer and autumn of 1890'; no day or month dates for start or finish.", ''),
+ 'boise-high-school':('', '', '', '', 'Looked: Wikipedia: multi-phase campus (1902 cornerstone for an earlier central building, east wing 1908, later additions); no single start/finish for the present building.', ''),
+ 'camp-toumey-ccc-cornwall':('', '', '', '', 'Later: not read this run (time)', ''),
+ 'camroden-church-floyd':('', '', '', '', 'Looked: HMdb marker read, no dates', ''),
+ 'center-theatre-woodbourne':('', '', '', '', 'Looked: Cinema Treasures says opened prior to 1950, no date', ''),
+ 'circleville-school-wv':('', '', '', '', 'Looked: Wikipedia gives only a 1938 category; no dates read.', ''),
+ 'denver-warren-carnegie-library-co':('', '', '', '', "Later: Denver Library history page and Wikipedia list read; neither gives Warren's own dates; not closed", ''),
+ 'duxbury-pier-light':('', '', '', '', 'Looked: lighthousefriends page read, no construction dates matched', ''),
+ 'huntsville-carnegie-library-mo':('', '', '1916-04-16', 'opened', "Little Dixie Regional Libraries history page: 'the work began on July 15, 1914'; opened to the public April 16, 1916 with a reception.", '', '1914-07-15'),
+ 'ilfeld-memorial-chapel-las-vegas':('', '', '', '', 'Later: Wikipedia answered HTTP 429; NRHP not read', ''),
+ 'kwinitsa-station-prince-rupert':('', '', '', '', 'Looked: Museum of Northern BC page read: no construction dates.', ''),
+ 'licking-county-tb-sanatorium-newark':('', '', '1932-09', 'opened', 'HMdb marker text: constructed in 1931-1932; served Licking County residents from September 1932 (first patients, taken as opening).', ''),
+ 'lindens-kalorama-dc':('', '', '', '', 'Looked: Wikipedia says built in Danvers in 1754 and reassembled in Washington 1935-1938; no cornerstone, groundbreaking or finish dates.', ''),
+ 'little-brown-church-nashua':('', '', '1864', 'completed', "Wikipedia, The Little Brown Church: the structure was completed in 1864 and the song was first sung at the church's dedication in 1864 (no month given).", ''),
+ 'newsoms-mill-nashville':('', '', '', '', 'Looked: HMdb marker read, no dates', ''),
+ 'norge-storage-site-teller':('', '', '', '', 'Later: Wikipedia answered HTTP 429; NRHP record not read', ''),
+ 'north-portland-carnegie-library':('', '', '1913-02-20', 'opened', 'Wikipedia, North Portland Library: opened on February 20, 1913; no start date given.', ''),
+ 'plymouth-pillars-park-seattle':('', '1911-07-30', '1912-05-12', 'completed', 'Pacific Coast Architecture Database (pcad.lib.washington.edu/building/5373): the third Plymouth Congregational Church began with a cornerstone ceremony on 07/30/1911; completion occurred on 05/12/1912. These are the dates of the church the pillars came from; the church was demolished in 1966.', ''),
+ 'redcliffe-plantation':('', '', '1859', 'completed', "Wikipedia, Redcliffe Plantation State Historic Site: 'completed in 1859' (no start date given there).", ''),
+ 'shepherds-mill-shepherdstown':('', '', '', '', 'Looked: Historic Shepherdstown page read, no dates', ''),
+ 'st-marys-springfield-center':('', '', '', '', 'Looked: Wikipedia: cornerstone laid September 21 (year not clear in the sentence read), no completion date given.', ''),
+ 'white-elephant-makkovik':('', '', '', '', 'Looked: Canadian Register of Historic Places: built in 1915 by the Moravian Mission; year only.', ''),
+}
