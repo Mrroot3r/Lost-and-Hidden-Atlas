@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'andover-iron-works-nj':('', '', '', '', "Looked: HMdb markers for the ironworks give no cornerstone, start or finish date for the ironmaster's house", ''),
+ 'central-united-church-calgary':('', '', '', '', 'Looked: Calgary heritage walking-tour brochure gives only 1905 for the church; no cornerstone or dedication date', ''),
+ 'chewning-house-lawrence-ks':('', '', '', '', 'Looked: Wikipedia gives only the year 1936; no start or finish date', ''),
+ 'cleveland-masonic-temple':('', '', '', '', 'Looked: Wikipedia says only that it opened in 1921', ''),
+ 'colorado-state-hospital-pueblo-co':('', '', '1883-11-20', 'opened', 'Wikipedia (Colorado Mental Health Institute at Pueblo) says the main building of the hospital was opened on November 20, 1883; it also says the hospital first began operating in the 1880s. The date is for the main building, not every building on the campus; no start date given.', ''),
+ 'dayton-depot-wa':('', '', '', '', 'Looked: Dayton Chamber of Commerce page gives no cornerstone, start or opening date', ''),
+ 'duanesburg-florida-baptist-church':('', '', '', '', 'Looked: Wikipedia gives only 1868 to 1869; no day or cornerstone or dedication date', ''),
+ 'fly-creek-methodist-church':('', '', '', '', 'Looked: Wikipedia gives only the year 1838', ''),
+ 'frazier-bridge-ticonderoga':('', '', '', '', 'Looked: Wikipedia and the Town of Ticonderoga page: Wikipedia gives only 1894; the town page quotes an August 1894 newspaper that work was being rushed on the stone bridge and elsewhere says 1879; no start or finish date', ''),
+ 'grand-traverse-county-courthouse':('', '', '', '', 'Looked: SAH Archipedia and courthouses.co give only 1898-1899 or 1898-1900 and a cost; no cornerstone, start or dedication date', ''),
+ 'hood-river-carnegie-library-or':('', '', '', '', 'Looked: Wikipedia and Oregon Encyclopedia give only the years 1913-1914 or 1914; no day or cornerstone date', ''),
+ 'huguenot-schoolhouse-deerpark':('', '', '', '', 'Looked: Wikipedia gives only the year 1863', ''),
+ 'kelley-reppert-motor-company-building-kc':('', '', '', '', 'Looked: National Register nomination says only constructed in 1920; no start or finish date', ''),
+ 'moores-fort-round-top':('', '', '', '', 'Looked: Wikipedia and HMdb marker give only 1828; no start or finish date', ''),
+ 'north-high-school-denver':('', '', '', '', 'Looked: Wikipedia says only that the Beaux-Arts building was constructed in 1911; no dates of start or finish', ''),
+ 'old-riverton-inn':('', '', '', '', 'Looked: Wikipedia gives only the year 1811; no start or finish date', ''),
+ 'poncan-theatre-ponca-city':('', '', '1927-09-20', 'opened', "Wikipedia (Poncan Theatre) and the theatre's own site both say it was designed by the Boller Brothers and opened on September 20, 1927; no start date given.", ''),
+ 'rex-theatre-whitewood':('', '', '', '', 'Looked: Canadian Register of Historic Places gives only constructed 1906-1907', ''),
+ 'rosenfeld-hall-st-elmo-yale':('', '', '', '', 'Looked: Wikipedia (St. Elmo Society) dates start and finish only for the first hall of 1895; for the 1912 second hall it gives only the year', ''),
+ 'rpi-approach-troy':('', '', '', '', 'Looked: RPI Institute Archives says only that it was completed in 1907; no start date', ''),
+ 'salem-normal-school-broad-street':('', '', '', '', "Looked: Salem State archives page gives only 1854 as the founding year and first class in 1855; no date for the building's start or finish", ''),
+ 'vicksburg-carnegie-library-ms':('', '', '1916-02', 'completed', 'National Register nomination (Mississippi Dept of Archives and History) says the library was completed in February 1916 at a cost of $28,000; no start date in it.', ''),
+ 'wells-building-milwaukee':('', '', '', '', 'Looked: Wisconsin Historical Society and Urban Milwaukee give only 1901 as the year it opened; no start date or day', ''),
+}
