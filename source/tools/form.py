@@ -188,10 +188,15 @@ def _pdf_text(b,path):
     return '\n'.join(out),'read by OCR from a scan (first 14 pages; expect misread letters, check every date against the record)'
 
 MO_PAGES=['page/national-register-listings/Adair-Franklin','basic-page/national-register-listings/Gasconade-Jackson','page/national-register-listings/Jasper-StFrancois','basic-page/national-register-listings/SteGenevieve-Wright','page/national-register-listings/STLCity-STLCounty']
+def shut(r):
+    """was this machine refused, not merely kept waiting? A session's network lets few sites through and answers the rest with
+    a 403 (or refuses the tunnel); that says nothing about the page, and asking again in a few minutes changes nothing"""
+    e=str(getattr(r,'err','') or '')
+    return getattr(r,'status_code',0) in (401,403,407) or 'Tunnel connection failed' in e or 'ProxyError' in e
 def mo_index():
     f=os.path.join(W,'cache','forms','mo_index.json')
     if os.path.exists(f): return json.load(open(f,encoding='utf-8'))
-    ix=[]; top=_get('https://mostateparks.com/page/missouri-national-register-listings')
+    ix=[]; top=_get('https://mostateparks.com/page/missouri-national-register-listings'); mo_index.shut=shut(top)
     pages=list(dict.fromkeys(re.findall(r'href="/((?:basic-)?page/national-register-listings/[^"#]+)"',top.text or ''))) or MO_PAGES
     for p in pages:
         r=_get('https://mostateparks.com/'+p)
@@ -225,6 +230,7 @@ def state_copy(st,name,ref,out,loc=''):
     if st=='ny': return ny_copy(name,loc,ref,out)
     if st!='mo': return None,'no road to this state\'s own copies is written yet (Missouri and New York only); add one to state_copy() in tools/form.py when you find where a state keeps them',None
     ix=mo_index()
+    if not ix and getattr(mo_index,'shut',False): return None,'this machine is not let through to Missouri\'s index (mostateparks.com refused it; that is the session\'s network, not the page, and trying again will not help). Open https://mostateparks.com/page/missouri-national-register-listings with the web fetch tool, find the county page and the listing, and read its PDF with the web fetch tool',None
     if not ix: return None,'Missouri\'s index did not answer (mostateparks.com/page/missouri-national-register-listings); try again in a few minutes',None
     e=find_in_index(ix,name)
     if not e: return None,'not found by name in Missouri\'s index of %d listings; open the county page and look by street address'%len(ix),None

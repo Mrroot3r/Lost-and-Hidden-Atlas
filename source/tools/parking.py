@@ -17,8 +17,9 @@ def get(u,p):
         except Exception as e: err=e; time.sleep(2+2*k)
     raise err
 dla=m/111320; dlo=m/(111320*math.cos(math.radians(la)))
-try: j=get('https://nominatim.openstreetmap.org/search',{'q':'[parking]','format':'jsonv2','limit':30,'viewbox':f'{lo-dlo},{la+dla},{lo+dlo},{la-dla}','bounded':1})
-except Exception as e: sys.exit('lookup failed: '+str(e)[:100]+'  (run it again; the service allows one request a second)')
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import nom      # the name service: one clock and one patience for every tool that asks it
+try: j=nom.search({'q':'[parking]','format':'jsonv2','limit':30,'viewbox':f'{lo-dlo},{la+dla},{lo+dlo},{la-dla}','bounded':1})
+except Exception as e: sys.exit('lookup failed: '+str(e)[:100]+'  (the service allows one request a second and was refusing after three waits; helpers side by side share that one request. Wait a few minutes, or look for the lot on the aerial with tools/look.py)')
 rows=[]
 for x in j:
     a,b=float(x['lat']),float(x['lon']); e=(b-lo)*111320*math.cos(math.radians(la)); n=(a-la)*111320

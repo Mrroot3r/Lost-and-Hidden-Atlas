@@ -18,16 +18,35 @@ def pace():
     if w>0: time.sleep(min(w,1.3))
     try: os.makedirs(os.path.dirname(LAST),exist_ok=True); open(LAST,'w').write(str(time.time()))
     except Exception: pass
-def patient(q,sleep=time.sleep):
-    for k,wait in enumerate((5,15,30,0)):
+REFUSED=(429,629,503)
+def patient(q,sleep=time.sleep,waits=(5,15,30,0)):
+    for k,wait in enumerate(waits):
         pace()
         try: return ask(q)
         except urllib.error.HTTPError as e:
-            if e.code not in (429,629,503) or not wait: raise
+            if e.code not in REFUSED or not wait: raise
             sleep(wait)
-if __name__=='__main__':
-  for q in sys.argv[1:]:
-    try:
-        j=patient(q)
-        print(q,'->',' | '.join(f"{round(float(x['lat']),5)},{round(float(x['lon']),5)} [{x.get('category')}/{x.get('type')}] {x['display_name'][:70]}" for x in j) or 'nothing')
-    except Exception as e: print(q,'-> ERROR',str(e)[:80]+('. The name search is refusing requests for now: use tools/osmnear.py by tag or tools/geo.py by address, or wait a few minutes.' if re.search('429|629',str(e)) else ''))
+def search(params,sleep=time.sleep,waits=(5,15,30,0)):
+    """any question to the same service (tools/parking.py asks for parking near a point), on the same clock and with the same patience"""
+    u='https://nominatim.openstreetmap.org/search?'+urllib.parse.urlencode(params)
+    for wait in waits:
+        pace()
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40))
+        except urllib.error.HTTPError as e:
+            if e.code not in REFUSED or not wait: raise
+            sleep(wait)
+def main(names,sleep=time.sleep):
+    # When the service refuses a name through all its waits, the names after it are asked once each and not waited for: five
+    # names used to mean five rounds of waiting, past the two minutes a session's command is allowed, and the tool was killed
+    # with nothing printed (December 2026). A name that is answered ends that: the next refusal is waited out again.
+    HINT='. The name search is refusing requests for now: use tools/osmnear.py by tag or tools/geo.py by address, or wait a few minutes. Helpers side by side share its one question a second.'
+    shut=False
+    for q in names:
+        try:
+            j=patient(q,sleep,(0,) if shut else (5,15,30,0)); shut=False
+            print(q,'->',' | '.join(f"{round(float(x['lat']),5)},{round(float(x['lon']),5)} [{x.get('category')}/{x.get('type')}] {x['display_name'][:70]}" for x in j) or 'nothing',flush=True)
+        except Exception as e:
+            ref=bool(re.search('429|629|503',str(e)))
+            print(q,'-> ERROR',str(e)[:80]+((HINT+(' (not waited for: the name before it was refused through every wait)' if shut else '')) if ref else ''),flush=True)
+            if ref: shut=True
+if __name__=='__main__': main(sys.argv[1:])

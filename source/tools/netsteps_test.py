@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Checks that the two build steps that ask an outside service (drive.py: drive times from a routing server; padus.py:
+public-land status from a map service) can never stall a build. On December 11, 2026 the check on pull request #2108 sat
+in "Build the site" for 29 minutes and was cancelled at the job's 30: the pull request brought 35 places whose answers
+were not in the saved files (its session could not reach either service), one of the services was slow, and each place
+was allowed three waits of 40 seconds. Now each step has a time budget for all its asking (ATLAS_NET_BUDGET seconds,
+240 unless set; 0 for no limit) and leaves what it did not get to for the next build, which is what both always did for
+a service that was down.
+   python3 tools/netsteps_test.py        (from the workspace; it works in a temporary folder and asks only this computer)"""
+import sys,os,json,time,socket,threading,subprocess,tempfile,shutil,re
+from http.server import BaseHTTPRequestHandler,HTTPServer
+from urllib.parse import urlparse,parse_qs
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode=True
+fails=[]
+def ok(name,cond,detail=''):
+    print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(detail)[:200]+']') if detail!='' else ''))
+    if not cond: fails.append(name)
+# a service that takes the call and never answers
+dead=socket.socket(); dead.bind(('127.0.0.1',0)); dead.listen(64); held=[]
+def hold():
+    while True:
+        try: c,_=dead.accept(); held.append(c)
+        except OSError: return
+threading.Thread(target=hold,daemon=True).start(); DEAD='http://127.0.0.1:%d'%dead.getsockname()[1]
+# a service that answers as the real ones do
+class H(BaseHTTPRequestHandler):
+    def log_message(self,*a): pass
+    def do_GET(self):
+        u=urlparse(self.path); q=parse_qs(u.query)
+        if '/table/' in u.path:
+            ns=len(q['sources'][0].split(';')); nd=len(q['destinations'][0].split(';'))
+            j={'code':'Ok','durations':[[3600.0]*nd for _ in range(ns)],'distances':[[80467.0]*nd for _ in range(ns)],'destinations':[{'distance':12.0} for _ in range(nd)]}
+        elif 'broken' in u.path: j={'error':{'code':500,'message':'Service is starting'}}
+        else: j={'features':[{'attributes':{'Unit_Nm':'Test State Forest','MngNm_Desc':'State','Pub_Access':'OA','DesTp_Desc':'','GIS_Acres':10}}]}
+        b=json.dumps(j).encode(); self.send_response(200); self.send_header('Content-Type','application/json'); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b)
+live=HTTPServer(('127.0.0.1',0),H); threading.Thread(target=live.serve_forever,daemon=True).start(); LIVE='http://127.0.0.1:%d'%live.server_address[1]
+PLACES=[dict(id='test-place-%d'%i,name='Test place %d'%i,lat=42.65+i*0.01,lon=-73.75-i*0.01,st='standing') for i in range(8)]
+def run(tool,env,sites=PLACES):
+    T=tempfile.mkdtemp(); os.makedirs(T+'/build'); json.dump(sites,open(T+'/build/sites.json','w'))
+    e=dict(os.environ); e.update(env); e['PYTHONPATH']=HERE; t=time.time()
+    try: r=subprocess.run([sys.executable,os.path.join(HERE,tool)],cwd=T,env=e,capture_output=True,text=True,timeout=120); out=r.stdout+r.stderr; rc=r.returncode
+    except subprocess.TimeoutExpired: out='STILL RUNNING AFTER 120 s'; rc=-1
+    took=time.time()-t; S=json.load(open(T+'/build/sites.json')); files={f:json.load(open(T+'/build/'+f)) for f in os.listdir(T+'/build') if f.endswith('.json') and f!='sites.json'}
+    shutil.rmtree(T,ignore_errors=True); return rc,out,took,S,files
+
+# padus.py
+rc,out,took,S,F=run('padus.py',{'ATLAS_PADUS_URL':DEAD+'/query','ATLAS_NET_BUDGET':'4'})
+ok('padus.py with a service that never answers stops asking when its budget is spent, and ends well',rc==0 and took<30,'%.0f s, exit %s: %s'%(took,rc,out[-160:]))
+ok('it says how many places it did not get to',bool(re.search(r'\b[1-8] place',out)) and 'next build' in out,out[-200:])
+ok('the places are all still there, with no land status made up',len(S)==8 and not any('pl' in s for s in S))
+ok('nothing is saved for a place that was not answered, so the next build asks again',not any(k for k,v in F.get('padus.json',{}).items()),F.get('padus.json'))
+rc,out,took,S,F=run('padus.py',{'ATLAS_PADUS_URL':LIVE+'/query','ATLAS_NET_BUDGET':'60'})
+ok('padus.py with a service that answers records every place',rc==0 and all(s.get('pl')==['Test State Forest','State','OA'] for s in S) and len(F.get('padus.json',{}))==8,out[-160:])
+rc,out,took,S,F=run('padus.py',{'ATLAS_PADUS_URL':LIVE+'/broken','ATLAS_NET_BUDGET':'6'})
+ok('an answer that is an error message, not the service\'s own, is not kept as "not public land"',rc==0 and not F.get('padus.json') and not any('pl' in s for s in S),str(F.get('padus.json'))[:120])
+rc,out,took,S,F=run('padus.py',{'ATLAS_PADUS_URL':LIVE+'/query','ATLAS_NET_BUDGET':'0'})
+ok('a budget of 0 means no limit',rc==0 and all('pl' in s for s in S),out[-120:])
+
+# drive.py
+rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':DEAD,'ATLAS_NET_BUDGET':'4'})
+ok('drive.py with a routing server that never answers stops when its budget is spent, and ends well',rc==0 and took<30,'%.0f s, exit %s: %s'%(took,rc,out[-160:]))
+ok('it warns that places got no drive times and that the next build asks again','WARNING' in out and 'next build' in out,out[-200:])
+ok('the places are all still there, with no drive times made up',len(S)==8 and all(s.get('dt')=={} for s in S))
+ok('nothing is saved for a place that was not answered',not F.get('drive.json',{}).get('t'),F.get('drive.json'))
+rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'})
+ok('drive.py with a routing server that answers records drive times for every place',rc==0 and all(s.get('dt') and list(s['dt'].values())[0]==[60,50.0] for s in S) and len(F.get('drive.json',{}).get('t',{}))==8,out[-200:])
+print('%d FAILED'%len(fails) if fails else 'network steps test passed'); sys.exit(1 if fails else 0)
