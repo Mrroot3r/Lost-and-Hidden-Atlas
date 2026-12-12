@@ -42,12 +42,18 @@ ok('and a name that is not there finds nothing',form.find_in_index(ix,'Temple Bl
 V='<iframe src="/themes/common-assets/pdf-viewer/viewer.html?file=https%3A%2F%2Fmostateparks.com%2Fsites%2Fg%2Ffiles%2Fzuston361%2Ffiles%2Fmedia%2Fpdf%2F2025%2F02%2Ftemple-block-building.pdf"></iframe>'
 ok('the form\'s own address is read out of Missouri\'s viewer page',form.pdf_in_viewer(V)=='https://mostateparks.com/sites/g/files/zuston361/files/media/pdf/2025/02/temple-block-building.pdf',form.pdf_in_viewer(V))
 ok('an old Missouri address is known as one that moved',form.moved('https://mostateparks.com/sites/mostateparks/files/Anderson-Electric-Car-Company-Building.pdf') and form.moved('https://dnr.mo.gov/shpo/nps-nr/85000942.pdf') and not form.moved('https://mostateparks.com/media/pdf/x') and not form.moved('https://example.org/a.pdf'))
-ok('the ladder of what to try names the form finder first for a Register form and never stops at the archive',form.ladder('https://npgallery.nps.gov/NRHP/GetAsset/NRHP/85000942_text')[0].startswith('python3 tools/form.py') and len(form.ladder('https://example.org/history'))>=4)
+ok('the ladder of what to try names the form finder first for a Register form and never stops at the archive',form.ladder('https://npgallery.nps.gov/NRHP/GetAsset/NRHP/85000942_text')[1].startswith('python3 tools/form.py') and len(form.ladder('https://example.org/history'))>=4)
 # a site the shell cannot reach at all is not a dead page: the web fetch tool is another road to it (the asylum pass, November 28, 2026:
 # ohio.edu, sah-archipedia.org, in.gov and seven more would not connect from page.py, and the web fetch tool read most of them)
 ok('a refused connection is told from a dead page',form.unreachable("ERROR HTTPSConnectionPool(host='www.ohio.edu', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden')))") and form.unreachable('ERROR [Errno -2] Name or service not known') and not form.unreachable('HTTP 404') and not form.unreachable('HTTP 403'))
 L_=form.ladder('https://www.ohio.edu/athens/bldgs/ridges.html','ERROR ProxyError Tunnel connection failed: 403 Forbidden')
-ok('for one, the web fetch tool is the first thing to try, with the same address',L_[0].startswith('The web fetch tool') and 'same address' in L_[0] and 'ohio.edu' in L_[0],L_[0])
+ok('for one, the web fetch tool is the first thing to try when a person is present, with the same address',L_[1].startswith('The web fetch tool') and 'same address' in L_[1] and 'ohio.edu' in L_[1],L_[1])
+# A scheduled run must never call the web fetch tool: each call for an address it has not seen sends the owner a request to approve
+# it, and the old advice ("try it once, then move on") sent him seven in a row from one architects run (December 11, 2026).
+for _u,_w in (('https://www.ohio.edu/x','could not connect'),('https://example.org/gone.html','HTTP 404'),('https://abandonedonline.net/x','HTTP 403')):
+    _L=form.ladder(_u,_w)
+    ok('the advice after %s begins by telling a scheduled run not to call the web fetch tool, and to record "later"'%_w,'SCHEDULED RUN' in _L[0] and 'does not call the web fetch tool' in _L[0] and 'later' in _L[0],_L[0][:160])
+    ok('and no line tells an unattended run to try it',not any('try it once' in l for l in _L),[l for l in _L if 'try it once' in l])
 ok('and a dead page keeps the usual order',not form.ladder('https://example.org/gone.html','HTTP 404')[0].startswith('The web fetch tool, first'))
 # New York (Alice, December 5, 2026: "form.py has no route for New York's own copies of Register forms"). Two roads were found:
 # the state's own files for nominations of recent years, named after the listing, its town and its county; and Living Places,

@@ -147,7 +147,10 @@ def unreachable(why):
     return bool(re.search(r'ProxyError|Tunnel connection failed|Name or service not known|NameResolution|Temporary failure in name resolution|Max retries exceeded|Connection refused|ConnectionError|Connection reset|Network is unreachable|timed out|SSLError',str(why or ''),re.I))
 def ladder(u,why=''):
     """what to try when a page will not open, in order. Never the Internet Archive through the web fetch tool: it is refused."""
-    L=[]
+    # First, always: an unattended run and the web fetch tool. The tool asks the owner to approve an address it has not seen, on his
+    # phone, and the advice below used to say "try it once": thirty places a run, every hour, and seven requests in a row reached
+    # him on December 11, 2026. A scheduled run cannot know beforehand that it will ask, so it does not call it at all.
+    L=['A SCHEDULED RUN WITH NOBODY THERE does not call the web fetch tool at all: each call for an address it has not seen sends the owner a request to approve it, and nobody answers. Try the next source with page.py or form.py; if none is left, record the place as "later" with the page and what it answered, and go on. The lines below that name the web fetch tool are for a session with a person present.']
     if unreachable(why):
         host=re.sub(r'^https?://([^/]+).*$',r'\1',u or '')
         L.append('The web fetch tool, first, with this same address: the shell here could not connect to %s at all, which says nothing about the page. The web fetch tool takes another road and reads most such sites (it did for ohio.edu, sah-archipedia.org, in.gov and others on November 28, 2026). Do not retry page.py for this site in this session.'%host)
@@ -156,7 +159,7 @@ def ladder(u,why=''):
     L+=['The site\'s own search or front page: a 404 often means the page moved, not that it is gone. Fetch the front page with page.py --all and look for the section.',
         'A web search for the page\'s title in quotes: results often quote the page, or link a plain copy that page.py reads.',
         'Other sources for the same building: Clio (theclio.com, tours and entries), SAH Archipedia (sah-archipedia.org), the county historical society\'s tour page, the town\'s walking-tour PDF, nps.gov/places/<name>.htm, a Wikipedia category page for the county\'s buildings. Clio (theclio.com) and SAH Archipedia (sah-archipedia.org) are two of the sites the shell here cannot connect to (%s): read them with the web fetch tool, not page.py.'%', '.join(SHUT),
-        'The web fetch tool for a live page that refuses page.py (403). It will NOT open web.archive.org, and an unattended run cannot answer its approval prompt: try it once, then move on.',
+        'With a person present: the web fetch tool for a live page that refuses page.py (403). It will NOT open web.archive.org. Never in a scheduled run (the first line).',
         'If nothing gives a description: the Park Service\'s record alone (name, address, architect, years) plus a look at the building on the aerial is enough for a short entry. If even that fails, record it:  python3 tools/choose.py --skip <clone> <state> <number> nosource "<what you tried>"']
     return L
 
@@ -230,7 +233,7 @@ def state_copy(st,name,ref,out,loc=''):
     if st=='ny': return ny_copy(name,loc,ref,out)
     if st!='mo': return None,'no road to this state\'s own copies is written yet (Missouri and New York only); add one to state_copy() in tools/form.py when you find where a state keeps them',None
     ix=mo_index()
-    if not ix and getattr(mo_index,'shut',False): return None,'this machine is not let through to Missouri\'s index (mostateparks.com refused it; that is the session\'s network, not the page, and trying again will not help). Open https://mostateparks.com/page/missouri-national-register-listings with the web fetch tool, find the county page and the listing, and read its PDF with the web fetch tool',None
+    if not ix and getattr(mo_index,'shut',False): return None,'this machine is not let through to Missouri\'s index (mostateparks.com refused it; that is the session\'s network, not the page, and trying again will not help). Open https://mostateparks.com/page/missouri-national-register-listings with the web fetch tool, find the county page and the listing, and read its PDF with the web fetch tool (with a person present; a scheduled run records the place as later)',None
     if not ix: return None,'Missouri\'s index did not answer (mostateparks.com/page/missouri-national-register-listings); try again in a few minutes',None
     e=find_in_index(ix,name)
     if not e: return None,'not found by name in Missouri\'s index of %d listings; open the county page and look by street address'%len(ix),None
