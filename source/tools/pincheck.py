@@ -15,10 +15,21 @@ import sys,json,io,math,os,requests
 from PIL import Image,ImageDraw
 S={s['id']:s for s in json.load(open('build/sites.json'))}
 a=sys.argv[1:]
-LIDAR='--lidar' in a; a=[x for x in a if x not in('--lidar','--ids')]          # ids are bare arguments; --ids is accepted because sessions type it
+LIDAR='--lidar' in a; DRY='--dry' in a; a=[x for x in a if x not in('--lidar','--ids','--dry')]          # ids are bare arguments; --ids is accepted because sessions type it
 if a[:1]==['--batch']: ids=[i for i,s in S.items() if s.get('new')==a[1]]; tag=a[1]
-else: ids=a; tag='picked'
+else:
+    # ids apart or joined by commas ("a,b" used to answer "unknown id a,b"). The sheet's name carries four letters made from the
+    # ids, so two sessions or helpers checking different places in one workspace no longer write over each other's
+    # pincheck_picked_1.jpg; the same ids always give the same name. Read the path the tool prints.
+    import re,hashlib
+    ids=[y for x in a for y in ([x] if '@' in x else re.split(r'[,\s]+',x)) if y]      # id@lat,lon keeps its own comma
+    tag='picked_'+hashlib.md5(' '.join(sorted(ids)).encode()).hexdigest()[:4]
 if not ids: sys.exit('no places matched')
+if DRY:      # which places and which sheet, and nothing fetched
+    bad=[i for i in ids if i.split('@')[0] not in S]
+    print('would check',len(ids)-len(bad),'place(s):',' '.join(i for i in ids if i not in bad)); print('first sheet: research/pincheck_%s%s_1.jpg'%(tag,'_lidar' if LIDAR else ''))
+    for i in bad: print('unknown id',i)
+    sys.exit(1 if bad else 0)
 PX=420; HALF=150
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from ortho import ortho            # each state's own leaf-off aerial where it publishes one, Esri satellite elsewhere (tools/ortho.py has the list)

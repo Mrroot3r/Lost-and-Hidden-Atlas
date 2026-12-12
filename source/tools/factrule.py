@@ -103,7 +103,7 @@ def problem(key,v):
     if key not in KEYS: return "'%s' is not a fact the Atlas keeps (it keeps: %s)"%(key,', '.join(KEYS))
     if not isinstance(v,(list,tuple)) or len(v)!=2: return "%s must be (value, 'how it is known')"%key
     c=clean(key,v[0])
-    if c is None: return "%s='%s' cannot be kept: it takes %s"%(key,str(v[0])[:60],KEYS[key])
+    if c is None: return "%s='%s' cannot be kept: it takes %s. The value is a short code, so give the nearest that fits, and keep the source's own words (a second stone, a lining, how the fire went) in the how, the last argument: they are kept with the fact"%(key,str(v[0])[:60],KEYS[key])
     if str(v[0])!=c: return "%s='%s' must be written '%s' (tools/facts.py writes it so)"%(key,v[0],c)
     if len(_sp(v[1]))<12: return "%s: say how it is known: the source and what it says, or the picture's address"%key
     return None

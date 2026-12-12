@@ -79,4 +79,18 @@ ok('a label at the very end, or one followed by another label, takes nothing',fo
 # the wrong listing (the same notes: 12000401 came back as a place in another state; a name search found another house)
 ok('a record whose state is not the one asked for is caught',form.wrong_state('ny','State: District of Columbia County: District of Columbia Washington ; 1 Example St.')==True and form.wrong_state('ny','State: New York County: Albany County Albany ; 1 Example St.')==False and form.wrong_state('ny','')==False)
 ok('and so is one whose title shares no telling word with the name asked for',form.wrong_name('Majors House','Alexander Majors House')==False and form.wrong_name('Majors House','Temperance Fountain')==True and form.wrong_name('','Anything')==False)
+# Missouri's index: a machine that is not let through to the site is told so, not told to "try again in a few minutes"
+# (the iron furnace passes, December 2026: the session's network refused mostateparks.com with a 403 every time).
+_real_get=form._get; _real_w=form.W
+import tempfile as _tf
+form.W=_tf.mkdtemp()
+class _R403: status_code=403; text='Forbidden'; content=b''
+class _RTO: status_code=0; text=''; content=b''; err='HTTPSConnectionPool(host=\'mostateparks.com\', port=443): Read timed out.'
+class _RPX: status_code=0; text=''; content=b''; err='ProxyError: Tunnel connection failed: 403 Forbidden'
+for _r,_blocked,_what in ((_R403,True,'a 403'),(_RPX,True,'a refused tunnel'),(_RTO,False,'a timeout')):
+    form._get=lambda u,timeout=90,_r=_r: _r
+    _t,_why,_a=form.state_copy('mo','Anderson Electric Car Co. Building','12001234','/tmp/x.pdf')
+    if _blocked: ok('Missouri after %s: says this machine is not let through, and to use the web fetch tool'%_what,_t is None and 'not let through' in _why and 'web fetch tool' in _why and 'few minutes' not in _why,_why)
+    else: ok('Missouri after %s: says the index did not answer, try again'%_what,_t is None and 'did not answer' in _why and 'not let through' not in _why,_why)
+form._get=_real_get; form.W=_real_w
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

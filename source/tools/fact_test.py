@@ -116,6 +116,7 @@ try:
     ok('take() lifts the facts out of another tool\'s command and leaves the rest as it was',"['set', 'aa', 'yes', 'red brick walls; https://example.org/p.jpg', '--colour', 'red']" in o.stdout,o.stdout+o.stderr)
     ok('the values come back cleaned',"'material': 'brick; limestone'" in o.stdout and "'floors': '3'" in o.stdout,o.stdout+o.stderr)
     ok('a fact that cannot be kept stops the command before anything is written',o.returncode!=0 and 'masonry' in o.stderr and 'Nothing was recorded' in o.stderr,o.stdout+o.stderr)
+    ok('the refusal says what to do with words that do not fit: the nearest listed value, and the source\'s words in the how','nearest' in o.stderr and 'how' in o.stderr,o.stderr[-260:])
     ok('put_facts writes them with the command\'s own source',rows()['aa']['material']==('brick; limestone','red brick walls; https://example.org/p.jpg') and rows()['aa']['floors'][0]=='3',rows().get('aa'))
     import ast
     ok('the file it writes is data and nothing else',isinstance(ast.literal_eval(open(f).read().split('FACTS=',1)[1]),dict))

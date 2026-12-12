@@ -4,7 +4,7 @@ tripping over each other (the sanatorium pass, December 8, 2026: three research 
 built_ file and one facts_ file; a tool reading build/sites.json while another build was writing it died on half a file;
 a build died when a place list was moved while it read the folder; pincheck.py -h was read as a place id).
    python3 tools/steady_test.py        (from the workspace; it writes only in a temporary folder)"""
-import sys,os,json,tempfile,subprocess,threading
+import sys,os,re,json,tempfile,subprocess,threading
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.dont_write_bytecode=True
 fails=[]
 def ok(name,cond,detail=''):
@@ -22,6 +22,15 @@ def key(helper=None):
 k=key()
 ok('a workspace gets four letters of its own, kept in the key file',len(k)==4 and k.isalpha() and k.islower() and open(kf).read().strip()==k,k)
 ok('asked again, the same letters',key()==k)
+# 1a. the first time, the tool says the letters are the workspace's own and the file keeps its name (helpers renamed built_zpxd.py
+#     by hand to match their batch, December 2026); after that it says nothing
+import io as _io,contextlib as _cl
+_kf=os.path.join(T,'.archs_key'); _e=_io.StringIO()
+with _cl.redirect_stderr(_e): _k1=steady.key(_kf)
+_first=_e.getvalue(); _e=_io.StringIO()
+with _cl.redirect_stderr(_e): steady.key(_kf)
+ok('the first time letters are drawn the tool says they need not match the batch and the file is not to be renamed',_k1 in _first and 'need not match' in _first and 'rename' in _first,_first[:200])
+ok('and it says nothing the next time',_e.getvalue()=='',_e.getvalue()[:80])
 # 2. a helper named in ATLAS_HELPER has letters of its own, and they stay its own
 a=key('h1'); b=key('h2')
 ok('two helpers in one workspace get different letters, and neither gets the workspace\'s',len({k,a,b})==3,[k,a,b])
@@ -74,4 +83,22 @@ W=os.path.dirname(HERE)
 for flag in ('-h','--help'):
     r=subprocess.run([sys.executable,os.path.join(HERE,'pincheck.py'),flag],cwd=W,capture_output=True,text=True,timeout=60)
     ok('pincheck.py %s prints its help and stops'%flag,r.returncode==0 and 'Contact sheets' in r.stdout and '--lidar' in r.stdout and 'unknown id' not in (r.stdout+r.stderr),(r.stdout+r.stderr)[:80])
+# 8. pincheck.py takes ids with commas as well as spaces, and two sets of ids never write the same sheet (the iron furnace
+#    passes, December 2026: "a comma list gives unknown id"; "parallel sessions write the same sheet name and overwrite each other")
+import json as _json
+_S=_json.load(open(os.path.join(W,'build','sites.json'),encoding='utf-8')) if os.path.exists(os.path.join(W,'build','sites.json')) else []
+if len(_S)>=4:
+    a_,b_,c_,d_=[x['id'] for x in _S[:4]]
+    def dry(*args):
+        r=subprocess.run([sys.executable,os.path.join(HERE,'pincheck.py'),'--dry']+list(args),cwd=W,capture_output=True,text=True,timeout=60); return r.returncode,(r.stdout+r.stderr)
+    rc1,o1=dry(a_,b_); rc2,o2=dry(a_+','+b_); rc3,o3=dry('--ids',a_+', '+b_); rc4,o4=dry(c_,d_)
+    sheet=lambda o: (re.findall(r'research/pincheck_\S+\.jpg',o) or [''])[0]
+    ok('--dry says which places and which sheet, and fetches nothing',rc1==0 and a_ in o1 and b_ in o1 and sheet(o1)!='',o1[:160])
+    ok('ids joined by commas are the same places as ids apart',rc2==0 and rc3==0 and sheet(o2)==sheet(o1)==sheet(o3) and 'unknown id' not in o2+o3,(o2+o3)[:160])
+    ok('another set of ids writes another sheet',rc4==0 and sheet(o4)!='' and sheet(o4)!=sheet(o1),[sheet(o1),sheet(o4)])
+    rc6,o6=dry(a_+'@42.6500,-73.7500',b_)
+    ok('a place drawn at another point (id@lat,lon) keeps its comma',rc6==0 and a_+'@42.6500,-73.7500' in o6 and 'unknown id' not in o6,o6[:160])
+    rc5,o5=dry(a_+',no-such-place-zz')
+    ok('an id that is not a place is still named as unknown',rc5!=0 and 'no-such-place-zz' in o5,o5[:120])
+else: ok('pincheck --dry (needs the workspace build)',False,'no build/sites.json at '+W)
 print('%d FAILED'%len(fails) if fails else 'steady test passed'); sys.exit(1 if fails else 0)

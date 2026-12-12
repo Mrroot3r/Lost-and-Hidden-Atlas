@@ -24,7 +24,9 @@ def key(kf):
     h=helper(); kf=kf+('.'+h if h else '')
     if not os.path.exists(kf):
         try:
-            with open(kf,'x') as f: f.write(''.join(random.SystemRandom().choice(LETTERS) for _ in range(4)))      # 'x': of several asking at once, one writes and the rest read what it wrote
+            k=''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))
+            with open(kf,'x') as f: f.write(k)      # 'x': of several asking at once, one writes and the rest read what it wrote
+            import sys; print("(The letters '%s' were drawn for this workspace's own answer files and are kept in %s. They need not match your batch's letters: do not rename a file that carries them, it goes out with your pull request as it is.)"%(k,os.path.basename(kf)),file=sys.stderr)
         except FileExistsError: pass
     for _ in range(50):
         k=open(kf).read().strip()

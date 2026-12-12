@@ -24,6 +24,11 @@ for s in S:
     if c: s['dt']=dict(c[0]); s['snap']=c[1]
     else: s['dt']={}; s['snap']=0
 order=sorted([i for i in range(len(S)) if key(S[i]) not in C['t']],key=lambda i:(round(dest(S[i])[1]/4),dest(S[i])[0]))   # neighbours together, so a request needs few start cities
+# ALL the asking of one run has a time budget (ATLAS_NET_BUDGET seconds, 240 unless set, 0 for no limit). When it is spent
+# the rest go without, exactly as when the server is down. Before that each request was allowed four waits of two minutes,
+# and a slow service could hold GitHub's check until the job was cancelled (December 11, 2026). Test: tools/netsteps_test.py.
+OSRM=(os.environ.get('ATLAS_OSRM_URL') or 'https://router.project-osrm.org').rstrip('/')      # the test names a stand-in
+BUDGET=float(os.environ.get('ATLAS_NET_BUDGET','240') or 0); T0=time.time(); left=lambda: (BUDGET-(time.time()-T0)) if BUDGET>0 else 1e9
 k=0; reqs=0; failed=0
 while k<len(order):
     chunk=[]; hubs=[]
@@ -36,15 +41,16 @@ while k<len(order):
         continue
     coords=';'.join(f"{HUBS[h][3]},{HUBS[h][2]}" for h in hubs)+';'+';'.join(f"{dest(s)[1]},{dest(s)[0]}" for s in chunk)
     src=';'.join(str(i) for i in range(len(hubs))); dst=';'.join(str(i+len(hubs)) for i in range(len(chunk)))
-    u=f"https://router.project-osrm.org/table/v1/driving/{coords}?sources={src}&destinations={dst}&annotations=duration,distance"
+    u=f"{OSRM}/table/v1/driving/{coords}?sources={src}&destinations={dst}&annotations=duration,distance"
     j=None
     for a in range(4):
+        if left()<=0: break
         try:
-            j=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'lost-hidden-atlas-research/1.0'}),timeout=120))
+            j=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'lost-hidden-atlas-research/1.0'}),timeout=max(1,min(90,left()))))
             if j.get('code')=='Ok': break
             j=None
         except Exception as e: j=None
-        time.sleep(5)
+        time.sleep(min(5,max(0,left())))
     if j is None: failed+=len(chunk); continue          # the server is down or refused: these places are asked about again next build
     for ci,s in enumerate(chunk):
         mine=set(near(s))
@@ -55,7 +61,7 @@ while k<len(order):
     reqs+=1; time.sleep(1.2)
 live={key(s) for s in S}; C['t']={k:v for k,v in sorted(C['t'].items()) if k in live}
 json.dump(C,open(CF,'w'),separators=(',',':'))
-if failed: print('WARNING:',failed,'places got no drive times because the routing server did not answer; the next build asks again')
+if failed: print('WARNING:',failed,'places got no drive times because the routing server did not answer'+(' or the %d s for asking ran out'%BUDGET if left()<=0 else '')+'; the next build asks again')
 json.dump(S,open('build/sites.json','w'),indent=1,ensure_ascii=False)
 json.dump([dict(id=h[0],name=h[1],lat=h[2],lon=h[3],st=h[4]) for h in HUBS],open('build/hubs.json','w'))
 far=sorted(S,key=lambda s:-s['snap'])[:12]
