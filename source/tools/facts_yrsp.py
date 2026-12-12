@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'basilica-of-saint-mary-minneapolis':{'built_as':('pro-cathedral', 'Wikipedia: built as the Pro-Cathedral of Saint Mary'), 'height':('116 ft', 'Wikipedia: two 116 ft spires; walls 70 ft from floor to eave-line'), 'material':('granite', 'Wikipedia: walls of white Vermont granite on a Rockville granite foundation'), 'now':('basilica and co-cathedral', 'Wikipedia: co-cathedral of the archdiocese, a minor basilica since 1926'), 'style':('Beaux-Arts', 'Wikipedia: Masqueray used a Beaux-Arts style')},
+ 'esmeralda-county-courthouse-goldfield':{'built_as':('courthouse', "Esmeralda County's page and the Register form"), 'cost':('$79,833', "Esmeralda County's page: the construction bid awarded to John Shea"), 'floors':('2', 'Register form: two stories'), 'material':('stone', '1981 Goldfield survey in the Register form: built of coursed, rockface stone'), 'now':('courthouse', "Esmeralda County's page: in continuous use by the county since it opened")},
+ 'temple-emanuel-curtis-street-denver':{'built_as':('synagogue', 'Register record, Wikipedia'), 'fire':('1897 rebuilt', 'Denver Public Library: a fire destroyed most of the building in 1897 and it was rebuilt on a design by Frank Edbrooke (Clio gives the fire as 1887)'), 'material':('brick; stone', 'Denver Public Library and History Colorado: the brick and stone trimmed temple')},
+}
