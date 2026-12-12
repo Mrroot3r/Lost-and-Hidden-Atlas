@@ -3,8 +3,8 @@
 Job 10 (dates), 25 places from `built.py next 25`.
 
 - **Dates recorded: 3** (finish only, no start given by any source read): Springfield Union Station (opened 1926-12-18, Wikipedia); Brazil Public Library (dedicated 1904-10-18, the library's own history page); Walla Walla Carnegie Library (dedicated 1905-12-13, HistoryLink essay 8254).
-- **Looked, no date: 14.** Sources read give only "built in <year>" or a category year: Blackhawk Putnam Tavern, Jackson Memorial Fountain, North Pumping Station, Upper Cox Brook Covered Bridge, Tribune Building (Salt Lake City), Ames Academy, Paris Gibson Square, Weiser depot, Gates House, Suffolk County Almshouse Barn, San Diego Athletic Club, Waiʻoli Mission House, Western Pennsylvania School for Blind Children, Unity Chapel, Vienna Town House, Big Bay Point Light (that is 16 rows, the Waiʻoli row and Gates House rest on pages that were short; see below).
-- **Later: 8.**
+- **Looked, no date: 16.** Sources read give only "built in <year>" or a category year: Blackhawk Putnam Tavern, Jackson Memorial Fountain, North Pumping Station, Upper Cox Brook Covered Bridge, Tribune Building (Salt Lake City), Ames Academy, Paris Gibson Square, Weiser depot, Gates House, Suffolk County Almshouse Barn, San Diego Athletic Club, Waiʻoli Mission House, Western Pennsylvania School for Blind Children, Unity Chapel, Vienna Town House, Big Bay Point Light.
+- **Later: 6.**
   - Equitable Building (Denver): Wikipedia answered HTTP 429.
   - Fountain Green Power Plant: the NPGallery record is a stub; the nomination was not read.
   - Old YMCA, Evansville: Indiana Landmarks page gave no dates; the National Register record was not opened.
