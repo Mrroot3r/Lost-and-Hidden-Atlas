@@ -1,0 +1,17 @@
+# Architects run, December 12, 2026 (archs_beww)
+
+Scheduled architects job (job 11). `archs.py next 30` handed out 30 places, every one marked "tried before" (a page shut last time). All 30 were looked at again, by the shut page where it opened today and by another road where it did not (the Register record and form with form.py, the Kansas Historical Society's scanned form read by OCR, Clio, the Canadian Register, Wikipedia where it was not rate-limited).
+
+- Got a name: 2.
+  - american-gothic-house: builders Bussy and Herald (no architect). Wikipedia's side box lists them as "Architects ... (local carpenters)"; the Register record (74002291) says Unknown. Recorded as builders because the source calls them carpenters.
+  - modern-woodmen-sanatorium-mount-st-francis-co: Charles Fox Gardiner. Wikipedia says the tent-cottages were designed by Dr. Gardiner; the place is the sanatorium and its one kept hut, and nobody is named for the sanatorium's other buildings.
+- Recorded as looked, nobody named: 12 (ridout-street-complex-london, church-of-the-blessed-sacrament-albany, miami-railway-station-museum, rose-island, deer-creek-lock-8, frontier-drugstore-museum-guthrie, st-georges-chapel-harbeson, old-johnson-county-courthouse-warrensburg-mo, abernathy-furniture-factory-leavenworth-ks, st-anns-church-morrisania, john-deere-distribution-center-beast-kc, moulin-michel-gentilly-becancour).
+- Recorded as later (a page would not open): 16. Twelve of them were on their second try and now rest: huyck-felt-mill, west-mountain-me-church-ruin, saddlemire-homestead-knox (albanyhilltowns.com will not connect from the shell), empire-stove-works (hoxsie.org 403), darlington-carnegie-library-sc (SC Picture Project 403), spring-valley-carnegie-library (library history page 403), wellsville-carnegie-library-oh (connection reset), mount-morris-tb-sanatorium-murray-hill-ny (Living New Deal 403), lowville-lbr-yard (parks.ny.gov PDF 404, no Register record page for 100010982), onota-charcoal-kilns-mi (core.ac.uk 403), frontier-homestead-iron-mission-museum-cedar-city-ut (Utah State Parks 504, Utah History Encyclopedia 404), nj-state-sanatorium-glen-gardner-nj (deptest.nj.gov will not connect). Also later: cedar-island-light-east-hampton (Suffolk County Parks 403), lyons-view-eastern-state-hospital-knoxville-tn (City of Knoxville 403, Wikipedia 429), cragmor-sanatorium-uccs-main-hall-co (UCCS Scribe 403, Wikipedia 429), panna-maria-church (Handbook of Texas 403).
+
+Places where I hesitated:
+- american-gothic-house: architect or builder? The infobox heading says Architects but its own words say local carpenters, and the Register says Unknown, so they are builders only.
+- modern-woodmen-sanatorium-mount-st-francis-co: an earlier session held back because Gardiner designed the huts, not the whole sanatorium. The place's text says the hut is what is kept to see, so the name was recorded, with the limit stated in the row.
+- old-johnson-county-courthouse-warrensburg-mo: form.py's Missouri index gave, for 70000338, the form of the 1896 courthouse on Courthouse Square (George E. McDonald). That is a different building; it was not used. The index match for this number may want a look.
+- st-georges-chapel-harbeson: the form names a 1966 restoration architect and local contractor, but the scan has lost their names.
+
+Tips: Wikipedia began answering 429 about halfway through the run; try it first. The Kansas Historical Society PDFs download from the shell and OCR fine with pdftoppm and tesseract.
