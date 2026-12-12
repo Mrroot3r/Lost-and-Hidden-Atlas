@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'frank-phillips-house-bartlesville':{'built_as':('house', 'Wikipedia: the residence of Frank Phillips and his wife Jane'), 'floors':('3', 'Wikipedia: three stories high with a basement'), 'material':('brick', 'Wikipedia: a three-story building with brick walls and a tile roof'), 'now':('museum', "Frank Phillips Home's own page: guided tours of the home")},
+ 'monmouth-natchez':{'built_as':('house', 'Wikipedia: the home was built by John Hankinson in 1818'), 'material':('brick; stucco', 'Wikipedia: a brick two-story house; the original brick was covered by stucco scored to look like stone'), 'now':('inn', "Monmouth Historic Inn's own page: an inn with 30 rooms and suites"), 'style':('Federal; Greek Revival', 'Wikipedia: built as a brick house in the Federal style; called a Greek Revival mansion after the 1850s renovation')},
+ 'smith-hardware-oil-gas-museum-parkersburg':{'built_as':('hardware company building', 'National Register form'), 'fire':('1899 replaced', 'National Register form: in 1899 the original structure was ravaged by a fire and the present building was reconstructed on the original foundation'), 'floors':('4', 'National Register form: four story'), 'now':('museum', 'Oil & Gas Museum page: the museum is inside the W. H. Smith Hardware store'), 'style':('Romanesque Revival', 'National Register form: a four story commercial building with Romanesque Revival architectural elements')},
+}
