@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'all-saints-school-main-building-sioux-falls':('', '', '', '', "National Register nomination (73001748): the Main Building 'according to the cornerstone, was begun in 1884'; no finish date given in the text read.", '', '1884'),
+ 'bad-heart-straw-church':('', '', '1954', 'completed', 'Canadian Register of Historic Places: the Bad Heart Straw Church was completed in 1954; year only, no start date.', ''),
+ 'bonita-store':('', '', '', '', 'Looked: Read the Register record: no start or finish dates.', ''),
+ 'bullion-plaza-school-miami':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the Register record and museum page were not read.', ''),
+ 'christ-church-wellsburg':('', '', '', '', 'Looked: Read Wikipedia: only a 1869 category; no cornerstone, start or dedication date.', ''),
+ 'clark-dearstyne-miller-inn':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone, start or finish date; only a 1791 category.', ''),
+ 'david-c-cook-mansion-elgin':('', '', '', '', 'Looked: Read Elgin Heritage Commission page: no start or finish date for the house.', ''),
+ 'eastern-market-dc':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone or opening date found in the text (only 1871 category and later fire repairs).', ''),
+ 'franklin-life-building-springfield-il':('', '', '1913', 'completed', 'SangamonLink (sangamoncountyhistory.org): Franklin Life had completed its new headquarters at Sixth Street and Lawrence Avenue in 1913; year only, no start date.', ''),
+ 'hopemont-sanitarium-terra-alta-wv':('', '', '', '', 'Looked: Read e-WV and the state health facilities history: dates only for later units (Conley unit dedicated 1929); no start or finish for the original buildings.', ''),
+ 'hull-cabin-grand-canyon-south-rim':('', '', '', '', 'Looked: Read the Register form: description only, no start or finish date.', ''),
+ 'john-ross-house-rossville':('', '', '', '', 'Looked: Read Wikipedia: no dated cornerstone, start or finish for the house; only category years.', ''),
+ 'marshall-methodist-church':('', '', '', '', 'Looked: Read the Register form: no start or finish dates.', ''),
+ 'miller-homestead-au-sable':('', '', '', '', 'Looked: Read Wikipedia: no start or finish dates given.', ''),
+ 'newkirk-water-purification-plant':('', '', '', '', 'Looked: Read the Register record and form text: gives only the 1936 significance year, no start or finish date.', ''),
+ 'soldiers-monument-utica':('', '', '', '', 'Looked: Read the 1889 Utica Daily Observer item: plans adopted and funds appealed for; no cornerstone, start or dedication date for the monument.', ''),
+ 'st-andrews-church-richmondtown':('', '', '', '', 'Looked: Read Wikipedia: first church built 1708-1712, rebuilt about 1872; no cornerstone, groundbreaking or dedication date given.', ''),
+ 'st-augustines-church-austin-nv':('', '', '', '', "Looked: Read Wikipedia and Crux: no cornerstone or dedication date; Wikipedia's category says completed 1886 while the Atlas write-up says built 1866, left unresolved.", ''),
+ 'st-michaels-church-atlantic-city':('', '1912', '1912', 'consecrated', "Waymarking post 'Dated Buildings and Cornerstones' (wmYT9N): cornerstone for St Michael's church and school laid in 1912, ground broken shortly after, consecration conducted in 1912; no days given.", ''),
+ 'stanley-institute-cambridge':('', '', '', '', 'Later: Wikipedia (only source) answered HTTP 429.', ''),
+ 'van-ostrande-radliff-house':('', '', '', '', 'Looked: Read Wikipedia: only a 1728 category year; no start or finish date.', ''),
+ 'waddell-a-truss-bridge-parkville-mo':('', '', '1898', 'opened', 'Clio entry and Wikipedia: the bridge opened/was completed in 1898 at Trimble, Missouri (before it was moved to Parkville); year only, no start date.', ''),
+ 'wesley-memorial-methodist-greenwood':('', '', '', '', "Looked: Read the Register form: 'constructed in 1921' only; no start or finish date.", ''),
+}
