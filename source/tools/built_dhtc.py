@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'agee-apartments-historic-district-linwood-kc':('', '', '', '', "Looked: Read NR form: 'completed in 1925', no exact dates", ''),
+ 'battery-building-sioux-city':('', '', '', '', 'Looked: Read Wikipedia Simmons Hardware Warehouse: designed 1905, built 1905-ish; no start or finish dates', ''),
+ 'battle-house-hotel-mobile':('', '', '', '', "Looked: Read Wikipedia: 'built in 1908', 'reopened for business in 1908'; no day or month for start or finish", ''),
+ 'belvidere-church-mansion-belmont':('', '', '', '', 'Looked: Read Wikipedia: built 1804 only, no start or finish dates', ''),
+ 'bridge-a-249-cloudcroft-nm':('', '', '', '', "Looked: Read Wikipedia Mexican Canyon Trestle: only 'completed in 1899' category; no dates", ''),
+ 'buffalo-city-hall':('', '', '1931-11-10', 'completed', "Wikipedia, Buffalo City Hall: 'On September 16, 1929, construction of the new City Hall began and the building was ultimately completed on November 10, 1931 with the dedication taking place the following summer, on July 1, 1932'", 'Same page: dedicated July 1, 1932', '1929-09-16'),
+ 'chicken-creek-arch-lone-star':('', '', '', '', 'Looked: Read NR form: built 1913, builders paid July 28, 1913 (a payment, not a completion date); no start or finish dates', ''),
+ 'first-baptist-stamford':('', '', '', '', "Looked: Read HMdb marker ('built in 1908-09') and Wikipedia; years only, no cornerstone or dedication date", ''),
+ 'fort-keogh-miles-city':('', '', '', '', "Looked: Read Wikipedia: no building dates for the fort's start or finish", ''),
+ 'fort-matanzas':('', '', '1742', 'completed', "Wikipedia, Fort Matanzas National Monument: 'construction of the fort began that year [1740] and was completed in 1742' (years only)", '', '1740'),
+ 'gardiner-wright-mansion-georgetown':('', '', '', '', 'Looked: Read Wikipedia: completed 1841 category only', ''),
+ 'georgetown-car-barn':('', '', '1897-05-27', 'opened', "Wikipedia, Georgetown Car Barn: infobox 'Construction started: 1895' and 'Opened May 27, 1897'; text says the building 'was opened on May 27, 1897'", '', '1895'),
+ 'james-ransom-house-ottawa-ks':('', '', '', '', "Looked: Read NR form 1974: 'around 1889-1890 he built'; no exact dates", ''),
+ 'moorefields-hillsborough':('', '', '', '', 'Looked: Read Wikipedia: built 1785 only', ''),
+ 'odessa-ice-cream-company-odessa-mo':('', '', '', '', 'Looked: Read Wikipedia: completed 1929 category only', ''),
+ 'oklahoma-city-municipal-building':('', '', '1937', 'completed', "National Register nomination (2007): 'the Municipal Building was completed in 1937'; it says it was constructed between 1936 and 1937 (no start date given)", 'The same nomination says the Open House on March 7, 1937 drew over 3,500 people on its first day'),
+ 'plymouth-block-sioux-city':('', '', '', '', "Looked: Read Fourth Street HD form: 'constructed in 1890', construction well underway by end of August 1890; the 'begun 1890, completed January 1891' sentence could not be tied to this building; no exact dates", ''),
+ 'sacred-heart-church-new-haven':('', '', '', '', 'Looked: Read New Haven Building Archive page: 1854 only', ''),
+ 'saratoga-victory-mill-guntersville':('', '', '', '', 'Looked: Read Wikipedia: completed 1928 category only', ''),
+ 'sheridan-flouring-mills-mill-inn':('', '', '', '', 'Looked: Read Wikipedia and Mill Inn history: built 1920-21; no dates', ''),
+ 'smithfield-united-church-pittsburgh':('', '', '1926-12', 'consecrated', "Brookline Connection: 'The building was consecrated in December 1926, and officially opened on the congregation's 145th anniversary in October 1927'", 'Same page: officially opened October 1927; the Landmarks Foundation marker (HMdb) gives 1925-1926'),
+ 'st-joseph-st-patrick-utica':('', '', '', '', 'Looked: Read Wikipedia: completed 1871 category only; parish site not read', ''),
+ 'stephens-house-lawrence-ks':('', '', '', '', 'Looked: Read NR nomination 1982: house not built until c.1871 (mortgage recorded); no start or finish dates', ''),
+ 'welch-hall-yale':('', '', '', '', 'Looked: Read Wikipedia: no start or finish dates', ''),
+}
