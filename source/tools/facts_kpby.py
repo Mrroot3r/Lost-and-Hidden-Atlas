@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'kwinitsa-station-prince-rupert':{'built_as':('railway station', 'The Northern View, 2011'), 'now':('museum', 'Museum of Northern BC page')},
+ 'manhanset-chapel-shelter-island':{'material':('wood', 'Wikipedia (from the Register form): a modest frame Gothic Revival structure'), 'style':('Gothic Revival', 'Wikipedia: Gothic Revival style')},
+ 'schuyler-lake-stone-church':{'built_as':('union church', 'The Old Stone Church at Schuyler Lake (1950, New York State Convention of Universalists archive): erected 1839-40, dedicated March 5, 1840; the state marker (HMdb 258621) says built 1839-1840.'), 'cost':('$4,000', 'The Old Stone Church at Schuyler Lake (1950, New York State Convention of Universalists archive): erected 1839-40, dedicated March 5, 1840; the state marker (HMdb 258621) says built 1839-1840.'), 'material':('stone', 'The Old Stone Church at Schuyler Lake (1950, New York State Convention of Universalists archive): erected 1839-40, dedicated March 5, 1840; the state marker (HMdb 258621) says built 1839-1840.')},
+ 'strathcona-fire-hall-no-1-edmonton':{'built_as':('fire hall', 'Canadian Register of Historic Places 8225: construction was initiated in 1909 and completed the following year.'), 'material':('brick', 'Canadian Register of Historic Places 8225: construction was initiated in 1909 and completed the following year.'), 'now':('theatre', 'Canadian Register of Historic Places 8225: construction was initiated in 1909 and completed the following year.')},
+}
