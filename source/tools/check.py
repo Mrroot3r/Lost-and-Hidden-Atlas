@@ -223,6 +223,14 @@ for i,_rows in photo_find.all_more(T).items():
     for v in _rows:
         why=photo_find.more_problem(v)
         if why: err.append(f'gallery: {i}: {why}')
+# ---- a town's old view (OLD in the pics files, tools/oldview.py): Commons only, a free licence, a time the tool wrote, for a town on the map ----
+import oldview
+for f in sorted(glob.glob(os.path.join(T,'pics_*.py'))):
+    for i,v in oldview.read_old(f).items():
+        nm=os.path.basename(f)[:-3]
+        if not photo_find.id_ok(i,ids): err.append(f'{nm}: old view: {i} is not a place id'); continue
+        why=oldview.row_problem(v)
+        if why: err.append(f'{nm}: old view: {i}: {why}')
 # ---- the owner's own photographs (source/photos/own/, tools/ownphoto.py): every row has its file, every file a row, and no file says where it was taken ----
 try:
     import ownphoto; ownphoto.TOOLS=T

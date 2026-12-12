@@ -237,16 +237,19 @@ def row_problem(v):
     if not v[3].strip() or len(v[3])>80 or chr(64) in v[3]: return 'the photographer must be a name (no address), 80 characters at most'
     if not re.fullmatch(r'20\d\d-[01]\d-[0-3]\d',v[6]): return 'the day chosen must be YYYY-MM-DD'
     return ''
-def _read(path):
-    """a pics file's two lists: PICS (one picture a place) and MORE (a place's further photographs)"""
-    P={}; M={}
+def _read3(path):
+    """a pics file's three lists: PICS (one picture a place), MORE (a place's further photographs) and OLD (a town's old view, tools/oldview.py)"""
+    P={}; M={}; O={}
     if os.path.exists(path):
         import ast
         for n in ast.parse(open(path,encoding='utf-8').read()).body:
             if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='PICS': P=dict(ast.literal_eval(n.value))
             if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='MORE': M={k:[tuple(r) for r in v] for k,v in ast.literal_eval(n.value).items()}
-    return P,M
-def _write(path,P,M):
+            if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='OLD': O={k:tuple(v) for k,v in ast.literal_eval(n.value).items()}
+    return P,M,O
+def _read(path): return _read3(path)[:2]
+def _write(path,P,M,O=None):
+    if O is None: O=_read3(path)[2]      # a tool that knows nothing of old views keeps the ones the file has
     with open(path,'w',encoding='utf-8') as f:
         f.write('# Pictures found on Wikimedia Commons near a place\'s pin, chosen by looking (tools/photo_find.py). Data only.\n')
         f.write('# id: (picture address, width, height, photographer, licence, the file\'s page on Commons, day chosen, how it was found)   or   (\'\', day, why none fits, which search)\n')
@@ -255,6 +258,10 @@ def _write(path,P,M):
             f.write('# A place\'s further photographs, shown after its first (tools/ownphoto.py add --more). id: [the same eight, then a few words about\n')
             f.write('# what it shows, 1 when it is an odd find at the place (0 when not), and its own latitude and longitude for a dot on the map, or None]\n')
             f.write('MORE={\n'+''.join(' %r:[\n%s ],\n'%(k,''.join('  %r,\n'%(tuple(r),) for r in M[k])) for k in sorted(M))+'}\n')
+        if O:
+            f.write('# A town\'s old view, shown in its gallery with its year (tools/oldview.py). id: (picture address, width, height, photographer, licence,\n')
+            f.write('# the file\'s page on Commons, day chosen, \'old\', when it was taken as its own record says, a few words about what it shows)   or   (\'\', day, why none fits)\n')
+            f.write('OLD={\n'+''.join(' %r:%r,\n'%(k,tuple(O[k])) for k in sorted(O))+'}\n')
 def write_pick(path,pid,row):
     """add or replace one place's row in a pics file, keeping the rest"""
     P,M=_read(path); P[pid]=tuple(row); _write(path,P,M)
@@ -282,9 +289,14 @@ def more_problem(v):
     if (v[10] is None)!=(v[11] is None): return 'a position is a latitude and a longitude, or neither'
     if v[10] is not None and not (isinstance(v[10],(int,float)) and isinstance(v[11],(int,float)) and -90<=v[10]<=90 and -180<=v[11]<=180): return 'the position is not a latitude and a longitude'
     return ''
-def merge_more(more,ids):
-    """what data/photos.json holds as 'x': {place id: [[address, width, height, who, licence, page, words, odd, lat, lon], ...]} for places that exist"""
-    return {k:[[r[0],r[1],r[2],r[3],r[4],r[5],r[8],r[9],r[10],r[11]] for r in rows[:MOST]] for k,rows in sorted(more.items()) if k in ids and rows}
+def merge_more(more,ids,old=None):
+    """what data/photos.json holds as 'x': {place id: [[address, width, height, who, licence, page, words, odd, lat, lon], ...]} for places that exist.
+    A town's old view (old: tools/oldview.py's all_old()) goes first among them, so right after the place's first picture, with an
+    eleventh value: when it was taken ('about 1905'), which the app shows as a tag beside its words"""
+    out={k:[[r[0],r[1],r[2],r[3],r[4],r[5],r[8],r[9],r[10],r[11]] for r in rows[:MOST]] for k,rows in more.items() if k in ids and rows}
+    for k,v in (old or {}).items():
+        if k in ids and v and v[0]: out[k]=[[v[0],v[1],v[2],v[3],v[4],v[5],v[9],0,None,None,v[8]]]+out.get(k,[])
+    return dict(sorted(out.items()))
 def merge(p,pics,ids):
     """what data/photos.json holds: the article pictures (p), then a found picture wherever a place has none. ids: the places that exist"""
     out={k:v for k,v in p.items() if k in ids}
