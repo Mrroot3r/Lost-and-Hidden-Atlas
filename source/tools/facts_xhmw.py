@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'catoctin-furnace-isabella':{'built_as':('iron furnace', 'National Register record 72000578 (Catoctin Furnace Historic District) gives the architect as Unknown; the nomination form and Wikipedia say only that stack no. 2, Isabella, was built in the 1850s by Jacob Kunkel, the owner of the works, which is who had it built, not a designer or builder; Maryland DNR page names nobody.')},
+ 'first-presbyterian-church-oklahoma-city':{'style':('modified Gothic', "The church's own pages, now opened: 'Our Sacred Spaces' (fpcokc.org/?p=3167) says the building went up in two phases 1954-1964 of Tennessee Crab Orchard limestone in a 'modified gothic style', and the history page (?p=3156); neither names an architect or builder.")},
+ 'kingston-penitentiary':{'style':('Classic Revival', "Parks Canada's designation pages (national historic site, id 401; and the Main Cellblock federal heritage building, id 3665), read: William Powers, deputy warden of Auburn Penitentiary, furnished the designs for the buildings inside the walls and superintended construction 1834-40; built largely by inmates to working plans of John Mills (master builder 1834) and William Coverdale (master builder 1834-46), with Edward Horsey architect 1846-69. Historic Places (13265) says the same.")},
+}
