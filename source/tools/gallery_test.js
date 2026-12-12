@@ -75,6 +75,18 @@ const PIC = (w, h, col) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg x
   ok('zoomed right in, it has one, at its own position', !!D && D.on === 1 && Math.abs(D.at[0][0] - (J.lat + 0.000225)) < 1e-5, JSON.stringify(D));
   await p.evaluate(() => window.__atlasOddTap(0)); await p.waitForTimeout(1200); G = await gal();
   ok('a tap on the dot opens the place at that photograph', /joliet-iron-works/.test(await p.evaluate(() => location.hash)) && !!G && /^3 of 4$/.test(G.n) && /Carved keystone/.test(G.words), JSON.stringify([await p.evaluate(() => location.hash), G]));
+  // an old view of a town (tools/oldview.py; the owner, December 11, 2026): the eleventh value is when it was taken
+  const oldrow = [PIC(1400, 900, '#8a7a5a'), 1400, 900, 'John C. H. Grabill', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Deadwood_1890.jpg', 'The town from the hill above it', 0, null, null, 'about 1890'];
+  await p.evaluate(([r, r2]) => window.__atlasPhotoMore('joliet-iron-works', [r, r2]), [oldrow, rows[0]]); await go('joliet-iron-works');
+  const pick = async want => { for (let i = 0; i < 4; i++) { const g = await gal(); if (g && want.test(g.words)) return g; await p.click('#v-detail .dphoto .galnext'); await p.waitForTimeout(250); } return await gal(); };
+  G = await pick(/The town from the hill/);
+  const tag = await p.evaluate(() => { const t = document.querySelector('#v-detail .dphoto .galw .galold'); return t ? t.textContent : ''; });
+  ok('an old view is labelled as one, with when it was taken and what it shows', /Old view/.test(tag) && !!G && /About 1890/.test(G.words) && /The town from the hill above it/.test(G.words), JSON.stringify([tag, G && G.words]));
+  ok('it is credited to its photographer and to Wikimedia Commons', !!G && /Photo: John C\. H\. Grabill · Public domain · Wikimedia Commons/.test(G.cap), G && G.cap);
+  G = await pick(/Balcony railing/);
+  ok('a photograph that is not an old view carries no such label', !!G && !/Old view|About 1890/.test(G.words) && !(await p.evaluate(() => !!document.querySelector('#v-detail .dphoto .galw .galold'))), G && G.words);
+  if (bare) { await p.evaluate(([i, r]) => window.__atlasPhotoMore(i, [r]), [bare, oldrow]); await go(bare); G = await gal();
+    ok('a town whose only picture is its old view shows it, labelled', !!G && /Old view/.test(G.words) && /About 1890/.test(G.words) && G.n === '', JSON.stringify(G)); }
   ok('no script errors', errs.length === 0, errs.join(' | '));
   await b.close();
   console.log(fails.length ? '\n' + fails.length + ' FAILED' : '\ngallery test passed'); process.exit(fails.length ? 1 : 0);

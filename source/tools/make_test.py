@@ -45,7 +45,8 @@ if r.returncode == 0:
     # a place's further photographs (its gallery): the photo list the app fetches carries them beside each place's first picture
     import photo_find as _pf
     _pj = json.load(open(os.path.join(W, 'dist', 'web', 'data', 'photos.json'), encoding='utf-8')); _ids = {x['id'] for x in json.load(open(os.path.join(W, 'build', 'sites.json'), encoding='utf-8'))}
-    _wx = _pf.merge_more(_pf.all_more(os.path.join(W, 'tools')), _ids)
+    import oldview as _ov
+    _wx = _pf.merge_more(_pf.all_more(os.path.join(W, 'tools')), _ids, _ov.all_old(os.path.join(W, 'tools')))      # and a town's old view, first among them
     ok('the photo list carries each place\'s further photographs (%d places with a gallery)' % len(_wx), 'x' in _pj and json.loads(json.dumps(_pj['x'])) == json.loads(json.dumps(_wx)), (list(_pj.get('x', {}))[:3], list(_wx)[:3]))
 if r.returncode == 0:
     full, art = os.path.join(W, 'dist', 'Lost-and-Hidden-Atlas.html'), os.path.join(W, 'dist', 'atlas-artifact.html')

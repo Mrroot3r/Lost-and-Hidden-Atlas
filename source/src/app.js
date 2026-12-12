@@ -2968,10 +2968,15 @@ const phxOf=s=>{ const v=PHX&&PHX[s.id]; return Array.isArray(v)?{src:phxAbs(v[0
    arrows and a swipe on the page, the same in the large view. "odd" marks an odd find at the place (a statue by the door, a carved
    stone, a railing): labelled on the page and, with a position of its own, a small dot on the map when zoomed right in (drawOdd),
    which opens the place at that photograph. Test: tools/gallery_test.js. */
-const galRow=v=>({src:phxAbs(v[0]),w:v[1],h:v[2],who:v[3],lic:v[4],page:phxAbs(v[5]),where:(PHOTO_FROM.find(x=>x[0].test(v[5]))||[0,'Lost & Hidden Atlas'])[1],title:'',cap:v[6]||'',odd:!!v[7],lat:v[8],lon:v[9]});
+const galRow=v=>({src:phxAbs(v[0]),w:v[1],h:v[2],who:v[3],lic:v[4],page:phxAbs(v[5]),where:(PHOTO_FROM.find(x=>x[0].test(v[5]))||[0,'Lost & Hidden Atlas'])[1],title:'',cap:v[6]||'',odd:!!v[7],lat:v[8],lon:v[9],old:v[10]||''});
+/* An old view of a town (tools/oldview.py; the owner, December 11, 2026: "an old photo of them, like an early 1900s, mid 1800s photo, showing
+   the old town"): a gallery row with an eleventh value, when it was taken as its own record says ('about 1905'). It is labelled "Old view"
+   and its words begin with that time. */
+const galOldWords=ph=>ph.old?ph.old.charAt(0).toUpperCase()+ph.old.slice(1)+(ph.cap?': '+ph.cap:''):ph.cap;
+const galTags=ph=>[ph.odd?el('span',{class:'tag galodd',text:'Odd find'}):null,ph.old?el('span',{class:'tag galold',text:'Old view'}):null].filter(Boolean);
 const galMore=s=>((PHXX&&PHXX[s.id])||[]).map(galRow);
 const GALI=new Map(); let GALWANT=null;      /* which photograph of a place was last shown; and the one a dot on the map asked for */
-const phAlt=ph=>ph.cap||(ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons'));
+const phAlt=ph=>(ph.old?'Old view, '+ph.old+(ph.cap?': '+ph.cap:''):'')||ph.cap||(ph.title?'Photograph from the Wikipedia article '+ph.title:'Photograph of this place from '+(ph.where||'Wikimedia Commons'));
 try{ window.__atlasPhotoMore=(id,rows)=>{ PHXX[id]=rows; oddReset(); }; window.__atlasPhotoOf=s=>{ const k=phxOf(s); return k===0?0:k?1:undefined; }; }catch(e){}
 function placePhoto(s){ if(PHOTO.has(s.id)) return PHOTO.get(s.id);
   if(!PHX){ return phxLoad().then(()=>placePhoto(s)); }
@@ -3038,13 +3043,13 @@ function photoBox(s){ if(!pref('wikiPhotos')||s.mine||navigator.onLine===false) 
     if(list.length===1){ const ph=list[0], img=el('img',{src:ph.src,alt:phAlt(ph),decoding:'async'}); if(ph.w>0&&ph.h>0){ img.width=ph.w; img.height=ph.h; }
       img.addEventListener('error',()=>{ box.hidden=true; });
       img.title='Tap to see it larger'; img.addEventListener('click',()=>photoBig(ph));
-      box.append(img); if(ph.cap||ph.odd) box.append(el('p',{class:'galw'},ph.odd?el('span',{class:'tag galodd',text:'Odd find'}):null,ph.odd&&ph.cap?' ':'',ph.cap));
+      box.append(img); if(ph.cap||ph.odd||ph.old) box.append(el('p',{class:'galw'},...galTags(ph),' ',galOldWords(ph)));
       box.append(el('figcaption',null,...cred(ph))); box.hidden=false; return; }
     /* several: one box of one height, so the page does not hop from a wide picture to a tall one */
     let at=Math.min(list.length-1,GALI.get(s.id)||0); if(GALWANT&&GALWANT.id===s.id){ const k=list.findIndex(ph=>ph.src===GALWANT.src); if(k>=0) at=k; GALWANT=null; }
     const img=el('img',{alt:'',decoding:'async',draggable:'false',title:'Tap to see it larger'}), num=el('span',{class:'galn'}), words=el('p',{class:'galw'}), capn=el('figcaption'), bad=new Set();
     const show=k=>{ at=(k+list.length)%list.length; const ph=list[at]; GALI.set(s.id,at); img.src=ph.src; img.alt=phAlt(ph); num.textContent=(at+1)+' of '+list.length;
-      words.textContent=''; if(ph.odd) words.append(el('span',{class:'tag galodd',text:'Odd find'}),' '); words.append(ph.cap||'\u00a0'); capn.textContent=''; capn.append(...cred(ph)); };
+      words.textContent=''; galTags(ph).forEach(t=>words.append(t,' ')); words.append(galOldWords(ph)||'\u00a0'); capn.textContent=''; capn.append(...cred(ph)); };
     img.addEventListener('error',()=>{ bad.add(at); if(bad.size>=list.length){ box.hidden=true; return; } show(at+1); });      /* one that will not load is passed over; none at all, and the box goes */
     const gb=el('div',{class:'galbox'},img,num,el('button',{class:'galprev',type:'button','aria-label':'The photograph before',onclick:()=>show(at-1)},'\u2039'),el('button',{class:'galnext',type:'button','aria-label':'The next photograph',onclick:()=>show(at+1)},'\u203a'));
     mediaSwipe(gb,d=>show(at+d),()=>photoBig(list[at],list,at,show));
@@ -3773,6 +3778,7 @@ const TRY=[
   {id:'photo-marks',since:'0.1.309',what:'Mark one photo as a sign or an odd find',how:'On a place the Atlas has, tap "Add your photo" and pick two or three. Under each one is "Sign" and "Odd". Tap Sign under a plaque, a cornerstone or a house number (I read it; it is shown only if it is a good picture). Tap Odd under an odd find at that place. Then send. Also: a walk photo sent from its card should now arrive full size; the first one came through small.'},
   {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.',app:1},
   {id:'test-builds',since:'0.1.313',what:'Test builds: the switch, the TEST tag, and not being pulled off a test',how:'Settings, near the bottom, "Where the app gets its places": switch "Offer test builds too" on. Nothing happens until I put a test out for you. Then a box should say "A TEST build is out" and what it tries; install it. The app should now wear a small TEST tag in the top corner, and it should NOT ask you to update to a normal app while the test is still open. Send a debug report from the test build.',app:1},
+  {id:'old-views',since:'0.1.315',what:'Old views of towns',how:'Open Old Sacramento (California) or the Peekskill Downtown Historic District (New York), two green town dots. The photographs should include one labelled "Old view" with its year, 1866 or 1908, a few words about what it shows, and the credit. Tap it to see it large. Tell me whether the label reads right and whether an old view belongs after the modern picture or before it.'},
   {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
   {id:'odd-inside',since:'0.1.307',what:'An odd find goes inside the place beside it',how:'Make a pin next to a place the Atlas has and mark it "Odd find". Tap "Send a photo": the box offers to put it inside that place, already ticked. Once I have looked at it, the photo is in that place\u2019s gallery, marked Odd find, with a small dot on the map when you zoom right in; tap the dot to open it. Your pin then says "Its photo is on the public Atlas, inside: \u2026".'},
   {id:'odd-keeps-pin',since:'0.1.305',what:'An odd find keeps its pin beside a landmark',how:'Mark a pin "Odd find" next to a place the Atlas has, and send it. Its pin should stay on the map, and its page should say "Sent \u2026 waiting to be researched", not "On the public Atlas". An ordinary pin sent from the same spot still steps aside for the place.'},

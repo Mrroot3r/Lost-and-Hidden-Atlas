@@ -712,7 +712,7 @@ details>.phs{margin:8px 0 0}
 .galn{position:absolute;bottom:8px;right:8px;padding:2px 9px;border-radius:11px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;line-height:1.5;pointer-events:none}
 .galprev,.galnext{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:58px;border:0;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font:400 30px/1 system-ui,sans-serif;padding:0 0 5px;cursor:pointer}
 .galprev{left:6px} .galnext{right:6px}
-.galw{margin:5px 0 0;font-size:13px;line-height:1.35;min-height:1.35em} .galw .galodd{margin-right:2px}
+.galw{margin:5px 0 0;font-size:13px;line-height:1.35;min-height:1.35em} .galw .galodd{margin-right:2px} .galw .galold{margin-right:2px}
 #photobig .pbn{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:14px;z-index:2;color:#fff;font-size:13px;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:12px}
 #photobig .pbprev,#photobig .pbnext{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:64px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font:400 32px/1 system-ui,sans-serif;padding:0 0 5px;cursor:pointer}
 #photobig .pbprev{left:8px} #photobig .pbnext{right:8px}
