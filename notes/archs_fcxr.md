@@ -1,0 +1,17 @@
+# Architects run, December 12, 2026 (archs_fcxr)
+
+Scheduled architects job (job 11). Every place handed out by `archs.py next 30` was marked "tried before": a page had failed last time. 36 places were looked at (the first list of 30, then 6 from a second list). None of their write-ups named anybody, so every row comes from the place's own sources, read with page.py and form.py. Wikipedia, which answered 429 to earlier runs, opened this time.
+
+- Got a name: 1, a builder only: brayton-grist-mill-pomfret (William Brayton; Wikipedia, citing the Register nomination, says he built the mill about 1890 from salvaged materials).
+- Recorded as looked, nobody named: 12 (diamond-head-lighthouse, hamburg-presbyterian-church, bleak-house-confederate-memorial-hall-knoxville, tomlinson-inn-little-meadows, st-pauls-memorial-church-south-bend, knightstown-carnegie-library, fort-mcnab-mcnabs-island, cassopolis-carnegie-library-local-history, cataract-electric-ruins-forks-credit, central-state-hospital-in, akron-carnegie-library-in, brazeau-collieries-nordegg).
+- Recorded as later (a page failed a second time, so these now rest): 23 (harris-kearney-house-westport-kc, corry-carnegie-library-former, wichita-falls-state-hospital-tx, fort-branch-carnegie-library, lebanon-public-library-carnegie, wilmington-public-library-carnegie, mountainside-free-library, parker-woodland-ruins, kloman-charcoal-kilns-wilson-mi, stephenson-charcoal-kilns-mi, westville-carnegie-library, madison-carnegie-library-oh, west-tampa-carnegie-library, greenfield-carnegie-library-restaurant, dudley-tucker-library-carnegie, public-hospital-1773-williamsburg-va, st-josephs-church-troy, baker-vawter-building-kc, kings-park-psychiatric-center, providence-public-library-washington-street, st-lukes-church-smithfield, fort-pike, reedsburg-carnegie-library).
+
+Pages that failed: westporthistorical.com (403), core.ac.uk kiln survey PDF (403), tshaonline.org Handbook of Texas (403), fortbranchlibrary.com (403), lebanonlibrary.org (403), madisonohiohistoricalsociety.org (403), colonialwilliamsburg.org (403), provlib.org (403), stlukesmuseum.org (403), lastateparks.com (403), hcplc.org (503), visiterie.com member page (404), wilmington.lib.oh.us, lakegeorgechamber.com, westville.lib.in.us, blog.library.in.gov, necarnegies.com (connection reset), development.reedsburglibrary.org (no connection), PressReader (drawn by script), theclio.com and evangelist.org (not reachable from the shell), and form.py for York Hall 100009455.
+
+Places where I hesitated:
+- brayton-grist-mill-pomfret: William Brayton was also the mill's owner. Recorded as builder because the source says he built it himself from salvaged mill materials, not that he had it built. A person may prefer to treat him as the owner and drop the name.
+- tomlinson-inn-little-meadows: the Maryland Historical Trust says the innkeeper Jesse Tomlinson "built an inn"; he was the owner who had it built and the tavern was run by tenants, so nobody was recorded.
+- central-state-hospital-in and akron-carnegie-library-in: closed as looked although one page failed, because that page answered 404 with no copy (gone, not shut).
+- central-state-hospital-in: Wikipedia lists Kirkbride-plan architects (Boyden, Bradlee and others) in a general box, not as designers of this hospital; not recorded.
+
+Tips: the Wikipedia rate limit seen on earlier runs had lifted; places whose only failed source was Wikipedia are worth another try.
