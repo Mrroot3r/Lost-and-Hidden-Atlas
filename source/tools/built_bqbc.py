@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bayfield-carnegie-library':('', '', '', '', 'Looked: Read the Wisconsin Carnegie list (grant Feb 2, 1903), a library blog and Library History Buff: grant date only, no construction or opening date for the building', ''),
+ 'central-graded-school-union':('', '', '', '', 'Looked: Read the NRHP record page (thin: name, address, years): no start or finish date', ''),
+ 'clear-creek-grange-hall-de-soto-ks':('', '', '', '', 'Looked: Read the Johnson County survey report: Grange Hall dated 1882 only, moved in 1985; no start or finish date', ''),
+ 'denver-elyria-carnegie-library-co':('', '', '', '', "Looked: Read the Denver Public Library history page: Elyria branch 'built in 1920' only; no start or finish date", ''),
+ 'fine-town-hall':('', '', '', '', 'Looked: Read Wikipedia: built about 1884 only; no start or finish date', ''),
+ 'glendale-power-house':('', '', '', '', "Looked: Read Wikipedia's Glendale Power House article: says only built in 1905 by Monument Mills; no start or finish date", ''),
+ 'humboldt-river-bridge-winnemucca-nv':('', '', '', '', 'Looked: Read the NRHP record page: built 1910 only; no start or finish date', ''),
+ 'josiah-henson-museum':('', '', '', '', 'Looked: Read the Ontario Heritage Trust page: land bought 1841, house opened to visitors 1948; no date for when the house was begun or finished', ''),
+ 'kennedy-building-west-yellowstone':('', '', '', '', "Looked: Read the NRHP Montana form: 'Built in 1911' only; no start or finish date", ''),
+ 'knaut-rhuland-house':('', '', '', '', "Later: Wikipedia page answered HTTP 429; the Canadian Register and Heritage Society pages read gave only 'built 1793-1794'", ''),
+ 'madison-county-courthouse-canton-ms':('', '', '', '', "Looked: Read the NRHP district form: courthouse is 'ca. 1857' only; no start or finish date", ''),
+ 'michoud-sugar-mill-chimneys':('', '', '', '', "Later: New Orleans Magazine answered HTTP 403; NASA's page gave no chimney dates", ''),
+ 'mifflin-marim-complex-dover':('', '', '', '', 'Looked: Read the NRHP record page and Wikipedia: only houses completed 1820 category; no start or finish date', ''),
+ 'new-york-block-superior':('', '', '1890', 'completed', "National Register nomination form: 'Fully completed by the summer of 1890'; the form gives no start or cornerstone date", ''),
+ 'old-main-elgin-academy':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the Elgin History Museum page is hours only', ''),
+ 'pocahontas-times-print-shop-marlinton':('', '', '', '', 'Looked: Read Wikipedia and the NRHP form text: built in 1900 only; no start or finish date', ''),
+ 'quarter-circle-a-ranch-big-horn-wy':('', '', '', '', 'Looked: Read Wikipedia and the NRHP record page: houses completed 1893 (category) and museum opening 1961; no start or finish dates for the ranch buildings', ''),
+ 'standard-oil-station-plant-city':('', '', '', '', "Looked: Read the NRHP nomination form: 'constructed in 1921' only; no start or finish date", ''),
+ 'thomas-phillips-mill-newark':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the NRHP record page read held no dates', ''),
+ 'us-post-office-court-house-topeka':('', '', '1933-12-09', 'opened', 'National Register nomination form (Kansas): construction began January 29, 1932 (James L. Barnes firm); the building opened to the public at noon December 9, 1933 with no ceremony', 'Same form: formally dedicated August 20, 1934', '1932-01-29'),
+ 'wesley-methodist-church-salem':('', '', '', '', 'Later: salemwesley.org could not be reached from the shell; Wikipedia answered HTTP 429', ''),
+ 'wickersham-house-fairbanks':('', '', '', '', 'Looked: Read Wikipedia: built in 1904 only; no start or finish date', ''),
+ 'zollicoffers-law-office-henderson':('', '', '', '', 'Looked: Read the NRHP record page and the North Carolina nomination form text and Wikipedia: only the year 1887 (completed in 1887 category); no start or finish date', ''),
+}
