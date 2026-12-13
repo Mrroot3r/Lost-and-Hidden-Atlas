@@ -5,7 +5,7 @@
                                                   "GO: ..." or "STOP: ...". On STOP the session writes that line and ends.
    python3 tools/waiting.py                       in the workspace: the counts as this workspace has them
 
-<job> is one of: pictures, brick, dates, architects, hours, videos, leads.
+<job> is one of: pictures, brick, dates, architects, hours, videos, leads, oldviews.
 
 The site build writes the counts to data/waiting.json (tools/make.py), so they are in every clone and on the site, and a
 job can ask without setting anything up. Until December 1, 2026 a job found out it had nothing to do only after cloning,
@@ -20,10 +20,11 @@ import sys, os, json, glob, ast, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 
-FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1, 'leads': 20}
+FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1, 'leads': 20, 'oldviews': 8}
 WHAT = {'pictures': 'place(s) with no picture', 'brick': 'place(s) nobody has looked at for brick', 'dates': 'place(s) with no build dates',
         'architects': 'place(s) that name no architect or builder', 'hours': 'place(s) that take visitors and give no hours',
-        'videos': 'town video(s) nobody has worked', 'leads': 'lead(s) nobody has finished'}
+        'videos': 'town video(s) nobody has worked', 'leads': 'lead(s) nobody has finished',
+        'oldviews': 'town(s) nobody has looked at for an old view'}
 
 
 def verdict(q, job):
@@ -79,6 +80,9 @@ def counts(W, repo=None):
             import leadrule as LR, lookrule as L
             return len(LR.waiting(LR.gather(repo or open('.repo').read().strip()), L.read('tools/lead_*.py', 'LEAD')))
         tryit('leads', leads)
+        def oldviews():      # the green town dots nobody has looked at for an old view (tools/oldview.py)
+            import oldview as O; return len(O.waiting(S, O.all_old(os.path.join(W, 'tools'))))
+        tryit('oldviews', oldviews)
     finally:
         os.chdir(here)
     return n

@@ -11,13 +11,18 @@ put like an old photo of them, like an early 1900s, mid 1800s photo, showing the
 
 What the tool decides, so that no session can get it wrong. Only Wikimedia Commons, only a free licence and a photographer
 (or a publisher) to credit, as for every picture on the Atlas (tools/photo_find.py). Only a file whose OWN RECORD dates it
-1839 to 1930: the year shown beside the picture ("1890", "about 1905", "1900 to 1910", "1900s") is read from that record
+1839 to 1930: the year shown beside the picture ("1890", "about 1905", "1900 to 1910", "1900s", "after 1898") is read from that record
 by when() and never typed, and a record that names any later year is passed over ("photographed 2015, built 1890"). Only a
 file whose title, description or categories name the town, and not one that names another state. Never a map, a plan, or
 what its words call a portrait. The address, size, credit and licence are copied from Commons.
 
 What the session decides, by looking: WHICH candidate shows the TOWN, a street, a row of buildings, the place from a hill,
 the square. Not one building close up unless it is the heart of the place, not people posed for the camera, not an event.
+Two things count that did not at first (the owner, December 12, 2026: "maybe we're being too strict on it"). For a district,
+a square or a street INSIDE a larger town, when nothing shows that part itself, a view of the town's main street or centre
+in those years: the words then name the street and the town ("Massachusetts Street, downtown Lawrence"), and `look` says so
+for such a place. And when there is no photograph, a drawn bird's-eye view of those years, the kind towns had printed of
+themselves: the list marks it A DRAWING and its words must begin "Drawn". A photograph is chosen before a drawing.
 An old view of the wrong town is worse than none: read each candidate's name and description against the place's own
 write-up, and say `none` with what you saw when no candidate plainly shows this town. The few words (90 letters at most)
 say what is in the picture, from looking and from its record: "Main Street looking east", "The town from the hill above".
@@ -33,16 +38,20 @@ ABOUT=re.compile(r'(?i)\b(circa|ca\.?|c\.|about|approximately|approx\.?)\s*(?=\d
 def when(text):
     """the time to show beside an old view, from the words of the file's own date record; None when they do not date it FIRST to LAST"""
     t=re.sub(r'\s+',' ',str(text or '')).strip()
+    t=re.sub(r'date QS:.*$','',t)                                   # Commons repeats the date for machines after the words, and a span's century is a year of its own there (+1500, +1950): only the words are the date
     t=re.sub(r'(?i)digital item published[^.]*(\.|$)',' ',t)      # the New York Public Library adds the day its scan went up: not the photograph's date
     doubt='?' in t; t=re.sub(r'[\[\]?]','',t)                       # "1870?-1900?", "[ca. 1890]": a doubtful date is an "about" date
     ys=[int(y) for y in re.findall(r'(?<!\d)(1[5-9]\d\d|20\d\d)(?!\d)',t)]
     if not ys or any(y<FIRST or y>LAST for y in ys): return None
-    dec=re.search(r'(?<!\d)(1[89]\d0)s\b',t); rng=re.search(r'(?<!\d)(1[89]\d\d)\s*(?:-|–|—|to|and|/)\s*(1[89]\d\d)(?!\d)',t)
+    dec=re.search(r'(?<!\d)(1[89]\d0)s\b',t); rng=re.search(r'(?<!\d)(1[89]\d\d)\s*(?:-|–|—|to|and|/)\s*(1[89]\d\d)(?!\d)',ABOUT.sub('',t))
     if dec and len(set(ys))==1: s=dec.group(1)+'s'
     elif rng and int(rng.group(1))<int(rng.group(2)): s='%s to %s'%(rng.group(1),rng.group(2))
-    else: s=str(ys[0])
+    else:
+        s=str(ys[0])      # one year. "after 1898" and "before 1900" are not that year: the label says what the record says
+        if len(set(ys))==1 and re.search(r'(?i)\b(not before|after|later than)\b',t): return 'after '+s
+        if len(set(ys))==1 and re.search(r'(?i)\b(not after|before|earlier than)\b',t): return 'before '+s
     return ('about ' if doubt or ABOUT.search(t) else '')+s
-WHEN=re.compile(r'(about )?(1[89]\d\d( to 1[89]\d\d)?|1[89]\d0s)')
+WHEN=re.compile(r'(about )?(1[89]\d\d( to 1[89]\d\d)?|1[89]\d0s)|(after|before) 1[89]\d\d')
 PORTRAIT=re.compile(r'(?i)\b(portrait|portraits|headshot|mug ?shot|cabinet card|carte de visite|bust of|self-portrait|wedding|funeral)\b')
 DROP=re.compile(r'(?i)\s*\(.*?\)|\b(national )?historic (district|site|townsite)\b|\b(main street|downtown|old town|ghost town|town ?site|village site|site of|ruins of)\b')
 def town_of(s):
@@ -78,8 +87,12 @@ def by(artist):
     t=pf.credit(artist); t=re.sub(r'(?i)\s*(--|,)\s*(photographer|publisher|creator|artist)s?\b.*$','',t).strip()
     m=re.fullmatch(r'(.{4,40}?)\1',t)
     if m: t=m.group(1).strip()
-    m=re.fullmatch(r"([A-Z][\w'-]+), ([A-Z][\w.'-]*(?: [A-Z][\w.'-]*)?)",t)      # "Irish, George S." as a library files it
-    if m: t=m.group(2)+' '+m.group(1)
+    def turn(x):      # "Irish, George S." as a library files it
+        x=re.sub(r'\s*\([^()]*\)\s*$','',x.strip()); m=re.fullmatch(r"([A-Z][\w'-]+), ([A-Z][\w.'-]*(?: [A-Z][\w.'-]*)?)",x)
+        return m.group(2)+' '+m.group(1) if m else x
+    if ';' in t:      # several names, each filed that way, and the first often given twice ("Fausel, C. (Christian); Burleigh Litho; Fausel, C.")
+        seen=[]; [seen.append(n) for n in (turn(x) for x in t.split(';')) if n and all(n.split()[-1]!=o.split()[-1] for o in seen)]; t='; '.join(seen)
+    else: t=turn(t) if re.fullmatch(r"[A-Z][\w'-]+, [A-Z][\w.'-]*(?: [A-Z][\w.'-]*)?",t) else t
     return 'Unknown photographer' if re.fullmatch(r'(?i)(unknown|anonymous)( (artist|author|photographer))?','%s'%t) else t
 def stem(title): return re.sub(r'(?i)\.(jpe?g|png|tiff?)$','',str(title or '')).strip().lower()
 def own_name(s):
@@ -99,6 +112,14 @@ def unfit(c,s,state):
     if NOTAPHOTO.search(re.sub(r'[_\-.]',' ',str(c.get('title') or ''))): return 'its own name says it is not a photograph'
     if not state_named(text,state): return 'its words do not name the state'
     if re.search(r'Identifier: .{0,80}Title: ',str(c.get('desc') or '')): return 'a picture out of a scanned book or magazine, not a photograph of the town'
+    return ''
+DRAWN=re.compile(r'(?i)\b(perspective map|panoramic maps?|not drawn to scale|lithograph\w*|litho)\b')
+def drawn(c):
+    """does a candidate's own record say it is a drawing: the bird's-eye views towns had printed of themselves, which the Library of Congress files as panoramic maps"""
+    return bool(DRAWN.search(' '.join(pf._plain(c.get(k),400) for k in ('title','desc','cats','artist'))))
+def words_problem(c,words):
+    """'' when the words chosen for a candidate may stand; else what they must say"""
+    if drawn(c) and not re.match(r'(?i)drawn\b',str(words or '').strip()): return 'its record says it is a drawing, not a photograph: begin the words with "Drawn" ("Drawn bird\'s-eye view of the village")'
     return ''
 def row_problem(v):
     """'' when an OLD row is one the Atlas may show or a well-formed "none"; else what is wrong with it (tools/check.py asks)"""
@@ -128,14 +149,32 @@ def all_old(folder=None):
     return out
 def waiting(S,A): return [s for s in S if s.get('cat')=='town' and s['id'] not in A]
 
+def asks(s):
+    """what Commons is asked for one town, in order; gather() stops once it has a dozen candidates"""
+    town=town_of(s); state=pf.state_of(s) or ''; own=own_name(s); code=code_of(state); q=[]
+    if own and pf.fold(own)!=pf.fold(town): q.append('"%s" %s%s'%(own,state,pf.NOBOOKS))      # a district inside a city is asked for by its own name first ("Gaslamp Quarter", "Quality Hill"): the city's name finds the city
+    if state: q.append('"%s, %s"%s%s'%(town,state,' OR "%s, %s"'%(town,code) if len(code)==2 else '',pf.NOBOOKS))      # the town and state as one phrase: word by word, Antwerp in New York brought back Antwerp in Belgium
+    q+=['"%s" %s (1880 OR 1890 OR 1900 OR 1905 OR 1910 OR 1920 OR circa OR postcard OR stereograph OR panorama OR LCCN)%s'%(town,state,pf.NOBOOKS),
+        'incategory:"History of %s, %s"%s'%(town,state,pf.NOBOOKS),'"%s" %s street%s'%(town,state,pf.NOBOOKS)]
+    return list(dict.fromkeys(q))
+PLAINWORDS=re.compile(r'(?i)\b(village|town|city|hamlet|borough|township|of|the)\b')
+STREETS=re.compile(r'(?i)\b(districts?|squares?|streets?|streetscape|quarter|downtown|neighbou?rhood|row|block|avenue|plaza|village park|green|common|hill)\b')
+def wider(s):
+    """for a district, a square or a street inside a larger town: the line that says a view of that town counts too, and what its words must then say; '' for a place that is the town itself"""
+    town=town_of(s); own=own_name(s)
+    if not own or not town: return ''
+    if not STREETS.search(str(s.get('name') or '')): return ''      # a homestead ruin or one hall is no part of a town's streets: the village's main street does not stand for it
+    rest=re.sub(r'(?i)(?<![a-z])'+re.escape(town)+r'(?![a-z])',' ',own)
+    if rest==own and pf.fold(town) in pf.fold(own): return ''
+    rest=PLAINWORDS.sub(' ',rest) if rest!=own else rest
+    if not re.search(r'[A-Za-z]{3}',rest): return ''
+    return 'This is a part of %s. If nothing shows %s itself, a view of %s\'s main street or centre in those years counts: the words then name the street and the town ("Main Street, downtown %s"), so nobody takes it for the district.'%(town,own,town,town)
 def gather(s):
     """candidates for one town, best first: files found under the town's name with words that steer towards old photographs, and files in a Commons category about its past"""
     town=town_of(s); state=pf.state_of(s) or ''; C={}
     if not town: return []
-    own=own_name(s)      # a district inside a city is asked for by its own name first ("Gaslamp Quarter", "Quality Hill"): the city's name finds the city
-    asks=(['"%s" %s%s'%(own,state,pf.NOBOOKS)] if own and pf.fold(own)!=pf.fold(town) else [])+['"%s" %s (1880 OR 1890 OR 1900 OR 1905 OR 1910 OR 1920 OR circa OR postcard OR stereograph OR panorama OR LCCN)%s'%(town,state,pf.NOBOOKS),
-          'incategory:"History of %s, %s"%s'%(town,state,pf.NOBOOKS),'"%s" %s street%s'%(town,state,pf.NOBOOKS)]
-    for q in asks:
+    own=own_name(s)
+    for q in asks(s):
         for pg in pf._pages(dict(action='query',generator='search',gsrsearch=q+' filetype:bitmap',gsrnamespace=6,gsrlimit=50,**pf.PROPS)):
             if stem(pg.get('title')) in C and not (str(pg.get('title')).lower().endswith(('.jpg','.jpeg')) and not C[stem(pg.get('title'))]['title'].lower().endswith(('.jpg','.jpeg'))): continue      # the same picture kept as .jpg, .png and .tif is one candidate, the .jpg for choice
             ii=(pg.get('imageinfo') or [None])[0]
@@ -154,6 +193,7 @@ def look(s):
     from PIL import Image,ImageDraw
     C=gather(s); os.makedirs('research',exist_ok=True); json.dump(C,open('research/oldview_%s.json'%s['id'],'w',encoding='utf-8'))
     print('\n== %s  |  %s, %s  |  %s'%(s['id'],s['name'],s.get('town',''),s.get('years','')),flush=True); print('   '+pf._plain(s.get('story') or s.get('hook') or '',300))
+    if wider(s): print('   '+wider(s))
     if not C: print('   No old photograph of this town was found on Commons under its name. If that is so:  python3 tools/oldview.py set %s none "Looked: nothing old on Commons under its name"'%s['id']); return 0
     tiles=[]
     for n,c in enumerate(C,1):
@@ -165,7 +205,7 @@ def look(s):
                 time.sleep(min(60,int(ra)) if str(ra or '').isdigit() else 8*(k+1))
         if im is None: im=Image.new('RGB',(330,220),(90,90,90)); c['grey']=True
         im.thumbnail((330,250)); t=Image.new('RGB',(340,286),(255,255,255)); t.paste(im,((340-im.width)//2,30+(250-im.height)//2)); ImageDraw.Draw(t).text((6,4),'%d   %s%s'%(n,c['when'],'   PREVIEW REFUSED' if c.get('grey') else ''),fill=(0,0,0)); tiles.append(t)
-        print('  %2d  %s  |  %s  |  %s  |  %s, %s'%(n,c['when'],c['title'][5:95],c['desc'][:120] or '(no description)',by(c['artist']),c['lic']),flush=True); time.sleep(1.2)
+        print('  %2d  %s%s  |  %s  |  %s  |  %s, %s'%(n,c['when'],'  A DRAWING' if drawn(c) else '',c['title'][5:95],c['desc'][:120] or '(no description)',by(c['artist']),c['lic']),flush=True); time.sleep(1.2)
     cols=4; rows=(len(tiles)+cols-1)//cols; sheet=Image.new('RGB',(cols*340,rows*286),(255,255,255))
     for i,t in enumerate(tiles): sheet.paste(t,((i%cols)*340,(i//cols)*286))
     out='research/oldview_%s.jpg'%s['id']; sheet.save(out,quality=82)
@@ -196,7 +236,7 @@ def main(a):
         if not a[2].isdigit() or not 1<=int(a[2])<=len(C): sys.exit('Candidate numbers for %s run from 1 to %d.'%(a[1],len(C)))
         c=C[int(a[2])-1]; row=(c['src'].split('?')[0],c['tw'] or 0,c['th'] or 0,by(c['artist']),c['lic'],c['page'],today,'old',when(c['date']) or '',re.sub(r'\s+',' ',a[3] if len(a)>3 else '').strip())
         if c.get('grey'): sys.exit('That candidate\'s preview was refused, so nobody has seen it: run look again in a few minutes.')
-        why=unfit(c,BY[a[1]],pf.state_of(BY[a[1]]) or '') or row_problem(row)
+        why=unfit(c,BY[a[1]],pf.state_of(BY[a[1]]) or '') or words_problem(c,row[9]) or row_problem(row)
         if why: sys.exit('Not recorded: '+why)
         write_old(f,a[1],row); print('Recorded for %s: %s, %s, by %s (%s). It is in %s.'%(a[1],row[8],c['title'][5:],row[3],row[4],os.path.relpath(f,W))); return
     sys.exit(__doc__)
