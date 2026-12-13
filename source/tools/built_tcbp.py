@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'ashland-covered-bridge':('', '', '', '', 'Looked: Wikipedia gives only about 1860; no dated start or finish.', ''),
+ 'belle-grove-delaplane':('', '', '', '', 'Looked: Wikipedia gives only c.1812 (category); no dated start or finish.', ''),
+ 'benedictine-school-sheppard-street-richmond':('', '', '', '', 'Later: SAH Archipedia (archipediavm.upress.virginia.edu) reset the connection; Richmond BizSense read but gave no date.', ''),
+ 'bingham-hall-yale':('', '', '', '', 'Looked: Buildings of New England and Historic Buildings of Connecticut give 1928 only; no dated start or finish.', ''),
+ 'colville-covered-bridge':('', '', '', '', 'Looked: Wikipedia gives only 1877; no dated start or finish.', ''),
+ 'dallas-scottish-rite-temple':('', '', '', '', "Looked: Wikipedia and the Scottish Rite's own page give no dates beyond 1913 completion category.", ''),
+ 'delaware-state-hospital-farnhurst-de':('', '', '', '', 'Looked: Clio entry for the Annex gives no start or finish dates for the Main Building.', ''),
+ 'fenner-baptist-church':('', '', '', '', 'Looked: Wikipedia gives only 1820-21 / completed 1821; no dated start or finish.', ''),
+ 'first-congregational-church-manhattan':('', '', '1859-07-24', 'dedicated', "Wikipedia, First Congregational Church (Manhattan, Kansas): 'In 1858, the original stone church was begun' and 'On July 24, 1859, the building was dedicated'.", 'Same page: nearly finished in May 1859 when a tornado destroyed the roof, then repaired.', '1858'),
+ 'grand-lodge-masonic-library-sioux-falls':('', '', '1925', 'completed', "National Register nomination (npgallery 76001750): 'Construction of the lodge began on June 6, 1924 and ended in 1925'.", '', '1924-06-06'),
+ 'hotel-wolf-saratoga':('', '', '1894-01-10', 'opened', "Wikipedia, Hotel Wolf: 'The hotel opened on January 10, 1894'; no start date given.", "Same page: it opened for dining with a banquet on New Year's Eve 1893."),
+ 'jeremiah-lee-mansion':('', '', '', '', 'Looked: Wikipedia and Marblehead Museum say only built 1768 / Lee began building; no month or day for start or finish.', ''),
+ 'kinjockity-ranch':('', '', '', '', 'Looked: Wikipedia gives only 1939-40; no dated start or finish.', ''),
+ 'merrickville-blockhouse':('', '', '', '', 'Looked: Parks Canada and the township page say built 1832-33 only; no dated start or finish.', ''),
+ 'old-guysborough-court-house':('', '', '', '', "Looked: HistoricPlaces.ca says only 'built in 1842-1843'; no dated start or finish.", ''),
+ 'old-woodstock-town-hall':('', '', '', '', "Looked: HistoricPlaces.ca says only 'built in 1853'; no start or finish date.", ''),
+ 'olympia-carnegie-library':('', '', '', '', 'Later: npgallery Carnegie Libraries of Washington nomination answered HTTP 504.', ''),
+ 'st-joseph-carnegie-library':('', '', '', '', 'Looked: SAH Archipedia gives no dates for start or finish.', ''),
+ 'st-louis-central-library-mo':('', '', '', '', 'Looked: SAH Archipedia gives no start or finish for the main building (only the 1930 Art Room).', ''),
+ 'strodes-mill-east-bradford':('', '', '', '', 'Looked: Wikipedia gives only 1721; no dated start or finish.', ''),
+ 'thomas-law-house-dc':('', '', '', '', 'Looked: Wikipedia gives only years; no dated start or finish.', ''),
+ 'van-buren-county-road-2e-bridge':('', '', '', '', 'Looked: Wikipedia gives only 1940; no dated start or finish.', ''),
+ 'westville-carnegie-library':('', '', '1915-08-04', 'dedicated', "Westville-New Durham Township Public Library's own history page: 'It was dedicated on August 4, 1915'.", ''),
+}
