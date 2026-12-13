@@ -158,10 +158,12 @@ def asks(s):
         'incategory:"History of %s, %s"%s'%(town,state,pf.NOBOOKS),'"%s" %s street%s'%(town,state,pf.NOBOOKS)]
     return list(dict.fromkeys(q))
 PLAINWORDS=re.compile(r'(?i)\b(village|town|city|hamlet|borough|township|of|the)\b')
+STREETS=re.compile(r'(?i)\b(districts?|squares?|streets?|streetscape|quarter|downtown|neighbou?rhood|row|block|avenue|plaza|village park|green|common|hill)\b')
 def wider(s):
     """for a district, a square or a street inside a larger town: the line that says a view of that town counts too, and what its words must then say; '' for a place that is the town itself"""
     town=town_of(s); own=own_name(s)
     if not own or not town: return ''
+    if not STREETS.search(str(s.get('name') or '')): return ''      # a homestead ruin or one hall is no part of a town's streets: the village's main street does not stand for it
     rest=re.sub(r'(?i)(?<![a-z])'+re.escape(town)+r'(?![a-z])',' ',own)
     if rest==own and pf.fold(town) in pf.fold(own): return ''
     rest=PLAINWORDS.sub(' ',rest) if rest!=own else rest
