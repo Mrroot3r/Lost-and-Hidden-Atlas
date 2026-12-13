@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'barnum-house-grafton':('', '', '', '', 'Looked: Read Wikipedia and the Ontario Heritage Trust page: neither gives a start or finish date for the house.', ''),
+ 'bethel-ame-church-vicksburg':('', '', '', '', "Looked: Read the National Register form (92000858) and Wikipedia: only 'built in 1912'; no start or finish date.", ''),
+ 'croton-north-station':('', '', '', '', "Looked: Read Wikipedia: gives only the station's opening of Sept 29, 1849 for the line; nothing on this building.", ''),
+ 'dougherty-auditorium-farris-theatre-richmond-mo':('', '', '', '', "Looked: Read Wikipedia: 'built in 1900-1901'; years only with no start or finish stated as such.", ''),
+ 'first-national-bank-breckenridge':('', '', '', '', 'Looked: Read the HMdb marker page: says only that the bank moved in after completion in 1920; year only, no start.', ''),
+ 'first-presbyterian-cooperstown':('', '', '', '', "Looked: Read the HMdb marker page: 'Building erected 1805'; no start or finish date.", ''),
+ 'gila-county-courthouse-globe':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; no other source on the place.', ''),
+ 'greenville-carnegie-library-il':('', '', '1905-08', 'opened', "Wikipedia, Greenville Public Library: 'The library opened in August 1905'; no start date given.", ''),
+ 'harold-lloyd-birthplace-burchard':('', '', '', '', 'Looked: Read the National Register form (93001403): house constructed in 1883; year only, no start or finish.', ''),
+ 'krause-mansion-platte-city-mo':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; other sources not opened.', ''),
+ 'milford-railroad-station':('', '', '', '', "Looked: Read Wikipedia: station opened 1862 (the railroad's service); no building start or finish date. NR record gives only early 1860s.", ''),
+ 'mossman-overpass-laurel':('', '', '', '', 'Looked: Read the National Register form (12000174): built in 1936, no start or finish date.', ''),
+ 'multnomah-hotel-portland-or':('', '', '1912-02-08', 'opened', "Wikipedia, Multnomah Hotel: the 700-room hotel was built by Philip Gevurtz and 'opened on February 8, 1912'; no start date given.", ''),
+ 'prestwould-clarksville':('', '', '', '', "Later: Wikipedia read, gives only 'built 1795/1797' years; prestwould.org answered connection reset.", ''),
+ 'santa-clara-relief-society-hall':('', '', '1908-06-05', 'dedicated', "National Register nomination form for the Santa Clara Relief Society Hall (npgallery 93001577): the building was 'dedicated on June 5, 1908'; the form gives no start date.", ''),
+ 'st-marys-church-crompton':('1844-10-15', '', '1845-01-04', 'completed', "National Register nomination form for St. Mary's Church and Cemetery (npgallery 78000065): 'Ground-breaking was October 15, 1844; the church was completed and equipped by January 4, 1845'.", 'The same form says the church was formally dedicated July 20, 1845, by Bishop Tyler of Hartford.'),
+ 'st-peter-dynevor-old-stone-church':('', '1853-05-23', '', '', "Manitoba Historical Society page on St. Peter Dynevor: 'The foundation stone was laid on 23 May 1853 by Bishop David Anderson'; the church was built 1853 to 1854 but the page gives no finish date.", ''),
+ 'stephenson-house-edwardsville':('', '', '', '', "Wikipedia, Benjamin Stephenson House: 'In 1820, construction began on the house'; year only, no finish date given.", '', '1820'),
+ 'welsh-chapel-cardigan':('', '', '', '', 'Looked: Read the Canadian Register of Historic Places page: no construction or opening date given.', ''),
+ 'white-temple-portland-or':('', '', '1894', 'completed', "Archiseek page on the First Baptist Church, Portland: 'Construction began in 1892 and was completed in 1894'; years only.", '', '1892'),
+ 'william-chick-scarritt-house-kc':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; other source is a list page.', ''),
+ 'winchester-carnegie-library-in':('', '', '', '', 'Looked: Read the Waymarking page: the cornerstone says built in 1915, a year only; no laying date or finish date.', ''),
+}
