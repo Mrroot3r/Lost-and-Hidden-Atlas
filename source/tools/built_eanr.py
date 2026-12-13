@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ '1890-house-museum-cortland':('', '', '', '', 'Looked: Read Wikipedia and the museum tours page: house built in 1890; no cornerstone, start or finish date.', ''),
+ 'abbotsford-sikh-temple':('', '', '', '', "Later: Wikipedia Gur Sikh Temple answered 429; Canadian Register gives only 'built in 1911'.", ''),
+ 'atlantic-carnegie-library-ia':('', '', '1903-12-28', 'opened', 'Carnegie Libraries of Iowa project page for Atlantic: Opening Date Monday, December 28, 1903; its Cornerstone Date field is blank, and the site was bought May 14, 1902 by subscription.', ''),
+ 'ballston-spa-post-office':('', '', '', '', 'Looked: Read Wikipedia: land bought, built 1935 and opened, architect Louis A. Simon; no day or month for start or finish.', ''),
+ 'calvary-episcopal-burnt-hills':('', '', '1850', 'dedicated', 'National Register nomination form: first used for services on Christmas Eve 1849 and dedicated the following year by Bishop Whittingham once the parish was free of construction debts; no start date given.', 'First service Christmas Eve 1849 (same form); transepts added 1858.'),
+ 'convent-de-bon-secours-dc':('', '', '', '', 'Later: Register form is a poor scan (506 characters of OCR); nothing readable.', ''),
+ 'fishing-bridge-museum':('', '', '', '', 'Later: Wikipedia Fishing Bridge Museum answered 429; NPS museums page gave no date for it.', ''),
+ 'fort-quappelle-hbc':('', '', '', '', 'Looked: Read Wikipedia: post opened 1864; no cornerstone, start or finish date for this building.', ''),
+ 'frog-hollow-stone-mill':('', '', '', '', 'Looked: Read Wikipedia: mill completed 1840 (category line only); no start or exact finish.', ''),
+ 'juniata-carnegie-hall-museum':('', '', '', '', 'Later: juniata.edu museum pages answered 403; no other source read.', ''),
+ 'kenilworth-aquatic-gardens':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone, start or finish date for the ponds found.', ''),
+ 'lamborn-farmstead-leavenworth-county-ks':('', '', '', '', 'Looked: Read the Register form: farm bought June 14, 1877; no dated start or finish for the buildings.', ''),
+ 'loeser-annex-25-elm-place-brooklyn':('', '', '', '', 'Looked: Read Wikipedia and Untapped Cities: extension built between 1899 and 1900; bare years only.', ''),
+ 'regina-territorial-administration-building':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: built in 1890; no start or finish date.', ''),
+ 'rock-point-mill-nv':('', '', '', '', 'Looked: Read Wikipedia and Nevada State Parks: mill built in 1861; no start or finish date.', ''),
+ 'shreveport-central-railroad-station':('', '', '', '', 'Looked: Read Wikipedia: station opened 1910; no start date or day.', ''),
+ 'standard-house-peekskill':('', '', '', '', 'Looked: Read Wikipedia: house of c. 1855; no cornerstone, start or finish date.', ''),
+ 'stony-creek-methodist-church':('', '', '', '', 'Looked: Read Wikipedia: built in 1858-59; no cornerstone, start or finish date.', ''),
+ 'tabby-manse-beaufort':('', '', '', '', 'Looked: Read Wikipedia and the Register nomination form; neither gives a cornerstone, start or finish date.', ''),
+ 'thoreau-alcott-house-concord':('', '', '', '', 'Looked: Read Wikipedia: built in 1849 by Josiah Davis; no cornerstone, start or finish date.', ''),
+ 'virginia-union-university-campus':('', '', '', '', 'Later: Wikipedia answered 429; Virginia DHR page gives no building dates.', ''),
+}
