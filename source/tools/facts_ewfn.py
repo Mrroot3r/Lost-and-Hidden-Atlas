@@ -1,0 +1,13 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'albany-perforated-wrapping-paper-mill':{'built_as':('paper mill', 'Register nomination draft'), 'material':('brick', 'Register nomination draft: brick masonry walls with a steel skeleton'), 'now':('apartments and shops', 'Capitalize Albany, 2022'), 'workers':('1000', 'Register nomination draft: employment peaked at about 1,000 in the late 1920s')},
+ 'coeymans-bronck-stone-house':{'material':('stone', 'Wikipedia: a rubblestone dwelling'), 'style':('Georgian', 'Wikipedia: Georgian-style split door; category Georgian architecture')},
+ 'first-congregational-church-albany':{'material':('brick', 'Register form: the wing is of a similar red brick to the original church'), 'style':('Colonial Revival', 'Wikipedia: a brick building in the Colonial Revival style')},
+ 'hook-and-ladder-4-albany':{'built_as':('firehouse', 'Wikipedia: built as Truck No. 4'), 'cost':('$38,000', 'Wikipedia: the 1909 appropriation for purchase and construction'), 'material':('brick; terracotta', 'Wikipedia: brick with olive green terra cotta trim'), 'now':('firehouse', 'Wikipedia: it has remained in use as a firehouse'), 'style':('Dutch Colonial Revival', 'Wikipedia: an elaborate brick structure in the Dutch Colonial Revival style')},
+ 'mendelson-and-son-building-albany':{'built_as':('lye and potash works', 'Wikipedia: A. Mendelson and Son made lye and potash here'), 'fire':('1904 replaced', 'Wikipedia: a 1904 fire destroyed the upper floors of the earlier building on the site, and this building replaced it'), 'material':('brick', 'Wikipedia: a three-story brick structure on a cut bluestone foundation')},
+ 'mull-house-coeymans':{'material':('wood', 'Wikipedia: a timber frame dwelling on a stone foundation'), 'style':('Federal', 'Wikipedia: in the Federal style')},
+ 'nut-grove-albany':{'built_as':('country house', 'Wikipedia: Davis built a Grecian country house for the Walshes'), 'material':('brick', 'Wikipedia: a two-story structure of yellow brick'), 'now':('sober-living residence', 'Wikipedia: now the Reilly House, a sober living environment of the Addictions Care Center of Albany'), 'style':('Greek Revival', 'National Register record: architectural style Greek Revival')},
+ 'st-andrews-episcopal-albany':{'cost':('$250,000', 'Wikipedia: completed at a cost of 250,000 dollars'), 'material':('stone', 'Wikipedia: the church itself is a stone structure'), 'style':('Late Gothic Revival', 'Wikipedia: designed by Norman Sturgis in the Late Gothic Revival style')},
+ 'tobias-ten-eyck-house-coeymans':{'material':('brick', 'Wikipedia: 1 1/2-story brick dwelling on a coursed stone foundation')},
+}
