@@ -1,0 +1,9 @@
+# dates-qtez (dates job, December 13, 2026)
+
+25 places handed out; 17 recorded in `source/tools/built_qtez.py`; 8 not reached (left for another day).
+
+- **Dates recorded: 4.** Folly Theater KC (opened 1900-09-23, Wikipedia); Cathedral of the Sacred Heart, Pueblo (cornerstone 1912-05-05, dedicated 1913-04-10, Wikipedia); Deadwood Carnegie Library (dedicated 1905-11-08, City of Deadwood library page); Crosswicks Friends Meeting House (completed 1773, The Liberty Trail).
+- **Looked, none: 7.** Safford Oddfellows Home, Salisbury Center bridge, Powerscourt bridge, Old Grafton County Courthouse, Van Wyck-Lefferts mill, Columbus Ironworks, Delta Carnegie Library (year only, "dedicated in 1912").
+- **Later: 5.** Grace Episcopal Rosedale, Herkimer 1834 Jail, Santa Barbara Carnegie Library (Wikipedia HTTP 429); Estes Building Fall River (page held 83 characters); Hayward Carnegie Library (pages held no dates).
+- **Seems impossible: 1.** Sacred Heart, Pueblo: cornerstone May 5, 1912 to dedication April 10, 1913 (11 months; cold months Dec-Feb, Pueblo station). Both dates are from the Wikipedia article's sentence "On May 5, 1912, the church cornerstone was laid, and within a year, Sacred Heart was dedicated" and its infobox; both belong to this church. Only one source read; worth a second look.
+- **Hesitations.** Deadwood: the write-up says work began March 28, 1904, but the page I opened gave only the dedication, so no start was recorded. Burton Hall (North Easton): the listed Wikipedia/NRHP links describe Burton Hall in Greenwich, New York, a different building, so nothing was taken from them. Not read this run: Deadwood begun date, Terre Haute Hotel Deming, Riverdale Mill, Walker's Mill (nomination read, no dates matched), Mossman Overpass, Seaver sawmill, Fuller Brush, Columbia Graphophone, Amelia Earhart Birthplace, Burton Hall.
