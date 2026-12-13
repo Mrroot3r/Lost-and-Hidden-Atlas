@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bradford-hotel-lisbon-nd':('', '', '', '', "Looked: NR form and Wikipedia read: built 1909, a June 1909 newspaper clipping says 'now under construction'; no groundbreaking, cornerstone or opening date.", ''),
+ 'brown-hall-socorro':('', '', '', '', 'Looked: Wikipedia read: only completed 1929; no start or finish date.', ''),
+ 'cyclorama-building-atlanta':('', '', '', '', 'Looked: Wikipedia read: nothing dating the 1921 building; only the 2015 History Center construction.', ''),
+ 'east-hall-wmu-kalamazoo':('', '', '1905-09-01', 'completed', "Wikipedia, East Campus (Western Michigan University): the first building, the Administration Building (East Hall), 'was completed and occupied on September 1, 1905'; no start date given.", ''),
+ 'farmers-and-mechanics-national-bank-fort-worth':('', '', '', '', 'Looked: Wikipedia read: only 1921; no start or finish date.', ''),
+ 'lake-placid-post-office':('', '', '', '', 'Looked: Wikipedia read: only 1935-36 years; no start or finish date.', ''),
+ 'maison-racine-sainte-anne-de-beaupre':('', '', '', '', 'Looked: Canadian Register page read: no construction dates beyond circa 1780.', ''),
+ 'masonic-temple-twillingate':('', '', '', '', "Looked: Canadian Register read: 'Erected 1906, Dedicated 1907' as years only; says cornerstone laid at the same time (as the dedication) without a day.", ''),
+ 'mccarthy-building-troy':('', '', '', '', 'Looked: Wikipedia and historypointer read: only built 1904; no start or finish date.', ''),
+ 'mckinley-monument-buffalo':('', '', '1907-09-06', 'dedicated', "Wikipedia, McKinley Monument: 'dedicated September 6, 1907' (the sixth anniversary of the shooting); the page gives no cornerstone or start date.", ''),
+ 'nielsen-fourteen-side-barn-noonan':('', '', '', '', "Looked: NR nomination form read: gives only 'Date: 1914' for the barn; no start or finish date.", ''),
+ 'north-truro-afs':('', '', '', '', 'Looked: Wikipedia read: station operations began 1951; no construction dates for the buildings.', ''),
+ 'olive-hotel-miles-city':('', '', '', '', 'Looked: Wikipedia and Visit Montana read: years only (1898-99), no exact start or finish date.', ''),
+ 'qpl-richmond-hill-library':('', '', '', '', "Looked: HDC and 6 to Celebrate pages read: only 'Year opened: 1905'; no exact dates or start.", ''),
+ 'russian-bishops-house-sitka':('', '', '', '', "Looked: NPS tour page: 'completed in 1842'; Wikipedia 1841-43; years only, no start date or exact day.", ''),
+ 'sacred-heart-cathedral-bathurst':('', '', '', '', 'Looked: Canadian Register read: built 1886, cornerstone object dated from Nov 4, 1886 newspaper but no laying date given.', ''),
+ 'st-clara-convent-la-crosse':('', '', '', '', 'Looked: Wisconsin Historical Society record read: no start or finish date given.', ''),
+ 'st-mary-cathedral-austin':('', '1872', '1874', 'completed', "Wikipedia, Cathedral of Saint Mary (Austin, Texas): in 1872 the parish 'laid the cornerstone for a new church' one block north of the original; 'finished in 1874 and dedicated in 1884'; towers and spires completed 1907.", "Wikipedia's infobox says consecrated April 20, 1884 and lists groundbreaking 1872; the 1884 dedication/consecration came ten years after it was finished."),
+ 'staats-mill-covered-bridge-cedar-lakes':('', '', '', '', 'Later: Wikipedia answered HTTP 429; NPS NRIS record read gave no dates.', ''),
+ 'stillwater-united-church':('', '', '', '', 'Looked: Wikipedia read: only built 1873; no start or finish date.', ''),
+ 'texas-governors-mansion':('', '', '', '', 'Later: Wikipedia answered HTTP 429; tspb.texas.gov tour page read gave no dates.', ''),
+ 'todd-house-tabor':('', '', '', '', "Looked: Wikipedia and Tabor Historical Society read: 'completed in the summer of 1853', family moved into the unfinished house mid-August 1853; no exact start or finish date.", ''),
+ 'tubac-presidio':('', '', '', '', 'Looked: Wikipedia and Arizona State Parks pages read: no construction start or finish date for the building.', ''),
+ 'wasilla-depot':('', '', '', '', 'Later: Wikipedia answered HTTP 429; NPS NRIS record read gave no dates.', ''),
+}
