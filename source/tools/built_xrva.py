@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'adele-ilfeld-auditorium-las-vegas':('', '', '1931-02-07', 'completed', "National Register form (1980), Adele Ilfeld Auditorium: 'It was February 7, 1931 ... before the building was entirely completed'; construction 'begun immediately' after the Oct 19, 1919 gift (no day given).", 'Same form: building dedicated April 11, 1928; put into use after the June 1922 Springer Hall fire.'),
+ 'appanoose-church-of-the-brethren-ks':('', '', '', '', 'Later: Kansas nomination PDF not read this session', ''),
+ 'bethel-ame-church-reno-nv':('', '', '1910-05-29', 'dedicated', 'National Register form (2001), Bethel AME Church: Reno Evening Gazette of May 19, 1910 said dedication was to be held Sunday May 29; the form says the church was formally dedicated by presiding elder Rev. Wilson. Building permit obtained March 16, 1910 (not a start date).', ''),
+ 'cable-building-bay-roberts':('', '', '', '', "Looked: Read the Canadian Register of Historic Places entry: 'built ... in 1913'; no start or finish date.", ''),
+ 'camp-bell-lebanon':('', '', '', '', "Looked: Read the National Register form (82004074): gives only 'ca. 1835' for the brick core, built by William Seawell; no cornerstone, start or finish date.", ''),
+ 'center-furnace-lbl':('', '', '', '', "Looked: Read HMdb marker and Explore Kentucky Lake: 'built by 1852' / 'established around 1852'; no start or finish date.", ''),
+ 'crookston-carnegie-library-mn':('', '', '', '', "Looked: Read Placeography: built 1907-1908, foundation stone bears 1907, 'officially opened to the public in 1908'; years only, no day or month.", ''),
+ 'dowse-sod-house-comstock':('', '', '', '', 'Looked: Read Wikipedia on the Dowse Sod House: built 1900, museum opening 1982; no start or finish day given for the house.', ''),
+ 'fort-lincoln-bismarck':('', '', '', '', "Looked: Read Wikipedia on Fort Lincoln Internment Camp: camp opened April 1941 as internment camp; gives no date for the buildings' construction.", ''),
+ 'fort-quappelle-gtp-station':('', '', '', '', 'Looked: Read the Canadian Register of Historic Places entry and Wikipedia: no construction start or finish date given.', ''),
+ 'ivy-mill-ruins-roswell':('', '', '', '', 'Looked: Read the NPS page: no construction start or finish date given.', ''),
+ 'kam-wah-chung':('', '', '', '', 'Looked: Read Wikipedia: gives no construction start or finish date for the original building (only the visitor-centre and museum opening dates).', ''),
+ 'matteawan-state-hospital-ny':('', '', '1892', 'opened', "Hudson Valley Ruins page on Matteawan: 'The Asylum for Insane Criminals opened at this site in 1892'; Wikipedia says the same.", ''),
+ 'missouri-united-methodist-church-columbia':('', '', '1930', 'completed', "National Register form (1980), Missouri United Methodist Church: 'construction of the main floor began in 1925'; 'By 1930, the new structure, as built by the John A. Epple firm, was completed.'", 'Same form: first story finished with a temporary roof by 1926 and used as the church until 1928.', '1925'),
+ 'monmouth-college-carnegie-library-poling-hall':('', '', '', '', 'Later: WMOI page opened but gave no construction dates for Carnegie Library; Wikipedia list table not parsed', ''),
+ 'paradise-valley-wheat-pool-elevator':('', '', '', '', "Looked: Read Canadian Register of Historic Places: elevator 'built in 1929', annex 1962; no start or finish date.", ''),
+ 'ramtail-factory-foster':('', '', '', '', 'Later: Waymarking page opened with no dates; RI survey PDF and land trust PDF not read', ''),
+ 'samuel-hartwell-house-site-lincoln':('', '', '', '', 'Looked: Read Wikipedia Hartwell Tavern (a different house, completed 1733); no dates for the Samuel Hartwell house itself on the pages that opened (NPS page not read).', ''),
+ 'st-john-the-baptist-church-plattsburgh':('', '', '', '', "Looked: Read Wikipedia: church 'built in 1874', rectory 'built between 1909-1910'; no dates for start, cornerstone or dedication.", ''),
+ 'stambaugh-carnegie-library':('', '', '', '', 'Later: northernmichiganhistory.com opened but gave no construction dates; Wikipedia list table not read', ''),
+ 'steubenville-carnegie-library':('', '', '1902-03-12', 'opened', "HMdb marker page for the Carnegie Library of Steubenville: 'opened on March 12, 1902'.", ''),
+ 'vikur-lutheran-church-mountain':('', '', '1887-06-24', 'dedicated', "National Register form (2013), Vikur Lutheran Church at Mountain: first phase 'constructed beginning March 10, 1884'; church 'dedicated June 24, 1887'.", "Same form: first phase 'completed that same summer' (1884); another line of the form says the church was constructed in 1886-1887.", '1884-03-10'),
+ 'waggoner-gates-mill-independence-mo':('', '', '', '', 'Later: millpictures.com page answered HTTP 409; city museum page not read', ''),
+ 'waldwic-gallion':('', '', '', '', "Looked: Read the National Register form (94000684) and Wikipedia: give 'ca. 1840' and 'completed in 1840' for the house; no start date or day.", ''),
+}
