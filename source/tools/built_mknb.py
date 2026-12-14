@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'battery-randolph-army-museum':('', '', '', '', "Looked: Read Wikipedia's museum article: no construction dates for the battery.", ''),
+ 'butlers-store-new-hope':('', '', '', '', 'Looked: Read the National Register form: the north stores were built in 1909; a year only, no start or finish dates. Wikipedia gives only a category year.', ''),
+ 'camp-floyd-state-park-ut':('', '', '', '', 'Later: Wikipedia gave only 1960-64 restoration dates; the Utah State Parks page had no dates.', ''),
+ 'church-of-the-good-shepherd-thomasville':('', '', '', '', 'Later: Wikipedia gave only a category year; the Register form did not load.', ''),
+ 'forges-du-saint-maurice':('', '', '', '', 'Looked: Read Wikipedia: the ironworks building finished quickly under Vezin but no dates given for start or finish.', ''),
+ 'fort-macon':('', '', '1834-12', 'completed', "Wikipedia, Fort Macon State Park: 'Construction began in 1826 and lasted eight years'; 'The fort was completed in December, 1834'.", '', '1826'),
+ 'hearn-house-brigus':('', '', '', '', 'Looked: Read the Canadian Register page: no start or finish dates.', ''),
+ 'hermits-castle-erving':('', '', '', '', 'Looked: Read the Athol Daily News and New England Trail pages: no start or finish dates.', ''),
+ 'knox-school-5-thompsons-lake':('', '', '', '', 'Later: albanyhilltowns.com pages (two) would not connect; Wikipedia gave only a category year.', ''),
+ 'maryhill-stonehenge':('', '', '1929-05-30', 'dedicated', "Wikipedia, Maryhill Stonehenge: 'commenced construction in 1918 and was completed in 1929'; 'A second formal dedication of the monument took place on its completion on May 30, 1929'.", 'The same page says the altar stone was dedicated July 4, 1918, the first dedication.', '1918'),
+ 'mcraven-house-vicksburg':('', '', '', '', 'Looked: Read Wikipedia: tells of the house built in parts and its opening to tours in 1961; no start or finish date for construction.', ''),
+ 'minnesota-soldiers-home-minneapolis':('', '', '', '', "Wikipedia, Minnesota Veterans Home: 'Construction began the following year, in 1888' (after the 1887 legislature authorized it); the National Register nomination says construction began on the donated site a year after the 1887 authorization, the first eight buildings put up 1888-1892. No finish date for the home as a whole.", '', '1888'),
+ 'monjeau-lookout-nm':('', '', '1940', 'completed', "Wikipedia, Monjeau Lookout: 'completed in 1940 by the Civilian Conservation Corps'; the Forest Service page opened but gave no dates.", ''),
+ 'penn-mutual-walnut-street-philadelphia':('', '', '', '', 'Looked: Read Wikipedia: no start or finish dates for the buildings or facade.', ''),
+ 'south-hero-inn':('', '', '', '', 'Looked: Read Wikipedia: gives only a category year 1829 and no start or finish dates.', ''),
+ 'southold-historical-museum-maple-lane':('', '', '', '', 'Looked: Read the museum visit page: no construction dates.', ''),
+ 'university-of-idaho-administration-building':('', '', '', '', 'Looked: Read the National Register form: north wing completed 1912, south wing started 1916 and enlarged in the 1930s; no cornerstone, groundbreaking or finish date for the building, which went up in phases.', ''),
+ 'vermillion-carnegie-library-sd':('', '', '', '', "Looked: Read the National Register nomination: 'Erected in 1904', money sought from Carnegie in 1902; a year only, no start or finish days.", ''),
+ 'wheelock-academy-ok':('', '', '', '', 'Looked: Read Wikipedia: a school complex with no start or finish dates for the buildings.', ''),
+ 'wilberforce-university-carnegie-library':('', '', '', '', "Later: ohiopix.org answered 404; HMdb gave only 'built in 1907' and the inscription year 1904; Clio unreachable.", ''),
+ 'wilderstein':('', '', '1853', 'completed', "Wikipedia, Wilderstein: 'Construction began in December 1852 and completed in the autumn of 1853'.", '', '1852-12'),
+}
