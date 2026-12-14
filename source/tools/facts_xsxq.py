@@ -1,0 +1,6 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'butte-county-courthouse-belle-fourche':{'cost':('$31,820 contract', "National Register nomination (npgallery 98001398_text): 'The formal laying of the cornerstone was August 26, 1911 and was conducted by the local Masonic fraternity'; 'The Butte County Courthouse dedication was held on May 9, 1912'. About the courthouse; the jail beside it is a separate 1901-02 building."), 'masonic':('cornerstone', "National Register nomination (npgallery 98001398_text): 'The formal laying of the cornerstone was August 26, 1911 and was conducted by the local Masonic fraternity'; 'The Butte County Courthouse dedication was held on May 9, 1912'. About the courthouse; the jail beside it is a separate 1901-02 building.")},
+ 'covington-cathedral-basilica-assumption':{'laid_by':('Bishop Camillus Paul Maes', "Wikipedia, Cathedral Basilica of the Assumption (Covington): 'The groundbreaking for the new cathedral was held in 1894 and the cornerstone was laid by Bishop Camillus Paul Maes in 1895'; 'Maes dedicated ... Cathedral of the Assumption in 1901'. Years only.")},
+}
