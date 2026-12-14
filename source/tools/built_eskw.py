@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'anchuca-vicksburg':('', '', '', '', "Looked: Read Wikipedia: only 'completed in 1830' category; no cornerstone, start or dedication date.", ''),
+ 'blink-bonnie-schodack':('', '', '', '', 'Looked: Read Wikipedia: built about 1850, enlarged about 1915; no event dates.', ''),
+ 'bush-memorial-center-troy':('', '', '', '', 'Looked: Read HMdb marker text: built as First Presbyterian Church; no cornerstone, start or finish date.', ''),
+ 'caldwell-carnegie-library-ks':('', '', '1912-12', 'completed', "National Register nomination (npgallery 83000443): 'In December of 1912, the new library was completed'; architect's contract approved May 28, 1911 (not a start of work).", "Wikipedia says only 'completed in 1912'"),
+ 'clay-county-state-bank-museum-excelsior-springs-mo':('', '', '', '', "Later: the Missouri district form was read and gave no dates for this bank; the museum and Clio pages were not read (Clio is not reachable from the shell).", ''),
+ 'clermont-academy-st-lukes':('', '', '', '', "Looked: Read Wikipedia Clermont Academy: only category 'completed in 1834'; no event dates.", ''),
+ 'clifton-park-hotel':('', '', '', '', 'Later: Wikipedia answered HTTP 429; news page is about redevelopment.', ''),
+ 'gaffney-carnegie-free-library':('', '', '', '', 'Later: scpictureproject.org answered 403; Wikipedia list not yet read.', ''),
+ 'greenwood-smelter-stack':('', '', '', '', 'Looked: Read Wikipedia Greenwood BC: no matching start or finish dates for the stack.', ''),
+ 'masonic-temple-richmond':('', '', '', '', "Looked: Read Wikipedia: 'built during 1888-1893' only, no cornerstone, groundbreaking or dedication date.", ''),
+ 'michigan-central-station':('', '', '1914-01-04', 'opened', 'Wikipedia: opened and formally dedicated January 4, 1914; the old depot burned December 26, 1913, forcing the still unfinished station into early service.', 'Station was still unfinished at opening, so the finish was later; no source read gave when.'),
+ 'montgomery-cavendish-home-site':('', '', '', '', 'Looked: Read Parks Canada page: no build dates for the homestead.', ''),
+ 'old-north-bridge-concord':('', '', '1956-09', 'completed', "Wikipedia Old North Bridge: the present replica footbridge 'construction was completed in September 1956 and dedicated on September 29, 1956 by Governor Herter'.", 'Dedicated September 29, 1956 (same page). Dates are for the 1956 bridge only, not the earlier bridges, the 1836 monument or 1875 statue.'),
+ 'old-stone-church-clemson':('', '', '', '', 'Looked: Read Wikipedia: built by John Rusk over 1797 to 1802; no day or event dates.', ''),
+ 'perry-carpenter-grist-mill':('', '', '', '', "Looked: Read Wikipedia: only a category 'completed in 1716'; no event dates.", ''),
+ 'picotte-hospital-walthill':('', '', '1913-01', 'opened', "Wikipedia, Susan La Flesche Picotte: 'The hospital opened in January 1913'; the National Historic Landmark form says it was built with money Picotte raised but gives no start date in the sentences read.", ''),
+ 'pittsburgh-building-rpi-troy':('', '', '1912-02', 'completed', 'RPI Institute Archives building history: formally presented and dedicated on Alumni Day, June 13, 1911, though not completed until February 1912.', 'Dedicated June 13, 1911 (same page)'),
+ 'proctors-theater-troy':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; no other source on the place.', ''),
+ 'rockwood-asylum':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone, start or finish date in the matching sentences (only an 1878-1905 reference).', ''),
+ 'rogue-river-ranch-marial':('', '', '', '', 'Later: Wikipedia answered HTTP 429; BLM and NRHP pages not yet read.', ''),
+ 'terryville-waterwheel':('', '', '', '', "Looked: Read Wikipedia: only category 'completed in 1851'; no start or finish event dates.", ''),
+ 'warren-carnegie-library-law-library':('', '', '1906-02-03', 'dedicated', "Waymarking (two entries, Warren Public Library): 'Construction began on Labor Day, 1904' (September); 'opened and officially dedicated on February 3, 1906'.", "The Atlas write-up cites the library's own history page as giving February 5; that page now answers 404 and was not re-read.", '1904-09'),
+ 'wauseon-public-library-carnegie':('', '', '1906-05-26', 'opened', "Wauseon Public Library's own about page: lot bought January 1905; 'on May 26, 1906, the Wauseon Public Library opened'; Waymarking agrees (opened 26 May 1906).", ''),
+ 'westfield-carnegie-library-in':('', '', '1911-07-01', 'opened', "Waymarking (Cave and Company Printing, Westfield): 'The library's grand opening was on 1 July 1911'; the town was awarded the Carnegie grant in April 1910 (not a start of work).", ''),
+}
