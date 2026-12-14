@@ -112,6 +112,15 @@ const { chromium, devices } = require('playwright'); const fs=require('fs'), pat
     const mv=await p.evaluate(b=>{ const U=JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')), m=(U.moved||{})[b.id], d=document.querySelector('#prob'), w=d&&d.querySelector('input[name=prob-why]:checked'), a=d&&d.querySelector('a.share-gh'); return {moved:m||null,open:!!d&&d.open,why:w?w.value:'',note:(document.querySelector('#prob-note')||{}).value||'',link:a?decodeURIComponent(a.href):''}; },before);
     ok('the pin is moved to that spot on this device',!!mv.moved&&Math.abs(mv.moved[0]-(before.lat+0.0004))<1e-5&&Math.abs(mv.moved[1]-(before.lon+0.0004))<1e-5,JSON.stringify(mv.moved));
     ok('and the fix is ready to send: "The pin is in the wrong spot", with the right coordinates written in',mv.open&&mv.why==='The pin is in the wrong spot'&&mv.note.indexOf((before.lat+0.0004).toFixed(5))>=0&&mv.link.indexOf((before.lat+0.0004).toFixed(5))>=0,JSON.stringify([mv.open,mv.why,mv.note]));
+    ok('the line written for the report names the place, so it says what it is about wherever it is pasted (the owner, December 13, 2026)',/^The right spot for Joliet Iron Works is /.test(mv.note),mv.note);
+  // ---- the same on a small or narrow window, a small phone or a desktop browser with a side panel open: the Send button must be in sight,
+  //      not below the edge of the sheet (the owner, December 13, 2026: "where's the way to send this from desktop? ... I don't see a button for it")
+  for(const [w,h] of [[360,640],[700,700],[1366,650]]){ const c2=await b.newContext({viewport:{width:w,height:h},permissions:['clipboard-read','clipboard-write']}), q=await c2.newPage();
+    await q.goto(url+'#joliet-iron-works'); await q.waitForFunction(()=>window.__atlasMap); await q.waitForTimeout(1200);
+    await q.evaluate(()=>{ const m=window.__atlasMap, c=m.getCenter(), ll=L.latLng(c.lat+0.0004,c.lng+0.0004); m.fire('contextmenu',{latlng:ll,containerPoint:L.point(200,200),layerPoint:L.point(200,200),originalEvent:{preventDefault(){}}}); }); await q.waitForTimeout(400);
+    await q.evaluate(()=>{ const x=document.querySelector('.ctx #ctx-move'); if(x) x.click(); }); await q.waitForTimeout(1300);
+    const seen=await q.evaluate(()=>{ const f=document.querySelector('#prob .sharebox .share-form'); if(!f) return 'no button'; const r=f.getBoundingClientRect(), t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return (t&&(t===f||f.contains(t))?'seen':'hidden')+' at '+Math.round(r.top)+' of '+innerHeight; });
+    ok('after moving a pin the Send button is in sight in a '+w+' by '+h+' window',/^seen/.test(seen),seen); await c2.close(); }
  }
   ok('no script errors',errs.length===0,errs.slice(0,2).join(' | '));
   await b.close(); console.log(fails.length?fails.length+' FAILED':'visit test passed'); process.exit(fails.length?1:0);
