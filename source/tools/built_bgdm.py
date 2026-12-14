@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ '13th-regiment-armory-brooklyn':('', '', '1894-04-23', 'opened', "Wikipedia, 13th Regiment Armory: 'The armory opened on April 23, 1894'; it gives the build as 1892-1894 with no start day.", ''),
+ 'cm-russell-house-studio-great-falls':('', '', '', '', 'Looked: Read Wikipedia: Russell built the house in 1900 and the studio in 1903, years only.', ''),
+ 'coeymans-bronck-stone-house':('', '', '', '', "Looked: Read Wikipedia: only 'built in 1769', no start or finish date.", ''),
+ 'confederation-life-building-winnipeg':('', '', '1913-01-03', 'completed', "Manitoba Historical Society: 'Completed officially on 3 January 1913'; built between late 1911 and early 1913 (no start day given).", "Wikipedia says only 'built in 1913'."),
+ 'cuthbert-chapel-berthierville':('', '', '', '', 'Looked: Read the listed sources (Wikipedia/Manitoba/Register/city page): only a year or year range of construction, no start or finish date.', ''),
+ 'eastern-maine-insane-hospital-me':('', '', '1901', 'opened', "Wikipedia, Dorothea Dix Psychiatric Center: the first building was 'completed in 1897'; wings added 1899-1901 'when the facility formally opened its doors'.", 'Wikipedia: first building completed 1897.'),
+ 'glens-falls-armory':('', '', '1895-11-11', 'occupied', "NYS Military Museum, Glens Falls Armory page: 'Originally occupied on November 11, 1895' (year constructed 1895); no start date given.", ''),
+ 'great-western-brewery-saskatoon':('', '', '', '', 'Looked: Read the listed sources (Wikipedia/Manitoba/Register/city page): only a year or year range of construction, no start or finish date.', ''),
+ 'grenfell-house-st-anthony':('', '', '', '', 'Looked: Read the listed sources (Wikipedia/Manitoba/Register/city page): only a year or year range of construction, no start or finish date.', ''),
+ 'hayden-hall-penn-dental-hall':('', '', '', '', 'Looked: Read SAH Archipedia and Penn facilities page: year only (1895), no start or finish date.', ''),
+ 'metamora-courthouse':('', '', '', '', 'Looked: Read the listed sources (Wikipedia/Manitoba/Register/city page): only a year or year range of construction, no start or finish date.', ''),
+ 'minnedosa-display-building':('', '', '', '', 'Looked: Read the listed sources (Wikipedia/Manitoba/Register/city page): only a year or year range of construction, no start or finish date.', ''),
+ 'old-carbonear-post-office':('', '', '', '', 'Later: historicplaces.ca id=1851 answered connection reset; Museums NL page not read.', ''),
+ 'skaneateles-trolley-substation':('', '', '', '', "Looked: Read HMdb marker text: only 'built in 1903', no dates.", ''),
+ 'st-stephen-post-office':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: built 1885 to 1887, years only, no start or finish date.', ''),
+ 'tobias-ten-eyck-house-coeymans':('', '', '', '', 'Looked: Read Wikipedia: only the year 1758 in a category, no start or finish date.', ''),
+ 'trinity-methodist-church-bridgeville':('', '', '', '', 'Looked: Read Wikipedia: only the year 1885, no start or finish date.', ''),
+ 'trout-creek-school-32':('', '', '', '', "Looked: Read the Register nomination: 'probably built between 1860 and 1880', no date; HMdb page gave none.", ''),
+ 'us-post-office-court-house-lexington':('', '', '', '', "Looked: Read Wikipedia: 'completed in 1934', year only, no start.", ''),
+ 'van-schaick-mansion-cohoes':('', '', '', '', "Looked: Read Wikipedia: only 'built about 1735', no dates.", ''),
+ 'wynyard-court-house':('', '', '', '', 'Looked: Read Canadian Register: construction 1927 to 1927 / 1928 year only, no day.', ''),
+}
