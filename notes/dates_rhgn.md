@@ -3,7 +3,7 @@
 25 places handed out by `built.py next 25`.
 
 - **Dates recorded: 5** (St. Raphael's Cathedral, Dubuque; North Bend Carnegie Library; Prince Frederick's Chapel ruins; The Mother Church, Boston; Geneva Carnegie library). Each row names its source. None is marked "Seems impossible"; the Mother Church (cornerstone May 21 to completed December 1894) is the only one counted fast.
-- **Looked, no date: 14** (Georgetown observatory, Fort Wetherill, Little Cumberland lighthouse, Las Trampas church, Fort Whipple TB hospital, Rockefeller Center, Milton library, Prince of Wales Fort, Historic Dunvegan, Santa Clara hydro plants, Seager Wheeler farm, Smith Boughton house, Copake depot, Bramley quarry, Sitka/Fort Rousseau).
+- **Looked, no date: 15** (Georgetown observatory, Fort Wetherill, Little Cumberland lighthouse, Las Trampas church, Fort Whipple TB hospital, Rockefeller Center, Milton library, Prince of Wales Fort, Historic Dunvegan, Santa Clara hydro plants, Seager Wheeler farm, Smith Boughton house, Copake depot, Bramley quarry, Sitka/Fort Rousseau).
 - **Later: 5** (Wikipedia answered HTTP 429 for Fort Mott, Fort McClary, Rainier bottling plant and Crownsville; the Madison Land Trust page for North Madison iron works is drawn by script).
 
 Hesitations:
