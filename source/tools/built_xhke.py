@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'abo-mission-nm':('', '', '', '', 'Looked: NPS Abó page: first smaller church and convento built from 1623, done by 1628; larger church begun 1640 with no finish date given. The 1623-28 dates belong to the earlier church, not the standing ruin; no start-and-finish for this building.', ''),
+ 'banc-de-peche-paspebiac':('', '', '', '', 'Looked: Canadian Register page gives only construction dates 1783 to 1900 for the complex; no start or finish for one building.', ''),
+ 'cal-vada-lodge-hotel-crystal-bay-nv':('', '', '', '', 'Looked: Wikipedia gave only the year built, 1935, in the matched text; no start or finish.', ''),
+ 'catoctin-furnace-isabella':('', '', '', '', 'Looked: Wikipedia says the Isabella stack was built in the 1850s, sources giving 1853 to 1867; no exact start or finish.', ''),
+ 'dodge-city-carnegie-library-ks':('', '', '1907-02-01', 'opened', "Wikipedia's Dodge City Public Library says construction at 2nd and Spruce began in 1906 and the library opened in February 1907; the National Register nomination says it opened on February 1, 1907.", '', '1906'),
+ 'eastern-market-lancaster-pa':('', '', '', '', 'Later: cityoflancasterpa.gov Eastern Market page is drawn by script (no text); lancasterstreetscape page gave no dates.', ''),
+ 'eden-park-station-no-7-cincinnati':('', '', '1894', 'completed', "Wikipedia's Eden Park Station No. 7 says city officials began to build the station in 1889 under the David Hummel Construction Company and five years passed before it was completed.", '', '1889'),
+ 'eno-cotton-mill-hillsborough':('', '', '', '', 'Looked: Wikipedia and the NC Register form say the mill began operation in 1896; neither gives a start of work or a cornerstone/dedication date in the matched text.', ''),
+ 'fairhaven-high-school':('', '', '', '', 'Looked: Wikipedia gave only that the school opened in 1906 and a 1905 category; no start date or exact opening.', ''),
+ 'fort-stanton-nm':('', '', '', '', 'Looked: Register nomination and Wikipedia say only the fort was built in 1855; no dated cornerstone, start or finish for the buildings.', ''),
+ 'franconia-stone-iron-furnace':('', '', '', '', "Looked: HMdb markers 116364/116365 give no start or finish dates for the furnace's building, only later rebuilding without dates.", ''),
+ 'ha-ha-tonka-castle-ruins':('', '', '', '', "Wikipedia's Ha Ha Tonka State Park says Robert McClure Snyder Sr. began construction of the castle in 1905; it gives only 'the early 1920s' for its completion, so no finish is recorded.", '', '1905'),
+ 'hillside-carlisle-sc':('', '', '', '', 'Looked: Wikipedia gave no start or finish dates (only a 1830 category).', ''),
+ 'kirbys-mill-medford':('', '', '', '', 'Looked: Wikipedia gives no start or finish dates for the original mill; only later renovations.', ''),
+ 'lincoln-county-old-jail':('', '', '', '', "Looked: Wikipedia's Wiscasset Jail page gives only 1809/1811 completion categories; no exact start or finish.", ''),
+ 'medfield-state-hospital':('', '', '', '', 'Later: Wikipedia page answered HTTP 429 (rate limit).', ''),
+ 'menors-ferry-grand-teton':('', '', '', '', 'Looked: NPS page says Menor built his cabin one room at a time over a decade and the Noble cabin was moved in 1918; no start and finish for the buildings.', ''),
+ 'piatt-castle-mac-a-cheek':('', '', '1871', 'completed', "Wikipedia's Piatt Castles article says Mac-A-Cheek (and Mac-O-Chee) were begun in 1864 and Mac-A-Cheek was completed in 1871.", '', '1864'),
+ 'rossdale-power-plant':('', '', '', '', 'Looked: Wikipedia says Low Pressure Plant was expanded in six phases completed in the 1950s and Pumphouse No. 1 completed 1937; no cornerstone, ground or opening dates for the plant.', ''),
+ 'santa-fe-3759-kingman':('', '', '', '', 'Looked: Wikipedia says only that the locomotive was built in 1928 by Baldwin; no start or finish dates.', ''),
+ 'two-bar-ranch-browns-park':('', '', '', '', 'Looked: Register form says log cabins may be from the late 1880s and bunkhouse built 1920; no start or finish dates for the headquarters.', ''),
+ 'van-rensselaer-high-school':('', '', '', '', "Looked: Wikipedia's Doane Stuart page gives 1939 category and 2009 school opening; no dates of construction start or opening of the high school.", ''),
+ 'vinton-furnace-oh':('', '', '', '', 'Looked: Wikipedia page for Vinton Furnace gave no construction or opening dates in the matched text.', ''),
+}
