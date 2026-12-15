@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'anderson-carnegie-library-museum-of-art':('', '', '', '', 'Looked: Wikipedia Anderson Museum of Art: Carnegie grant of $50,000, no construction dates in the text read; IUPUI page returned no text.', ''),
+ 'becker-leicester':('', '', '', '', 'Looked: Wikipedia Becker College: no building dates for the Leicester campus.', ''),
+ 'bishops-palace-galveston':('', '', '1892', 'completed', "Wikipedia, Bishop's Palace (Galveston, Texas): 'The house was built between 1887 and 1892' by Nicholas J. Clayton; years only, no days.", '', '1887'),
+ 'como-roundhouse':('', '', '', '', "Looked: South Park Rail Society roundhouse page: 'built by Italian stonemasons in 1881'; year only.", ''),
+ 'dickinson-hill-fire-tower':('', '', '', '', 'Looked: Wikipedia Dickinson Hill Fire Tower: prefabricated Aermotor tower, no construction dates in the text read.', ''),
+ 'dorsch-white-cross-bakery-dc':('', '', '', '', "Looked: Wikipedia Dorsch's White Cross Bakery: buildings built 1915 and 1922; years only.", ''),
+ 'gathland-state-park':('', '', '', '', "Looked: Wikipedia Gathland State Park: arch 'completed in 1896', Gapland Hall built 1885, mausoleum 1895; years only, no dates for start or finish.", ''),
+ 'hollenberg-pony-express-station':('', '', '', '', 'Looked: Wikipedia and Kansas Historical Society: built 1858 (c. 1857 or 1858), station established 1857; years only.', ''),
+ 'janesville-carnegie-library-senior-center':('', '', '', '', 'Later: City of Janesville history page answered HTTP 403 to page.py; Wikipedia list not yet read', ''),
+ 'kildonan-presbyterian-church-winnipeg':('', '', '', '', "Looked: Manitoba Provincial Heritage Site No. 77 page says only 'In 1854 ... was completed'; no day or start given.", ''),
+ 'persen-house-kingston':('', '', '', '', 'Looked: Ulster County Clerk Persen House page: only about 2026 roof restoration; no building dates.', ''),
+ 'point-no-point-light-md':('', '', '', '', 'Looked: Wikipedia Point No Point Light: caisson constructed 1902, towed April 1903; no day for start or finish of the light read.', ''),
+ 'pomeroy-carnegie-library':('', '', '1914-01-19', 'completed', "Meigs County District Public Library history page (meigslibrary.org/libraryhistory): 'The Pomeroy Carnegie Library was completed on January 19, 1914'; the page gives no start date.", ''),
+ 'rock-pond-graphite-mine':('', '', '', '', 'Looked: Iron Miners, Rock Pond Mine page: mill built the following year after 1901 opening; no dated start or finish.', ''),
+ 'rossland-court-house':('', '', '1901', 'completed', "Rossland Museum, Court House page: 'Dates of Construction: Started in 1898, completed in 1901'; years only.", "Same page: the Rossland Miner reviewed the opening ceremonies on May 31, 1901; the ceremony's own date is not given.", '1898'),
+ 'saint-anthonys-chapel-troy-hill':('', '', '1883-06-13', 'dedicated', "Wikipedia, Saint Anthony's Chapel (Pittsburgh): 'Work on the first structure began in 1882, and it was dedicated exactly a year later, on June 13, 1883.'", 'The enlarged structure was rededicated on June 13, 1892 (same article).', '1882'),
+ 'saint-paul-union-depot':('', '', '', '', 'Looked: Wikipedia Saint Paul Union Depot: infobox gives built 1917 and current structure 1923 as years only, with no start or finish stated in the text read.', ''),
+ 'scoby-dam':('', '', '', '', 'Looked: Wikipedia Scoby Power Plant and Dam: no construction dates in the text read.', ''),
+ 'st-marks-anglican-church-kensington':('', '', '1888-06-09', 'consecrated', "Canadian Register of Historic Places, St. Mark's Anglican Church: 'It was consecrated on June 9, 1888'; it says only 'built in 1885' for the start, which is not a start date.", ''),
+ 'thomas-county-courthouse-thomasville':('', '', '', '', 'Looked: Wikipedia Thomas County Courthouse: no construction dates found in the text read.', ''),
+ 'tuba-trading-post':('', '', '', '', 'Looked: Wikipedia Tuba Trading Post: octagon built 1905, living quarters added 1927; years only.', ''),
+ 'watertown-carnegie-library-sd':('', '', '', '', "Looked: Wikipedia Codington County Heritage Museum: 'built in Watertown in 1906'; year only.", ''),
+}
