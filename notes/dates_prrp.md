@@ -2,8 +2,8 @@
 
 Job 10, 25 places handed out. Sources read with page.py (Wikipedia, HMdb, Canadian Register).
 
-- Dates recorded: 12 (Utah State Capitol, Providence City Hall, Illinois State Capitol, 320 South Boston Tulsa, Holy Ghost Kula, Christ Anglican New Ross, West Charlton Scotch Church, St. James Stanton, Fort Miles, Paw Paw Carnegie library; Tulsa, Kula, New Ross and Fort Miles with a begun date or year only).
-- Recorded as looked, no date: 10 (Greenwell Store, Fort Larned, First Reformed Schenectady, Rutland pumping station, St. Laurent shrine, Galt hospital, Chalouperie Godbout, Bethlehem blast furnaces, Verona library; West Charlton also had only a dedication).
+- Dates recorded: 10 (Utah State Capitol, Providence City Hall, Illinois State Capitol, 320 South Boston Tulsa, Holy Ghost Kula, Christ Anglican New Ross, West Charlton Scotch Church, St. James Stanton, Fort Miles, Paw Paw Carnegie library; several with a year-only or begun-only date).
+- Recorded as looked, no date: 9 (Greenwell Store, Fort Larned, First Reformed Schenectady, Rutland pumping station, St. Laurent shrine, Galt hospital, Chalouperie Godbout, Bethlehem blast furnaces, Verona library).
 - Recorded as later: 3 (Nevele and Rochester subway: Wikipedia answered HTTP 429; Port Nelson: mhs.mb.ca connection error).
 - Not touched: Van Zandt Jacobs collar factory and Connors Paint Works at Troy (the Register forms were long and not read to the end), Greenfield Carnegie library (the page opened gave no 1909 dates).
 - Marked "Seems impossible": none.
