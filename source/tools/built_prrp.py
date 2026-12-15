@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bethlehem-steel-blast-furnaces':('', '', '', '', "Looked: Read Wikipedia's Hoover-Mason Trestle page; only the 2011-2015 redevelopment dates, none for the original construction.", ''),
+ 'chalouperie-godbout-io':('', '', '', '', 'Looked: Read the Canadian Register of Historic Places page; no cornerstone, start or completion date found by the filter.', ''),
+ 'christ-anglican-new-ross':('', '', '1879', 'consecrated', 'Canadian Register of Historic Places, Christ Anglican Church: construction began in 1876 under Rev. Joseph Norwood; the church was consecrated in 1879.', '', '1876'),
+ 'exchange-national-bank-320-south-boston-tulsa':('', '', '1917', 'completed', 'Wikipedia, 320 South Boston Building: infobox gives construction started 1916; text and category give it as completed in 1917 (enlarged 1929, a later addition).', 'The walking tour brochure (not opened) is said in the write-up to give 1918 and three phases through 1927.', '1916'),
+ 'first-reformed-church-schenectady':('', '', '', '', "Looked: Read Wikipedia's First Reformed Church page; it gives no dated start or finish for the present building.", ''),
+ 'fort-larned-ks':('', '', '', '', "Looked: Read Wikipedia's Fort Larned page; it describes the sandstone buildings' order of completion but gives no dated start or finish for the fort.", ''),
+ 'fort-miles':('', '', '', '', 'Wikipedia, Fort Miles: funds approved in 1934, but construction began on the fort in 1938 (individual batteries have their own dates; Battery 118 construction began March 24, 1941).', '', '1938'),
+ 'galt-hospital-lethbridge':('', '', '', '', 'Looked: Read Canadian Register: built between 1908 and 1910 and opened by Laurier on completion; no start or opening date given.', ''),
+ 'greenwell-store-kealakekua':('', '', '', '', "Looked: Read Wikipedia's Greenwell Store page and the National Register record (significant year 1870); neither gives a start or a finish date.", ''),
+ 'holy-ghost-church-kula':('', '', '1899-01', 'consecrated', 'Wikipedia, Holy Ghost Catholic Church (Kula): Father Beissel initiated construction in 1894; consecrated (also worded dedicated) in January 1899 by Bishop Gulstan Ropert.', 'Same page: construction was mostly complete in 1895 and the first mass was celebrated then.', '1894'),
+ 'illinois-state-capitol':('1868-03-11', '', '1888', 'completed', 'Wikipedia, Illinois State Capitol: ground was broken March 11, 1868, and the building was completed twenty years later (1888).', ''),
+ 'nevele':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; no other source read.', ''),
+ 'paw-paw-carnegie-library-community-center':('', '', '1920-06-26', 'opened', 'HMdb, Paw Paw Carnegie Library: the building opened as the Paw Paw Public Library on June 26, 1920.', 'The same HMdb page elsewhere says it opened June 25, 1920.'),
+ 'port-nelson':('', '', '', '', 'Later: Manitoba Historical Society page would not open (connection error); no other source read.', ''),
+ 'providence-city-hall':('', '1875-06-24', '1878-11-14', 'opened', 'Wikipedia, Providence City Hall: cornerstone laid June 24, 1875; inaugurated November 14, 1878.', ''),
+ 'rochester-subway-aqueduct':('', '', '', '', "Later: Wikipedia's Rochester subway page answered HTTP 429; the Broad Street Bridge page not read.", ''),
+ 'rutland-rr-pumping-station-alburgh':('', '', '', '', "Looked: Read Wikipedia's page: 'built in 1903' / 'about 1903' only; no start or finish date.", ''),
+ 'st-james-church-stanton':('', '', '1821', 'consecrated', 'Wikipedia, St. James Episcopal Church, Mill Creek: the wood church burned in 1820 and was rebuilt in stone over the next three years; Bishop White consecrated the current church in 1821.', "Same page's infobox and category give 1820-1823 / completed 1823; no start date given beyond the year of the fire."),
+ 'st-laurent-shrine':('', '', '', '', "Looked: Read Wikipedia's St. Laurent de Grandin page; no cornerstone, start or completion dates given. (Historic Places Canada and the town page not read.)", ''),
+ 'utah-state-capitol':('1912-12-26', '1914-04-04', '1916-10-09', 'dedicated', 'Wikipedia, Utah State Capitol: groundbreaking ceremony December 26, 1912; Governor Spry presided at the cornerstone laying April 4, 1914; after work was finished it was publicly dedicated October 9, 1916.', ''),
+ 'verona-public-library-carnegie':('', '', '', '', 'Looked: Read the Township of Verona historic sites page; it gives no opening or construction dates for the library.', ''),
+ 'west-charlton-scotch-church':('', '', '1881', 'dedicated', "HMdb marker text, Scotch Church: present Victorian-Gothic structure dedicated in 1881 (the write-up's Wikipedia 'about 1880' is a building date, not a start).", ''),
+}
