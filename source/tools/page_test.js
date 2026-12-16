@@ -179,8 +179,12 @@ const { chromium } = require('playwright');
     await go(q,'beaumont-hotel-ouray');
     const bg=await q.evaluate(()=>{ const n=document.querySelector('#v-detail #d-built'); if(!n) return null; n.querySelector('.bhow').click(); return {t:n.querySelector('.bt').textContent,why:document.querySelector('#d-built-why').textContent}; });
     ok('a build timed from the day work began says so on the line, and the reasons call that a looser date than a cornerstone',!!bg&&/^Built in 5 months: work begun July 5, 1886/.test(bg.t)&&/looser/.test(bg.why)&&/work began/.test(bg.why),JSON.stringify(bg));
-    await go(q,EDU);
-    ok('a place with no dates recorded has no such line',await q.evaluate(()=>!document.querySelector('#v-detail #d-built')));
+    // Which place has no dates is asked of the data, not written here: the State Education Building stood in for one until the dates job
+    // found its completion date (December 15, 2026), and the full run on main failed twice on a check that had nothing wrong with the app.
+    const NOBD=await q.evaluate(()=>{ const s=window.__atlasNM.sites().find(x=>!x.bd&&!x.mine&&x.cat&&x.cat!=='lead'&&x.cat!=='lidar'&&x.name); return s?s.id:''; });
+    ok('some place on the map has no dates recorded, to test with',!!NOBD,NOBD);
+    await go(q,NOBD);
+    ok('a place with no dates recorded has no such line',await q.evaluate(()=>!document.querySelector('#v-detail #d-built')),NOBD);
     await B.c.close(); }
 
   // ---- a first visit: no start place, so no drive time, and the menu offers to set one
