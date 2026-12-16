@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'allegheny-observatory':('', '1900', '1912', 'completed', "Wikipedia, Allegheny Observatory: 'The cornerstone was laid in 1900, and the new structure was completed in 1912' (the present building in Riverview Park).", ''),
+ 'contrabando-movie-set':('', '', '', '', 'Looked: Read Wikipedia page: nothing matching a start or finish date.', ''),
+ 'council-bluffs-carnegie-library-museum-ia':('', '1904-09-06', '1905-09-12', 'opened', "Carnegie Libraries in Iowa Project, Council Bluffs page: 'Cornerstone Date: September 6, 1904; Opening Date: Tuesday, September 12, 1905'.", ''),
+ 'dunlawton-sugar-mill-ruins':('', '', '', '', 'Looked: Read Wikipedia page: no cornerstone, groundbreaking or finish date for the mill.', ''),
+ 'eglise-saint-jean-io':('', '', '', '', 'Looked: Read Canadian Register page: no cornerstone, groundbreaking or dedication date found.', ''),
+ 'eldridge-house-hotel-lawrence-ks':('', '', '', '', 'Looked: Read Wikipedia and hotel site: dates given are 1866 for an earlier hotel and the 1925 rebuilding with no cornerstone or finish day; nothing for the present building.', ''),
+ 'fort-payne-depot-museum':('', '', '', '', 'Looked: Read Wikipedia page: only the year 1891 (a category), no cornerstone, groundbreaking or finish date.', ''),
+ 'hazen-store-hazen-nv':('', '', '', '', 'Looked: Read Wikipedia page and Park Service record: only a year in a category, no start or finish dates.', ''),
+ 'imperial-avenue-houses-cohoes':('', '', '', '', 'Looked: Read Wikipedia pages for the Dickey and Lackman houses: only the years 1890 and 1895 (categories), no start or finish dates.', ''),
+ 'irondale-iron-works':('', '', '', '', "Looked: Read Park Service nomination form: work 'begun immediately' after a purchase but no date for start or finish of the plant.", ''),
+ 'nielson-gristmill-bicknell':('', '', '', '', 'Looked: Read Wikipedia page: only the year 1890 as a category, no start or finish dates.', ''),
+ 'north-reformed-church-watervliet':('', '', '', '', 'Later: troyirish.org answered 403; HMdb not read.', ''),
+ 'oliver-mill-park':('', '', '', '', 'Looked: Read Wikipedia and HMdb: first mill built 1734 and enlargement begun 1744, no dated start and finish for the present ruins.', ''),
+ 'pascal-poirier-house-shediac':('', '', '', '', 'Later: historicplaces.ca page reset the connection.', ''),
+ 'pierce-arrow-factory':('', '', '', '', 'Looked: Read Wikipedia page: no cornerstone, groundbreaking or finish date found.', ''),
+ 'potomac-mills-cement-mill-shepherdstown':('', '', '', '', 'Looked: Read Wikipedia page: built 1826 as a year only, no cornerstone or finish date.', ''),
+ 'scott-ice-house-nutten-hook':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; HMdb and others not read.', ''),
+ 'switzer-school-kansas-city':('', '', '', '', "Looked: Read the Missouri nomination form: the main building 'constructed in 1899' is a year only; no cornerstone or finish day.", ''),
+ 'territorial-statehouse-fillmore':('', '', '1855', 'completed', "Wikipedia, Utah Territorial Statehouse: 'Construction work began in 1852' and 'Built from 1852 to 1855'; only the south wing was finished, the rest abandoned for lack of federal funds.", "Restored in 1928 and dedicated as a state museum July 24, 1930 (same page); not the building's own finish.", '1852'),
+ 'trinity-united-mahone-bay':('', '', '', '', 'Later: historicplaces.ca page reset the connection.', ''),
+ 'vaile-mansion-independence-mo':('', '', '1881', 'completed', "Wikipedia, Vaile Mansion: 'Construction began around 1871, and the mansion was completed in 1881, at a cost of $150,000'. The start is only 'around 1871', so not recorded as a start.", ''),
+ 'will-rogers-memorial-hospital':('', '', '', '', 'Looked: Read Wikipedia page: only the year 1928 as a category, no start or finish dates.', ''),
+}
