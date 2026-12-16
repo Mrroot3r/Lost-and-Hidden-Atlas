@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'albert-county-museum-hopewell-cape':('', '', '', '', 'Looked: Wikipedia, Albert County Museum: only the 2010 opening of a commemorative centre; no building dates.', ''),
+ 'alliance-carnegie-library-ne':('', '', '1912', 'completed', "Carnegie Arts Center, About: 'The library building was completed in 1912 for $9850'; no start date given.", ''),
+ 'anaconda-smelter-stack':('', '', '', '', 'Later: Wikipedia answered 429 (rate limit); Montana FWP page not read.', ''),
+ 'beatrice-carnegie-library-ne':('', '', '1904-01-28', 'opened', "Wikipedia, Beatrice City Library: 'The library was opened on January 28, 1904'; the page gives no start date.", ''),
+ 'bell-inn-dorchester':('', '', '', '', "Looked: Canadian Register of Historic Places: 'Constructed sometime between 1811 and 1821'; no start or finish date.", ''),
+ 'castle-hill-placentia':('', '', '', '', 'Looked: Canadian Register of Historic Places page read; no start or finish dates for the fortifications.', ''),
+ 'centrale-saint-narcisse':('', '', '', '', 'Looked: Canadian Register of Historic Places page read; no start or finish dates matched.', ''),
+ 'converse-carnegie-building-spartanburg':('', '', '', '', 'Later: South Carolina Picture Project answered 403; Wikipedia list not read.', ''),
+ 'fort-andrews':('', '', '1904', 'completed', "Wikipedia, Fort Andrews: 'Construction began in 1898 and the fort was substantially complete by 1904' (years only; the source says substantially complete).", '', '1898'),
+ 'fort-independence-castle-island':('', '', '', '', "Wikipedia, Fort Independence (Massachusetts): 'Work on the present fort began in 1833 under the third system of US fortifications'; the page gives no finishing date.", '', '1833'),
+ 'fort-laramie-nhs':('', '', '', '', 'Looked: Wikipedia, Fort Laramie NHS: built 1834 (log), rebuilt in adobe 1841; no exact start or finish dates.', ''),
+ 'fort-missoula':('', '', '', '', "Looked: Wikipedia, Fort Missoula: two companies of the 7th Infantry 'arrived June 25, 1877 to build a post'; an arrival date, no start of work or finish given.", ''),
+ 'genegantslet-stone-ruin':('', '', '', '', 'Looked: HMdb marker page read; no dates of building found.', ''),
+ 'goshen-carnegie-library-city-hall':('', '', '', '', "Looked: Wikipedia, Goshen Carnegie Public Library: 'built in 1901' only; no cornerstone, start or opening date.", ''),
+ 'lee-library-carnegie':('', '', '1907', 'opened', "Lost New England, public library, Lee: 'It opened in 1907, with Carnegie providing $12,000'; no start date given.", ''),
+ 'moab-cabin':('', '', '', '', 'Looked: Wikipedia, Moab Cabin: only a year of completion (1893) in categories; no start or finish dates.', ''),
+ 'montana-state-capitol':('', '', '1902', 'completed', 'Wikipedia, Montana State Capitol, infobox: construction started 1899, completed 1902 (years only).', "The Atlas write-up gives 1896 as the start; Wikipedia's infobox says construction started in 1899.", '1899'),
+ 'new-hampshire-state-hospital-nh':('', '', '', '', 'Later: NH DHHS history page answered 403; Wikipedia read and gave no start or opening date.', ''),
+ 'oliver-bronson-house':('', '', '', '', "Looked: Wikipedia, Oliver Bronson House: 'Built in 1811' and altered 1839 and 1849; no start or finish dates.", ''),
+ 'portsmouth-harbor-light':('', '', '', '', 'Looked: Wikipedia, Portsmouth Harbor Light: categories give 1771 and 1878 only; no start or finish dates in the passages read.', ''),
+ 'sloss-furnaces-birmingham':('', '', '', '', 'Looked: Wikipedia, Sloss Furnaces: gives 1882 and the 1983 museum opening, no groundbreaking or cornerstone for the original furnaces in the passages read.', ''),
+ 'strong-hall-ku-lawrence-ks':('', '', '', '', 'Later: National Register form on npgallery answered 503; Wikipedia gave only 1911 as a year.', ''),
+ 'wick-house-jockey-hollow':('', '', '', '', 'Looked: HMdb marker page and Wikipedia Jockey Hollow read; no start or finish dates for the Wick House.', ''),
+}
