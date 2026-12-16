@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alexandra-bridge-bc':('', '', '', '', 'Looked: Read the Canadian Register page (id 18067): gives no construction start or finish dates.', ''),
+ 'christ-church-lancaster-va':('', '', '', '', 'Looked: Read Wikipedia: built 1732 to 1735, begun 1730 as funding; no cornerstone or dedication date.', ''),
+ 'covenanters-church-grand-pre':('', '', '', '', "Looked: Read the Canadian Register page: 'commonly dated between 1804 and 1811', no dated start or finish.", ''),
+ 'custom-house-tower-boston':('', '', '', '', 'Looked: Read Wikipedia: Custom House 1837 to 1847 and tower 1913 to 1915, as years in a range, with no cornerstone or finish day.', ''),
+ 'dickson-store-museum':('', '', '', '', 'Looked: Read the Canadian Register page: store dated 1909 only, as a year; no start or finish.', ''),
+ 'east-ely-yards-nv':('', '', '', '', 'Looked: Read Wikipedia Nevada Northern Railway Museum: years only (1905), no start or finish dates.', ''),
+ 'fredericton-military-compound':('', '', '', '', 'Later: Canadian Register page id 18989 reset the connection.', ''),
+ 'historic-fort-snelling':('', '', '', '', 'Looked: Read Wikipedia Fort Snelling: no building start or finish dates in the matching text.', ''),
+ 'hunt-house-calgary':('', '', '', '', 'Later: Canadian Register page id 5140 reset the connection.', ''),
+ 'hunt-phelan-house-memphis':('', '', '', '', 'Looked: Read Wikipedia: built circa 1830, expanded 1855; no dates of start or finish.', ''),
+ 'leary-brickworks':('', '', '', '', 'Later: Manitoba Historical Society page returned an empty text.', ''),
+ 'livingston-memorial-church-linlithgo':('', '', '', '', 'Looked: Read Wikipedia: built 1870 on the site of the 1721 church; year only.', ''),
+ 'lowry-pueblo':('', '', '', '', 'Looked: Read Wikipedia: no dated start or finish.', ''),
+ 'milbank-carnegie-library-sd':('', '', '1906', 'completed', 'National Register nomination (NPS, npgallery text 78002555): says an architect named Church from Minneapolis designed the building, which was finished in 1906; no start date given.', ''),
+ 'mockbeggar-plantation-bonavista':('', '', '', '', "Looked: Read the Canadian Register page: buildings dated by year or 'early 1900s' only; no start or finish.", ''),
+ 'montezuma-carnegie-library-ia':('', '', '1919-04-16', 'opened', "Carnegie Libraries in Iowa Project page for Montezuma: lists the opening date as Wednesday, April 16, 1919, held at the Methodist church in the evening, with the librarian 'at dedication'; the page gives no cornerstone date (the field reads 0000-00-00).", ''),
+ 'old-exchange-charleston':('', '', '', '', 'Looked: Read Wikipedia Exchange and Provost and the Old Exchange page: built 1767 to 1771 as a range of years; no start or finish given as such.', ''),
+ 'old-patent-office-dc':('', '', '1865', 'completed', "Wikipedia, Old Patent Office Building: construction started in 1836 to Robert Mills's design and the building was completed in 1865 under Thomas U. Walter (year only for each).", "The same article's heading and infobox give 1836 to 1867.", '1836'),
+ 'old-state-capitol-springfield-il':('', '', '', '', 'Looked: Read Wikipedia: built 1837 to 1840 as a range of years; no cornerstone or opening date.', ''),
+ 'spencer-carnegie-library-heritage-center':('', '', '', '', "Looked: Read Wikipedia Spencer Public Library: built 1912, year only; the museum's own page returned an empty text.", ''),
+ 'stromsburg-carnegie-library-ne':('', '', '', '', 'Later: libraries.ne.gov history page reset the connection.', ''),
+ 'wide-awake-grocery-belle-fourche':('', '', '', '', 'Looked: Read the National Register nomination: built 1908, addition 1911, years only.', ''),
+}
