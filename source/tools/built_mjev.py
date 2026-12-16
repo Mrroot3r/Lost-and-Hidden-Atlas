@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'armour-stiner-octagon-house-irvington':('', '', '', '', 'Looked: Wikipedia gives only a category year (1860) and 2019 tour opening; no build dates.', ''),
+ 'atsion-mansion':('', '', '1826', 'completed', 'Wikipedia (Atsion, New Jersey) says Richards established his country seat at Atsion when he completed his mansion in 1826; no start date given.', ''),
+ 'bartow-pell-mansion-bronx':('', '', '', '', 'Looked: Wikipedia gives only the 1915 clubhouse opening and 1946 museum; no completion date found in lines read.', ''),
+ 'berkley-carnegie-library':('', '', '1919-12-12', 'opened', 'New England Carnegies (necarnegies.com/maberkley.htm) says the library opened on Saturday, December 12th, 1919, without fanfare because of the war, and the Soldiers Monument Association finished the basement early on; no start date given.', ''),
+ 'central-state-hospital-powell-building-ga':('', '', '', '', "Looked: Georgia Encyclopedia says the original asylum building was completed October 1842 and opened 1842, which conflicts with the write-up's 1855-1858; no source read gives a clear date for the present Central Building.", ''),
+ 'dix-hill-dorothea-dix-hospital-raleigh-nc':('', '', '', '', 'Looked: Wikipedia pages gave no matching start or finish dates.', ''),
+ 'first-national-bank-port-jefferson':('', '', '', '', 'Looked: Wikipedia gives no start or finish for the original bank; only a 1949 addition.', ''),
+ 'fort-bowie-az':('', '', '', '', 'Looked: Wikipedia says construction on the first Fort Bowie began in 1862 (a temporary camp); no date for the 1868 post.', ''),
+ 'grace-holy-trinity-cathedral-kc-mo':('', '', '1898-05-15', 'consecrated', 'Wikipedia (Grace and Holy Trinity Cathedral): construction on the present Nave began in June 1893; the building was consecrated May 15, 1898.', 'Wikipedia: the nave interior was completed in December 1894 and the first worship service was held there December 16, 1894; the interior was never finished as designed.', '1893-06'),
+ 'hagley-powder-yards':('', '', '', '', 'Looked: Wikipedia (Hagley Museum) gives only the 1957 museum opening, dates of the museum not the mills; no build dates.', ''),
+ 'hopkins-covered-bridge-farm-lewes':('', '', '', '', 'Looked: Wikipedia gives houses completed 1868 as a category only; no dates in text.', ''),
+ 'new-england-cement-kiln-woodbridge':('', '', '', '', 'Looked: Wikipedia gives built 1847 only; no start or finish dates.', ''),
+ 'old-sheldon-church-ruins':('', '', '', '', 'Looked: Wikipedia says built between 1745 and 1753; no cornerstone, groundbreaking or dedication date.', ''),
+ 'sagamore-hotel-bolton':('', '', '1883', 'opened', 'Wikipedia (The Sagamore) says the hotel opened in 1883; no start date given. The first hotel is the 1883 one (HMdb marker: First Hotel 1883 to 1893).', ''),
+ 'south-superior-union-hall':('', '', '', '', 'Looked: Wikipedia says built 1921 (NRHP 1920); only a year, no start or finish dates.', ''),
+ 'trudeau-sanatorium-saranac-lake':('', '', '', '', 'Looked: Wikipedia page gave no start or finish dates for the original sanatorium.', ''),
+ 'union-bank-building-fort-macleod':('', '', '', '', 'Looked: Canadian Register (historicplaces.ca 18049) says the brick building was built the year before 1900 by David J. Grier; third floor added 1902; gives no start, finish or ceremony date.', ''),
+ 'verbeck-house-ballston-spa':('', '', '', '', 'Looked: Wikipedia gives only a category year (1889); no dates in text.', ''),
+ 'waimea-elementary-building-n':('', '', '', '', 'Looked: NRHP form 05000541 says built in 1915; only a year.', ''),
+ 'wasioja-seminary-ruins':('', '', '1858', 'dedicated', 'Dodge County news release says the Wasioja Seminary was dedicated in 1858; no start date given.', 'Wikipedia and a 2026 news report say it opened in 1860 (per the Atlas write-up; not re-read here).'),
+ 'zincton-lucky-jim-mill-ruins':('', '', '', '', 'Later: not opened this session; ran out of time', ''),
+}
