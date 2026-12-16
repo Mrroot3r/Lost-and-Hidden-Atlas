@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bassett-hall-williamsburg':('', '', '', '', 'Looked: Read Wikipedia: built between 1753 and 1766 by Philip Johnson; years only.', ''),
+ 'campbell-carriage-factory':('', '', '', '', "Looked: Read the Canadian Register page and Tantramar Heritage Trust page: both say only 'built in 1838'; no start or finish date.", ''),
+ 'cascade-mills-falls-keuka-outlet':('', '', '', '', "Looked: Read Crooked Lake Review article: dam and mill built by Mallory 'soon after 1827'; no precise dates.", ''),
+ 'church-of-rockwell-falls-lake-luzerne':('', '', '', '', 'Looked: Read the HMdb marker and the Lake Luzerne markers PDF: church est. 1856, burned Dec 21, 1926, rebuilt 1927; no start or finish date.', ''),
+ 'david-brewer-house-leavenworth-ks':('', '', '', '', 'Looked: Read the National Register form: biography of Brewer; no construction start or finish date found.', ''),
+ 'dixon-state-school-il':('', '', '1918-05-01', 'opened', "Wikipedia, Mabley Developmental Center: the Board selected a site north of Dixon 'and the colony opened on May 1, 1918.' This is the institution's opening, not a single building.", ''),
+ 'erie-depot-port-jervis':('', '', '1892-02-06', 'opened', "Wikipedia, Port Jervis station (Erie Railroad): the Erie replaced the burned depot with the current structure, designed by Grattan and Jennings, 'which opened on February 6, 1892'.", ''),
+ 'first-methodist-church-excelsior-springs-mo':('', '', '', '', 'Looked: Read Wikipedia: built 1948 incorporating portions of the 1903 church; years only.', ''),
+ 'forestry-farm-saskatoon':('', '', '', '', 'Looked: Read Wikipedia: nursery opened 1913, park opened Sept 1, 1972 after renovation; no building start or finish date.', ''),
+ 'luna-park':('', '', '', '', "Looked: Read Wikipedia: park built around the Grand View Hotel (opened 1901 by Jacob Rupert); only years, and the 1901 date is the hotel's.", ''),
+ 'marine-barracks-dc':('', '', '', '', "Looked: Read Wikipedia: barracks established 1801, Commandant's House completed 1806, rest rebuilt 1900 and 1907; years only.", ''),
+ 'marshall-house-schuylerville':('', '', '', '', 'Looked: Read Wikipedia: constructed 1770-1773, remodeled 1867-68; years only, no start/finish dates.', ''),
+ 'nellis-tavern':('', '', '', '', 'Looked: Read Wikipedia: built about 1747-1750 as a farmhouse; no start/finish dates.', ''),
+ 'parks-bentley-place-south-glens-falls':('', '', '', '', 'Looked: Read Wikipedia: house built 1766 (or 1776 per NRHP text), additions c.1830, 1840; no start/finish dates.', ''),
+ 'perkinsville-bridge-az':('', '', '', '', 'Looked: Read the National Register record page: no start or finish date for the 1913 bridge.', ''),
+ 'quitman-depot':('', '', '', '', "Looked: Read the National Register form and Wikipedia: 'built c. 1910'; no start or finish date.", ''),
+ 'seventh-day-baptist-church-deruyter':('', '', '', '', 'Looked: Read Wikipedia and HMdb: built about 1835; no start or finish date.', ''),
+ 'st-augustine-light':('', '', '1874', 'completed', "Wikipedia, St. Augustine Light: 'Construction on a new light tower began in 1871'; the new tower 'was completed in 1874, and put into service with a new first order Fresnel lens'. Years only.", '', '1871'),
+ 'st-joseph-church-butchertown':('', '', '1886-09', 'dedicated', "Kentucky Historical Society marker: 'The present church was dedicated in Sept. 1886.' Month only; no start date given (the original church and school were an earlier building).", ''),
+ 'superior-branch-cleveland-carnegie':('', '', '', '', 'Looked: Read Waymarking (year built 1920) and the City of Cleveland page: no start or finish date.', ''),
+ 'thomas-chapel-chapeltown':('', '', '', '', "Looked: Read Wikipedia and the Delaware Public Archives marker: brick church 'erected in 1825', remodeled 1877; years only, no start/finish dates.", ''),
+ 'warwick-light':('', '', '', '', 'Looked: Wikipedia says the first light was built in 1827 and the present structure in 1932; no start or finish dates for the present building.', ''),
+ 'wilbur-campbell-stephens-collar-factory-troy':('', '', '', '', 'Looked: Read the National Register nomination: erected 1899; the Troy Daily Times noted old buildings being torn down July 1899, brick to the third story in early October, occupancy expected mid-December; no start or finish date given for the building.', ''),
+ 'wiswall-falls-mill-site':('', '', '', '', 'Looked: Read Wikipedia and the Lamprey River Advisory Committee page: sawmill and dam 1835, canal and paper mill 1854, concrete dam 1912; years only.', ''),
+}
