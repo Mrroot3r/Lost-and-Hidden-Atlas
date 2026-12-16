@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'allegheny-furnace-altoona':('', '', '', '', "Looked: Wikipedia: 'built in 1811', alterations 1847 and 1852; no start or finish date.", ''),
+ 'atlanta-carnegie-library-in':('', '', '', '', "Looked: Hamilton North Public Library history: 'originally built in 1917'; Indiana Landmarks page gave no text; no start or finish date.", ''),
+ 'auburn-valley-mills-yorklyn':('', '', '', '', "Looked: Delaware State Parks Auburn Valley page: only the Marshall Mansion 'built in 1897'; no date for the mills.", ''),
+ 'beaver-county-courthouse-ut':('', '', '', '', "Looked: Wikipedia: 'built in 1882'; no start or finish day.", ''),
+ 'capital-theater-ely-nv':('', '', '', '', "Looked: Wikipedia: 'built in 1916 by C.O. Fleming and W.P. Hull'; reopened as cinema 1923; no start or finish date.", ''),
+ 'chiefswood-ohsweken':('', '', '', '', 'Looked: Historic Places Canada page read: no construction start or finish date found.', ''),
+ 'craryville-station':('', '', '1852-05-10', 'opened', "Wikipedia, Craryville station infobox: 'Opened May 10, 1852'.", ''),
+ 'fergus-falls-state-hospital-mn':('', '', '1912', 'completed', "Wikipedia, Fergus Falls Regional Treatment Center: 'The other wings and the main building were finished by 1912'; only the West Detached Ward was ready for the opening.", 'Wikipedia: the hospital opened July 29, 1890 with only the West Detached Ward finished.'),
+ 'fort-sisseton':('', '', '', '', "Looked: Wikipedia: only a category line 'completed in 1864'; no start or finish date.", ''),
+ 'hanalei-pier':('', '', '', '', 'Looked: Wikipedia: pier lengthened to 340 ft in 1912 and new deck finished by end of 1922 (alterations); no start or finish date for the pier itself.', ''),
+ 'hand-hale-elizabethtown':('', '', '', '', "Looked: Wikipedia Hand-Hale district: Hand House 'built in 1849'; no start or finish dates.", ''),
+ 'hatch-mill-marshfield':('', '', '', '', 'Looked: Wikipedia Hatch Homestead and Mill district page: no matching construction date.', ''),
+ 'hoosac-tunnel':('', '', '1875-02-09', 'opened', "Wikipedia, Hoosac Tunnel: 'Work began 1851' and infobox 'Opened February 9, 1875'; the page also says Serrell's company began work in 1855 after the state's credit of 1854.", '', '1851'),
+ 'laurel-house':('', '', '', '', "Looked: Tracing Your Roots page: 'built in 1850 by J.L. Schutt'; no start or finish date for the later building.", ''),
+ 'legler-barn-museum-lenexa':('', '', '', '', 'Later: lenexa.com page answered HTTP 403 (and the archive copy is not reachable); no other source tried.', ''),
+ 'mackay-hall-parkville-mo':('', '', '', '', "Looked: Wikipedia Mackay Building: 'built in 1886' only; no cornerstone or finish date.", ''),
+ 'mount-carmel-carnegie-library':('', '', '', '', 'Later: wabashcountychamber.com page returned almost no text (83 chars); no other source read.', ''),
+ 'owens-mccoy-house-independence-mo':('', '', '', '', 'Looked: NPS places page read: gives no construction or completion date.', ''),
+ 'phare-pointe-au-pere':('', '', '', '', 'Looked: Historic Places Canada and Wikipedia: the third lighthouse built in 1909, first in 1859; no month or day of any start or finish.', ''),
+ 'queen-bee-mill-ruins':('', '', '1881-10-25', 'opened', "Wikipedia, Queen Bee Mill: 'built between 1879 and 1881' and 'When it opened on October 25, 1881'; it says nothing of a groundbreaking or cornerstone.", '', '1879'),
+ 'somerville-east-branch-carnegie':('', '', '1918-03-30', 'opened', "New England Carnegies, Somerville East: 'The new East Branch library opened on March 30' 1918; an earlier storefront branch opened in 1912.", ''),
+ 'st-joseph-old-cathedral-okc':('', '', '1902', 'completed', "Wikipedia, St. Joseph Old Cathedral: 'Work began on October 19, 1901, and it was finished the following year'.", 'Same page: dedicated by Bishop Meerschaert on December 18, 1904.', '1901-10-19'),
+ 'tenth-precinct-station-house-dc':('', '', '1905', 'completed', "Wikipedia, Tenth Precinct Station House: designed by A.B. Mullett & Co. and 'was completed in 1905'; the page's category line says 'completed in 1901'.", "Wikipedia's category line says completed in 1901; its text says 1905."),
+ 'webster-school-kc':('', '', '1886', 'opened', "Clio, Webster House: 'This historic Kansas City school opened in 1886'; the same page says it was built in 1885 and the public approved $60,000 in bonds in 1885 (no start date given).", ''),
+}
