@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'corydon-carnegie-library-ia':('', '', '1919-06-20', 'opened', 'Carnegie Libraries in Iowa Project page for Corydon: lists the opening date as Friday, June 20, 1919; its cornerstone date field is blank, so no start is known.', ''),
+ 'crater-lake-lodge':('', '', '', '', 'Looked: Read Wikipedia (opened 1915; no start date for the original lodge); no usable start or finish date.', ''),
+ 'dryades-branch-library-la':('', '', '', '', 'Looked: Read Wikipedia (opened in 1915); the write-up notes a city page says 1913. Bare years only, no cornerstone, groundbreaking or day.', ''),
+ 'erwin-library-pratt-house-boonville':('', '', '', '', 'Looked: Read Wikipedia says the library was built in 1890; bare year only.', ''),
+ 'first-presbyterian-church-plattsburgh':('', '', '', '', 'Looked: Read Wikipedia (only category years 1816); no usable start or finish date.', ''),
+ 'fort-constitution-new-castle':('', '', '', '', 'Looked: Read Wikipedia on Fort William and Mary (work completed 1808; multiple phases; no cornerstone or opening day for one building); no usable start or finish date.', ''),
+ 'fort-leaton':('', '', '', '', 'Looked: Read Wikipedia (built 1848 under Leaton; possibly 1830s adobe house; no exact dates); no usable start or finish date.', ''),
+ 'fort-mansfield':('', '', '', '', 'Looked: Read Wikipedia gives only in use 1901-1926; no construction dates.', ''),
+ 'grafton-lime-kilns':('', '', '', '', 'Looked: Read Wikipedia (built 1890-1893 range; no day or start event); no usable start or finish date.', ''),
+ 'holy-family-log-church-cahokia':('', '', '1799-09-24', 'consecrated', "Wikipedia, Church of the Holy Family: the church 'was formally consecrated on September 24, 1799'; no cornerstone or groundbreaking date.", "Wikipedia also says 'Built in 1786' (no day; the Atlas write-up says begun about 1786)."),
+ 'long-plain-school-acushnet':('', '', '', '', 'Looked: Read Wikipedia says built in 1875 to a design by Caleb Hammond; bare year, no cornerstone or opening date.', ''),
+ 'mill-house-chinns-mill':('', '', '', '', 'Looked: Read Wikipedia (only a category line, completed 1800); no usable start or finish date.', ''),
+ 'newton-carnegie-library-ks':('', '', '1904-03-14', 'opened', "National Register nomination (npgallery 74000840): 'all was in readiness for the grand opening on March 14, 1904'; no cornerstone or groundbreaking date given.", ''),
+ 'old-first-church-huntington':('', '', '', '', 'Looked: Read Wikipedia (rebuilt in 1784; bare year); no usable start or finish date.', ''),
+ 'peoria-state-hospital-bartonville':('', '', '1897', 'completed', "Wikipedia, Peoria State Hospital: 'Construction at the site started in 1895 with the main building completed in 1897'; years only.", "Write-up and Wikipedia say the main building went unused at first; Wikipedia also gives 1902 as the hospital's opening.", '1895'),
+ 'richard-c-lee-courthouse-new-haven':('', '1914', '', '', "Wikipedia, Richard C. Lee United States Courthouse: 'A cornerstone dedication ceremony was held in 1914' (Taft spoke); the year only, and no finish date is stated.", 'Same page says the building was constructed between 1913 and 1919.'),
+ 'sandisfield-arts-center':('', '', '', '', 'Looked: Read Wikipedia gives only 1839 as the build year; no cornerstone, start or finish dates.', ''),
+ 'union-station-providence-1898':('', '', '', '', 'Looked: Read Wikipedia: opened in 1898; bare year, no cornerstone or groundbreaking date.', ''),
+ 'vieille-prison-trois-rivieres':('', '', '', '', "Later: historicplaces.ca id=4076 returned the page for a different place (VIA Rail station), so the prison's page was not read.", ''),
+ 'whale-rock-light':('', '', '', '', 'Looked: Read Wikipedia says built on the rock in 1882; bare year only.', ''),
+ 'white-oaks-schoolhouse-nm':('', '', '', '', 'Later: not opened this run; other sources not read.', ''),
+}
