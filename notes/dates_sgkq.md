@@ -1,6 +1,6 @@
 # Dates batch sgkq (job 10, December 16, 2026)
 
-25 places read. 4 got dates, 18 recorded as looked (no date in the sources read), 2 recorded as later.
+25 places read. 4 got dates, 18 recorded as looked (no date in the sources read), 3 recorded as later.
 
 Dates recorded:
 - Wardenclyffe (Shoreham): work begun September 1901 (Wikipedia). No finish given.
