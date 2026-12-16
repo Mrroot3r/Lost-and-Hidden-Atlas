@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'ancient-spanish-monastery':('', '', '', '', "Looked: Read Wikipedia's St. Bernard de Clairvaux Church: monastery 'constructed during the years 1133-1141' (years only, no day or month sources for start/finish); reassembly in Florida took 19 months from 1964, no dates for the start or finish given in the lines read.", ''),
+ 'andrew-carnegie-free-library-music-hall':('', '', '1901-05', 'opened', "Wikipedia: 'Construction ... began in October 1899 ... the library officially opening to the public in May 1901'.", '', '1899-10'),
+ 'baldwin-branch-bridge-ticonderoga':('', '', '', '', "Looked: Read HMdb marker: the D&H Baldwin Branch began construction June 1874 and opened May 24, 1875, but those dates are the line's, not the bridge's; none given for the bridge.", ''),
+ 'carp-river-furnace-kiln-marquette':('', '', '', '', 'Looked: Read HMdb marker: furnace built and operated 1874 by John Burt, burnt 1882, ran to 1907, dismantled 1916; kiln collapsed 2016; no start or finish date for the kiln.', ''),
+ 'chickasaw-capitols-tishomingo':('', '', '', '', "Looked: Read Wikipedia's Chickasaw Nation Capitols: gives only 'built 1856' for the capitol and 1853 for the log council house, no start or finish dates.", ''),
+ 'cora-f-cressey-hulk':('', '', '', '', "Looked: Read Wikipedia's Cora F. Cressey: 'built in 1902' at Percy and Small yard in Bath; no start, launch or finish date given.", ''),
+ 'darlington-carnegie-library':('', '', '', '', 'Looked: Read the Wisconsin Historical Society register record: describes the library as an example of the 1895-1920 boom; gives no cornerstone, start or opening date.', ''),
+ 'fechin-house-taos-nm':('', '', '', '', 'Looked: Read the National Register form text (79001558, poor scan) and the NPGallery record: no start or finish date found.', ''),
+ 'fort-jesup-state-historic-site':('', '', '', '', "Looked: Read Wikipedia's Fort Jesup: gives only 'built in 1822' for the fort; no start or finish date for the surviving piers.", ''),
+ 'fort-macomb':('', '', '', '', "Looked: Read Wikipedia's Fort Macomb: 'built the current brick fort in 1822', named Fort Wood 1827, renamed 1851; no start or finish dates. The 1978 nomination form was not read.", ''),
+ 'h-j-heinz-company-complex-pittsburgh':('', '', '', '', "Looked: Read Wikipedia's H. J. Heinz Company complex: about twenty buildings built or bought 1888-1906, steel and concrete ones 1906-1930; no start or finish date for particular buildings.", ''),
+ 'hamilton-watch-complex-lancaster':('', '', '', '', "Wikipedia on the Hamilton Watch Complex: infobox 'Construction started September 1874'; text says the original building was begun then and completed in July 1875, while the infobox gives the whole complex's completion as 1963, so no finish is recorded.", '', '1874-09'),
+ 'harlem-valley':('', '', '1924', 'opened', "Wikipedia on Harlem Valley Psychiatric Center: infobox 'Opened 1924'; the buildings were under construction when re-purposed from a planned prison; no start date given.", ''),
+ 'hope-plantation':('', '', '', '', "Later: hopeplantation.org reset the connection and Wikipedia gave only 'built 1803'", ''),
+ 'huntington-carnegie-library-in':('', '', '1903-02', 'opened', "Clio entry on the Huntington Carnegie library: 'In February 1903, the City Free Library opened its doors to the public'; it gives no start date.", ''),
+ 'lester-garland-premises-trinity':('', '', '', '', "Looked: Read the Trinity Historical Society's Lester-Garland House page: describes the reconstruction and 1761 diaries, gives no start or finish date for the building.", ''),
+ 'lincoln-northeast-carnegie-branch-ne':('', '', '', '', 'Later: nlc.nebraska.gov northeast branch page reset the connection; other sources not yet opened', ''),
+ 'pfleiderer-center-heidelberg-carnegie':('', '', '1912-10-01', 'dedicated', "Waymarking page for the Pfleiderer Center: 'Construction began in 1911, and the library was dedicated on 1 October 1912'.", '', '1911'),
+ 'racine-uptown-carnegie-branch':('', '', '', '', "Looked: Read Racine Public Library's history page: covers the 1897 library and the 1904 Carnegie main library; nothing on the Junction/Uptown branch's start or opening date.", ''),
+ 'st-adalbert-church-south-bend':('', '', '1926-04', 'dedicated', "Indiana National Register nomination (hp-StAdalbert-Complex.pdf): 'In 1923, construction began on the present Gothic church'; completed 1926; newspaper titles it cites say the church was dedicated April 25-26, 1926.", '', '1923'),
+ 'st-anthony-of-padua-hoven':('', '', '1921', 'completed', "Wikipedia on the Hoven church: 'Construction began in 1917 and continued for four years' and 'By the time construction was completed in 1921'; the contractor and architect are named, no cornerstone date.", '', '1917'),
+ 'thompson-ame-zion-church-auburn':('', '', '', '', "Looked: Read Wikipedia's Harriet Tubman National Historical Park: says the church and parsonage are part of the park; gives no construction start or finish date for the building.", ''),
+ 'willow-springs-pony-express-station':('', '', '', '', "Looked: Read NPS page for Willow Springs Station: 'believed to be the original' adobe station, a 1939 monument; no start or finish date.", ''),
+ 'wyandotte-county-courthouse-kck':('', '', '', '', "Looked: Read Wikipedia's Wyandotte County Courthouse: names architects and contractor, gives no cornerstone, start or completion date.", ''),
+}
