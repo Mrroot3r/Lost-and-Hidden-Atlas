@@ -3,7 +3,7 @@
 BUILT={
  'albany-public-school-9-sheridan-ave':('', '', '', '', 'Later: hoxsie.org is not reachable from this shell; no other source', ''),
  'albert-lea-carnegie-library-mn':('', '', '1903', 'opened', "Placeography: 'completed and opened in 1903'; a 1903 date is also cut in the stone; no start date", "The Atlas write-up cites the library's own history for an opening on April 13, 1904; that page answered 403 and was not read, so it is unconfirmed here. Wikipedia's Carnegie list says built 1903"),
- 'american-grain-complex':('', '', '', '', 'Looked: Wikipedia American Grain Complex: elevator building built 1905-1906, annex 1931; years only, no start or finish dates', ''),
+ 'american-elevator-silo-city-buffalo':('', '', '', '', 'Looked: Wikipedia American Grain Complex: elevator building built 1905-1906, annex 1931; years only, no start or finish dates', ''),
  'arkansas-state-capitol':('', '', '1915-01-01', 'completed', 'Wikipedia Arkansas State Capitol infobox: construction started November 27, 1900; completed January 1, 1915', "Wikipedia's text also says 'Construction took 16 years, from 1899 to 1915'", '1900-11-27'),
  'black-river-trestle-lbr':('', '', '', '', 'Later: NY SHPO nomination PDF answered 404; Wikipedia article on the railroad gives no dates for these bridges', ''),
  'buffalo-main-light':('', '', '', '', 'Looked: Wikipedia Buffalo Main Light: constructed 1833; year only', ''),

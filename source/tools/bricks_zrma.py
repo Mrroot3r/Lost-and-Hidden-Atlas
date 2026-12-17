@@ -2,7 +2,7 @@
 # id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
 BRICK={
  'algeria-shrine-temple-helena':('no', '2012 photograph: front and towers of tan (buff) brick laid in a lattice pattern, white minaret; https://commons.wikimedia.org/wiki/File:Algeria_Shrine_Temple_(2012)_-_Lewis_and_Clark_County,_Montana.png', 'buff', ''),
- 'american-grain-complex':('some', '2012 photograph: concrete silos with metal-clad headhouses; the mill buildings on the left are red brick; https://commons.wikimedia.org/wiki/File:American_Grain_Complex_Apr_12.JPG', 'red', ''),
+ 'american-elevator-silo-city-buffalo':('some', '2012 photograph: concrete silos with metal-clad headhouses; the mill buildings on the left are red brick; https://commons.wikimedia.org/wiki/File:American_Grain_Complex_Apr_12.JPG', 'red', ''),
  'anaconda-smelter-stack':('yes', 'aerial photograph: the whole stack is brick, the octagonal base plainly red-brown, the upper shaft darkened by smoke; https://commons.wikimedia.org/wiki/File:Anaconda_Smelter_Stack_(world%E2%80%99s_tallest_brick_structure).jpg', 'red', ''),
  'brockville-railway-tunnel':('no', 'photograph of the south portal: arch and wing walls of grey coursed stone, no brick visible; https://commons.wikimedia.org/wiki/File:Brockville_Tunnel_South_Portal.jpg', 'none', ''),
  'city-methodist-church-gary':('no', "2019 photograph: the church's walls and tower are grey limestone; the red brick high-rise behind it is a separate building; https://commons.wikimedia.org/wiki/File:Gary,_Indiana_(46644820712).jpg", 'none', ''),
