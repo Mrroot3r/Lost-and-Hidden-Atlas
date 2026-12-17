@@ -1,0 +1,170 @@
+# Monroe County, New York, outside the city of Rochester: canal-era inns and taverns (Richardson's at Bushnell's Basin, the
+# Phoenix in Pittsford, the Spring House), the last mills on Irondequoit and Honeoye creeks, a rammed-earth house, cobblestone
+# buildings (the Tinker farmstead, Isaac Cox's farm, Mendon's academy), one-room schools, a grange hall, a village hall turned
+# library, a ruined Civil War memorial tower and a 1930 miniature golf course.
+# Read from Wikipedia, the National Register records and the Park Service's copies of the Lower Mill, Mendon Academy, Webster
+# Grange and North Star School nominations, the Cobblestone Society's catalogue, the towns of Penfield, Perinton, Pittsford,
+# Henrietta and the village of Scottsville, and news pages named in each entry's links.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+
+BATCH={'key':'roc_mon_vrxi','label':'Monroe County towns, New York','added':'2026-12-17 14:30'}
+
+PLACES=[
+N('mud-house-penfield','Mud House (rammed-earth house)','Penfield','wny','landmark','standing',43.14223,-77.45957,'site','view','drive','','about 1835–1836',
+  'A rare survivor of rammed-earth building: about 1836 its walls were made of clay puddled with straw and rammed into forms on a fieldstone foundation. The 1 1/2-story house, 24 by 38 feet with a gable roof, later belonged to the Brown Brothers nursery of Don Brown. The National Register record names William Gors. A 2005 article on Penfield\'s earthen houses called this one, on Whalen Road, one of only two left in Monroe County.',
+  look='A small story-and-a-half house with a gable roof. The 2005 article says its owners keep it shielded from the road and the summer sun and that it keeps its rustic old exterior; nothing on the outside of such a house shows that the walls are earth. Interior not checked.',
+  hook='A house of rammed clay and straw, built when Penfield still had log cabins.',
+  accn='A private home at 1000 Whalen Road. Look from the road only and do not go up the drive; the 2005 article says it is screened from traffic, so there may be little to see.',
+  links=[W('Mud House'), NR('78001862','Mud House'), ['CITY magazine (2005): Can you say adobe?','https://www.roccitymag.com/news-opinion/can-you-say-adobe-2130070/']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='William Gors', archw='National Register record (architect Gors, William)'),
+
+N('daisy-flour-mill-penfield','Daisy Flour Mill','Penfield','wny','industry','standing',43.14694,-77.5125,'exact','open','drive','','1840s–1972',
+  'The last mill left on Irondequoit Creek, which once turned many saw, grist and woolen mills. Wikipedia and Clio date it to 1840; the Town of Penfield says Samuel A. Rich built a sawmill that cut the lumber for a grist mill put up in 1848, and the Register record gives 1840, 1848 and 1890. It made flour and grain products under several owners until 1972, the year it was listed, then was a restaurant and banquet house for decades. Rising Storm Brewing opened a brewery and taproom in it in October 2023.',
+  look='A weatherboarded mill above the creek across from Ellison Park. The town says its machinery and leather drive belts are still in place, and a 2023 report says the old milling equipment stays where it is because the building is a landmark; the brewery\'s part is a 1970s addition. Two decks and a brick patio overlook the creek.',
+  hook='Penfield\'s last flour mill, with its belts still on the pulleys, now pouring beer.',
+  accn='A privately owned brewery and restaurant at 1880 Blossom Road. Open to customers; its hours were not read from its own page. Kayakers can land from Irondequoit Creek, the 2023 report says.',
+  links=[W('Daisy Flour Mill'), NR('72000855','Daisy Flour Mill, Inc.'), ['Town of Penfield: town history','https://www.penfieldny.gov/our_community/town_history/'], ['Rising Storm opens at the Daisy Flour Mill (2023)','https://clevelandprost.substack.com/p/rising-storm-finally-opens-its-second']],
+  conf='mixed', th=None, thn=None, brick='no', hours='?'),
+
+N('lower-mill-honeoye-falls','Lower Mill','Honeoye Falls','wny','industry','standing',42.95597,-77.58881,'exact','open','drive','','about 1827–1829',
+  'A stone grist mill built on Honeoye Creek by Hiram Finch, who also owned the Upper Mill at the other end of Main Street; the Register form says about 1829, a 2007 business-journal article 1827. A fire burned out its gable roof and top story (the form says about the turn of the century or in the 1890s, the article in 1901), and it was rebuilt inside the old walls within six months with a flat roof. Milling went on, later under steam, until the Depression; a creamery aged cheese in it and an oil company used it before the village bought it.',
+  look='Walls of stone said to have been quarried from the creek bed, with finished stone quoins and plain stone sills and lintels; three stories on Main Street and four and a half at the back, where the ground drops to the creek. Two window sills above the third floor are all that is left of the lost top story. Inside are rough stone walls, heavy beams and the old grain hoistway. Restored for shops and galleries in the late 1970s; the Mill Art Center and a restaurant were in it in 2007.',
+  hook='The mill at the foot of the village, rebuilt inside its own walls after the fire.',
+  accn='On North Main Street at the north end of the village\'s creekside park. The Register form gave the village as owner in the 1970s; who owns it now was not checked. Galleries and a restaurant open to customers; hours not read.',
+  links=[W('Lower Mill (Honeoye Falls, New York)'), NR('73001200','Lower Mill'), ['National Register form: Lower Mill','https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_NY/73001200.pdf'], ['Rochester Business Journal (2007): historic mill becomes art center','https://rbj.net/2007/02/02/in-renaissance-historic-mill-becomes-art-center/']],
+  conf='mixed', th=None, thn=None, brick='no', hours='?',
+  builder='Hiram Finch', archw='National Register form: constructed around 1829 by Hiram Finch'),
+
+N('richardsons-canal-house-perinton','Richardson\'s Tavern (Richardson\'s Canal House)','Perinton','wny','hotel','standing',43.06226,-77.47693,'exact','open','drive','canal,hotels','about 1818',
+  'Thought to be the only inn left from the Erie Canal\'s earliest years, it began about 1818 as a stop on the stage road through the Irondequoit valley between Rochester and Canandaigua, and grew through the 1800s as the canal came past Bushnell\'s Basin, where the Great Embankment was built in 1821 to 1823. Elias and Gould Richardson were later owners. It was a hotel until 1917, then four apartments; empty from 1972 and slated for demolition, it was restored by Vivienne Tellier and Andrew Wolfe and opened as a restaurant on Valentine\'s Day 1979.',
+  look='A Federal to Greek Revival tavern that the Rochester library\'s page says keeps most of its original trim inside and out, with its original exterior colour brought back in 1978. The town historian writes that mules and horses were stabled under its porches. It is the centrepiece of the Bushnell\'s Basin Historic District.',
+  hook='The last tavern from the first years of the Erie Canal.',
+  accn='A restaurant at 1474 Marsh Road at Bushnell\'s Basin; diners go in. Its hours were not read from its own page.',
+  links=[W('Richardson\'s Canal House'), NR('80002652','Richardson\'s Tavern'), ['Rochester Public Library: Richardson\'s Canal House','https://libraryweb.org/rochimag/architecture/AdaptiveReuse/Richardsons/Richardsons.htm'], ['Town of Perinton historian: Bushnell\'s Basin','https://perinton.gov/departments/historian/historic-areas-in-fairport-perinton/a-brief-history-of-the-hamlet-of-bushnells-basin/']],
+  conf=None, th=None, thn=None, brick='?', hours='?'),
+
+N('riga-academy','Riga Academy','Riga','wny','civic','standing',43.06917,-77.87972,'exact','view','drive','','1811–1861',
+  'Built in 1811 as a tavern and inn, this two-story, five-bay Federal building was turned into an academy in 1846 and taught pupils from 1847 to 1861, then became a private house.',
+  look='A two-story, five-bay Federal front at the Riga four corners, with a roadside historical marker. A private home; interior not checked.',
+  accn='Private home at 3 Riga-Mumford Road. Look from the road.',
+  links=[W('Riga Academy'), NR('80002653','Riga Academy')],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('mendon-cobblestone-academy','Mendon Cobblestone Academy (District No. 2 School)','Mendon','wny','civic','standing',42.99681,-77.50466,'exact','view','drive','','about 1835',
+  'Mendon Academy opened here in 1836 under the Rev. Marcenus Stone, and from 1839 the building was the district\'s No. 2 school for more than a century. The fire department bought it in 1950 and made it a firehouse, adding a cobblestone engine wing and replacing the belfry with a siren tower. In the 1990s it was an art gallery and studio; the Cobblestone Society\'s catalogue says the Mendon Co-op has been in it since 2010.',
+  look='A two-story, five-bay Federal building of medium field cobbles, 2 to 2 1/2 inches, laid in level rows in lime mortar, with limestone quoins and a massive segmental stone lintel with a big keystone over the door. The 1950 one-story cobblestone engine wing\'s garage doors became shop windows. One of ten cobblestone buildings left in Mendon. The Register form says the old interior is almost all gone.',
+  hook='A cobblestone academy that became a firehouse, then a shop.',
+  accn='At 16 Mendon-Ionia Road at the Mendon four corners. Privately owned; a shop used it in recent years (opening not checked). Look from the street.',
+  links=[W('Mendon Cobblestone Academy'), NR('96001395','Mendon Cobblestone Academy'), ['National Register form: Mendon Cobblestone Academy','https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_NY/96001395.pdf'], ['Cobblestone Society: Mendon District 2 School House','https://www.cobblestonemuseum.org/CobblestoneStructuresCatalog/Men-7%20Mendon%20Dist%202%20School%20House-Firehouse.htm']],
+  conf=None, th=None, thn=None, brick='no', hours=''),
+
+N('tinker-cobblestone-farmstead-henrietta','Tinker Cobblestone Farmstead (Tinker Homestead and Farm Museum)','Henrietta','wny','landmark','standing',43.06875,-77.57506,'exact','open','walk','','1828–1830',
+  'James and Rebecca Tinker came from Connecticut in 1812 with six children and lived in log cabins until, in 1828, they began a house of the cobbles they had picked from their fields as they cleared them; it took two years, and like many cobblestone houses it was laid by masons left without work when the Erie Canal was finished. Five generations of Tinkers lived here until 1991, when the house and 68 acres went to the Town of Henrietta; the family stayed on in a wooden rear wing until 2010. The house is now the town\'s farm museum, in Tinker Nature Park.',
+  look='A Federal-style farmhouse of medium field cobbles with grey cut-stone lintels, one of 13 cobblestone buildings left in Henrietta. Wikipedia names twin parlours among its features. The house can be seen inside on the town\'s tours.',
+  hook='Cobbles picked from the fields, laid by out-of-work canal masons.',
+  accn='Town of Henrietta, in Tinker Nature Park, 1525 Calkins Road; park at the Calkins Road lot (restrooms). The park is open daily 7 a.m. to dusk; no dogs. Hours from the town\'s park page; tours by appointment Tuesday to Saturday 10 to 2, (585) 359-7044.',
+  links=[W('Tinker Cobblestone Farmstead'), NR('95000502','Tinker Cobblestone Farmstead'), ['Cobblestone Society: Tinker','https://www.cobblestonemuseum.org/CobblestoneStructuresCatalog/Hen-1%20Tinker.htm'], ['Town of Henrietta: Tinker Nature Park','https://www.henriettany.gov/community/page/tinker-nature-park']],
+  conf='mixed', th=None, thn=None, brick='no', hours='Drop-in tours Thursday 11 a.m. to 2 p.m.; by appointment Tuesday to Saturday 10 a.m. to 2 p.m.',
+  arch='Michael McCarty', archw='National Register record (architect McCarty, Michael); the Cobblestone Society catalogue names the builder Michael McCanty in one field and McCarty in another'),
+
+N('isaac-cox-cobblestone-farmstead','Isaac Cox Cobblestone Farmstead (Letson Farm)','Wheatland','wny','landmark','standing',42.99574,-77.74368,'exact','ask','drive','','1838–1896',
+  'Isaac Cox and his brother Joseph came to this part of the Genesee valley in 1804. Isaac began his cobblestone house in 1838 and the family moved in in 1839. In 1964 the estate was split and the house, barns and 30 acres went to George and Ruth Letson, who grew Christmas trees; since 2016 the barns have been a wedding venue.',
+  look='A Federal to Greek Revival farmhouse of small field cobbles of many shapes and colours, about two inches high, with grey limestone quoins, sills, lintels and a four-inch water table; one of seven cobblestone buildings in Wheatland. Two gambrel-roofed Wells truss barns (one of 1896, on a cobblestone foundation, by J. T. Wells and Sons), a corn crib and pig sty, a smokehouse, and a cobblestone wall along the road (four or six feet high, by two accounts).',
+  hook='A cobblestone farmhouse with a cobblestone wall to match, and a pair of Wells barns.',
+  accn='Private home and event barns at 5015 River Road, south of Scottsville. Look from the road; the barns are a booked event venue, not open to drop-ins.',
+  links=[W('Isaac Cox Cobblestone Farmstead'), NR('03000092','Cox, Isaac, Cobblestone Farmstead'), ['Cobblestone Society: Cox-Resch House','https://www.cobblestonemuseum.org/CobblestoneStructuresCatalog/Whe-1%20Cox-Resch.htm'], ['Rochester Cobblestone Wedding Barn: about','https://cobblestoneweddingbarn.squarespace.com/about']],
+  conf=None, th=None, thn=None, brick='no', hours=''),
+
+N('soldiers-memorial-tower-sweden','Soldiers\' Memorial Tower','Sweden','wny','landmark','ruins',43.20805,-77.91858,'site','public','walk','cemeteries','1894',
+  'Built in 1894 to remember the town of Sweden\'s Civil War dead, the tower marked a plot set aside for the free burial of local veterans; more than twenty were buried here, though nearly all have since been moved. The round Late Gothic Revival tower of Medina sandstone stood 52 feet; about a quarter of that has been lost. In 2012 the cemetery association gave the tower and 17 acres to the Town of Sweden, which stabilized it, and a Register marker was dedicated in July 2019.',
+  look='A round Late Gothic Revival tower of Medina sandstone, cut down to about three quarters of its old height, bearing the names of local Civil War soldiers, many of the 140th New York (Wikipedia). A few graves remain.',
+  hook='A Civil War tower slowly losing its top, outside Brockport.',
+  accn='Town of Sweden land on Owens Road north of the railroad, south of Brockport: the cemetery association agreed in 2012 to hand the tower and 17 acres to the town (Wikipedia). The tower stands in woods. Hours not posted; treat the tower as fragile and do not climb on it.',
+  links=[W('Soldiers\' Memorial Tower'), NR('94000332','Soldiers\' Memorial Tower'), ['Westside News (2019): Register marker dedicated','https://westsidenewsny.com/?p=42747']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Clarence Birdsell', archw='National Register record (architect Birdsell, Clarence)'),
+
+N('phoenix-building-pittsford','Phoenix Building (Phoenix Hotel)','Pittsford','wny','hotel','standing',43.09056,-77.51556,'exact','view','drive','hotels','1820–1951',
+  'A Federal inn built about 1820 for stage passengers at the Pittsford four corners, later serving canal travellers. Early 1900s newspapers said Glover Perrin\'s inn of 1807 here burned and John Acer built this one in 1820–21. Lafayette stayed in 1824; in 1826 the kidnapped anti-Mason William Morgan was stopped here for a meal; and in 1860 opponents of Frederick Douglass rented and locked its hall so he could not speak in it. It was the Phoenix through the 1800s, Tyler\'s Inn from 1921 and the Old Heidelberg restaurant from 1934 to 1950; it has been offices since the 1950s.',
+  look='A Federal inn at the corner of South Main and State streets, now offices. Interior not checked.',
+  hook='The inn whose hall was locked against Frederick Douglass.',
+  accn='Private office building at South Main and State streets in the village. Look from the street.',
+  links=[W('Phoenix Building (Pittsford, New York)'), NR('74001257','Phoenix Building')],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  builder='John Acer', archw='Wikipedia, from early 1900s newspapers: the present building built by John Acer in 1820-1821'),
+
+N('spring-house-pittsford','Spring House','Pittsford','wny','hotel','standing',43.10917,-77.54639,'exact','view','drive','canal,hotels','about 1822–1832',
+  'A brick inn built into a hillside for visitors to the Monroe sulphur springs, its old front facing a landing on the first Erie Canal where packet boats let off guests for the waters. Wikipedia and the Register give 1832; the Town of Pittsford\'s history says Joseph Tousey built it in 1822, with other records saying 1829 or 1830. One keeper, Joseph Hall, also bred and trained trotting horses; it was remodelled in 1940, and the O\'Neill family kept it for fine dining from 1959. The canal has long since been moved south.',
+  look='A brick building of 2 1/2 to 3 1/2 stories into the slope above Monroe Avenue; the town\'s history describes solid white pine pillars, a mahogany stair with curly maple newels and nine original fireplaces. The town page said it was empty in 2005; Wikipedia calls it a restaurant. Its use now was not checked.',
+  hook='A spa hotel built for packet-boat passengers who came for the sulphur water.',
+  accn='Privately owned at 3001 Monroe Avenue, beside the Spring House Commons shops. Look from the street; whether it is open to customers was not checked.',
+  links=[W('Spring House (Pittsford, New York)'), NR('75001199','Spring House'), ['Town of Pittsford: The Spring House','https://www2.townofpittsfordny.gov/node/292']],
+  conf='mixed', th=None, thn=None, brick='?', hours='',
+  builder='Joseph Tousey', archw='Town of Pittsford history page: Joseph Tousey of Pittsford built it'),
+
+N('tall-maples-miniature-golf-irondequoit','Tall Maples Miniature Golf Course (Parkside Whispering Pines)','Irondequoit','wny','amuse','standing',43.2285,-77.54666,'exact','open','walk','amusements','1930',
+  'Built in 1930, in miniature golf\'s first great boom, at Sea Breeze by Lake Ontario, and a rare course left from those years; it was listed on the National Register in 2002 as Tall Maples. Now Parkside Whispering Pines, run by the Papas brothers beside their diner, who call it the oldest miniature golf course in the country and renovated it in 2012.',
+  look='A course of stone-built holes; the owners say the stonework is fossil stone bought out west during the boom. Seasonal, spring to fall.',
+  hook='A 1930 mini golf course built of fossil stone, still taking players.',
+  accn='Privately run at 4083 Culver Road, next to the Parkside Diner, near Seabreeze. Open spring to fall; one round $11 (the course\'s own page, which gives no hours).',
+  links=[W('Parkside Whispering Pines'), NR('02001653','Tall Maples Miniature Golf Course'), ['Parkside Whispering Pines mini golf','https://parksidediner.com/mini-golf/']],
+  conf=None, th=None, thn=None, brick='no', hours='?',
+  arch='Robert Ocorr', archw='National Register record (architects Ocorr, Robert et al.)'),
+
+N('daytons-corners-school-penfield','Dayton\'s Corners School (District No. 9)','Penfield','wny','civic','standing',43.18222,-77.5025,'exact','view','drive','','1857',
+  'A one-room school built in 1857 to replace a frame schoolhouse for District No. 9, named for the Dayton family, who kept an orchard, an apple-drying house and a store at the corners. Children came from Penfield and Webster, and Webster\'s overflow classes met here into the 1960s. The town has cared for it since 1976 and bought it in 1991; restored with period furnishings, it is a living-history classroom where fourth-graders spend a day in 1857.',
+  look='A red brick one-room schoolhouse on its original school grounds at Plank Road and Creek Street, the only one-room school in the area not turned to another use (Wikipedia). Inside, restored as a classroom; open for school visits.',
+  hook='A brick one-room school where fourth-graders still spend the day in 1857.',
+  accn='Town of Penfield, at 1363 Creek Street at Plank Road. Used for school programs; no public hours found. Look from the road.',
+  links=[W('Dayton\'s Corners School'), NR('01000716','Dayton\'s Corners School'), ['Town of Penfield: Dayton\'s Corners School','https://www.penfieldny.gov/our_community/town_history/daytons_corners_school.php']],
+  conf=None, th=None, thn=None, brick='yes', bcol='red', hours=''),
+
+N('north-star-school-hamlin','North Star School District No. 11 (North Star History Center)','Hamlin','wny','civic','standing',43.31889,-77.86,'exact','open','drive','','1844–1952',
+  'Built in 1844 of locally made brick on a Medina sandstone foundation, the last of Hamlin\'s fifteen one-room district schools, it taught children until 1952. It was then a community centre, and since 1987 a local history museum, now holding the town historian\'s office; a sign out front names it Hamlin Heritage Park.',
+  look='A one-story Greek Revival brick schoolhouse with a prominent cornice and a square bell tower with a dome, a porch of about 1912 and rear additions of about 1952. Inside, a piece of the original 1844 blackboard has the date painted at its top. Two wooden privies, a coal house of about 1880 and a 1902 stone barn stand nearby.',
+  hook='A brick district school with its 1844 blackboard still on the wall.',
+  accn='Town of Hamlin history centre at the northeast corner of Walker Lake Ontario Road and Church Road. The Rochester library\'s guide says the historian\'s collection is seen on weekday afternoons by appointment, (585) 964-7385; hours not read from the town\'s own page.',
+  links=[W('North Star School District No. 11'), NR('14000579','North Star School District No. 11'), ['National Register form: North Star School','https://npgallery.nps.gov/GetAsset/9a7069e9-5fa2-4ae9-abda-558f638ba00a']],
+  conf=None, th=None, thn=None, brick='?', hours='?'),
+
+N('webster-grange-436','Webster Grange No. 436 (Harmony House)','Webster','wny','civic','standing',43.2127,-77.4282,'exact','view','drive','','1899–1939',
+  'Webster\'s farmers built this hall in 1899 to designs by the Rochester firm of W. C. Walker and F. H. Briggs, with George Sage as contractor; members gave labour and brought stone from their fields, and the sand for the mortar was dug on the site. The cornerstone was laid on May 6, 1899, before some 800 people, the hall was dedicated that December and the first meeting held in January 1900; an addition followed in 1938–39. With over 1,000 members it was said to be the largest grange in the country, or by 1930 in the world. The Chorus of the Genesee, a barbershop group, bought it in 1974 and named it Harmony House; the grange still meets here.',
+  look='A hip-roofed Colonial Revival hall, two stories on Main Street and three at the back, with a barrel-vaulted entrance, a projecting second-floor bay and a Palladian window; aluminum siding covers the old clapboards. Inside, the auditorium stage keeps its painted curtain. Not open to drop-in visitors.',
+  hook='The hall of what was called the largest grange in the world.',
+  accn='Owned by the Chorus of the Genesee, 58 East Main Street in the village. Look from the street.',
+  links=[NR('16000555','Webster Grange No. 436'), ['National Register form: Webster Grange No. 436','https://npgallery.nps.gov/GetAsset/dcb89c5e-fa30-47be-8b9f-8066deabf154']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='W. C. Walker and F. H. Briggs', builder='George Sage', archw='National Register form: designed by the Rochester firm of W. C. Walker and F. H. Briggs; George Sage was the contractor'),
+
+N('windom-hall-scottsville','Windom Hall (Scottsville Free Library)','Scottsville','wny','civic','standing',43.02001,-77.74994,'exact','open','walk','','1891–1892',
+  'A Queen Anne village hall designed by Charles Ellis of Rochester and built in 1891–92 by Myron Pope with the mason Isaac Leake; it opened on February 17, 1892, with a reception, supper and dance. Its rooms held a dentist, a short-lived bank of 1904 and, from 1898 to 1918, the post office. The library, founded as the Farmers\' Library in 1805 and called the first of its kind in western New York, moved upstairs; Wikipedia says the Improvement Society bought the hall about 1915 and gave it to the library, the village says the library came to own it in 1935.',
+  look='The Queen Anne hall on Main Street, now the public library; the former West Room is the Cox local history room. Building materials not checked.',
+  hook='A village hall of 1892 that has been the library for a century.',
+  accn='Scottsville Free Library, 28 Main Street; open to all. The village\'s page gives the local history room\'s hours (Tuesday 1:30 to 4:30 and 7 to 8:30 p.m.) and the library\'s number for its own hours, (585) 889-2023.',
+  links=[W('Scottsville Free Library'), NR('94000803','Windom Hall'), ['Village of Scottsville: Scottsville Free Library','https://www.scottsvilleny.gov/scottsville-free-library']],
+  conf='mixed', th=None, thn=None, brick='?', hours='?',
+  arch='Charles Ellis', builder='Myron Pope', archw='National Register record (architects Ellis, Charles and Pope, Myron); Wikipedia: designed by Charles Ellis of Rochester, built by Myron Pope with mason Isaac Leake'),
+]
+
+PIN_NOTES={
+ 'mud-house-penfield':'OpenStreetMap point tagged Mud House (historic house) on Whalen Road, about 80 m from the address point for 1000 Whalen Road; the leaf-off aerial shows houses among trees here, so the pin is kept to the site.',
+ 'daisy-flour-mill-penfield':'Wikipedia coordinate for 1880 Blossom Road; checked on the aerial.',
+ 'lower-mill-honeoye-falls':'Wikipedia coordinate on North Main Street; checked on the aerial.',
+ 'richardsons-canal-house-perinton':'OpenStreetMap point for Richardson\'s Canal House, 1474 Marsh Road; the Wikipedia point fell on the road junction.',
+ 'riga-academy':'Wikipedia coordinate at the Riga corners; checked on the aerial.',
+ 'mendon-cobblestone-academy':'Geocoder address point for 16 Mendon-Ionia Road, on the building beside the parking lot.',
+ 'tinker-cobblestone-farmstead-henrietta':'Wikipedia coordinate on Calkins Road; checked on the aerial.',
+ 'isaac-cox-cobblestone-farmstead':'OpenStreetMap address point for 5015 River Road; the Wikipedia point fell on a gravel lot by the field.',
+ 'soldiers-memorial-tower-sweden':'OpenStreetMap memorial point for the tower; on the leaf-off aerial it is in woods and the tower itself cannot be picked out.',
+ 'phoenix-building-pittsford':'Wikipedia coordinate at South Main and State streets; checked on the aerial.',
+ 'spring-house-pittsford':'Wikipedia coordinate for 3001 Monroe Avenue; checked on the aerial.',
+ 'tall-maples-miniature-golf-irondequoit':'OpenStreetMap miniature-golf area on Culver Road; the Wikipedia point was among houses.',
+ 'daytons-corners-school-penfield':'Wikipedia coordinate at Plank Road and Creek Street; checked on the aerial.',
+ 'north-star-school-hamlin':'Wikipedia coordinate at Walker Lake Ontario and Church roads; checked on the aerial.',
+ 'webster-grange-436':'Register list coordinate for 58 East Main Street; checked on the aerial.',
+ 'windom-hall-scottsville':'OpenStreetMap point for the Scottsville Free Library, 28 Main Street; the Wikipedia point fell in the street.',
+}
