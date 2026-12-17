@@ -1,0 +1,173 @@
+# Putnam County, New York: National Register listings and one old iron mine the Atlas did not yet have, in Carmel
+# (the 1814 county courthouse, Gilead Cemetery, the Reed Memorial Library), Brewster and Southeast (the Old Southeast
+# Church, the Old Southeast Town Hall, St. Andrew's, the Walter Brewster House, the Tilly Foster iron mine), Putnam Valley
+# (Tompkins Corners church) and Philipstown on the Hudson (Boscobel, Castle Rock, St. Philip's, the Mandeville House,
+# the Garrison grist mill, the Old Albany Post Road, the Cold Spring cemetery gatehouse).
+# Read from Wikipedia, the National Register records, Patch and Mid-Hudson News, and the pages of Boscobel, the Southeast
+# Museum, the Reed Memorial Library and St. Philip's.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+
+BATCH={'key':'put_gwpw','label':'Putnam County, New York','added':'2026-12-17 18:15'}
+
+PLACES=[
+N('putnam-county-courthouse-carmel','Putnam County Courthouse','Carmel','midh','civic','standing',41.42633,-73.67861,'exact','view','drive','','1814–1847',
+  'New York split Putnam County from Dutchess in 1812, and until a courthouse stood trials were held in Carmel\'s Baptist meeting house. General James Townsend, a local builder and iron miner, built this one on Lake Gleneida for just under $4,000, with some of his own iron in the jail, and it opened for court on February 15, 1815. In 1847 it was enlarged and given its Classical Revival portico; a fire in 1924 destroyed most of the upper story, which was rebuilt as it had been. It is the second-oldest county courthouse still in use in the state; most courts moved to a new building in 2008, but the Surrogate\'s Court still sits here and the county legislature meets in the main courtroom.',
+  look='A two-story white frame building facing Gleneida Avenue, with a pediment carried on four Corinthian columns whose capitals copy those of the Monument of Lysicrates in Athens, pilasters at the front corners and a cupola on the roof. The stone walls of the first county jail can still be seen on the south side, and later jail wings stand at the rear. It is a working court building; the inside was not checked.',
+  hook='A wooden courthouse of 1814 on a lake shore, still holding court.',
+  accn='Putnam County building on Gleneida Avenue (NY 52) in the hamlet of Carmel, on the shore of Lake Gleneida. Look from the street; going in means passing court security on county business. The Reed Memorial Library is a few hundred yards south.',
+  links=[W('Putnam County Courthouse (New York)'), NR('76001264','Putnam County Courthouse')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='James Townsend', archw='National Register record (architect Townsend, James) and Wikipedia (General James Townsend built it; Townsend also designed the 1847 portico)'),
+
+N('gilead-cemetery-carmel','Gilead Cemetery','Carmel','midh','burial','standing',41.40825,-73.67303,'site','public','walk','cemeteries','1766–1959',
+  'The burying ground of a Congregational, later Presbyterian, meeting house built about 1756 on land leased from Frederick Philipse III to Thomas Crosby; the church took its name from one of its pastor Elnathan Gregory\'s sermons, "Is There No Balm in Gilead?" The first burial was Sarah Smith in 1766, the meeting house was torn down in 1839, and the last burial was in 1959. Enoch Crosby, the Revolutionary War spy thought to be the model for James Fenimore Cooper\'s The Spy, lies here, and so does Joel Frost, a state legislator and one-term congressman. The cemetery is town property, kept by the Gilead Cemetery Association.',
+  look='A sloping plot of about 1.24 acres inside stone walls two to four feet high, entered through iron gates between two tall stone gateposts; the open ground just inside the gates is thought to be where the meeting house stood. About 310 graves in east-west rows, stones of sandstone, marble and granite, many with fine carving, and footstones set beside the headstones rather than facing them, an unusual practice. The largest marker is a 14-ton monument to Enoch Crosby, put up in the early 20th century after his first stone was broken up by vandals and souvenir hunters.',
+  hook='The spy who inspired Cooper\'s first hit novel, under a 14-ton stone.',
+  accn='Owned by the Town of Carmel and kept by the Gilead Cemetery Association, off a bend in Mechanic Street about 1.5 miles south of the hamlet of Carmel. Visiting hours not checked; treat it as a cemetery and keep to the paths.',
+  links=[W('Gilead Cemetery'), NR('88002684','Gilead Cemetery')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  builder='Anchor Post Iron Works', archw='National Register record (it names Anchor Post Iron Works, without saying for which work)'),
+
+N('reed-memorial-library-carmel','Reed Memorial Library','Carmel','midh','civic','standing',41.42194,-73.67806,'exact','open','drive','','1913–1914',
+  'Carmel had a library from 1868, kept first in a member\'s house, then a church, then upstairs in an office building. Arietta Crane Reed paid for this building in memory of her husband, William Belden Reed, an executive of the New York construction company Miller-Reed and a backer of the Literary Union of Carmel, which runs the library. The New York firm of Pryor and Gaylor designed it as library and meeting place, Reed\'s company did the structural work and a local firm the masonry; ground was broken in November 1913 and it was opened and dedicated seven months later, at a cost of $45,000. It is the oldest library building in the county.',
+  look='A one-story Tudor-style building faced in stone quarried round Lake Gilead, with marble trim and a slate roof of three gables, curving to a rounded rear where the stacks are. Inside, a tiled vestibule, an oval oak-paneled lobby, a colonnade, and a reading-room fireplace whose mantel is carved with monks\' heads; Wikipedia says the building has never been altered. In 2022 the steel lintel over the front doors was replaced and the granite and marble above them taken down and set back.',
+  hook='A stone Tudor library whose fireplace is carved with monks\' heads.',
+  accn='Run by the Literary Union of Carmel at the corner of US 6 and NY 52 in Carmel (the library\'s page gives 1733 Route 6). Hours are from the library\'s About page, which does not say whether they are for this building or for its RML Community Hub at 9 Church Street, which handles programs and hold pick-ups.',
+  links=[W('Reed Memorial Library'), NR('80002749','Reed Memorial Library'), ['Reed Memorial Library: about us','https://carmellibrary.org/about-us/'], ['HamletHub: library closed for lintel repair (2022)','https://news.hamlethub.com/carmel/life/7677-reed-memorial-library-closed-today-through-july-5th-for-construction-purposes']],
+  conf=None, th=None, thn=None, brick='no', hours='Monday, Wednesday, Friday 10 a.m. to 5 p.m.; Tuesday and Thursday 10 a.m. to 7 p.m.; Saturday 10 a.m. to 1 p.m.; closed Sunday',
+  arch='Pryor & Gaylor', builder='Miller-Reed Construction Co.', archw='National Register record (Gaylor & Pryor; Miller-Reed Construction Co.) and Wikipedia (the New York firm of Pryor & Gaylor designed it; Reed\'s company did the structural work)'),
+
+N('old-southeast-church-brewster','Old Southeast Church','Southeast','midh','worship','standing',41.43139,-73.57417,'exact','view','drive','','1794',
+  'The oldest house of worship in Putnam County, built in 1793 and 1794 by a Presbyterian congregation whose first church, of logs, went up in the late 1730s and whose second, a frame meeting house, in 1761. It stood in the middle of Doanesburgh, then the trading center of eastern Putnam County; a fire in 1830 badly damaged it, and in rebuilding the entrance was moved, the belfry added and the gallery turned round. When the New York and Harlem Railroad passed through Brewster instead, Doanesburgh dwindled, and the church and a one-room schoolhouse nearby are among the little left of it. It was the first place in the county put on the National Register, in 1972, and belongs to the Landmarks Preservation Society of Southeast.',
+  look='A white clapboard church two stories high, with 12-over-12 sash windows all round and a steeple over the west entrance. Wikipedia describes paneled wainscoting, a paneled gallery front, painted and grained pews, Doric columns carrying the gallery and ceiling, the original 19th-century light fixtures, and two old brick chimneys that can be seen only from inside. It is used now and then as a cultural center; otherwise look from outside.',
+  hook='The last church of Doanesburgh, a town the railroad passed by.',
+  accn='Owned by the Landmarks Preservation Society of Southeast, at the end of a short dirt road off NY 22 a few miles north of Brewster, near Putnam Lake Road. Opened only for occasional events; no open hours were found.',
+  links=[W('Old Southeast Church (Brewster, New York)'), NR('72000903','Old Southeast Church')],
+  conf=None, th=None, thn=None, brick='no', hours=''),
+
+N('old-southeast-town-hall-brewster','Old Southeast Town Hall (Southeast Museum)','Brewster','midh','civic','standing',41.394167,-73.617778,'site','open','drive','','1896',
+  'Brewster grew fast after the New York and Harlem Railroad came in 1848. Its town hall of 1869 burned with the whole south side of Main Street on February 23, 1880, and its replacement of 1882 burned in 1893, so this one, by the New York City firm of Child and DeGoll, was built in 1896 to be as fireproof as could be, of brick and iron, with a theater upstairs and a jail wing added in 1900. The town offices moved out in 1964, and since 1963 the Southeast Museum has used the building; it was restored to its first appearance in 1977.',
+  look='A three-story Colonial Revival block of brick, now under putty-colored stucco, with a two-story portico framed by pilasters, a fanlit main door, and three dormers whose pointed crests show a Moorish touch; four corbeled chimneys and an iron fire escape on the east side. Inside, a ground floor with sheet-iron walls and ceiling on cast-iron columns and a big metal vault under the stairs, and an auditorium with an open wooden truss ceiling. The museum tells of the early American circus, the Harlem Line, the Tilly Foster iron mine, the Borden milk condensery and the Croton reservoirs.',
+  hook='A town hall built fireproof after two burned on the same spot.',
+  accn='The Southeast Museum, 67 Main Street (US 6), Brewster; metered parking on Main Street (museum\'s page). Hours are from the museum\'s Visit page, which shows 10 a.m. to 2 p.m. on an open day and does not list the days: check the museum\'s page before going.',
+  links=[W('Old Southeast Town Hall'), NR('79001619','Old Southeast Town Hall'), ['Southeast Museum: visit','https://southeastmuseum.org/visit'], ['Southeast Museum: about','https://southeastmuseum.org/about']],
+  conf=None, th=None, thn=None, brick='no', bcol='maybe', hours='10 a.m. to 2 p.m. on open days (the museum\'s page does not list which days)',
+  arch='Child & DeGoll', archw='National Register record (Child & deGoll) and Wikipedia (designed by the New York City firm of Child & DeGoll)'),
+
+N('st-andrews-episcopal-church-brewster','St. Andrew\'s Episcopal Church','Brewster','midh','worship','standing',41.3975,-73.61667,'exact','view','drive','','1900–1903',
+  'Brewster\'s Episcopalians began as a Sunday school in 1872 and built a small wooden church here in 1881. Seth Howes, a Brewster native who made his fortune as a circus showman and Chicago developer, then paid for a stone church in the manner of the English country churches he had seen, using stone left over from his Morningthorpe estate, to designs by Edward Pearce Casey and Arthur Durant Sneden; it burned within months of being finished and was built again at once, finished in 1903. The church held its last Easter service in April 2019; the Episcopal Diocese of New York owns it and was to decide what became of it, which was not checked.',
+  look='A cross-shaped church with granite-faced walls two feet thick, buttresses, a battlemented tower with an E. Howard clock over heavy red wooden doors, and a slate roof. Wikipedia describes a hammerbeam roof of varnished pine, oak pews and screen, and stained glass by Calvert and Kimberly, students of Louis Comfort Tiffany, with a chancel window to Howes thought to be by Tiffany himself. Since the church closed the inside cannot be counted on to be open.',
+  hook='A circus fortune\'s English country church, built twice in a year.',
+  accn='Owned by the Episcopal Diocese of New York, at Prospect and Michael Neuner streets in Brewster. The parish closed in 2019 (Mid-Hudson News); look from the street. Its present use was not checked.',
+  links=[W('St. Andrew\'s Episcopal Church (Brewster, New York)'), NR('98001427','St. Andrew\'s Episcopal Church'), ['Mid-Hudson News: final Easter service (2019)','https://midhudsonnews.com/2019/04/21/final-easter-service-today-in-century-old-brewster-church/']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Edward Pearce Casey; Arthur Durant Sneden', archw='National Register record (Casey, Edward Pearce; Sneden, Arthur Durant) and Wikipedia (Howes hired architects Edward Pearce Casey and Arthur Durant Sneden)'),
+
+N('walter-brewster-house-brewster','House of Walter Brewster','Brewster','midh','landmark','standing',41.395,-73.61556,'area','view','drive','','1850',
+  'Walter Brewster, of the Plymouth Colony Brewsters, bought a farm here with his brother as the New York and Harlem Railroad pushed north; he built a depot, laid out Main Street and helped found the first hotel, and the village took his name. He built this Greek Revival house about 1850, and John Gail Borden of the condensed milk works later lived in it. After many owners the Landmarks Preservation Society of Southeast took it over in the 1970s, restored it and uses it as a cultural center and event hall.',
+  look='A two-story frame house on a brick foundation, on a hill above downtown Brewster, with a dentiled cornice and a deep portico on Ionic columns, two stories high, the only Greek Revival house in the county with such a colonnade. Wikipedia says it is furnished with pieces and art from the village\'s history; inside only at events.',
+  hook='The house of the man who gave Brewster its depot, its Main Street and its name.',
+  accn='Owned by the Landmarks Preservation Society of Southeast, on Oak Street in Brewster, and rented for weddings, concerts and other events. Look from Oak Street; no open hours were found.',
+  links=[W('Walter Brewster House'), NR('78001896','Walter Brewster House')],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='Walter F. Brewster', archw='National Register record (architect Brewster, Walter F.); Wikipedia says Brewster built it'),
+
+N('tilly-foster-mine-brewster','Tilly Foster iron mine','Southeast','midh','industry','traces',41.41277,-73.64197,'site','ask','drive','','1853–1895',
+  'An iron mine two miles west of Brewster, named for Tilly Foster, who bought the land and died in 1842. It opened in 1853 and drew many Irish and Italian immigrants; at its peak in the 1870s 300 miners raised 7,000 tons of magnetite a month, sent by train to New York City and to Scranton for the Lackawanna Steel Company\'s rails. Between 1887 and 1889 it was made into an open pit, once called the largest in the world; a collapse in 1895 killed 13 miners, and afterwards the pit filled with water from a nearby reservoir.',
+  look='A flooded pit, known to divers as Simon\'s Quarry, whose water runs down from about 175 to 600 feet, with side tunnels and a bottom strewn with wrecked cars, trucks and mining machinery (Patch, 2017). A diver died in it in November 2017. The Southeast Museum in Brewster shows the mine\'s minerals and story.',
+  hook='Once the world\'s biggest open pit, now a 600-foot flooded shaft.',
+  accn='Private land off Old Mine Road in the Town of Southeast; divers went in under an agreement with the owners (Wikipedia). Who owns it now and whether any of it can be seen from a public road were not checked. Deep, cold water with cables and wreckage: do not enter without the owner\'s leave.',
+  links=[W('Tilly Foster Mine'), ['Patch: search for a diver in the Tilly Foster mine (2017)','https://patch.com/new-york/southeast/search-scuba-diver-missing-putnam-mine']],
+  conf=None, th=None, thn=None, brick='no', hours=''),
+
+N('tompkins-corners-church-putnam-valley','Tompkins Corners United Methodist Church (Tompkins Corners Cultural Center)','Putnam Valley','midh','worship','standing',41.39972,-73.80111,'exact','view','drive','','1891',
+  'The Methodist congregation here was founded in 1789, one of the oldest in the state outside New York City, out of the preaching of Freeborn Garrettson. Its first church on the site went up in 1833; the present one replaced it in 1891 and is L-shaped, unusual for the time, because it was built on the old church\'s foundation. A carriage house from the first church survives beside it. It is now the Tompkins Corners Cultural Center, a not-for-profit that holds arts events, classes and workshops in it.',
+  look='A two-and-a-half-story clapboard church on a stone foundation, with pointed windows of diamond-paned stained glass, a front porch hood braced with fretwork and a wooden sunburst, and a bell tower sided in round, hollow-round and diamond shingles under a pyramidal roof with quatrefoil dormers. Inside at events.',
+  hook='A church shaped like an L because it stands on its predecessor\'s foundation.',
+  accn='Owned by Tompkins Corners Cultural Center, Inc., on Peekskill Hollow Road (Putnam County Route 21) just northeast of its crossing with New Hill and Wiccopee roads. Open to the public for its events and classes; no regular hours were checked.',
+  links=[W('Tompkins Corners United Methodist Church'), NR('83001759','Tompkins Corners United Methodist Church')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Robert Barker', archw='National Register record (architect Barker, Robert)'),
+
+N('boscobel-garrison','Boscobel','Garrison','midh','landmark','standing',41.41167,-73.93921,'exact','open','drive','','1804–1808',
+  'States Dyckman, a Loyalist who kept the accounts of British quartermasters and lived years in London, began this house at Montrose in Westchester County in 1803 or 1804; he died in 1806 and his widow finished it and moved in in 1808. After the Veterans Administration built a hospital on the site, a contractor bid $35 to tear it down; in 1955 the Friends of Boscobel saved it, and with $50,000 given at first anonymously by Lila Acheson Wallace of Reader\'s Digest it was taken down and rebuilt here, 15 miles upriver, from Historic American Buildings Survey photographs. It reopened on May 21, 1961, and is a house museum.',
+  look='A Federal-style house whose front is nearly one-third glass, with carved wooden drapery swags, tassels and bowknots under the second-floor balcony and clapboards fitted closely to look like masonry. The furniture is of the Federal period but not the house\'s own. Gardens and grounds over the Hudson, with ten bronze busts of Hudson River School painters by Greg Wyatt.',
+  hook='Saved from a $35 demolition bid and rebuilt 15 miles upriver.',
+  accn='Boscobel House and Gardens, 1601 Route 9D, Garrison, about a mile south of Cold Spring. House tours on the hour; grounds $14 for adults, house and grounds $24 (boscobel.org Visit page); parking included in the ticket during public hours.',
+  links=[W('Boscobel (mansion)'), NR('77000971','Boscobel'), ['Boscobel: visit','https://boscobel.org/visit']],
+  conf=None, th=None, thn=None, brick='no', hours='Saturday and Sunday: grounds 9 a.m. to 5 p.m.; house tours at 10, 11, 12, 1, 2 and 3',
+  builder='William Vermilye', archw='National Register record (Vermilye, William) and Wikipedia (the architect is not known; records show William Vermilye was heavily involved as construction manager)'),
+
+N('castle-rock-garrison','Castle Rock (Osborn Castle)','Garrison','midh','landmark','standing',41.36910,-73.93909,'exact','view','hike','','1881',
+  'J. Morgan Slade built this stone summer house in 1881 on a hilltop 620 feet above the Hudson for William H. Osborn, a president of the Illinois Central Railroad, who had come to the Highlands in 1855 and lived here until he died in 1894. His son, the paleontologist Henry Fairfield Osborn, added a library wing in 1906 and wrote most of his papers here. The family owned it until George Carroll Whipple III bought it in 2021; the state bought 129 acres of the old estate in the late 1970s as the Castle Rock Unique Area.',
+  look='A rough-cut stone house round a block with a conical-roofed round tower, porches facing the river, a red slate roof with dormers of many shapes, and a gable of dressed stone on the east; the slate roof, tower and chimneys were restored in 2010. A stone arch bridge, a stone gatehouse on the drive from Route 403, a log cabin called Woodsome Lodge on the summit and an old farmhouse, Wing and Wing, by Route 9D belong to the estate. It is one of the best-known sights of the Highlands, seen from West Point and from Route 9D.',
+  hook='The hilltop castle you see from West Point.',
+  accn='The house and its grounds are private (Wikipedia): look from Route 9D or from West Point across the river. The Castle Rock Unique Area, state land on the meadows and the mountain, has trails open to the public; parking and rules there were not checked.',
+  links=[W('Castle Rock (Garrison, New York)'), NR('77000972','Castle Rock')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='J. Morgan Slade', archw='National Register record (Slade, J. Morgan) and Wikipedia (built by J. Morgan Slade in 1881)'),
+
+N('st-philips-church-highlands-garrison','St. Philip\'s Church in the Highlands','Garrison','midh','worship','standing',41.38194,-73.93861,'exact','open','drive','cemeteries','1861–1917',
+  'The parish began about 1770 with a small wooden chapel and graveyard here, set up by Beverley Robinson, a Loyalist whose lands were later seized. Legend says a mob came to burn the Tory church and George Washington stopped them at the door with "That, sir, is my church!" The present gray granite Gothic Revival church was designed by Richard Upjohn, a member of the parish who lived nearby, and Wikipedia gives it as finished in 1861 and consecrated the next year, and in another place as opened in 1865; a parish house by George E. Harney followed about 1900, a new rectory in 1911 and a sexton\'s house in 1917.',
+  look='A one-story granite church by Upjohn with its old graveyard round it, the parish house, rectory, carriage house and shed. A stained-glass window in the vestibule shows Washington. The church is open for its Sunday services.',
+  hook='Washington is said to have saved the first church from a mob.',
+  accn='Episcopal parish at 1101 Route 9D, Garrison. Service times are from the church\'s own home page; the 10 a.m. service is also streamed. The graveyard is the church\'s: visit quietly.',
+  links=[W('St. Philip\'s Church in the Highlands'), NR('82005391','St. Philip\'s Church in the Highlands'), ['St. Philip\'s Church in the Highlands','http://www.stphilipshighlands.org/']],
+  conf='mixed', th=None, thn=None, brick='no', hours='Sunday Holy Eucharist 8 a.m. (spoken) and 10 a.m. (with music)',
+  arch='Richard Upjohn', archw='Wikipedia (the design came from Richard Upjohn, a worshipper at St. Philip\'s)'),
+
+N('mandeville-house-garrison','Mandeville House','Garrison','midh','landmark','standing',41.37688,-73.94509,'site','view','drive','','1735',
+  'The oldest house in Garrison, begun about 1735 by Jacob Mandeville on 400 acres leased in the Philipse lands; a kitchen wing and upstairs rooms came before the Revolution. In 1779 General Israel Putnam, for whom the county is named, made it his headquarters, and George Washington stayed the night twice that year. The architect Richard Upjohn bought it in 1852, enlarged it and gave it a Swiss-Gothic front, and died here in 1878; in the 1920s Colonel Julian Benjamin took the Gothic dress off and restored it toward its first look. In the 2000s local historians disputed whether the foundation that owns it kept it open as a museum as it should.',
+  look='A long one-story house of eight bays under a shingled gable roof with three shed dormers and two chimneys, its door framed by fluted pilasters under a shed hood, with a Dutch-style bench on each side of the stoop. Some original paneling round the fireplaces inside; most trim is from the 1920s restoration. Opening to visitors was not confirmed.',
+  hook='Putnam\'s headquarters, then Upjohn\'s home for 25 years.',
+  accn='Owned by a foundation, on a wooded lot of almost five acres on Lower Station Road (County Route 12) just west of Routes 9D and 403. Look from the road; no open hours were found.',
+  links=[W('Mandeville House'), NR('82001251','Mandeville House')],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('garrison-grist-mill-garrison','Garrison grist mill and farm (Garrison Grist Mill Historic District)','Garrison','midh','industry','standing',41.37528,-73.94472,'site','view','drive','','18th century',
+  'A gristmill, millpond and stone dam, a Dutch barn and a red farmhouse among the fairways of a golf course at Garrison Four Corners. Nobody knows who built them or when: their building suggests the middle or late 1700s, though such buildings went up in the valley as late as 1820, and they may be the work of Jacob Mandeville, who leased the land in 1735. The mill is thought one of the oldest in the county. The Open Space Institute owns the ground, and the group was put on the National Register in 1992.',
+  look='A red frame farmhouse of one and a half stories, shingled over its old weatherboard, seen from the corner of Route 9D and Lower Station Road; 500 feet south a New World Dutch barn with wagon doors at each end; the millpond, and below it the two-and-a-half-story gristmill, partly made into an apartment, with a dam of local stone just east of it.',
+  hook='A colonial mill and Dutch barn hidden on a golf course.',
+  accn='Owned by the Open Space Institute within the Highlands Country Club golf course, at the southwest corner of Route 9D and Lower Station Road (Wikipedia). Look from the roads; the buildings stand among the fairways and the mill is partly a home.',
+  links=[W('Garrison Grist Mill Historic District'), NR('93001434','Garrison Grist Mill Historic District')],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('old-albany-post-road-philipstown','Old Albany Post Road (dirt section and milestones)','Philipstown','midh','landmark','standing',41.35559,-73.90374,'area','public','drive','','1703–1800',
+  'Six and a half miles of the colonial road from New York to Albany, still unpaved, one of the oldest dirt roads in use in the country. It follows older Native American trails; its 66-foot right of way was laid down in 1703, it was widened for troops in the 1730s and in 1754, and the Continental Army fortified and used it in the Revolution. Milestones were first set in 1763, after Benjamin Franklin became joint postmaster general; the road was resurveyed in 1789 and the stones now standing were all in place by about 1800. The town has proposed paving parts of it, which residents have fought.',
+  look='A narrow dirt road through woods, meadows and hills between Continental Village and US 9, lined with stone walls and old shade trees, with surviving milestones (number 54 is shaped like a little gabled house), a monument at Travis Corners Road, the Appalachian Trail crossing at Chapman Road, and John Warren\'s tavern of 1756, now the Bird and Bottle Inn, at Indian Brook Road.',
+  hook='Drive the dirt road the stagecoaches took, counting Franklin-era milestones.',
+  accn='A public road kept by the Town of Philipstown, running from Sprout Brook Road at Continental Village to US 9 east of Garrison. Narrow and rough in places and washed out by heavy storms; houses line it, so stop only where the shoulder allows.',
+  links=[W('Old Albany Post Road'), NR('82003396','Old Albany Post Road')],
+  conf=None, th=None, thn=None, brick='no', hours=''),
+
+N('cold-spring-cemetery-gatehouse-nelsonville','Cold Spring Cemetery Gatehouse','Nelsonville','midh','burial','standing',41.42222,-73.94444,'exact','view','drive','cemeteries','1862–1865',
+  'The Cold Spring Rural Cemetery Association, formed in 1862, bought a 30-acre parcel in Nelsonville and hired the New York firm of Mead and Woodward to lay out the grounds, while George E. Harney designed the gatehouse. Wikipedia says it was built in 1863 and finished by 1865, when its picture went into the association\'s bylaws; it is one of the earliest uses of the Gothic Revival style in the Highlands. It is lived in as a house today.',
+  look='A one-story cottage of coursed granite under a jerkin-head roof with cross gables and dormers, a pointed arched entrance between lancet windows, a porch on bracketed posts facing the cemetery and a bay window on the west. Across the drive a small stone booth with lancet windows is joined to the cemetery wall.',
+  hook='A granite Gothic gatekeeper\'s cottage at the gate of Cold Spring\'s rural cemetery.',
+  accn='A private house at the entrance of Cold Spring Cemetery on Peekskill Road, Nelsonville. Look from the road and the cemetery drive; cemetery hours not checked.',
+  links=[W('Cold Spring Cemetery Gatehouse'), NR('82001236','Cold Spring Cemetery Gatehouse')],
+  conf='mixed', th=None, thn=None, brick='?', hours='',
+  arch='George E. Harney', builder='Sylvanus Ferris', archw='Wikipedia (George E. Harney worked on the gatehouse) and the National Register record (Harvey, George E.; Ferris, Sylvanus); the record spells the name Harvey'),
+]
+
+PIN_NOTES={
+ 'putnam-county-courthouse-carmel':'Wikipedia coordinate, beside the OpenStreetMap courthouse point on Gleneida Avenue; on the building on the aerial.',
+ 'gilead-cemetery-carmel':'Wikipedia coordinate, beside the OpenStreetMap cemetery area on Mechanic Street; the aerial shows an open walled plot by the road bend, stones too small to see.',
+ 'reed-memorial-library-carmel':'Wikipedia coordinate at the corner of US 6 and NY 52.',
+ 'old-southeast-church-brewster':'Wikipedia coordinate off NY 22 north of Brewster; a small building inside the ring on the aerial, between two large commercial buildings.',
+ 'old-southeast-town-hall-brewster':'National Register list coordinate, on a building on the south side of Main Street; the Wikipedia point fell on a bridge over the river and was not used.',
+ 'st-andrews-episcopal-church-brewster':'Wikipedia coordinate, beside the OpenStreetMap church point at 26 Prospect Street.',
+ 'walter-brewster-house-brewster':'Wikipedia coordinate, on a hillside lawn north of Main Street with a building at the edge of the ring; the house could not be picked out on the aerial, so the pin is only the vicinity (the Register list point fell on a building in a parking area 100 m west).',
+ 'tilly-foster-mine-brewster':'Wikipedia coordinate, the same as the federal mines file point; the aerial shows the round flooded pit, with the pin in its middle.',
+ 'tompkins-corners-church-putnam-valley':'Wikipedia coordinate on Peekskill Hollow Road.',
+ 'boscobel-garrison':'Moved 63 m north from the Wikipedia point (on the lawn) onto the house as seen on the aerial.',
+ 'castle-rock-garrison':'Moved 29 m from the Wikipedia point onto the hilltop house as seen on the aerial.',
+ 'st-philips-church-highlands-garrison':'Wikipedia coordinate on Route 9D, Garrison.',
+ 'mandeville-house-garrison':'Moved 24 m from the Wikipedia point onto the house north of Lower Station Road as seen on the aerial.',
+ 'garrison-grist-mill-garrison':'Wikipedia coordinate for the district, on the golf course south of Lower Station Road with a building at the edge of the ring; which building is which was not settled.',
+ 'old-albany-post-road-philipstown':'A point on the unpaved road from OpenStreetMap (Old Albany Post Road, surface unpaved), on the dirt road as seen on the aerial; the road runs 6.6 miles and this is one point of it (the Wikipedia point fell in woods off the road).',
+ 'cold-spring-cemetery-gatehouse-nelsonville':'Wikipedia coordinate at the cemetery entrance on Peekskill Road.',
+}
