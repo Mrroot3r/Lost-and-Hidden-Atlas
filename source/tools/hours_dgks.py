@@ -14,7 +14,6 @@ HOURS={
  'lm-bronck-house':('Guided tours by reservation Wed–Sat 11 a.m., 1 and 3 p.m. in season; closed for the off-season Oct 17, 2026 to May 29, 2027', '2026-11-21', 'https://www.gchistory.org/schedule-tour', True),
  'lm-fort-ticonderoga':('May 1 to Oct 31 (2027 season): Tue–Sun 9:30 a.m.–5 p.m.; select event dates November to April', '2026-11-21', 'https://www.fortticonderoga.org/visit/', True),
  'lm-olana':('Park free, daily 8 a.m. to sunset; house and landscape tours Fri–Sun 11 a.m.–3:30 p.m. (late 2026; tour hours vary seasonally)', '2026-11-21', 'https://olana.org/?p=747', True),
- 'lm-opus-40':('?', '2026-11-21', 'https://www.opus40.org/visit'),
  'lm-thomas-cole-house':('Historic buildings and exhibitions Fri–Sun 11 a.m.–3 p.m.; grounds open daily, free', '2026-11-21', 'https://thomascole.org/visit/', True),
  'louis-miller-museum-hoosick-falls':('?', '2026-11-21', 'https://hoosickhistory.com/'),
  'margaret-reaney-library':('?', '2026-11-21', 'https://en.wikipedia.org/wiki/Margaret_Reaney_Memorial_Library'),
