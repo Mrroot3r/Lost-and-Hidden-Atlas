@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'apponegansett-meeting-house':('', '', '', '', 'Looked: Read Wikipedia; says built in 1791 only, no start and finish.', ''),
+ 'arkell-museum-canajoharie':('', '', '', '', 'Looked: Read Wikipedia Arkell Museum; no cornerstone, groundbreaking or opening dates matched.', ''),
+ 'avery-ranger-station-id':('', '', '', '', 'Looked: Read the 1974 Register form; gives building years for outbuildings, no dated start or finish for the station as a whole.', ''),
+ 'belchertown-state-school':('1919-03', '', '1922', 'completed', "Wikipedia, Belchertown State School: 'Ground was broken at the Belchertown State School in March 1919' and 'Construction was completed in 1922 with subsequent additions thereafter'; the infobox says it opened in 1922.", ''),
+ 'blenheim-school-kc-mo':('', '', '', '', 'Looked: Read the Register form excerpts: built in three phases, cornerstone incised 1924; no groundbreaking or opening dates found in the lines read.', ''),
+ 'cargill-falls-mill-putnam':('', '', '', '', 'Looked: Read Wikipedia Cargill Falls Mill; several buildings of different years, no dated start or finish for one.', ''),
+ 'faith-mills-averill-park':('', '', '', '', "Looked: Read the Sand Lake Historical Society Faith Mills memories page; workers' recollections, no building dates.", ''),
+ 'federal-hill-bardstown':('', '', '', '', "Looked: Read Wikipedia My Old Kentucky Home State Park; rear ell 1795 and main block completed 1818 as years only, no start; 1923 is the state's dedication as a park.", ''),
+ 'fort-egbert-eagle':('', '', '', '', 'Looked: Read Wikipedia Fort Egbert; only telegraph link dates, none for the buildings.', ''),
+ 'fort-standish':('', '', '1907', 'completed', "Wikipedia, Fort Standish: 'a coastal fort completed in 1907'; year only, no start.", ''),
+ 'gilman-state-bank':('', '', '', '', 'Looked: Read the Register form text (4 pages); it gives no start or finish dates.', ''),
+ 'herring-cole-hall-canton':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; HMdb page not tried.', ''),
+ 'hornell-public-library':('', '', '1911', 'dedicated', "Wikipedia, Hornell Public Library: 'designed in 1908 and dedicated in 1911'; gives the year only, no start.", ''),
+ 'mount-washington-branch-clayworks-carnegie':('', '', '1921-01-05', 'opened', "Baltimore Heritage, Mount Washington branch: the former Enoch Pratt branch 'opened at Smith and Greeley Avenues on January 5, 1921'; no start date given.", ''),
+ 'orchard-house-concord':('', '', '', '', "Looked: Read Wikipedia Orchard House; only the museum opening of May 27, 1912, which is not the house's build.", ''),
+ 'provo-carnegie-library-ut':('', '', '', '', 'Looked: Read Provo City Library history and the Utah Carnegie thematic nomination; neither gives start or finish dates for the Carnegie building.', ''),
+ 'ravenna-carnegie-library-ne':('', '', '', '', 'Looked: Read Ravenna library page (library began serving 1918; new building dedicated 2018) and the Nebraska Carnegie nomination table (1919 only); no start or finish dates for the Carnegie building.', ''),
+ 'rush-rhees-library-rochester':('', '', '1930', 'dedicated', "Wikipedia, Rush Rhees Library: 'Construction began in 1927 with the other original River Campus buildings and the library was dedicated in 1930'; years only.", '', '1927'),
+ 'salem-county-insane-asylum':('', '', '', '', "Looked: Read Wikipedia; 'built in 1870' only.", ''),
+ 'silver-state-flour-mill-nv':('', '', '', '', 'Looked: Read Wikipedia article; it gives no construction or completion date beyond a category year.', ''),
+ 'st-johns-anglican-lunenburg':('', '', '', '', 'Looked: Read Canadian Register page; gives only a range of years for construction, no dated start or finish.', ''),
+ 'windsor-shades':('', '', '', '', 'Looked: Read Wikipedia Windsor Shades; only a category year, no dated start or finish sentence.', ''),
+}
