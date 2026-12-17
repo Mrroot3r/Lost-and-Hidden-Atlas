@@ -42,7 +42,7 @@ PICS={
  'knox-dam-victoria-cross':('', '2026-11-23', 'B&B rooms, a pond view, horse prints; no dam', 3),
  'licking-summit-deep-cut-millersport':('', '2026-11-23', 'village buildings only, no canal cut', 3),
  'lidar-leonard-hill-farmstead':('', '2026-11-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
- 'lm-thomas-cole-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Thomas_Cole_NHS_17.jpg/960px-Thomas_Cole_NHS_17.jpg', 900, 668, 'Ɱ', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Thomas_Cole_NHS_17.jpg', '2026-11-23', 'pin+name'),
+ 'thomas-cole-house-catskill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Thomas_Cole_NHS_17.jpg/960px-Thomas_Cole_NHS_17.jpg', 900, 668, 'Ɱ', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Thomas_Cole_NHS_17.jpg', '2026-11-23', 'pin+name'),
  'luna-park':('', '2026-11-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
  'lynde-point-light-old-saybrook':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lynde_Lighthouse%2C_Old_Saybrook%2C_Connecticut.jpg/960px-Lynde_Lighthouse%2C_Old_Saybrook%2C_Connecticut.jpg', 900, 602, 'June Mita Photography from Tolland, CT, USA', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Lynde_Lighthouse,_Old_Saybrook,_Connecticut.jpg', '2026-11-23', 'name'),
  'macphail-homestead':('', '2026-11-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
