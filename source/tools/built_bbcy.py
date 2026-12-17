@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'barnes-hiscock-house-syracuse':('', '', '', '', 'Looked: Wikipedia: built 1851-1853, renovations 1878 and 1882; a bare year range, no cornerstone or completion date.', ''),
+ 'beers-bridge-keene-valley':('', '', '', '', 'Looked: Wikipedia: built in 1900; bare year only.', ''),
+ 'bronk-silvester-house-coxsackie':('', '', '', '', 'Looked: Wikipedia: built in 1811; bare year only.', ''),
+ 'dyouville-academy-plattsburgh':('', '', '', '', "Looked: Read the Wikipedia page (searched for cornerstone, groundbreaking, began, completed, dedicated, opened): only a catalogue line 'completed in 1878'; no cornerstone, groundbreaking or finish date. NR form not online.", ''),
+ 'elijah-strong-house-ashland':('', '', '', '', 'Looked: Wikipedia: built about 1797; bare approximate year.', ''),
+ 'elmira-heights-village-hall':('', '', '', '', 'Looked: Wikipedia: built in 1896; bare year only.', ''),
+ 'foster-cottage-museum-clifton-springs':('', '', '', '', "Looked: Read the museum's Tiffany mosaic page; it gives no building dates.", ''),
+ 'glebe-house-poughkeepsie':('', '', '', '', 'Looked: Wikipedia: built 1767; bare year only.', ''),
+ 'harpursville-methodist-church':('', '', '', '', "Looked: Read the Wikipedia page (searched for cornerstone, groundbreaking, began, completed, dedicated, opened): only 'completed in 1920' category; no dates.", ''),
+ 'holy-cross-church-utica':('', '', '', '', "Looked: Read the Wikipedia page (searched for cornerstone, groundbreaking, began, completed, dedicated, opened): only 'completed in 1891' category; no cornerstone or dedication date.", ''),
+ 'hop-o-nose-knitting-mill-tower-catskill':('', '', '', '', 'Looked: Wikipedia: built by Wolfe Bros. and Mull & Fromer in 1881; a bare year, no start or finish dates.', ''),
+ 'hurricane-mountain-fire-tower-keene':('', '', '', '', 'Looked: Wikipedia: built 1919 by Aermotor; bare year only.', ''),
+ 'nabisco-carton-plant-dia-beacon':('', '', '', '', 'Looked: Wikipedia: built 1929; Dia opened in 2003 (the conversion, not the build). No cornerstone or completion date for the plant.', ''),
+ 'nehasane-station-lake-lila':('', '', '', '', 'Looked: Read the CLUI page; it gives no dates for the station.', ''),
+ 'oblong-friends-meeting-house-pawling':('', '', '', '', 'Looked: Historical Society of Quaker Hill and Pawling page: built in 1764; bare year only.', ''),
+ 'ogdensburg-public-library':('', '', '', '', 'Looked: Read Wikipedia page for Library Park Historic District; it gives no cornerstone, groundbreaking or finish date.', ''),
+ 'old-episcopal-manse-prattsville':('', '', '', '', 'Looked: Wikipedia: built about 1845; bare approximate year.', ''),
+ 'post-office-newburgh':('', '', '', '', 'Looked: Read Wikipedia page and the Park Service record: significant years 1931-1932 only; no cornerstone or completion date.', ''),
+ 'ranney-bridge-keene-valley':('', '', '', '', 'Looked: Wikipedia: built in 1902 by Canton Iron Bridge Co.; bare year only.', ''),
+ 'second-baptist-church-poughkeepsie':('', '', '', '', 'Looked: Wikipedia page read; gives no cornerstone or completion date.', ''),
+ 'springville-station-ny':('', '', '', '', 'Looked: Wikipedia: built in 1910 by the BR&P; bare year only.', ''),
+ 'van-gelder-octagon-house-catskill':('', '', '', '', "Looked: Read the Wikipedia page (searched for cornerstone, groundbreaking, began, completed, dedicated, opened): only 'completed in 1860' category; no dates.", ''),
+ 'walter-brewster-house-brewster':('', '', '', '', "Looked: Read the Wikipedia page (searched for cornerstone, groundbreaking, began, completed, dedicated, opened): only 'completed in 1850' category; no dates.", ''),
+ 'white-sulphur-springs-synagogue':('', '', '', '', 'Looked: Wikipedia: built in 1934; bare year only.', ''),
+}
