@@ -1319,7 +1319,6 @@ Places someone read about while researching but did not add, with what is missin
 | Villa Lewaro | Irvington, NY (41.0333, -73.8656) | Register list: home of Madame C. J. Walker | A source read; private, view only? |
 | Church of St. Barnabas | Irvington, NY (41.039722, -73.865833) | Register list: 1853 stone Gothic Revival church | Article read; service times |
 | Gould Greenhouse (mapped ruin) | Tarrytown, NY (41.05578, -73.86479) | An OpenStreetMap ruin lead on the Lyndhurst grounds; Wikipedia says the 1881 conservatory is under phased restoration | What the mapped ruin is; written into the Lyndhurst entry for now |
-| Dia Beacon (Nabisco carton plant) | Beacon (Register 41.5, -73.9828) | Register list: largely intact Nabisco factory turned art museum | diaart.org answered 403 to page.py; Wikipedia's article gave no text to wiki_raw.py; hours and building facts from a readable source |
 | Hopewell Junction depot | Hopewell Junction (Register 41.5850, -73.8067) | Register-listed depot, run as a museum | hopewelldepot.org now serves spam; the museum's own page and hours |
 | Tioronda Hat Works ruins | Beacon, beside Madam Brett Park (about 41.489, -73.975) | Scenic Hudson's park page says the hat works' ruins sit next to the park | Owner, date and whether they can be seen from the park |
 | Zion Episcopal Church, Wappingers Falls | 12 Satterlee Place, Wappingers Falls | Wikipedia (village article): dedicated May 6, 1836 | Whether the 1836 building stands; a page of its own |
