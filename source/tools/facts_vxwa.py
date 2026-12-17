@@ -1,0 +1,13 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'camp-wild-air-upper-st-regis-lake':{'fire':('1916 damaged', 'Wikipedia: the Living Room was added in 1917 after a fire damaged earlier structures; a photo caption on the Historic Saranac Lake wiki dates the fire to 1916'), 'material':('log', "Wikipedia: the main lodge, the Living Room, is of unpeeled cedar logs and the Bishop's Palace is a log octagon")},
+ 'lady-tree-lodge-saranac-inn':{'built_as':('cottage of the Saranac Inn', 'National Register form: built in 1896 at the Saranac Inn, as part of the hotel'), 'material':('wood; log', 'National Register form: wooden frame with split-log siding on the first floor and shingles on the second'), 'style':('Adirondack rustic', 'National Register form: the exterior was designed in the Adirondack rustic style')},
+ 'moss-ledge-upper-saranac-lake':{'material':('log', 'Wikipedia and the Historic Saranac Lake wiki: the buildings are of unpeeled logs cut on the property')},
+ 'northbrook-lodge-paul-smiths':{'cost':('$500,000', 'National Register form: many years later the total cost of the camp was said to have been $500,000'), 'material':('wood', 'National Register form: light wood-frame buildings with cedar shingle walls on uncoursed stone foundations'), 'style':('Craftsman; Adirondack rustic', 'National Register form: architectural classification Craftsman; incorporates aspects of the rustic Adirondack style')},
+ 'oval-wood-dish-factory-tupper-lake':{'built_as':('wooden ware factory', 'Adirondack Daily Enterprise 2020: the Oval Wood Dish company made oval wooden dishes, clothespins, bowling pins and other wooden goods here')},
+ 'paul-smiths-hotel-site':{'lost':('1930-09 fire', 'Historic Saranac Lake wiki: a fire destroyed the main hotel on September 5, 1930')},
+ 'prospect-point-camp-upper-saranac-lake':{'now':('Young Life youth camp (Saranac Village)', 'Wikipedia: purchased by Young Life in 1969, now known as Saranac Village, a Young Life camp')},
+ 'sunmount-veterans-hospital-tupper-lake':{'built_as':('veterans tuberculosis hospital', 'Historic Saranac Lake wiki: a Veterans Administration hospital for veterans with tuberculosis, opened 1924'), 'style':('Classical Revival', 'Asylum Projects, Sunmount Developmental Center: architecture style Classical Revival')},
+ 'white-pine-camp-paul-smiths':{'fire':('2020-06 damaged', 'Historic Saranac Lake wiki: in June 2020 a fire destroyed the service complex; the main buildings were undamaged'), 'now':('museum tours and rental cottages', "Wikipedia: the current owners operate the camp as a museum and guest cottage; the camp's own page lists 13 cabins and cottages")},
+}
