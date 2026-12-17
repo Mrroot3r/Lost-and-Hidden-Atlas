@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'arleta-carnegie-library-portland':('', '', '1918-09', 'opened', "National Register nomination (NPS asset 86f61289), Arleta Branch Library: 'The Arleta Branch Library opened September of 1918'; the contract for construction had been awarded to McHolland Bros. by February 1918 (a contract, not a start).", ''),
+ 'basilica-san-albino-mesilla-nm':('', '', '', '', 'Looked: Read Wikipedia and the parish site: current church built 1906 (first church 1852); bare years.', ''),
+ 'belle-mont-tuscumbia':('', '', '', '', 'Looked: Read Wikipedia (Belle Mont) and the Alabama Historical Commission visit page: only years (1828-1832), no exact dates.', ''),
+ 'central-police-station-stjo-mo':('', '', '', '', 'Looked: Read Wikipedia (Central Police Station, St. Joseph): gives only the year 1891/1909 completion, no start or exact date.', ''),
+ 'church-of-the-resurrection-dauphin':('', '', '', '', "Looked: Read Manitoba Historical Society and Manitoba Provincial Heritage Site pages: 'built between 1936 and 1939'; years only.", ''),
+ 'cluett-peabody-hedley-park-place-troy':('', '', '', '', "Looked: Read Hudson Mohawk Industrial Gateway page: 'finished in 1917' bare year, no start date.", ''),
+ 'coquille-river-lighthouse':('', '', '', '', 'Looked: Read Wikipedia (Coquille River Light) and Oregon State Parks Bullards Beach page: neither gives a groundbreaking, cornerstone or finish date, only years.', ''),
+ 'detroit-central-market-greenfield-village':('', '', '', '', "Looked: Read The Henry Ford article: central market building 1880; no dates for the vegetable shed's construction.", ''),
+ 'farmers-bank-rustico':('', '', '', '', 'Later: farmersbank.ca would not open (connection error); Wikipedia and Canadian Register read gave no exact dates.', ''),
+ 'frontier-town':('', '', '', '', 'Looked: Read Adirondack Explorer: park opened 1952 and closed 1998; no day or construction dates in the text read.', ''),
+ 'harkin-store-west-newton':('', '', '', '', "Looked: Read Wikipedia (Harkin's General Store) and MNHS page: store opened 1867, bare year, no start of construction.", ''),
+ 'letchworth-village-ny':('', '', '', '', "Looked: Read Wikipedia (Letchworth Village): 'opened in 1911' only; a bare year for a large campus built in stages, no start.", ''),
+ 'maison-etienne-pascal-tache-montmagny':('', '', '', '', "Looked: Read Canadian Register of Historic Places entry: 'built in the late 1820s', enlarged 1855, second tower 1880s; no dated start or finish.", ''),
+ 'marion-carnegie-library-museum':('', '', '1902-12-05', 'opened', "WikiMarion, the Carnegie Building: 'On Friday December 5, 1902 the grand opening of the Carnegie Library in Marion, Indiana was held'. The page gives no groundbreaking or cornerstone date in the text read.", ''),
+ 'mayflower-hotel-dc':('1922-07', '', '1925-02-18', 'opened', "Wikipedia, Mayflower Hotel: 'Ground for the new hotel was broken in July 1922'; 'The Mayflower Hotel opened on February 18, 1925'.", 'Wikipedia also says it was scheduled to open January 1, 1924 but remained unfinished; finished but not yet furnished in September 1924.'),
+ 'mount-clemens-carnegie-library-anton-art-center':('', '', '', '', 'Later: Michigan historical marker PDF returned HTTP 404; Wikipedia read gave no dates.', ''),
+ 'pella-carnegie-library-ia':('', '', '1907-12-18', 'opened', "Carnegie Libraries in Iowa Project, Pella: 'Opening Date: Wednesday, December 18, 1907'; the cornerstone date field on the page is blank.", ''),
+ 'sayre-female-institute-lexington':('', '', '', '', 'Later: Only Wikipedia (Sayre School) opened and it gave no dates; National Register record 82002695 not opened.', ''),
+ 'shetland-park-pequot-mills':('', '', '', '', 'Looked: Read Wikipedia (Shetland Park) and NPS Polish Salem article: no construction dates for the mill buildings.', ''),
+ 'st-josephs-mission-slickpoo':('', '', '', '', 'Looked: Read Wikipedia and NPS visitor page: sanctuary built 1874, nave lengthened 1904; years only.', ''),
+ 'turner-valley-gas-plant':('', '', '', '', 'Looked: Read Canadian Register of Historic Places entry: dates of individual plants (1925, 1948, 1952) only, no start or finish for the whole site.', ''),
+ 'union-station-wichita':('', '', '', '', "Looked: Read Wikipedia (Union Station, Wichita): 'opened in 1914' bare year, no start.", ''),
+ 'waldo-water-tower':('', '', '', '', 'Looked: Read Wikipedia (Waldo Water Tower) and Kansas City Magazine piece: only the year 1919/1920, no exact dates.', ''),
+ 'watkins-family-farm-raymore-mo':('', '', '', '', 'Looked: Read Wikipedia (Watkins Family Farm): residence built 1913 from a kit; bare year only.', ''),
+}
