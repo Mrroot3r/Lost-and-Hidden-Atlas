@@ -1,0 +1,176 @@
+# Geneva, New York (Ontario County, at the north end of Seneca Lake): National Register listings the Atlas did not yet have.
+# Belhurst Castle and Geneva on the Lake (two lakeside mansions now hotels), Parrott Hall (the empty Italianate villa of the
+# state agricultural station, being saved), the Smith Opera House, the Smith Observatory where W. R. Brooks hunted comets,
+# Geneva Hall and Trinity Hall at Hobart College, St. Peter's (Upjohn), St. Francis de Sales, St. Stephen's, First Baptist,
+# the armory, the 1831 Bank of Geneva, the post office, the Prouty-Chew House (Geneva History Museum), the Washington Street
+# Cemetery and Calvert Vaux's Ashcroft.
+# Read from Wikipedia, the National Register records, the St. Francis de Sales nomination, the state's copies of the St. Stephen's
+# nomination and the Bank of Geneva State Review Board form, Historic Geneva's pages and panels, the HWS archives and timeline,
+# the Division of Military and Naval Affairs armory page, Finger Lakes 1 news, and the pages of the churches, hotels and theatre.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+HG = 'https://historicgeneva.org/'
+
+BATCH={'key':'gen_mjxp','label':'Geneva, New York','added':'2026-12-17 15:32'}
+
+PLACES=[
+N('belhurst-castle-geneva','Belhurst Castle','Geneva','wny','hotel','standing',42.83884,-76.97491,'exact','open','drive','hotels','1885–1889',
+  'A Romanesque Revival mansion of Medina sandstone on the west shore of Seneca Lake, designed by the firm Fuller & Wheeler and built between 1885 and 1889 for Carrie Harron. The hotel\'s own history says the ground had held a Seneca village and later the Ontario Glass Company, that fifty men took more than four years to build the house, and that Mrs. Harron lived there until her death in 1926. Her grandson sold it in 1933 to Cornelius J. Dwyer, who, the same history says, bootlegged ale and whiskey from Canada during Prohibition and ran a dinner club and gambling casino here until 1951, keeping the restaurant.',
+  look='Three stories and nine bays of Medina sandstone under a slate roof, with towers capped by conical and pyramid roofs, eyebrow windows, a one-story solarium, four stone chimneys and a porte-cochere with a Syrian arch (Wikipedia, from the Register nomination). It is a working hotel with two restaurants (Edgar\'s, in the old supper club, and Stonecutters), a spa and a winery; newer inn buildings stand on the grounds.',
+  hook='A sandstone lake castle that was a Prohibition speakeasy and casino before it was a hotel.',
+  accn='Belhurst Castle hotel, 4069 West Lake Road (Route 14) south of the city, with its own parking. Restaurants and winery are open to the public; the front desk is open 24 hours (the hotel\'s history page). Call ahead for the restaurant.',
+  links=[W('Belhurst Castle'), NR('86003728','Belhurst Castle'), ['Belhurst: history of the castle','https://www.belhurst.com/geneva-new-york-castle-belhurst/']],
+  conf='mixed', th=None, thn=None, brick='no', hours='Hotel front desk open 24 hours; restaurant and winery hours vary',
+  arch='Fuller & Wheeler', archw='Wikipedia and the hotel\'s history (Fuller & Wheeler); the National Register record names Albert W. Fuller'),
+
+N('parrott-hall-geneva','Parrott Hall (Denton House)','Geneva','wny','landmark','standing',42.87691,-77.008,'exact','view','drive','','1852–1856',
+  'Nehemiah and Louisa Denton, wealthy farmers from New York City who were both deaf, bought the Old Castle Farm in the early 1850s and built this Italianate villa, moving in in 1856. In 1882 the state bought the house and 125 acres for $25,000 for its new Agricultural Experiment Station, and the villa became its headquarters; it later held the laboratory of the entomologist Percival J. Parrott, who fought the San Jose scale, and took his name in 1942. Empty since 1968 and owned by the state parks office, it was close to being torn down until the Friends of Parrott Hall (2017), the city and two preservation societies took it on; by 2024 they had raised more than $1.2 million for a new roof, structural repairs and the veranda.',
+  look='A three-story hipped-roof main block with a two-story rear wing, wrapped by an ornate veranda of cast-iron columns, railing and parapet (Wikipedia, from the Register nomination). In 2022 the rear roof had been replaced, crumbling masonry rebuilt and the bracketed eaves of the wing remade; a restaurant and education centre tied to Cornell\'s food science work are planned. It is closed and fenced.',
+  hook='A deaf couple\'s 1850s villa that became the state\'s first farm-science headquarters, now being pulled back from the brink.',
+  accn='On the Cornell AgriTech campus, 645 West North Street; the building belongs to the New York State Office of Parks, Recreation and Historic Preservation and is fenced while work goes on. Look from the campus road; the inside is not open.',
+  links=[W('Parrott Hall'), NR('71000553','Parrott Hall'), ['Finger Lakes 1: restoring history for present-day use (2022)','https://www.fingerlakes1.com/2022/09/22/parrott-hall-restoring-history-for-present-day-use/'], ['Finger Lakes 1: Parrott Hall event (2024)','https://www.fingerlakes1.com/2024/12/16/event-to-spotlight-parrott-halls-history-and-future-on-january-4-in-geneva/']],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('smith-opera-house-geneva','Smith Opera House','Geneva','wny','civic','standing',42.86696,-76.98403,'exact','open','drive','','1894',
+  'William Smith, the Geneva nurseryman and philanthropist, built this theatre to designs by Pierce & Bickford; it opened on October 29, 1894, with The Count of Monte Cristo, starring James O\'Neill. Schine\'s Amusement Company bought it in 1927 and made it a movie palace, remodelled in 1931 by Victor Rigaumont in a mix of Art Deco and Baroque. Renamed the Geneva Theater in the late 1960s, it took back the Smith name in 1983; a 1990s restoration returned the inside to the Schine era and the outside to 1894.',
+  look='A three-and-a-half-story Richardsonian Romanesque front of brick and stone on Seneca Street; inside, the 1931 auditorium. It is a working performing-arts centre with concerts, films and plays.',
+  hook='Bruce Springsteen and Frank Zappa played the opera house a nurseryman built.',
+  accn='82 Seneca Street, downtown; street and municipal parking. Open for shows (the theatre\'s event calendar) and, in 2026, free one-hour history tours on Wednesday mornings at 10, meeting in front of the theatre (a public-radio calendar listing; confirm with the theatre).',
+  links=[W('Smith\'s Opera House'), NR('02001454','Smith\'s Opera House'), ['The Smith: history','https://thesmith.org/opera-house-history/'], ['Historic Geneva heritage panel','https://historicgeneva.org/wp-content/uploads/2021/09/heritagepanel_smith.pdf']],
+  conf=None, th=None, thn=None, brick='?', hours='?',
+  arch='Pierce & Bickford; Victor Rigaumont', archw='Wikipedia: designed by Pierce & Bickford; renovated in 1931 by architect Victor Rigaumont'),
+
+N('smith-observatory-geneva','Smith Observatory and Dr. William R. Brooks House','Geneva','wny','landmark','standing',42.87262,-77.00251,'exact','view','drive','','1888',
+  'William R. Brooks, a self-taught astronomer who ground his own lenses and found his first comets from his Red House Observatory in Phelps, a wooden floor and a telescope, was lured to Geneva by William Smith, who built him this observatory and a house beside his own; both were finished in 1888 under Brooks\'s eye. Brooks became one of the most prolific comet finders of all time, second only to Jean-Louis Pons. From 1900 he taught Hobart students here, and in 1906 the observatory became college property; Hobart owned it until the late twentieth century.',
+  look='A small frame observatory: a two-story tower 17 feet across and 34 feet tall flanked by two wings, with a 10-inch refractor (dome and mount by Warner & Swasey of Cleveland) and, in the east wing, a meridian transit telescope and sidereal clock; beside it Brooks\'s two-story brick house in late Victorian dress. A 1932 state marker at Castle Street and Highland Avenue reads "Smith Observatory. World famous for the discoveries of Director Dr. William R. Brooks."',
+  hook='The observatory a nurseryman built to bring a comet hunter to Geneva.',
+  accn='618 to 620 Castle Street, at Highland Avenue. No source read says who owns it now or that it is open; look from the street.',
+  links=[W('Smith Observatory and Dr. William R. Brooks House'), W('William Robert Brooks'), NR('08000275','Smith Observatory and Dr. William R. Brooks House'), ['HWS Archives: Brooks and the Smith Observatory','https://hwsarchives.omeka.net/exhibits/show/astronomy/smithobservatory'], ['Historical Marker Database: Smith Observatory','https://www.hmdb.org/m.asp?m=271229']],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('geneva-hall-trinity-hall-hobart','Geneva Hall and Trinity Hall (Hobart College)','Geneva','wny','inst','standing',42.85835,-76.98233,'site','view','drive','','1822–1837',
+  'The two oldest main buildings of Hobart and William Smith Colleges, side by side on the old quadrangle above South Main Street. Geneva Hall, named for the townspeople who paid for it, was the first Hobart building; instruction began there on August 5, 1822, and the college calls it the oldest standing academic building in Western New York. Trinity Hall followed in 1837; it was closed briefly in the First World War, and in 2004 it was renovated for the colleges\' career and global education offices.',
+  look='Twin three-story, nine-bay buildings of fieldstone with belt courses between the floors (Wikipedia, from the Register nomination). Both are in use.',
+  hook='',
+  accn='Hobart and William Smith campus, 648 and 660 South Main Street, in the South Main Street historic district. Look from the street or the campus walks; the buildings are for the college.',
+  links=[W('Geneva Hall and Trinity Hall, Hobart & William Smith College'), NR('73001241','Geneva Hall and Trinity Hall'), ['HWS: a timeline of Hobart College','https://www.hws.edu/hobart-bicentennial/timeline.aspx']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Benjamin Hale', archw='National Register record (architect/builder field: Hale, Benjamin)'),
+
+N('st-peters-episcopal-geneva','St. Peter\'s Episcopal Church (Memorial Church)','Geneva','wny','worship','standing',42.87083,-76.98333,'exact','open','drive','','1868–1878',
+  'A mission begun in 1853 grew into this large Gothic Revival church by Richard Upjohn, whose cornerstone was laid on May 13, 1868, before some 2,000 people. It was finished and consecrated in 1870 as a memorial to Bishop William H. DeLancey, whose remains are buried in it, and the square bell tower was added in 1878. Its first rector, James Rankine, was also president of Hobart College; the church was restored in 1986, when its arts academy began.',
+  look='Brownstone church with its tall square tower on Genesee Park, the focus of the Genesee Park historic district along with the former North Presbyterian Church (1875). Interior not checked.',
+  hook='Richard Upjohn\'s memorial church with a bishop buried inside.',
+  accn='149 Genesee Street, on Genesee Park; street parking. Services from the church\'s own page.',
+  links=[W('St. Peter\'s Episcopal Church (Geneva, New York)'), W('Genesee Park Historic District'), ['St. Peter\'s: history','https://stpetersgeneva.org/about/history'], ['St. Peter\'s Geneva','https://stpetersgeneva.org/']],
+  conf=None, th=None, thn=None, brick='no', hours='Sunday Holy Eucharist 10 a.m.; summer (after Father\'s Day to Labor Day) one service at 9:30 a.m.',
+  arch='Richard Upjohn', archw='Wikipedia and the church\'s history page'),
+
+N('st-francis-de-sales-geneva','St. Francis de Sales Church and parish buildings','Geneva','wny','worship','standing',42.87344,-76.97963,'exact','open','drive','','1864–1874',
+  'Geneva\'s first Catholic parish, founded in 1832 for Irish laborers who had come to work on the Cayuga and Seneca Canal, dedicated a church here in 1835. Under Father James McManus a much larger brick Gothic Revival church was under way by 1864 and dedicated in 1867; the nomination says it is not settled whether it enlarged the first church or replaced it. A Second Empire rectory (1868), an Italianate school and a convent (both 1874) followed, and the four buildings were listed together in 2015; since 2007 the church is one of the two of Our Lady of Peace parish.',
+  look='A cruciform brick church with round-arched windows, brick corbelling and a four-stage steeple with a tall eight-sided spire; cast-stone ogee arches over the doors. Inside, the 1935 remodelling: a coved ceiling, memorial stained glass, bas-relief Stations of the Cross and carved pew ends; the chancel was redone after a fire in the 1960s (Register nomination). The school\'s brick corners are recessed in the shape of a cross.',
+  hook='',
+  accn='130 Exchange Street, with the rectory, school and convent at 94 to 140 Exchange Street and a parish lot. Mass times from Our Lady of Peace parish.',
+  links=[W('St. Francis deSales Church (Geneva, New York)'), NR('15000514','St. Francis de Sales Parish Complex'), ['Register nomination (2015)','https://npgallery.nps.gov/GetAsset/a33a9490-9376-41b7-b02e-1682090be8ca'], ['Our Lady of Peace parish','https://ourladyofpeacegeneva.org']],
+  conf='mixed', th=None, thn=None, brick='?', hours='Saturday 4:30 p.m.; Sunday 9 a.m. and noon (Spanish); Monday and Wednesday 7 a.m.; Tuesday, Thursday, Friday 12:10 p.m.',
+  arch='', builder='T. Gaylord; John Dove & Son', archw='Register nomination: T. Gaylord (carpenter); John Dove & Son (masons)'),
+
+N('st-stephens-church-geneva','St. Stephen\'s Roman Catholic Church','Geneva','wny','worship','standing',42.86716,-76.98877,'exact','open','drive','','1910–1912',
+  'A Late Gothic Revival church built in 1910 to 1912 to designs by Gordon & Madden of Rochester, with the pastor, Stephen McPadden, directing the design and Roda Hogan as builder; the cornerstone was laid on July 3, 1910. A Tudor Revival school (1918) and rectory (1924) and a high school (1929, closed 2012) complete the complex, listed on the National Register in 2025. Since 2007 it shares Our Lady of Peace parish with St. Francis de Sales.',
+  look='Walls of random-coursed, rubble-faced limestone with cast-stone trim under a red terracotta tile roof; inside, walls of buff iron-spot brick, a great Tree of Jesse window over the entrance, side windows of paired saints from Munich designers, wood carving by Isaac Kirchmayer and a painting of St. Stephen\'s martyrdom by Frederick Wilson in the reredos (Register nomination).',
+  hook='',
+  accn='48 Pulteney Street, with the school and rectory on Elmwood Avenue. Mass times from Our Lady of Peace parish.',
+  links=[['Register nomination (state copy)','https://www.parks.ny.gov/documents/shpo/national-register/StStephensRomanCatholicChurchComplexGenevaOntarioCo.pdf'], ['Our Lady of Peace parish','https://ourladyofpeacegeneva.org']],
+  conf=None, th=None, thn=None, brick='no', hours='Saturday 8 a.m.; Sunday 7:30 and 10:30 a.m.',
+  arch='Gordon & Madden', builder='Roda Hogan', archw='Register nomination: Gordon & Madden, architects, with Rev. Stephen McPadden directing the design; Roda Hogan, builder'),
+
+N('first-baptist-church-geneva','First Baptist Church','Geneva','wny','worship','standing',42.87119,-76.98731,'exact','view','drive','','1893–1894',
+  'The congregation, which marks its 200th year in 2025, first met in a wooden church on Milton Street, then bought the Merrill lot at Lewis and Main streets in 1892 and finished this Romanesque Revival church in 1894. The women\'s Ladies Improvement Society raised much of the money and paid the last $500 of the mortgage, which the church burned in January 1905.',
+  look='Brick with limestone accents, a crowd of towers, turrets and cross gables, and two massive square towers flanking the front (Wikipedia, from the Register nomination). Still an active church; interior not checked.',
+  hook='',
+  accn='134 North Main Street at Lewis Street; street parking. No service times read.',
+  links=[W('First Baptist Church (Geneva, New York)'), NR('02001118','First Baptist Church'), ['Historic Geneva: the Ladies Improvement Society','https://historicgeneva.org/?p=11266']],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='H. M. Hubbard', archw='National Register record (architect Hubbard, H.M.)'),
+
+N('geneva-armory','Geneva Armory','Geneva','wny','civic','standing',42.86723,-76.9859,'exact','view','drive','','1892–1906',
+  'Isaac G. Perry designed the first armory here, of red brick on a rough stone foundation, built in 1892 for the 34th Separate Company. The legislature paid for an expansion finished in 1906 under George L. Heins that tripled it and added the off-centre ten-sided tower with battlements; a long drill shed is at the back. It is still a National Guard armory, home of Troop A, 2nd Squadron, 101st Cavalry, and a reader\'s comment on Historic Geneva cites a book saying Italian prisoners of war were held here from 1943 to 1945.',
+  look='A long five-story hip-roofed administration building with the castle-like 4½-story tower and arched doors and windows, and a 1½-story gable-roofed drill shed behind; a garage was added to the north after the Second World War.',
+  hook='',
+  accn='300 Main Street; a working New York Army National Guard armory, not open to visitors. Look from the street.',
+  links=[W('Geneva Armory'), NR('95000082','Geneva Armory'), ['NY Military Museum: Geneva Armory','https://museum.dmna.ny.gov/armories-arsenals/geneva-armory'], ['Historic Geneva: the armory, form and function','https://historicgeneva.org/?p=1237']],
+  conf='mixed', th=None, thn=None, brick='yes', bcol='red', hours='',
+  arch='Isaac G. Perry; George L. Heins', archw='National Register record and the Military Museum page: Perry, original construction; Heins, 1906 alteration and expansion'),
+
+N('bank-of-geneva','Bank of Geneva','Geneva','wny','civic','standing',42.86598,-76.98494,'exact','view','drive','','1831',
+  'The Bank of Geneva, founded in 1817, built this temple-front bank about 1831, probably to a local builder\'s design; its state nomination calls it one of the state\'s earliest surviving Classical temple-form bank buildings. The bank moved out about 1864, and the building was a house, the offices of R. G. Chase & Co.\'s nursery (1885 to 1903) and the Kennedy & Kennedy funeral home, which added a large rear room. From 1921 to 2025 it was the clubhouse of the Geneva Woman\'s Club, which named that room Lewis Hall; the club sold it in 2025 and the state nominated it in 2026.',
+  look='A two-story brick front behind a full-height portico of four slender, unfluted Roman Ionic columns, with Federal-style door and mantels. The 2026 form calls it vacant, with an apartment conversion under way.',
+  hook='A Woman\'s Club met in Geneva\'s first bank for 104 years.',
+  accn='336 South Main Street. Private; look from the sidewalk.',
+  links=[['State Review Board form, September 2026','https://parks.ny.gov/sites/default/files/2026-09/SRB_Sept2026_BankOfGeneva.pdf'], ['Finger Lakes 1: Geneva site nominated (2026)','https://www.fingerlakes1.com/2026/09/11/geneva-clifton-springs-and-hammondsport-sites-nominated-for-historic-registers/']],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('us-post-office-geneva','United States Post Office (The Vineyard mural)','Geneva','wny','civic','standing',42.86771,-76.9832,'exact','open','drive','','1905–1906',
+  'Built in 1905 and 1906 under James Knox Taylor, Supervising Architect of the Treasury, this was the first post office in New York State in the Colonial Revival style, and one of 13 in the state from his office. In 1942 Peter Blume\'s mural "The Vineyard" was installed inside.',
+  look='A symmetrical one-story building of red brick trimmed with limestone; the entrance portico has four Doric columns under a full Doric entablature and a pediment with a round window. The mural is in the lobby.',
+  hook='',
+  accn='67 Castle Street, downtown; a working post office, so the lobby is open in post office hours (not read).',
+  links=[W('United States Post Office (Geneva, New York)'), NR('88002523','US Post Office--Geneva')],
+  conf=None, th=None, thn=None, brick='yes', bcol='red', hours='?',
+  arch='James Knox Taylor; Louis A. Simon', archw='National Register record (Taylor, James Knox; Simon, Louis A.) and Wikipedia'),
+
+N('prouty-chew-house-geneva','Prouty-Chew House (Geneva History Museum)','Geneva','wny','landmark','standing',42.86216,-76.98296,'exact','open','drive','','c. 1829',
+  'A Federal-style brick house of about 1829 on South Main Street. The Prouty family remodelled it in the Renaissance Revival style; after Phineas Prouty Jr. died in 1891 it passed to his son, who sold it in 1902, and it was briefly the Pulteney Tea Room. Beverly Chew lived in it for about forty years and gave it to the Geneva Historical Society in 1960; it is now the Geneva History Museum of Historic Geneva.',
+  look='Brick walls, once painted yellow and since sandblasted back to the brick, a Renaissance Revival entry and a later Colonial Revival porch. Period rooms and exhibits inside.',
+  hook='',
+  accn='543 South Main Street, in the South Main Street historic district. Run by Historic Geneva; hours and the suggested $5 donation from its own page.',
+  links=[['Historic Geneva: the Prouty-Chew House','https://historicgeneva.org/?p=9034'], ['Historic Geneva: hours and admission','https://historicgeneva.org/visit/geneva-history-museum/hours-and-admission/'], ['Clio: Geneva History Museum','https://theclio.com/tour/748/3'], W('South Main Street Historic District (Geneva, New York)')],
+  conf=None, th=None, thn=None, brick='?', hours='July to October Monday to Friday 10 a.m. to 4 p.m.; November to June Tuesday to Friday 10 to 4; Saturday noon to 4 all year'),
+
+N('washington-street-cemetery-geneva','Washington Street Cemetery','Geneva','wny','burial','standing',42.86265,-76.9907,'site','public','walk','cemeteries','1832',
+  'The village bought this ground in 1832, when the Pulteney Street burying ground was running out of room, and added to it in 1844; the first burial was Augusta Matilda Merrell, who died on September 28, 1832, though some stones carry older dates, likely reburials. It holds about 2,200 burials, nearly all from 1832 to the 1950s, and the last was in 2010. The city owns it, and it was never fenced, so volunteers have done most of the repair after vandalism.',
+  look='Rows of nineteenth-century stones and, at the entry, a cast-iron arch of the 1840s or 1850s (Wikipedia); Historic Geneva says the ironwork gate was hit by a truck and was repaired and put back in 2017.',
+  hook='',
+  accn='Owned by the City of Geneva (Historic Geneva\'s brief history, which also says it was never enclosed); on Washington Street. Street parking; no hours read.',
+  links=[W('Washington Street Cemetery'), NR('02000616','Washington Street Cemetery'), ['Historic Geneva: brief history','https://historicgeneva.org/wp-content/uploads/2021/11/Brief-History-WSC.pdf']],
+  conf=None, th=None, thn=None, brick='?', hours=''),
+
+N('geneva-on-the-lake-nester-house','Geneva on the Lake (Nester House)','Geneva','wny','hotel','standing',42.84876,-76.9796,'exact','open','drive','hotels','1910–1914',
+  'Byron M. Nester built this villa on Seneca Lake to designs by Lewis Colt Albro and Harrie T. Lindeberg, a reduced copy of the 1592 Villa Lancellotti at Frascati near Rome. The Capuchin friars bought it in 1949 and ran a seminary, adding a chapel wing and a dormitory wing; empty from 1974 to 1979, it was turned into apartments and a small resort that opened on Thanksgiving Day 1981.',
+  look='A three-story U-shaped villa of brick and concrete block under stucco, with Italian marble fireplaces, tapestries, Ionic columns and coffered ceilings inside, and a formal garden laid out in the 1930s with Pitkin and Weinrichter of Rochester: a lawn parterre and a pool framed by columns with clay jars, looking down to the lake.',
+  hook='A Renaissance villa from outside Rome, rebuilt small on Seneca Lake.',
+  accn='Geneva on the Lake resort, 1001 Lochland Road (Route 14) south of the city, with its own parking. A working hotel; the hours of the dining room were not read.',
+  links=[W('Nester House (Geneva, New York)'), NR('84002873','Nester House'), ['Geneva on the Lake: history','https://genevaonthelake.com/our-history/']],
+  conf='mixed', th=None, thn=None, brick='no', bcol='maybe', hours='?',
+  arch='Lewis Colt Albro; Harrie T. Lindeberg', archw='National Register record (Albro, Louis Colt; Lindeberg, Harrie T.) and the resort\'s history page'),
+
+N('ashcroft-geneva','Ashcroft','Geneva','wny','landmark','standing',42.85338,-76.98627,'exact','view','drive','','1862',
+  'A large Gothic Revival country house, with the grounds round it, designed by Calvert Vaux in 1862. Historic Geneva says Amon Langdon hired Vaux to turn his country cottage on Jay Street into a Gothic villa.',
+  look='Two and a half stories of brick under a steep slate roof with projecting eaves, set well back on what were landscaped grounds (Wikipedia, from the Register nomination). Interior not checked.',
+  hook='',
+  accn='112 Jay Street. A private house: look from the street.',
+  links=[W('Ashcroft (Geneva, New York)'), NR('75001218','Ashcroft'), ['Historic Geneva: architecture in Geneva (2017)','https://historicgeneva.org/wp-content/uploads/2019/03/Architecture-2017-landscape-for-web.pdf']],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='Calvert Vaux', archw='National Register record (Vaux, Calvert) and Wikipedia'),
+]
+
+PIN_NOTES={
+ 'belhurst-castle-geneva':'OpenStreetMap\'s Belhurst Castle building (historic=building), 380 m from the Register point.',
+ 'parrott-hall-geneva':'OpenStreetMap\'s Parrott Hall building on the Cornell AgriTech campus.',
+ 'smith-opera-house-geneva':'OpenStreetMap\'s theatre at 82 Seneca Street; the Wikipedia point was 250 m south.',
+ 'smith-observatory-geneva':'OpenStreetMap\'s Smith Observatory building at 618 Castle Street, beside the 1932 marker.',
+ 'geneva-hall-trinity-hall-hobart':'Between OpenStreetMap\'s Geneva Hall and Trinity Hall buildings, 40 m apart on the old quad.',
+ 'st-peters-episcopal-geneva':'OpenStreetMap\'s Saint Peter\'s Memorial Church on Genesee Park.',
+ 'st-francis-de-sales-geneva':'OpenStreetMap\'s building at 130 Exchange Street, the church\'s address.',
+ 'st-stephens-church-geneva':'Moved 45 m south from the address point for 48 Pulteney Street, which fell on the street corner, onto the cross-shaped church with the red tile roof that the nomination describes, on the leaf-off aerial.',
+ 'first-baptist-church-geneva':'OpenStreetMap\'s building at 134 North Main Street.',
+ 'geneva-armory':'OpenStreetMap\'s armory at 300 Main Street.',
+ 'bank-of-geneva':'OpenStreetMap\'s address point for 336 South Main Street.',
+ 'us-post-office-geneva':'OpenStreetMap\'s post office at 67 Castle Street.',
+ 'prouty-chew-house-geneva':'OpenStreetMap\'s building at 543 South Main Street.',
+ 'washington-street-cemetery-geneva':'Middle of OpenStreetMap\'s cemetery outline.',
+ 'geneva-on-the-lake-nester-house':'OpenStreetMap\'s building at 1001 Lochland Road.',
+ 'ashcroft-geneva':'OpenStreetMap\'s building at 112 Jay Street.',
+}
