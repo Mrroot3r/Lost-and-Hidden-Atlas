@@ -1,7 +1,7 @@
 # Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
 # the rules). id: (architects separated by "; ", builder or '', how it is known)
 ARCH={
- 'american-grain-complex':('James Stewart & Company', '', 'Wikipedia, American Grain Complex: the infobox gives the architects as James Stewart & Company.'),
+ 'american-elevator-silo-city-buffalo':('James Stewart & Company', '', 'Wikipedia, American Grain Complex: the infobox gives the architects as James Stewart & Company.'),
  'belmar-public-library-carnegie':('Edward Tilton', '', "Belmar Public Library's own history page: 'The building is Colonial in style and Edward Tilton of New York was the architect', and the Carnegie Corporation adopted the plans as a standard. (Wikipedia's page on the library answered 429.)"),
  'bridge-a-249-cloudcroft-nm':('', 'Alamogordo and Sacramento Mountains Railroad', "Wikipedia, Mexican Canyon Trestle: 'Built by Alamogordo & Sacramento Mountains Railroad', one of 51 trestles the railroad built. The Park Service record (NRIS 15000948) names no architect."),
  'carroll-mansion-leavenworth-ks':('', '', "Looked: Read the City of Leavenworth's Carroll Mansion Museum page: names no architect or builder. The historical society's contact page answered 404 (gone, not a refusal)."),
