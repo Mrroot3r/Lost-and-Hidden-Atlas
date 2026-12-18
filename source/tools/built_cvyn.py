@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'albright-memorial-library-scranton':('', '', '', '', 'Later: Wikipedia answered 429; Lackawanna library page read, gives no cornerstone or opening date', ''),
+ 'biltmore-house-asheville':('', '', '1895-12-24', 'opened', "Wikipedia, Biltmore Estate: 'Construction of the house began in 1889'; 'Vanderbilt opened his opulent estate on Christmas Eve of 1895 to family and friends'", '', '1889'),
+ 'carnegie-library-swissvale':('', '', '1918-02-04', 'opened', "Carnegie Free Library of Swissvale, About page: 'opened for business on February 4, 1918'", ''),
+ 'clearwater-cpr-water-tower':('', '', '', '', 'Looked: Read Manitoba heritage page and MHS page: built 1910 (bare year), no start or finish dates', ''),
+ 'dwight-house-auburn':('', '', '', '', "Looked: Read Wikipedia: only 'completed 1871' category, no dated start or finish", ''),
+ 'east-orange-elmwood-branch-carnegie':('', '', '1912', 'completed', "East Orange Public Library, About us: 'the Elmwood Branch [was completed] in 1912' (year only)", ''),
+ 'enfield-shaker-village':('', '', '', '', 'Looked: Read Wikipedia: Shakers lived there 1793-1923; no construction dates for the Great Stone Dwelling', ''),
+ 'eureka-carnegie-library-ks':('', '', '', '', 'Looked: Read City of Eureka page and NRHP form: opened 1914, grant 1913; no cornerstone, start or dated finish', ''),
+ 'fitzgerald-bottling-works-troy':('', '', '', '', 'Looked: Read historypointer record: no construction dates', ''),
+ 'herschell-carrousel-factory-museum':('', '', '', '', 'Looked: Read Wikipedia: no dated start or finish for the factory', ''),
+ 'hotel-broadalbin':('', '', '', '', "Looked: Read Wikipedia: only 'completed 1854/1881' category lines, no dated start or finish", ''),
+ 'indian-mission-church-harbeson':('', '', '', '', 'Looked: Read Delaware Public Archives marker page: constructed 1881, new building 1921; no start/finish dates', ''),
+ 'lackawanna-county-courthouse-scranton':('', '', '', '', "Looked: Read Wikipedia: only 'completed in 1884' category, no dated start or finish", ''),
+ 'loon-lake-mountain-fire-tower':('', '', '', '', 'Looked: Read Wikipedia: steel tower erected 1917, replacing a wooden one built 1912; years only, no start/finish dates', ''),
+ 'madison-public-library-me-carnegie':('', '', '1906', 'completed', "Town of Madison library history page: 'It was completed in 1906, and ready for occupancy in January, 1907'", 'Same page: dedicatory exercises held January 2, 1907'),
+ 'oakley-upperville':('', '', '1857', 'completed', "Virginia Dept of Historic Resources, Oakley: 'Completed in 1857'", ''),
+ 'old-post-office-dc':('', '', '1899', 'completed', "Wikipedia, Old Post Office (Washington, D.C.): 'Construction began in 1892, and the building was complete in 1899' (years only)", '', '1892'),
+ 'pickler-mansion-faulkton':('', '', '', '', 'Later: Faulkton tourism page read, no dates; Wikipedia and NRHP nomination not opened', ''),
+ 'pugwash-train-station':('', '', '', '', 'Later: historicplaces.ca page reset the connection (ConnectionResetError); no other source', ''),
+ 'tannehill-ironworks-al':('', '', '1862', 'completed', "Wikipedia, Tannehill Ironworks: the three blast furnaces 'built by ... Moses Stroup from 1859 to 1862' (years only)", '', '1859'),
+ 'wheel-of-fortune-leipsic':('', '', '', '', 'Looked: Read Wikipedia: no construction dates given', ''),
+}
