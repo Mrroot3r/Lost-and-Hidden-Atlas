@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'arrowrock-dam-idaho':('', '', '1915', 'completed', "Wikipedia, Arrowrock Dam: 'Work began on the Arrowrock Dam in early 1912'; opening date 1915. The ASCE marker (HMdb) says 'Completed in 1915'.", "Wikipedia's infobox says construction began 1911 (the body says work began in early 1912).", '1912'),
+ 'atlantic-union-college':('', '', '', '', 'Looked: Wikipedia, Atlantic Union College: a campus with buildings of many years; no single start or finish date for the place.', ''),
+ 'barrington-woolen-mill':('', '', '', '', 'Looked: Canadian Register of Historic Places: a large building was constructed in 1882 and the mill was operational by 1884; years only, no day or month.', ''),
+ 'catskill-game-farm':('', '', '', '', 'Looked: Wikipedia: Catskill Game Farm opened in 1933; a business, with no building start or finish dates.', ''),
+ 'crown-point-forts':('', '', '', '', 'Looked: Wikipedia, Fort Crown Point, and NYS Parks page read: no cornerstone, groundbreaking or finish dates given for the fort.', ''),
+ 'danascara-place-tribes-hill':('', '', '', '', 'Later: Park Service form asset ea7d03a9 gave nothing (503 from the Park Service that run); HMdb page gave no dates.', ''),
+ 'fort-bridger-wy':('', '', '', '', 'Looked: Wikipedia and Wyoming State Parks pages read: fort founded 1843 and developed over decades; no start or finish date for a building.', ''),
+ 'fourth-ward-school-nv':('', '', '', '', "Looked: Wikipedia, Fourth Ward School, and the museum's visit page read: built 1876, year only; no cornerstone, start or dedication date.", ''),
+ 'georgia-state-capitol':('', '', '1889-03', 'completed', "Wikipedia, Georgia State Capitol: 'Work completed in March 1889.' The page read gives no start date.", ''),
+ 'graham-brush-log-house':('', '', '', '', 'Looked: Wikipedia, Little Nine Partners Historical Society and HMdb pages read: 18th-century house, no construction start or finish date.', ''),
+ 'independence-boulevard-christian-church-kc':('', '', '', '', "Later: National Park Service form (14001158_text) and the form.py record answered HTTP 503; the church's own page ibcckc.org gives no dates.", ''),
+ 'lahontan-dam-fallon-nv':('', '', '1915', 'completed', "Wikipedia, Lahontan Dam: construction began in 1911 as part of the Truckee-Carson Project; 'when it was completed in 1915' it was the largest earth-fill dam in the United States.", '', '1911'),
+ 'mosquito-schoolhouse-bristols-hope':('', '', '', '', 'Looked: Canadian Register of Historic Places: constructed between 1818 and 1828; no start or finish date.', ''),
+ 'oak-tower-bell-telephone-kc':('1917', '', '1920', 'completed', 'Wikipedia, Oak Tower: ground was broken in 1917; construction was delayed by the First World War and was not completed until 1920 (the original 14-storey tower).', 'The Atlas write-up says sources differ between 1919 and 1920; the Wikipedia page read here says 1920. An addition finished in 1929 doubled the height.'),
+ 'old-stone-church':('', '', '1892-05-19', 'dedicated', 'Wikipedia, Old Stone Church (West Boylston): the present church was built on the site of one destroyed by fire in 1890; dedication was set for March 17, 1892, but a fire badly damaged the interior and it was postponed to May 19, 1892. No start date given.', ''),
+ 'parson-thorne-mansion-milford':('', '', '', '', 'Looked: Wikipedia and Kent County Tourism pages: built about 1730-1735 (completed 1735 in a category); no start or finish date given.', ''),
+ 'peabody-college-campus-nashville':('', '', '', '', 'Later: Park Service record 66000723 answered HTTP 503 through form.py; Wikipedia page gave no dates.', ''),
+ 'pectol-works-house-ut':('', '', '', '', 'Later: Park Service record 100004223 answered HTTP 503 through form.py.', ''),
+ 'south-gilboa-station':('', '', '', '', 'Looked: Wikipedia, South Gilboa station: built 1905, a bare year; no cornerstone, groundbreaking, start or finish date.', ''),
+ 'st-anne-shrine-fall-river':('', '', '1906-07-04', 'dedicated', 'Wikipedia, St. Anne Shrine of Fall River: work began on the upper church on July 17, 1902; the exterior was completed in June 1904 and the church was formally dedicated July 4, 1906.', 'Wikipedia also says construction of the complex began in 1891 (the lower church); the start here is the upper church, whose date is given as July 17, 1902.', '1902-07'),
+ 'waupaca-carnegie-library':('', '', '', '', 'Looked: Wisconsin Historical Society record (year built 1914) and Wikipedia read: years only, no cornerstone, start or dedication date.', ''),
+}
