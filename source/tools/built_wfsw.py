@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bement-billings-farmstead-newark-valley':('', '', '', '', 'Looked: Wikipedia read: one-room cabin built about 1796, grew over the 19th century; no start/finish dates.', ''),
+ 'bourbon-county-courthouse-paris':('', '', '', '', 'Looked: NPS NRIS record page (npgallery 74000851) read: short record, no cornerstone, groundbreaking or finish date.', ''),
+ 'campbell-home-merriam-ks':('', '', '', '', 'Looked: Clio entry read: built 1860, rebuilt 1893 after fire; no exact start/finish dates.', ''),
+ 'central-orphanage-oxford':('', '', '', '', "Looked: Wikipedia read: only 'built 1915' for the orphanage building; no start or finish dates.", ''),
+ 'crawford-house-perryville':('', '', '', '', "Looked: HMdb marker 46248 read: only the marker's erecting body; no construction date.", ''),
+ 'croswell-parsons-paper-mill-ruin-new-baltimore':('', '', '', '', 'Later: Wikipedia answered HTTP 429.', ''),
+ 'erie-club-reed-mansion':('', '', '', '', 'Later: Wikipedia answered HTTP 429; SAH Archipedia read gave no start date.', ''),
+ 'first-methodist-tower-chattanooga':('', '', '1885', 'dedicated', 'HMdb marker for First Methodist Church: the church was started in 1881 and dedicated in 1885 by the congregation.', '', '1881'),
+ 'hendrick-martin-house-red-hook':('', '', '', '', 'Later: Wikipedia answered HTTP 429.', ''),
+ 'highball-signal-delmar':('', '', '', '', 'Looked: HMdb 39780 and Wikipedia read: a moved signal, no construction dates of a building.', ''),
+ 'little-joe-tower-corning':('', '', '', '', "Later: Wikipedia answered HTTP 429; HMdb gives only 'built in 1912'.", ''),
+ 'lone-jack-civil-war-museum-mo':('', '', '', '', "Looked: Lone Jack Historical Society page read: 'built in 1963', no start or finish dates.", ''),
+ 'long-point-lighthouse-twillingate':('', '', '', '', 'Later: historicplaces.ca connection reset.', ''),
+ 'mount-columbia-king-william':('', '', '', '', 'Looked: Virginia DHR page read: 1790s and 1830s sections, decades only.', ''),
+ 'old-gail-borden-library-elgin':('', '', '', '', 'Looked: historicelgin.com read: says the building was finally completed in 1894 at $15,000 as a library conversion of an 1870s residence; no start date and the finish is a bare year for a conversion.', ''),
+ 'old-warren-county-courthouse':('', '', '', '', 'Looked: Wikipedia Old Warren County Courthouse Complex read: built in five stages 1840s-1890s; no exact start or finish dates.', ''),
+ 'peter-tarr-furnace-weirton':('', '', '', '', "Looked: Wikipedia read: 'built in the 1790s'; no dates.", ''),
+ 'pine-grove-furnace-stack':('', '', '', '', 'Looked: DCNR Pine Grove Furnace history page read: no cornerstone, start or finish date for the stack.', ''),
+ 'sacred-heart-cathedral-newark-nj':('1898-01', '1899-06-11', '1954-10-19', 'consecrated', 'Wikipedia, Cathedral Basilica of the Sacred Heart (Newark): groundbreaking in January 1898, cornerstone laid June 11, 1899; infobox gives consecrated October 19, 1954; text says construction began 1899 and finished 1954.', ''),
+ 'st-john-baptist-chapel-naknek':('', '', '', '', "Looked: Wikipedia article read: only categories 'completed in 1914'; no cornerstone, start or dedication date.", ''),
+ 'waihee-church':('', '', '1858', 'completed', 'Wikipedia, Waihee Church: the church began construction in 1848 and was finished ten years later in 1858.', '', '1848'),
+}
