@@ -1,0 +1,20 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alpine-tunnel-station':('', '', '', '', "Wikipedia, Alpine Tunnel: 'Construction took place from 1880-1881, by Cummings & Co'; the tunnel was 'holed through' on July 26, 1881.", "Wikipedia gives no day for the tunnel's opening; it speaks of 'the time of its construction in 1882' (the write-up says it opened in 1882). Not recorded as a finish.", '1880'),
+ 'bishops-residence-gravelbourg':('', '', '', '', 'Looked: Canadian Register of Historic Places page read: no construction dates given.', ''),
+ 'christiansburg-institute':('', '', '', '', 'Looked: Wikipedia, Christiansburg Institute: only that the trades building was completed in 1902; no dates for the campus or its other buildings.', ''),
+ 'clippinger-hall-otterbein-carnegie':('', '', '1908-06-09', 'dedicated', "National Register nomination for the Carnegie Library at Otterbein University (Ohio History Connection PDF): 'It was completed on time, and a dedication ceremony was held on June 9, 1908'; the contractor Henry Karg was hired in July 1907 (no start of work is given).", ''),
+ 'copake-united-methodist-church':('', '', '', '', 'Looked: Wikipedia and the National Register record (form.py) read: church completed 1854 as a year only, no start or day.', ''),
+ 'dacres-hotel-walla-walla':('', '', '1899-11-01', 'opened', "Wikipedia, Dacres Hotel: the hotel was rebuilt from the ruins of the 1873 Stine House and 'officially opened for business on November 1, 1899'; no start of rebuilding is given.", 'Wikipedia: the earlier Stine House, the first three-story brick building in Walla Walla, opened in August 1873; the hotel reopened April 1, 1908 after a remodel.'),
+ 'district-school-7-coeymans-hollow':('', '', '', '', 'Looked: Wikipedia and the Ravena Coeymans Historical Society page read: built 1879 only, no cornerstone or opening day.', ''),
+ 'fort-foster-hillsborough-river':('', '', '1980-02', 'opened', "Wikipedia, Fort Foster (Florida): 'The fort was reconstructed on the site by the state and opened to the public in February 1980'; this is the reconstruction, not the 1836 fort.", ''),
+ 'fortress-of-louisbourg':('', '', '', '', "Looked: Wikipedia, Fortress of Louisbourg: walls 'constructed mainly between 1720 and 1740'; reconstruction began 1961 and continued into the 1970s; no cornerstone, groundbreaking or finish date for a building.", ''),
+ 'mcadam-railway-station':('', '', '', '', "Later: Wikipedia and the Canadian Register give only 'built in 1900-01' (no day); the station's own site mcadamstation.ca answered HTTP 403.", ''),
+ 'mill-museum-willimantic':('', '', '', '', 'Looked: Wikipedia pages for the museum and Jillson Mills read: no cornerstone, groundbreaking or finish dates for the mills.', ''),
+ 'mount-morris-dam':('', '', '1952', 'opened', "Wikipedia, Mount Morris Dam: infobox gives construction began 1948 and opening date 1952; text says it was built between 1948 and 1952 by the Corps of Engineers' Buffalo District.", '', '1948'),
+ 'poughkeepsie-almshouse':('', '', '', '', "Later: Wikipedia gives only 'built in 1868'; the library's page poklib.org answered with a connection reset.", ''),
+ 'royal-brewery-honolulu':('', '', '', '', "Looked: Wikipedia, Royal Brewery: designed 1899 by Hermann Steinmann, 'Built 1900' in the infobox; no cornerstone, start or opening date.", ''),
+ 'trans-allegheny-lunatic-asylum-weston':('', '', '1881', 'completed', "Wikipedia, Trans-Allegheny Lunatic Asylum: 'Construction began in late 1858 and was initially conducted by prison laborers'; 'not completed until 1881'.", 'Wikipedia: opened to patients in 1864; the 200-foot clock tower was completed in 1871 and separate rooms for black patients in 1873.', '1858'),
+ 'utsayantha-fire-tower':('', '', '', '', "Looked: Wikipedia (Utsayantha Mountain), HMdb marker 5402 and CNY Hiking read: only restoration work 2004-2005 dedicated July 2005; no date for the 1934 tower's building.", ''),
+}
