@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bradys-bend-iron-furnaces-pa':('', '', '', '', 'Later: Wikipedia answered HTTP 429; other sources not reached', ''),
+ 'camden-carnegie-library-sc':('', '', '', '', 'Later: scpictureproject.org answered HTTP 403; Wikipedia list not checked', ''),
+ 'copper-king-mansion-butte':('', '', '1888', 'completed', "The Copper King Mansion's own website: 'W. A. Clark began construction on this mansion in 1884 and it was completed in 1888'.", '', '1884'),
+ 'dubose-memorial-church-training-school-monteagle-tn':('', '', '', '', 'Looked: Read the National Register form text: no groundbreaking, cornerstone or finish date.', ''),
+ 'durham-carnegie-library-nc':('', '', '', '', "Looked: Read Open Durham: 'completed construction in 1921 at a cost of $40,000'; year only, no start.", ''),
+ 'electric-works-fort-wayne':('', '', '', '', 'Looked: Read Indiana Landmarks page: no start or finish date for the original 1883 works.', ''),
+ 'fort-union-nm':('', '', '', '', 'Looked: Read Wikipedia: first fort begun August 1851, third fort began 1863; the place covers all forts and the page gives no finish dates. Hesitated, nothing recorded.', ''),
+ 'hampton-furnace-ruins':('', '', '', '', 'Looked: Read Pinelands Alliance page: no start or finish date.', ''),
+ 'hayward-grist-mill-cohoes':('', '', '', '', 'Looked: Read Spindle City brochure: no start or finish date given for the mill.', ''),
+ 'ladd-school-kc':('', '', '', '', "Looked: Read the National Register nomination (2018): 'By 1912, a new masonry building opened'; 1922 addition. Years only, no start or day.", ''),
+ 'lucy-stone-home-site':('', '', '', '', 'Looked: Read West Brookfield Historical Commission page: no start or finish date for the house.', ''),
+ 'madison-sixth-ward-carnegie-library':('', '', '1913-03-25', 'opened', "Wisconsin Historical Society property record HI30028: 'The library opened on March 25, 1913'; 5,000 Carnegie grant, Foundation responded 1911. No start date given.", ''),
+ 'muheim-house-bisbee':('', '', '', '', "National Register nomination form (1978): 'Construction on the residence began in 1898' by Henry Showers, who was slow; by 1900 almost completed, additions to 1905. No finish date given.", '', '1898'),
+ 'norfolk-carnegie-library-ne':('', '', '1910-09', 'completed', "National Register nomination (1998): 'Construction of the building ... was begun in 1909 and completed in September of 1910'.", "Wikipedia's article on the library says it officially opened in November 1911.", '1909'),
+ 'old-ganong-candy-factory-st-stephen':('', '', '', '', 'Later: historicplaces.ca connection reset', ''),
+ 'port-washington-light-station':('', '', '', '', 'Looked: Read Port Washington Historical Society page: tower erected 1849, rebuilt 1860; years only, no start or finish dates.', ''),
+ 'saints-peter-and-paul-church-rochester':('', '', '', '', "Looked: Read Wikipedia: 'Built 1911, 1912, 1926' only; years, no start or finish.", ''),
+ 'sts-peter-paul-orthodox-buffalo':('', '', '', '', "Looked: Read the National Register nomination: gives 'constructed in 1932-33' and only newspaper titles about a cornerstone blessing (Dec 1932) and dedication (Oct 1933); no stated dates in its own text.", ''),
+ 'sun-life-building-montreal':('', '', '', '', "Looked: Read Wikipedia: 'completed in 1931 after three stages of construction'; year only, no start date.", ''),
+ 'tishomingo-state-park-ccc':('', '', '1939-05', 'opened', "Wikipedia, Tishomingo State Park: 'CCC Company 3497 began work creating the park in April 1935; the park opened to the public in May 1939'. Park works built over four years.", '', '1935-04'),
+ 'waterville-public-library-carnegie':('', '', '', '', 'Later: watervillelibrary.org history page answered HTTP 409, necarnegies.com connection reset, Colby page 403', ''),
+ 'woods-landing-dance-hall':('', '', '', '', 'Looked: Read Wikipedia article: gives only year category 1932, no start or finish date.', ''),
+}
