@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'akin-free-library-pawling':('', '', '', '', "Looked: Read Wikipedia and the National Register record: Wikipedia gives only a category 'completed in 1908'; the form is not digitized; no cornerstone, start or opening date.", ''),
+ 'bishops-machine-shop-summerside':('', '', '', '', "Looked: Read the Culture Summerside page: it gives only that the building opened as a museum in summer 2006; no date for the building's own construction.", ''),
+ 'cathedral-our-lady-of-lourdes-spokane':('', '1903', '1908', 'completed', "Wikipedia, Cathedral of Our Lady of Lourdes (Spokane): 'The parish laid the cornerstone for the present church building in 1903'; its infobox gives 'Completed 1908'.", 'The Atlas write-up gives completed 1907 and dedicated 1908; the Wikipedia page read gives only 1908 as the completion.'),
+ 'checkerboard-inn-monroe-ny':('', '', '', '', "Looked: Read Wikipedia and the National Register record: only 'about 1790 to 1810' and 'completed in 1790' as a category; no cornerstone or finish date.", ''),
+ 'cornell-steamboat-shops-kingston':('', '', '', '', 'Looked: Read the Historical Marker Database marker and Wikipedia: three sections built about 1875, 1901 and 1961; years only, no cornerstone, start or finish date.', ''),
+ 'fallsburg-tunnel-ow':('', '', '', '', "Looked: Read the Sullivan O&W Rail Trail pages: say only 'constructed in 1886'; no start or finish date.", ''),
+ 'first-presbyterian-church-topeka':('', '', '', '', 'Looked: Read the Kansas Sampler page: about the Tiffany windows, no cornerstone, start or finish date for the building.', ''),
+ 'glenwood-state-school-ia':('', '', '', '', "Looked: Read Wikipedia (Glenwood Resource Center): the institution opened September 1, 1876 in the existing orphans' home; that is the institution, not a construction date for this building; no start or finish for buildings.", ''),
+ 'hubbard-memorial-hall-dc':('', '', '', '', 'Looked: Read the DC Preservation League page: it describes the later headquarters buildings (completed 1963, dedicated 1964); it gives no dates for Hubbard Memorial Hall itself.', ''),
+ 'isabella-furnace-office-luray':('', '', '', '', "Looked: Read the Virginia DHR nomination form: the office and spring house are dated 'ca. 1800' and the spring 'ca. 1787'; no cornerstone, start or finish date.", ''),
+ 'jarrell-plantation':('', '', '', '', "Looked: Read Wikipedia: gives only years for the plantation's buildings (the second house completed 1920 is not the main historic complex); no cornerstone or finish date for the site as a whole.", ''),
+ 'kent-iron-furnace':('', '', '', '', "Looked: Read Wikipedia (Eric Sloane Museum) only a category 'completed in 1826'; no cornerstone, start or finish date. The state page was not read.", ''),
+ 'number-18-school-marshall':('', '', '', '', "Looked: Read Wikipedia and the Virginia DHR page: both say only 'built in 1887'; no start or finish date.", ''),
+ 'okane-market-building-rochester':('', '', '', '', 'Looked: Read Wikipedia and the National Register record: they give only years (built 1878; significant years 1878, 1889, 1890), no cornerstone, start or finish date. The nomination form is not digitized.', ''),
+ 'old-city-hall-richmond':('1886', '', '1894', 'completed', "Wikipedia, Old City Hall (Richmond, Virginia): 'Ground was broken for the new structure in 1886'; it 'served as City Hall from its completion in 1894'.", ''),
+ 'old-methodist-church-chester':('', '', '', '', "Looked: Read the Canadian Register of Historic Places: 'built in circa 1881'; no start or finish date.", ''),
+ 'reuben-mcmillan-free-library-youngstown':('', '', '1910-12-03', 'dedicated', "Public Library of Youngstown and Mahoning County history page: the Main Library by architect Charles F. Owsley 'was dedicated Dec. 3, 1910'; no start date given.", ''),
+ 'saratoga-springs-post-office-city-hall':('', '', '', '', 'Looked: Read Wikipedia (post office: built 1910, NRHP) and WNYT (City Hall first opened to the public December 28, 1871). The entry covers two buildings (post office and city hall), so no single start or finish was recorded; no cornerstone or start dates given.', ''),
+ 'studebaker-fountain-south-bend':('', '', '1906-07', 'dedicated', "Indiana Landmarks, 'South Bend Revives Studebaker Electric Fountain' (2018): 'Crowds cheered in July 1906, when officials unveiled the grand fountain'; no start date given.", ''),
+ 'swinney-school-kc':('', '', '', '', 'Later: National Register form text from npgallery (13000838_text) came back only as the cover and first pages, with no statement of significance or construction dates, so no building date could be read.', ''),
+ 'wright-park-tacoma':('', '', '', '', "Looked: Read Wikipedia: the conservatory was 'built in 1907' and the park dates to 1886; years only, no cornerstone, start or finish date.", ''),
+}
