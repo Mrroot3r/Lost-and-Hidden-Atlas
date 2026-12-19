@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'alturas-carnegie-library-ca':('', '', '', '', 'Later: Not read; NPS cover document not tried.', ''),
+ 'bridgewater-iron-works':('', '', '', '', 'Looked: Read Wikipedia (Bridgewater Iron Works): history of the works from 1694; no construction start or finish date for a building.', ''),
+ 'cedar-island-light-east-hampton':('', '', '', '', 'Later: Wikipedia gives only year; Suffolk County page not read.', ''),
+ 'central-tech-high-school-syracuse':('', '', '', '', 'Looked: Read Wikipedia (Central Technical High School): built in 1900, first classes 1903; no cornerstone, groundbreaking or finish date.', ''),
+ 'clark-county-courthouse-springfield-oh':('', '', '', '', 'Later: Wikipedia gives no 1878 cornerstone or finish date; no other source reachable.', ''),
+ 'conrad-mansion-kalispell':('', '', '1895-11', 'completed', 'Wikipedia (Charles E. Conrad Mansion) says: construction of the home began in 1892 and it was completed in November 1895.', '', '1892'),
+ 'dolge-factory-dolgeville':('', '', '', '', 'Later: Wikipedia has no dates; NPS 503; HMdb not tried.', ''),
+ 'empire-worsted-mills-jamestown':('', '', '', '', 'Looked: Read WRFA marker story and Post-Journal nomination article: mills operated 1896-1955; no construction or completion dates.', ''),
+ 'fort-decker-port-jervis':('', '', '', '', "Looked: Read Wikipedia and Minisink Valley Historical Society pages: house built 1793 from the fort's remains; year only, no start or finish.", ''),
+ 'fort-gibson-ok':('', '', '', '', "Looked: Read Oklahoma Historical Society and Wikipedia pages: fort established 1824, buildings 1840s-1870s; no date for a building's start or finish.", ''),
+ 'kansas-city-star-building-1729-grand-kc':('', '', '', '', 'Later: NPS form 503.', ''),
+ 'kents-hill-school-district':('', '', '', '', 'Later: Wikipedia gives Sampson Hall opened 1860 only; NPS 503.', ''),
+ 'memorial-hall-cumberland-university':('', '', '', '', 'Later: NPS record 503 (form.py); Wikipedia not read.', ''),
+ 'north-monroe-carnegie-library-spokane':('', '', '', '', 'Later: Wikipedia answered HTTP 429; NPS nomination not tried.', ''),
+ 'north-star-school-hamlin':('', '', '', '', 'Later: Wikipedia gives only 1844; NPS form 503.', ''),
+ 'northwest-davenport-turner-hall-ia':('', '', '', '', 'Later: Wikipedia gives no dates for the 1882 building beyond a July 4, 1882 fire of the earlier hall; NPS 503.', ''),
+ 'plainview-carnegie-library-ne':('', '', '', '', 'Later: NRHP pdf 503, libraries.ne.gov connection reset; Wikipedia gives only 1916-1917.', ''),
+ 'rock-run-grist-mill':('', '', '', '', 'Looked: Read Maryland DNR park history and HMdb marker: no cornerstone, groundbreaking or completion date for the mill.', ''),
+ 'rockville-centre-carnegie-library':('', '', '', '', 'Later: Library finding aid read, no dates; Wikipedia list not read.', ''),
+ 'sacred-heart-church-portland-me':('', '', '1915', 'completed', 'Wikipedia (Sacred Heart Church, Portland, Maine) says it was built between 1896 and 1915; its category lists it as completed in 1915.', "Wikipedia: the building's first Mass was held April 4, 1897, so it was in use long before it was finished.", '1896'),
+ 'saint-james-trois-rivieres':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: presbytery 1742, church 1754 (year only); no start or finish dates.', ''),
+ 'wapsipinicon-mill':('', '', '', '', 'Later: Wikipedia gives only 1867; brochure page had no text.', ''),
+}
