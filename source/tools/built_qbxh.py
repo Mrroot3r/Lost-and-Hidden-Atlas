@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'albion-normal-school':('', '', '', '', 'Looked: Read Wikipedia and the Register nomination: first building 1894, normal school established 1893, later buildings by year only; no start or finish day.', ''),
+ 'alexander-chapel-bonavista':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: construction dates given as 1897 to 1901 (a register range, built by Ronald Strathie); no start or finish stated as such.', ''),
+ 'blue-ridge-sanatorium-charlottesville-va':('', '', '', '', 'Looked: Read Wikipedia: officially opened in 1920, construction continued some years; no start date or day.', ''),
+ 'caswell-county-courthouse-yanceyville':('', '', '1861', 'completed', "State Historic Preservation Office National Register form (CS0001): 'The Caswell County Courthouse was completed in 1861 at a cost of slightly more than $23,000'; the county court ordered a new building in July 1857.", 'Wikipedia says built between 1858 and 1861.'),
+ 'cornwall-furnace-cedar-bluff':('', '', '', '', 'Looked: Read Wikipedia: only the year 1862 for completion; no start or finish date.', ''),
+ 'diplomat-mine-forestburg':('', '', '', '', 'Looked: Read Canadian Register: shovel built 1927, erected 1937 and moved 1950; a machine record with no start or finish dates for a structure.', ''),
+ 'eagles-store-west-yellowstone':('', '', '1930', 'completed', "Wikipedia, Eagle's Store: 'The current structure, begun in 1927 and completed in 1930', designed by Fred F. Willson.", '', '1927'),
+ 'empress-hotel-victoria':('', '', '1908-01-20', 'opened', 'Wikipedia, The Empress (hotel): built from 1904 to 1908, opening 20 January 1908.', '', '1904'),
+ 'old-covered-bridge-sheffield':('', '', '', '', 'Looked: Read Wikipedia and the town marker on HMdb: Wikipedia gives 1837, the marker says it was ordered built in 1854; neither gives a groundbreaking, cornerstone or finish date.', ''),
+ 'prince-edward-battery':('', '', '', '', 'Looked: Read Canadian Register: construction date 1805 only, magazine built before 1868; no start or finish date.', ''),
+ 'salome-store-magdalena-nm':('', '', '', '', 'Looked: Read the Register form: both buildings constructed between 1913 and 1919 (range from Sanborn maps); no start or finish date.', ''),
+ 'salt-sulphur-springs-union-wv':('', '', '', '', "Looked: Read the e-WV entry: the bathhouse and hotel were built 'about 1820'; no start or finish date.", ''),
+ 'senior-hall-columbia-mo':('', '', '', '', 'Looked: Read Wikipedia: built 1841 as a house; no start or finish date beyond the year.', ''),
+ 'sennett-federated-church':('', '', '', '', 'Looked: Read Wikipedia: church constructed in 1848, parsonage built 1818; no start or finish date beyond the year.', ''),
+ 'split-rock-park-wpa-garretson':('', '', '', '', 'Looked: Read the Register nomination: structures built 1935 and 1936 by year only; no start or finish day.', ''),
+ 'square-schoolhouse-nottingham':('', '', '', '', 'Looked: Read Wikipedia: built in 1850 (about 1850); no start or finish date beyond the year.', ''),
+ 'st-andrews-episcopal-new-berlin':('', '', '', '', 'Looked: Read HMdb marker and Evening Sun article: neither gives a cornerstone, start or finish date for the 1848 church.', ''),
+ 'st-helena-chapel-of-ease-ruins':('', '', '', '', 'Looked: Read Wikipedia: built 1740 only (year); no start or finish date.', ''),
+ 'stafford-cabin-chiricahua':('', '', '', '', 'Looked: Read the NPS historic resource study: Stafford built the log cabin himself in a hurry, but gives no start or finish date.', ''),
+ 'tampa-bay-hotel-plant-hall':('', '', '1891-02-05', 'opened', 'Wikipedia, Henry B. Plant Museum: built by Plant between 1888 and 1891; the 511-room hotel opened on February 5, 1891.', '', '1888'),
+ 'wachusett-dam':('', '', '1905', 'completed', 'Wikipedia, Wachusett Dam: construction started in 1897 and the dam was completed in 1905.', "The Atlas's own years say 1897 to 1908; the Wikipedia article on the reservoir was not read for that end year.", '1897'),
+ 'weston-farmstead-casanova':('', '', '', '', 'Looked: Read Wikipedia and the Weston site: original house about 1810, additions 1860, 1870, 1893; years only.', ''),
+ 'wheeler-house-elks-lodge-malone':('', '', '', '', 'Looked: Read the HMdb marker page: gives no construction dates.', ''),
+ 'yaquina-bay-lighthouse':('', '', '1871-11-03', 'opened', 'Wikipedia, Yaquina Bay Light: built in 1871 by Ben Simpson and first lit on November 3, 1871. No start date given.', ''),
+}
