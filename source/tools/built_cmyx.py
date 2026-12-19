@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'ashland-henderson':('', '', '', '', "Looked: Read Wikipedia's Ashland (Henderson) article: no groundbreaking, cornerstone or completion date.", ''),
+ 'beloit-college-carnegie-library-pettibone':('1903-12', '1904-05-27', '1905-01-05', 'dedicated', "Wisconsin Historical Society property record HI58040: 'ground was broken in December, 1903, the cornerstone was laid on May 27, 1904, and the building dedicated on January 5, 1905'.", ''),
+ 'castlewood-dam-ruins':('', '', '', '', "Looked: Read Wikipedia's Castlewood Canyon State Park article: dam 'built in 1890'; year only.", ''),
+ 'dover-friends-meetinghouse':('', '', '', '', 'Later: Wikipedia answered HTTP 429; no other source tried', ''),
+ 'first-presbyterian-waterloo':('', '', '', '', "Looked: Read Wikipedia's article: only a category 'completed in 1850'; no day or month dates.", ''),
+ 'fort-covington-border-station':('', '', '', '', "Looked: Read Wikipedia's border crossing article: station 'built 1933', hotel 1820; no start or finish days.", ''),
+ 'fort-craig-nm':('', '', '', '', "Looked: Read Wikipedia's Fort Craig article: no construction or completion dates for the buildings.", ''),
+ 'fort-de-soto-batteries':('', '', '', '', 'Later: Wikipedia answered HTTP 429; Pinellas page gave no dates', ''),
+ 'gold-dredge-8-fairbanks':('', '', '', '', "Looked: Read Wikipedia's Goldstream Dredge No. 8 article: only a category 'completed in 1927'; no start dates.", ''),
+ 'hagood-mill-pickens':('', '', '', '', "Looked: Read Wikipedia's Hagood Mill article: 'built (or rebuilt) in 1845'; year only, no start and finish.", ''),
+ 'holly-hall-elkton':('', '', '', '', "Looked: Read Wikipedia's Holly Hall article: only the category 'completed in 1810'; no start or finish dates.", ''),
+ 'ludington-house-lawrence-ks':('', '', '', '', 'Later: npgallery form answered 503', ''),
+ 'maine-state-house':('', '1829-07-04', '1832', 'completed', "Wikipedia, Maine State House: the cornerstone was laid on July 4, 1829, with Masonic ceremonies; 'the building was completed in 1832' (year only).", ''),
+ 'normanskill-farm-albany':('', '', '', '', 'Later: npgallery form answered 503; HMdb unread', ''),
+ 'oaklands-mansion-murfreesboro':('', '', '', '', "Looked: Read Wikipedia's Oaklands article: gives only the museum opening in the early 1960s, no construction dates.", ''),
+ 'odd-fellows-lincoln-lodge-syracuse':('', '', '', '', "Looked: Read Wikipedia's article: says only 'built in 1887'; no start or finish dates.", ''),
+ 'old-sugar-mill-koloa':('', '', '1841', 'completed', "Wikipedia, Old Sugar Mill of Koloa: a later mill 'was built from 1839 to 1841 on Waihohonu Stream' (years only).", '', '1839'),
+ 'pompey-centre-schoolhouse':('', '', '', '', 'Later: Wikipedia answered HTTP 429; npgallery 503', ''),
+ 'putnam-camp-st-huberts':('', '', '', '', 'Later: NRHP form (npgallery) answered 503; Wikipedia gave no dates', ''),
+ 'roswell-carnegie-library-nm':('', '', '', '', "Looked: Read Wikipedia's Roswell Carnegie Library article: no cornerstone or opening date of the building found in the matched lines; only the 1897 reading room and 1978 closing.", ''),
+ 'st-james-hotel-cimarron-nm':('', '', '', '', "Looked: Read Wikipedia's St. James Hotel article: 'first built in 1872'; no start and finish dates.", ''),
+ 'watkins-woolen-mill':('', '', '', '', 'Later: Wikipedia answered HTTP 429', ''),
+}
