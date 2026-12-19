@@ -96,8 +96,10 @@ if a[:1]==['later']:
     print('Recorded in %s: %s  a page would not open. %s'%(list(by)[0],pid,'It will be handed out again another day.' if n<L.TRIES else 'That is the second time, so it will not be handed out again.')); sys.exit(0)
 if a[:1]==['next']:
     n=int(a[1]) if len(a)>1 and a[1].isdigit() else 20
-    d=allrows(); W=A.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,A.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
-    print('%d place(s) name no architect or builder; the write-up of %d of them speaks of one. Here are %d:'%(len(W),sum(1 for s in W if A.rank(s)==0),min(n,len(W))))
+    d=allrows(); only='--tried' in a      # --tried: only the places behind a page that would not open, the ones left to rest after two tries too
+    W=A.tried(sites(),table()) if only else A.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,A.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
+    if only: print('%d place(s) wait behind a page that would not open. Here are %d:'%(len(W),min(n,len(W))))
+    else: print('%d place(s) name no architect or builder; the write-up of %d of them speaks of one. Here are %d:'%(len(W),sum(1 for s in W if A.rank(s)==0),min(n,len(W))))
     for s in W[:n]:
         print('\n%s\n    %s, %s (%s; %s)'%(s['id'],s.get('name',''),s.get('town',''),s.get('years','') or 'no years',s.get('cat','')))
         if A.speaks(s): print('    the write-up: "%s"'%A.speaks(s)[:260])

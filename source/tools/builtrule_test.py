@@ -148,6 +148,12 @@ ok('and the tool says the place has been tried twice and will rest',_re.search(r
 _r=_run('next','9'); ok('a place whose page failed twice is not handed out a third time',_r.returncode==0 and 'e-church' not in _r.stdout,_r.stdout[-300:])
 open(os.path.join(_T,'built_oldx.py'),'w').write("BUILT={\n 'f-store':('','','','','Looked: the county page refused the reader (403); nothing else read',''),\n}\n")
 _r=_run('next','9'); ok('an older record that says its page failed puts the place back in the queue',_r.returncode==0 and 'f-store' in _r.stdout and 'tried before' in _r.stdout,_r.stdout[-300:])
+# `next N --tried`: only the places behind a page that would not open, the ones left to rest after two tries among them. It is for a session
+# that has another road to those pages (the owner's own browser, December 2026), so the count of earlier tries does not shut them out.
+_r=_run('next','9','--tried'); _o=_r.stdout
+ok('next --tried lists the places whose page failed, the one tried twice too, and none that nobody has tried',_r.returncode==0 and 'e-church' in _o and 'f-store' in _o and 'tried before' in _o and 'a-library' not in _o and 'b-mill' not in _o and 'c-town' not in _o,_o[-500:]+_r.stderr[-200:])
+ok('and its first line says what the list is',_re.search(r'^2 place\(s\) wait behind a page that would not open',_o) is not None,_o[:160])
+_r=_run('next','1','--tried'); ok('next 1 --tried hands out one',_r.returncode==0 and len(_re.findall(r'(?m)^[a-z][a-z0-9-]+$',_r.stdout))==1,_r.stdout[-300:])
 open(os.path.join(_T,'.built_key'),'w').write('aaab')      # a file that sorts before the others
 _r=_run('set','e-church','--stone','1889-05-04','--done','1890-06','--kind','dedicated','--how','The diocese history, page 40, gives both dates'); _r2=_run('list')
 ok('dates found on a later try win over the failed looks, whichever file they are in',_r.returncode==0 and os.path.exists(os.path.join(_T,'built_aaab.py')) and _re.search(r'e-church\s+Built in',_r2.stdout) is not None,(_r.stdout+_r.stderr)[-200:]+_r2.stdout[-200:])
