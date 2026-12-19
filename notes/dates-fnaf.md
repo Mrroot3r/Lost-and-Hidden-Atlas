@@ -1,6 +1,6 @@
 # dates-fnaf: a dates session (job 10)
 
-25 places handed out by `built.py next 25`; 22 acted on, 3 left untouched (Fort Lowell, Sierra Silver Mine Tour, Mohawk Street houses and the Wynkoop-type sources not needed).
+25 places handed out by `built.py next 25`; 22 acted on, 3 left untouched (Fort Lowell, Sierra Silver Mine Tour, Mohawk Street houses).
 
 - **Got dates: 1.** Central State Hospital, Indianapolis: opened November 1848 (Wikipedia: "finally opened in November 1848 with a total of five patients"); no start date given.
 - **Looked, none: 16.** Sources read give only years or nothing: Île Verte lighthouse, Pooles Island light, Wolseley court house, Ridgeton Farm, Cadillac Carnegie library, Washington Hall ruins (Yellow Springs), Gabriels Sanatorium, Wynkoop House, Champion Mill, Old Fort Niagara, Manoir Papineau, Strang Line car barn, District School No. 3, Michigan State Prison, Black River Falls library, Bloomvale mill.
