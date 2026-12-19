@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'church-holy-cross-troy':('', '', '', '', 'Looked: Wikipedia, Church of the Holy Cross (Troy): gives only the year 1844 for the nave (a category) and dates for the 1848 chancel addition (completed late 1848, dedicated January 1849); no day or start for the nave.', ''),
+ 'cumberland-house-powder-magazine':('', '', '', '', 'Looked: Wikipedia, Cumberland House Provincial Park: powder magazine built in 1886, year only.', ''),
+ 'east-orange-franklin-branch-carnegie':('', '', '', '', 'Looked: East Orange Public Library about page says the Franklin Branch was completed in 1909 (year only); Wikipedia pages give no day for it. No start or exact finish.', ''),
+ 'ensemble-saint-joseph-de-beauce':('', '', '', '', 'Looked: Canadian Register of Historic Places: five buildings built between 1865 and 1911; no individual dates.', ''),
+ 'first-reformed-church-berne':('', '', '', '', 'Looked: HMdb marker (erected 1932) and albanyhilltowns Churches page read: no cornerstone or dedication dates for the 1832 church.', ''),
+ 'fort-flagler':('', '', '', '', 'Looked: Washington State Parks history page: construction contract awarded June 22, 1897 (a contract, not a start of work); no groundbreaking or completion date for the fort.', ''),
+ 'fort-lennox':('', '', '', '', 'Looked: Wikipedia and its Parks Canada pages read: no start or finish dates for the fort beyond the years in the write-up.', ''),
+ 'holland-land-vault-mayville':('', '', '', '', 'Looked: HMdb markers for the vault and land office: only marker dates (1936, 1971); no construction dates.', ''),
+ 'lanesfield-school-edgerton':('', '', '', '', 'Looked: Wikipedia and Johnson County page for Lanesfield School: say built 1869 only; no start or finish dates.', ''),
+ 'livingston-avenue-bridge':('', '', '', '', 'Looked: Wikipedia, Livingston Avenue Bridge: dates work begun April 1864 for the 1866 first bridge, not the 1901-02 present bridge; gives only years for the present one.', ''),
+ 'matthew-mclean-building-souris':('', '', '', '', 'Looked: Canadian Register of Historic Places page read: no construction start or finish dates.', ''),
+ 'old-main-franklin-marshall':('', '', '', '', 'Looked: Wikipedia says Goethean and Diagnothian Halls were completed in 1857 (year only); SAH Archipedia page gave no dates.', ''),
+ 'pawtucket-central-falls-station-1916':('', '', '1916-01-16', 'opened', 'Wikipedia, Pawtucket/Central Falls station: the new station opened for passengers on January 16, 1916; the page gives no start date.', ''),
+ 'pocahontas-county-courthouse-marlinton':('', '', '', '', 'Later: Park Service record 94000724 not read (form.py got no answer); Wikipedia gives only 1894.', ''),
+ 'port-royal-habitation':('', '', '', '', 'Looked: Canadian Register of Historic Places and Wikipedia: reconstruction construction date given as 1939 only.', ''),
+ 'poste-de-traite-lac-aux-allumettes':('', '', '', '', 'Looked: Canadian Register of Historic Places page read: no dated start or finish beyond the years given.', ''),
+ 'sac-city-carnegie-library-ia':('', '', '1913-02-24', 'opened', 'Carnegie Libraries in Iowa Project, Sac City: opening date Monday, February 24, 1913; its cornerstone date field is empty.', ''),
+ 'southern-cotton-oil-mill-natchitoches':('', '', '', '', 'Later: National Register nomination text at npgallery answered HTTP 503.', ''),
+ 'st-joseph-cathedral-buffalo':('', '1851-02-06', '1863-08-21', 'consecrated', 'Wikipedia, St. Joseph Cathedral (Buffalo): says the cornerstone was laid on February 6, 1851 and Bishop Timon consecrated the completed cathedral on August 21, 1863.', 'Wikipedia: dedicated July 1, 1855 though not complete; south tower completed summer 1862; its infobox lists Completed 1862.'),
+ 'st-josephs-academy-convent-portland-me':('', '', '', '', 'Later: Park Service record 100000806 not reachable; Maine MHPC and Portland Landmarks pages gave no dates.', ''),
+ 'thomasville-depot':('', '', '', '', 'Later: NPGallery/Park Service record 88000609 answered HTTP 503; Wikipedia page gives only the year 1914 (opened category).', ''),
+ 'us-post-office-des-moines':('', '', '', '', 'Looked: Wikipedia Civic Center Historic District article read: gives no cornerstone or opening date for the post office; Polk County page not read for dates.', ''),
+}
