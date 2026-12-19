@@ -3,6 +3,7 @@
    python3 tools/gaps.py mo                       Missouri: how many listings are left in each county, most first
    python3 tools/gaps.py mo "Pettis"              the listings left in Pettis County (name, kind, town, point, reference)
    python3 tools/gaps.py mo --near 39.10,-94.58   the counties nearest that point with enough left to work, nearest first
+   python3 tools/gaps.py mo --districts 12        the historic districts left in the state, a town's own centre first (the towns job)
 Run it BEFORE researching, right after the claim (tools/choose.py prints the same table for the state it drew). It takes
 under a minute and stands in for the comparison several sessions wrote for themselves; one spent an hour on it.
 A listing counts as left when no Atlas place is within 300 m of its point and none of the same name is within 3 km.
@@ -60,6 +61,31 @@ def table_lines(st,g,dry_now,near=None,n=3,passed=()):
     if dd: out.append('Marked DRY (given up in the last %d days; do not go there): '%dry.DAYS+', '.join(dd))
     out.append('Counties not named here have fewer than %d left or none: do not start a batch in one of them on Register lists alone.'%dry.LIMIT)
     return out,nx
+CORE=re.compile(r'(?i)\b(downtown|commercial|business|main street|courthouse|public square|town square|square|village|town|townsite|central|old town)\b')
+NOTTOWN=re.compile(r'(?i)\b(farm|farmstead|ranch|plantation|hospital|sanatorium|school|college|university|campus|cemetery|mill|mills|mine|mines|mining|camp|park|fort|estate|church|mission|parish|flats|apartments?|homestead|station|depot|bridge|dam|works|plant|factory|company|brewery|quarry|fairgrounds?|airport|arsenal|prison|penitentiary|asylum|orphanage|lodge|resort|hotel|library|suburb|subdivision|addition|parks|boulevards?|parkway)\b')
+SMALL=10      # a district that is not a town's centre is listed only with this many buildings on record: fewer is a farm, a row of flats, one street of houses
+def districts(g):
+    """the historic districts among the listings left, for the towns job (PROMPTS.md, job 14). The Register calls a town's old centre a
+    district, and a farm with four barns, and a suburb of four thousand houses. A town's own centre comes first: a district named
+    for its town, or for a downtown, a main street, a square, a village, and not for a farm, a hospital, a mill. The rest follow when
+    they are big enough to be a place and not a property. Each group is in a fresh order every time, so two runs seldom start alike."""
+    import random
+    a=[]; b=[]
+    for r in g:
+        if r.get('k')!='district' or re.search(r'(?i)\((boundary|additional documentation)',str(r.get('n') or '')): continue      # a boundary increase is a change to a district, not another one
+        n=str(r.get('n') or ''); town=re.sub(r'\s*\(.*\)\s*$','',str(r.get('town') or '')).strip(); cb=r.get('cb')
+        named=bool(town) and re.search(r'(?i)(?<![a-z])'+re.escape(town)+r'(?![a-z])',n) is not None
+        core=(named or bool(CORE.search(n))) and not NOTTOWN.search(n)
+        if core: a.append(dict(r,core=True))
+        elif isinstance(cb,(int,float)) and cb>=SMALL: b.append(dict(r,core=False))
+    random.shuffle(a); random.shuffle(b); return a+b
+def district_lines(st,name,g,n=12):
+    """what `gaps.py <state> --districts` prints"""
+    D=districts(g); out=['%s: %d historic district(s) the Atlas does not have, %d of them a town\'s own centre. Here are %d:'%(name,len(D),sum(1 for r in D if r['core']),min(n,len(D)))]
+    for r in D[:n]: out.append('  %-9s %-52s %s, %s County  %s  %.5f,%.5f  nearest Atlas place %.1f km%s'%(r.get('ref',''),str(r['n'])[:52],(r.get('town') or '?')[:22],r.get('county') or '?','%d buildings'%r['cb'] if isinstance(r.get('cb'),(int,float)) else 'size not on record',r['lat'],r['lon'],(r.get('far') or 0)/1000,'   TOWN CENTRE' if r['core'] else ''))
+    out.append('Read about one with  python3 tools/form.py <number>  (the record, the form, the state\'s copy). Check its name and its town against the place lists before writing (grep the id too): the town may be on the map already under another name.')
+    out.append('One that is not a place to walk (a farm, a campus), is gone, has nothing readable, or is on the Atlas already:  python3 tools/choose.py --skip <clone> %s <number> gone|nosource|notwanted|onatlas "<why or the Atlas id>"  and take the next.'%st)
+    return out
 if __name__=='__main__':
     a=sys.argv[1:]; near=None
     if '--near' in a:
@@ -67,6 +93,9 @@ if __name__=='__main__':
     if not a: sys.exit(__doc__)
     st=a[0].lower(); g,name=left(st)
     if g is None: print(name); print('NOT COUNTED. Judge the ground from what start.py prints and the sources you can open in the first ten minutes.'); sys.exit(0)
+    if '--districts' in a:
+        i=a.index('--districts'); n=int(a[i+1]) if len(a)>i+1 and a[i+1].isdigit() else 12
+        print('\n'.join(district_lines(st,name,g,n))); sys.exit(0)
     dn=dry.dry_regions(claim_lines())
     if len(a)>1:
         rows=[r for r in g if (r.get('county') or '').lower()==a[1].lower().replace(' county','')]
