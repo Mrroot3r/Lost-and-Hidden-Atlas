@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'black-river-falls-carnegie-library-museum':('', '', '', '', 'Looked: Read Wikipedia: completed 1915 as a year only', ''),
+ 'bloomvale-mill-ruins':('', '', '', '', 'Looked: Read Wikipedia (Bloomvale Historic District): mill and cider mill years only (1913), no day or month', ''),
+ 'cadillac-carnegie-library-museum':('', '', '', '', "Looked: Read Wikipedia and Wexford County Historical Society ('built in 1905-1906', 'completed in 1906'): years only, no cornerstone or dedication date", ''),
+ 'central-state-hospital-in':('', '', '1848-11', 'opened', "Wikipedia, Central State Hospital (Indiana): 'The Indiana Hospital for the Insane finally opened in November 1848 with a total of five patients.' No start date given.", "The write-up's 'opened in November 1848' agrees; Wikipedia gives no groundbreaking or cornerstone."),
+ 'champion-mill':('', '', '', '', 'Looked: Read Wikipedia: no cornerstone, groundbreaking or opening dates for 1888 or 1892 builds', ''),
+ 'district-school-3-castleton':('', '', '', '', 'Looked: Read Wikipedia: completed 1870 as a year only', ''),
+ 'gabriels-sanatorium-camp-gabriels-ny':('', '', '', '', 'Looked: Read Wikipedia (Gabriels, NY) and Adirondack Explorer: sanatorium opened 1897, no cornerstone or construction dates', ''),
+ 'hilton-head-rear-range-light':('', '', '', '', 'Later: NR nomination npgallery 85003349_text answered HTTP 503; Wikipedia read gives only the year (1880); lighthouse visit page gives no dates', ''),
+ 'manoir-papineau':('', '', '', '', 'Looked: Read Canadian Register page: restored and opened by Parks Canada, no construction dates', ''),
+ 'mansfield-training-school-ct':('', '', '', '', 'Later: npgallery 87001513 answered nothing; Wikipedia read gives only years (1860 Lakeville opening, 1917 merger)', ''),
+ 'merrimack-county-courthouse-concord-nh':('', '', '', '', 'Later: Wikipedia read gives only the year 1857 and 1907; npgallery 79000202 gave nothing readable', ''),
+ 'michigan-state-prison-jackson-mi':('', '', '', '', 'Looked: Read Wikipedia: prison opened 1839, no dated start or finish for the 1842 building', ''),
+ 'old-fort-niagara':('', '', '', '', 'Looked: Read Wikipedia (Fort Niagara): no dated start or finish for the surviving buildings', ''),
+ 'old-madison-county-jail-canton':('', '', '', '', 'Later: npgallery record 79001330 gave nothing readable (form.py printed nothing); SAH Archipedia not reachable from the shell', ''),
+ 'phare-ile-verte':('', '', '', '', "Looked: Read Wikipedia (Île-Verte Lighthouse): 'Completed in 1809' only; no month or start date", ''),
+ 'pooles-island-light':('', '', '', '', 'Looked: Read Wikipedia and Lighthousefriends: built/completed 1825 as a year only; no start or finish day', ''),
+ 'ridgeton-farm-taylors-island':('', '', '', '', 'Looked: Read Wikipedia: houses completed in 1860 as a year only; no start date', ''),
+ 'saugerties-steamboat-warehouses':('', '', '', '', 'Later: npgallery record 100001812 and its form answered HTTP 503', ''),
+ 'strang-line-car-barn-overland-park-ks':('', '', '', '', 'Looked: Read Wikipedia (Interurban) and Clio: railway opened 1906, car barn built 1906 as a year only', ''),
+ 'washington-hall-yellow-springs':('', '', '', '', "Looked: Read Historic Yellow Springs timeline: says Washington Hall was built 1777-1778 on Congress's order to improve hospitals, no dates for start or finish", ''),
+ 'wolseley-court-house':('', '', '', '', "Looked: Read Canadian Register page and the town's visitor page ('Built in 1894'); no start or finish dates", ''),
+ 'wynkoop-house-saugerties':('', '', '', '', 'Looked: Read Wikipedia: built about 1740 as a year only; no start or finish date', ''),
+}
