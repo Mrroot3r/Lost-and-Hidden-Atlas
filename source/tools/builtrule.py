@@ -100,6 +100,10 @@ def waiting(S,files_rows):
     """the places the dates job may hand out: nobody has looked, or the page failed fewer than lookrule.TRIES times"""
     rows,tries=merge(files_rows)
     return [s for s in S if wants(s) and _L.handout(s['id'],rows,tries,cls)]
+def tried(S,files_rows):
+    """the places behind a page that would not open, however often it was tried: for a session with another road to the page (the owner's own browser)"""
+    rows=merge(files_rows)[0]
+    return [s for s in S if wants(s) and s['id'] in rows and cls(rows[s['id']])==0]
 def wants(s):
     """is this place one the dates job asks about? A building that stands or is a ruin, with no dates yet"""
     return not str(s.get('id','')).startswith('lm-') and s.get('st') in ('standing','ruins') and s.get('cat') not in NOT_ASKED and not s.get('bd')

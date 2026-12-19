@@ -89,9 +89,11 @@ if __name__=='__main__':
         print('Recorded in %s: %s  a page would not open. %s'%(f,pid,'It will be handed out again another day.' if n<L.TRIES else 'That is the second time, so it will not be handed out again.')); sys.exit(0)
     if a[:1]==['next']:
         n=min(int(a[1]) if len(a)>1 and a[1].isdigit() else 12,HAND)
-        d=allrows(); W=R.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
+        d=allrows(); only='--tried' in a      # --tried: only the places behind a page that would not open, the ones left to rest after two tries too
+        W=R.tried(sites(),table()) if only else R.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
         said=re.compile(r'[^.]*\b(corner-?stone|ground was broken|broke ground|begun|construction began|completed|finished|dedicated|consecrated|opened|built (?:in|between|from))\b[^.]*\.',re.I)
-        print('%d place(s) wait for dates; %d of them were built within a year or three by their years and have a source to read. Here are %d:'%(len(W),sum(1 for s in W if R.rank(s)==0),min(n,len(W))))
+        if only: print('%d place(s) wait behind a page that would not open. Here are %d:'%(len(W),min(n,len(W))))
+        else: print('%d place(s) wait for dates; %d of them were built within a year or three by their years and have a source to read. Here are %d:'%(len(W),sum(1 for s in W if R.rank(s)==0),min(n,len(W))))
         for s in W[:n]:
             t=' '.join(str(s.get(k) or '') for k in('story','look')); m=said.search(t)
             print('\n%s\n    %s, %s (%s; %s)'%(s['id'],s.get('name',''),s.get('town',''),s.get('years','') or 'no years',s.get('cat','')))

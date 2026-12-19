@@ -72,6 +72,8 @@ r=run('next','5'); ok('a place whose page failed once is handed out again, with 
 open(os.path.join(T,'.archs_key'),'w').write('zzzz')
 r=run('later','d-mill','The county page timed out again'); two=[f for f in sorted(os.listdir(T)) if re.fullmatch(r'archs_[a-z]{4}\.py',f) and "'d-mill'" in open(os.path.join(T,f)).read()]
 ok('the second failure goes in that session\'s own file, and the place then rests',r.returncode==0 and len(two)==2 and 'not be handed out' in r.stdout and 'd-mill' not in run('next','5').stdout,(two,r.stdout[-200:]))
+r=run('next','9','--tried'); o=r.stdout
+ok('next --tried lists only places whose page failed, one tried twice among them',r.returncode==0 and 'd-mill' in o and 'tried before' in o and 'e-depot' not in o and 'a-bank' not in o and re.search(r'^1 place\(s\) wait behind a page that would not open',o) is not None,o[-400:]+r.stderr[-200:])
 open(os.path.join(T,'.archs_key'),'w').write('aaab')
 r=run('set','d-mill','Amos Reed','The mill history page says the millwright Amos Reed built it'); r2=run('list','Amos Reed')
 ok('a name found on a later try wins over the failed looks, whichever file it is in',r.returncode==0 and os.path.exists(os.path.join(T,'archs_aaab.py')) and 'd-mill' in r2.stdout,(r.stdout+r.stderr)[-200:]+r2.stdout[-200:])
