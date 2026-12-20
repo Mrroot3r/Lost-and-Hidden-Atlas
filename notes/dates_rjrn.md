@@ -1,0 +1,9 @@
+# dates_rjrn: dates job (scheduled run, December 20, 2026)
+
+25 places read from `built.py next 25`. Only `tools/built_rjrn.py` and this note are in the pull request.
+
+- **Dates recorded: 7.** Danville Carnegie library (opened 1904-11-07), Hearthstone Castle (begun fall 1895, completed 1899-06), Anderson Hall at Kansas State (excavation March 1878, finished 1884), Atlanta Federal Penitentiary (completed 1902-01), New York State Inebriate Asylum (begun 1857, opened 1864), Broadway Branch library in Cleveland (dedicated 1906-01-12), Middleport library (completed 1912).
+- **Looked, none: 15.** Cooper Landing Post Office, Fort Scammell, Bloomville church, Seven Springs, Alekoko fishpond, Palace Station, Colored Musicians Club, Mount Hope (New Baltimore), Ebenezer Baptist (Atchison), Kansas City Club, Bovill Opera House, Iron Mine Pond, Le Vieux Village, Morss Homestead, Miller Corsets factory. Sources read gave a bare year, an estimate or nothing.
+- **Later: 3.** Waveland (Wikipedia answered HTTP 429; NPS page gave nothing), Dixwell branch in New Haven (necarnegies.com reset the connection; the library's own history page gave no year in the lines read), Wawayanda Furnace (sussex.nj.us answered 404). Wikipedia answered 429 for four other pages at first; Bloomville and Seven Springs were then read through other pages or after a pause.
+- **Seems impossible: none.** No place was marked.
+- **Hesitations.** The asylum's Wikipedia page contradicts itself (construction "completed in 1864" and "not completed for another two years" after the first patients in 1864); recorded opened 1864 and the rest in the note. Anderson Hall: excavation March 1878 taken as the start of the north wing; the finish is the south wing's, 1884. Hearthstone's start is a season ("fall of 1895"), so only the year. Broadway Branch: a building permit applied for in August 1904 is not a start.
