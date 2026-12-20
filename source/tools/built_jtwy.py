@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bethesda-baptist-union-point':('', '', '', '', 'Looked: HMdb and National Register form read: no cornerstone or finish date for the 1815-1818 church.', ''),
+ 'campbell-continental-baking-building-kc':('', '', '', '', 'Looked: National Register form read: gives phases by year (1915, 1922, 1924, 1925) only; no start or finish day.', ''),
+ 'cathedral-basilica-st-augustine':('', '', '', '', 'Looked: Wikipedia read: no cornerstone or dedication day for the 1793-1797 church.', ''),
+ 'chatham-manor-falmouth':('', '', '', '', "Looked: Wikipedia read: 'completed in 1771 ... after about three years of construction'; no start or finish day.", ''),
+ 'eastern-colored-branch-library-louisville':('', '', '1914-01-28', 'opened', "BlackPast: 'The Eastern Colored Branch opened on January 28, 1914'.", ''),
+ 'emerson-bromo-seltzer-tower':('', '', '', '', "Looked: Wikipedia read: only 'completed in 1911' category; no start/finish day.", ''),
+ 'florida-state-capitol':('', '', '', '', 'Looked: Wikipedia says the historic capitol was completed in 1845 (year only), no start; no day given.', ''),
+ 'fort-dodge-carnegie-library-ia':('', '', '1903-10-15', 'opened', 'Carnegie Libraries in Iowa Project, Fort Dodge: Opening Date Thursday, October 15, 1903 (cornerstone date field is blank).', ''),
+ 'fort-st-joseph-ruins':('', '', '', '', 'Later: Wikipedia answered HTTP 429; Parks Canada not read.', ''),
+ 'matton-shipyard':('', '', '', '', 'Looked: Hudson River Maritime Museum page read: no construction dates matched.', ''),
+ 'old-bohemia-church-warwick':('', '', '', '', 'Later: Wikipedia answered HTTP 429; NRHP record not read.', ''),
+ 'old-post-office-concord-nh':('', '', '', '', "Looked: Wikipedia read: only category 'completed in 1884'; no cornerstone/finish day.", ''),
+ 'paramount-theatre-newark':('', '', '', '', 'Looked: Wikipedia read: says opened 1886 (year only).', ''),
+ 'plumerville-school-building':('', '', '', '', 'Looked: Read the National Register form text; it gives no cornerstone, groundbreaking or finish date beyond years.', ''),
+ 'pulperie-de-chicoutimi':('', '', '', '', 'Looked: La Pulperie website read: no construction start or finish date for the mill.', ''),
+ 'queensbury-mill-somersworth':('', '', '', '', "Looked: Wikipedia page read: only the category 'completed in 1884'; no start or finish day.", ''),
+ 'sanford-stower-houses-queensbury':('', '', '', '', "Looked: Wikipedia on Sanford House read: only the category 'completed in 1797'; no dates for building.", ''),
+ 'scranton-iron-furnaces':('', '', '', '', 'Looked: Wikipedia read: only categories 1848 and 1857; no cornerstone or finish day.', ''),
+ 'st-george-tabernacle':('', '', '1876-05-14', 'opened', "Wikipedia, St. George Tabernacle: 'Construction began on June 1, 1863'; 'The building was opened on May 14, 1876, with a dedication ceremony featuring Brigham Young, Jr'.", '', '1863-06-01'),
+ 'st-james-cathedral-toronto':('', '1850-11-20', '1853-06-19', 'opened', 'Wikipedia, Cathedral Church of St. James (Toronto): cornerstone laid November 20, 1850 by Bishop Strachan; church opened for services June 19, 1853.', 'Wikipedia: construction began July 1, 1850; tower and spire completed 1873-1874 by Henry Langley.', '1850-07-01'),
+ 'your-home-library-johnson-city':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; other sources not read yet.', ''),
+}
