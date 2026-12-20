@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'caldwell-house-cataloochee':('', '', '', '', 'Looked: NPS Caldwell Place page and HMdb Cataloochee marker: visiting details and general settlement history; no start or finish date for the house.', ''),
+ 'cedarville-university-carnegie-center':('', '', '1908', 'completed', "Cedarville University library history page: after the Carnegie condition was met the building 'was completed in 1908'; no start date given.", ''),
+ 'central-fire-station-concord-nh':('', '', '', '', "Looked: Downtown Concord Historic District nomination (00000652): fire station 'constructed in 1875', hose tower 'constructed in 1880'; years only, no cornerstone, start or finish day.", ''),
+ 'cheney-brothers-silk-mills':('', '', '', '', 'Later: Wikipedia Cheney Brothers Historic District answered HTTP 429; manchesterhistory.org front page held no dates.', ''),
+ 'dewey-bridge-ut':('', '', '1916-04-15', 'dedicated', "Moab Happenings (2008) on the loss of Dewey Bridge: 'originally built in 1915 for $25,000 and dedicated April 15, 1916'; built by Midland Bridge Co. 'in only five months' (no start day given).", "KSL/AP says only 'built in 1916'."),
+ 'etna-furnace-oh':('', '', '', '', 'Looked: Waymarking page on Aetna Furnace: no construction dates in the text read.', ''),
+ 'fe-dredge-2-fish-creek':('', '', '', '', "Looked: National Register nomination (99000763): Bethlehem Steel built the dredge in 1927; assembled at Fairbanks over the winter of 1927-1928; it 'started digging on June 30, 1928'. That is first work, not a start or a finish of construction with days.", ''),
+ 'hawthorne-school-helena':('', '', '', '', 'Looked: Helena As She Was page on Hawthorne School: retrofit 2006-07 and photos; no start or finish date for the original building in the text read.', ''),
+ 'lime-city-kilns-frank':('', '', '', '', "Looked: Waymarking, Lime City: partners bought land in 1909 and 'the following year two concrete kilns were built'; year only, no days.", ''),
+ 'mammoth-spring-dam':('', '', '', '', 'Later: arkansasstateparks.com page came back with 92 characters of text (empty); Wikipedia not tried.', ''),
+ 'muchnic-gallery-atchison-ks':('', '', '', '', "Looked: Atchison Art Association page ('Built in 1885') and Wikipedia ('built in 1887-1888'): years only, no day, and the two disagree; no cornerstone or dedication.", ''),
+ 'queen-of-all-saints-brooklyn':('', '', '1913-11-27', 'dedicated', 'Wikipedia, Queen of All Saints Church (Brooklyn): built 1910-13 and solemnly dedicated on Thanksgiving Day, November 27, 1913; no start date given.', 'Same page: the apse and rectory were not completed until 1915.'),
+ 'ridout-street-complex-london':('', '', '', '', 'Looked: historicplaces.ca record (Gore Bank, Ridout Complex): heritage description only; no cornerstone, start or finish date.', ''),
+ 'rodney-presbyterian-church':('', '', '1831-01-01', 'dedicated', "HMdb marker 'Rodney Presbyterian Church': 'The present brick church was dedicated on January 1, 1831'; no start date given.", "Wikipedia's page carries the category 'Churches completed in 1832'; the marker says 1831."),
+ 'roger-gaudry-building-montreal':('', '', '', '', "Looked: Parks Canada page: 'built between 1928 and 1943'; no start or finish day given.", ''),
+ 'salem-carnegie-library-or':('', '', '1912-09-12', 'opened', 'Wikipedia, Oregon Civic Justice Center: the library opened September 12, 1912, though construction was not completed and much furniture was not yet installed.', ''),
+ 'salmon-falls-mill-rollinsford':('', '', '', '', "Looked: Wikipedia, Salmon Falls Mill Historic District: a district built about 1840 to the mid-1860s; the Number 2 Mill 'built in 1848'; no cornerstone, groundbreaking, start or finish day for a building.", ''),
+ 'scarritt-college-nashville':('', '', '1928', 'completed', "National Register nomination for Scarritt College (82003965): 'Construction was begun in late 1925 and finished in 1928'; 'The first complex of buildings was begun in late 1925 and completed in 1928'.", '', '1925'),
+ 'sheldon-carnegie-library-museum-ia':('', '', '1909-03', 'opened', 'Carnegie Libraries in Iowa Project, Sheldon: opening date March 1909; its cornerstone date field is empty.', ''),
+ 'st-boniface-cathedral-facade':('', '1906-08-15', '', '', "Manitoba Historical Society page on St. Boniface Cathedral: 'On 15 August 1906, Archbishop Langevin blessed the cornerstone' of the fifth cathedral. No finish date given on that page.", "Wikipedia's St. Boniface Cathedral says Langevin 'dedicated the cathedral' on August 15, 1906, which is the cornerstone blessing day."),
+ 'st-bridgets-church-bloomfield':('', '', '', '', "Looked: Wikipedia and the National Register record: church 'built 1874-1875', rectory 1897; years only, no cornerstone, groundbreaking or dedication day; the NRHP form is not digitized.", ''),
+ 'st-francis-de-sales-church-troy':('', '', '', '', "Looked: Times Union (2009) article on the former church's sale: no construction dates given.", ''),
+}
