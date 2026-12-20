@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'allis-chalmers-tractor-offices-west-allis':('', '', '', '', 'Looked: Wisconsin Historical Society record HI145103 read: built 1931 (year only).', ''),
+ 'bank-of-sumpter-vault':('', '', '', '', 'Looked: HMdb marker read: only that the marker was erected 1963; no dates for the vault.', ''),
+ 'bellwood-furnace-stewart':('', '', '', '', 'Looked: FWS history page and NPS record read: no construction start or finish dates.', ''),
+ 'clintonville-carnegie-library':('', '', '', '', 'Looked: Wisconsin Historical Society Finney Public Library record: built in 1916, designed by H.T. Liebert; year only.', ''),
+ 'concrete-central-elevator':('', '', '', '', 'Looked: Wikipedia: built between 1915 and 1917, completed 1917; years only, no start or finish day.', ''),
+ 'duluth-lincoln-carnegie-branch-mn':('', '', '1917-08-30', 'opened', 'Wikipedia, Lincoln Branch Library: it was constructed from 1915 to 1917 (a range of years, no start day); the library held its grand opening August 30, 1917.', 'Wikipedia also says the library publicly opened on September 1 (1917).'),
+ 'dundurn-castle':('', '', '1835', 'completed', 'Wikipedia, Dundurn Castle: the house took three years and $175,000 to build and was completed in 1835 (no start date given).', ''),
+ 'first-congregational-church-malone':('', '', '', '', 'Looked: Wikipedia read: built in 1883; HMdb pages not read for dates. Year only.', ''),
+ 'fort-supply-ok':('', '', '', '', 'Looked: Wikipedia read: no construction start or finish dates for the buildings.', ''),
+ 'franklin-relic-hall-coop':('', '', '1937', 'completed', "National Register nomination of Relic Hall (npgallery 00001627): construction of Relic Hall began once appropriations were made; the building was completed in the spring of 1937 and dedicated in a two-day celebration June 14 and 15, 1937. The page gives no start date. This is Relic Hall's finish, not the 1869 Co-operative Mercantile building's.", 'Dedicated June 14-15, 1937 (same nomination).'),
+ 'freeman-school-beatrice':('', '', '', '', 'Looked: NPS Freeman School page read: school in use 1872 to 1967; no construction dates.', ''),
+ 'jacob-spears-house-distillery':('', '', '', '', 'Looked: HMdb marker read: Stone Castle built 1790 by Thomas Metcalfe; NRHP pages give no dates. Year only.', ''),
+ 'kinzua-bridge':('', '', '', '', 'Later: Wikipedia would not open (HTTP 429)', ''),
+ 'laudholm-farm-wells':('', '', '', '', 'Looked: National Register nomination read: Greek Revival residence built c. 1850 by Theodore Clark; no construction start or finish dates.', ''),
+ 'lemp-brewery':('', '', '', '', 'Looked: Wikipedia read: brewery opened 1840, no building construction dates.', ''),
+ 'mayo-general-hospital-galesburg':('', '', '', '', 'Northern Public Radio, This Week in Illinois History: construction on the $5.5 million project began in May 1943.', 'Same source: seventy-seven (of 99) brick buildings were completed by December (1943); no finish date for the whole complex, so none recorded.', '1943-05'),
+ 'old-lynn-high-school':('', '', '', '', 'Looked: Wikipedia: built 1850, opened to students 1851; years only.', ''),
+ 'queen-anne-carnegie-library-seattle':('', '', '', '', 'Later: Seattle Public Library history page answered HTTP 404; no other source read.', ''),
+ 'rossie-iron-works':('', '', '', '', 'Looked: SLCHA Quarterly read: furnace begun 1813, first blast 1815, later stacks 1844; multi-building site, no day dates for the buildings.', ''),
+ 'saint-josephs-oratory-montreal':('', '', '', '', 'Looked: Wikipedia: basilica construction began 1914, crypt and roof stage 1924-27, dome completed 1941, completed 1967; years only, no day dates.', ''),
+ 'st-mary-academy-paducah':('', '', '', '', 'Looked: NPS NRIS record read: no construction dates in the page text.', ''),
+ 'st-stanislaus-cleveland':('', '', '1891-11-15', 'dedicated', 'Wikipedia, Shrine Church of St. Stanislaus: the foundation for the present church was begun in August 1886, the church enclosed the next year, and it was dedicated Sunday, November 15, 1891.', '', '1886-08'),
+ 'superior-east-end-carnegie-library':('', '', '', '', 'Looked: Yahoo News article read: marked 1917, opened in the fall of 1918; no day dates. Wikipedia Carnegie list gives no construction dates.', ''),
+ 'trinity-church-lansingburgh':('', '1869-08-10', '', '', "Trinity Church Lansingburgh's own About page: the current Gothic Revival building was designed by Henry Dudley and its cornerstone was laid August 10, 1869 (no finish date given on the page or on Wikipedia).", ''),
+}
