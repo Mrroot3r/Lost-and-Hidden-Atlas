@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'arlington-hills-carnegie-library-mn':('', '', '', '', 'Later: Wikipedia 429; East Side Freedom Library about page connection reset', ''),
+ 'arryl-house-ruins':('', '', '1793', 'completed', "HMdb marker 'Arryl House' (hmdb.org m=303786): 'Completed in 1793', replacing Belvedere, burned by the British October 17, 1777. Gives no start date.", ''),
+ 'birch-bayh-federal-building-indianapolis':('', '', '', '', 'Later: Wikipedia page answered HTTP 429', ''),
+ 'brierfield-furnace-al':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'brooks-maine-central-depot':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'buffalo-meter-company-buffalo':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'conklin-town-hall':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'douglas-ymca-el-paso-southwestern':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'elms-pump-house-well-carriage-house-excelsior-springs-mo':('', '', '', '', 'Later: Wikipedia pages answered HTTP 429', ''),
+ 'harmony-mills-cohoes':('', '', '', '', 'Looked: Wikipedia Harmony Mills: gives completion years for several mills (No. 1 1837; No. 3 first phase 1868, second 1872) but no day or start date for the complex as a whole; no date recorded for the place.', ''),
+ 'hollands-grist-mill-milbank':('', '', '', '', 'Later: SDPB page read, no dates; NR nomination and southdakota.com not opened', ''),
+ 'marine-museum-of-manitoba-selkirk':('', '', '', '', 'Looked: Manitoba Historical Society / Canadian Register of Historic Places page read: gives no cornerstone, groundbreaking or completion date.', ''),
+ 'medalta-potteries':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'menands-manor':('', '', '', '', 'Later: Wikipedia page answered HTTP 429; NR text not opened', ''),
+ 'mill-at-freedom-falls':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'mount-zion-umc-georgetown-dc':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'oak-hill-linlithgo':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'oran-district-22-schoolhouse-pompey':('', '', '', '', "Looked: Wikipedia page. Read the page's text for cornerstone, groundbreaking, begun, completed, dedicated and opened wording; none found, only a bare built-in year or category.", ''),
+ 'proctors-palace-theatre-newark-nj':('', '', '1915-11-25', 'opened', 'Cinema Treasures: opened on Thanksgiving Day, November 25, 1915. Page gives no start date.', ''),
+ 'ravenwood-house-charlottetown':('', '', '', '', 'Looked: Manitoba Historical Society / Canadian Register of Historic Places page read: gives no cornerstone, groundbreaking or completion date.', ''),
+ 'south-hadley-carnegie-library':('', '', '', '', 'Later: library history page 404, necarnegies connection reset', ''),
+ 'strathgartney-homestead':('', '', '', '', 'Looked: Manitoba Historical Society / Canadian Register of Historic Places page read: gives no cornerstone, groundbreaking or completion date.', ''),
+}
