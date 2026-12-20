@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ '101-ranch-historic-district-ponca-city':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the Park Service record gave no construction dates.', ''),
+ 'ah-hee-diggings':('', '', '', '', 'Looked: Read the Oregon Encyclopedia article: no start or finish dates for a building found.', ''),
+ 'arsenal-halls-fort-leavenworth-ks':('', '', '', '', 'Later: Army wayside PDF at home.army.mil would not connect (max retries).', ''),
+ 'bartlett-yancey-house-yanceyville':('', '', '', '', 'Looked: Read Wikipedia (Bartlett Yancey House): no construction start or finish date found.', ''),
+ 'camp-taiga-long-lake':('', '', '', '', 'Looked: Read Wikipedia (Camp Taiga): no cornerstone, groundbreaking or completion date found.', ''),
+ 'davidson-carnegie-guest-house':('', '', '', '', 'Later: North Carolina Libraries article PDF returned almost no text (354 chars); Wikipedia list not read.', ''),
+ 'first-baptist-church-weedsport':('', '', '', '', 'Looked: Read Wikipedia and the HMdb marker for First Baptist Church of Weedsport: no cornerstone, groundbreaking or dedication date found.', ''),
+ 'fort-atkinson-fort-calhoun':('', '', '', '', 'Looked: Read Wikipedia (Fort Atkinson, Nebraska) and the Friends of Fort Atkinson front page: the fort was erected in 1819 and abandoned in 1827; no cornerstone, groundbreaking or finish date given.', ''),
+ 'galusha-homestead-shaftsbury':('', '', '', '', 'Looked: Read the 1979 National Register form: no day or month dates for building; only 1783 and 1805 construction as the write-up has it, no start and finish stated.', ''),
+ 'government-house-battleford-ruins':('', '', '', '', 'Looked: Read Wikipedia (Government House, Battleford): no cornerstone, groundbreaking, completion or opening date found.', ''),
+ 'greenwood-furnace-stacks':('', '', '', '', 'Looked: Read the DCNR park page and Wikipedia (Greenwood Furnace State Park): no construction start or finish date for the furnace stacks found.', ''),
+ 'lane-university-capitol-foundation-lecompton':('', '', '', '', 'Looked: Read the Lecompton town page on Lane University: the university building was had in 1882 on the capitol foundation; no start or finish day or month given.', ''),
+ 'mcpherson-terrace-albany':('', '', '', '', 'Looked: Read Living Places (Clinton Avenue Historic District): says only that development began at Clinton Avenue and reached Elk Street by 1890; no dates for McPherson Terrace itself.', ''),
+ 'merkwan-rubblestone-barn-tabor':('', '', '', '', 'Looked: Read the Park Service nomination form: no cornerstone, groundbreaking or completion date found.', ''),
+ 'offutt-cole-tavern-woodford':('', '', '', '', 'Looked: Read the National Register form for Offutt-Cole Tavern: no cornerstone, groundbreaking or completion date found.', ''),
+ 'old-federal-building-opelousas':('', '', '', '', 'Looked: Read the City of Opelousas walking-tour page and the Federal Judicial Center page: no cornerstone, groundbreaking or completion date found.', ''),
+ 'pennsylvania-furnace-pa':('', '', '', '', 'Looked: Read the HMdb marker for Pennsylvania Furnace: no construction start or finish date found.', ''),
+ 'sutro-tunnel-nv':('', '', '', '', 'Later: Wikipedia answered HTTP 429; Travel Nevada page read says only complete by 1878, no start date.', ''),
+ 'texas-state-capitol':('', '1885-03-02', '1888-05-18', 'dedicated', 'Wikipedia, Texas State Capitol: the cornerstone was laid on March 2, 1885 and the building was officially dedicated on May 18, 1888.', 'Wikipedia says the building opened to the public on April 21, 1888, before its completion.'),
+ 'vrooman-avenue-school':('', '', '', '', 'Looked: Read Wikipedia (Vrooman Avenue School): no cornerstone, groundbreaking or opening date found.', ''),
+ 'west-virginia-penitentiary-moundsville':('', '', '', '', 'Later: Wikipedia answered HTTP 429; WV Pen Tours FAQ and home page read gave no dates.', ''),
+ 'worcester-academy-campus':('', '', '', '', 'Looked: Read the National Register form for the Worcester Academy campus: no cornerstone, groundbreaking or completion dates found.', ''),
+}
