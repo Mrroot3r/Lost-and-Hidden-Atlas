@@ -2,7 +2,7 @@
 
 Places handed out: 25; about 21 worked.
 
-- **Got dates (7):** rainbow-arch-bridge-fort-morgan (finish Aug 1923, Register form), grace-cathedral-topeka (completed 1917), st-bernard-church-akron (cornerstone 1901, opened 1905), hunting-island-lighthouse (begun 1873, completed 1875), old-chatham-post-office-miramichi (completed 1895), south-central-branch-pratt-carnegie (opened Nov 23, 1921), plus none marked fast.
+- **Got dates (6):** rainbow-arch-bridge-fort-morgan (finish Aug 1923, Register form), grace-cathedral-topeka (completed 1917), st-bernard-church-akron (cornerstone 1901, opened 1905), hunting-island-lighthouse (begun 1873, completed 1875), old-chatham-post-office-miramichi (completed 1895), south-central-branch-pratt-carnegie (opened Nov 23, 1921).
 - **Looked, no date (10):** houk-manufacturing-buffalo, minden-flour-mill-nv, maison-hertel-de-la-fresniere, old-louisiana-state-capitol, keene-valley-country-club-notman-bridge, ottawa-high-school-junior-high-ks, volta-bureau-dc, valley-of-the-moon-bridge, centerfield-school-meetinghouse-ut, tripoli-mill-ruins-livermore.
 - **Later (3):** ruffner-mine-3-crusher (ruffnermountain.org/mining-history 404), greenport-antique-carousel (village page returned almost no text), maligne-lake-chalet (Parks Canada culture page had no dated sentences).
 - **Seems impossible:** none.
