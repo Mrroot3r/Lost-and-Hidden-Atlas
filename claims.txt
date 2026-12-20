@@ -1561,3 +1561,4 @@ paw 20261219T212024 c24d
 released 20261219T212024 c24d
 cte 20261220T082024 9767
 skip ct:83001278 20261220T082809 9767 notwanted Branford_Electric_Railway:_a_trolley_museum_and_line,_not_a_town_centre
+skip ct:89000012 20261220T082812 9767 nosource Haddam_Center:_Park_Service_form_is_a_scan_that_OCR_cannot_read,_no_other_source_read
