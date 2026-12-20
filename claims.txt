@@ -1566,3 +1566,4 @@ skip ct:78002856 20261220T082815 9767 nosource Chaplin:_the_form_holds_only_phot
 skip ct:83001273 20261220T082817 9767 nosource East_Haddam:_the_form_holds_only_photo_captions;_Goodspeed_area_needs_a_readable_history
 released 20261220T082024 9767
 sd 20261220T212040 bfc6
+skip sd:75001714 20261220T212200 bfc6 notwanted residential_district_round_the_university,_not_the_town_centre
