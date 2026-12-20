@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'broadhead-worsted-mills-jamestown':('', '', '', '', 'Looked: Read the Jamestown Downtown Historic District nomination: gives no start or finish dates for the Broadhead mills.', ''),
+ 'brocks-monument-queenston':('', '', '1856', 'completed', "Wikipedia, Brock's Monument: for the second monument, 'Construction began in 1853 ... and was completed three years later'; the same page speaks of the monument's groundbreaking 150th anniversary in 2003.", "The Atlas's years give 1859; Wikipedia's dedication of a smaller obelisk is 1860 and is a different monument.", '1853'),
+ 'bruce-mines-church-on-the-rock':('', '', '', '', "Looked: Read Wikipedia's Bruce Mines and the town museum page: church 'built in 1894', first copper mine opened 1846; years only.", ''),
+ 'buttercup-steamboat-wreck-long-lake':('', '', '', '', "Looked: Read the Pomeroy Foundation marker page: 'it is not known when the boat was built'.", ''),
+ 'canonchet-brook-sawmill':('', '', '', '', "Looked: Read The Nature Conservancy's Canonchet Brook Preserve page: no dates for the sawmill.", ''),
+ 'crystal-mill-co':('', '', '', '', "Looked: Read Wikipedia's Crystal Mill: gives only the year 1893 for completion in its text; no dated start.", ''),
+ 'fitger-brewing-company-duluth':('', '', '', '', "Looked: Read Wikipedia's Fitger's Brewing Company: a new brewery building begun September 19, 1881 and completed the next year, which is not clearly the complex the Atlas describes; no dates for the 1886-1911 buildings.", ''),
+ 'fort-sanders-guardhouse':('', '', '', '', "Looked: Read Wikipedia's Fort Sanders: guardhouse 'built in 1869'; year only, no start or finish.", ''),
+ 'helmers-manufacturing-building-leavenworth-ks':('', '', '', '', 'Later: The Kansas Historical Society listing page was not opened this run.', ''),
+ 'hotel-lafayette-buffalo':('', '', '', '', "Looked: Read Wikipedia's Hotel Lafayette: several units completed between 1902 and 1926, with additions 1916-17 and 1924-26; no start or finish date for a single building.", ''),
+ 'iron-mountain-carnegie-library-museum':('', '', '', '', "Looked: Read Northern Michigan history page: 'constructed and officially opened its doors in 1902'; year only. HMdb page had no dates.", ''),
+ 'johnson-lake-mine-great-basin':('', '', '', '', "Looked: Read Wikipedia's Johnson Lake Mine Historic District: no start or finish dates for buildings.", ''),
+ 'kreische-brewery-la-grange':('', '', '', '', 'Looked: Read HMdb Kreische Complex page; THC page gave almost no text. No start or finish dates for the brewery.', ''),
+ 'leavenworth-landing-historic-district':('', '', '', '', 'Later: The Kansas state register form (1981) is a 2-page scan with no text layer; nothing read.', ''),
+ 'miantonomi-tower':('', '', '', '', "Looked: Read Wikipedia's Miantonomi Memorial Park: 'The Park Commission built a stone tower in 1929' and a beacon in 1667; years only, no start or finish dates.", ''),
+ 'middleburgh-depot':('', '', '', '', "Looked: Read the HMdb marker page: 'Built 1880' only, and a comment of circa 1867 for the original station; no start or finish dates.", ''),
+ 'old-post-office-evansville':('', '', '1879', 'completed', "Wikipedia, United States Post Office (Evansville, Indiana): 'Construction began under Potter in 1876, and was completed by his successor, James G. Hill, in 1879'.", '', '1876'),
+ 'perot-malting-elevator-buffalo':('', '', '', '', 'Looked: Read the HMdb marker page and the Buffalo Architecture and History page: neither gives a start or finish date.', ''),
+ 'plummer-mine-headframe-pence':('', '', '', '', "Looked: Read the Register nomination form: 'Built in ca. 1908'; the mine 'begun between 1907 and 1912'; no start or finish dates. HMdb page gives none.", ''),
+ 'spring-house-pittsford':('', '', '', '', "Later: Wikipedia page answered HTTP 429; the NPGallery asset page had no text; the town of Pittsford page gives only 'built in 1822 (some records say 1829 or 1830)'.", ''),
+ 'union-brewery-alton':('', '', '', '', "Looked: Read Wikipedia's Yakel House and Union Brewery: brewery built soon after 1836, house built 1863; years only.", ''),
+ 'union-meetinghouse-east-montpelier':('', '', '1825', 'completed', "HMdb marker text 'The Old Meeting House': the Federal-style building 'was completed in 1825'.", 'Wikipedia, from the Register form, says built 1823-26.'),
+ 'visitation-convent-mobile':('', '', '', '', "Looked: Read the NPS record page and the monastery's tour page: both short, no start or finish dates.", ''),
+ 'winston-salem-carnegie-library':('', '', '', '', 'Later: The NC Libraries article and NC Architects page returned almost no text (354 and 980 characters); no date found.', ''),
+}
