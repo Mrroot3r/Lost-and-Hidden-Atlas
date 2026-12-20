@@ -2,8 +2,8 @@
 
 Dates job (job 10), 25 places handed out.
 
-- Dates recorded: 5 (St. George Tabernacle, St. James Cathedral Toronto, Eastern Colored Branch Library, Old Fort Dodge Carnegie Library, plus none marked).
-- Recorded as looked, no date: 15.
+- Dates recorded: 4 (St. George Tabernacle, St. James Cathedral Toronto, Eastern Colored Branch Library, Old Fort Dodge Carnegie Library).
+- Recorded as looked, no date: 14.
 - Recorded as later: 3 (Your Home Library, Old Bohemia church, Fort St. Joseph ruins; Wikipedia answered HTTP 429).
 - Not handled: Marble Springs, Whittier School, Kilby Historic Site (left in the queue).
 - Marked "Seems impossible": none.
