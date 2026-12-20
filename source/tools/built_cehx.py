@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'brazeau-collieries-nordegg':('', '', '', '', 'Looked: Wikipedia Nordegg read; camp 1911 and production 1912 for the town, no dates for the minesite buildings.', ''),
+ 'browns-valley-carnegie-library-mn':('', '', '1916', 'completed', "Wikipedia, Browns Valley Carnegie Library: describes the building as 'completed in 1916'. No start date given on that page.", ''),
+ 'buffalo-forge-glasgow':('', '', '', '', 'Looked: Wikipedia Buffalo Forge read; no start or finish dates.', ''),
+ 'chester-waterside-station':('', '', '', '', 'Later: NPS record answered HTTP 503 and the DEP pdf not read; Wikipedia read gives only category year 1916.', ''),
+ 'fort-harker-kanopolis':('', '', '', '', "Looked: Wikipedia Fort Harker read; construction 'may have begun' before the order and was 'likely completed' by summer 1867, hedged, so no date recorded.", ''),
+ 'fort-vasquez-co':('', '', '', '', 'Looked: Wikipedia Fort Vasquez and History Colorado read; say the post was opened in 1835, no construction start or finish date.', ''),
+ 'glen-ferris-inn':('', '', '', '', 'Looked: Wikipedia Glen Ferris Inn read; gives no cornerstone, start or finish date (only a category year).', ''),
+ 'gurnet-light-fort-andrew':('', '', '', '', 'Looked: Wikipedia Plymouth Light read; only category years, no construction or dedication days.', ''),
+ 'keauhou-holua-slide':('', '', '', '', 'Looked: Wikipedia Kaneaka Holua Slide read; no dates.', ''),
+ 'lima-state-hospital-oh':('', '', '', '', "Later: NPS cover document and Park Service record answered HTTP 503; Asylum Projects page read gives only 'built in 1907' and first patients 1915, no day.", ''),
+ 'mary-lee-davis-house-fairbanks':('', '', '', '', 'Later: Wikipedia answered HTTP 429 twice; no other source listed.', ''),
+ 'mineral-point-depot':('', '', '', '', 'Looked: Mineral Point Chamber page read; no build dates.', ''),
+ 'new-croton-dam':('', '', '1906', 'completed', "Wikipedia, New Croton Dam: 'Construction began in 1892 and was completed in 1906'; work began in 1892 at the site on A.B. Cornell's property. Years only; no day or cornerstone given.", '', '1892'),
+ 'old-st-johns-county-jail':('', '', '', '', 'Later: NPS nomination answered HTTP 503; Wikipedia read gives no dates (names the builder only); trolley page not read.', ''),
+ 'porteous-mitchell-braun-portland':('', '', '', '', "Later: NPS record answered HTTP 503; Wikipedia read says only 'constructed in 1904'.", ''),
+ 'prudhomme-rouquier-house':('', '', '', '', 'Looked: HMdb marker read; no construction dates.', ''),
+ 'redstone-coke-ovens':('', '', '', '', 'Looked: Wikipedia Redstone Coke Oven Historic District read; years only, no start or finish date for the ovens.', ''),
+ 'rip-van-winkle-house-palenville':('', '', '', '', 'Looked: Catskill Mountaineer page read; no construction dates.', ''),
+ 'saint-bernards-seminary-rochester':('', '', '', '', "Later: NPS record (npgallery) answered HTTP 503; Wikipedia read gives only 'built between 1891 and 1908' for the four buildings.", ''),
+ 'stone-arabia-school-cicero':('', '', '', '', 'Later: NPS record answered HTTP 503; Wikipedia and Cicero Historical Society page read give no construction dates.', ''),
+ 'val-kill-hyde-park':('', '', '', '', 'Later: NPS record answered HTTP 503; Wikipedia read has no construction dates.', ''),
+ 'whittall-mills':('', '', '', '', 'Later: Wikipedia answered HTTP 429 twice; no other source listed.', ''),
+ 'wiawaka-holiday-house':('', '', '', '', "Looked: Wikipedia Wiawaka Holiday House read; says the retreat opened in 1903, no date for the building's construction.", ''),
+ 'wompatuck-bunkers':('', '', '', '', 'Looked: Wikipedia Wompatuck State Park read; no construction dates for the bunkers.', ''),
+}
