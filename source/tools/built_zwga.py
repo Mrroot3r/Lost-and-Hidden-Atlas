@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bottom-house-perryville':('', '', '', '', "Looked: Read in a browser: Wikipedia's Perryville Battlefield State Historic Site article, the Park Service's Register record 76000851 (significant years 1810 and 1862, architect unknown) and the American Battlefield Trust's Perryville then and now interview. None says when the house was begun or finished.", ''),
+ 'catskill-public-library':('', '', '', '', "Looked: The Catskill Public Library's own page, read in a browser: says the library was established in 1893 and is in a neo-classical building from Andrew Carnegie's grant in 1901; it gives no date the building was begun or opened.", ''),
+ 'christ-church-rochester':('', '', '', '', "Looked: Read in a browser: Wikipedia's Christ Church (Rochester) article (built 1894, of rock-faced red Albion sandstone), the Park Service's Register record 08000024 (significant year 1894) and the Eastman School of Music page on the Craighead-Saunders organ. None gives a start or a finish date for the church.", ''),
+ 'metropolitan-opera-house-grand-forks':('', '', '', '', 'Later: National Register form npgallery 99001048_text opened in a browser as a PDF in the viewer, but its text could not be read as page text; nothing recorded.', ''),
+ 'shirley-shaker':('', '', '', '', "Looked: Wikipedia's Shirley Shaker Village article, read in a browser: says the village began in 1793, that buildings were first clapboard and after the 1840s brick, and that the Shakers left in 1908; it gives no date a building was begun or finished.", ''),
+ 'st-marys-assumption-church-new-orleans':('', '', '', '', "Looked: Wikipedia's St. Mary's Assumption Church article, read in a browser: says only that the church was completed in 1860 and that the grand organ was built in 1861; no cornerstone, groundbreaking or dedication date.", ''),
+}
