@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'coeymans-landing':('', '', 'Looked: The Spotlight News brickmaking article is gone: in a browser its address moves to dailygazette.com, which says the page cannot be found (404). The other sources, read before, name no builder.'),
+ 'fort-pike':('', 'James Bennett; Peter Morte', "Louisiana State Parks, Fort Pike State Historic Site, read in a browser: of Forts Macomb and Pike, 'the initial construction was taken on by the same contractors, James Bennett and Peter Morte'; it names no designer. The same page says Fort Pike was begun in 1819 and completed in 1826."),
+ 'market-street-power-plant':('', '', "Looked: Preservation Resource Center, 'PRC tours historic Market Street Power Plant Complex' (March 21, 2024), read in a browser: the first building was constructed circa 1901 and the plant was run by New Orleans Public Service Inc. until 1973; it names no architect or builder. Wikipedia, read before, names nobody."),
+ 'mitchell-carnegie-library-sd':('', '', "Looked: Mitchell Carnegie Resource Center's own page (mitchellcarnegie.com), read in a browser: the building 'was built in 1903 with funds from' Andrew Carnegie, and Oscar Howe painted the dome mural in 1940; it names no architect or builder. The South Dakota History article and Wikipedia's list, read before, name nobody for Mitchell."),
+ 'rowlands-hollow-mill-ruin':('', '', "Looked: The Saratoga County History Center PDF is gone: in a browser brooksidemuseum.org says 'Page not found. It may have moved when we rebuilt our website.' The Town of Milton listing and the HMdb marker, read before, name only H. R. Rowland, the owner, as having built the mills."),
+ 'vineland-carnegie-library':('', '', "Looked: The New Jersey Historic Preservation Office's Cumberland County list is gone: in a browser nj.gov answers '404 Error: Page Not Found'. The other four sources, read before, name nobody."),
+}
