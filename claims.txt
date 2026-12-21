@@ -1577,3 +1577,4 @@ released 20261221T082028 7af8
 mn 20261221T212035 01a4
 skip mn:82002946 20261221T212238 01a4 nosource form_text_is_photo_captions_only,_no_years;_Wikipedia_gives_no_building_dates
 skip mn:88002834 20261221T212241 01a4 nosource form_text_is_photographs_only;_Wikipedia_town_article_gives_no_district_buildings
+skip mn:94000831 20261221T212244 01a4 nosource form_text_only_2000_characters_of_captions
