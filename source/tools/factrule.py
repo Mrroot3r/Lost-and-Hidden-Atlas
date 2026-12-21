@@ -33,7 +33,7 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
   bricks     how many bricks a source says went into it.
   workers    how many people a source says built it.
   trail      the trail that leads to it: its name or its blazes, as whoever manages the land gives them
-             ('Overlook Spur Trail (red blazes)').
+             (written like 'Spur Trail (red blazes)').
   trail_len  how long the walk is, a number and mi or km exactly as the managing agency's page gives it ('2.5 mi', '4 km').
              Never measured off a map and never worked out.
   trail_way  what that length measures: 'one way', 'round trip' or 'loop'.
