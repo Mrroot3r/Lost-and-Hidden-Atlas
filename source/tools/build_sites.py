@@ -32,7 +32,9 @@ for f in sorted(glob.glob('tools/data_*.py')):
         if not hasattr(m,need): raise SystemExit(f'{name}.py must define {need} (see GUIDE.md section 4)')
     bt=dict(m.BATCH); bt['n']=len(m.PLACES); bt['file']=name; BATCHES.append(bt)
     for p in m.PLACES:
-        if not m.PIN_NOTES.get(p['id']): raise SystemExit(f"{name}.py: place '{p['id']}' has no pin note")
+        # every place says in one sentence where its coordinate came from; the bare "has no pin note" read as a fault in this tool
+        # to a session whose list had PIN_NOTES={} (December 21, 2026; test: tools/pinnote_test.py)
+        if not m.PIN_NOTES.get(p['id']): raise SystemExit(f"{name}.py: place '{p['id']}' has no pin note. Every place needs one sentence saying where its coordinate came from, in that file's PIN_NOTES: add  '{p['id']}':'<the sentence>',  there (GUIDE.md section 4).")
         if p.get('st') not in ('ruins','traces','standing','marker','gone','water'): raise SystemExit(f"{name}.py: place '{p['id']}' has st='{p.get('st')}': it must be one of ruins, traces, standing, marker, gone, water (a wrong one used to stop the build later with a bare KeyError)")
         if re.search(r'\d|\s',p.get('tags') or ''): raise SystemExit(f"{name}.py: place '{p['id']}' has tags='{p['tags']}', which looks like years: an N(...) line is probably missing its tags argument ('' between eff and years), so every later field has moved one place along")
         BATCH_OF[p['id']]=bt['key']

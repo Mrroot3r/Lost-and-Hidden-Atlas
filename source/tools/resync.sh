@@ -13,26 +13,48 @@ cd "$REPO"
 SC="${2:-$(cat "$W/.setup_commit" 2>/dev/null || true)}"
 git cat-file -e "$SC^{commit}" 2>/dev/null || { echo "Cannot tell where this workspace started (no $W/.setup_commit, or that commit is not in this clone)."; echo "Give the starting commit as the second argument, or start again with source/tools/setup.sh and copy your new files in by hand."; exit 1; }
 git fetch --depth=50 origin main -q
-# 1. set this session's own work aside: every file in tools/ and src/ that is new or differs from where the workspace started
+# 1. set this session's own work aside: every file in tools/ and src/ that is new or differs from where the workspace started.
+# git is asked once for each list, never once for each file. The loops that stood here asked it for every file in tools/ and
+# for each of ten thousand old-map crops, some fifteen thousand questions, and a resync took a quarter of an hour
+# (December 21, 2026; test: tools/publish_test.py counts the questions).
 rm -rf "$W/mine"; mkdir -p "$W/mine/tools" "$W/mine/src" "$W/mine/topo"
-for d in tools src; do
-  for f in "$W/$d"/*; do
-    [ -f "$f" ] || continue; rel="source/$d/$(basename "$f")"
-    if ! git cat-file -e "$SC:$rel" 2>/dev/null || ! git show "$SC:$rel" | cmp -s - "$f"; then
-      # A file that is main's own, byte for byte, is not this session's work: it is another session's file that reached this
-      # workspace ahead of the setup mark (an older publish.sh took data files in and then stopped). Step 2 brings it anyway.
-      # Kept aside as "yours" it was named below as changed by both, and old copies were put back by hand (December 1, 2026).
-      if git cat-file -e "origin/main:$rel" 2>/dev/null && git show "origin/main:$rel" | cmp -s - "$f"; then continue; fi
-      cp "$f" "$W/mine/$d/"
-    fi
-  done
-done
+python3 - "$W" "$SC" <<'PY'
+import glob,os,shutil,subprocess,sys
+W,SC=sys.argv[1:3]
+def git(*a,inp=None): return subprocess.run(('git',)+a,input=inp,stdout=subprocess.PIPE,check=True).stdout
+def tree(rev):
+    """{path: blob id} of the files in source/tools and source/src at that commit"""
+    out={}
+    for rec in git('ls-tree','-z',rev,'source/tools/','source/src/').split(b'\0'):
+        if rec:
+            meta,path=rec.split(b'\t',1)
+            if meta.split()[1]==b'blob': out[path.decode('utf-8','surrogateescape')]=meta.split()[2].decode()
+    return out
+files=[(d,f) for d in ('tools','src') for f in sorted(glob.glob(os.path.join(W,d,'*'))) if os.path.isfile(f)]
+ids=git('hash-object','--no-filters','--stdin-paths',inp=''.join(f+'\n' for d,f in files).encode()).decode().split() if files else []
+if len(ids)!=len(files): sys.exit('resync.sh: git named %d of the workspace\'s %d files; nothing was set aside'%(len(ids),len(files)))
+then,now=tree(SC),tree('origin/main')
+for (d,f),h in zip(files,ids):
+    rel='source/%s/%s'%(d,os.path.basename(f))
+    if then.get(rel)==h: continue      # as it was when the workspace was set up: not this session's work
+    # A file that is main's own, byte for byte, is not this session's work either: it is another session's file that reached
+    # this workspace ahead of the setup mark (an older publish.sh took data files in and then stopped). Step 2 brings it anyway.
+    # Kept aside as "yours" it was named below as changed by both, and old copies were put back by hand (December 1, 2026).
+    if now.get(rel)==h: continue
+    shutil.copy(f,os.path.join(W,'mine',d))
+PY
 # The small files tools keep beside themselves (tools/.legos_key and the like: which file this workspace writes its answers to)
-# begin with a dot, so the loop above does not see them and setup.sh would delete them. Until November 28, 2026 a correction made
+# begin with a dot, so the list above does not hold them and setup.sh would delete them. Until November 28, 2026 a correction made
 # after a resync went into a second file for that reason.
 mkdir -p "$W/mine/dot"; for f in "$W"/tools/.[!.]*; do [ -f "$f" ] && cp "$f" "$W/mine/dot/"; done
 touch "$W/mine/.taken"      # anything in the workspace newer than this was written while this script worked (a helper finishing a list)
-for f in "$W"/build/topo/*.webp; do [ -e "$f" ] || continue; git cat-file -e "$SC:topo/$(basename "$f")" 2>/dev/null || cp "$f" "$W/mine/topo/"; done
+python3 - "$W" "$SC" <<'PY'
+import os,shutil,subprocess,sys
+W,SC=sys.argv[1:3]; T=os.path.join(W,'build','topo')      # the old-map crops this session made: the ones the starting commit does not have
+had={p.decode('utf-8','surrogateescape') for p in subprocess.run(['git','ls-tree','-z','--name-only',SC,'topo/'],stdout=subprocess.PIPE,check=True).stdout.split(b'\0') if p}
+for f in (sorted(os.listdir(T)) if os.path.isdir(T) else []):
+    if f.endswith('.webp') and 'topo/'+f not in had: shutil.copy(os.path.join(T,f),os.path.join(W,'mine','topo'))
+PY
 cp "$W/build/topo/meta.json" "$W/mine/topo-meta.json" 2>/dev/null || true
 # 2. a clean workspace from today's main (the LiDAR ledger is folded together, not replaced)
 git checkout -q --detach origin/main
