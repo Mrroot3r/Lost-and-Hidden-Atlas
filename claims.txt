@@ -1580,3 +1580,4 @@ skip mn:88002834 20261221T212241 01a4 nosource form_text_is_photographs_only;_Wi
 skip mn:94000831 20261221T212244 01a4 nosource form_text_only_2000_characters_of_captions
 skip mn:100004864 20261221T212247 01a4 nosource Park_Service_form_not_digitized
 skip mn:90002120 20261221T212249 01a4 notwanted residential_district,_not_a_town_centre
+skip mn:66000111 20261221T212252 01a4 notwanted Grand_Portage_National_Monument:_a_fur-trade_site_on_Ojibwe_reservation_land,_not_a_town_centre
