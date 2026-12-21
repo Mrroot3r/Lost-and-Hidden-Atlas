@@ -7,7 +7,6 @@ PICS={
  'chenango-museum-ward-school-2':('', '2026-11-21', 'nothing on Commons within 150 m'),
  'columbia-turnpike-east-gate':('', '2026-11-21', 'nothing on Commons within 250 m'),
  'criddle-vane-homestead':('', '2026-11-21', 'nothing on Commons within 250 m'),
- 'croswell-parsons-paper-mill':('', '2026-11-21', 'Candidate 1 is a close view of a rubble pile of stone in woods; it does not plainly show a mill building'),
  'excelsior-library-guthrie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Excelsior_Library_of_Guthrie%2C_OK.jpg/960px-Excelsior_Library_of_Guthrie%2C_OK.jpg', 900, 600, 'Kat17pho', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Excelsior_Library_of_Guthrie,_OK.jpg', '2026-11-21'),
  'first-reformed-church-fishkill':('', '2026-11-21', 'nothing on Commons within 150 m'),
  'fort-griffin-town-flat':('', '2026-11-21', 'nothing on Commons within 250 m'),

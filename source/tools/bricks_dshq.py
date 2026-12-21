@@ -6,7 +6,6 @@ BRICK={
  'bnai-sholom-temple-quincy':('?', 'Looked: article names no picture', '', ''),
  'coquille-river-lighthouse':('no', 'white-rendered walls with a red-painted base, no courses visible, may be brick or concrete; https://en.wikipedia.org/wiki/Coquille_River_Light', 'maybe', ''),
  'crook-point-bridge':('?', 'Looked: steel bascule bridge on stone piers; no brick visible', '', ''),
- 'croswell-parsons-paper-mill':('?', 'Looked: article names no picture', '', ''),
  'dickson-tavern-erie':('some', 'clapboard house with a red brick chimney; https://en.wikipedia.org/wiki/Dickson_Tavern', 'red', ''),
  'indian-key-ghost-town':('?', 'Looked: only picture is an aerial of the island; no walls visible', '', ''),
  'lac-la-biche-mission':('?', 'Looked: article names no picture of the building', '', ''),

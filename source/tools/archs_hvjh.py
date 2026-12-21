@@ -7,7 +7,7 @@ ARCH={
  'calvin-hall-ksu':('', '', "Looked: The K-State building page and Wikipedia's list of oldest Kansas college buildings; neither names an architect or builder."),
  'cayuga-museum-case-lab-auburn':('', '', "Looked: Wikipedia (Dr. Sylvester Willard Mansion), the Cayuga Museum page and National Register record 89001948. The mansion was built by its owner John Seymour; the record's Louis Comfort Tiffany is for the Tiffany Glass and Decorating Company window of the 1890s, not the building. No architect of the house named."),
  'courtland-jail-az':('', '', "Looked: Wikipedia (Courtland, Arizona) and Arizona Highways' Ghost Town Trail; neither names who designed or built the jail."),
- 'croswell-parsons-paper-mill':('', '', 'Looked: National Register record 07001366 (no architect field), Wikipedia and three preserve pages; nobody named.'),
+ 'croswell-parsons-paper-mill-ruin-new-baltimore':('', '', 'Looked: National Register record 07001366 (no architect field), Wikipedia and three preserve pages; nobody named.'),
  'district-school-7-coeymans-hollow':('', '', 'Looked: National Register record 96000562 (Architects: unknown), Wikipedia and the Coeymans historical society list; nobody named.'),
  'fort-pickering-salem':('', '', 'Looked: Wikipedia (Fort Pickering, Fort Pickering Light, Winter Island) and Destination Salem; none names a designer or builder.'),
  'fort-robinson-crawford':('', '', 'Looked: Wikipedia (Fort Robinson) and the Trailside Museum page; neither names a designer or builder. History Nebraska refused the fetch.'),
