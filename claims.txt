@@ -1570,3 +1570,4 @@ skip sd:75001714 20261220T212200 bfc6 notwanted residential_district_round_the_u
 skip sd:75001711 20261220T212203 bfc6 notwanted residential_district;_nomination_holds_only_photo_captions
 released 20261220T212040 bfc6
 ct 20261221T082028 7af8
+skip ct:88001318 20261221T083347 7af8 notwanted towns_job:_farmsteads_spread_over_about_two_square_miles,_not_a_walkable_town_centre
