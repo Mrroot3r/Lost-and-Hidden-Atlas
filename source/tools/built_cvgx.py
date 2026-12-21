@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'caddo-parish-courthouse-1928-shreveport':('', '', '', '', "Looked: Northwestern State University, African American Shreveport-Bossier tour, stop 2, Caddo Courthouse, read in a browser: the present building 'was constructed between 1926 and 1928' to the design of Neild & Somdal; the first courthouse on the site was built in 1860. Years only, no cornerstone or other dated start or finish.", ''),
+ 'coleraine-carnegie-library-mn':('', '', '', '', "Looked: Itasca County Historical Society, Coleraine Carnegie Library, read in a browser: 'built in 1910' and 'opened in 1911' with 400 books; meeting rooms, a fireplace and furnishings added in 1923. Years only, and no cornerstone, groundbreaking or start of work.", ''),
+ 'holy-fellowship-church-greenwood':('', '', '', '', "Looked: Wikipedia, Holy Fellowship Episcopal Church (Greenwood, South Dakota), read in a browser: says only 'built in 1886'. The National Register record 75001712, read in a browser: significant year 1886, architects unknown. Neither gives a cornerstone, a start or a finish date.", ''),
+ 'liberty-building-buffalo':('', '', '', '', "Looked: Wikipedia, Liberty Building (Buffalo, New York), read in a browser: says 'Built in 1925' and 'Completed 1925', and that an addition was completed in 1961; no cornerstone, groundbreaking or start is given.", ''),
+ 'poteat-house-yanceyville':('', '', '', '', "Later: The National Register record 79001688 opened in a browser and gives only the significant years 1856 and 1929 and 'architects unknown'; the North Carolina form files.nc.gov/ncdcr/nr/CS0013.pdf opened in Chrome's PDF viewer, which gave no text to read.", ''),
+ 'steamboat-house-new-iberia':('', '', '', '', "Looked: Wikipedia, Steamboat House (New Iberia, Louisiana), read in a browser: says only that the house 'was built in 1896' for John Emmer; no start or finish date. The National Register record was read before and gives none.", ''),
+}
