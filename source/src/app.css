@@ -342,6 +342,11 @@ canvas.pinstand{position:absolute;left:0;top:0;transform-origin:0 0;will-change:
 @keyframes pulse{0%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 0 rgba(240,120,30,.7)}100%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 12px rgba(240,120,30,0)}}
 @media (prefers-reduced-motion:reduce){.pin.now{animation:none;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 4px rgba(240,120,30,.6)} .pin.sq.now{box-shadow:none} .pin.sq .p{animation:none;stroke-width:9;stroke-opacity:.6}}
 .zfar .pin{width:10px;height:10px;margin:6px;border-width:1.5px}
+/* a hike: a small peak at the pin's upper right (HKSVG in app.js; pinDraw() draws the same for the pinch picture). Not when zoomed far out. */
+.pinwrap .hk{position:absolute;left:13px;top:-3px;width:11px;height:9px;overflow:visible;pointer-events:none}
+.hk path{fill:#14532d;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}
+.zfar .pinwrap .hk{display:none}
+.legend .hk{flex:none;width:11px;height:9px;overflow:visible}
 .zfar .pin.hollow{border-width:2.5px}
 .homepin{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--panel);font-family:var(--fc);font-weight:700;font-size:12px;border:2px solid var(--pinring);box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .thpin{display:grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#1f5fbf;color:#fff;font-family:var(--fc);font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
