@@ -154,6 +154,14 @@ _r=_run('next','9','--tried'); _o=_r.stdout
 ok('next --tried lists the places whose page failed, the one tried twice too, and none that nobody has tried',_r.returncode==0 and 'e-church' in _o and 'f-store' in _o and 'tried before' in _o and 'a-library' not in _o and 'b-mill' not in _o and 'c-town' not in _o,_o[-500:]+_r.stderr[-200:])
 ok('and its first line says what the list is',_re.search(r'^2 place\(s\) wait behind a page that would not open',_o) is not None,_o[:160])
 _r=_run('next','1','--tried'); ok('next 1 --tried hands out one',_r.returncode==0 and len(_re.findall(r'(?m)^[a-z][a-z0-9-]+$',_r.stdout))==1,_r.stdout[-300:])
+# The fewest failed tries first, and four failures in all is the end (December 21, 2026, the day the owner set the browser job to run
+# every hour). The list came in a random order and held every failed place for ever, so a page behind a robot check, which no run may
+# pass, was drawn again and again while places nobody had tried a second road to waited, and the pile could never run dry.
+_firsts={(_re.findall(r'(?m)^[a-z][a-z0-9-]+$',_run('next','1','--tried').stdout) or ['?'])[0] for _i in range(8)}
+ok('next --tried hands out the place with the fewest failed tries first, every time',_firsts=={'f-store'},_firsts)
+for _k in ('tryc','tryd'): open(os.path.join(_T,'built_%s.py'%_k),'w').write("BUILT={\n 'e-church':('','','','','Later: the parish page showed a robot check in the browser too',''),\n}\n")
+_r=_run('next','9','--tried'); _o=_r.stdout
+ok('a place whose page has failed four times in all is left out of the --tried list',_r.returncode==0 and 'e-church' not in _o and 'f-store' in _o and _re.search(r'^1 place\(s\) wait behind a page that would not open',_o) is not None,_o[:300])
 open(os.path.join(_T,'.built_key'),'w').write('aaab')      # a file that sorts before the others
 _r=_run('set','e-church','--stone','1889-05-04','--done','1890-06','--kind','dedicated','--how','The diocese history, page 40, gives both dates'); _r2=_run('list')
 ok('dates found on a later try win over the failed looks, whichever file they are in',_r.returncode==0 and os.path.exists(os.path.join(_T,'built_aaab.py')) and _re.search(r'e-church\s+Built in',_r2.stdout) is not None,(_r.stdout+_r.stderr)[-200:]+_r2.stdout[-200:])

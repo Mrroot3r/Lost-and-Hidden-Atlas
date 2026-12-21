@@ -74,6 +74,14 @@ r=run('later','d-mill','The county page timed out again'); two=[f for f in sorte
 ok('the second failure goes in that session\'s own file, and the place then rests',r.returncode==0 and len(two)==2 and 'not be handed out' in r.stdout and 'd-mill' not in run('next','5').stdout,(two,r.stdout[-200:]))
 r=run('next','9','--tried'); o=r.stdout
 ok('next --tried lists only places whose page failed, one tried twice among them',r.returncode==0 and 'd-mill' in o and 'tried before' in o and 'e-depot' not in o and 'a-bank' not in o and re.search(r'^1 place\(s\) wait behind a page that would not open',o) is not None,o[-400:]+r.stderr[-200:])
+# the fewest failed tries first, and four failures in all is the end (December 21, 2026: tools/builtrule_test.py says why)
+_S=json.load(open(os.path.join(d,'build','sites.json'))); _S.append(dict(id='f-shop',name='F Shop',town='X',st='standing',cat='landmark',links=[['A page','https://example.org/f']])); json.dump(_S,open(os.path.join(d,'build','sites.json'),'w'))
+open(os.path.join(T,'archs_trya.py'),'w').write("ARCH={\n 'f-shop':('','','Later: the page would not open'),\n}\n")
+firsts={(re.findall(r'(?m)^[a-z][a-z0-9-]+$',run('next','1','--tried').stdout) or ['?'])[0] for i in range(8)}
+ok('next --tried hands out the place with the fewest failed tries first, every time',firsts=={'f-shop'},firsts)
+for k in ('tryc','tryd'): open(os.path.join(T,'archs_%s.py'%k),'w').write("ARCH={\n 'd-mill':('','','Later: the county page showed a robot check in the browser too'),\n}\n")
+r=run('next','9','--tried'); o=r.stdout
+ok('a place whose page has failed four times in all is left out of the --tried list',r.returncode==0 and 'd-mill' not in o and 'f-shop' in o and re.search(r'^1 place\(s\) wait behind a page that would not open',o) is not None,o[:300])
 open(os.path.join(T,'.archs_key'),'w').write('aaab')
 r=run('set','d-mill','Amos Reed','The mill history page says the millwright Amos Reed built it'); r2=run('list','Amos Reed')
 ok('a name found on a later try wins over the failed looks, whichever file it is in',r.returncode==0 and os.path.exists(os.path.join(T,'archs_aaab.py')) and 'd-mill' in r2.stdout,(r.stdout+r.stderr)[-200:]+r2.stdout[-200:])
