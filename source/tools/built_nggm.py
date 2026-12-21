@@ -13,7 +13,7 @@ BUILT={
  'catawba-sanatorium-va':('', '', '', '', 'Looked: Read the Virginia DBHDS history page and Asylum Projects: resort opened June 1858 and sanatorium 1908; no cornerstone or construction dates for the buildings.', ''),
  'chignecto-ship-railway-fort-lawrence':('', '', '', '', 'Wikipedia, Chignecto Marine Transport Railway: construction began in October 1888 on the railway as a whole; never completed, so no finish; the Fort Lawrence terminus is one end of it', '', '1888-10'),
  'claverack-reformed-dutch-church':('1767', '', '1767', 'dedicated', 'Wikipedia, Reformed Dutch Church of Claverack: infobox gives groundbreaking 1767; the parcel was deeded in February 1767 and by November of that year the builder Solomon Strong had completed the church and it was dedicated for use', ''),
- 'croswell-parsons-paper-mill':('', '', '', '', 'Looked: Read Wikipedia, Croswell-Parsons Paper Mill Ruin: no construction dates.', ''),
+ 'croswell-parsons-paper-mill-ruin-new-baltimore':('', '', '', '', 'Looked: Read Wikipedia, Croswell-Parsons Paper Mill Ruin: no construction dates.', ''),
  'federal-office-building-seattle':('', '', '1933', 'completed', 'Wikipedia, Federal Office Building (Seattle): construction was completed in 1933 by the Murch Construction Company; no start date given', ''),
  'gadsden-hotel-douglas':('', '', '1907', 'opened', 'Wikipedia, Gadsden Hotel: the hotel opened in 1907; no start date given', ''),
  'gibsonville-ccc-camp-letchworth':('', '', '', '', 'Looked: Read HMdb marker for the site of Gibsonville Camp 40: no construction or opening dates in the text.', ''),
