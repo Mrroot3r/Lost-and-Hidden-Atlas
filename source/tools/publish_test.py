@@ -96,8 +96,21 @@ def run(clone, T):
     check('a publish that stops does not move the setup mark', rd(os.path.join(ws, '.setup_commit')).decode().strip() == X)
 
     git(r, 'checkout -q main')
-    c, o = sh('bash "%s/tools/resync.sh" "%s"' % (ws, r), env=E)
+    # An old-map crop this session made, beside the ten thousand the repository already has, and a git that counts how often
+    # it is asked. Until December 21, 2026 resync asked git once for every crop and several times for every file in tools/:
+    # some fifteen thousand questions, a quarter of an hour.
+    tp = os.path.join(ws, 'build', 'topo'); os.makedirs(tp, exist_ok=True)
+    add(os.path.join(tp, 'zz_new_crop.webp'), 'a crop this session made')
+    crops = len([f for f in os.listdir(tp) if f.endswith('.webp')])
+    binp, cnt = os.path.join(T, 'bin'), os.path.join(T, 'gitcount'); os.makedirs(binp)
+    with open(os.path.join(binp, 'git'), 'w') as f: f.write('#!/bin/bash\necho x >> "$GITCOUNT"\nPATH="${PATH#*:}"\nexec git "$@"\n')
+    os.chmod(os.path.join(binp, 'git'), 0o755)
+    c, o = sh('bash "%s/tools/resync.sh" "%s"' % (ws, r), env=dict(E, PATH=binp + ':' + os.environ['PATH'], GITCOUNT=cnt))
+    asked = len(open(cnt).read().split()) if os.path.exists(cnt) else 0
     check('resync runs', c == 0 and 'Caught up with main' in o, o)
+    check('resync asks git a few dozen times, not once for every file and crop (%d crops here)' % crops, 0 < asked < 80, 'git was asked %d times' % asked)
+    check('a crop the session made is still in the workspace after resync', os.path.exists(os.path.join(tp, 'zz_new_crop.webp')) and '1 old-map crop(s)' in o, o)
+    check('and it is the only crop set aside as the session\'s own', os.listdir(os.path.join(ws, 'mine', 'topo')) == ['zz_new_crop.webp'], os.listdir(os.path.join(ws, 'mine', 'topo'))[:5])
     check('resync asks for no decision about files the session never touched', 'NEEDS A DECISION' not in o, o)
     check('resync says it kept the one file the session made', 'Kept from this session: 1 file(s)' in o, o)
     check('after resync the record file is main\'s', rd(wrec) == new_rec)

@@ -1,15 +1,36 @@
 #!/usr/bin/env python3
 """Checks a repository clone before a change is proposed. No network, standard library only.
    python3 source/tools/check.py [path-to-repo] [--sources]
+   python3 tools/check.py --workspace                (from the workspace, before publish.sh)
 --sources: check the place lists, the ledger and the privacy rule only, and skip "the built site matches the sources".
 That is for a branch that carries sources alone; GitHub builds the site and runs the full check (tools/ci_build.sh).
+--workspace: the same checks on the lists where a session writes them (the workspace's tools/ and src/), so a mistake shows
+before publish.sh has copied anything into the clone and made a branch. The note file and the built site are not checked
+there: publish.sh and GitHub do that.
 Exit code 1 on any error. Warnings are for a person to read."""
 import sys,os,re,json,glob,importlib,math
 import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule, factrule
 SRC_ONLY='--sources' in sys.argv; _args=[a for a in sys.argv[1:] if not a.startswith('--')]
-REPO=os.path.abspath(_args[0] if _args else os.path.join(os.path.dirname(__file__),'..','..'))
+# --workspace (December 21, 2026; test: tools/check_ws_test.py). A workspace keeps the files a clone has under source/ in
+# folders of its own (tools/, src/, build/, lidar/), so a folder of links is laid out the way a clone is, checked as
+# "sources only" and cleared away. Until then a mistake showed only after publish.sh had made the branch.
+WS=None
+if '--workspace' in sys.argv:
+    import tempfile,atexit,shutil
+    WS=os.path.abspath(_args[0]) if _args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not (os.path.isdir(os.path.join(WS,'tools')) and os.path.isdir(os.path.join(WS,'src'))): sys.exit('check.py --workspace checks a workspace, a folder with tools/ and src/ in it (setup.sh makes one); %s is not one'%WS)
+    REPO=tempfile.mkdtemp(prefix='atlas-check-'); atexit.register(shutil.rmtree,REPO,True); SRC_ONLY=True
+    os.makedirs(os.path.join(REPO,'source')); os.makedirs(os.path.join(REPO,'data'))
+    for _a in ('tools','src','build','lidar'):
+        if os.path.isdir(os.path.join(WS,_a)): os.symlink(os.path.join(WS,_a),os.path.join(REPO,'source',_a))
+    if os.path.exists(os.path.join(WS,'build','lines.json')): os.symlink(os.path.join(WS,'build','lines.json'),os.path.join(REPO,'data','lines.json'))
+    try: _cl=open(os.path.join(WS,'.repo'),encoding='utf-8').read().strip()      # the clone this workspace was set up from: its notes are the ones on main
+    except OSError: _cl=''
+    if _cl and os.path.isdir(os.path.join(_cl,'notes')): os.symlink(os.path.join(_cl,'notes'),os.path.join(REPO,'notes'))
+    if _cl and os.path.isdir(os.path.join(_cl,'source','photos')): os.symlink(os.path.join(_cl,'source','photos'),os.path.join(REPO,'source','photos'))      # the owner's own photographs are kept in the clone only
+else: REPO=os.path.abspath(_args[0] if _args else os.path.join(os.path.dirname(__file__),'..','..'))
 T=os.path.join(REPO,'source','tools'); sys.path.insert(0,T); sys.dont_write_bytecode=True
-if not os.path.isdir(T): sys.exit('check.py checks a clone of the repository: give its path, e.g.  python3 tools/check.py /home/claude/<clone> --sources  (%s has no source/tools)'%REPO)
+if not os.path.isdir(T): sys.exit('check.py checks a clone of the repository: give its path, e.g.  python3 tools/check.py /home/claude/<clone> --sources ; or, from a workspace, check its own lists before publishing with  python3 tools/check.py --workspace  (%s has no source/tools)'%REPO)
 # Before a single place list is run: prove that each one is only data. A list that holds anything else stops the check here.
 import safe_data; safe_data.must(T)
 err=[]; warn=[]
@@ -234,7 +255,7 @@ for f in sorted(glob.glob(os.path.join(T,'pics_*.py'))):
 # ---- the owner's own photographs (source/photos/own/, tools/ownphoto.py): every row has its file, every file a row, and no file says where it was taken ----
 try:
     import ownphoto; ownphoto.TOOLS=T
-    for _x in ownphoto.problems(REPO): err.append('own photographs: '+_x)
+    for _x in (ownphoto.problems(REPO) if not WS or os.path.isdir(os.path.join(REPO,'source','photos')) else []): err.append('own photographs: '+_x)
 except ImportError as ex: print('warning: the own photographs were not checked (%s)'%str(ex)[:60])
 # ---- red brick found out later (tools/bricks_*.py, written by tools/brick.py) ----
 for f in sorted(glob.glob(os.path.join(T,'bricks_*.py'))):
@@ -315,20 +336,21 @@ for f in sorted(glob.glob(os.path.join(REPO,'source','lidar','units','*.json')))
         if ((c.get('check') or {}).get('parcel') or {}).get('kind')=='PRIVATE' and c.get('status')=='published': err.append(f'{rel}: {ci} is published but its tax parcel is private')
 # ---- nothing personal in a public repository ----
 MAIL=re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+'); OKMAIL=('noreply@anthropic.com','users.noreply.github.com','example.com','2x.png')
-for dp,dn,fn in os.walk(REPO):
-    if '.git' in dp.split(os.sep): continue
-    if os.path.relpath(dp,REPO).split(os.sep)[0]=='android-app':   # downloaded packages and build output of the Android app are not ours to check
+_rb=WS or REPO      # in a workspace: its own tools/ and src/, which is what publish.sh carries into the clone
+for dp,dn,fn in (os.walk(REPO) if not WS else [x for _d in ('tools','src') for x in os.walk(os.path.join(WS,_d))]):
+    if '.git' in dp.split(os.sep) or '__pycache__' in dp.split(os.sep): continue
+    if os.path.relpath(dp,_rb).split(os.sep)[0]=='android-app':   # downloaded packages and build output of the Android app are not ours to check
         dn[:]=[d for d in dn if d not in('node_modules','www','build','.gradle','assets','capacitor-cordova-android-plugins')]
     for f in fn:
         if not f.endswith(('.md','.py','.js','.json','.html','.sh','.txt','.css','.yml','.java','.xml','.gradle','.properties')): continue
         p=os.path.join(dp,f)
         if os.path.getsize(p)>3_000_000: continue
         for a in set(MAIL.findall(open(p,encoding='utf-8',errors='ignore').read())):
-            if not any(o in a for o in OKMAIL) and not re.search(r'\.(png|jpg|webp|js|css)$',a): err.append(f'{os.path.relpath(p,REPO)}: contains what looks like an email address ({a})')
+            if not any(o in a for o in OKMAIL) and not re.search(r'\.(png|jpg|webp|js|css)$',a): err.append(f'{os.path.relpath(p,_rb)}: contains what looks like an email address ({a})')
 # ---- session notes (notes/<batch key>.md): every batch from November 19, 2026 on has one, and it is filled in
 _nl=warn if SRC_ONLY else err      # publish.sh makes the empty note and checks sources: a warning there, an error on GitHub
 for st_,nm in stamps:
-    if st_<'2026-11-19': continue
+    if st_<'2026-11-19' or (WS and not os.path.isdir(os.path.join(REPO,'notes'))): continue      # a workspace with no clone beside it has no notes to read
     m_=importlib.import_module(nm); k_=m_.BATCH['key']; np_=os.path.join(REPO,'notes',k_+'.md')
     if not os.path.exists(np_): _nl.append(f"{nm}: no note file notes/{k_}.md. Run  python3 tools/note.py {k_} <clone>  after publish.sh and fill it in (it replaces the lines sessions used to add to GUIDE.md and LEADS.md)"); continue
     t_=open(np_,encoding='utf-8').read()
@@ -379,6 +401,6 @@ for w in warn: print('warning:',w)
 for e in err: print('ERROR:',e)
 if stamps:
     stamps.sort(); print(f'newest batch: {stamps[-1][1]} ({stamps[-1][0]} UTC). A new batch must be the newest, or the app will not mark its places as new.')
-print(f'{len(ids)} place ids, {len(keys)} batches, {len(warn)} warnings, {len(err)} errors'+(' (sources only: the built site was not checked)' if SRC_ONLY else ''))
+print(f'{len(ids)} place ids, {len(keys)} batches, {len(warn)} warnings, {len(err)} errors'+((" (the workspace's own lists: the note file and the built site are checked when you publish)" if WS else ' (sources only: the built site was not checked)') if SRC_ONLY else ''))
 print('(The built site shows about 39 more places than this count: the Albany and Troy landmark pins, ids starting lm-, are made by build_sites.py from the landmark list and are not in a place list. That is expected.)')
 sys.exit(1 if err else 0)
