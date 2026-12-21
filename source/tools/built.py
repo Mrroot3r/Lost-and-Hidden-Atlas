@@ -90,7 +90,8 @@ if __name__=='__main__':
     if a[:1]==['next']:
         n=min(int(a[1]) if len(a)>1 and a[1].isdigit() else 12,HAND)
         d=allrows(); only='--tried' in a      # --tried: only the places behind a page that would not open, the ones left to rest after two tries too
-        W=R.tried(sites(),table()) if only else R.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
+        W=R.tried(sites(),table()) if only else R.waiting(sites(),table()); random.shuffle(W); _tr=R.merge(table())[1] if only else {}
+        W.sort(key=lambda s:(_tr.get(s['id'],0) if only else (s['id'] in d),R.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones, and with --tried the fewest failed tries come first
         said=re.compile(r'[^.]*\b(corner-?stone|ground was broken|broke ground|begun|construction began|completed|finished|dedicated|consecrated|opened|built (?:in|between|from))\b[^.]*\.',re.I)
         if only: print('%d place(s) wait behind a page that would not open. Here are %d:'%(len(W),min(n,len(W))))
         else: print('%d place(s) wait for dates; %d of them were built within a year or three by their years and have a source to read. Here are %d:'%(len(W),sum(1 for s in W if R.rank(s)==0),min(n,len(W))))

@@ -97,7 +97,8 @@ if a[:1]==['later']:
 if a[:1]==['next']:
     n=int(a[1]) if len(a)>1 and a[1].isdigit() else 20
     d=allrows(); only='--tried' in a      # --tried: only the places behind a page that would not open, the ones left to rest after two tries too
-    W=A.tried(sites(),table()) if only else A.waiting(sites(),table()); random.shuffle(W); W.sort(key=lambda s:(s['id'] in d,A.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
+    W=A.tried(sites(),table()) if only else A.waiting(sites(),table()); random.shuffle(W); _tr=A.merge(table())[1] if only else {}
+    W.sort(key=lambda s:(_tr.get(s['id'],0) if only else (s['id'] in d),A.rank(s)))      # the sort keeps the shuffle inside each rank; a place tried before comes after the fresh ones
     if only: print('%d place(s) wait behind a page that would not open. Here are %d:'%(len(W),min(n,len(W))))
     else: print('%d place(s) name no architect or builder; the write-up of %d of them speaks of one. Here are %d:'%(len(W),sum(1 for s in W if A.rank(s)==0),min(n,len(W))))
     for s in W[:n]:

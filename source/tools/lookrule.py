@@ -19,6 +19,10 @@ import re, glob, ast
 LOOKED = 'Looked: '
 LATER = 'Later: '
 TRIES = 2      # how many sessions may find a place's page shut before the place is left to rest
+# The job that reads through the owner's own browser (PROMPTS.md, job 13) is handed resting places too, but not for ever: a page
+# that has failed this many times in all (behind a robot check, or gone) is left alone, or that job, run every hour, would go on
+# drawing the same shut pages and its pile could never run dry (December 21, 2026).
+LAST = TRIES + 2
 _FAILED = re.compile(r"(?<![\d,.])(?:40[1379]|429|50[0234])(?![\d,]|\.\d| (?:[A-Z][a-z]+ )?(?:Street|St\b|Avenue|Ave\b|Road|places|rows))"
                      r"|\b(?:would|did|does)(?: not|n.t) (?:open|load|answer|respond)"
                      r"|\b(?:could|can)(?: not|n.t|not) (?:be )?(?:open|read|reach|fetch|load)"
