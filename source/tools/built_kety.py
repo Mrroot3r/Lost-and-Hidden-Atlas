@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'avalon-knitting-mill-utica':('', '', '', '', 'Looked: Big Frog 104 article: earliest section built 1902 by a wallpaper company; year only, no start/finish dates.', ''),
+ 'cathedral-of-the-madeleine-slc':('', '', '1909', 'dedicated', "Wikipedia, Cathedral of the Madeleine: 'construction began in 1900 and was completed in 1909' and it was dedicated in 1909 by Cardinal Gibbons; years only.", '', '1900'),
+ 'cheboygan-carnegie-library':('', '', '1913', 'completed', "Northern Michigan History: 'Completed in 1913', served as the library until 1966.", "The Atlas write-up's years say 1908; this source says completed 1913."),
+ 'coleman-coke-ovens':('', '', '', '', 'Looked: Waymarking says ovens built in 1903; Canadian Register page gave no dates for construction.', ''),
+ 'colt-armory-hartford':('', '', '', '', 'Looked: Wikipedia: dike and earliest armory buildings completed 1855, East Armory rebuilt after 1864 fire and completed 1867; a complex of many buildings, no single start or finish date for this building.', ''),
+ 'davenport-presbyterian-church':('', '', '', '', 'Looked: NR nomination (NPGallery 100001360): church built in 1868 in Greek Revival, redesigned in the 1890s; years only, no cornerstone, start or dedication date.', ''),
+ 'eagles-lodge-132-wichita':('', '', '', '', "Looked: Kansas Preservation Alliance gives 'Built: 1916' only.", ''),
+ 'eblon-theater-facade-18th-vine-kc':('', '', '1923-11', 'opened', 'Clio entry: the Eblon Theater, built in 1923, opened in November 1923.', ''),
+ 'elmwood-park-syracuse':('', '', '1893-05-29', 'opened', 'Wikipedia, Elmwood Park (Syracuse): the privately owned park opened on Decoration Day, May 29, 1893.', ''),
+ 'fort-smith-national-historic-site':('', '', '', '', 'Looked: Wikipedia page read; gives no construction start or finish dates for the fort buildings.', ''),
+ 'georgen-house-independence-mo':('', '', '1908', 'completed', "Missouri SHPO National Register nomination: house 'not completed until 1908'; elsewhere 'circa 1908'.", "The same nomination says construction 'apparently began in 1904', a hedged start, so no start is recorded."),
+ 'hammertown-foundation-clam-river':('', '', '', '', 'Later: BNRC page not read this run.', ''),
+ 'hutton-brickyards':('', '', '', '', 'Later: Hudson Valley Ruins page read, no start/finish dates for the yard; other two pages not opened.', ''),
+ 'laurel-terrace-saint-paul':('', '', '', '', "Looked: Placeography gives 'year built 1884' only; Glessner blog gave nothing on Laurel Terrace.", ''),
+ 'lockville-dam-canal-powerhouse':('', '', '', '', "Looked: NC National Register form and Wikipedia: canal works begun 1850 and substantially complete 1854, present powerhouse 1922; several different structures, no dates for this one's start and finish.", ''),
+ 'most-holy-trinity-church-trinity':('', '', '', '', "Looked: Canadian Register and Trinity Historical Society both say only 'built in 1833'.", ''),
+ 'pratt-street-power-plant':('', '', '', '', "Looked: Wikipedia says only 'built between 1900 and 1909'; the NPS record page had no dates; no cornerstone, groundbreaking or finish date given.", ''),
+ 'pueblo-city-park-zoo':('', '', '', '', "Looked: Wikipedia gives 'built 1933-1940' by New Deal agencies only; History Colorado page is script-drawn and gave no text; no dates for a start or finish of a building.", ''),
+ 'st-bernard-mission-grouard':('', '', '', '', 'Looked: Canadian Register: church built in 1902 by Brother Dumas; year only.', ''),
+ 'st-paul-lutheran-church-union-county':('', '1920-09-26', '1922-07', 'dedicated', "National Register nomination (NPGallery 100002103): cornerstone of the new, larger church laid September 26, 1920; the brick Gothic Revival building 'completed and dedicated in July 1922'.", ''),
+ 'st-pauls-church-sturgeon':('', '', '1888', 'completed', "Canadian Register of Historic Places: construction began in 1873; 'completed in 1888, but not officially dedicated until 1892, when the interior was finally completed'.", 'Same source: official dedication 1892, when the interior was finished.', '1873'),
+ 'whittier-school-kck':('', '', '', '', "Later: Kansas Historical Society listings page gave only 'two phases' text for another entry; no source with dates opened.", ''),
+}
