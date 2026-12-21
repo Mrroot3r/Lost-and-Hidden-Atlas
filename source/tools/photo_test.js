@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
   const fails=[]; const ok=(name,cond,extra)=>{ console.log((cond?'ok   ':'FAIL ')+name+(extra!==undefined?'  ['+extra+']':'')); if(!cond) fails.push(name); };
   const url=process.argv[2]||'http://localhost:8766/index.html'; const b=await chromium.launch(); const errs=[];
   const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64');
-  let MODE='good', asked={wiki:0,commons:0,img:0}, CUR={};
+  let MODE='good', asked={wiki:0,commons:0,img:0,imgs:[]}, CUR={};
   const wikiAnswer=title=>{ const pg={pageid:1,ns:0,title:MODE==='town'?CUR.town:CUR.name};
     if(MODE!=='nocoord') pg.coordinates=[{lat:CUR.lat+(MODE==='far'?0.05:0.001),lon:CUR.lon,primary:'',globe:'earth'}];
     const f=MODE==='svg'?'Some_building.svg':MODE==='map'?'Some_building_location_map.png':'Some_building_1.jpg';
@@ -40,11 +40,11 @@ const { chromium } = require('playwright');
       if(u.host==='en.wikipedia.org'&&u.pathname==='/w/api.php'&&u.searchParams.get('prop')==='imageinfo'){ asked.commons++; return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(commonsAnswer())}); }
       if(u.host==='en.wikipedia.org'&&u.pathname==='/w/api.php'){ asked.wiki++; if(MODE==='fail') return r.fulfill({status:500,body:''}); return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(wikiAnswer(u.searchParams.get('titles')))}); }
       if(u.host==='commons.wikimedia.org'){ asked.other=(asked.other||0)+1; return r.fulfill({status:500,body:''}); }
-      if(u.host==='upload.wikimedia.org'){ asked.img++; return r.fulfill({status:200,contentType:'image/png',body:PNG}); }
+      if(u.host==='upload.wikimedia.org'){ asked.img++; (asked.imgs=asked.imgs||[]).push(MODE+':'+u.pathname.split('/').pop());      /* which pictures, and in which part of the test: on December 21, 2026 GitHub's run counted two in the banner step and the count alone could not say which */ return r.fulfill({status:200,contentType:'image/png',body:PNG}); }
       return r.fulfill({status:204,body:''}); });
     await p.addInitScript(s=>{ try{ localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify({v:1,home:{id:'alb',by:1},set:s})); }catch(e){} },set||{});
     await p.goto(url); await p.waitForFunction(()=>window.__atlasNM); await p.waitForTimeout(300); return {c,p}; };
-  const show=async(p,id)=>{ asked={wiki:0,commons:0,img:0}; CUR=await p.evaluate(id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id); return {lat:s.lat,lon:s.lon,name:s.name,town:(s.town||'').split(',')[0]}; },id); await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(700);
+  const show=async(p,id)=>{ asked={wiki:0,commons:0,img:0,imgs:[]}; CUR=await p.evaluate(id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id); return {lat:s.lat,lon:s.lon,name:s.name,town:(s.town||'').split(',')[0]}; },id); await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(700);
     return p.evaluate(()=>{ const f=document.querySelector('#v-detail .dphoto'); return {box:!!f,shown:!!f&&!f.hidden,img:f&&f.querySelector('img')?f.querySelector('img').getAttribute('src'):null,cap:f&&f.querySelector('figcaption')?f.querySelector('figcaption').textContent:'',link:f&&f.querySelector('figcaption a')?f.querySelector('figcaption a').href:''}; }); };
   let {c,p}=await open();
   const pick=await p.evaluate(()=>{ const S=window.__atlasNM.sites(), w=s=>(s.links||[]).map(l=>l[1]||'').filter(u=>/en\.wikipedia\.org\/wiki\//.test(u));
