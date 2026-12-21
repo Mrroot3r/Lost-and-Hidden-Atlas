@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'book-tower-detroit':('', '', '', '', "Looked: Wikipedia, Book Tower, read in a browser: the text says 'constructed between 1925 and 1926' and the box beside it 'Construction started 1916, Completed 1926'; no cornerstone, groundbreaking or day of opening is given.", ''),
+ 'chapel-of-the-cross-mannsdale':('', '', '1852-09-19', 'consecrated', "Wikipedia, Chapel of the Cross (Mannsdale, Mississippi), read in a browser: Margaret Johnstone deeded the church and 10 acres to the Episcopal Diocese of Mississippi in June 1851, and 'The building was consecrated on September 19, 1852, by William Mercer Green'. It gives no day for the start, only 'built circa 1850-52'.", ''),
+ 'grand-canyon-depot':('', '', '', '', "Looked: The Park Service's record 74000337, read in a browser, gives the significant year 1909 and no date; Wikipedia, read earlier, gives only 'Opened 1909-1910'.", ''),
+ 'niles-carnegie-library':('', '', '', '', "Later: In a browser: the Detroit Public Library postcard page did not load, and the newspapers.com page showed no text to read. Wikipedia's Michigan list, read, gives only the grant (January 22, 1903, $15,000).", ''),
+ 'northwood-bridge-goose-river':('', '', '', '', "Later: The form address npgallery.nps.gov/NRHP/GetAsset/NRHP/97000175_text opened in a browser as a scanned file with no text to read; an earlier look found it to be another building's form. The place lists no other source.", ''),
+ 'walnut-street-west-library-carnegie':('', '', '1906-06-26', 'opened', "The Free Library of Philadelphia's page for the Walnut Street West Library, read in a browser: 'The building Walnut Street West is currently housed in opened to the public on June 26, 1906', the first of the libraries paid for by Andrew Carnegie's grant. The PhillyHistory blog's list of March 31, 2019 gives the same day. Neither gives a start.", ''),
+}
