@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
   const wikiAnswer=title=>{ const pg={pageid:1,ns:0,title:MODE==='town'?CUR.town:CUR.name};
     if(MODE!=='nocoord') pg.coordinates=[{lat:CUR.lat+(MODE==='far'?0.05:0.001),lon:CUR.lon,primary:'',globe:'earth'}];
     const f=MODE==='svg'?'Some_building.svg':MODE==='map'?'Some_building_location_map.png':'Some_building_1.jpg';
-    pg.thumbnail={source:'https://upload.wikimedia.org/test/'+f+'.png',width:900,height:550}; pg.pageimage=f;
+    pg.thumbnail={source:'https://upload.wikimedia.org/test/'+f+'.png?of='+encodeURIComponent(CUR.id||''),width:900,height:550}; pg.pageimage=f;
     return {batchcomplete:'',query:{pages:{'1':pg}}}; };
   const commonsAnswer=()=>{ const m={};
     if(MODE==='banner') m.Artist={value:'<table><tr><td><img src="https://upload.wikimedia.org/test/banner.png"><big>This image was taken by <b><a href="//commons.wikimedia.org/wiki/User:Example" title="User:Example">Ann Example</a></b>. To see her whole portfolio, <a href="//commons.wikimedia.org/wiki/Category:Images">click here</a>. More words to make this long.</big></td></tr></table>'};
@@ -40,11 +40,11 @@ const { chromium } = require('playwright');
       if(u.host==='en.wikipedia.org'&&u.pathname==='/w/api.php'&&u.searchParams.get('prop')==='imageinfo'){ asked.commons++; return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(commonsAnswer())}); }
       if(u.host==='en.wikipedia.org'&&u.pathname==='/w/api.php'){ asked.wiki++; if(MODE==='fail') return r.fulfill({status:500,body:''}); return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(wikiAnswer(u.searchParams.get('titles')))}); }
       if(u.host==='commons.wikimedia.org'){ asked.other=(asked.other||0)+1; return r.fulfill({status:500,body:''}); }
-      if(u.host==='upload.wikimedia.org'){ asked.img++; (asked.imgs=asked.imgs||[]).push(MODE+':'+u.pathname.split('/').pop());      /* which pictures, and in which part of the test: on December 21, 2026 GitHub's run counted two in the banner step and the count alone could not say which */ return r.fulfill({status:200,contentType:'image/png',body:PNG}); }
+      if(u.host==='upload.wikimedia.org'){ asked.img++; (asked.imgs=asked.imgs||[]).push(MODE+':'+u.pathname.split('/').pop()+u.search);      /* which pictures, and in which part of the test: on December 21, 2026 GitHub's run counted two in the banner step and the count alone could not say which */ return r.fulfill({status:200,contentType:'image/png',body:PNG}); }
       return r.fulfill({status:204,body:''}); });
     await p.addInitScript(s=>{ try{ localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify({v:1,home:{id:'alb',by:1},set:s})); }catch(e){} },set||{});
     await p.goto(url); await p.waitForFunction(()=>window.__atlasNM); await p.waitForTimeout(300); return {c,p}; };
-  const show=async(p,id)=>{ asked={wiki:0,commons:0,img:0,imgs:[]}; CUR=await p.evaluate(id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id); return {lat:s.lat,lon:s.lon,name:s.name,town:(s.town||'').split(',')[0]}; },id); await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(700);
+  const show=async(p,id)=>{ asked={wiki:0,commons:0,img:0,imgs:[]}; CUR=await p.evaluate(id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id); return {id:s.id,lat:s.lat,lon:s.lon,name:s.name,town:(s.town||'').split(',')[0]}; },id); await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(700);
     return p.evaluate(()=>{ const f=document.querySelector('#v-detail .dphoto'); return {box:!!f,shown:!!f&&!f.hidden,img:f&&f.querySelector('img')?f.querySelector('img').getAttribute('src'):null,cap:f&&f.querySelector('figcaption')?f.querySelector('figcaption').textContent:'',link:f&&f.querySelector('figcaption a')?f.querySelector('figcaption a').href:''}; }); };
   let {c,p}=await open();
   const pick=await p.evaluate(()=>{ const S=window.__atlasNM.sites(), w=s=>(s.links||[]).map(l=>l[1]||'').filter(u=>/en\.wikipedia\.org\/wiki\//.test(u));
@@ -60,7 +60,10 @@ const { chromium } = require('playwright');
   // 2
   MODE='banner'; r=await show(p,pick.wiki[1]);
   ok('a credit that is a whole banner gives way to the photographer\'s name',r.shown&&/Photo: Ann Example · CC BY-SA 4\.0/.test(r.cap)&&/^From Wikipedia's article on /.test(r.cap)&&!/portfolio/.test(r.cap),r.cap);
-  ok('the banner\'s own images are not fetched',asked.img<=1,JSON.stringify(asked));
+  /* What is asked: that no picture from inside the credit's HTML is fetched. Until December 21, 2026 this counted every picture and
+     allowed one, the photo itself; on GitHub's machines the photo was sometimes asked for twice (two full runs that day failed on a
+     count of 2, both of them the photo, the banner's picture never), which is no fault of the credit. So it looks for the banner's. */
+  ok('the banner\'s own images are not fetched',!asked.imgs.some(x=>/banner\.png/.test(x))&&asked.imgs.every(x=>/Some_building_1\.jpg\.png/.test(x)),JSON.stringify(asked));
   MODE='longcredit'; r=await show(p,pick.wiki[9]);
   ok('a long plain credit is cut short, not dropped',r.shown&&/Photo: The Example County Historical Society.{10,50}… · CC BY-SA 4\.0/.test(r.cap),r.cap);
   const dim=await p.evaluate(()=>{ const i=document.querySelector('#v-detail .dphoto img'); return i?[i.getAttribute('width'),i.getAttribute('height')]:null; });
