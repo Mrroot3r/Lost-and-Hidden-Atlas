@@ -1571,3 +1571,4 @@ skip sd:75001711 20261220T212203 bfc6 notwanted residential_district;_nomination
 released 20261220T212040 bfc6
 ct 20261221T082028 7af8
 skip ct:88001318 20261221T083347 7af8 notwanted towns_job:_farmsteads_spread_over_about_two_square_miles,_not_a_walkable_town_centre
+skip ct:76001988 20261221T083409 7af8 onatlas guilford-green-ct
