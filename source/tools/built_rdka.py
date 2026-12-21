@@ -1,0 +1,11 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bostwick-building-tacoma':('', '', '1890', 'opened', "Seattle Met, 'Tacoma's Triangular Bostwick Building Has Boomtown Roots' (October 7, 2024), read in a browser: construction began in the summer of 1889, and the hotel and the ground-floor shops opened to the public in 1890", '', '1889'),
+ 'corydon-old-capitol-in':('', '', '', '', "Wikipedia's Corydon Historic District, read in a browser: construction began in 1814, when Corydon was the territorial capital, and the building was nearly completed in 1816; it gives no finishing date. The Indiana State Museum's plan-your-visit page, also read, gives hours and prices only.", '', '1814'),
+ 'herkimer-1834-jail':('', '', '', '', "Looked: Wikipedia's Herkimer County Jail (built in 1835), the Big Frog 104 piece on the jail tours and the Mohawk Valley Museums page for the historical society, all read in a browser; none gives a start or a finish date", ''),
+ 'imperial-theatre-saint-john':('', '', '1913-09-19', 'opened', 'Canadian Register of Historic Places, read in a browser: constructed between 1912 and 1913, and the official opening was on Friday, September 19, 1913, with a gala performance. It gives no day or month for the start.', ''),
+ 'munfordville-presbyterian-church-lodge':('', '', '', '', "Looked: the Park Service's NPGallery record for listing 80001545, read in a browser, gives a significant year of 1835 and no cornerstone, start or finish date (architect: unknown); the nomination itself is offered there only as a file to download, which was not taken", ''),
+ 'sanford-clock-tower-amsterdam':('', '', '', '', "Later: The Mohawk Valley Compass article of July 8, 2016, the Wikimedia Commons file page and Wikipedia's Amsterdam, New York were read (the first two in a browser) and say only that it was built in 1922; the city's Downtown Revitalization application on ny.gov, a PDF, loaded in the browser but gave no readable text", ''),
+ 'weldon-house-east-durham':('', '', '', '', "Looked: Wikipedia's Weldon House, read in a browser, says only that it was built in 1923, with additions about 1945 and 1965; no start or finish date", ''),
+}
