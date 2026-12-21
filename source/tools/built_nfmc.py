@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'butler-island-plantation-ga':('', '', '', '', "Looked: Wikipedia's article and Explore Southern History's page, both read in a browser. Wikipedia gives no date for the rice mill; Explore Southern History says a steam-powered rice mill was built in 1850, a year only, against the Smithsonian's 1833. No start or finish date.", ''),
+ 'greensboro-carnegie-negro-library':('', '', '', '', 'Later: North Carolina Libraries article (ncl.ecu.edu/index.php/NCL/article/view/5433/4999) did not load a page in the browser in one try.', ''),
+ 'krause-mansion-platte-city-mo':('', '', '', '', "Looked: Wikipedia's article and the museum's newsletter blog (benferrelmuseum.blog), both read in a browser, say only that Frederic Krause built it in 1882-1883; neither gives a start or a finish date. The Platte County Landmark article opened but the browser returned none of its text.", ''),
+ 'st-james-hotel-franklin-square-boston':('', '', '1868-04-21', 'opened', "When and Where in Boston, 'St. James Hotel opens', read in a browser: dated April 21, 1868. It gives no start date.", ''),
+ 'superior-carnegie-library-hammond':('', '', '', '', "Looked: the Wisconsin Library Heritage Center page on Superior's Carnegie library buildings, read in a browser, gives no building dates (only that the central library was left in 1991); the Library History Buff page says only erected in 1901.", ''),
+ 'west-mountain-me-church-ruin':('', '', '1888', 'dedicated', 'Helderberg Hilltowns page on the church, read in a browser, quoting Agnes Shultes Vincent in the Altamont Enterprise of January 5, 1979: the new church was dedicated in 1888. It gives no start date.', 'The same page says George B. Shultes framed the church and his brothers Fred and Sherman built it, on land William Wilson gave.'),
+}
