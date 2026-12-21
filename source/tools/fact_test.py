@@ -16,7 +16,7 @@ def ok(name,cond,extra=''):
 H='the Register form, section 7: "a two-storey limestone block"'
 P=lambda k,v,h=H: R.problem(k,(v,h))
 
-ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers'},sorted(R.KEYS))
+ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain'},sorted(R.KEYS))
 ok('every fact says how it is known',P('material','limestone') is None and P('material','limestone','seen') is not None and R.problem('material','limestone') is not None)
 ok('a key nobody knows is refused',P('colour','red') is not None)
 
@@ -54,6 +54,13 @@ ok('floors, bricks, workers: whole numbers',P('floors','3') is None and P('floor
 ok('height: a number and its unit',P('height','120 ft') is None and P('height','36.5 m') is None and R.clean('height','120 feet')=='120 ft' and P('height','tall') is not None and P('height','120') is not None)
 
 # a file's rows
+# ---- the trail to a place, from the managing agency's page (the owner, December 20, 2026: hikes with ruins, effort seen at a glance) ----
+ok('trail: the name or the blazes, in the agency\'s words',P('trail','Overlook Spur Trail (red blazes)') is None and P('trail','unknown') is not None and P('trail','x') is not None)
+ok('trail_len: a number and mi or km, as the page gives it',P('trail_len','2.5 mi') is None and P('trail_len','4 km') is None and R.clean('trail_len','2.50 miles')=='2.5 mi' and R.clean('trail_len','4 kilometres')=='4 km' and R.clean('trail_len','0.3mi')=='0.3 mi',[R.clean('trail_len','2.50 miles'),R.clean('trail_len','4 kilometres'),R.clean('trail_len','0.3mi')])
+ok('trail_len: not a bare number, not nothing, not a guess in words',all(R.clean('trail_len',x) is None for x in ('2.5','0 mi','about 2 mi','a few miles','250 mi','2-3 mi')),[x for x in ('2.5','0 mi','about 2 mi','a few miles','250 mi','2-3 mi') if R.clean('trail_len',x) is not None])
+ok('trail_way: what the length measures, one spelling each',R.clean('trail_way','One way')=='one way' and R.clean('trail_way','round trip')=='round trip' and R.clean('trail_way','Out and back')=='round trip' and R.clean('trail_way','loop')=='loop' and R.clean('trail_way','there') is None)
+ok('trail_gain: a number and ft or m',P('trail_gain','1400 ft') is None and R.clean('trail_gain','1,400 feet')=='1400 ft' and R.clean('trail_gain','430 m')=='430 m' and R.clean('trail_gain','steep') is None and R.clean('trail_gain','0 ft') is None)
+ok('what the map carries of them: [name, length, way, climb], and nothing for a place with none',R.trail({'trail':('Red trail',H),'trail_len':('2.5 mi',H),'trail_way':('one way',H),'trail_gain':('1400 ft',H),'material':('stone',H)})==['Red trail','2.5 mi','one way','1400 ft'] and R.trail({'trail_len':('4 km',H)})==['','4 km','',''] and R.trail({'material':('stone',H)}) is None and R.trail({}) is None)
 ok('a row is {key: (value, how)}',R.row_problem({'material':('limestone',H),'floors':('2',H)}) is None)
 ok('a bad value is named with its key',R.row_problem({'material':('limestone',H),'fire':('long ago',H)}) is not None and 'fire' in R.row_problem({'material':('limestone',H),'fire':('long ago',H)}))
 ok('a row of the wrong shape is refused, not crashed on',R.row_problem('limestone') is not None and R.row_problem({'material':'limestone'}) is not None and R.row_problem({}) is not None)
@@ -82,8 +89,10 @@ ok('no tool or test is named facts_<something>.py, which would be read as a list
 T=tempfile.mkdtemp(prefix='factstest_')
 try:
     os.makedirs(T+'/tools'); os.makedirs(T+'/build')
-    for f in ('steady.py','facts.py','factrule.py','lookrule.py'): shutil.copy(os.path.join(HERE,f),T+'/tools/'+f)
-    json.dump([dict(id='aa',name='Old Jail',town='Town',st='standing'),dict(id='bb',name='Mill',town='Town',st='gone')],open(T+'/build/sites.json','w'))
+    for f in ('steady.py','facts.py','factrule.py','lookrule.py','states.py'): shutil.copy(os.path.join(HERE,f),T+'/tools/'+f)
+    json.dump([dict(id='aa',name='Old Jail',town='Town',st='standing',eff='drive',reg='alb'),dict(id='bb',name='Mill',town='Town',st='gone',eff='walk',reg='alb'),
+               dict(id='cc',name='Hill House ruins',town='Woodstock',st='ruins',eff='hike',reg='cat',th=[42.07,-74.12],thn='Meads Mountain Road lot',links=[['State land page','https://example.org/overlook']]),
+               dict(id='dd',name='Canyon mill',town='Jerome',st='ruins',eff='hike',reg='az')],open(T+'/build/sites.json','w'))
     open(T+'/.factskey','w').write('test')
     run=lambda *a: subprocess.run([sys.executable,T+'/tools/facts.py']+list(a),capture_output=True,text=True)
     f=T+'/tools/facts_test.py'
@@ -118,6 +127,12 @@ try:
     ok('a fact that cannot be kept stops the command before anything is written',o.returncode!=0 and 'masonry' in o.stderr and 'Nothing was recorded' in o.stderr,o.stdout+o.stderr)
     ok('the refusal says what to do with words that do not fit: the nearest listed value, and the source\'s words in the how','nearest' in o.stderr and 'how' in o.stderr,o.stderr[-260:])
     ok('put_facts writes them with the command\'s own source',rows()['aa']['material']==('brick; limestone','red brick walls; https://example.org/p.jpg') and rows()['aa']['floors'][0]=='3',rows().get('aa'))
+    # the hikes with no trail length on file, for a pass that fills them in from the managing agency's pages
+    o=run('hikes'); ok('hikes lists the places that are a hike and have no trail length on file, with where the walk starts and a source',o.returncode==0 and o.stdout.startswith('2 hike(s) have no trail length on file') and 'cc' in o.stdout and 'dd' in o.stdout and 'Meads Mountain Road lot' in o.stdout and 'https://example.org/overlook' in o.stdout and 'no parking point' in o.stdout and 'Old Jail' not in o.stdout,o.stdout+o.stderr)
+    o=run('hikes','ny'); ok('hikes ny keeps to one state',o.returncode==0 and o.stdout.startswith('1 hike(s) in New York have no trail length on file') and 'cc' in o.stdout and 'dd ' not in o.stdout,o.stdout+o.stderr)
+    o=run('hikes','zz'); ok('a state key nobody has is refused',o.returncode!=0 and 'zz' in o.stderr+o.stdout)
+    run('set','cc','trail_len','2.5 miles','the state land page for the mountain: "2.5 miles one way to the ruins"','trail_way','one way','the same page')
+    o=run('hikes'); ok('one whose length is recorded is no longer listed',o.returncode==0 and o.stdout.startswith('1 hike(s) have no trail length on file') and 'cc ' not in o.stdout and rows()['cc']['trail_len'][0]=='2.5 mi',o.stdout+o.stderr)
     import ast
     ok('the file it writes is data and nothing else',isinstance(ast.literal_eval(open(f).read().split('FACTS=',1)[1]),dict))
 finally: shutil.rmtree(T,ignore_errors=True)
@@ -129,10 +144,11 @@ if os.path.exists(WS+'/build/sites.json') and os.path.exists(HERE+'/build_sites.
     try:
         bs()      # a plain build first, to compare like with like: straight after all.sh the places also carry drive times and public-land status, which a plain build does not put on
         S0=json.load(open(WS+'/build/sites.json',encoding='utf-8')); a_,b_=[x['id'] for x in S0 if x['st']=='standing' and 'fi' not in x and not x['id'].startswith('lm-')][:2]
-        open(tf,'w').write('FACTS={\n %r:{\'fire\':(\'1871 rebuilt; 1904 damaged\',%r),\'material\':(\'brick\',%r)},\n %r:{\'material\':(\'wood\',%r),\'style\':(\'Greek Revival\',%r)},\n}\n'%(a_,H,H,b_,H,H))
+        open(tf,'w').write('FACTS={\n %r:{\'fire\':(\'1871 rebuilt; 1904 damaged\',%r),\'material\':(\'brick\',%r),\'trail\':(\'Spur Trail (red blazes)\',%r),\'trail_len\':(\'2.5 mi\',%r),\'trail_way\':(\'one way\',%r),\'trail_gain\':(\'1400 ft\',%r)},\n %r:{\'material\':(\'wood\',%r),\'style\':(\'Greek Revival\',%r)},\n}\n'%(a_,H,H,H,H,H,H,b_,H,H))
         o=bs(); S1={x['id']:x for x in json.load(open(WS+'/build/sites.json',encoding='utf-8'))}; B0={x['id']:x for x in S0}
         ok('built: a fire goes on the map as years and letters',o.returncode==0 and S1[a_].get('fi')==[[1871,'r'],[1904,'d']],(a_,S1[a_].get('fi'),o.stderr[-200:]))
-        ok('built: the facts nothing shows yet are not shipped',set(S1[b_])==set(B0[b_]) and set(S1[a_])-set(B0[a_])=={'fi'},(set(S1[b_])-set(B0[b_]),set(S1[a_])-set(B0[a_])))
+        ok('built: a trail goes on the map as [name, length, way, climb]',S1[a_].get('tr')==['Spur Trail (red blazes)','2.5 mi','one way','1400 ft'],S1[a_].get('tr'))
+        ok('built: the facts nothing shows yet are not shipped',set(S1[b_])==set(B0[b_]) and set(S1[a_])-set(B0[a_])=={'fi','tr'},(set(S1[b_])-set(B0[b_]),set(S1[a_])-set(B0[a_])))
     finally:
         if os.path.exists(tf): os.remove(tf)
         bs()

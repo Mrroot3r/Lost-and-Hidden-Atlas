@@ -8,6 +8,11 @@
                                              as tools/build_sites.py has run). They go in tools/facts_<four letters>.py,
                                              this workspace's own file, which travels in your pull request.
    python3 tools/facts.py show <id>          what is known of a place
+   python3 tools/facts.py hikes [state key] [N]
+                                             the places that are a hike and have no trail length on file, with where the
+                                             walk starts and the place's first source: the list a pass works through that
+                                             fills in trail, trail_len, trail_way and trail_gain from the page of whoever
+                                             manages the land (never from a map measured by hand or a hiking blog's guess)
 
 Most of these are kept and not shown: the owner wants them in the data before anybody builds on them. So nothing here
 needs looking for. Record a fact only when a source you have open says it, or a picture you are looking at plainly shows
@@ -72,6 +77,24 @@ def main():
         print('%s (%s): %s'%(BY[a[1]].get('name',''),a[1],'no facts on file' if not row else ''))
         for k in R.KEYS:
             if row and k in row: print('  %-9s %s   [%s]'%(k,row[k][0],str(row[k][1])[:160]))
+        sys.exit(0)
+    if a[0]=='hikes':
+        from states import STATES
+        want=None; n=40
+        for x in a[1:]:
+            if x.isdigit(): n=int(x)
+            else:
+                want=next((st for st in STATES if st['k']==x.lower()),None)
+                if not want: sys.exit('No state or province has the key %r (tools/states.py has the list).'%x)
+        regs={c for c,l in want['regions']} if want else None
+        M=R.merge(table())
+        H=[s for s in BY.values() if s.get('eff')=='hike' and not (M.get(s['id']) or {}).get('trail_len') and (regs is None or s.get('reg') in regs)]
+        H.sort(key=lambda s:(not s.get('th'),s.get('reg') or '',s.get('town') or '',s['id']))      # the ones with a parking point first: they group on the map today
+        print('%d hike(s)%s have no trail length on file%s'%(len(H),' in '+want['name'] if want else '','.' if not H else ' (the first %d):'%min(n,len(H))))
+        for s in H[:n]:
+            src=next((l[1] for l in (s.get('links') or []) if isinstance(l,(list,tuple)) and len(l)>1 and str(l[1]).startswith('http')),'no source link on the place')
+            print('  %s  %s, %s [%s] · %s · %s'%(s['id'],s.get('name',''),s.get('town',''),s.get('reg',''),('walk starts at '+(s.get('thn') or 'the parking point')) if s.get('th') else 'no parking point yet (tools/parking.py)',src))
+        if H: print('For each: open the page of whoever manages the land, and record only what it says:\n  python3 tools/facts.py set <id> trail "<trail name, blaze colour if given>" "<the page and its words>" trail_len "2.5 mi" "<same>" trail_way "one way" "<same>" trail_gain "1400 ft" "<same>"\nA fact the page does not give is left out. Ruins reached by one trail share one parking point (th=): the place page then lists them together.')
         sys.exit(0)
     if a[0]=='set':
         if len(a)<5 or (len(a)-2)%3: sys.exit('usage: facts.py set <id> <key> "<value>" "<how it is known>" [<key> "<value>" "<how it is known>" ...]')

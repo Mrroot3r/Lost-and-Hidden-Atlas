@@ -41,7 +41,7 @@ sec app_smoke.js 6 bash -c "cd '$REPO' && node '$T/app_smoke.js' http://localhos
 sec appupdate_test.js 3 bash -c "cd '$REPO' && node '$T/appupdate_test.js' http://localhost:8772/ $URL"
 sec app_pockets.js 16 bash -c "cd '$REPO' && node '$T/app_pockets.js' '$STAGE'"
 js near_test.js; sec kit_test.js 3 bash -c "cd '${TMPDIR:-/tmp}' && node '$T/kit_test.js' $URL"; js settings_test.js 3; js visit_test.js 3; js spots_test.js 3; js trip_test.js 3; js tiles_test.js 3; js places_test.js 3
-js overlay_test.js 3; js lines_test.js 3; js theme_test.js 3; js nothing_test.js 3; js photo_test.js 3; js page_test.js 3; js land_test.js 3
+js overlay_test.js 3; js lines_test.js 3; js theme_test.js 3; js nothing_test.js 3; js photo_test.js 3; js page_test.js 3; js hike_test.js 3; js land_test.js 3
 sec near_check.sh 3 bash "$REPO/source/tools/near_check.sh"
 sec fix_check.sh 3 bash "$T/fix_check.sh" "$REPO"
 sec exif_check.sh 3 bash "$T/exif_check.sh" "$REPO"

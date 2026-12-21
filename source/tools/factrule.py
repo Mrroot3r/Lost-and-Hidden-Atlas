@@ -32,6 +32,14 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
   height     how tall, a number and ft or m ('120 ft').
   bricks     how many bricks a source says went into it.
   workers    how many people a source says built it.
+  trail      the trail that leads to it: its name or its blazes, as whoever manages the land gives them
+             ('Overlook Spur Trail (red blazes)').
+  trail_len  how long the walk is, a number and mi or km exactly as the managing agency's page gives it ('2.5 mi', '4 km').
+             Never measured off a map and never worked out.
+  trail_way  what that length measures: 'one way', 'round trip' or 'loop'.
+  trail_gain how much it climbs, a number and ft or m ('1400 ft'), only when the page gives it.
+             These four are shown: a hike's page gives its length and climb in the line under the name (the owner,
+             December 20, 2026: "a quick way to see the effort"). The map carries them as tr=[name, length, way, climb] (trail()).
 
 The numbers are kept raw. No arithmetic is done on them here, and nothing on the map explains a build time with them."""
 import re
@@ -40,6 +48,7 @@ MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slat
 FIRE=('rebuilt','damaged','replaced','ruin')
 LOST=('demolished','fire','flood','storm','collapse','moved','other')
 MASONIC=('cornerstone','lodge','both')
+TRAILWAY=('one way','round trip','loop')
 KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'style':"the style as a source names it, 80 characters at most (several with '; ')",
       'built_as':'what it was built as, 60 characters at most',
@@ -52,7 +61,11 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'floors':'a whole number, 1 to 150',
       'height':"a number and ft or m ('120 ft')",
       'bricks':'a whole number',
-      'workers':'a whole number'}
+      'workers':'a whole number',
+      'trail':"the trail's name or blazes, as the managing agency gives them, 80 characters at most",
+      'trail_len':"how long the walk is, a number and mi or km as the agency's page gives it ('2.5 mi', '4 km')",
+      'trail_way':'|'.join(TRAILWAY)+' (what trail_len measures)',
+      'trail_gain':"how much it climbs, a number and ft or m ('1400 ft')"}
 _WHEN=r'(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?'
 _NOT=re.compile(r'^(unknown|not known|none|n/?a|\?+|-+|various|unclear)$',re.I)
 def _sp(s): return re.sub(r'\s+',' ',str(s)).strip()
@@ -96,6 +109,17 @@ def clean(key,value):
     if key=='height':
         m=re.fullmatch(r'(\d+(?:\.\d+)?) ?(ft|feet|foot|m|metres?|meters?)',v.lower())
         return ('%s %s'%(m.group(1),'ft' if m.group(2)[0]=='f' else 'm')) if m else None
+    if key=='trail': return v if 3<=len(v)<=80 and not _NOT.match(v) else None
+    if key=='trail_len':
+        m=re.fullmatch(r'(\d+(?:\.\d+)?) ?(mi|miles?|km|kilometres?|kilometers?)',v.lower())
+        if not m or not 0<float(m.group(1))<=100: return None
+        return '%s %s'%(('%.2f'%float(m.group(1))).rstrip('0').rstrip('.'),'mi' if m.group(2)[0]=='m' else 'km')
+    if key=='trail_way':
+        w={'out and back':'round trip','out-and-back':'round trip','roundtrip':'round trip','return':'round trip','one-way':'one way','each way':'one way'}.get(v.lower(),v.lower())
+        return w if w in TRAILWAY else None
+    if key=='trail_gain':
+        m=re.fullmatch(r'(\d[\d,]*) ?(ft|feet|foot|m|metres?|meters?)',v.lower()); n=_int(m.group(1)) if m else None
+        return ('%d %s'%(n,'ft' if m.group(2)[0]=='f' else 'm')) if n and n<=20000 else None
     return None
 
 def problem(key,v):
@@ -124,6 +148,10 @@ def merge(files_rows):
             if isinstance(row,dict): out.setdefault(i,{}).update(row)
     return out
 
+def trail(row):
+    """what the map carries of one place's trail facts: [name, length, way, climb], '' for one not on record; None when none is"""
+    t=[str((row.get(k) or ('',))[0] or '') for k in ('trail','trail_len','trail_way','trail_gain')]
+    return t if any(t) else None
 _FL={'rebuilt':'r','damaged':'d','replaced':'p','ruin':'u'}
 def fires(value):
     """what the map carries for a fire fact: [[year, letter]] with r rebuilt, d damaged, p an earlier building burned and this

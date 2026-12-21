@@ -250,7 +250,30 @@ function fireWords(s){ const f=Array.isArray(s.fi)?s.fi:[], ys=k=>f.filter(x=>x&
   if(ys('p').length) out.push('Earlier building burned '+and(ys('p')));
   return out.length?'\u{1F525} '+out.map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t).join('; '):''; }
 /* the line under a place's name: its second name, town, years, brick, Legos, and a fire */
-function subBits(s){ return [s.name2,s.town,s.years,brickWords(s),legoWords(s),fireWords(s)].filter(Boolean).join(' \u00b7 '); }
+function subBits(s){ return [s.name2,s.town,s.years,hikeWords(s),brickWords(s),legoWords(s),fireWords(s)].filter(Boolean).join(' \u00b7 '); }
+/* Effort seen at a glance, and nothing new to search with (the owner, December 20, 2026: hikes with ruins are what he likes best, but
+   "I just don't see myself ever really using that function to search for places ... I'm going to click on a place I see that's
+   interesting ... a quick way to see the effort, but not like have it be like a way to search"). A hike says so in the line under its
+   name, on its pin (a small peak: HKSVG, and pinDraw() for the pinch picture) and in its row of the list. How far: the trail's
+   length and climb when the managing agency's page gave them (tr=[name, length, way, climb], the trail facts of tools/factrule.py,
+   shown as the page gave them, never converted); otherwise the distance from the parking point to the pin, which is a straight line
+   and says so, because a trail is always longer. Test: tools/hike_test.js. */
+const HKSVG='<svg class="hk" viewBox="0 0 12 10" aria-hidden="true"><path d="M6 1 L11 9 H1Z"/></svg>';
+const crowMi=s=>{ if(!s.th) return null; const p=pos(s); return hav(s.th[0],s.th[1],p.lat,p.lon); };
+function crowTxt(mi){ if(mi<0.19){ const m=mi*1609.344; return KM()?Math.max(10,Math.round(m/10)*10)+' m':Math.max(50,Math.round(m*3.28084/50)*50)+' ft'; } return fmtMi(mi,1); }
+const thousands=v=>String(v).replace(/^(\d+)(\d{3})(?=\D|$)/,'$1,$2');      /* "1400 ft" is kept so and shown "1,400 ft" */
+function trailBits(s){ const t=s.tr||[]; return [t[1]?t[1]+(t[2]?' '+t[2]:''):'',t[3]?thousands(t[3])+' climb':''].filter(Boolean); }
+function hikeWords(s){ if(s.eff!=='hike') return ''; const b=trailBits(s), c=crowMi(s);
+  return 'Hike'+(b.length?': '+b.join(', '):c!=null?': about '+crowTxt(c)+' from parking in a straight line':''); }
+/* the Effort row of Getting there: the same, with where the walk starts and the trail's name */
+function effortWords(s){ const b=trailBits(s), c=(s.eff==='hike'||s.eff==='walk')?crowMi(s):null;
+  return [(EFF[s.eff]||'')+(s.th?' from '+(s.thn||'the trailhead'):'')].concat(b.length?b:c!=null?['about '+crowTxt(c)+' from parking in a straight line']:[],(s.tr||[])[0]?[s.tr[0]]:[]).filter(Boolean).join(' \u00b7 '); }
+/* the other places reached from the same parking point (within 100 m of it), nearest the cars first: several ruins on one trail are found
+   from any one of them, with no field of their own. Eight at most. */
+function sameTh(s){ if(!s.th) return []; const a=s.th;
+  return sites().filter(o=>o.id!==s.id&&o.th&&Math.abs(o.th[0]-a[0])<0.002&&hav(a[0],a[1],o.th[0],o.th[1])<0.0622&&!goneHid(o)).sort((x,y)=>crowMi(x)-crowMi(y)).slice(0,8); }
+/* the second line of a row in the list */
+function rowBits(s,bt){ return [s.town,s.years,bt||'',s.eff==='hike'?'Hike'+((s.tr||[])[1]?' '+s.tr[1]:''):''].filter(Boolean).join(' \u00b7 '); }
 /* What a place says of its brick. bk: red brick y (the main thing), s (some), n (none). bc: the brick's own colour, r red, b buff or
    yellow, d dark, g glazed, p painted, m red with another, x no brick at all, u may be brick (covered walls or a pale facing: a picture cannot tell; a line only, no filter: the owner, December 5, 2026). fb: a source says fire brick is there. Painted brick is
    never red brick (tools/brickrule.py holds the rules). The Red brick filter still goes by bk alone. */
@@ -258,7 +281,7 @@ function brickWords(s){ const c=s.bc, a=s.bk==='y'?'Red brick':s.bk==='s'?(c==='
     ({b:'Buff or yellow brick',d:'Dark brick',g:'Glazed brick',p:'Painted brick',u:'May be brick'})[c]||'';
   return [a,s.fb?'Fire brick':''].filter(Boolean).join(' · '); }
 function hay(s){ let h=HAY.get(s.id); if(!h||h.s!==s){ h={s:s,n:fold(s.name+' '+(s.name2||'')),t:fold(s.town),
-  x:fold([s.years,(CAT[s.cat]||[])[0],STS[s.st],REG[s.reg],s.hook,s.story,s.look,s.accn,s.hrs,Array.isArray(s.tags)?s.tags.join(' '):s.tags,brickWords(s).toLowerCase().replace(' · ',' '),legoWords(s).toLowerCase().replace(' · ',' '),(s.ar||[]).concat(s.bb||[]).join(' '),s.sx?(s.sx+' '+(STONEK[s.sk]||'')):'',s.tip?'sent in by a reader':''].filter(Boolean).join(' '))}; HAY.set(s.id,h); } return h; }
+  x:fold([s.years,(CAT[s.cat]||[])[0],STS[s.st],REG[s.reg],s.hook,s.story,s.look,s.accn,s.hrs,Array.isArray(s.tags)?s.tags.join(' '):s.tags,brickWords(s).toLowerCase().replace(' · ',' '),legoWords(s).toLowerCase().replace(' · ',' '),(s.ar||[]).concat(s.bb||[]).join(' '),s.sx?(s.sx+' '+(STONEK[s.sk]||'')):'',s.tip?'sent in by a reader':'',s.eff==='hike'?'hike':'',(s.tr||[])[0]].filter(Boolean).join(' '))}; HAY.set(s.id,h); } return h; }      /* a hike is found by the word, and by its trail's name */
 let qMemo=['',[]];
 function qWords(){ if(qMemo[0]!==F.q) qMemo=[F.q,fold(F.q).split(/\s+/).filter(Boolean)]; return qMemo[1]; }
 function qTier(s){ const h=hay(s), w=qWords(); return w.every(x=>h.n.indexOf(x)>=0)?0:w.every(x=>h.n.indexOf(x)>=0||h.t.indexOf(x)>=0)?1:2; }
@@ -525,7 +548,7 @@ function renderList(){
     const d=dtl(s), my=U.status[s.id], far=fromOK();
     frag.append(el('li',null,el('button',{class:'item pad'+(sel&&sel.id===s.id?' cur':''),type:'button','data-id':s.id,onclick:()=>select(s,true)},
       dot(s),
-      el('span',null,el('b',{text:s.name}),el('small',{text:[s.town,s.years,btOn&&s.bd&&s.bd.hi!=null?String(s.bd.t).split(':')[0]:''].filter(Boolean).join(' · ')}),
+      el('span',null,el('b',{text:s.name}),el('small',{text:rowBits(s,btOn&&s.bd&&s.bd.hi!=null?String(s.bd.t).split(':')[0]:'')}),
         el('small',null,STS[s.st],s.now?' · changing now':'',s.prec==='area'?' · rough pin':'',s.tip?' · from a reader':'',isFav(s.id)?' · \u2665 favourite':'',my?' · '+MY[my]:'',U.trip.indexOf(s.id)>=0?' · in trip':'')),
       far?el('span',{class:'mins'},(d.est?'~':'')+fmtMin(d.min),el('i',{text:miTxt(d.mi)})):null)));
   });
@@ -2608,10 +2631,10 @@ function pinIcon(s,far,dx,dy){      /* far: a favourite while the numbered discs
   const c=['pin']; if(HOLLOW[s.st]) c.push('hollow'); if(star) c.push('sq'); if(s.now) c.push('now'); if(s.mine) c.push('mine');
   const my=U.status[s.id]; if(my) c.push('my-'+my); if(isFav(s.id)) c.push('fav'); if(far) c.push('far'); if(sel&&sel.id===s.id) c.push('sel');
   const anc=[11-(dx||0),11-(dy||0)];
-  const col=(CAT[s.cat]||CAT.landmark)[1];
+  const col=(CAT[s.cat]||CAT.landmark)[1], hk=s.eff==='hike'?HKSVG:'';      /* a hike carries a small peak at its upper right (hidden when zoomed far out: .zfar .hk) */
   /* a standing place is a star (an outline drawn under the fill, so it reads on any aerial); the rest are round */
-  if(star) return L.divIcon({className:'pinwrap',html:'<svg class="'+c.join(' ')+'" viewBox="0 0 24 24" style="--c:'+col+'">'+(s.now?'<path class="p" d="'+STARD+'"/>':'')+'<path class="o" d="'+STARD+'"/><path class="f" d="'+STARD+'"/></svg>',iconSize:[22,22],iconAnchor:anc});      /* .p is the "changing now" pulse */
-  return L.divIcon({className:'pinwrap',html:'<span class="'+c.join(' ')+'" style="--c:'+col+'"></span>',iconSize:[22,22],iconAnchor:anc});
+  if(star) return L.divIcon({className:'pinwrap',html:'<svg class="'+c.join(' ')+'" viewBox="0 0 24 24" style="--c:'+col+'">'+(s.now?'<path class="p" d="'+STARD+'"/>':'')+'<path class="o" d="'+STARD+'"/><path class="f" d="'+STARD+'"/></svg>'+hk,iconSize:[22,22],iconAnchor:anc});      /* .p is the "changing now" pulse */
+  return L.divIcon({className:'pinwrap',html:'<span class="'+c.join(' ')+'" style="--c:'+col+'"></span>'+hk,iconSize:[22,22],iconAnchor:anc});
 }
 /* Zoomed out to town level or wider, pins that would sit on top of each other are replaced by one numbered disc.
    A cell of the screen with four or more pins becomes a disc; the selected place always keeps its own pin. */
@@ -2723,6 +2746,7 @@ function pinDraw(g,s,x,y,far,ring,accent){
       else if(fav){ disc(r+4.5,'rgba(0,0,0,.8)'); disc(r+3,'#fff'); }
       else { if(s.now) disc(r+4,'rgba(240,120,30,.6)'); disc(r+1,'rgba(0,0,0,.6)'); }
       disc(r,hol?col:ring); disc(r-b,hol?'#fff':col); } }
+  if(s.eff==='hike'&&!far){ g.beginPath(); g.moveTo(x+7.5,y-13); g.lineTo(x+12,y-6); g.lineTo(x+3,y-6); g.closePath(); g.lineJoin='round'; g.lineWidth=1.6; g.strokeStyle='#fff'; g.stroke(); g.fillStyle='#14532d'; g.fill(); }      /* the peak of a hike, as .hk in app.css */
 }
 /* the picture for the map as it stands now, with the pins drawn mag times their size; it takes the place of any picture before it */
 function pinchPaint(mag){
@@ -3230,10 +3254,11 @@ function renderDetail(s){
   T.push({k:'there',label:'Getting there',node:el('div',{class:'sec pad',id:'d-there'},[
     el('dl',{class:'kv'},
       el('dt',{text:'Access'}),el('dd',{text:ACC[s.acc]||''}),
-      el('dt',{text:'Effort'}),el('dd',{text:(EFF[s.eff]||'')+(s.th?' from '+(s.thn||'the trailhead'):'')}),
+      el('dt',{text:'Effort'}),el('dd',{text:effortWords(s)}),
       s.pl?el('dt',{text:'Land'}):null,s.pl?el('dd',null,el('span',{class:'sw',style:'--c:'+(PADC[s.pl[2]]||PADC.UK)[1]}),' '+s.pl[0]+' · '+(PADC[s.pl[2]]||PADC.UK)[0]):null,
       el('dt',{text:'Pin'}),el('dd',null,el('span',{class:'mono',text:ll(p)}),' ',cbtn)),
     s.accn?el('p',{style:'margin-top:8px',text:s.accn}):null,
+    (()=>{ const o=sameTh(s); if(!o.length) return null; const kids=['Also from this parking spot: ']; o.forEach((x,i)=>{ if(i) kids.push(', '); kids.push(el('button',{type:'button',class:'linkbtn',style:'padding:0',onclick:()=>select(x,true)},x.name)); }); return el('p',{id:'d-sameth',style:'margin-top:8px'},kids); })(),
     s.th?el('p',{style:'color:var(--mute);font-size:12.5px',text:'Drive times and directions go to the parking spot (blue P on the map), not the pin.'}):null])});
   const sv=el('span',{class:'note-saved',text:''});
   const stSel=el('select',{id:'my-status',onchange:e=>{ if(e.target.value) U.status[s.id]=e.target.value; else delete U.status[s.id]; save(); syncMarkers(); sv.textContent='Saved'; }},Object.keys(MY).map(k=>el('option',{value:k,text:MY[k]})));
@@ -3780,6 +3805,7 @@ const TRY=[
   {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.',app:1},
   {id:'test-builds',since:'0.1.313',what:'Test builds: the switch, the TEST tag, and not being pulled off a test',how:'Settings, near the bottom, "Where the app gets its places": switch "Offer test builds too" on. Nothing happens until I put a test out for you. Then a box should say "A TEST build is out" and what it tries; install it. The app should now wear a small TEST tag in the top corner, and it should NOT ask you to update to a normal app while the test is still open. Send a debug report from the test build.',app:1},
   {id:'old-views',since:'0.1.315',what:'Old views of towns',how:'Open Old Sacramento (California) or the Peekskill Downtown Historic District (New York), two green town dots. The photographs should include one labelled "Old view" with its year, 1866 or 1908, a few words about what it shows, and the credit. Tap it to see it large. Tell me whether the label reads right and whether an old view belongs after the modern picture or before it.'},
+  {id:'hike-mark',since:'0.1.321',what:'Hikes: a small green peak on the pin, and how far the walk is',how:'Find a place you know is a hike (try the Overlook Mountain House ruins near Woodstock, New York). Its pin should carry a small dark-green peak at its upper right, and the line under its name should say "Hike" and how far it is. Open "Getting there": the Effort line should say where the walk starts. Then zoom far out: the peaks should go away with the small pins.'},
   {id:'move-pin-send',since:'0.1.317',what:'Sending a moved pin, on a small or narrow screen',how:'Open any place on the Atlas, then push and hold on the map (right-click on a computer) and choose "Move the pin of ... here". The report opens already filled in, and the red "Send it" button should be in sight without scrolling, also in a narrow browser window. The line in the report should name the place.'},
   {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
   {id:'odd-inside',since:'0.1.307',what:'An odd find goes inside the place beside it',how:'Make a pin next to a place the Atlas has and mark it "Odd find". Tap "Send a photo": the box offers to put it inside that place, already ticked. Once I have looked at it, the photo is in that place\u2019s gallery, marked Odd find, with a small dot on the map when you zoom right in; tap the dot to open it. Your pin then says "Its photo is on the public Atlas, inside: \u2026".'},
@@ -3928,6 +3954,7 @@ function renderGuide(){
     el('span',null,ring('#888'),'Dashed ring: the pin is approximate'),
     el('span',null,ring('#f59e0b'),'Amber ring: a walk passed it'),
     el('span',null,el('span',{style:'flex:none',text:'🔥'}),'Flame: it burned'),
+    (()=>{ const x=el('span',null); x.innerHTML=HKSVG; x.append('Peak: a hike'); return x; })(),
     el('span',null,el('span',{style:'flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:'+CAT.curio[1]+';box-shadow:0 0 0 2px #fff,0 0 0 3px #999'}),'Small dot, zoomed right in: an odd find at a place'));
   v.append(el('div',{class:'pad guide-legend'},el('h3',{text:'Legend'}),cats,shapes,
     el('div',{class:'legend',style:'margin-top:8px'},Object.keys(LK).map(k=>el('span',null,el('span',{class:'sw'+(LK[k][2]?' dash':''),style:'--c:'+LK[k][1]}),LK[k][0])))));
@@ -4062,7 +4089,7 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(/^https?:\/\//i.test(v)){ g.hidden=false; g.replaceChildren(el('p',{class:'gonote',text:'That link carries no coordinates. In Google Maps, press and hold the spot, copy the two numbers it shows, and paste them here.'})); return true; }
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
-try{ window.__atlasGo={read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+try{ window.__atlasGo={read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
 /* The phone's record of every position fix for a walk (FixLine.java in the Android app): seconds,lat,lon,accuracy,speed,source,what[,keptLat,keptLon].
    fixSum() counts them: where they came from, what became of each, the accuracy the phone claimed, and jumps (15 m or more between two
    fixes at over 6 m a second: a person does not move like that). It cannot say where the reader really was; it says whether the phone's
