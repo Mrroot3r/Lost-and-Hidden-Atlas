@@ -1585,3 +1585,4 @@ skip mn:73000976 20261221T212255 01a4 notwanted Forestville_townsite_and_a_store
 skip mn:98001220 20261221T212257 01a4 nosource 2_buildings_only;_Winona_commercial_listing_too_thin
 released 20261221T212035 01a4
 njs 20261222T082034 aa88
+skip nj:89002013 20261222T082414 aa88 nosource Form_is_photo_captions_only;_Wikipedia_has_no_description
