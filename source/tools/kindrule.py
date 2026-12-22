@@ -1,0 +1,107 @@
+"""The kinds a catch-all was split into, and how a place already on the map is sorted into one (December 21, 2026).
+
+The owner: "Civic seems like there's a lot ... opera houses and theaters are kind of their own thing. Town halls are kind of their own
+thing. Post offices are definitely their own thing, and banks are their own thing"; and of houses, "some of them are like normal size
+houses and some of them are like mansions". Civic held 4,216 places, three in ten of the map, 1,604 of them libraries; "Houses,
+bridges & landmarks" held 2,421.
+
+A kind says what a place was BUILT AS, which is what it looks like: a Carnegie library that is a museum now is still a library.
+
+  sort(place) -> (kind, why) when the place's name, or the list it came in, says plainly which one kind it is
+              -> (None, why) when it says nothing, or says two things: the place stays where it is until somebody looks
+
+Only places in the kinds named in FROM are sorted, and only into the kinds named there: a "Grange ronde" among the landmarks is a
+round barn in Quebec, not a Grange hall. tools/kinds.py runs this over the map and records each answer as the fact "kind"
+(tools/facts_<four letters>.py); build_sites.py lays that over the place's cat. A new place is written with its kind from the start.
+Test: tools/kind_test.py, which also holds KINDS to the app's own list (CAT in src/app.js).
+"""
+import re
+
+# every kind, in the order the app lists them (CAT in src/app.js: the test keeps the two the same)
+KINDS=('amuse','hotel','canal','rail','industry','worship','burial','town','civic','library','gov','school','theatre','lodge','bank','fort','water','inst','light','landmark','house','mansion','bridge','curio','lidar')
+NEW=('library','gov','school','theatre','lodge','bank','house','mansion','bridge')
+# a family: the kind a filter chip stands for, and the kinds that were split out of it (the app's FAMILY is the same list)
+FAMILY={'civic':('library','gov','school','theatre','lodge','bank'),'landmark':('house','mansion','bridge')}
+def family(kind):
+    """The old kind a split kind came out of ('house' -> 'landmark'), and any other kind itself. Code that treated one of
+    the catch-alls in a way of its own (the old-map step skips landmarks) asks this, so the split changes nothing there."""
+    for old,parts in FAMILY.items():
+        if kind in parts: return old
+    return kind
+FROM={'civic':('library','gov','school','theatre','lodge','bank'),
+      'landmark':('house','mansion','bridge'),
+      'inst':('school','mansion')}
+
+# Words that hold "house" or "hall" and are not a dwelling or say which hall it is: taken out of the name before "house" is looked for.
+_NOT_HOUSE=r"(opera|court|custom|customs|meeting|school|town|state|engine|fire|hose|toll|station|club|carriage|coach|ice|power|pump|round|light|public|counting|market|gate|boat|bath|spring|smoke|packing|ware|block|guard|pilot|play|store|work|poor|alms|field|chapter|summer|spite|tea|glass|green|hot|malt|oast|slaughter|wheel|well|weigh|lake|watch|treasure|cook|bake|brew|still|sugar)[ -]?house"
+_P={
+ 'library':r"\blibrar(y|ies)\b|\bathen(a|ae|æ)um\b",
+ 'gov':r"\bcourt ?house\b|\b(city|town|village|borough|township|municipal|county|federal|state office) (hall|building|offices?)\b|\bpost office\b|\bcustoms? ?house\b|\b(jail|gaol|lockup|calaboose)\b|\barmou?ry\b|\bfire ?(house|station|hall)\b|\bfire (department|headquarters)\b|\bengine (house|company)\b|\bhose (house|company)\b|\bpolice\b|\bstate ?house\b|\bcapitol\b(?! (avenue |street |hill |city )?(theat|cinema|records|avenue|street|hill|reef|peak|city|dome|rock))|\bcity-county\b|\bhall of records\b|\bland office\b|\bregistry of deeds\b|\bcounty clerk\b|\bsurrogate\b",
+ 'school':r"\bschool(house)?s?\b|\bacadem(y|ies)\b|\bcollege\b|\buniversity\b|\bseminary\b|\bkindergarten\b",
+ 'theatre':r"\btheat(re|er)s?\b|\bopera\b|\bmusic hall\b|\bplayhouse\b|\bauditorium\b|\bcinema\b|\bnickelodeon\b|\bvaudeville\b",
+ 'lodge':r"\bmasonic\b|\bmasons?\b|\bodd ?fellows\b|\bi\.? ?o\.? ?o\.? ?f\b|\bgrange\b(?! ronde)|\belks\b|\bb\.? ?p\.? ?o\.? ?e\b|\bpythia(n|s)\b|\bscottish rite\b|\bshrine(rs)?\b|\bred ?men\b|\bwoodmen\b|\bg\.? ?a\.? ?r\.? (hall|post|memorial)\b|\beagles\b|\bmoose (lodge|hall|temple|home|club|building)\b|\border of moose\b|\blodge (no\.?|number|#) ?\d+|\bfraternal\b|\bknights of\b|\beastern star\b|\bforesters\b",
+ 'bank':r"\bbanks?\b|\bsavings\b|\btrust (company|co\.?)\b|\bbuilding (and|&) loan\b|\b(general |department |drug ?|hardware |country |company )?stores?\b|\bblock\b|\bmercantile\b|\bemporium\b|\barcade\b|(?<!machine )(?<!blacksmith )(?<!repair )(?<!print )(?<!car )(?<!carriage )(?<!wagon )(?<!pattern )(?<!boiler )(?<!railroad )(?<!work)\bshops?\b|\bpharmacy\b|\bapothecary\b|\bmarket\b",
+ 'mansion':r"\bmansions?\b|\bmanor\b|\bcastle\b(?! (hill|rock|island|hall|clinton|pinckney|williams?|garden|peak|creek|point|valley|street|avenue|road|dome|mountain|crags?|lake|bay|park|san marcos)\b)|\bestate\b|\bch(a|â)teau\b|\bvilla\b|\bplantation\b",
+ 'house':r"\bhouses?\b|\bhomestead\b|\bcottages?\b|\bcabin\b|\bresidence\b|\bfarmhouse\b|\bhome\b|\brow ?houses\b|\bparsonage\b|\bbungalow\b|\bduplex\b|\btenement\b|\bapartments?\b|\bbirthplace\b",
+ 'bridge':r"\bbridges?\b|\bviaduct\b|\btrestle\b|\bstone arch\b",
+}
+_P={k:re.compile(v,re.I) for k,v in _P.items()}
+# said of a school that is not a school building of the ordinary kind: left for a person
+_SCHOOL_NOT=re.compile(r"\b(reform|training|industrial|correction|asylum|hospital|prison|penitentiar|sanator|orphan|feeble|epilep|custodial)|\bstate school\b|\bcolony\b|\bindian\b|\bcollege of (physicians|surgeons)\b|\bat\b[^,]*\b(university|college)\b",re.I)
+# among the institutions a bare "School" is as often a state institution (Fernald School, Willowbrook State School) or a boarding
+# school of the Indian service as a place of teaching: there the name has to say more
+_SCHOOL_SURE=re.compile(r"\b(college|university|academ(y|ies)|seminary|normal school|high school|schoolhouse)\b",re.I)
+# words that say the place is something else, whatever kind its name also speaks for
+_NOT={'mansion':re.compile(r"\b(highway|parkway|turnpike|trails|hospital|asylum|sanator\w*)\b",re.I),
+      'bridge':re.compile(r"\bbattle ?(site|field|ground)\b|\bfarm\b",re.I),
+      'house':re.compile(r"\bfuneral home\b|\bfire ?tower\b|\blookout\b|\bmemorial building\b|\bobservatory\b",re.I)}
+# brackets make a house a mansion only when they end in the word: "(Gist mansion)", not "(Philipsburg Manor tenant farmhouse)"
+_MEND=re.compile(r"\b(mansions?|manor|castle|estate|ch(a|â)teau|villa|plantation)( house)?( ruins?| site)?\s*$",re.I)
+def _side(name):
+    """the words in brackets, and the kinds they speak for"""
+    parts=[q.strip() for b in re.findall(r"\(([^)]*)\)",name) for q in re.split(r"[,;]",b)]
+    side=' '.join(parts); ws=says(side)
+    if 'mansion' in ws and not any(_MEND.search(q) for q in parts):
+        ws=[k for k in ws if k!='mansion']
+        if 'house' not in ws and _P['house'].search(re.sub(_NOT_HOUSE,' ',' '+side+' ',flags=re.I)): ws.append('house')
+    return side,ws
+
+def says(name):
+    """every new kind the name speaks for"""
+    n=' '+re.sub(r"[’']s\b",'',name)+' '; out=[]
+    bare=re.sub(_NOT_HOUSE,' ',n,flags=re.I)
+    for k in NEW:
+        if _P[k].search(bare if k=='house' else n): out.append(k)
+    if 'mansion' in out and 'house' in out: out.remove('house')      # "the Smith House (mansion)", "Castle House": the larger word wins
+    if 'school' in out and _SCHOOL_NOT.search(n): out.remove('school'); out.append('?')
+    return out
+
+_WAS=re.compile(r"\b(former|formerly|old|original|originally|built as|once|was)\b|\b1[6-9]\d\d\b",re.I)
+def sort(s):
+    """(kind, why) or (None, why) for one place: s has name, cat and, when known, new (the key of the list it came in)"""
+    cat=s.get('cat')
+    if cat not in FROM: return (None,'not in a kind that was split')
+    if str(s.get('new') or '').startswith('carnegie') and cat=='civic': return ('library','it came in a list of Carnegie libraries')
+    name=s.get('name') or ''
+    # words in brackets are most often what the building is now, or another name for it: they count only when they say they are the past
+    main=re.sub(r"\([^)]*\)",' ',name); side,ws=_side(name)
+    w=says(main)
+    # "Rush Rhees Library, University of Rochester": the building comes first and where it stands after the comma
+    if len(w)>1 and ',' in main:
+        head=says(main.split(',')[0])
+        if len(head)==1 and set(w)-set(head)<={'school'}: w=head
+    if not w and side:
+        # a house or a bridge among the landmarks is often named in brackets ("Edgewood (Thomas House)"); elsewhere the brackets may hold today's tenant
+        if ws and not _WAS.search(side) and not (cat=='landmark' and len(ws)==1 and ws[0] in FROM[cat]): return (None,'only the words in brackets say what it is ('+', '.join(ws)+'): needs a look')
+        w=ws
+    if w==['house'] and 'mansion' in ws: w=['mansion']      # "1890 House Museum (Wickwire mansion)": the larger word wins here too
+    if cat=='inst' and w==['mansion'] and not re.search(r"\b(mansions?|estate)\b",name,re.I): return (None,'a manor, a castle or a villa among the institutions may be a home for the aged or a college: needs a look')
+    if cat=='inst' and w==['school'] and not _SCHOOL_SURE.search(main): return (None,'a "school" among the institutions may be a state institution: needs a look')
+    if len(w)==1 and w[0] in _NOT and _NOT[w[0]].search(main): return (None,'its name also says it is something else: needs a look')
+    if '?' in w: return (None,'its name says a school of a kind that needs a look')
+    if len(w)>1: return (None,'its name says more than one thing: '+', '.join(w))
+    if len(w)==1 and w[0] in FROM[cat]: return (w[0],'its name says what it was built as')
+    if len(w)==1: return (None,'its name says '+w[0]+', which is not often found among these: needs a look')
+    return (None,'its name does not say')
+
+LABEL={'library':'Libraries','gov':'Courthouses, town halls & post offices','school':'Schools & colleges','theatre':'Theatres & opera houses','lodge':'Lodges & fraternal halls','bank':'Banks & shops','house':'Houses','mansion':'Mansions & estates','bridge':'Bridges'}

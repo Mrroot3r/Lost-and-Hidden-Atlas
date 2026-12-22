@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""The kinds that Civic and "Houses, bridges & landmarks" were split into (December 21, 2026).
+
+  python3 tools/kind_test.py        (from the workspace)
+
+What it guards:
+- the list of kinds is the same in the rules (kindrule.KINDS), in the app (CAT and CATS in src/app.js) and in the families a filter
+  chip stands for (FAMILY in both);
+- a place is sorted only when its name, or the list it came in, plainly says one kind, and only into a kind its catch-all may give;
+- the answer is kept as the fact "kind", and the build lays it over the place's cat;
+- tools/kinds.py sorts the map in one go, lists what is left with the reason, and does not hand out a place that has an answer.
+"""
+import os,sys,re,json,subprocess,tempfile,shutil,ast
+HERE=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(HERE); sys.path.insert(0,HERE); sys.dont_write_bytecode=True
+import kindrule as K, factrule as R
+n=bad=0
+def ok(what,cond,more=''):
+    global n,bad; n+=1
+    if not cond: bad+=1; print('FAIL '+what+(('  ['+str(more)[:300]+']') if more!='' else ''))
+S=lambda name,cat,new='': K.sort({'name':name,'cat':cat,'new':new})
+
+# ---- one list of kinds ----
+app=open(os.path.join(W,'src','app.js'),encoding='utf-8').read()
+CAT=re.findall(r"(\w+):\['[^']+','#[0-9a-f]{6}'\]",re.search(r'const CAT=\{[^\n]*\};',app).group(0))
+CATS=re.findall(r"(\w+):'",re.search(r'const CATS=\{[^\n]*\};',app).group(0))
+ok('the rules and the app list the same kinds, in the same order',tuple(CAT)==K.KINDS and tuple(CATS)==K.KINDS,(CAT,CATS))
+cols=re.findall(r"'(#[0-9a-f]{6})'\]",re.search(r'const CAT=\{[^\n]*\};',app).group(0))
+ok('every kind has a colour of its own',len(set(cols))==len(K.KINDS),len(set(cols)))
+fam=re.search(r'const FAMILY=(\{[^\n;]*\});',app)
+ok('the families a filter chip stands for are the same in the app and the rules',bool(fam) and {k:tuple(v) for k,v in json.loads(re.sub(r"(\w+):",r'"\1":',fam.group(1).replace("'",'"'))).items()}==dict(K.FAMILY),fam.group(1) if fam else 'no FAMILY in app.js')
+ok('every new kind has a place it is split from, and a name',all(any(k in v for v in K.FROM.values()) for k in K.NEW) and set(K.LABEL)==set(K.NEW))
+
+# ---- sorting by name ----
+for name,cat,want in (('Dubuque County Courthouse','civic','gov'),('Clearmont Jail','civic','gov'),('Selkirk Post Office and Customs Building','civic','gov'),('Old Town Hall','civic','gov'),
+                      ('Napoleon Carnegie Library','civic','library'),('Fulton Opera House','civic','theatre'),('State Theatre','civic','theatre'),('Capitol Theatre, Port Hope','civic','theatre'),
+                      ('Masonic Temple','civic','lodge'),('Odd Fellows Hall','civic','lodge'),('Gilman State Bank','civic','bank'),('Buck Creek School','civic','school'),('Octagonal Schoolhouse','civic','school'),
+                      ('Rush Rhees Library, University of Rochester','civic','library'),('Recitation Hall, Wittenberg University','inst','school'),
+                      ('Captain William Kennedy House','landmark','house'),('Arryl House ruins','landmark','house'),('Joslyn Castle','landmark','mansion'),('Victoria Mansion (Morse-Libby House)','landmark','mansion'),
+                      ('Bunker Hill Covered Bridge','landmark','bridge'),('1890 House Museum (Wickwire mansion)','landmark','mansion'),('Edgewood (Thomas House)','landmark','house'),('Idaho State Capitol','civic','gov')):
+    k,why=S(name,cat); ok('%s, among %s, is sorted as %s'%(name,cat,want),k==want,(k,why))
+ok('a place from a list of Carnegie libraries is a library whatever it is called now',S('Livermore History Center','civic','carnegie_cab_qmzt')==('library','it came in a list of Carnegie libraries'))
+for name,cat,part in (('Town Hall and Library','civic','more than one'),('Grange ronde de Mansonville','landmark','does not say'),('Wyoming State Training School','inst','needs a look'),
+                      ('National Realty Building (Key Bank Center)','civic','brackets'),('Seward House Museum','civic','not often'),('Old Brick Store','landmark','not often'),
+                      ('Alabama Power Building','civic','does not say'),('Francis Hebert Machine Shop','civic','does not say'),('St. Vincent Villa (orphanage)','inst','needs a look'),('The Magnolias','landmark','does not say'),('Carrie Tower, Brown University','landmark','not often')):
+    k,why=S(name,cat); ok('%s is left where it is (%s)'%(name,part),k is None and part in why,(k,why))
+ok('a place in a kind that was not split is never sorted',S('First Baptist Church','worship')[0] is None and S('Smith House Hotel','hotel')[0] is None)
+ok('an opera house, a court house and a meeting house are not houses',K.says('Fulton Opera House')==['theatre'] and K.says('Old Court House')==['gov'] and 'house' not in K.says('Friends Meeting House'))
+
+# ---- kept as a fact ----
+ok('the fact "kind" takes a kind on the list and nothing else',R.clean('kind','library')=='library' and R.clean('kind','civic')=='civic' and R.clean('kind','Library')=='library' and R.clean('kind','castle') is None,sorted(R.KEYS))
+
+# ---- mistakes found by reading what the first sort did (December 21, 2026), each a rule now ----
+_s=lambda name,cat: K.sort({'name':name,'cat':cat})[0]
+ok('Moose Jaw is a city, not a Moose lodge',_s('Land Titles Building, Moose Jaw (Yvette Moore Gallery)','civic') is None and _s('Old CPR Station, Moose Jaw','civic') is None and _s('Moose Lodge No. 12','civic')=='lodge' and _s('Loyal Order of Moose Building','civic')=='lodge',
+   [_s('Land Titles Building, Moose Jaw (Yvette Moore Gallery)','civic'),_s('Old CPR Station, Moose Jaw','civic'),_s('Moose Lodge No. 12','civic'),_s('Loyal Order of Moose Building','civic')])
+ok('a state institution called a school stays among the institutions',all(_s(x,'inst') is None for x in ('Belchertown State School','Enid State School (Oklahoma Institution for the Feeble-Minded)','Dixon State School (Illinois State Colony for Epileptics)','Rainier School (Western State Custodial School)','Fernald School','Ladd School site','Stewart Indian School','Kansas School for the Deaf, Roth Building')),
+   [x for x in ('Belchertown State School','Enid State School (Oklahoma Institution for the Feeble-Minded)','Dixon State School (Illinois State Colony for Epileptics)','Rainier School (Western State Custodial School)','Fernald School','Ladd School site','Stewart Indian School','Kansas School for the Deaf, Roth Building') if _s(x,'inst')])
+ok('a college, university, academy or seminary among the institutions is still a school',all(_s(x,'inst')=='school' for x in ('Main Building, Vassar College','Wentworth Military Academy campus','Wartburg Theological Seminary','Healy Hall, Georgetown University','Albion State Normal School campus')),
+   [(x,_s(x,'inst')) for x in ('Main Building, Vassar College','Wentworth Military Academy campus','Wartburg Theological Seminary','Healy Hall, Georgetown University','Albion State Normal School campus')])
+ok('and a plain school among the civic buildings is one',_s('Union Free School, Downsville','civic')=='school' and _s('Dill School','civic')=='school')
+ok('a college of physicians is a society, and buildings "at" a university were not built as its',_s('College of Physicians of Philadelphia (Mütter Museum)','inst') is None and _s("Lomaland: the Theosophists' buildings at Point Loma Nazarene University",'inst') is None)
+ok('a hall named Castle at a university is a school building',_s('Old Castle Hall, Baker University','inst')=='school',_s('Old Castle Hall, Baker University','inst'))
+ok('words in brackets make a house a mansion only when they end in the word',_s('Hammond House (Philipsburg Manor tenant farmhouse)','landmark')=='house' and _s('Rose Hill (Gist mansion)','landmark')=='mansion' and _s("Yates House (Yates Mansion, the Governor's Inn)",'landmark')=='mansion' and _s('1890 House Museum (Wickwire mansion)','landmark')=='mansion',
+   [_s('Hammond House (Philipsburg Manor tenant farmhouse)','landmark'),_s('Rose Hill (Gist mansion)','landmark'),_s("Yates House (Yates Mansion, the Governor's Inn)",'landmark'),_s('1890 House Museum (Wickwire mansion)','landmark')])
+ok('among the institutions only a mansion or an estate is taken for one: a manor may be a home for the aged and a castle a college',all(_s(x,'inst') is None for x in ('Utah State Hospital (Territorial Insane Asylum) and its Castle','Menands Manor (Home for Aged Men)','Westminster Castle (Westminster University)','Camp Bothin: Manor House and the Arequipa Sanatorium','Sage Estate Trails (the Fern Brook estate woods)')) and _s('Kearney Mansion','inst')=='mansion' and _s('Glensheen, the Congdon estate','inst')=='mansion',
+   [(x,_s(x,'inst')) for x in ('Utah State Hospital (Territorial Insane Asylum) and its Castle','Menands Manor (Home for Aged Men)','Westminster Castle (Westminster University)','Camp Bothin: Manor House and the Arequipa Sanatorium','Sage Estate Trails (the Fern Brook estate woods)','Kearney Mansion','Glensheen, the Congdon estate')])
+ok('a castle that is a hill, a fort or the end of a road is not a mansion',_s('Castle Hill National Historic Site','landmark') is None and _s('Whiteface Veterans Memorial Highway and the Castle','landmark') is None and _s('Castle Clinton','landmark') is None and _s('Singer Castle, Dark Island','landmark')=='mansion' and _s('Ha Ha Tonka castle ruins','landmark')=='mansion',
+   [_s('Castle Hill National Historic Site','landmark'),_s('Whiteface Veterans Memorial Highway and the Castle','landmark'),_s('Castle Clinton','landmark'),_s('Singer Castle, Dark Island','landmark'),_s('Ha Ha Tonka castle ruins','landmark')])
+ok('trails on an old estate are not the mansion, and Trail End is one',_s('Sage Estate Trails (the Fern Brook estate woods)','inst') is None and _s('Trail End (Kendrick Mansion)','landmark')=='mansion',[_s('Trail End (Kendrick Mansion)','landmark')])
+ok('a funeral home, a fire tower with its cabin, a memorial building and a park\'s lake house are not houses',all(_s(x,'landmark') is None for x in ('H. W. Gates Funeral Home',"Mount Adams Fire Tower and observer's cabin",'Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)')) and _s('J. Stuart Wells House (Parsons Funeral Home)','landmark')=='house' and _s('Elvis Presley Birthplace','landmark')=='house' and _s("Grey Owl's Cabin, Ajawaan Lake",'landmark')=='house',
+   [(x,_s(x,'landmark')) for x in ('H. W. Gates Funeral Home',"Mount Adams Fire Tower and observer's cabin",'Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)','J. Stuart Wells House (Parsons Funeral Home)','Elvis Presley Birthplace',"Grey Owl's Cabin, Ajawaan Lake")])
+ok('a fire department\'s shops are not shops',_s('Rochester Fire Department Headquarters and Shops','civic')!='bank' and _s('Sackville Harness Shop','civic')=='bank',_s('Rochester Fire Department Headquarters and Shops','civic'))
+ok('a battle site or a farm named for a bridge is not a bridge',_s("Quinton's Bridge battle site",'landmark') is None and _s('Hopkins Covered Bridge Farm, near Lewes','landmark') is None and _s('Roseman Covered Bridge','landmark')=='bridge' and _s('Old North Bridge and Battle Monument','landmark')=='bridge',
+   [_s("Quinton's Bridge battle site",'landmark'),_s('Hopkins Covered Bridge Farm, near Lewes','landmark'),_s('Roseman Covered Bridge','landmark'),_s('Old North Bridge and Battle Monument','landmark')])
+ok('a kind split out of another knows its family, and any other kind is its own',K.family('house')=='landmark' and K.family('bridge')=='landmark' and K.family('library')=='civic' and K.family('civic')=='civic' and K.family('worship')=='worship')
+
+# ---- the old-map step of the site build: the split must not hand it 1,650 houses in one build ----
+# tools/topo_all.py --missing cuts an old-map crop for every place that has none, except the kind 'landmark'. Houses,
+# mansions and bridges were that kind until December 21, 2026: sorted out of it, they would all have been fetched in the
+# next build, on a pull request's check too.
+T2=tempfile.mkdtemp(prefix='atlas-kind-topo-')
+try:
+    os.makedirs(T2+'/tools'); os.makedirs(T2+'/build/topo'); os.makedirs(T2+'/src')
+    for f in ('topo_all.py','topocrop.py','kindrule.py'): shutil.copy(os.path.join(HERE,f),T2+'/tools/'+f)
+    json.dump([dict(id='h',name='Smith House',cat='house',st='standing',lat=42.1,lon=-73.1),dict(id='m',name='Jones Mansion',cat='mansion',st='standing',lat=42.2,lon=-73.2),
+               dict(id='b',name='Mill Bridge',cat='bridge',st='standing',lat=42.3,lon=-73.3),dict(id='l',name='A Tower',cat='landmark',st='standing',lat=42.4,lon=-73.4),
+               dict(id='c',name='A Church',cat='worship',st='standing',lat=42.5,lon=-73.5)],open(T2+'/build/sites.json','w'))
+    json.dump({'c':{'y':1900}},open(T2+'/build/topo/meta.json','w')); json.dump({},open(T2+'/build/topo/none.json','w'))
+    try:
+        o=subprocess.run([sys.executable,'tools/topo_all.py','--missing'],cwd=T2,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=25); out=o.stdout+o.stderr; rc=o.returncode
+    except subprocess.TimeoutExpired as e: out='it went to fetch maps: '+str(e.stdout or '')[:200]; rc=-1
+    ok('the old-map step leaves houses, mansions and bridges alone, as it did when they were landmarks',rc==0 and out.startswith('0 places need'),out[:300])
+finally:
+    shutil.rmtree(T2,ignore_errors=True)
+
+# ---- tools/kinds.py on a made-up map ----
+T=tempfile.mkdtemp(prefix='atlas-kind-test-')
+try:
+    os.makedirs(T+'/tools'); os.makedirs(T+'/build'); os.makedirs(T+'/src')
+    for f in ('kinds.py','kindrule.py','facts.py','factrule.py','lookrule.py','steady.py','states.py'): shutil.copy(os.path.join(HERE,f),T+'/tools/'+f)
+    sites=[dict(id='a-lib',name='Napoleon Carnegie Library',town='Napoleon',cat='civic',st='standing',story='A library.'),
+           dict(id='b-court',name='Dubuque County Courthouse',town='Dubuque',cat='civic',st='standing',story='A courthouse.'),
+           dict(id='c-both',name='Town Hall and Library',town='X',cat='civic',st='standing',story='Built in 1890 as the town hall, with the library upstairs.'),
+           dict(id='d-plain',name='Alabama Power Building',town='Birmingham',cat='civic',st='standing',story='An office tower of 1925.'),
+           dict(id='e-house',name='Smith House',town='X',cat='landmark',st='standing',story='A house.'),
+           dict(id='f-church',name='First Church',town='X',cat='worship',st='standing',story='A church.'),
+           dict(id='lm-thin-mansion',name='Schuyler Mansion',town='Albany',cat='landmark',st='standing',story=''),
+           dict(id='g-cl',name='Livermore History Center',town='Livermore',cat='civic',st='standing',new='carnegie_cab_qmzt',story='The old library.')]
+    json.dump(sites,open(T+'/build/sites.json','w'))
+    run=lambda *a: subprocess.run([sys.executable,T+'/tools/kinds.py']+list(a),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=dict(os.environ,ATLAS_HELPER='kindtest'))
+    def rows():
+        out={}
+        for f in sorted(os.listdir(T+'/tools')):
+            if f.startswith('facts_'):
+                s=open(T+'/tools/'+f).read(); out.update(ast.literal_eval(s[s.index('FACTS=')+6:]))
+        return out
+    o=run('sort','--dry'); ok('sort --dry says what it would do and writes nothing',o.returncode==0 and '4 place(s)' in o.stdout and not rows(),o.stdout+o.stderr)
+    o=run('sort'); r=rows()
+    ok('sort records the places whose name or list says one kind',o.returncode==0 and {k:v['kind'][0] for k,v in r.items()}=={'a-lib':'library','b-court':'gov','e-house':'house','g-cl':'library'},(o.stdout+o.stderr,r))
+    ok('each answer says how it is known',r.get('a-lib',{}).get('kind',('',''))[1]=='its name says what it was built as' and not R.problem('kind',r['a-lib']['kind']) and 'Carnegie' in r.get('g-cl',{}).get('kind',('',''))[1])
+    o=run('sort'); ok('a second sort finds nothing new',o.returncode==0 and '0 place(s)' in o.stdout,o.stdout)
+    o=run('next','9'); ok('next lists the places still in a catch-all, with the reason and the start of the write-up',o.returncode==0 and 'c-both' in o.stdout and 'd-plain' in o.stdout and 'more than one' in o.stdout and 'with the library upstairs' in o.stdout and 'a-lib' not in o.stdout and 'f-church' not in o.stdout,o.stdout+o.stderr)
+    ok('and says how to record an answer',"facts.py set" in o.stdout and 'kind' in o.stdout)
+    subprocess.run([sys.executable,T+'/tools/facts.py','set','c-both','kind','gov','the write-up: built in 1890 as the town hall'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=dict(os.environ,ATLAS_HELPER='kindtest'))
+    subprocess.run([sys.executable,T+'/tools/facts.py','set','d-plain','kind','civic','the write-up: an office tower, which is what Civic keeps'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=dict(os.environ,ATLAS_HELPER='kindtest'))
+    o=run('next','9'); ok('a place somebody settled, into a new kind or as staying where it is, is not handed out again',o.returncode==0 and 'c-both' not in o.stdout and 'd-plain' not in o.stdout and o.stdout.startswith('0 place(s)'),o.stdout+o.stderr)
+    o=run(); ok('with no command it counts: sorted, left to look at',o.returncode==0 and 'library' in o.stdout,o.stdout+o.stderr)
+finally:
+    shutil.rmtree(T,ignore_errors=True)
+print('kind test: %d checks %s'%(n,'passed' if not bad else '(%d FAILED)'%bad)); sys.exit(1 if bad else 0)

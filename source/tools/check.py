@@ -10,6 +10,7 @@ there: publish.sh and GitHub do that.
 Exit code 1 on any error. Warnings are for a person to read."""
 import sys,os,re,json,glob,importlib,math
 import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule, factrule
+import kindrule
 SRC_ONLY='--sources' in sys.argv; _args=[a for a in sys.argv[1:] if not a.startswith('--')]
 # --workspace (December 21, 2026; test: tools/check_ws_test.py). A workspace keeps the files a clone has under source/ in
 # folders of its own (tools/, src/, build/, lidar/), so a folder of links is laid out the way a clone is, checked as
@@ -128,7 +129,12 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
             else: WAS[_o]=w
         # the kind of place: a church filed as a civic building, or a road bridge as one, is the commonest slip (GUIDE.md section 4 says what each kind holds)
         if p['cat'] in('civic','landmark','inst') and re.search(r'\b(church|meeting ?house|synagogue|cathedral|basilica|chapel)\b',p['name'],re.I) and not re.search(r'\b(park|street|centre|center|grange|academy|courthouse|museum of|hall, )\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: the name reads as a place of worship but cat='{p['cat']}'. A church, meeting house, synagogue or chapel is cat='worship', standing or not; keep '{p['cat']}' only if the entry is really about something else")
-        if p['cat']=='civic' and re.search(r'\bbridge\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: a road or covered bridge is cat='landmark' (a railway bridge is 'rail'), not 'civic'")
+        if p['cat']=='civic' and re.search(r'\bbridge\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: a road or covered bridge is cat='bridge' (a railway bridge is 'rail'), not 'civic'")
+        # Civic and "Houses, bridges & landmarks" were split on December 21, 2026 (tools/kindrule.py): a place written after that whose
+        # name plainly says one of the new kinds is written with it, not left for the sorting tool
+        if _ad[:10]>='2026-12-23' and p['cat'] in kindrule.FROM:
+            _kk=kindrule.sort({'name':p['name'],'cat':p['cat'],'new':k})
+            if _kk[0]: warn.append(f"{w}: the name reads as cat='{_kk[0]}' ({kindrule.LABEL[_kk[0]]}), not '{p['cat']}' (GUIDE.md section 4, the kinds of place)")
         _tip=p.get('tip') or ''      # a place that began as a reader's lead carries the day it was sent (GUIDE.md section 15)
         if _tip and not(re.fullmatch(r'20\d\d-[01]\d-[0-3]\d',_tip) and _tip<=_ad[:10]): err.append(f"{w}: tip='{_tip}' must be the day the reader sent it, as YYYY-MM-DD, and not after the batch's own date")
         _bk=p.get('brick') or ''
@@ -388,7 +394,7 @@ for _x in dupes.find([p for _,p in ALLP]):
 _okf=os.environ.get('CHECKED_OK') or os.path.join(REPO,'source','tools','checked_ok.json')
 try: _OK=json.load(open(_okf,encoding='utf-8')) if os.path.exists(_okf) else {}
 except ValueError: _OK={}; err.append('source/tools/checked_ok.json is not valid JSON')
-_soft=lambda t:('reads as a place of worship' in t) or ('just outside' in t) or ("is cat='landmark'" in t)
+_soft=lambda t:('reads as a place of worship' in t) or ('just outside' in t) or ("is cat='bridge'" in t) or ("the name reads as cat='" in t)      # the last two: the kinds split out of civic and landmark on December 21, 2026
 _wid=lambda t:(re.match(r'\S+?:([a-z0-9-]+): ',t) or [None,None])[1]
 _used={_wid(t) for t in warn if _soft(t) and _wid(t) in _OK}
 _n0=len(warn); warn=[t for t in warn if not(_soft(t) and _wid(t) in _OK)]

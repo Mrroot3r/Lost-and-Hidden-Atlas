@@ -15,7 +15,7 @@ function topoWarm(list){ if(!HOSTED) return; list.forEach(x=>{ if(AT){ topoSrc(x
 
 /* The kinds of place. This line is the one list: tools/check.py and tools/export.py read the codes, names and colours from it.
    What belongs in each kind is set out for research sessions in GUIDE.md section 4. */
-const CAT={amuse:['Amusement & trolley parks','#d6338a'],hotel:['Hotels & resorts','#c8322b'],canal:['Canal works','#2f8fd0'],rail:['Railroads & trolleys','#4b4f54'],industry:['Mills, iron, brick & ice','#b4691f'],worship:['Places of worship','#9b1b45'],burial:['Burial grounds','#6b4fa0'],town:['Ghost, drowned & historic towns','#2e9e4a'],civic:['Civic & downtown buildings','#5c6bc0'],fort:['Forts & depots','#7a6a1e'],water:['Water works & buried creeks','#19a3b3'],inst:['Estates, institutions & parks','#1f4e79'],light:['Lighthouses','#f08a24'],landmark:['Houses, bridges & landmarks','#f2b705'],curio:['Curiosities & relics','#8db600'],lidar:['LiDAR finds, unverified','#00a88f']};
+const CAT={amuse:['Amusement & trolley parks','#d6338a'],hotel:['Hotels & resorts','#c8322b'],canal:['Canal works','#2f8fd0'],rail:['Railroads & trolleys','#4b4f54'],industry:['Mills, iron, brick & ice','#b4691f'],worship:['Places of worship','#9b1b45'],burial:['Burial grounds','#6b4fa0'],town:['Ghost, drowned & historic towns','#2e9e4a'],civic:['Civic & downtown buildings','#5c6bc0'],library:['Libraries','#84b4fc'],gov:['Courthouses, town halls & post offices','#0c7884'],school:['Schools & colleges','#9c78fc'],theatre:['Theatres & opera houses','#fc6c84'],lodge:['Lodges & fraternal halls','#6c0078'],bank:['Banks & shops','#54e4d8'],fort:['Forts & depots','#7a6a1e'],water:['Water works & buried creeks','#19a3b3'],inst:['Hospitals, institutions & parks','#1f4e79'],light:['Lighthouses','#f08a24'],landmark:['Other houses & landmarks','#f2b705'],house:['Houses','#fcb4a8'],mansion:['Mansions & estates','#b484a8'],bridge:['Bridges','#f0a8fc'],curio:['Curiosities & relics','#8db600'],lidar:['LiDAR finds, unverified','#00a88f']};
 const ST={ruins:'Ruins you can see',traces:'Traces: grades, piers, earthworks',standing:'Still standing',marker:'Marker only',gone:'Nothing visible',water:'Under water'};
 const STS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker only',gone:'Nothing visible',water:'Under water'};
 const STRANK={standing:0,ruins:1,traces:2,marker:3,gone:4,water:5};      /* "Most to see": a building still standing has the most left (the owner, November 28, 2026; ruins came first until then) */
@@ -335,7 +335,7 @@ function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.y
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }
   YEAR.set(s.id,y); return y; }
-function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+F.cat.size+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
+function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+catCount()+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
 function syncFcount(){ const n=activeCount()-(F.q?1:0), b=$('#filt-btn'); { const fc=$('#fclear'), ct=$('#f-clear-top'); if(fc) fc.hidden=!activeCount(); if(ct) ct.hidden=!activeCount(); } $('#fcount').textContent=n?String(n):''; b.classList.toggle('on',n>0); b.setAttribute('aria-expanded',String($('#filters').open)); b.setAttribute('aria-label',n?'Filters, '+n+' on':'Filters'); }
 function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.bt='';F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
 /* batches of places, oldest first; each data file names its own, so a new state needs no change here */
@@ -404,12 +404,34 @@ const BATCHES=D.batches||[];
    CAT, ACC, STS and EFF stay the one list of each: the place page, the data and the research rules use their words, and a button's hint
    (title) gives the full one. A key missing here falls back to the full word. "Institutions" for estates, institutions and parks: of its
    564 places about 210 are hospitals and asylums, 150 schools and 60 estates, so the owner took the word that fits most of them. */
-const CATS={amuse:'Amusement parks',hotel:'Hotels',canal:'Canals',rail:'Railroads',industry:'Industry',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',fort:'Forts',water:'Water works',inst:'Institutions',light:'Lighthouses',landmark:'Houses & bridges',curio:'Curiosities',lidar:'LiDAR finds'};
+const CATS={amuse:'Amusement parks',hotel:'Hotels',canal:'Canals',rail:'Railroads',industry:'Industry',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',library:'Libraries',gov:'Government',school:'Schools',theatre:'Theatres',lodge:'Lodges',bank:'Banks & shops',fort:'Forts',water:'Water works',inst:'Institutions',light:'Lighthouses',landmark:'Houses & bridges',house:'Houses',mansion:'Mansions',bridge:'Bridges',curio:'Curiosities',lidar:'LiDAR finds'};
 const ACCS={public:'Public',open:'Visitors',view:'From street',ask:'Ask first',permit:'Permit',boat:'Water'};
 const STSS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker',gone:'Gone',water:'Underwater'};
 const EFFS={drive:'Drive-up',walk:'Short walk',hike:'Hike',boat:'Boat'};
 /* One group of buttons: the group's word leads the row and the buttons wrap after it, so a group costs no line of its own.
    short is the map of short words; order is the order of the keys when it is not the map's own. */
+/* Two kinds were catch-alls and were split on December 21, 2026 (the owner: opera houses, town halls, post offices and banks "are
+   their own thing"; Civic was three places in ten). A FAMILY is the old kind and what was split out of it. In Filters one chip still
+   stands for the whole family, so the panel is no longer than it was with sixteen kinds; once any of a family is chosen a row under
+   the kinds narrows it to its parts ("Other" is what is left in the old kind). tools/kindrule.py holds the same lists, and
+   tools/kind_test.py keeps them the same. After changing any of it run tools/places_test.js. */
+const FAMILY={civic:['library','gov','school','theatre','lodge','bank'],landmark:['house','mansion','bridge']};
+const FAMNAME={civic:'Civic & downtown buildings of every kind: libraries, courthouses, schools, theatres, lodges, banks and the rest',landmark:'Houses, mansions, bridges and other landmarks'};
+const SUBKIND={}; Object.keys(FAMILY).forEach(f=>FAMILY[f].forEach(k=>{ SUBKIND[k]=f; }));
+const famOf=k=>[k].concat(FAMILY[k]||[]);
+function catCount(){ let n=0; Object.keys(CAT).forEach(k=>{ if(SUBKIND[k]) return; const m=famOf(k), c=m.filter(x=>F.cat.has(x)).length; n+=c===m.length?1:c; }); return n; }      /* a whole family chosen is one filter, not seven */
+function kindGroup(){
+  const box=el('div',{class:'chips'},el('span',{class:'lbl',text:'Kind'}));
+  const chip=(k,label,title,on,click)=>el('button',{class:'chip',type:'button',title:title,'aria-label':title,'aria-pressed':on,'data-k':k,onclick:click},el('span',{class:'dot',style:'--c:'+CAT[k][1]}),label);
+  Object.keys(CAT).forEach(k=>{ if(SUBKIND[k]) return; const m=famOf(k), c=m.filter(x=>F.cat.has(x)).length;
+    box.append(chip(k,CATS[k]||CAT[k][0],FAMILY[k]?FAMNAME[k]:CAT[k][0],c===m.length?'true':c?'mixed':'false',()=>{ m.forEach(x=>{ c?F.cat.delete(x):F.cat.add(x); }); refresh(); })); });
+  const out=el('div',{class:'fgrp',id:'fg-cat'},box);
+  Object.keys(FAMILY).forEach(f=>{ const m=famOf(f); if(!m.some(x=>F.cat.has(x))) return;
+    const sub=el('div',{class:'chips subk',id:'fg-sub-'+f},el('span',{class:'lbl',text:'Which'}));
+    const whole=m.every(x=>F.cat.has(x));      /* with the whole family chosen a tap on one part means "only this"; after that the parts add up one by one */
+    m.forEach(k=>sub.append(chip(k,k===f?'Other':(CATS[k]||CAT[k][0]),CAT[k][0],F.cat.has(k)?'true':'false',()=>{ if(whole){ m.forEach(x=>F.cat.delete(x)); F.cat.add(k); } else if(F.cat.has(k)) F.cat.delete(k); else F.cat.add(k); refresh(); })));
+    out.append(sub); });
+  return out; }
 function chipGroup(id,label,map,set,colors,short,order){
   const box=el('div',{class:'chips'},el('span',{class:'lbl',text:label}));
   (order||Object.keys(map)).forEach(k=>{
@@ -457,8 +479,8 @@ function buildFilters(){
   /* the newest batch: one line, however long its name */
   const last=BATCHES.length?BATCHES[BATCHES.length-1]:null;
   const newest=last?el('button',{class:'chip newest',type:'button',title:'Only the newest places: '+last.label,'aria-pressed':F.fresh===last.key?'true':'false',onclick:()=>{ F.fresh=F.fresh===last.key?'':last.key; refresh(); }},el('span',{class:'cut',text:'Newest: '+last.label})):null;
-  fb.append(el('div',{class:'fgrp',id:'fg-quick'},el('div',{class:'chips',id:'presets'},newest,tog('Favourites','fav','My favourites'),tog('Red brick','brick','Red brick to see'),tog('Legos','lego','Legos to see'),tog('Built fast','fast','Built in a year or less, by the dates on record'),tog('Seems impossible','imp','Built in a year or less through months that average under 40\u00b0F there'),tog('Changing now','now','Changing right now'),tog('Pins to confirm','lead','Leads and rough pins'),tog('Old map','oldmap','Has an old map to lay over'))));
-  fb.append(chipGroup('fg-cat','Kind',CAT,F.cat,true,CATS));
+  fb.append(el('div',{class:'fgrp',id:'fg-quick'},el('div',{class:'chips',id:'presets'},newest,tog('Favourites','fav','My favourites'),el('button',{class:'chip',type:'button',id:'f-inside',title:'Places you can go inside: open to visitors, check the hours','aria-pressed':F.acc.has('open')?'true':'false',onclick:()=>{ F.acc.has('open')?F.acc.delete('open'):F.acc.add('open'); refresh(); }},'Go inside'),tog('Red brick','brick','Red brick to see'),tog('Legos','lego','Legos to see'),tog('Built fast','fast','Built in a year or less, by the dates on record'),tog('Seems impossible','imp','Built in a year or less through months that average under 40\u00b0F there'),tog('Changing now','now','Changing right now'),tog('Pins to confirm','lead','Leads and rough pins'),tog('Old map','oldmap','Has an old map to lay over'))));
+  fb.append(kindGroup());
   fb.append(chipGroup('fg-st','Left',STS,F.st,false,STSS,['standing','ruins','traces','marker','gone','water']));
   fb.append(chipGroup('fg-acc','Access',ACC,F.acc,false,ACCS));
   fb.append(chipGroup('fg-eff','Effort',EFF,F.eff,false,EFFS));
@@ -2755,7 +2777,7 @@ function pinchPaint(mag){
   const cv=document.createElement('canvas'); cv.className='pinstand leaflet-zoom-animated'; cv.width=Math.round(w*k); cv.height=Math.round(h*k); cv.style.width=w+'px'; cv.style.height=h+'px';
   const g=cv.getContext('2d'); g.scale(k,k); const list=[];
   markers.forEach((m,id)=>{ const t=byId(id); if(!t) return; const q=map.latLngToLayerPoint(m.getLatLng()), x=q.x-nw.x, y=q.y-nw.y; if(x<-edge||y<-edge||x>w+edge||y>h+edge) return;
-    list.push([(sel&&sel.id===id?2e6:isFav(id)?1e6:t.cat==='landmark'?-1e6:0)+y,t,x,y]); });      /* the order the pins are stacked in: down the screen, favourites and the chosen place on top */
+    list.push([(sel&&sel.id===id?2e6:isFav(id)?1e6:(SUBKIND[t.cat]||t.cat)==='landmark'?-1e6:0)+y,t,x,y]); });      /* the order the pins are stacked in: down the screen, favourites and the chosen place on top */
   /* a faded pin (one marked filmed or skipped) is drawn whole on a scrap first and laid down faint: drawn faint part by part, its ring showed through its middle */
   const T=Math.ceil(48*mag*k), scrap=document.createElement('canvas'), sg=scrap.getContext('2d'); scrap.width=scrap.height=T;
   list.sort((a,b)=>a[0]-b[0]).forEach(a=>{ const my=U.status[a[1].id];
@@ -2801,7 +2823,7 @@ function syncMarkers(){
       pinPool.set(s.id,m); }
     else { const q=m.getLatLng(); if(q.lat!==p.lat||q.lng!==p.lon) m.setLatLng([p.lat,p.lon]); if(m._sig!==sig){ m.setIcon(ic); m._sig=sig; } }      /* an icon is rebuilt only when it would look different */
     if(!markers.has(s.id)){ m.addTo(map); markers.set(s.id,m); }
-    const zo=sel&&sel.id===s.id?1000:isFav(s.id)?600:(dx||dy)?300:(s.cat==='landmark'?-200:0);      /* a pin moved to a disc's rim is drawn over the disc */ if(m._zo!==zo){ m._zo=zo; m.setZIndexOffset(zo); }
+    const zo=sel&&sel.id===s.id?1000:isFav(s.id)?600:(dx||dy)?300:((SUBKIND[s.cat]||s.cat)==='landmark'?-200:0);      /* a pin moved to a disc's rim is drawn over the disc */ if(m._zo!==zo){ m._zo=zo; m.setZIndexOffset(zo); }
   };
   /* New pins go on from the middle of the view outwards, a first lot now and the rest a lot a frame, so the page is never held while
      hundreds are made. All at once, the step from heat or discs to pins put some 800 pins on the map in one go round Albany
@@ -3326,7 +3348,7 @@ function placeAt(lat,lon){ adding=false; stage.classList.remove('adding'); $('#a
    and a tap saves it. The setting addMore adds the kind, the year and the name above that row for whoever wants them; "More
    details" opens the full form. The map is moved so the pin is in the middle of what still shows of it. */
 const QWHAT=[['standing','Standing','building'],['ruins','Ruin','ruin'],['traces','Trace','trace'],['curio','Odd find','']];
-const QKIND=[['landmark','House','house'],['worship','Church','church'],['industry','Mill','mill'],['civic','Public building','public building'],['rail','Railroad','railroad building'],['landmark','Other','']];
+const QKIND=[['house','House','house'],['worship','Church','church'],['industry','Mill','mill'],['civic','Public building','public building'],['rail','Railroad','railroad building'],['landmark','Other','']];
 function quickAdd(seed){
   const s={lat:seed.lat,lon:seed.lon}, v=$('#v-detail'), more=!!pref('addMore'); v.textContent=''; showView('detail'); dropFormPin();
   const atText=()=>s.lat.toFixed(5)+', '+s.lon.toFixed(5)+(map?' \u00b7 drag the pink pin to adjust':'');
@@ -3805,6 +3827,7 @@ const TRY=[
   {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.',app:1},
   {id:'test-builds',since:'0.1.313',what:'Test builds: the switch, the TEST tag, and not being pulled off a test',how:'Settings, near the bottom, "Where the app gets its places": switch "Offer test builds too" on. Nothing happens until I put a test out for you. Then a box should say "A TEST build is out" and what it tries; install it. The app should now wear a small TEST tag in the top corner, and it should NOT ask you to update to a normal app while the test is still open. Send a debug report from the test build.',app:1},
   {id:'old-views',since:'0.1.315',what:'Old views of towns',how:'Open Old Sacramento (California) or the Peekskill Downtown Historic District (New York), two green town dots. The photographs should include one labelled "Old view" with its year, 1866 or 1908, a few words about what it shows, and the credit. Tap it to see it large. Tell me whether the label reads right and whether an old view belongs after the modern picture or before it.'},
+  {id:'kinds-split',since:'0.1.324',what:'Civic and Houses & bridges are split into nine more kinds',how:'Open Filters and tap "Civic". A row marked "Which" should open under the kinds: Other, Libraries, Government, Schools, Theatres, Lodges, Banks & shops. Tap "Libraries": only libraries should be left, in a light blue. Tap "Civic" again to clear it. "Houses & bridges" works the same way, and "Go inside" among the quick picks shows the places you can walk into.'},
   {id:'hike-mark',since:'0.1.321',what:'Hikes: a small green peak on the pin, and how far the walk is',how:'Find a place you know is a hike (try the Overlook Mountain House ruins near Woodstock, New York). Its pin should carry a small dark-green peak at its upper right, and the line under its name should say "Hike" and how far it is. Open "Getting there": the Effort line should say where the walk starts. Then zoom far out: the peaks should go away with the small pins.'},
   {id:'move-pin-send',since:'0.1.317',what:'Sending a moved pin, on a small or narrow screen',how:'Open any place on the Atlas, then push and hold on the map (right-click on a computer) and choose "Move the pin of ... here". The report opens already filled in, and the red "Send it" button should be in sight without scrolling, also in a narrow browser window. The line in the report should name the place.'},
   {id:'gallery',since:'0.1.307',what:'More than one photo at a place',how:'Open "Benjamin Walworth Arnold House" (Albany). Its photo says "1 of 5": tap the arrows or swipe, and tap the photo to see it large. Each has a few words under it. The page should not jump as you step through.'},
@@ -4089,7 +4112,8 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(/^https?:\/\//i.test(v)){ g.hidden=false; g.replaceChildren(el('p',{class:'gonote',text:'That link carries no coordinates. In Google Maps, press and hold the spot, copy the two numbers it shows, and paste them here.'})); return true; }
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
-try{ window.__atlasGo={read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+try{ window.__atlasKinds=()=>({all:Object.keys(CAT),cols:Object.keys(CAT).map(k=>CAT[k][1]),family:FAMILY}); }catch(e){}
+try{ window.__atlasGo={kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
 /* The phone's record of every position fix for a walk (FixLine.java in the Android app): seconds,lat,lon,accuracy,speed,source,what[,keptLat,keptLon].
    fixSum() counts them: where they came from, what became of each, the accuracy the phone claimed, and jumps (15 m or more between two
    fixes at over 6 m a second: a person does not move like that). It cannot say where the reader really was; it says whether the phone's

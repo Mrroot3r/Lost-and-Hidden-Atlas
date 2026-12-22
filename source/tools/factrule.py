@@ -56,6 +56,7 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'fire':"'<1871 | 1871-10 | 1871-10-08> <%s>' (several with '; ')"%'|'.join(FIRE),
       'laid_by':"who laid the cornerstone, in the source's words, 100 characters at most",
       'masonic':'|'.join(MASONIC),
+      'kind':"the kind of place (cat), for a place sorted after it was written: one of the app's kinds, as tools/kindrule.py lists them ('library', 'gov', 'house' ...). The build lays it over the place's cat; a place that belongs where it is carries the kind it has. A new place is written with its kind and needs none",
       'lost':"'<1964 | c1960 | 1964-03> <%s>'"%'|'.join(LOST),
       'cost':"what it cost, as the source gives it, with its money ('$85,000')",
       'floors':'a whole number, 1 to 150',
@@ -90,6 +91,9 @@ def clean(key,value):
     if key in ('built_as','now'): return v if 3<=len(v)<=60 and not _NOT.match(v) else None
     if key=='laid_by': return v if 6<=len(v)<=100 and not _NOT.match(v) else None
     if key=='masonic': return v.lower() if v.lower() in MASONIC else None
+    if key=='kind':
+        import kindrule      # the one list of kinds; asked for here and not at the top, so the tools that carry this file alone still load it
+        return v.lower() if v.lower() in kindrule.KINDS else None
     if key=='fire':
         ev=[]
         for p in (x.strip().lower() for x in v.split(';') if x.strip()):

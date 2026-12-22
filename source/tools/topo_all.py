@@ -1,6 +1,7 @@
 import json,urllib.request,urllib.parse,os,re,io,sys,time,base64
 sys.path.insert(0,'tools')
 from topocrop import crop
+from kindrule import family      # houses, mansions and bridges were the kind 'landmark' until December 21, 2026 and are still left out here
 UA={'User-Agent':'lost-hidden-atlas-research/1.0'}
 S=json.load(open('build/sites.json'))
 os.makedirs('cache/tnm',exist_ok=True); os.makedirs('cache/topo',exist_ok=True); os.makedirs('build/topo',exist_ok=True)
@@ -48,14 +49,14 @@ meta={}
 NF='build/topo/none.json'; NONE=json.load(open(NF)) if os.path.exists(NF) else {}
 if sys.argv[1:2]==['--missing']:
     _old=json.load(open('build/topo/meta.json')) if os.path.exists('build/topo/meta.json') else {}
-    only={s['id'] for s in S if s['cat']!='landmark' and s['id'] not in _old and NONE.get(s['id'])!='%.5f,%.5f'%(s['lat'],s['lon'])}
+    only={s['id'] for s in S if family(s['cat'])!='landmark' and s['id'] not in _old and NONE.get(s['id'])!='%.5f,%.5f'%(s['lat'],s['lon'])}
     print(len(only),'places need an old-map crop')
     if not only: sys.exit(0)
 else: only=set(sys.argv[1:])
 def none(s,why): NONE[s['id']]='%.5f,%.5f'%(s['lat'],s['lon']); print(why,s['id'])
 old=json.load(open('build/topo/meta.json')) if os.path.exists('build/topo/meta.json') else {}
 for s in S:
-    if s['cat']=='landmark': continue
+    if family(s['cat'])=='landmark': continue
     if only and s['id'] not in only:
         if s['id'] in old: meta[s['id']]=old[s['id']]
         continue
