@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bement-covered-bridge-bradford':{'material':('wood', 'Wikipedia article on the bridge: a historic wooden covered bridge')},
+ 'blacksmith-shop-covered-bridge-cornish':{'material':('wood', 'National Register form: timber multiple kingpost trusses, partly boarded')},
+ 'blow-me-down-covered-bridge-cornish':{'material':('wood', 'Wikipedia article on the bridge: a historic wooden covered bridge, multiple kingpost truss')},
+ 'cilleyville-bog-covered-bridge-andover':{'material':('wood', 'Wikipedia article on the bridge: a covered Town lattice truss bridge')},
+ 'contoocook-railroad-covered-bridge-hopkinton':{'material':('wood', 'Wikipedia article on the bridge: covered railroad bridge on doubled Town lattice trusses')},
+ 'corbin-covered-bridge-newport':{'fire':('1993-05 rebuilt', 'New Hampshire Division of Historical Resources page: burned May 24, 1993 (the Newport Historical Society says May 25); a copy was put up in 1994'), 'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge, Town lattice truss')},
+ 'cornish-windsor-covered-bridge':{'material':('wood', 'Wikipedia article on the bridge: material wood, Town lattice truss')},
+ 'county-covered-bridge-hancock-greenfield':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge on a Teco-Pratt timber truss')},
+ 'dalton-covered-bridge-warner':{'cost':('$630.12', 'National Register form: built in 1853, at a cost of $630.12'), 'material':('wood', 'National Register form: Joshua Sanborn constructed the wood part of the bridge')},
+ 'dingleton-hill-covered-bridge-cornish':{'material':('wood', 'Wikipedia article on the bridge: a historic wooden covered bridge, king post truss')},
+ 'edgell-covered-bridge-lyme':{'material':('wood', 'New Hampshire Division of Historical Resources page: covered bridge of the Town lattice type')},
+ 'keniston-covered-bridge-andover':{'cost':('$745.57', "The state's figures as quoted on the blog Keniston Covered Bridge #15: built 1882 for $745.57"), 'material':('wood', 'Wikipedia article on the bridge: covered bridge of original fabric, wooden chords and steel beams added')},
+ 'mcdermott-covered-bridge-langdon':{'material':('wood', 'Wikipedia article on the bridge: a historic wooden covered bridge, modified Town lattice truss')},
+ 'meriden-covered-bridge-plainfield':{'material':('wood', 'Connecticut River Joint Commissions page: covered bridge on multiple king post trusses, sides partly boarded')},
+ 'packard-hill-covered-bridge-lebanon':{'material':('wood', 'New Hampshire Division of Historical Resources page: covered bridge on Howe trusses, 1991')},
+ 'pier-railroad-covered-bridge-newport':{'material':('wood', 'Wikipedia article on the bridge: covered railroad bridge on Town-Pratt lattice trusses')},
+ 'prentiss-covered-bridge-langdon':{'material':('wood', 'Wikipedia article on the bridge: a covered Town lattice truss bridge')},
+ 'rowell-covered-bridge-hopkinton':{'material':('wood', 'Wikipedia article on the bridge: covered bridge whose primary support is a wooden king post form of truss by Stephen Long')},
+ 'slate-covered-bridge-swanzey':{'fire':('1993-03-08 rebuilt', 'New Hampshire Division of Historical Resources and Town of Swanzey pages: burned March 8, 1993; rebuilt and opened in 2001'), 'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge')},
+ 'sulphite-railroad-bridge-franklin':{'fire':('1980-10-27 damaged', 'New Hampshire Division of Historical Resources page: burned October 27, 1980, sides lost and timbers charred'), 'material':('wood', 'Wikipedia article on the bridge: covered railroad bridge on Pratt trusses')},
+ 'waterloo-covered-bridge-warner':{'material':('wood', 'Wikipedia article on the bridge: a covered Town lattice truss bridge')},
+ 'west-swanzey-covered-bridge':{'material':('wood', 'Wikipedia article on the bridge: a historic wooden covered bridge, two-span Town lattice truss')},
+ 'wrights-railroad-covered-bridge-newport':{'material':('wood', 'Wikipedia article on the bridge: Town double-lattice truss reinforced by laminated arches')},
+}
