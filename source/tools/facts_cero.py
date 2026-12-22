@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bartrams-covered-bridge-newtown-square':{'material':('wood', "Wikipedia's article: a historic covered bridge with slanted planks at each entrance")},
+ 'cabin-run-covered-bridge-point-pleasant':{'material':('wood', 'National Register nomination for the Bucks County bridges: lists it among the surviving wooden spans')},
+ 'erwinna-covered-bridge-tinicum-pa':{'material':('wood', "Wikipedia's article: a wooden covered bridge")},
+ 'frankenfield-covered-bridge-tinicum-pa':{'material':('wood', "Wikipedia's article: a wooden covered bridge")},
+ 'gibsons-covered-bridge-downingtown':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'glen-hope-covered-bridge-elk-township':{'fire':('1987 rebuilt', 'Uncovering PA: destroyed by fire in 1987 and rebuilt a few years later'), 'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'knechts-covered-bridge-springtown':{'material':('wood', 'Visit Bucks County: built in 1873 of hemlock; BucksBridges.com: ordered in white oak, with white pine and hemlock in the roof')},
+ 'linton-stephens-covered-bridge-new-london':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'loux-covered-bridge-pipersville':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'mercers-mill-covered-bridge-christiana':{'material':('wood', "Wikipedia's article: a single span, wooden, double Burr arch truss design")},
+ 'moods-covered-bridge-perkasie':{'fire':('2004-06-22 rebuilt', "Wikipedia's article: destroyed by arson on June 22, 2004; reopened on February 15, 2008"), 'material':('wood', "Wikipedia's article: the wooden cover was rebuilt after the fire")},
+ 'pine-grove-covered-bridge-oxford-pa':{'material':('wood', "Wikipedia's article: a two-span, wooden, double Burr arch truss design")},
+ 'pine-valley-covered-bridge-new-britain':{'fire':('1911 damaged; 1968-07-04 damaged', 'BucksBridges.com: a fire in 1911, and one set at two spots on July 4, 1968 that firefighters put out'), 'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'rudolph-and-arthur-covered-bridge-new-london':{'material':('wood', "Wikipedia's article, of the bridge of 1880: a historic wooden covered bridge")},
+ 'schofield-ford-covered-bridge-newtown':{'fire':('1991-10-07 rebuilt', "BucksBridges.com: burned on October 7, 1991; Uncovering PA: an arsonist's fire in 1991, completely rebuilt in 1997"), 'material':('wood', 'National Register nomination for the Bucks County bridges: lists the first bridge, as Twining Ford, among the surviving wooden spans')},
+ 'sheards-mill-covered-bridge-haycock':{'material':('wood', 'National Register nomination for the Bucks County bridges: lists it among the surviving wooden spans')},
+ 'south-perkasie-covered-bridge-perkasie':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'speakman-covered-bridge-no-1-modena':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'speakman-covered-bridge-no-2-modena':{'cost':('$1,938', "The bridge's page at coveredbridges.net: $1,183 for wood and $755 for masonry"), 'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'thomas-mill-covered-bridge-philadelphia':{'material':('wood', "Wikipedia's article: a historic, single-span, wooden covered bridge")},
+ 'uhlerstown-covered-bridge-uhlerstown':{'material':('wood', 'Visit Bucks County: constructed of oak')},
+ 'van-sant-covered-bridge-solebury':{'material':('wood', 'National Register nomination for the Bucks County bridges: lists it among the surviving wooden spans')},
+}

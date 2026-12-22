@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'barronvale-covered-bridge-middlecreek':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'beechdale-covered-bridge-garrett':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'cuppetts-covered-bridge-new-paris':{'cost':('$780', "Wikipedia's article: built for a total cost of 780 dollars"), 'material':('wood', 'CoveredBridges.net, page on the bridge: unpainted, left to weather naturally; Register nomination: vertical siding')},
+ 'diehls-covered-bridge-schellsburg':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'feltons-mill-covered-bridge-breezewood':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'fichtner-covered-bridge-palo-alto':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'glessner-covered-bridge-shanksville':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'halls-mill-covered-bridge-yellow-creek':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'herline-covered-bridge-manns-choice':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'hewitt-covered-bridge-hewitt':{'cost':('$617,000 (2000 rebuilding)', 'CoveredBridges.net, page on the bridge: a $617,000 restoration, December 1999 to October 2000'), 'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'jacksons-mill-covered-bridge-breezewood':{'cost':('$1,284 (1875)', 'CoveredBridges.net, page on the bridge: built in 1875 for $1,284, moved and repaired after the flood of 1889 for $675'), 'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'kings-covered-bridge-middlecreek':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'knisley-covered-bridge-alum-bank':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'lower-humbert-covered-bridge-ursina':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'osterburg-covered-bridge-osterburg':{'material':('wood', "Wikipedia's article: a wooden covered bridge")},
+ 'packsaddle-covered-bridge-fairhope':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'ryot-covered-bridge-fishertown':{'fire':('2002-08 rebuilt', 'Vermont Covered Bridge Society news page: burned in August 2002; Wikipedia: set on fire by arsonists in 2002, most of the wooden parts badly damaged, restored'), 'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'shaffers-covered-bridge-tire-hill':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'snooks-covered-bridge-fishertown':{'material':('wood', "Wikipedia's article: a historic wooden covered bridge")},
+ 'trostletown-covered-bridge-stoystown':{'material':('wood', 'Register nomination of 1980 for the Somerset County covered bridges, which counts it among the wooden truss covered bridges; vertical siding')},
+ 'walters-mill-covered-bridge-somerset':{'material':('wood', "Wikipedia's article: vertical plank siding")},
+}
