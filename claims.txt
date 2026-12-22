@@ -1587,3 +1587,4 @@ released 20261221T212035 01a4
 njs 20261222T082034 aa88
 skip nj:89002013 20261222T082414 aa88 nosource Form_is_photo_captions_only;_Wikipedia_has_no_description
 skip nj:80000354 20261222T082619 aa88 nosource Form_is_photo_captions_only;_NPS_page_unreachable;_Wikipedia_thin
+skip nj:83001613 20261222T082841 aa88 nosource Form_is_photo_captions_only;_Wikipedia_gives_no_building_years
