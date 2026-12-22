@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'cadillac-place-gm-building-detroit':('1919-06-02', '', '1922', 'completed', "Wikipedia, Cadillac Place (read this session): 'Groundbreaking was held June 2, 1919' and 'The structure was completed in 1922'; the Cass Avenue wing was ready for occupancy in November 1920 while the rest was under construction, and the whole opened in 1923.", 'Wikipedia: the Cass Avenue wing was ready for occupancy November 1920; the building opened as GM headquarters in 1923 (the finish is given only as a year).'),
+ 'dmj-pick-bridge-saratoga':('', '', '', '', "Looked: Read Wikipedia DMJ Pick Bridge: 'built from 1909 to 1910' by contractor Charles G. Sheely, moved 1934; years only, no day or stated start/finish.", ''),
+ 'dml-butler-bridge-encampment':('', '', '', '', 'Looked: Read Wikipedia DML Butler Bridge: gives only the year 1930 (its text also says 1920 and a 1905 predecessor); no start or finish date.', ''),
+ 'echo-camp-raquette-lake':('', '', '', '', "Looked: Read Wikipedia Echo Camp: 'built ... in 1883'; year only, no start or finish.", ''),
+ 'estevan-court-house':('', '', '', '', "Looked: Read historicplaces.ca id=4087: 'brick building completed in 1930'; year only, no start date.", ''),
+ 'fort-york-toronto':('', '', '1815', 'completed', "Wikipedia, Fort York: after the original fort (built 1793) was destroyed in April 1813, 'work to rebuild the fort began later in 1813 over the remains of the old fort and was completed in 1815'; these dates are the rebuilt fort's.", 'The first fort on the spot dates from 1793 (Wikipedia, same page); the standing fort is the 1813-15 rebuild.', '1813'),
+ 'gilman-garrison-exeter':('', '', '', '', 'Later: Historic New England page answered 403 again; Wikipedia gave no date.', ''),
+ 'jacob-hamblin-home':('', '', '', '', "Looked: Read Wikipedia Jacob Hamblin House: built 1863 by missionaries after the 1862 flood, 'completed later that year'; no day or month for start or finish.", ''),
+ 'liquid-carbonic-building-kansas-city-mo':('', '', '', '', "Looked: Read the Missouri state copy of the Register form (94000365): 'constructed in 1913'; no start or finish dates.", ''),
+ 'lower-dock-hill-road-stone-arch-bridge':('', '', '', '', 'Later: Wikipedia answered HTTP 429 again; NPS form not digitized.', ''),
+ 'metropolitan-methodist-church-victoria':('', '', '', '', 'Looked: Read historicplaces.ca id=1471: designed by Thomas Hooper in 1890, significant date 1890 only; Victoria Heritage Foundation page 404; no start or finish.', ''),
+ 'noble-hill-school-cassville':('', '', '', '', "Looked: Read evhsonline.org Noble Hill pages and the Georgia marker (HMdb 13456): 'erected in 1923'; year only.", ''),
+ 'old-city-hall-mobile':('', '', '', '', "Later: Wikipedia answered 429; Encyclopedia of Alabama gives only 'built between 1855 and 1857'; SAH Archipedia reset the connection.", ''),
+ 'penman-textile-mill-paris-on':('', '', '', '', "Looked: Read Parks Canada Penman page: first mill burned 1874 and Penman 'constructed' the present mill in 1874; year only, no start or finish.", ''),
+ 'peoples-ame-zion-church-syracuse':('', '', '', '', 'Later: mysouthsidestand.com connection error, dailyorange.com 403; Wikipedia gives only 1911.', ''),
+ 'rocky-ford-dam-manhattan':('', '', '', '', 'Later: ksoutdoors.gov history page answered 403 on both hostnames.', ''),
+ 'saint-isidore-church-nb':('', '', '', '', 'Looked: Read historicplaces.ca id=2494: significant dates 1904 to 1908 only; no cornerstone, start or finish date.', ''),
+ 'sainte-rose-de-lima-church-nb':('', '', '', '', "Looked: Read historicplaces.ca id=2322: 'built in 1908' under master carpenter Eucher Duguay; no start or finish date.", ''),
+ 'santa-monica-ocean-park-carnegie-library-ca':('', '', '', '', "Looked: Read santamonica.gov blog and Santa Monica Conservancy page: 'built in 1917-18', 'completed in 1918'; no start date or day.", ''),
+ 'southworth-library-dryden':('', '1893-10-10', '1894', 'completed', "Southworth Library Association's own history page (southworthlibrary.org/?p=35): 'On October 10, 1893, the cornerstone was laid at the present site' and 'the Southworth Library was completed in 1894'; the Dryden history at livingindryden.org also says the structure was completed in 1894.", ''),
+ 'springfield-high-school-dome-oh':('', '', '', '', 'Later: Wikipedia South High School page answered 429; Springfield News-Sun answered 429; other Wikipedia page gives no date.', ''),
+ 'stramcke-house-the-cedars-lexington-mo':('', '', '', '', "Looked: Read the Missouri state copy of the Register form (99001208): 'constructed circa 1887'; no start or finish dates.", ''),
+ 'whitney-mansion-loudonville':('', '', '', '', 'Later: Wikipedia answered HTTP 429; no other source opened.', ''),
+}
