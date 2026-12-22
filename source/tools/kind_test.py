@@ -72,6 +72,11 @@ ok('a funeral home, a fire tower with its cabin, a memorial building and a park\
 ok('a fire department\'s shops are not shops',_s('Rochester Fire Department Headquarters and Shops','civic')!='bank' and _s('Sackville Harness Shop','civic')=='bank',_s('Rochester Fire Department Headquarters and Shops','civic'))
 ok('a battle site or a farm named for a bridge is not a bridge',_s("Quinton's Bridge battle site",'landmark') is None and _s('Hopkins Covered Bridge Farm, near Lewes','landmark') is None and _s('Roseman Covered Bridge','landmark')=='bridge' and _s('Old North Bridge and Battle Monument','landmark')=='bridge',
    [_s("Quinton's Bridge battle site",'landmark'),_s('Hopkins Covered Bridge Farm, near Lewes','landmark'),_s('Roseman Covered Bridge','landmark'),_s('Old North Bridge and Battle Monument','landmark')])
+# ---- every kind has an icon (the pins are icons since December 22, 2026: GLYPH in app.js)
+_gi=app.index('const GLYPH={'); _g=app[_gi:app.index('\n};',_gi)]
+_keys=re.findall(r"^\s*([a-z]+):\s*\{[fs]:'",_g,re.M)
+ok('every kind has an icon, and there is no icon for a kind that is not there',sorted(_keys)==sorted(K.KINDS),sorted(set(K.KINDS)^set(_keys)))
+ok('an icon is a path on the 24 by 24 grid: nothing in it but a path\'s own letters and numbers',all(re.fullmatch(r"[MmLlHhVvCcSsQqAaZz0-9 .,\-]+",d) for d in re.findall(r"[fs]:'([^']+)'",_g)) and len(re.findall(r"[fs]:'([^']+)'",_g))==len(_keys))
 ok('a kind split out of another knows its family, and any other kind is its own',K.family('house')=='landmark' and K.family('bridge')=='landmark' and K.family('library')=='civic' and K.family('civic')=='civic' and K.family('worship')=='worship')
 
 # ---- the old-map step of the site build: the split must not hand it 1,650 houses in one build ----

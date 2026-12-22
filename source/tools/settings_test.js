@@ -72,20 +72,21 @@ const { chromium, devices } = require('playwright');
   ok('places with the word in their name come before those that only mention it',names.length>20&&firstText>0&&lastName<firstText,names.length+' found; first without it in the name is row '+(firstText+1)+', last with it is row '+(lastName+1));
   names=await type('walled yard schoharie'); ok('words can match across the name, the town, the region and the text',names.length>=1&&names.length<12,names.slice(0,3).join(' | '));
   await type('');
-  // ---- pins that crowd together are grouped when zoomed out (Settings > Map)
-  const pins=()=>p.evaluate(()=>[document.querySelectorAll('.leaflet-marker-pane .pin').length,document.querySelectorAll('.leaflet-marker-pane .clus').length]);
-  await p.evaluate(()=>{ window.__atlasMap.setView([42.75,-73.9],7,{animate:false}); }); await p.waitForTimeout(700);
+  // ---- pins that crowd together are grouped when zoomed out (Settings > Map). As the app comes, the pins and the numbered bubbles are painted on one
+  //      picture (tools/dots_test.js), which says what it painted, and the bubbles stand in from the 100-mile view out (zoom 6)
+  const pins=()=>p.evaluate(()=>{ const d=window.__atlasDots&&window.__atlasDots(); return d?[d.n,d.discs.length,d.discs.reduce((a,x)=>a+x.n,0)]:[0,0,0]; });
+  await p.evaluate(()=>{ window.__atlasMap.setView([42.75,-73.9],6,{animate:false}); }); await p.waitForTimeout(900);
   let pc=await pins(); ok('zoomed out: crowded pins are grouped',pc[1]>=3&&pc[0]<300,pc[0]+' pins, '+pc[1]+' groups');
-  const sum=await p.evaluate(()=>[...document.querySelectorAll('.leaflet-marker-pane .clus')].reduce((a,n)=>a+(+n.textContent||0),0));
-  ok('every place is either a pin or counted in a group',sum+pc[0]>=540,sum+' in groups + '+pc[0]+' pins');
+  ok('every place is either a pin or counted in a group',pc[2]+pc[0]>=540,pc[2]+' in groups + '+pc[0]+' pins');
   const z0=await p.evaluate(()=>window.__atlasMap.getZoom());
-  await p.evaluate(()=>{ const n=[...document.querySelectorAll('.leaflet-marker-pane .clus')].sort((a,b)=>(+b.textContent)-(+a.textContent))[0]; n.click(); }); await p.waitForTimeout(900);
-  ok('tapping a group zooms in to it',(await p.evaluate(()=>window.__atlasMap.getZoom()))>z0);
+  const big=await p.evaluate(()=>{ const m=window.__atlasMap.getContainer().getBoundingClientRect(), D=window.__atlasDots().discs.filter(x=>x.x>20&&x.x<m.width-20&&x.y>20&&x.y<m.height-20).sort((a,b)=>b.n-a.n)[0]; return D?[m.left+D.x,m.top+D.y]:null; });
+  if(big) await p.mouse.click(big[0],big[1]); await p.waitForTimeout(1100);
+  ok('tapping a group zooms in to it',!!big&&(await p.evaluate(()=>window.__atlasMap.getZoom()))>z0);
   await p.evaluate(()=>{ window.__atlasMap.setView([42.75,-73.9],12,{animate:false}); }); await p.waitForTimeout(600);
   pc=await pins(); const inView=await p.evaluate(()=>{ const b=window.__atlasMap.getBounds(), D=JSON.parse(document.getElementById('d-sites').textContent); return (D.sites||D).filter(s=>b.contains([s.lat,s.lon])).length; });
   ok('zoomed in: no groups, and every place in view is a pin of its own (pins far out of view are not on the map)',pc[1]===0&&inView>0&&pc[0]>=inView&&pc[0]>20,pc[0]+' pins for '+inView+' places in view, '+pc[1]+' groups');
-  await p.evaluate(()=>{ window.__atlasMap.setView([42.75,-73.9],7,{animate:false}); }); await p.waitForTimeout(500);
-  await p.click('#lb-opt'); await p.click('#sheet-set'); await p.waitForTimeout(250); await p.evaluate(()=>document.querySelector('#set-cluster').click()); await p.waitForTimeout(500); await p.click('#sheet-x');
+  await p.evaluate(()=>{ window.__atlasMap.setView([42.75,-73.9],6,{animate:false}); }); await p.waitForTimeout(700);
+  await p.click('#lb-opt'); await p.click('#sheet-set'); await p.waitForTimeout(250); await p.evaluate(()=>document.querySelector('#set-cluster').click()); await p.waitForTimeout(700); await p.click('#sheet-x');
   pc=await pins(); ok('with grouping switched off in Settings every pin shows',pc[1]===0&&pc[0]>400,pc[0]+' pins, '+pc[1]+' groups');
   // ---- stone walls found on LiDAR: shaded squares zoomed out, the walls themselves zoomed in
   const wl=()=>p.evaluate(()=>{ let boxes=0, cells=0, parts=0; window.__atlasMap.eachLayer(l=>{ if(l.options&&l.options.wallBox) boxes++; if(l.options&&l.options.wallCell){ cells++; parts+=l.getLatLngs().length; } }); return [boxes,cells,parts]; });
@@ -140,6 +141,8 @@ const { chromium, devices } = require('playwright');
     ok('Leaflet\'s own one-step double tap is switched off',await p4.evaluate(()=>!window.__atlasMap.doubleClickZoom.enabled()));
     await p4.evaluate(()=>window.__atlasNM.setPref('dbl',1)); ok('set to one step in Settings, it goes one step',(await dbl({z:8}))===9);
     await p4.evaluate(()=>window.__atlasNM.setPref('dbl',3));
+    // (these two are of pins and discs as elements, the old way behind the switch; tools/dots_test.js double-taps the painted ones)
+    await p4.evaluate(()=>window.__atlasNM.setPref('dots',false)); await p4.waitForTimeout(500);
     const pin=await p4.evaluate(async()=>{ const N=window.__atlasNM, m=window.__atlasMap, s=N.sites().find(x=>x.st==='standing'&&!x.mine); m.setView([s.lat,s.lon],13,{animate:false}); N.syncMarkers(); await new Promise(r=>setTimeout(r,200));
       let mk=null; m.eachLayer(l=>{ if(l.getLatLng&&l.options.riseOnHover&&l.getLatLng().distanceTo([s.lat,s.lon])<2) mk=l; }); if(!mk) return null; mk.fire('click',{latlng:mk.getLatLng()}); await new Promise(r=>setTimeout(r,120)); mk.fire('dblclick',{latlng:mk.getLatLng()}); await new Promise(r=>setTimeout(r,1200));
       return {z:m.getZoom(),off:Math.round(m.getCenter().distanceTo([s.lat,s.lon])),open:((document.querySelector('#v-detail h2')||{dataset:{}}).dataset.full)===s.name}; });
@@ -148,6 +151,7 @@ const { chromium, devices } = require('playwright');
       const discs=[]; m.eachLayer(l=>{ if(l.options&&l.options.icon&&/^clus\b/.test(l.options.icon.options.className||'')) discs.push(l); }); if(!discs.length) return null;
       const d=discs.sort((x,y)=>x.getLatLng().distanceTo([42.652,-73.755])-y.getLatLng().distanceTo([42.652,-73.755]))[0], n=+d.options.icon.options.html; d.fire('click',{latlng:d.getLatLng()}); await new Promise(r=>setTimeout(r,120)); d.fire('dblclick',{latlng:d.getLatLng()}); await new Promise(r=>setTimeout(r,1100)); return {n,z:m.getZoom()}; });      /* as a real double tap arrives: a tap, then the double tap */
     ok('a double tap on a numbered disc goes three steps in from where the map stood, toward the disc (a single tap goes two)',!!grp&&grp.z===12,JSON.stringify(grp));
+    await p4.evaluate(()=>window.__atlasNM.setPref('dots',true)); await p4.waitForTimeout(300);
     await p4.click('#lb-opt'); await p4.waitForTimeout(250); await p4.evaluate(()=>{ const g=[...document.querySelectorAll('#sheet button')].find(x=>/settings/i.test(x.getAttribute('aria-label')||x.textContent)); if(g) g.click(); }); await p4.waitForTimeout(300);
     ok('the choice is under the gear',await p4.evaluate(()=>{ const n=document.querySelector('#set-dbl'); return !!n&&n.value==='3'&&n.options.length===4; }));
     await c4.close(); }
