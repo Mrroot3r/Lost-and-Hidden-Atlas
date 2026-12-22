@@ -1,0 +1,6 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'aaron-haines-family-cemetery':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Aaron_Haines_Family_Cemetery%2C_Haines_Falls%2C_New_York%2C_June_2019.jpg/960px-Aaron_Haines_Family_Cemetery%2C_Haines_Falls%2C_New_York%2C_June_2019.jpg', 900, 600, 'RobertDrake2015', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Aaron_Haines_Family_Cemetery,_Haines_Falls,_New_York,_June_2019.jpg', '2026-12-22', 'pin+name'),
+ 'kansas-city-public-library-1897-ninth-locust':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Mapillary_%28328293118746828%2C_n4r147wa4goifu4e6hdc1r%29_%28lvl5%29_2018-12-25_17H43M59S000.jpg/960px-Mapillary_%28328293118746828%2C_n4r147wa4goifu4e6hdc1r%29_%28lvl5%29_2018-12-25_17H43M59S000.jpg', 900, 506, 'lvl5', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mapillary_(328293118746828,_n4r147wa4goifu4e6hdc1r)_(lvl5)_2018-12-25_17H43M59S000.jpg', '2026-12-22', 'pin'),
+}
