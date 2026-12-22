@@ -5,7 +5,7 @@
                                                   "GO: ..." or "STOP: ...". On STOP the session writes that line and ends.
    python3 tools/waiting.py                       in the workspace: the counts as this workspace has them
 
-<job> is one of: pictures, brick, dates, architects, hours, videos, leads, oldviews, later.
+<job> is one of: pictures, brick, dates, architects, hours, videos, leads, oldviews, later, trails.
 
 The site build writes the counts to data/waiting.json (tools/make.py), so they are in every clone and on the site, and a
 job can ask without setting anything up. Until December 1, 2026 a job found out it had nothing to do only after cloning,
@@ -20,11 +20,12 @@ import sys, os, json, glob, ast, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 
-FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1, 'leads': 20, 'oldviews': 8, 'later': 20}
+FLOOR = {'pictures': 20, 'brick': 20, 'dates': 20, 'architects': 20, 'hours': 15, 'videos': 1, 'leads': 20, 'oldviews': 8, 'later': 20, 'trails': 8}
 WHAT = {'pictures': 'place(s) with no picture', 'brick': 'place(s) nobody has looked at for brick', 'dates': 'place(s) with no build dates',
         'architects': 'place(s) that name no architect or builder', 'hours': 'place(s) that take visitors and give no hours',
         'videos': 'town video(s) nobody has worked', 'leads': 'lead(s) nobody has finished',
-        'oldviews': 'town(s) nobody has looked at for an old view', 'later': 'place(s) behind a page that would not open'}
+        'oldviews': 'town(s) nobody has looked at for an old view', 'later': 'place(s) behind a page that would not open',
+        'trails': 'hike(s) with no trail length that nobody has looked at'}
 
 
 def verdict(q, job):
@@ -59,6 +60,10 @@ def counts(W, repo=None):
         def later():      # behind a page that would not open, however often tried: the job that reads through the owner's own browser (PROMPTS.md, job 13)
             import builtrule as R, archrule as A, lookrule as L; return len(R.tried(S, L.read('tools/built_*.py', 'BUILT'))) + len(A.tried(S, L.read('tools/archs_*.py', 'ARCH')))
         tryit('later', later)
+        def trails():      # facts.py hikes: a hike with no trail length on file that nobody has looked at and recorded as such (trail_look)
+            import factrule as F, lookrule as L; M = F.merge(L.read(os.path.join('tools', 'facts_*.py'), 'FACTS'))
+            return sum(1 for s in S if s.get('eff') == 'hike' and not (M.get(s['id']) or {}).get('trail_len') and not (M.get(s['id']) or {}).get('trail_look'))
+        tryit('trails', trails)
         def hours():      # hours.py is a script with no importable part: its own table is read (the last line, "all")
             o = subprocess.run([sys.executable, 'tools/hours.py'], capture_output=True, text=True, timeout=120).stdout
             m = re.search(r'^\s*all\s+\d+\s+(\d+)\s+\|\s+\d+\s+(\d+)', o, re.M); return int(m.group(1)) + int(m.group(2))

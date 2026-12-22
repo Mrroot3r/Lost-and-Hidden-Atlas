@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
     const inView=e=>{ const q=e.getBoundingClientRect(), x=q.left+q.width/2, y=q.top+q.height/2; return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; };
     const pins=[...document.querySelectorAll('.leaflet-marker-pane .pinwrap')].filter(e=>e.querySelector('.pin'));
     return {pins:pins.length, pinsIn:pins.filter(inView).length, discs:document.querySelectorAll('.leaflet-marker-pane .clus').length, cv:document.querySelectorAll('canvas.pindots').length,
-      discsP:d&&d.discs?d.discs.length:null, n:d?d.n:null, nIn:d?d.pts.filter(q=>q[1]>=0&&q[1]<=r.width&&q[2]>=0&&q[2]<=r.height).length:null, covers:d?d.covers:null, z:m.getZoom(), sel:decodeURIComponent(location.hash.replace(/^#/,''))}; });
+      discsP:d&&d.discs?d.discs.length:null, tiny:d?d.tiny:null, n:d?d.n:null, nIn:d?d.pts.filter(q=>q[1]>=0&&q[1]<=r.width&&q[2]>=0&&q[2]<=r.height).length:null, covers:d?d.covers:null, z:m.getZoom(), sel:decodeURIComponent(location.hash.replace(/^#/,''))}; });
   // wait until the pins have stopped being added (the old way adds them a lot a frame)
   const settle=async p=>{ let last=-1; for(let i=0;i<40;i++){ const s=await state(p); const n=s.pins+(s.n||0); if(n===last) return s; last=n; await p.waitForTimeout(250); } return state(p); };
   const PH={viewport:{width:390,height:844},hasTouch:true,isMobile:true};
@@ -77,6 +77,26 @@ const { chromium } = require('playwright');
   await pref(p,'cluster',false); s=await settle(p);
   ok('and with the discs switched off every pin is painted there too',s.discs===0&&s.discsP===0&&s.n>2500,JSON.stringify(s));
 
+  // ---- where the bubbles start is a setting, not a number in the app (the owner, December 22, 2026: "Why don't we just make it a freaking setting?")
+  await pref(p,'cluster',true); await pref(p,'dotsFrom',0); await view(p,5); s=await settle(p);
+  ok('"Never": with the stand-ins switched on, every pin is painted even at the 200-mile view and there is no bubble',s.discsP===0&&s.discs===0&&s.n>3000,JSON.stringify(s));
+  await pref(p,'dotsFrom',8); await view(p,8); s=await settle(p); const at8=s.discsP; await view(p,9); s=await settle(p);
+  ok('"20 miles": bubbles at the 20-mile view, none at the 10-mile view',at8>10&&s.discsP===0&&s.n>100,at8+' bubbles at zoom 8, '+s.discsP+' at zoom 9');
+  await pref(p,'dotsFrom',6); await view(p,6); await pref(p,'clusPx',40); s=await settle(p); const tight=s.discsP; await pref(p,'clusPx',80); s=await settle(p); const loose=s.discsP; await pref(p,'clusPx',58);
+  ok('how far bubbles reach is a setting: reaching a short way makes more of them than reaching a long way',tight>loose*1.2&&loose>5,tight+' against '+loose);
+  await pref(p,'cluster',false); await view(p,7); s=await settle(p); const small=s.tiny; await pref(p,'dotsTiny',100); s=await settle(p);
+  ok('how small the pins get far out is a setting',small===0.7&&s.tiny===1,small+' then '+s.tiny); await pref(p,'dotsTiny',70); await pref(p,'cluster',true);
+  // the three choices sit under the switch in Settings, and only while it is on
+  await p.click('#lb-opt'); await p.click('#sheet-set'); await p.waitForTimeout(300);
+  const rows=()=>p.evaluate(()=>['dotsFrom','clusPx','dotsTiny'].map(k=>{ const e=document.querySelector('#set-'+k); return e&&e.offsetParent?e.value+':'+[...e.options].map(o=>o.textContent).join('/').slice(0,400):''; }));
+  let rw=await rows();
+  ok('Settings: with the switch on, where bubbles start, how far they reach and how small pins get can be chosen',rw.every(x=>x)&&/^6:/.test(rw[0])&&/Never/.test(rw[0])&&/100 mi/.test(rw[0])&&/50 mi/.test(rw[0]),JSON.stringify(rw));
+  await p.selectOption('#set-dotsFrom','0'); await p.waitForTimeout(400); await p.click('#sheet-x'); await view(p,6); s=await settle(p);
+  ok('Settings: choosing "Never" there takes the bubbles off the 100-mile view',s.discsP===0&&s.n>2500,JSON.stringify(s));
+  await p.click('#lb-opt'); await p.click('#sheet-set'); await p.waitForTimeout(300); await p.evaluate(()=>document.querySelector('#set-dots').click()); await p.waitForTimeout(500); rw=await rows();
+  ok('Settings: with the switch off the three choices are not shown',rw.every(x=>!x),JSON.stringify(rw));
+  await p.evaluate(()=>document.querySelector('#set-dots').click()); await p.waitForTimeout(500); rw=await rows(); ok('Settings: and they come back with it',rw.every(x=>x),JSON.stringify(rw));
+  await p.click('#sheet-x'); await pref(p,'dotsFrom',6);
   // ---- a filter: only what passes is painted
   await pref(p,'cluster',true); await view(p,8);
   const filt=await p.evaluate(async()=>{ document.querySelector('#fg-cat .chip[data-k="worship"]').click(); await new Promise(r=>setTimeout(r,500)); const d=window.__atlasDots(), S=new Map(window.__atlasNM.sites().map(x=>[x.id,x.cat]));
