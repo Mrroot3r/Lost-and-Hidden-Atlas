@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'browns-river-covered-bridge-westford':{'material':('wood', 'Wikipedia article on the bridge: material wood, covered Burr arch')},
+ 'burrington-covered-bridge-lyndon':{'material':('wood', 'National Register form: timber queenpost trusses partly sheathed with unpainted flush boards')},
+ 'chamberlin-mill-covered-bridge-lyndon':{'material':('wood', 'Wikipedia article on the bridge: queenpost trusses with vertical boarding, wooden plank deck')},
+ 'chiselville-covered-bridge-sunderland':{'cost':('$2,307.31', 'Gribblenation: built by Daniel Oatman at a cost of $2,307.31'), 'material':('wood', 'Wikipedia article on the bridge: a covered bridge of lattice truss design, steel beams added in 1973')},
+ 'church-street-covered-bridge-waterville':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge, vertical board siding')},
+ 'fuller-covered-bridge-montgomery':{'material':('wood', 'National Register form: timber Town lattice trusses sheathed with unpainted flush boards')},
+ 'greenbanks-hollow-covered-bridge-danville':{'fire':('1885-12 replaced', 'Atlas Obscura: a fire in December 1885 destroyed the woolen mill, the store, several residences and the covered bridge; this bridge stands where the first one did'), 'material':('wood', 'National Register form: timber queenpost trusses sheathed with unpainted flush boards')},
+ 'halpin-covered-bridge-middlebury':{'material':('wood', 'National Register form: timber Town lattice trusses sheathed with flush boards hung vertically')},
+ 'holmes-creek-covered-bridge-charlotte':{'material':('wood', 'Wikipedia article on the bridge: a one-lane wooden covered bridge')},
+ 'jaynes-covered-bridge-waterville':{'material':('wood', 'Wikipedia article on the bridge: queen post trusses, vertical board siding')},
+ 'maple-street-covered-bridge-fairfax':{'material':('wood', 'Wikipedia article on the bridge: material wood, vertical board siding')},
+ 'mill-covered-bridge-belvidere':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge, vertical board siding')},
+ 'millers-run-covered-bridge-lyndon':{'material':('wood', 'National Register form: timber queenpost trusses partly sheathed with flush boards')},
+ 'montgomery-covered-bridge-waterville':{'material':('wood', 'National Register form: timber queenpost trusses sheathed with unpainted flush boards')},
+ 'morgan-covered-bridge-belvidere':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge, vertical board siding')},
+ 'museum-covered-bridge-shelburne':{'material':('wood', 'Wikipedia article on the bridge: material wood, covered Burr arch')},
+ 'old-schoolhouse-covered-bridge-lyndon':{'material':('wood', 'Wikipedia article on the bridge: trusses clad in vertical board siding inside and out')},
+ 'quinlan-covered-bridge-charlotte':{'material':('wood', 'National Register form: timber Burr arch trusses sheathed with unpainted flush boards')},
+ 'sanborn-covered-bridge-lyndon':{'material':('wood', 'National Register form: two flanking timber Paddleford trusses, boards hung vertically')},
+ 'seguin-covered-bridge-charlotte':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge, vertical board siding')},
+ 'spade-farm-covered-bridge-ferrisburgh':{'material':('wood', 'Wikipedia article on the bridge: material wood, covered Town lattice')},
+ 'west-hill-covered-bridge-montgomery':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge, vertical board siding')},
+}
