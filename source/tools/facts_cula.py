@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'allen-parish-courthouse-oberlin':{'style':('Classical Baroque', 'National Register form')},
+ 'assumption-parish-courthouse-napoleonville':{'cost':('$23,132', 'Courthouses.co'), 'style':('Italianate', 'National Register form')},
+ 'avoyelles-parish-courthouse-marksville':{'cost':('$212,950', 'Courthouses.co'), 'material':('brick; concrete', 'Courthouses.co')},
+ 'beauregard-parish-courthouse-deridder':{'cost':('$168,000', 'Wikipedia: courthouse and jail together'), 'material':('brick', 'National Register form'), 'style':('Beaux-Arts', 'Wikipedia and the National Register record')},
+ 'carrollton-courthouse-new-orleans':{'cost':('$59,000', 'Wikipedia: cost of construction'), 'material':('brick', 'SAH Archipedia'), 'now':('assisted living home', 'Wikipedia: reopened February 15, 2023 as assisted living'), 'style':('Greek Revival', 'SAH Archipedia: temple style, Ionic columns after the Erechtheum')},
+ 'catahoula-parish-courthouse-harrisonburg':{'floors':('4', 'National Register form'), 'material':('brick; stone; concrete', 'Courthouses.co')},
+ 'claiborne-parish-courthouse-homer':{'fire':('1849 replaced', "Courthouses.co: the parish's first courthouse, at Athens, burned"), 'material':('brick', 'National Register form'), 'style':('Greek Revival', 'National Register form')},
+ 'criminal-courts-building-new-orleans':{'material':('limestone', 'National Register form'), 'style':('stripped neoclassical, Beaux-Arts and Art Deco', 'National Register form')},
+ 'desoto-parish-courthouse-mansfield':{'style':('Beaux-Arts', 'National Register form')},
+ 'east-feliciana-parish-courthouse-clinton':{'cost':('$23,000', 'Courthouses.co'), 'fire':('1839 replaced', 'National Register form: the courthouse before it was burned by an arsonist'), 'material':('brick', 'National Register form'), 'style':('Greek Revival', 'National Historic Landmark form')},
+ 'morehouse-parish-courthouse-bastrop':{'material':('brick', 'National Register form'), 'style':('Beaux-Arts', 'National Register form')},
+ 'morgan-city-city-hall-courthouse':{'material':('brick', 'National Register form'), 'now':('city hall', 'National Register form')},
+ 'old-concordia-parish-courthouse-vidalia':{'floors':('4', 'Courthouses.co'), 'now':('library in part; upper floors empty', 'Courthouses.co'), 'style':('Art Deco', 'National Register form')},
+ 'old-east-carroll-parish-courthouse-lake-providence':{'material':('brick', 'Courthouses.co'), 'style':('Romanesque Revival', 'National Register form')},
+ 'old-feliciana-courthouse-jackson':{'fire':('1876 damaged', 'Courthouses.co: cut from two stories to one afterwards'), 'material':('brick; wood', 'Courthouses.co'), 'now':('visitor information center', 'Courthouses.co'), 'style':('Federal', 'Courthouses.co')},
+ 'old-iberville-parish-courthouse-plaquemine':{'material':('brick', 'National Register form'), 'now':('museum', 'Iberville Parish tourism page'), 'style':('Greek Revival', 'National Register record')},
+ 'old-jefferson-parish-courthouse-gretna':{'material':('brick; stone', 'National Register form'), 'now':('Gretna City Hall', 'Wikipedia: it became the city hall after the parish courts left')},
+ 'old-livingston-parish-courthouse-springfield':{'built_as':('bank', 'National Register form'), 'material':('brick', 'National Register form'), 'style':('Federal with Creole details', 'National Register form')},
+ 'old-st-tammany-courthouse-claiborne-covington':{'cost':('$20,000', 'Courthouses.co'), 'fire':('1912-12 damaged', 'National Register form: the long hotel wing burned; the old courthouse survived'), 'material':('brick', 'National Register form')},
+ 'pointe-coupee-parish-courthouse-new-roads':{'material':('brick', 'National Register form'), 'style':('Romanesque Revival', 'Wikipedia and the National Register record')},
+ 'st-martin-parish-courthouse-st-martinville':{'cost':('$10,000', 'Courthouses.co'), 'material':('brick', 'National Register form'), 'style':('Greek Revival', 'National Register record')},
+ 'tensas-parish-courthouse-st-joseph':{'cost':('$51,137', 'Courthouses.co'), 'material':('brick; sandstone', 'National Register form')},
+}

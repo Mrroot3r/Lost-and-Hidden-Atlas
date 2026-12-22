@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'adams-county-courthouse-hettinger':('', '', '1929', 'completed', 'National Register record and state list: built 1928 to 1929', '', '1928'),
+ 'barnes-county-courthouse-valley-city':('', '', '1926-06', 'completed', 'National Register form: the contract was let in May 1925 and the building was complete by June 1926', '', '1925'),
+ 'benson-county-courthouse-minnewaukan':('', '', '1901', 'completed', 'National Register record and state list: built 1900 to 1901', '', '1900'),
+ 'burke-county-courthouse-bowbells':('', '', '1928', 'completed', 'National Register record and state list: built 1927 to 1928', '', '1927'),
+ 'burleigh-county-courthouse-bismarck':('', '', '1931-07', 'dedicated', 'National Register form: dedicated in July 1931', ''),
+ 'cass-county-courthouse-fargo':('', '', '1906-07-31', 'opened', 'The county opened it on July 31, 1906 (SAH Archipedia and Courthouses.co); built from 1904', '', '1904'),
+ 'dickey-county-courthouse-ellendale':('', '', '1911', 'completed', 'National Register record and state list: built 1910 to 1911', '', '1910'),
+ 'divide-county-courthouse-crosby':('', '', '1918', 'completed', 'National Register record and state list: built 1917 to 1918', '', '1917'),
+ 'eddy-county-courthouse-new-rockford':('', '', '1900', 'completed', 'National Register record and state list: built 1899 to 1900', '', '1899'),
+ 'emmons-county-courthouse-linton':('', '', '1934-10', 'dedicated', 'National Register form: contracts let in November 1933, dedicated in October 1934; the county paper of March 8, 1934 said the cornerstone was set for that Saturday', 'The cornerstone was planned for March 1934; no source read says it was laid that day.', '1933'),
+ 'foster-county-courthouse-carrington':('', '', '1910', 'completed', 'National Register record and state list: built 1909 to 1910', '', '1909'),
+ 'golden-valley-county-courthouse-beach':('', '', '1924', 'completed', 'National Register record and state list: built 1923 to 1924', '', '1923'),
+ 'grand-forks-county-courthouse-grand-forks':('', '', '1914', 'completed', 'National Register record and state list: built 1913 to 1914', '', '1913'),
+ 'griggs-county-courthouse-cooperstown':('', '', '1884', 'completed', 'National Register form: work began in May 1884 and it was built that year', '', '1884-05'),
+ 'hettinger-county-courthouse-mott':('', '', '1935-09', 'dedicated', 'National Register form: dedicated in September 1935', ''),
+ 'renville-county-courthouse-mohall':('', '', '1937-06-25', 'dedicated', 'National Register form: dedicated on June 25, 1937', ''),
+ 'sargent-county-courthouse-forman':('', '', '1911', 'completed', 'National Register record and state list: built 1910 to 1911', '', '1910'),
+ 'stark-county-courthouse-dickinson':('', '', '1937-06-16', 'dedicated', 'National Register form: built from 1936, dedicated on June 16, 1937', '', '1936'),
+ 'steele-county-courthouse-finley':('1925-08', '', '1928-06-13', 'dedicated', 'National Register form: digging began in August 1925 and the dedication was set for June 13, 1928', 'The form gives June 13, 1928 as the day set for the dedication.'),
+ 'towner-county-courthouse-cando':('', '', '1899', 'completed', 'National Register record and state list: built 1898 to 1899', '', '1898'),
+ 'walsh-county-courthouse-grafton':('', '', '1940', 'completed', 'National Register form: voters agreed in 1938 and it was finished in the second half of 1940', '', '1938'),
+ 'ward-county-courthouse-minot':('', '', '1930-05-31', 'dedicated', 'National Register form: begun in 1929 and dedicated on May 31, 1930', '', '1929'),
+ 'wells-county-courthouse-fessenden':('', '', '1896', 'completed', 'National Register record and state list: built 1895 to 1896', '', '1895'),
+}
