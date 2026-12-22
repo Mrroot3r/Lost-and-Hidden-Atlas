@@ -1,0 +1,20 @@
+# leads_dcng: Leads settled: Gran Church near Bagley, the Monte Vista lookout cabin, Hampton Court in Lexington, and three old buildings at North Head on Grand Manan
+state: Arizona, Kentucky, Minnesota, New Brunswick
+region: az, ky, mn, nb
+date: 2026-12-22
+places: 6
+file: data_leads_dcng.py
+
+## What this batch is
+A scheduled leads run: sixteen leads from `leadq.py next 16`, all sixteen settled or put back. Outcomes: 4 added (6 places), 0 onmap, 2 gone, 2 dropped, 5 nosource, 3 later, 0 not reached. Added: Gran Evangelical Lutheran Church near Bagley, Minnesota (Wikipedia, the Register record, and the Clearwater County Historical Society's open-house release as printed on Yahoo News, which gives the directions and the build dates); the Monte Vista Lookout Cabin in the Chiricahua Mountains (Wikipedia, the Register record, the Green Valley Hiking Club's PDF; the Coronado National Forest's own trail pages answered 403, so closures and the trail lengths were not checked and no parking point is given); Hampton Court in Lexington's Northside (the 2007 Kentucky historical marker, read on HMdb); and on Grand Manan the Marathon Inn, the North Head Show Hall and the Church of Ascension, each from its Canadian Register of Historic Places statement. The Grand Manan lead also named the Gannet Rock lightkeeper's house (offshore, boat only) and the 1966 concrete Long Eddy Point lighthouse: both were read and not added. Not checked: whether the Marathon Inn still takes guests (its website is now a domain for sale); the Show Hall's present use (a 2025 Commons photograph shows metal siding and its caption calls it privately owned, against the 2010 register text, so the entry is conf='mixed' and says both); church service times; Gran Church's regular opening. Pins: Gran Church and the Show Hall mark the area (trees, and an interpolated address); the Church of Ascension was moved onto the towered building on the rise north of Route 776 by the aerial. Gone: the 1884 Ursuline Academy building in Dallas (demolished 1949, Flashback Dallas) and the 1827 Lucy Selina stack at Longdale (the 1995 district form: replaced by a larger stack, no early traces above ground). Dropped: the Cincinnati Subway (closed; the Museum Center's tours page lists no subway tour) and the mines west of Otisville (no owner or public way). Nosource: the Fairburn, South Dakota district (form is captions only), the Surf bathhouse in Galveston, the Knoebels second covered bridge, "Lynn Theatre" (too many Lynn theatres to tell), the East Tintic headframes (nothing newer than 1979). Later: Woodlawn High School in Birmingham (bhamwiki 403, the school's page a script challenge), the Southern Baptist Theological Seminary's downtown buildings (archives.sbts.edu pages drawn by script; their fate not read), Janes United Methodist Church in Brooklyn (nysenate.gov and the Brooklyn Public Library answered 403).
+
+Hesitations: the Lucy Selina lead is closed as gone because the form says no early-nineteenth-century trace is visible above ground, but the form does not give the year the first stack was replaced. Hampton Court is filed as `house` (a court of houses and apartment buildings) rather than `town`. The Cincinnati Subway was dropped, not later: the tunnels are closed, and the run found no current public tour; a tour returning would reopen it.
+
+## Leads
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Long Eddy Point Lighthouse | 438 Whistle Road, Grand Manan, NB | Canadian Register 21093: 1966 square concrete tower in a fog-alarm building, on a station first set up as a steam whistle | Whether the grounds are open; whether a 1966 concrete tower is wanted |
+
+## Tips
+- `photo_find.py look` found that a pin was wrong: the North Head Show Hall's photograph was taken 18 m from the church's pin and 783 m from the hall's. Worth reading the distances even when no candidate is chosen.
+- `leadq.py done ... gone --lost` cannot be undone with a second `done`; check the year is in the source before adding `--lost`.
