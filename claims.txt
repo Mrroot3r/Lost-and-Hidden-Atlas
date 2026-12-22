@@ -1584,3 +1584,4 @@ skip mn:66000111 20261221T212252 01a4 notwanted Grand_Portage_National_Monument:
 skip mn:73000976 20261221T212255 01a4 notwanted Forestville_townsite_and_a_store:_a_state_historic_site,_ghost_town,_handled_as_a_site_not_a_town_centre
 skip mn:98001220 20261221T212257 01a4 nosource 2_buildings_only;_Winona_commercial_listing_too_thin
 released 20261221T212035 01a4
+njs 20261222T082034 aa88
