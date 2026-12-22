@@ -1,0 +1,156 @@
+# Historic mansions of the southern and northern Plains that the Atlas did not yet have, from Wikipedia's list of historic mansions:
+# Nebraska 1, Oklahoma 2, Texas 3, North Dakota 5, South Dakota 3.
+# Read from Wikipedia, the National Register records and forms, SAH Archipedia, the Handbook of Texas, the San Antonio house
+# registry, the Texas Historical Commission's marker record, the Oklahoma Historical Society, the Philbrook Museum, the Texas
+# Classroom Teachers Association, North Dakota Tourism, the North Dakota Geological Survey and the Minot Daily News.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+
+BATCH={'key':'lpman_texa','label':'Historic mansions, Texas, Oklahoma, Nebraska and the Dakotas','added':'2026-12-22 17:42'}
+
+PLACES=[
+N('gottlieb-storz-house-omaha','Gottlieb Storz House (Storz Mansion)','Omaha','ne','mansion','standing',41.25809,-95.96804,'exact','view','drive','','1905–1907',
+  'Gottlieb Storz, who came from Germany and made his fortune brewing beer in Omaha, built this 27-room house in the Gold Coast neighborhood. Wikipedia says it was built in 1905; the National Register form gives 1907. The premiere party for the film Strategic Air Command was held here in 1955. It left the family in 1989, was given to Creighton University in 2002, and was sold again in 2007 as a private home.',
+  look='Tan and beige brick with stone trim under a red tile roof, in the Jacobethan style: steep gables, tall chimneys, stone-framed windows, a crenellated front porch with pointed arches, and the Storz family crest carved above each gable window. In the garden on the west side stands a domed gazebo that the 1974 Register form calls the only structure known to remain from the Trans-Mississippi Exposition of 1898. Inside, from written descriptions, are mosaic fireplaces, a sun room under a stained glass skylight, and a top-floor ballroom named for Fred and Adele Astaire. The interior is not open.',
+  hook='A beer baron\'s mansion, with a gazebo from the 1898 world\'s fair in the garden.',
+  accn='A private home at 3708 Farnam Street, not open to visitors. Look from the sidewalk on Farnam Street. Whether the gazebo is still in the garden today was not checked.',
+  links=[W('Gottlieb Storz House'), NR('74001113','Storz, Gottlieb, House'), ['SAH Archipedia: Gottlieb Storz Residence','https://sah-archipedia.org/buildings/NE-01-055-0007']],
+  conf='mixed', th=None, thn=None, brick='no', bcol='buff', hours='',
+  arch='Thomas R. Kimball', archw='National Register form: "Thomas R. Kimball, successful Omaha architect, designed the house". SAH Archipedia names Fisher and Lawrie instead'),
+
+N('villa-philbrook-tulsa','Villa Philbrook (Philbrook Museum of Art)','Tulsa','ok','mansion','standing',36.12357,-95.97015,'exact','open','drive','','1926–1927',
+  'The oilman Waite Phillips and his wife Genevieve had this 72-room Italian Renaissance villa built in 1926 and 1927. In 1938 they gave the house and its gardens to the city of Tulsa for the arts, and it opened as a museum on October 25, 1939. Later wings were added in 1969 and 1990.',
+  look='A three-story villa on a steel and concrete frame. The stucco has ground white marble mixed in so that it glitters, the corners, doors and windows are Kasota limestone from Minnesota, and the roof is oversized Italian tile. A five-arched loggia looks over formal gardens inspired by the Villa Lante near Rome, running down to a pool and a small temple. The main ground-floor rooms were left almost as they were: an entrance hall with a double stair, painted vaults, beams that look like wood but are painted plaster, and a music room mural of dancing flappers.',
+  hook='An oilman\'s villa with marble dust in the stucco so it sparkles.',
+  accn='Run by the Philbrook Museum of Art at 2727 South Rockford Road. The museum\'s visit page gives $22 for adults, $10 for ages 3 to 17, $5 on Friday after 5 p.m., and free parking in two lots by the front entrance. Holiday weeks have their own hours, so look at the museum\'s site before going.',
+  links=[W('Philbrook Museum of Art'), ['Philbrook Museum of Art: visit','https://www.philbrook.org/visit']],
+  conf=None, th=[36.12443,-95.97069], thn='Museum parking lot', brick='?',
+  hours='Wednesday to Sunday 9 a.m. to 5 p.m., Friday to 9 p.m.; closed Monday, Tuesday, New Year\'s Day, Thanksgiving and Christmas; may vary by season',
+  arch='Edward Buehler Delk', builder='John Long Company', archw='Wikipedia: Phillips commissioned Edward Buehler Delk to design it; construction by the John Long Company of Kansas City'),
+
+N('drummond-home-hominy','Fred and Addie Drummond Home','Hominy','ok','mansion','standing',36.41807,-96.39438,'exact','open','drive','','1904–1905',
+  'Fred Drummond came from Scotland, worked in an Osage trading post at Pawhuska, and moved to Hominy in 1903 to run the Hominy Trading Company. He and his wife Addie built this three-story house in 1904 and 1905. The family gave it to the Oklahoma Historical Society in 1980, and it became a house museum.',
+  look='The first story is big rough blocks of sandstone quarried a few miles west of town. Above that the house is wood, covered in shingles painted in bands of light and dark green, with a square central tower and a balcony over the curved front porch. A stone by the front walk, once used for mounting horses, has DRUMMOND carved in it. Inside are stained glass, spindle arches and floors laid in one continuous wooden spiral. The 1978 Register form also lists a carriage house and the Moses House, a tiny cabin about 14 by 16 feet that was home to Moses, a Black man who worked for the family.',
+  hook='A trader\'s green-striped shingle house on a sandstone base, in Osage country.',
+  accn='Owned by the Oklahoma Historical Society, 305 North Price Avenue. The society\'s page says the home is closed through February 28, 2027, with exhibits listed from April 2027. The weekly hours come from an older page of the society and from the state tourism site, so check before you drive. Admission on the society\'s visit page: $10 adults, $5 ages 6 to 18. The outside can be seen from the street.',
+  links=[W('Fred and Adeline Drummond House'), ['Oklahoma Historical Society: Drummond Home','https://okhistory.org/sites/drummondhome'], ['Oklahoma Historical Society: plan your visit','https://www.okhistory.org/sites/visit-drummond-home'], NR('81000466','Drummond, Fred and Adeline, House')],
+  conf=None, th=None, thn=None, brick='?',
+  hours='Closed through February 28, 2027; before that Wednesday to Saturday 9 a.m. to 5 p.m., Sunday 1 to 5 p.m.'),
+
+N('bremond-block-austin','Bremond Block and John Bremond House','Austin','tx','mansion','standing',30.27041,-97.74614,'exact','view','walk','','1850s–1910; John Bremond House 1886',
+  'Eleven houses of the 1850s to 1910 survive together here in downtown Austin, six of them built or enlarged for the merchant and banking family of the brothers Eugene and John Bremond. The grandest is the John Bremond House of 1886, on the corner of Seventh and Guadalupe streets. The Texas Classroom Teachers Association bought it in the late 1960s, cleared out what the YMCA had left behind, including ceiling hooks for punching bags, and made it its headquarters.',
+  look='The John Bremond House is Second Empire: tan brick, a crested mansard roof in patterned colored slate, elaborate dormers and lacy cast iron on a gallery that wraps the house. Close by are the Pierre Bremond House of 1898, also tan brick; the Walter Bremond House, one story of limestone with a mansard story put on top in 1887; and the low Greek Revival house at 610 Guadalupe from the 1850s. Across San Antonio Street is the North-Evans Chateau, a limestone house of 1874 remade as a castle with a tower and battlements by Alfred Giles in 1894.',
+  hook='A block of Victorian mansions left standing among the downtown Austin towers.',
+  accn='The block lies between Guadalupe, San Antonio, West Seventh and West Eighth streets, and can be walked round on the public sidewalks. The houses are offices and club rooms: the teachers\' association has the John and Pierre Bremond houses, and the Austin Woman\'s Club has the North-Evans Chateau. No public tours were found on the association\'s page.',
+  links=[W('Bremond Block Historic District'), ['Handbook of Texas: Bremond Block Historic District','http://www.tshaonline.org/handbook/online/articles/ghb02'], ['Texas Classroom Teachers Association: the John Bremond home','https://www.tcta.org/about-us/the-john-bremond-home-tcta-headquarters'], ['SAH Archipedia: Bremond Block','https://sah-archipedia.org/node/47664'], NR('70000764','Bremond Block Historic District')],
+  conf=None, th=None, thn=None, brick='no', bcol='buff', hours='',
+  builder='George Fiegel', archw='Handbook of Texas and SAH Archipedia: George Fiegel was the builder of the John Bremond House'),
+
+N('edward-steves-jr-house-san-antonio','Edward Steves Jr. House','San Antonio','tx','mansion','standing',29.41316,-98.49484,'exact','view','walk','','1884',
+  'A wedding present: Edward Steves Sr., the lumber merchant whose own mansion stands a few doors away, gave this house to his son in 1884. Three generations of the family lived in it, until 1977. The son left the lumber business that same year to deal in guns and ammunition.',
+  look='A limestone house on a corner lot on King William Street. A carriage house and a six-sided room at the back were added in the 1980s. The interior was not checked.',
+  hook='A mansion given as a wedding present.',
+  accn='A private house at 431 King William Street, not open to visitors. Look from the public sidewalk. The father\'s house, the Steves Homestead, is a museum on the same street.',
+  links=[['San Antonio house registry: 431 King William','https://sahouseregistry.com/houses/431-king-william'], ['SAH Archipedia: Edward Steves houses','https://sah-archipedia.org/node/48575'], ['Texas Tech University: Edward Steves Jr. House','https://exhibits.lib.ttu.edu/s/archlib/item/13656']],
+  conf='mixed', th=None, thn=None, brick='?', hours='',
+  arch='Alfred Giles', archw='San Antonio house registry: "It was designed by Alfred Giles and built for Edward Steves, Jr."; SAH Archipedia agrees. Wikipedia\'s list of mansions gives James Wahrenberger instead'),
+
+N('hummel-house-san-antonio','Charles F. A. Hummel House','San Antonio','tx','mansion','standing',29.41502,-98.49315,'exact','view','walk','','1884',
+  'Charles Hummel, orphaned at four and raised by his uncle, sold guns and sporting goods and served as city treasurer and auditor. He built this house in 1884 for $6,000. It was sold out of the family in 1941, later rented out as apartments, and then stood empty. Restoration began in 1972.',
+  look='A two-story house of finely cut limestone, L-shaped, with an Italianate look: a projecting front bay, an ornate two-story gallery, squared corner stones and arched window heads. A Texas historical marker went up in 2019. The interior was not checked.',
+  hook='A gun dealer\'s limestone mansion, saved after it had been cut into apartments and left empty.',
+  accn='A private house at 309 King William Street, not open to visitors. Look from the public sidewalk.',
+  links=[['San Antonio house registry: 309 King William','https://www.sahouseregistry.com/houses/309-king-william'], ['Texas Historical Commission marker: Charles F.A. and Emilie Hummel House','https://atlas.thc.texas.gov/Details/5000022459']],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='James Wahrenberger; Albert Beckmann', archw='San Antonio house registry: "The architects were James Wahrenberger and Albert Beckman"; the Texas historical marker names the same two'),
+
+N('j-nelson-kelly-house-grand-forks','J. Nelson Kelly House','Grand Forks','nd','mansion','standing',47.91964,-97.02489,'exact','view','drive','','1897',
+  'J. Nelson Kelly, the head of the Grand Forks schools, picked this house out of a catalog. He ordered seven sheets of drawings by mail from George F. Barber and Company of Knoxville, Tennessee, and hired a local builder. Work began in early August 1897 and was finished by about December 29. The Register form calls it the first documented mail-order house in the city.',
+  look='A two-and-a-half-story wooden house on a brick foundation, part Queen Anne and part Colonial Revival: a gambrel gable in the middle of the front, Palladian windows in the gables, bays of different shapes and leaded glass. The front porch was closed in during the 1940s. Inside, by the 1992 form, are a carved oak stair, two fireplaces, original brass lights and a working bell system for calling the maid.',
+  hook='A mansion ordered by mail from Tennessee, begun in August 1897 and finished in December.',
+  accn='521 South Fifth Street, at Minnesota Avenue. It has been run as Lord Byron\'s Bed and Breakfast; whether it still takes guests was not confirmed, so treat it as a private house and look from the street.',
+  links=[W('J. Nelson Kelly House'), NR('94000058','Kelly, J. Nelson, House'), ['SAH Archipedia: J. Nelson and Eleanor Murphy Kelly House','https://sah-archipedia.org/node/15876']],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='George F. Barber and Company', builder='A. F. Turner', archw='National Register form: chosen from the catalog of George F. Barber & Company, Knoxville; A. F. Turner, general contractor and builder'),
+
+N('beare-house-grand-forks','Harriet and Thomas Beare House','Grand Forks','nd','mansion','standing',47.91766,-97.02724,'exact','view','drive','','1901, enlarged 1905',
+  'Built in 1901 for the real estate investor Thomas Beare on Reeves Drive, the best street in town. Two years later he sold it to Michael F. Murphy, a state senator and mayor of Grand Forks, whose family put a tall addition on the back in 1905.',
+  look='A two-and-a-half-story Queen Anne house with a round turret at each front corner, cone roofs and curved glass, and fish-scale shingles in the gables. The front porch has paired Ionic columns and runs into a porte cochere, one of the few in Grand Forks. The clapboards were covered with vinyl in the 1980s, but the wood trim was left showing. Part of the porch was rebuilt from the original blueprints in 1987.',
+  hook='Twin turrets and a carriage porch on the grandest street in Grand Forks.',
+  accn='A private house at 420 Reeves Drive, not open to visitors. Look from the street; the whole of Reeves Drive is lined with large old houses.',
+  links=[W('Harriet and Thomas Beare House'), NR('95000469','Beare, Harriet and Thomas, House')],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='Thomas L. Lawson', archw='National Register form: architect Lawson, Thomas L.'),
+
+N('andrew-carr-house-minot','Andrew Carr Sr. House (Dakotah Rose Bed and Breakfast)','Minot','nd','mansion','standing',48.24066,-101.30158,'exact','open','drive','','1903–1906',
+  'Dr. Andrew Carr, an ear, nose and throat specialist who helped set up the hospital and the medical society in Minot, began this house in 1903 and moved in in 1906. His wife Addie is credited with winning the city its Carnegie library. The carriage house beside it is older, and was his first home there.',
+  look='A big wooden house facing a deep lawn, with its back to the Souris River. A classical porch with fluted columns wraps the front, and there is a great deal of stained, beveled and leaded glass. The outside walls were covered with asbestos shingles in 1959. Inside, by the 1984 Register form, are quarter-sawn oak colonnades, a three-flight stair, pocket doors and a third-floor ballroom.',
+  hook='A doctor\'s river-front mansion with a ballroom in the attic, now a bed and breakfast.',
+  accn='510 Fourth Avenue NW. North Dakota\'s tourism site lists it as a bed and breakfast open all year. The inn\'s own page was not found, so call or write before going; otherwise look from the street.',
+  links=[W('Andrew Carr Sr. House'), NR('84002771','Carr, Andrew, Sr., House'), ['North Dakota Tourism: Dakotah Rose Bed and Breakfast','https://www.ndtourism.com/minot/places-stay/bed-breakfasts/dakotah-rose-bed-and-breakfast'], ['SAH Archipedia: Dakotah Rose','https://sah-archipedia.org/buildings/ND-01-WD14']],
+  conf=None, th=None, thn=None, brick='?', hours='?',
+  arch='William Zimmerman', archw='National Register form: William Zimmerman\'s design for the Carr House'),
+
+N('coghlan-castle-st-john','Coghlan Castle','St. John','nd','mansion','standing',48.93031,-99.65491,'exact','view','drive','','1906–1909',
+  'Maurice Coghlan, an Irish-born homesteader, and his five sons hauled boulders off the fields to build this stone farmhouse near the Canadian border. Thomas Bowyer, a mason from Manitoba, laid the walls and Maurice\'s brother John did the carpentry. The Register form and the local paper give 1906 to 1909; SAH Archipedia gives 1902 to 1904. The house was so cold and so dear to heat that it was left empty in 1948, and volunteers have been shoring it up since the 2000s.',
+  look='A two-story house about 40 by 50 feet, with a round two-story turret, walls of granite field boulders carried down from Canada by the glaciers, and sandstone lintels and blocks. By 2008 part of the basement wall had fallen in, the glass was gone and much of the woodwork had been taken. Money was raised to steady the foundation, and the local paper reported in 2018 that the outside had been stabilized.',
+  hook='North Dakota\'s only castle, built from boulders picked off the fields.',
+  accn='On private farmland and not open to walk up to. The Minot Daily News wrote in 2018 that the castle can be seen from a pull-off on Highway 30 about three miles northeast of Rolla, and that it was not safe to go inside. North Dakota\'s tourism site lists visits by appointment only; use the contact there.',
+  links=[W('Coghlan Castle'), NR('08000681','Coghlan Castle'), ['North Dakota Tourism: Coghlan Castle','https://www.ndtourism.com/rolla/attractions-entertainment/family-fun/coghlan-castle'], ['Minot Daily News, January 2018','https://www.minotdailynews.com/news/local-news/2018/01/rollas-fairy-tale-castle/'], ['North Dakota Geological Survey: Coghlan Castle','https://www.dmr.nd.gov/ndgs/documents/newsletter/2008Summer/pdfs/CoghlanCastle.pdf'], ['SAH Archipedia: Coghlan Castle','https://sah-archipedia.org/node/16012']],
+  conf='mixed', th=None, thn=None, brick='no', hours='',
+  builder='Thomas Bowyer', archw='National Register form: Coghlan had Thomas Bowyer, a stone mason from Killarney, Canada, construct the building'),
+
+N('brandt-house-bismarck','Dr. Albert M. and Evelyn M. Brandt House','Bismarck','nd','mansion','standing',46.81043,-100.78660,'exact','view','drive','','1928',
+  'Built in 1928 for Dr. Albert Brandt, a children\'s doctor and obstetrician in Bismarck. The Minneapolis firm of McLaren and Larson designed it, the only work of theirs known in the city. From 1952 to 1997 it was the home of the bank president Francis Larson and his wife Leona, who had two governors as neighbors across the street and as dinner guests.',
+  look='A Tudor house of yellow-beige brick with dark red-brown brick trim, all made at Hebron, North Dakota, in what the 2000 Register form calls the state\'s only remaining brickyard. The cedar shingles are laid in waves to look like thatch. Leaded casement windows, a big front gable, and a garage, arches and courtyard walls in the same brick. The interior was not checked.',
+  hook='A Tudor cottage writ large, with wooden shingles laid like thatch.',
+  accn='A private house at 323 East Avenue B, not open to visitors. Look from the street. The Former Governors\' Mansion, a state historic site, is directly across Avenue B.',
+  links=[W('Dr. Albert M. and Evelyn M. Brandt House'), NR('00000992','Brandt, Dr. Albert M. and Evelyn M., House')],
+  conf=None, th=None, thn=None, brick='no', bcol='buff', hours='',
+  arch='Larson and McLaren', builder='Nils H. Lovin', archw='National Register form: designed by the Minneapolis firm of McLaren and Larson; local contractor Nils H. Lovin of Bismarck'),
+
+N('karcher-sahr-house-pierre','Karcher-Sahr House','Pierre','sd','mansion','standing',44.36855,-100.34893,'site','view','drive','','1911',
+  'Henry Karcher, who came to Pierre on a hunting trip and stayed to be alderman and mayor, built this house after a stroke ended his ranching. The Register form dates it 1911; Wikipedia says 1910. His daughter Marguerite Sahr, who wrote for a women\'s suffrage newspaper, lived here next, and then her son, a state legislator.',
+  look='A wooden Neoclassical house that is only half of its design: the plan was cut down the middle, so the grand entrance stands at the left end of the front instead of the center. Six fluted Ionic columns, in two groups of three, hold up its pediment. Round the corner lot runs a wall of many-colored stone left by the glacier. The interior was not checked.',
+  hook='Half a mansion: they built only one side of the plan.',
+  accn='A private house at 222 East Prospect Avenue, a few blocks from the state capitol, not open to visitors. Look from the street. The pin was placed by street number, so check the number on the house.',
+  links=[W('Karcher–Sahr House'), NR('77001246','Karcher-Sahr House')],
+  conf='mixed', th=None, thn=None, brick='?', hours='',
+  arch='Glenn L. Saxton', archw='National Register form: "Glenn L. Saxton, Architect", of Minneapolis'),
+
+N('baker-house-alcester','Baker House','Alcester','sd','mansion','standing',42.84383,-96.58495,'exact','ask','drive','','1912–1914',
+  'In the 1880s a colony of English settlers took up farms around Le Mars, Iowa, and many went home during the 1890s. P. P. Baker stayed. In 1912 he hired G. W. Burkhead, a Sioux City architect, to draw a copy of his house in England, and it was finished in 1914 on his farm just over the Big Sioux River in South Dakota.',
+  look='A two-and-a-half-story country house in the fields, with a red tile roof, a cut stone foundation, dressed stone chimneys and concrete walls marked in waves to look like stucco. Four square Doric columns carry a temple front with a Palladian window in its pediment. The old plaster recipe called for cattle or goat hair, beaten and soaked.',
+  hook='An English country house on the prairie, copied from the one the settler left behind.',
+  accn='A private farm home off South Dakota Highway 48, within a mile of Akron, Iowa, down its own drive behind tree belts. It is not open, and whether it shows from the highway was not confirmed. Do not go up the drive without the owner\'s permission.',
+  links=[W('Baker House (Alcester, South Dakota)'), NR('79002409','Baker House')],
+  conf=None, th=None, thn=None, brick='?', hours='',
+  arch='G. W. Burkhead', archw='National Register form: Baker contracted with G. W. Burkhead, a Sioux City architect'),
+
+N('waddel-mansion-webster','Waddel Mansion','Webster','sd','mansion','standing',45.33143,-97.52859,'site','view','drive','','1919–1920',
+  'William Waddel, a lawyer, built what the small town of Webster called its mansion in 1920, on the highest ground in town. The carriage house was begun first, in 1919, and soon became a garage. The family kept it until 1990. It was split into six apartments, in the 1950s by the Register form and the 1960s by Wikipedia, with the woodwork left in place.',
+  look='A wide wooden Craftsman house on a foundation of red pressed brick laid in a diamond pattern, with deep eaves on big curved brackets and an arched hood over the door. It was first covered in stucco with washed pebbles and seashells in it; narrow clapboards went over that in 1940. The builder fitted a central vacuum system and an automatic stoker for the furnace. The interior is not open.',
+  hook='A prairie lawyer\'s mansion that once had seashells in its walls.',
+  accn='A private house at 605 West Fifth Street, not open to visitors. Look from the street. The pin was placed by street number and lot size, so check the number on the house.',
+  links=[W('Waddel Mansion'), NR('94000564','Waddel Mansion')],
+  conf='mixed', th=None, thn=None, brick='some', bcol='red', hours=''),
+]
+
+PIN_NOTES={
+'gottlieb-storz-house-omaha':'OpenStreetMap\'s outline of the house at 3708 Farnam Street, which agrees with Wikipedia\'s point; the satellite view shows a large house there.',
+'villa-philbrook-tulsa':'OpenStreetMap\'s point for the museum, moved about 24 m south from the later wing to the tile-roofed villa seen on the satellite view above the formal gardens.',
+'drummond-home-hominy':'The house on the northwest corner of the crossing at Price Avenue, where the National Register form puts it, seen on the satellite view with its tower and porch; about 30 m from the street-number point.',
+'bremond-block-austin':'On the John Bremond House at the corner of Seventh and Guadalupe streets, whose wrap-around gallery shows on the satellite view.',
+'edward-steves-jr-house-san-antonio':'The San Antonio house registry\'s point for 431 King William Street, moved a few metres onto the metal-roofed house on the corner lot in the satellite view.',
+'hummel-house-san-antonio':'The San Antonio house registry\'s point for 309 King William Street, moved a few metres onto the L-shaped house under it in the satellite view; trees hide part of the row.',
+'j-nelson-kelly-house-grand-forks':'The house at the corner of South Fifth Street and Minnesota Avenue described in the National Register form, partly under trees on the satellite view; Wikipedia\'s point is about 40 m away across Minnesota Avenue.',
+'beare-house-grand-forks':'The third house south of Fourth Avenue on the west side of Reeves Drive, as the National Register form says, with the carriage porch showing at its northeast corner on the satellite view.',
+'andrew-carr-house-minot':'The large house at the back of its lot by the river at 510 Fourth Avenue NW on the satellite view, about 40 m north of Wikipedia\'s point.',
+'coghlan-castle-st-john':'North Dakota Tourism\'s point, moved about 25 m onto the small many-gabled roof with a turret standing alone in the grass on the satellite view.',
+'brandt-house-bismarck':'The steep brown roofs directly across Avenue B from the Former Governors\' Mansion, as the National Register form describes; Wikipedia\'s point is more than a kilometre too far south.',
+'karcher-sahr-house-pierre':'Placed by street number at the west corner of Prospect Avenue and the next cross street, where a house stands on the satellite view; the column front could not be made out, and Wikipedia\'s point is about 250 m east.',
+'baker-house-alcester':'The red-tiled house inside tree belts south of Highway 48 on the satellite view, 20 m from Wikipedia\'s point.',
+'waddel-mansion-webster':'Placed by street number: the largest house near 605 West Fifth Street, alone on a big corner lot in the satellite view; Wikipedia\'s point falls in an empty field over a kilometre east.',
+}
