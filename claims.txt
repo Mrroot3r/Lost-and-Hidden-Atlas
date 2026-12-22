@@ -1592,3 +1592,4 @@ skip nj:74001177 20261222T082855 aa88 nosource Form_is_photo_captions_only;_no_b
 skip nj:75001126 20261222T082903 aa88 nosource Form_is_photographs_only;_only_a_short_Wikipedia_paragraph_and_photo_captions_to_go_on
 released 20261222T082034 aa88
 conf 20261222T212100 0cb0
+skip ny:85002325 20261222T212308 0cb0 onatlas pultneyville-gates-hall
