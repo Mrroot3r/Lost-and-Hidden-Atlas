@@ -2,7 +2,7 @@
 
 A scheduled run of job 13. Twelve places whose page would not open for the dates and architects jobs were tried in one tab of the owner's Chrome, read only. Nothing was typed, no sign-in, no robot check passed. Files: `tools/built_ghaf.py`, `tools/archs_tqrd.py`, `tools/facts_cwkp.py`.
 
-Result: 1 place got dates, 1 got an architect, 4 were recorded as looked, 6 as later.
+Result: 1 place got dates, 1 got an architect, 3 were recorded as looked, 7 as later.
 
 ## Dates (built.py)
 
@@ -46,6 +46,6 @@ Pages opened and read: 17. Tried and not read: 5 (2 PDFs that opened without tex
 
 ## Tips for the next session
 
-- **A PDF cannot be read by this job.** Chrome shows it in its viewer and the page-text reader answers "No text content found" (wvculture.org and home.nps.gov, both tried). Five of the six "later" places here wait on a PDF or a robot check, and all six had now failed twice, so the tool rests them. A place whose only unread source is a PDF will not be settled through the browser; `form.py` or `page.py` from the shell is the road for those.
+- **A PDF cannot be read by this job.** Chrome shows it in its viewer and the page-text reader answers "No text content found" (wvculture.org and home.nps.gov, both tried). Five of the seven "later" places here wait on a PDF or a robot check, and all seven had now failed twice, so the tool rests them. A place whose only unread source is a PDF will not be settled through the browser; `form.py` or `page.py` from the shell is the road for those.
 - core.ac.uk shows a Cloudflare robot check to the owner's Chrome too.
 - No page told the session to do anything.
