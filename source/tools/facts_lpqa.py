@@ -1,0 +1,28 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bradshaw-town-hall':{'material':('brick', 'The Register form: a two-story brick municipal building')},
+ 'champlin-memorial-masonic-temple-boone':{'cost':('$25,000 built and furnished', 'The Register form, quoting the Boone County Democrat of January 3, 1908'), 'material':('brick', 'The Register form: steel gray pressed brick on foundations of red paving brick')},
+ 'chariton-masonic-temple':{'cost':('$50,000', 'The Register form, quoting the Chariton Herald-Patriot of April 1937'), 'material':('limestone; brick', 'The Register form: south and west walls ashlar limestone, east and north walls brick'), 'style':('Art Deco', 'The Register form names the style')},
+ 'masonic-opera-house-what-cheer':{'material':('brick', 'The Register form: the building is brick with bands of rock faced stone')},
+ 'masonic-temple-ames':{'material':('brick', 'The Register form: brick in orange and brown tones with cast stone trim')},
+ 'masonic-temple-lincoln':{'cost':('just under $125,000', 'The Register form gives the cost'), 'material':('limestone; granite', 'The Register form: limestone walls over a granite foundation')},
+ 'masonic-temple-muscatine':{'material':('brick', "Wikipedia's list of Masonic buildings: a three-story brick building")},
+ 'masonic-temple-stuart':{'material':('brick', 'The Register form: a three-story red brick edifice')},
+ 'masonic-temple-theater-mount-pleasant':{'material':('brick; limestone', 'The Register form: brown pressed brick with limestone trim')},
+ 'odd-fellows-building-maquoketa':{'material':('brick', 'The Register form: three story brick single storefront building')},
+ 'odd-fellows-hall-dunlap':{'cost':('$4,500 in 1892; $7,000 in 1915', 'The Register form; a county history of 1915 that it quotes gives $8,000 with the later addition'), 'fire':('1915-03 rebuilt', 'The Register form: a fire gutted the building in March 1915, and the lodge rebuilt and expanded'), 'material':('brick', 'The Register form: brick walls with stone trim')},
+ 'odd-fellows-hall-garnavillo':{'material':('wood', 'The Register form: a two-story, front gable frame building'), 'style':('Greek Revival', 'Wikipedia, from the 1979 nomination: a very nice example of Greek Revival')},
+ 'odd-fellows-hall-monticello':{'material':('brick; limestone', 'The Register form: red soft brick on the upper floor, Stone City limestone below')},
+ 'odd-fellows-hall-opera-house-bladen':{'material':('brick', 'The Register form: a One-Part Commercial Block brick building')},
+ 'odd-fellows-hall-troy-mills':{'material':('wood', 'The Register form: a two-story frame building clad in tin that imitates stone')},
+ 'odd-fellows-hall-valley-junction':{'material':('brick', 'The Register form: the main front is two tones of brown finish brick')},
+ 'odd-fellows-opera-house-onawa':{'cost':('$17,000', 'The Register form: completed about five months and $17,000 later'), 'fire':('1900 damaged; 1926 damaged', 'The Register form: the fire of December 24, 1900 did $6,500 of damage, and a second in 1926 destroyed the stage and part of the auditorium'), 'material':('brick', 'The Register form: walls of brick laid in American bond')},
+ 'odd-fellows-temple-cedar-falls':{'material':('brick', 'The Register form: a steel frame faced with gray-colored brick')},
+ 'odd-fellows-temple-fairbury':{'material':('brick', 'The Register form: of brick construction on a limestone foundation')},
+ 'rackett-grange-hall':{'material':('wood', 'The Register form: a one-story wood frame false front building')},
+ 'scottish-rite-cathedral-omaha':{'material':('limestone; brick', 'The Register form: Bedford limestone on the north and east, buff brick on the south and west')},
+ 'scottish-rite-temple-lincoln':{'material':('limestone; brick', 'The Register form: west and south fronts of Indiana limestone, buff brick on the other sides')},
+ 'waterloo-masonic-temple':{'material':('brick; limestone; granite', 'The Register form: dark red brick, light gray limestone and granite panels')},
+ 'wupperman-block-davenport':{'material':('brick', 'The Register form gives brick, cast iron and pressed tin')},
+}
