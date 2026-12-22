@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'converse-carnegie-building-spartanburg':('', '', "Looked: The South Carolina Picture Project's page on the Converse College Carnegie Library, read in a browser: it says the library was constructed in 1905 with a $10,000 Carnegie grant and names no architect or builder. The Register record and form were read before and name nobody for this building."),
+ 'janesville-cotton-mill':('', '', "Looked: SAH Archipedia's entry (node 21761) and Clio's entry, both read in a browser: neither names an architect or builder of the 1874 mill (SAH names only Charles Carpenter of Madison, who made it apartments in 1986). The Register nomination, the Park Service record and the Wisconsin Historical Society record were read before and name nobody."),
+ 'spring-valley-carnegie-library':('', '', "Later: library.springvalleyil.us/?page_id=41, opened in a browser, was sent on to richardmautinolibrary.org/?page_id=41, which answered 'Page Not Found' (404): the library's history page is no longer at that address."),
+ 'st-lukes-methodist-church-clinton-ave-albany':('', '', 'Later: empireadc.org/search/catalog/nali_322, opened in a browser, gave no text that could be read on one try (the page reloaded itself as it was read) and was left.'),
+ 'tunstall-store-lincoln-nm':('', '', "Looked: The Los Alamos Daily Post article of April 8, 2022 ('Tunstall Store Opens At Lincoln Historic Site This Weekend'), read in a browser: it is about the store reopening after bats were cleared from its attic and names no architect or builder. The Register form and the HMdb marker were read before and name nobody."),
+ 'west-hoboken-carnegie-musto-center':('', '', "Looked: BroadwayWorld's article of June 1, 2011 ('William V. Musto Cultural Center Opens 6/11'), read in a browser: it calls the building a Carnegie library built in 1903 and names no architect or builder. Wikipedia's list, the Union City history blog and Dubicki's article were read before and name nobody."),
+}

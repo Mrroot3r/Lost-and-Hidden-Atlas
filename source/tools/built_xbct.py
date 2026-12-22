@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'argentia-battery-282':('', '', '', '', "Later: fortwiki.com/Battery_282, opened in a browser, showed a robot check ('Performing security verification') and was left alone; the Canadian Register page (id 3843) was read in the browser and gives only Construction Date(s) 1941/01/01, with no finish.", ''),
+ 'fort-crailo-rensselaer':('', '', '', '', "Looked: Wikipedia's article Fort Crailo, read in a browser: it says Hendrick van Rensselaer 'built the house in 1707' (its box says built c. 1712) and that the house was expanded in 1762; no start, cornerstone or finish date.", ''),
+ 'hyde-log-cabin':('', '', '', '', "Looked: Wikipedia's article Hyde Log Cabin, read in a browser: it says the cabin of peeled cedar logs 'was built in 1783 by Jedediah Hyde Jr.' and was moved to its present spot in 1946; no closer date.", ''),
+ 'lackawanna-college-central-high-scranton':('', '', '', '', "Looked: SAH Archipedia's entry PA-02-LK22, read in a browser: it gives only '1896, Little and O'Connor; 1923 addition, Edward Langley', of West Mountain stone in a Beaux-Arts composition; no start, cornerstone or opening date.", ''),
+ 'moulin-a-laine-ulverton':('', '', '', '', "Looked: The Canadian Register of Historic Places page (id 7030), read in a browser: its Construction Date(s) line is empty and its text says only that the water mill was built before 1849 ('construit avant 1849'), bought by William Read Dunkerley in 1849, with a lean-to added about 1924; a fieldstone base under a wooden frame.", ''),
+ 'newtonville-methodist':('', '', '', '', "Looked: Wikipedia's article Newtonville United Methodist Church, read in a browser: it says the present church 'was built in 1893' at a cost of $11,150.00, paid for in three years; no cornerstone, start or dedication date.", ''),
+}
