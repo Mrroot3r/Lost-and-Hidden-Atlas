@@ -1,0 +1,23 @@
+# leads_axfa: Leads settled: a Muskogee skyscraper, the Angus Hotel, a Champlain Canal lock, a Lewis church and Bonnie Blink
+state: Maryland, Minnesota, New York, Oklahoma
+region: adk, md, mn, ok, wash
+date: 2026-12-22
+places: 5
+file: data_leads_axfa.py
+
+## What this batch is
+A scheduled leads session (job 3, `leadq.py next 16`). Sixteen leads were handed out and all sixteen were settled or put back: 5 added, 2 onmap, 1 gone, 0 dropped, 5 nosource, 3 later, 0 not reached. Added: the Manhattan Building, Muskogee (Wikipedia, the Register record and the Pre-Depression Muskogee Skyscrapers thematic nomination, a 2008 Muskogee Phoenix story); the Blair Flats (the Angus Hotel), Saint Paul (Ramsey County History, Fall 1995; Placeography; the Register record, whose form is photographs only); Bassett's Lock, old Champlain Canal Lock 12, Greenwich, New York (the Nature Conservancy's Denton Sanctuary page and the American Canal Society index sheet; LiDAR shows the canal bed and a walled cut at the pin); the First Congregational Church and Cemetery, Lewis, New York (Wikipedia and the Register record; the form is the NPGallery placeholder); Bonnie Blink, the Maryland Masonic Homes, Cockeysville (Maryland Center for History and Culture collection note, the Grand Lodge of Maryland's pages). Onmap: the Downtown Gardner Historic District and the Storz brewery chimney. Gone: Horticultural Hall of the Centennial Exposition (Wikipedia: wrecked by Hurricane Hazel in 1954 and demolished). Nosource: the Fort Worth YMCA (two buildings could be meant), the Erie Home for the Friendless (nothing says whether the old building stands), the 1899 Real Estate Trust building in Philadelphia (nothing after 1948 says what is left), Boise's Central School (no site or fate found), and the Girard district in Phenix City (see below). Later: First Baptist, Evansville (Clio unreachable), the Old Stone Bridge at Williamston, SC (SC Picture Project 403, Anderson Observer 429; the Culbertson's Mill half of that row is private family land under an Upstate Forever conservation agreement and should be dropped next time), and Jefferson School, South Bend (the city's document archive is drawn by script). Pages were read with `page.py`, `form.py` and `wiki_raw.py`; WebSearch only to find addresses. Nothing was checked on the ground; no hours were found for any place.
+
+Where I hesitated: Girard (Phenix City) was written up and then taken out. The 1983 nomination describes a commercial strip between the Dillingham Street bridge and Broad Street, but the aerial now shows a large modern building, an amphitheatre and parking there, and nothing read since 1983 says what survives; it needs a current source before it is added. The Manhattan Building's present use is not confirmed (the 2008 story speaks of a proposed apartment conversion), so it carries conf mixed. Bonnie Blink is a working, secure retirement campus: the 1935 stone building was not picked out on the aerial and how much shows from International Circle was not checked, so its pin marks the campus. The Lewis church's Wikipedia coordinate lay in woods; the pin was moved into the hamlet beside the cemetery at the Elizabethtown-Lewis Road, area precision. Bassett's Lock: the strip's owner was not found; the access note keeps visitors on the Route 4 shoulder. Pictures: Blair Flats has a Commons photograph (it plainly shows red brick, so brick yes); none fitted the lock or Bonnie Blink; the Manhattan Building and the Lewis church show their Wikipedia pictures.
+
+## Leads
+Places you read about and could not finish. One row each.
+
+| Place | Where | What is known | What is missing |
+|---|---|---|---|
+| Girard Historic District | Phenix City, AL, Dillingham Street from the bridge to 8th Avenue and Broad Street (32.46345, -85.00015) | Register nomination 83003481 (1983): the 1909 Citizen's Bank at 532 Dillingham, brick stores, liquor warehouses, shotgun houses, the 1850 Collins Scott house | A current source on what still stands; the aerial shows the commercial blocks east of Broad largely replaced |
+| Lewis Congregational church: exact pin | Lewis, NY, Route 9 at Elizabethtown-Lewis Road | On the map as first-congregational-church-lewis-ny with an area pin | The church picked out on the aerial or a street picture |
+
+## Tips
+- `photo_find.py look` on three places ran past ten minutes (Commons answered slowly with no login); run it one place at a time in the background.
+- The Register forms for Blair Flats (75001006), the Manhattan Building (83002095) and Lewis (04001457) are photographs or a placeholder; the Pre-Depression Muskogee Skyscrapers thematic form (64000677) carries the text for all five Muskogee towers.
