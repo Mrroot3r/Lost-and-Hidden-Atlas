@@ -1,0 +1,13 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'atchison-post-office-ks':('', '', '', '', "Kansas Historical Society, National and State Registers listing for Atchison County, read in a browser: 'Congress authorized the construction of the Atchison Post Office in May 1890, and work began in 1892.' It gives no finish date.", '', '1892'),
+ 'dowagiac-carnegie-library':('', '', '', '', "Looked: Both leaderpub.com addresses, opened in a browser, now redirect to a Herald-Palladium section page that holds neither article; the Dowagiac District Library's About page, read in a browser, says only that the library has served 'since its founding in 1904' and gives no building date.", ''),
+ 'ej-victory-factory-johnson-city':('', '', '', '', 'Later: cnybj.com article (work begins to renovate the Victory factory) did not finish loading in a browser either, in one try; nothing was shown.', ''),
+ 'laura-secord-homestead':('', '', '', '', "Looked: Niagara Parks' Laura Secord Homestead page, read in a browser, says it 'was home to Laura Secord from 1803 to 1835' and gives no building date; the Wikipedia address redirects to the biography of Laura Secord, whose opening sections give no date for the house.", ''),
+ 'prestwould-clarksville':('', '', '', '', 'Later: prestwould.org did not finish loading in a browser either, in one try; nothing was shown.', ''),
+ 'sioux-city-fire-station-3':('', '', '1929', 'completed', "Wikipedia, Sioux City Fire Station Number 3, read in a browser, from the National Register nomination: 'This building was completed in 1929, and replaced an older structure from around 1884.' No start date is given.", ''),
+ 'sitka-pioneer-home':('', '', '', '', "SAH Archipedia, Pioneers' Home (Alison K. Hoagland), read in a browser: 'the Pioneers' Home began construction on new buildings in 1934'; it heads the entry '1934-1935' and gives no finish day.", "Living New Deal, read in a browser, says only that it 'was built with financial assistance from the PWA, ca. 1935'.", '1934'),
+ 'st-james-general-store':('', '', '', '', "Looked: Suffolk County Parks' St. James General Store page, read in a browser, says only that Ebenezer Smith 'returned to Long Island to build a General Store in 1857': the year the Atlas has, with no day, month, opening or dedication date.", ''),
+ 'vienna-carnegie-library':('', '', '', '', "Looked: Wikipedia's Vienna Public Library article, read in a browser, says only that it 'was built in 1911 with a $5000 grant from the Carnegie Foundation': a year, with no start, opening or dedication date.", ''),
+}
