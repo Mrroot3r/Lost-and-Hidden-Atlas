@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'fort-robinson-crawford':('', '', "Later: In a browser: History Nebraska's Fort Robinson History Center page (history.nebraska.gov/?p=368842) showed a robot check ('Performing security verification') again and was left alone; the Trailside Museum's visit page was read and names nobody."),
+ 'harris-kearney-house-westport-kc':('', '', "Later: In a browser: westporthistorical.com showed the Cloudflare 'Sorry, you have been blocked' page again and was left alone."),
+ 'holdrege-carnegie-library-ne':('', '', "Looked: Read in a browser: the library's hours-and-location address now leads to the library's new site, holdregelibrary.org, whose page gives hours and the address and names no architect; the case-for-support address on libraries.ne.gov is no longer on that site; Wikipedia's list of Carnegie libraries in Nebraska gives the grant (November 16, 1904, 8,500 dollars) and names nobody for Holdrege. The Register's Nebraska Carnegie libraries document, read earlier, names nobody either."),
+ 'onota-charcoal-kilns-mi':('', '', 'Later: In a browser: the NMU Commons page for the Straka and Gueller article opened and shows the abstract only, the full text being behind a Download button that was not pressed; the CORE copy is a download address and was not opened. Nobody who built the kilns is named in what could be read.'),
+ 'quabbin-gate-52-range':('', '', "Later: In a browser: the mass.gov Quabbin Park packet answered 404 again; myhikes.org showed a robot check ('Verifying your connection') again and was left alone; the mass.gov brochure address is a download and was not opened."),
+ 'west-point-carnegie-library-ms':('', '', "Later: In a browser: SAH Archipedia's entry (archipediavm.upress.virginia.edu MS-02-PR12) again did not load in one try; Wikipedia's list of Carnegie libraries in Mississippi was read and names nobody for West Point."),
+}
