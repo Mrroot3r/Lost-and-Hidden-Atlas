@@ -1,0 +1,12 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'camden-carnegie-library-sc':('Charles Coker Wilson', '', "The South Carolina Picture Project's page on the Camden Carnegie Library, read in a browser: it says the structure was designed by South Carolina architect and Hartsville native Charles Coker Wilson."),
+ 'concrete-log-bridge-petit-jean':('', 'Civilian Conservation Corps', "The Park Service record 92000519 (npgallery), read in a browser: its 'Architects' line gives the Civilian Conservation Corps, which is recorded as the builder."),
+ 'garrison-school-liberty-mo':('', '', "Looked: The front page of Clay County African American Legacy, Inc. (ccaal-garrisonschool.org), read in a browser: it says the school was established in 1877 and bought by the organisation in 2003, and names no architect or builder. The nomination, Liberty's walking tour and Wikipedia, read earlier, name nobody for the school either."),
+ 'neemes-foundry-troy':('', '', "Looked: The historypointer record for National Register listing 100010631, read in a browser: it gives the address (206 First Street), the listing date (August 12, 2024) and nearby listings, and names no architect or builder. The governor's release and the Hudson Mohawk Industrial Gateway page, read earlier, name nobody either."),
+ 'st-georges-masonic-temple-schenectady':('', '', "Later: The state's National Register PDF (parks.ny.gov ...StGeorgesLodgeNo6MasonicTempleandClubSchenectadySchenectadyCo.pdf) answered 'Page Not Found' in a browser as well."),
+ 'swart-block-bay-city':('P.C. Floeter', '', "The Bay County Historical Society's page on Swart Jewelry, read in a browser: it says the Swart Block was designed by P.C. Floeter, a local architect, in the Romanesque Revival style."),
+ 'westville-carnegie-library':('', '', "Looked: The library's own history page (westville.lib.in.us, 'A Brief History of the Library'), read in a browser: it says the Carnegie building was constructed in 1915 following James Bertram's 'Notes on the Erection of Buildings' and names no architect or builder for it; Doug Buell of Cattail Design is named only for the 1997 addition."),
+ 'weymouth-furnace-nj':('', '', "Looked: Atlantic County Parks' page on Weymouth Furnace, read in a browser: it names the partners who bought the land in 1800 (headed by George Ashbridge and Charles Shoemaker) and the two paper mills, and no architect or builder."),
+}
