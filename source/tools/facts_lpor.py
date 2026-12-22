@@ -1,0 +1,18 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'andalusia-farm-milledgeville':{'style':('Plantation Plain', 'National Register form: two-over-two Plantation Plain style')},
+ 'bellevue-ben-hill-house-lagrange':{'material':('wood', 'Wikipedia: a two-story wood frame house'), 'style':('Greek Revival', 'National Historic Landmark form: an outstanding example of the Greek Revival style')},
+ 'carmichael-house-macon':{'material':('wood', 'Wikipedia: a two-story wood frame structure'), 'style':('Greek Revival', 'National Historic Landmark form: Greek Revival')},
+ 'city-mills-columbus-ga':{'built_as':('Flour mill', 'National Historic Landmark form: the flour mill'), 'fire':('1865-04 replaced', 'Historic Columbus and Columbus State University archives: the first mill was burned by Union cavalry in April 1865 and rebuilt in 1869'), 'floors':('6', 'National Historic Landmark form: six-story brick structure'), 'material':('brick', 'National Historic Landmark form: a six-story brick structure'), 'now':('Hotel', "City Mills Hotel's own page")},
+ 'college-hill-walton-harper-house-augusta':{'material':('wood', 'National Historic Landmark form: a two-story frame, weatherboarded house')},
+ 'dixie-coca-cola-bottling-plant-atlanta':{'material':('brick', 'Atlanta Journal-Constitution, January 2026: red-brick building; Wikipedia: mostly built out of brick')},
+ 'dorchester-academy-boys-dormitory-midway':{'fire':('1932 replaced', 'National Historic Landmark form: the dormitory of the 1890s burned in 1932 and this one was built in its place'), 'material':('brick', 'National Historic Landmark form: a two-story brick building'), 'style':('Georgian Revival', 'National Historic Landmark form: Georgian Revival')},
+ 'green-meldrim-house-savannah':{'cost':('$93,000', 'National Historic Landmark form: according to the Green family records the cost was $93,000'), 'style':('Gothic Revival', 'National Historic Landmark form and Wikipedia: Gothic Revival')},
+ 'herndon-home-atlanta':{'material':('brick', 'National Historic Landmark form: exterior veneer is a pumpkin-colored brick flecked with rose and purple iron deposits'), 'style':('Neoclassical Revival; Beaux Arts', 'National Historic Landmark form: Neoclassical Revival with strong Beaux Arts Classicist influences')},
+ 'old-fort-jackson-savannah':{'material':('brick; earth', 'National Historic Landmark form: walls, brick and earth')},
+ 'old-governors-mansion-milledgeville':{'cost':('$50,000', 'National Historic Landmark form: completed in 1838 at a cost of $50,000'), 'material':('brick; stucco; granite', 'National Historic Landmark form: walls of brick and stucco traced to resemble stone blocks, on a granite foundation'), 'style':('Greek Revival', 'National Historic Landmark form: Greek Revival')},
+ 'stephen-vincent-benet-house-augusta':{'built_as':("Arsenal commandant's house", "National Historic Landmark form: the commandant's house of the Augusta Arsenal"), 'material':('brick', 'National Historic Landmark form: constructed of brick over a full basement'), 'now':('University admissions office', "Wikipedia: houses the Summerville campus's office of admissions"), 'style':('Federal', 'National Historic Landmark form: essentially Federal in style')},
+ 'taylor-grady-house-athens':{'material':('wood', 'National Historic Landmark form: a white-painted frame structure'), 'style':('Greek Revival', 'Wikipedia: Greek Revival')},
+ 'wrens-nest-joel-chandler-harris-house-atlanta':{'material':('wood', 'National Historic Landmark form: frame, covered with clapboard and fish-scale shingles')},
+}

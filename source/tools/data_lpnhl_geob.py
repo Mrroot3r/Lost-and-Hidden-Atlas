@@ -1,0 +1,156 @@
+# National Historic Landmarks in Georgia, second half of the state's list: Atlanta's Auburn Avenue, Savannah's William Jay houses
+# and the Girl Scout founder's birthplace, Augusta, Washington, Thomson, the Cherokee capital at New Echota, and Franklin
+# Roosevelt's Warm Springs and Pine Mountain.
+# Read from Wikipedia, the National Historic Landmark forms and the pages of whoever runs each place.
+from data_b import N
+from data_ma import W
+
+def NHL(n, t): return ['National Historic Landmark form: ' + t, 'https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/' + n + '.pdf']
+
+BATCH={'key':'lpnhl_geob','label':'National Historic Landmarks, Georgia (part 2 of 2)','added':'2026-12-22 20:56'}
+
+PLACES=[
+N('mlk-birth-home-district-atlanta','Martin Luther King Jr. Birth Home and Historic District','Atlanta','ga','town','standing',33.75522,-84.37116,'exact','open','walk','','1880s–1922',
+  'The blocks of Auburn Avenue where Martin Luther King Jr. was born, raised and buried. His birthplace at number 501 is a two-story frame Queen Anne house of 1895 that belonged to his grandfather, the pastor of Ebenezer Baptist Church. The church, a block west, was begun in 1914 and finished in 1922; King, his father and his grandfather all preached there. Around them stand the houses of a working neighborhood, a 1912 Catholic mission and an 1894 fire station.',
+  look='The birth home has scroll-cut porch trim, two porthole windows and a shingled gable. Across the street are two-story Victorian houses of the 1880s, and at Boulevard a row of double shotgun houses. Fire Station No. 6 is Romanesque brick with arched windows and its year, 1894, cut on the front. Ebenezer is a three-story red brick church trimmed in stone, with stained glass. King\'s marble tomb stands in a pool between the church and Boulevard.',
+  hook='One block of Atlanta holds the house he was born in, the church he preached in and his tomb.',
+  accn='National Park Service. Park and start at the historic fire station, 39 Boulevard NE, which is the visitor center while the main one is being renovated; tickets there are free, same day only. Whether you can go inside the birth home needs a call to (404) 331-1401: the park\'s hours page still says it is closed for renovation, with ranger talks next door, while Atlanta News First reported that it would reopen on July 4, 2026. Ebenezer opens daily, with ranger talks. The other houses on the street are seen from the sidewalk.',
+  links=[W('Martin Luther King, Jr., National Historic Site'), NHL('74000677','Martin Luther King Jr. Historic District'),
+         ['National Park Service: operating hours','https://www.nps.gov/malu/planyourvisit/hours.htm']],
+  conf='mixed', th=None, thn=None, brick='some', bcol='red',
+  hours='Daily 9 a.m. to 5 p.m. (church, fire station, Freedom Hall); closed January 1, Thanksgiving and December 25'),
+
+N('sweet-auburn-historic-district-atlanta','Sweet Auburn Historic District','Atlanta','ga','town','standing',33.75560,-84.38000,'site','public','walk','','1890s–1940s',
+  'The business street of Black Atlanta under segregation, called by John Wesley Dobbs "the richest Negro street in the world". Black firms moved here from downtown after the race riot of 1906, and insurance companies, lodges, churches and newspapers lined Auburn Avenue. The street once ran a mile; the interstate cut it in two, and the Landmark covers what is left on the downtown side.',
+  look='Big Bethel A.M.E. Church is rough granite, first built in 1891 and given its towers and interior after a fire, in a rebuilding of 1924. The six-story Odd Fellows Building of 1912 and 1913, designed by William A. Edwards and built by Robert E. Pharrow, is brick over a stone base, with terra-cotta figures. The Atlanta Life Insurance building at number 148 has a Corinthian front put on in 1927, and the Rucker Building of 1904 was the city\'s first office block owned by a Black Atlantan. The district\'s own form is from the 1970s: which of its smaller buildings still stand was not checked, nor were the interiors.',
+  accn='City streets, open at any hour; the buildings are churches and private offices and shops. This is the downtown end of Auburn Avenue, west of the interstate; the King birthplace and Ebenezer Baptist Church are on the other side of it.',
+  links=[W('Sweet Auburn Historic District'), NHL('76000631','Sweet Auburn Historic District')],
+  conf=None, th=None, thn=None, brick='?', arch='William A. Edwards', builder='Robert E. Pharrow',
+  archw='The Landmark form, of the Odd Fellows Building: "William A. Edwards ... designed the building. It was constructed in 1912-1913 by Robert E. Pharrow"'),
+
+N('juliette-gordon-low-birthplace-savannah','Juliette Gordon Low Birthplace (Wayne-Gordon House)','Savannah','ga','house','standing',32.07711,-81.09240,'exact','open','drive','','1818–1821',
+  'The house where Juliette Gordon Low, who founded the Girl Scouts, was born in 1860. It was built between 1818 and 1821 for James Moore Wayne, mayor of Savannah and later a justice of the United States Supreme Court, and passed to her grandparents in 1831. In 1886 her parents had the New York architect Detlef Lienau add a third floor and a side porch. The Girl Scouts bought it in 1953 and opened it in 1956.',
+  look='Stucco over brick, scored to look like stone, on a raised basement, with a columned entrance porch reached by steps on both sides. The original cornice still runs below the added third floor, and the tin cornice of 1886 is at the roof. A walled formal garden of the 1950s fills the east side. Two more buildings belong to the same Landmark, several blocks south by Lafayette Square: the Andrew Low House of 1849 at 329 Abercorn Street, by John S. Norris, her home from 1886 to 1905 and again until she died in 1927, and its carriage house at 330 Drayton Street, the first Girl Scout headquarters.',
+  accn='A museum owned by the Girl Scouts at 10 East Oglethorpe Avenue, corner of Bull Street. Tickets are $15 for adults; tours are fewer on Wednesdays, and the house also shuts for preservation work in early January and training in late August. Hours are from its own page. The Andrew Low House is a separate museum: its hours were not checked.',
+  links=[W('Juliette Gordon Low Historic District'), NHL('66000276','Juliette Gordon Low Historic District'), ['Juliette Gordon Low Birthplace: hours and admission','https://www.juliettegordonlowbirthplace.org/en/visit/visitor-information/hours-and-admission.html']],
+  conf=None, th=None, thn=None, brick='no', hours='Daily 10 a.m. to 5 p.m., fewer tours on Wednesdays; closed Easter, Thanksgiving and Christmas and the days before those two, and January 4 to 7',
+  arch='Detlef Lienau', archw='The Landmark form, of the 1886 remodeling: "according to plans prepared by New York architect Detlef Lienau"; it says no document names the designer of the first house'),
+
+N('owens-thomas-house-savannah','Owens-Thomas House and Slave Quarters (Richardson House)','Savannah','ga','mansion','standing',32.07742,-81.08939,'exact','open','drive','','1816–1819',
+  'A town house in the English Regency style, begun in 1816 and finished in 1819 for the merchant and banker Richard Richardson. The architect, William Jay of Bath, drew the plans before he had left England. The bank took the house in the 1820s and let it as a boarding house, and the Marquis de Lafayette stayed here in 1825. George Welshman Owens bought it in 1830, and his granddaughter left it to the Telfair Academy in 1951.',
+  look='A raised two-story house set back behind a balustraded wall on Oglethorpe Square. The front porch curves in and out on Ionic columns, with a double curved stair, and a cast-iron veranda hangs on the south side. The walls are covered with salmon-colored stucco. Inside are curved walls and doors, a bridge across the upper hall and a drawing room lit from a hidden source. At the back are a walled garden and the carriage house, with one of the oldest and best-kept urban slave quarters in the South, uncovered and restored in the 1990s.',
+  hook='Lafayette stayed here in 1825, when it was a boarding house.',
+  accn='A museum run by Telfair Museums at 124 Abercorn Street, on the northeast corner of Oglethorpe Square. One ticket covers all three Telfair buildings for a week. Hours are from the museum\'s own page, which also lists holiday closings.',
+  links=[W('Owens-Thomas House'), NHL('76000611','Owens-Thomas House'), ['Telfair Museums: hours and admission','https://www.telfair.org/hours-admission/']],
+  conf=None, th=None, thn=None, brick='no', hours='Tuesday to Sunday 10 a.m. to 5 p.m., last tour 4 p.m.; closed Mondays and major holidays',
+  arch='William Jay', archw='The Landmark form: "Designed by the young English architect, William Jay"'),
+
+N('telfair-academy-savannah','Telfair Academy','Savannah','ga','mansion','standing',32.07893,-81.09518,'exact','open','drive','','1818–1886',
+  'A mansion on Telfair Square, designed by William Jay and built in 1818 for Alexander Telfair, on the spot where the royal governors of Georgia had lived. His sister Mary left the house and its furniture to the Georgia Historical Society in 1875 to be a museum. Enlarged by the artist Carl Brandt, its first director, it opened to the public in 1886 with Jefferson Davis among the guests. It is the oldest public art museum in the South.',
+  look='Stuccoed brick with a four-column porch and stairs at either end. Five huge statues stood at the entrance after the 1880s work, which also added an attic story, the Rotunda and the cast room behind. From the first house there are still an eight-sided drawing room, a dining room with a rounded end and a long room rounded at both ends, with marble mantels by John Frazee. The west wing, once the carriage house, has fine Adam-style woodwork.',
+  accn='Run by Telfair Museums at 121 Barnard Street, on the west side of Telfair Square. One ticket covers all three Telfair buildings for a week, tours included. The museum\'s own page gives tour times but no opening hours; the state tourism listing says 10 a.m. to 5 p.m. Tuesday to Saturday and from noon on Sunday and Monday. Call 912-790-8800 to be sure.',
+  links=[W('Telfair Academy'), NHL('76000612','Telfair Academy of Arts and Sciences'), ['Telfair Museums: Telfair Academy','http://www.telfair.org/visit/telfair'], ['Explore Georgia: Telfair Academy','https://exploregeorgia.org/savannah/arts-culture/museums/telfair-academy']],
+  conf=None, th=None, thn=None, brick='no', hours='House tours daily at noon, 2 and 4 p.m., also 10 a.m. Tuesday to Saturday (tour times only; opening hours not on its page)',
+  arch='William Jay; Carl Brandt', archw='The Landmark form: "The Academy designed by William Jay"; "the extension was the work of Carl N. Brandt" (his full name, Carl Ludwig Brandt, is from Wikipedia)'),
+
+N('scarbrough-house-savannah','William Scarbrough House (Ships of the Sea Maritime Museum)','Savannah','ga','mansion','standing',32.08120,-81.09730,'exact','open','drive','','1818–1819',
+  'A town house by William Jay, built in 1818 and 1819 for William Scarbrough, a main owner of the SS Savannah, the first steamship to cross the Atlantic. President James Monroe was a guest here in 1819. From the 1870s it was the West Broad Street School for Black children. Empty and falling apart by the 1960s, it was rescued by the Historic Savannah Foundation, which took off a third floor added in the 1800s, and was restored again in 1996 and 1997 for the maritime museum.',
+  look='Stuccoed brick scored to look like stone, close to the street because the road was widened over its front yard. The one-story porch has plain Doric columns under a frieze with triglyphs, and a great half-round window sits above it. A cast-iron porch survives on the south corner. Inside, a two-story hall is ringed by fluted columns and a gallery. The rooms hold ship models, and there is a large garden behind.',
+  hook='Home of the man behind the first steamship across the Atlantic.',
+  accn='The Ships of the Sea Maritime Museum, 41 Martin Luther King Jr. Boulevard. Visits are self-guided; allow an hour. Free parking in the museum\'s own lot on the south side of the building. Hours are from its own page.',
+  links=[W('William Scarbrough House'), NHL('70000201','William Scarbrough House'), ['Ships of the Sea Maritime Museum: visit','https://shipsofthesea.org/visit-us']],
+  conf=None, th=None, thn=None, brick='no', hours='Daily 10 a.m. to 5 p.m., last admission 4:30 p.m.; closed on major holidays',
+  arch='William Jay', archw='The Landmark form: "designed and constructed by the English architect William Jay in 1818-19"',
+  trig='yes', legow='The Landmark form, of the front portico: "unfluted Doric columns supporting a classically proportioned entablature with triglyphs and unadorned metopes"'),
+
+N('old-medical-college-augusta','Old Medical College of Georgia','Augusta','ga','school','standing',33.47024,-81.96318,'exact','view','drive','','1834–1835',
+  'The first building of the Medical College of Georgia, designed by Charles Blaney Cluskey and finished in 1835 with lecture rooms, a museum, a library and dissecting rooms round a domed hall. Its professors helped found the American Medical Association in 1847. The college left in 1913, and a technical school put machines in the lecture rooms and made walking sticks from the stair balusters. The Sand Hills Garden Club saved the empty building about 1930, and the college\'s foundation restored it in the late 1980s.',
+  look='A Greek temple front with six massive fluted Doric columns, in buff stucco scored to look like stone over brick, with a low dome behind the parapet. Over the front door is a small pediment between two simplified triglyphs. The brick wall round the grounds was made by the garden club from the bricks of the old city hospital. Bones from the anatomy classes of the 1800s were dug up in the basement during the 1989 repairs. The interior was not checked.',
+  hook='Skeletons from old anatomy classes turned up in the basement in 1989.',
+  accn='At Telfair and Sixth Streets, 598 Telfair Street. It was restored as a place for seminars and events, and no visiting hours were found: look from the street. The old Academy of Richmond County stands next door.',
+  links=[W('Old Medical College'), NHL('72000398','Old Medical College')],
+  conf=None, th=None, thn=None, brick='?',
+  arch='Charles Blaney Cluskey', archw='The Landmark form: "designed and built by one of the nation\'s earliest trained architects, Charles Blaney Cluskey"',
+  trig='yes', legow='The Landmark form, of the band above the front door: "a pediment flanked by two abstracted triglyphs"'),
+
+N('meadow-garden-augusta','Meadow Garden (George Walton House)','Augusta','ga','house','standing',33.47380,-81.97976,'exact','open','drive','','1791',
+  'The home of George Walton, one of Georgia\'s three signers of the Declaration of Independence, who was later governor and senator. He was living here by early 1792 and stayed until he died in 1804, but money troubles kept him from ever putting the property in his own name. The Daughters of the American Revolution saved the house and made it a museum in 1901.',
+  look='A story-and-a-half frame cottage over a high brick basement, of a kind called a Sand Hills cottage. The three bays on the right are the house of 1791; the three on the left were added after 1800, which is why the front has two doors. Three dormers look out over a long porch.',
+  accn='A house museum of the Daughters of the American Revolution at 1320 Independence Drive, beside the Augusta Canal trail. Guided tours; Saturdays need a day\'s notice at 706-724-4174. Hours are from the museum\'s own page. It stands in its own garden with large modern buildings and parking lots round it.',
+  links=[W('George Walton House'), NHL('76000646','George Walton House'), ['Meadow Garden: the museum','http://www.historicmeadowgarden.org/']],
+  conf=None, th=None, thn=None, brick='?', hours='Monday to Friday 10 a.m. to 4 p.m.; Saturday by appointment'),
+
+N('woodrow-wilson-boyhood-home-augusta','Woodrow Wilson Boyhood Home','Augusta','ga','house','standing',33.47166,-81.96506,'exact','open','drive','','1859',
+  'The brick house where Woodrow Wilson lived as a boy. It was built in 1859 and served as the manse of the First Presbyterian Church, diagonally across the corner, where his father preached. Historic Augusta bought it at auction in 1991, spent ten years taking it back to its look of about 1860, and opened it in 2001.',
+  look='A two-story brick house, five bays wide, with chimneys at both ends and a porch on paired Tuscan columns. The brick service building and carriage house stand behind. One bedroom window has "Tom" scratched in the glass, believed to be by Wilson himself, who was Tommy as a boy. The house next door was the boyhood home of Joseph R. Lamar and is now the visitor center.',
+  hook='A future president seems to have scratched his name in the window glass.',
+  accn='Run by Historic Augusta at 419 Seventh Street, at the corner of Telfair Street. Reservations are encouraged: (706) 724-0436. Hours are from Historic Augusta\'s own page.',
+  links=[W('Woodrow Wilson Boyhood Home'), ['Historic Augusta: Woodrow Wilson house','https://historicaugusta.org/explore-augusta/wilson-house/']],
+  conf=None, th=None, thn=None, brick='?', hours='Tours Wednesday to Saturday at 10 and 11 a.m. and 1, 2, 3 and 4 p.m.'),
+
+N('robert-toombs-house-washington-ga','Robert Toombs House','Washington','ga','mansion','standing',33.73616,-82.73386,'exact','open','drive','','1794–1801',
+  'A frame house put up between 1794 and 1801 by a doctor, Joel Abbott, and from 1837 the home of Robert Toombs. He was a United States senator who argued for compromise until 1860, then turned to secession and became the Confederacy\'s secretary of state and a general. He owned a plantation, defended the spread of slavery, and lived here until he died in 1885.',
+  look='A white two-story house on a high basement, fronted by a two-story row of fluted Doric columns that Toombs added with the west wing; the east wing is from after the Civil War. The Landmark form of 1973 describes cast-iron gas chandeliers, once fed by his own gas plant, and his library with leather-trimmed bookcases.',
+  accn='A state historic site at 216 East Robert Toombs Avenue, managed by Wilkes County. Guided tours $10, self-guided $8. Hours are from the state parks page.',
+  links=[W('Robert Toombs House State Historic Site'), NHL('72000410','Robert Toombs House'), ['Georgia State Parks: Robert Toombs House','https://gastateparks.org/RobertToombsHouse']],
+  conf=None, th=None, thn=None, brick='?', hours='Thursday to Saturday 10 a.m. to 4 p.m.; closed Thanksgiving, Christmas and New Year\'s Day'),
+
+N('tupper-barnett-house-washington-ga','Tupper-Barnett House','Washington','ga','mansion','standing',33.73730,-82.74103,'exact','view','drive','','c1832–c1860',
+  'A house of about 1832, built by William H. Pope, that was wrapped in columns some thirty years later. In 1853 it was given to Henry Allen Tupper, minister of the Baptist church in Washington, by his father-in-law. About 1860 he had a two-story colonnade put round all four sides, so well joined that it looks original. No record names the designer.',
+  look='A white frame house inside eighteen fluted Doric columns, which stand on brick piers and make a covered walk below the porch. A stair rises from both sides to a door with an oval fanlight, and there is a second door above it with an iron balcony. The iron fence in front came from a house in Augusta.',
+  hook='Eighteen columns, all the way round the house.',
+  accn='At 101 West Robert Toombs Avenue, on the corner of Allison Street. No page read says it opens to visitors: treat it as private and look from the sidewalk.',
+  links=[W('Tupper-Barnett House'), NHL('72000411','Tupper-Barnett House')],
+  conf=None, th=None, thn=None, brick='?', builder='William H. Pope',
+  archw='The Landmark form: "Federal style house built by William H. Pope c. 1832"; no record names the designer of the colonnade'),
+
+N('hickory-hill-thomson-ga','Hickory Hill (Thomas E. Watson House)','Thomson','ga','mansion','standing',33.47075,-82.51191,'exact','open','drive','','c1864–1904',
+  'The estate of Thomas E. Watson, a founder of the Populist Party and its candidate for vice president in 1896. In the 1890s he urged white and Black farmers to stand together; beaten, he turned against that cause and helped stir up the hatreds of the early 1900s. He bought the house, built about 1864, in 1900 and remade it before moving in during 1904. In 1910 he set up his own printing plant on the grounds and poured out papers and books until it burned in 1917.',
+  look='A white frame house with a full-height porch on fluted Ionic columns and verandas on the other sides. Watson gave it the first electric light and indoor plumbing in Thomson. The log cabin of 1820 where he was born has been moved here from three miles away. The grounds are about 70 acres of woods.',
+  accn='Owned by the Watson-Brown Foundation, 502 Hickory Hill Drive. Book a house tour ahead at (706) 595-7777: walk-ups cannot always be taken. Hours are from its own page.',
+  links=[W('Thomas E. Watson House'), NHL('76002144','Thomas E. Watson House'), ['Hickory Hill: visitor information','https://hickory-hill.org/visitor-info']],
+  conf=None, th=None, thn=None, brick='?', hours='Weekdays: grounds 8 a.m. to 5 p.m., house tours between 10 a.m. and 4 p.m.; closed weekends and major holidays'),
+
+N('new-echota-cherokee-capital-calhoun','New Echota, the Cherokee Capital','Calhoun','ga','town','standing',34.53888,-84.90794,'site','open','walk','','1825–1838',
+  'The capital of the Cherokee Nation from 1825, with a council house, a supreme court and a print shop that brought out the Cherokee Phoenix, a newspaper in English and Cherokee, from 1828. In 1835 a treaty signed here, over the objections of John Ross, who spoke for the great majority of the Cherokee, gave the pretext for driving the Cherokee west on the Trail of Tears. The town vanished under farmland until its place was found again in 1953; the state rebuilt part of it and opened the site in 1962.',
+  look='One building is original: the frame house and mission school that the missionary Samuel Worcester built in 1827, restored from a near ruin. The Council House, the Supreme Court and the print shop are reconstructions, and the Vann Tavern belonged to the Cherokee chief James Vann and was moved here from Forsyth County in 1955. There are also farm buildings, the old cemetery and a museum.',
+  hook='A whole capital was lost in a cornfield until 1953.',
+  accn='New Echota State Historic Site, 1211 Chatsworth Highway NE (Highway 225), run by Georgia State Parks, which invites visitors. An easy walk over open ground from the museum. Call for guided tour times. The buildings and grounds shut at 4:45 p.m.',
+  links=[W('New Echota'), NHL('70000869','New Echota'), ['Georgia State Parks: New Echota','https://gastateparks.org/NewEchota']],
+  conf='', th=[34.54102,-84.90896], thn='Museum and visitor parking, off Highway 225', brick='?', hours='Tuesday to Saturday 9 a.m. to 5 p.m.; Sunday 1 to 5 p.m., April to November only; closed Thanksgiving, Christmas and New Year\'s Day'),
+
+N('little-white-house-warm-springs','Little White House (Warm Springs Historic District)','Warm Springs','ga','house','standing',32.88140,-84.68761,'exact','open','walk','','1932',
+  'The cottage Franklin Roosevelt had built in 1932 near the warm springs where he went for his polio, and where he died. He first came in 1924, bought the run-down resort and turned it into a hospital for polio patients. On April 12, 1945, he was sitting for a portrait by the fireplace when he had a stroke, and he died in the bedroom that afternoon. The unfinished portrait is on show here.',
+  look='A six-room house of white clapboard with a small four-column porch, with the guest house of 1933 and the garage and servants\' quarters beside it. The rest of the district is the hospital he founded, about half a mile north, still at work: Georgia Hall of 1933, long and low in whitewashed brick with a Doric porch, courtyards joined by covered walks, patients\' cottages, and the treatment pools of about 1928 beside the highway. Henry Toombs designed most of it.',
+  hook='The cottage where Franklin Roosevelt died, and his unfinished portrait.',
+  accn='Georgia State Parks, 401 Little White House Road. As read in December 2026, the cottage, guest house and servants\' quarters are closed for renovation and the pools and their museum are shut for repairs; the main museum, the grounds and the portrait exhibit stay open. Call 706-655-5870 before a long drive. The hospital to the north is a working one, not a sight to walk into.',
+  links=[W('Warm Springs Historic District'), NHL('74000694','Warm Springs Historic District'), ['Georgia State Parks: Little White House','https://gastateparks.org/LittleWhiteHouse']],
+  conf=None, th=[32.88248,-84.68600], thn='Visitor parking at the Roosevelt museum', brick='no', hours='Daily 9 a.m. to 4:45 p.m., last ticket 4:30 p.m.; closed Thanksgiving, Christmas and New Year\'s Day. The cottage itself is shut for renovation',
+  arch='Henry Toombs', archw='The Landmark form gives the architect of the district as "Principally Henry Toombs"'),
+
+N('pine-mountain-tavern-fdr-state-park','Pine Mountain State Park and Tavern (F. D. Roosevelt State Park)','Pine Mountain','ga','inst','standing',32.83761,-84.81572,'exact','open','drive','','1933–1941',
+  'A mountaintop park built by the Civilian Conservation Corps, close to Franklin Roosevelt\'s cottage at Warm Springs and pushed along by him. Up to 400 young men in two camps built the ridge road, two lakes, cabins and a stone-lined swimming pool whose outline suggests a bell. The Pine Mountain Tavern of about 1935, their showpiece at the top of the road, rented rooms and served meals. This is now the western half of F. D. Roosevelt State Park, and it is a National Historic Landmark.',
+  look='The tavern, later called the FDR Inn, looks like an old stone farmhouse: rough fieldstone from buff to reddish brown, dark-stained wood, and ironwork forged by the crews. It is now the park office. The same stone runs through the cabins, walls, bathhouse and pool below on Route 354. Overlooks along the ridge road look out over the plain.',
+  accn='F. D. Roosevelt State Park, 2970 Georgia Highway 190, run by Georgia State Parks. There is a parking fee. The pool opens in season for an extra fee. Hours are from the park\'s own page.',
+  links=[W('Pine Mountain State Park'), NHL('97001273','Pine Mountain State Park'), ['Georgia State Parks: F. D. Roosevelt State Park','https://gastateparks.org/FDRoosevelt']],
+  conf=None, th=None, thn=None, brick='no', hours='Park daily 7 a.m. to 10 p.m.; office in the tavern 8 a.m. to 5 p.m.',
+  builder='Civilian Conservation Corps', archw='The Landmark form, of the tavern: "Architect/Builder: National Park Service/CCC"'),
+]
+
+PIN_NOTES={
+'mlk-birth-home-district-atlanta':'The outline named King Birth Home in OpenStreetMap; the aerial shows a narrow house roof there on the south side of Auburn Avenue, where the Landmark form places number 501.',
+'sweet-auburn-historic-district-atlanta':'Set on Auburn Avenue between Big Bethel Church and the Odd Fellows Building, both named in OpenStreetMap; the aerial shows the street and both roofs, with building work on the block to the south.',
+'juliette-gordon-low-birthplace-savannah':'The outline named in OpenStreetMap; the aerial shows the gray hipped roof on the corner of Bull Street and the formal garden to the east.',
+'owens-thomas-house-savannah':'The outline named in OpenStreetMap, moved to the middle of the hipped roof seen on the aerial, on the east side of Oglethorpe Square.',
+'telfair-academy-savannah':'The outline named in OpenStreetMap, moved about 20 m onto the large white roof seen on the aerial on the west side of Telfair Square.',
+'scarbrough-house-savannah':'The outline named in OpenStreetMap, moved about 18 m onto the white roof seen on the aerial, with the walled garden to its north.',
+'old-medical-college-augusta':'The outline named in OpenStreetMap, moved onto the roof; the aerial shows the dome in the middle of it.',
+'meadow-garden-augusta':'Wikipedia\'s coordinate, moved a few meters onto the roof; the aerial shows the house in its garden beside the canal.',
+'woodrow-wilson-boyhood-home-augusta':'Wikipedia\'s coordinate; the aerial shows the blue-gray metal roof on the north corner of Seventh and Telfair Streets.',
+'robert-toombs-house-washington-ga':'The outline named in OpenStreetMap, moved about 12 m onto the white roof seen on the aerial.',
+'tupper-barnett-house-washington-ga':'Wikipedia\'s coordinate; the aerial shows the square roof with column shadows along the front, on the corner of Allison Street.',
+'hickory-hill-thomson-ga':'Wikipedia\'s coordinate, moved about 27 m onto the front part of the large gray roof seen on the aerial in the woods.',
+'new-echota-cherokee-capital-calhoun':'On the rebuilt Supreme Court named in OpenStreetMap, in the middle of the site; its small roof shows on the aerial. The parking point is the paved strip by the highway beside the museum.',
+'little-white-house-warm-springs':'The outline named in OpenStreetMap, moved onto the roof; the aerial shows the green-gray roof and the curved deck behind it.',
+'pine-mountain-tavern-fdr-state-park':'The outline named Park Office in OpenStreetMap, moved onto the older west part of the roof seen on the aerial.',
+}

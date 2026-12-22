@@ -1,0 +1,22 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'alvin-york-farm-pall-mall':{'material':('wood', 'National Register form: two-and-a-half-story frame house painted white, with corbeled red brick end chimneys')},
+ 'beale-street-memphis':{'material':('brick', 'National Register form: walls brick, foundation brick')},
+ 'beard-boyhood-home-covington':{'material':('brick', 'National Register form: an attractive two-story brick structure')},
+ 'buffalo-trace-distillery-frankfort':{'material':('brick; stone; log', 'National Register form: brick warehouses, the Dickel Building with a stone first story and brick above, a log clubhouse'), 'now':('working distillery', "The distillery's own page: tours daily")},
+ 'burks-distillery-loretto':{'material':('wood; limestone', 'National Register form: metal-clad wood frame buildings, the still house on limestone block foundations of about 1805')},
+ 'carnton-franklin':{'material':('brick', 'Wikipedia: a red brick house on a raised limestone foundation'), 'now':('museum', 'Battle of Franklin Trust page: open for tours'), 'style':('Federal; Greek Revival', 'Wikipedia: Federal house of 1826, with a Greek Revival portico added in 1847')},
+ 'fort-loudoun-vonore':{'fire':('1761 ruin', 'National Historic Landmark form: the fort was destroyed by fire in 1761'), 'material':('log', 'National Historic Landmark form: a palisade of logs set at an angle, 15 feet high')},
+ 'hermitage-hotel-nashville':{'floors':('10', 'National Register form: ten floors'), 'material':('brick; terracotta', 'National Register form: walls of brick and polychrome terra-cotta'), 'style':('Beaux-Arts', 'Wikipedia: Beaux-Arts')},
+ 'hiram-masonic-lodge-franklin':{'floors':('3', 'Wikipedia: the first three-story building west of the Alleghenies'), 'masonic':('lodge', 'Wikipedia: built as the Masonic hall and still used by the lodge'), 'material':('brick', 'National Register form: three-story building of brick with a battlemented front'), 'style':('Gothic Revival', 'National Register form and Wikipedia: Gothic Revival front')},
+ 'keeneland-race-course-lexington':{'material':('limestone', "National Register form: Keene's building of Kentucky limestone quarried on the farm")},
+ 'lincoln-hall-berea':{'material':('brick', 'National Register form: three-story brick building'), 'now':('college offices', "Wikipedia: the president's office and other administrative functions"), 'style':('Romanesque Revival', 'Wikipedia: a brick building with modest Romanesque styling')},
+ 'polk-home-columbia':{'material':('brick', 'National Historic Landmark form: two-story brick house'), 'now':('museum', "The museum's own page: open for tours"), 'style':('Federal', 'National Historic Landmark form: a Federal style house')},
+ 'sun-studio-memphis':{'material':('brick', 'National Historic Landmark form: front of brick in variegated shades of brown, from cream to terra cotta to dark brown'), 'now':('recording studio and museum', "Sun Studio's own page: tours daily")},
+ 'the-hermitage-nashville':{'fire':('1834 rebuilt', 'Wikipedia and the National Historic Landmark form: a chimney fire in 1834 seriously damaged the house, which was rebuilt on its foundation'), 'material':('brick', 'National Historic Landmark form: a two-story brick house, the front painted white to hide smoke damage'), 'now':('museum', "The Hermitage's own page: open for tours")},
+ 'wendover-hyden':{'built_as':('home and headquarters of a nursing service', 'National Register form: built by Mary Breckinridge as her home and the Frontier Nursing Service headquarters'), 'material':('log', 'National Register form: walls log, foundation sandstone, stone chimneys with terracotta chimney pots'), 'now':('inn and retreat', "Wendover's own page: lodging and tours by arrangement")},
+ 'whitney-young-birthplace-simpsonville':{'material':('wood', 'National Register form and Wikipedia: two-story frame house with clapboard walls'), 'now':('museum', 'Wikipedia: a house museum managed by the Lincoln Foundation')},
+ 'wynnewood-castalian-springs':{'built_as':('stagecoach inn', 'Wikipedia: built in 1828 to serve as a stagecoach inn'), 'material':('log', 'National Historic Landmark form: main house of white oak logs, 110 feet long and 22 feet wide')},
+ 'zachary-taylor-house-louisville':{'material':('brick', 'Wikipedia: a red brick house of two and a half stories')},
+}
