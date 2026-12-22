@@ -50,6 +50,23 @@ try:
     o,b,c=scene(T,'clash'); write(c,'index.html','somebody else\n'); git(c,'add','-A'); git(c,'commit','-q','-m','clash'); git(c,'push','-q','origin','HEAD:main'); rc,out=push(b,T)
     ok('the same file changed on both sides: nothing is published, the run still ends green, and says so',rc==0 and 'pushed=no' in out and 'pushed=yes' not in out and git(o,'show','main:index.html')=='somebody else',out)
     ok('and the checkout is not left half way through',not os.path.exists(os.path.join(b,'.git','rebase-merge')) and not os.path.exists(os.path.join(b,'.git','rebase-apply')))
+    # 6. main moves WHILE the built files are being sent. The push was a fast-forward when it began, so git sends everything, and only when the server
+    #    goes to move main does it find main is no longer where the push expected: "remote rejected ... cannot lock ref 'refs/heads/main': is at X but
+    #    expected Y". That is main having moved, said a third way, and it is the likely way when sending the built site takes minutes: the first real
+    #    run after the script went in (December 22, 2026, site run 2568) met exactly this on its second push, took it for some other failure and ended
+    #    red with nothing published. Here the origin's own update hook moves main the first time a push reaches it.
+    def racing(o,c,branch='waiting'):
+        git(c,'push','-q','origin','HEAD:refs/heads/'+branch)
+        h=os.path.join(o,'hooks','update'); os.makedirs(os.path.dirname(h),exist_ok=True)
+        open(h,'w').write('#!/bin/sh\nunset GIT_QUARANTINE_PATH\nif [ "$1" = refs/heads/main ] && [ ! -e moved-once ]; then : > moved-once; git update-ref refs/heads/main refs/heads/%s; fi\nexit 0\n'%branch); os.chmod(h,0o755)
+    o,b,c=scene(T,'during'); write(c,'source/tools/data_b.py','B\n'); git(c,'add','-A'); git(c,'commit','-q','-m','a batch of places'); racing(o,c); rc,out=push(b,T)
+    ok('(the scene is the real one: the first push is turned away with "cannot lock ref")',os.path.exists(os.path.join(o,'moved-once')),out)
+    ok('main moved while the built files were being sent: that is main having moved too, and the built files are published on top of it',rc==0 and 'pushed=yes' in out and git(o,'show','main:index.html')=='new site' and git(o,'show','main:source/tools/data_b.py')=='B',out)
+    ok('and the merge that landed meanwhile is under the build, whole',git(o,'log','--format=%s','main').split('\n')[:3]==['Site build 2 (from abc1234)','a batch of places','first'],git(o,'log','--format=%s','main'))
+    # 7. as it happened: main had moved before the push (turned away at once), and moved again while the second push was being sent
+    o,b,c=scene(T,'twice-during'); write(c,'source/tools/data_b.py','B\n'); git(c,'add','-A'); git(c,'commit','-q','-m','one'); git(c,'push','-q','origin','HEAD:main')
+    write(c,'notes/x.md','n\n'); git(c,'add','-A'); git(c,'commit','-q','-m','two'); racing(o,c); rc,out=push(b,T)
+    ok('moved before the push and again during the next one: still published, with both merges under it',rc==0 and 'pushed=yes' in out and os.path.exists(os.path.join(o,'moved-once')) and git(o,'log','--format=%s','main').split('\n')[:4]==['Site build 2 (from abc1234)','two','one','first'],out+' | '+git(o,'log','--format=%s','main'))
     # 5. a push refused for any other reason is an error, as before
     o,b,c=scene(T,'broken'); git(b,'remote','set-url','origin','file://'+os.path.join(T,'no-such-repository.git')); rc,out=push(b,T)
     ok('a push that fails for another reason ends the run red',rc!=0 and 'pushed=yes' not in out and '::error::' in out,out)

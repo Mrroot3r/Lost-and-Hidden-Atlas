@@ -13,11 +13,15 @@
 # publishes nothing, as before, and the next run does (test: tools/site_push_test.py).
 set -u
 ERR="${RUNNER_TEMP:-/tmp}/site_push.err"
-moved() { grep -q "fetch first\|non-fast-forward" "$ERR"; }
+# Git says "main moved" three ways. Two come before anything is sent ("fetch first", "non-fast-forward"). The third comes after: the push
+# was a fast-forward when it began, the built files were sent (minutes of it), and when the server went to move main it found main elsewhere:
+# "remote rejected ... cannot lock ref 'refs/heads/main': is at X but expected Y". With merges every few minutes that is the likely one, and
+# the first real run of this script (December 22, 2026, site run 2568) met it on its second push and ended red, nothing published.
+moved() { grep -q "fetch first\|non-fast-forward\|cannot lock ref.*but expected" "$ERR"; }
 refused() { cat "$ERR"; echo "::error::The built site could not be pushed to main (the reason is above). The site was NOT updated. A session can publish the old way with FULL=1 tools/publish.sh."; exit 1; }
 if git push origin HEAD:main 2> "$ERR"; then echo "pushed=yes"; exit 0; fi
 moved || refused
-for i in 1 2 3; do
+for i in 1 2 3 4 5; do      # five: each try that loses the race has sent the built files for nothing, and a busy afternoon loses several
   if ! git fetch -q origin main 2> "$ERR"; then cat "$ERR"; break; fi
   if ! git rebase -q FETCH_HEAD > "$ERR" 2>&1; then
     cat "$ERR"; git rebase --abort > /dev/null 2>&1 || true
