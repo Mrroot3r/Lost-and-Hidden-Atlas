@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'adams-county-courthouse-friendship':('', '', '1914', 'completed', 'National Register form: built 1913 to 1914', ''),
+ 'ashland-county-courthouse-ashland':('', '', '1915', 'completed', 'National Register form: completed in 1915', 'Courthouses.co gives 1915 to 1916'),
+ 'bayfield-county-courthouse-washburn':('', '', '1896', 'completed', 'Wikipedia: construction began in 1894 and was completed in 1896', '', '1894'),
+ 'crawford-county-courthouse-prairie-du-chien':('', '', '1868', 'completed', 'National Register form: built 1867 to 1868', ''),
+ 'florence-county-courthouse-jail-florence':('', '', '1890-01', 'completed', 'National Register form: work began about June or July 1889, turned over to the county in January 1890', 'Courthouses.co gives 1887 to 1889', '1889'),
+ 'geiger-building-old-polk-county-courthouse-osceola':('', '', '1875', 'completed', 'National Register form: built 1874 to 1875; second story 1880', ''),
+ 'grant-county-courthouse-lancaster':('', '', '', '', 'National Register form: construction began in 1902', '', '1902'),
+ 'juneau-county-courthouse-mauston':('', '', '1941', 'completed', 'National Register form: first half begun in 1938 and done in April 1939, second half done in 1941', '', '1938'),
+ 'kenosha-county-courthouse-jail-kenosha':('', '', '1925', 'completed', 'National Register form: completed in 1925', ''),
+ 'lafayette-county-courthouse-darlington':('', '1905', '1907', 'completed', 'National Register form: cornerstone 1905, built 1905 to 1907', ''),
+ 'marquette-county-courthouse-jail-montello':('', '', '1916-10', 'completed', 'National Register form: completed in October 1916', 'Wikipedia gives 1918'),
+ 'old-bayfield-county-courthouse-bayfield':('', '', '1884', 'completed', 'National Register form: the structure was completed in 1884', ''),
+ 'old-green-lake-county-courthouse-green-lake':('', '', '1899', 'completed', 'National Register form: finished in the summer of 1899', 'Courthouses.co gives 1899 to 1900'),
+ 'old-iron-county-courthouse-hurley':('', '', '1893', 'completed', 'National Register form: begun as a town hall in 1892, completed late in 1893', ''),
+ 'old-ozaukee-county-courthouse-port-washington':('', '', '1902', 'opened', 'Wikipedia: opened in 1902', ''),
+ 'old-st-croix-county-courthouse-hudson':('', '', '1900-06', 'dedicated', 'National Register form: dedicated in June 1900', ''),
+ 'oneida-county-courthouse-rhinelander':('', '1908-11', '1910', 'completed', 'National Register form: cornerstone laid in November 1908, most of the work from spring 1909, completed in 1910', ''),
+ 'sheboygan-county-courthouse-sheboygan':('', '1933', '1934-08', 'dedicated', 'National Register form: cornerstone in the fall of 1933, dedicated in August 1934', ''),
+ 'taylor-county-courthouse-medford':('', '', '1914-09-09', 'dedicated', 'National Register form: begun in 1913, dedicated September 9, 1914', '', '1913'),
+ 'vernon-county-courthouse-viroqua':('', '', '1880-11', 'opened', 'National Register form: contract of March 25, 1880, opened in November 1880', ''),
+ 'winnebago-county-courthouse-oshkosh':('', '', '1938-07-27', 'dedicated', 'National Register form: dedicated July 27, 1938', ''),
+}
