@@ -1,0 +1,11 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'carpenter-paper-company-billings':('Curtis Oehme', '', 'Western Montana News, September 7, 2025, read in a browser: the Carpenter Paper Company warehouse in Billings was designed by architect Curtis Oehme in 1917'),
+ 'georgia-state-tb-sanatorium-alto-ga':('', '', 'Later: Gainesville Times column, in a browser: one sentence shows (the sanitarium opened in 1911) and then the page asks the reader to register, so it was left; the Digital Library of Georgia record nge_ngen_m-10693, read, names nobody'),
+ 'hermits-castle-erving':('', '', 'Later: The DCR management plan at mass.gov/doc/erving-state-forest-draft-rmp/download is a file download, which the browser job does not start, so it was not opened; Athol Daily News, March 23, 2020, read in a browser, names no builder'),
+ 'janesville-carnegie-library-senior-center':('', '', "Looked: City of Janesville's page History of Senior Center Building, read in a browser: built as the city's library in 1902 through the Carnegie Foundation, a library until 1968, the Senior Center alone since 1981, renovated and enlarged by January 2000; it names no architect or builder"),
+ 'macomb-carnegie-library':('', '', "Looked: Visit Forgottonia's page on the Andrew Carnegie Macomb Public Library, read in a browser: the library opened in the new Carnegie building at 235 South Lafayette Street on October 28, 1904; it names no architect or builder"),
+ 'pinecrest-sanitarium-beckley-wv':('', '', "Looked: Living New Deal's page on the Pinecrest Sanitarium addition, read in a browser: the Public Works Administration funded construction (project W. Va.-1126-DS) and the marker says opened 1930, capacity increased 1938; it names no architect or builder"),
+ 'st-boniface-church-lafayette':('', '', "Looked: Lafayette Catholic School System's history page (lcss.org/history), read in a browser: a timeline that gives the first St. Bonifacius Church at 10th and Ferry in 1854 and the second church at Ninth and North in 1863; it names no architect or builder"),
+}
