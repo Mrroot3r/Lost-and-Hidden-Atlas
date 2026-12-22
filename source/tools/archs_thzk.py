@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'cedar-island-light-east-hampton':('', '', "Looked: the Suffolk County Parks page for Cedar Point County Park, read in a browser, says only that the lighthouse 'stood on an island 200 yards from shore when it was built in 1860' and names nobody; Wikipedia, read earlier, names nobody"),
+ 'mission-rosario-goliad':('', '', "Looked: the Handbook of Texas entry, read in a browser, names no architect or builder: it says the mission was established in November 1754 by Father Juan de Dios Camberos, that Captain Ramirez lent nine soldiers 'for assistance in construction', and that Father Jose Francisco Juadenes began rebuilding in 1791, when a new church of stone and plaster was completed; Wikipedia, the HMdb panels, TPWD and the Austin Chronicle, read earlier, name nobody"),
+ 'muskingum-lock-10-zanesville':('', '', 'Looked: the Visit Zanesville page for Dam and Lock No. 10, read in a browser, gives only an address, a telephone number and a line about taking the canal past the dam, and names nobody; the other sources, read earlier, name nobody for the original lock'),
+ 'niles-carnegie-library':('', '', "Later: newspapers.com page 366843188 showed a robot check ('Performing security verification') in the browser and was left alone; the Detroit Public Library postcard page did not load in one try"),
+ 'richland-furnace-oh':('', '', "Looked: the Abandoned page for Richland Furnace, read in a browser, names no builder: it says 'McClanberg and his associates established it in 1854' and that the works were held by the Cincinnati Furnace Company with Westfall, Stewart and Dungan and managed by J. B. Royer (owners and a manager, surnames only); Wikipedia and Waymarking, read earlier, name nobody in full"),
+ 'wilberforce-university-carnegie-library':('', '', 'Later: Ohio Memory record (ohiopix.org/record-display/p16007coll98/315) loaded in the browser with no text on the page; Clio and the HMdb marker, read earlier, name nobody'),
+}
