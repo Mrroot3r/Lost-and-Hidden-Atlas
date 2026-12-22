@@ -1,9 +1,9 @@
 # brick-hzjx-2
 
-Red-brick job, 18 answers and 5 parked from 40 handed out, by looking at the saved picture for each. Wikimedia refused pictures often (HTTP 429), so the session went slowly and stopped at about 23 places.
+Red-brick job, 13 answers and 5 parked from 40 handed out, by looking at the saved picture for each. Wikimedia refused pictures often (HTTP 429), so the session went slowly and stopped at about 23 places.
 
-Answers: yes 3, some 1, no 10 (yes/some/no by red brick only), parked 5 (not on the map).
-Colours: red 4, none 8 (stone, wood or metal, no brick), painted 1, maybe 2 (pale or painted walls a picture cannot settle).
+Answers: yes 3, some 1, no 9 (yes/some/no by red brick only), parked 5 (not on the map).
+Colours: red 4, none 6 (stone, wood or metal, no brick), painted 1, maybe 2 (pale or painted walls a picture cannot settle).
 Materials recorded with the answer: brick, stone, cobblestone, wood (tools/facts_xkwx.py).
 Left unset: about 22 of the 40, because the article has no picture (Mechanics Building Pueblo, Rokeby, Parmley House, Vale Tunnel, Scotia depot, 1413 Lafayette, Missouri Town, IOOF Marlinton) or Wikimedia refused the fetch (Albany Rural Cemetery, Blakeley, McPherson Terrace, Orchard Park station), and the rest were not reached.
 
