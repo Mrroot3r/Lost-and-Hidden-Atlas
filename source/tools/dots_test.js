@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
   // ---- the picture is how the app comes, with the owner's choices as its starting values; the old way is the switch
   let p=await open(PH); await view(p,7); let s=await settle(p);
   ok('as the app comes, the pins are one picture: no pin elements, and every place painted at the 50-mile view with no discs',s.cv===1&&s.pins<=3&&s.discs===0&&s.discsP===0&&s.n>1500,JSON.stringify(s));
-  ok('its starting values are the ones the owner chose: tiny pins far out, bubbles from the 100-mile view, gathered close together',s.tiny===0.55&&await p.evaluate(()=>{ const P=window.__atlasDotsTest.pref; return P('dotsFrom')===6&&P('dotsTiny')===55&&P('clusPx')===40&&P('pinLook')==='icon'&&P('iconFrom')===11&&P('iconSize')===22; }),JSON.stringify(s));
+  ok('its starting values are the ones the owner chose: tiny pins far out, bubbles from the 100-mile view, gathered close together, dots from the 50-mile view',s.tiny===0.55&&await p.evaluate(()=>{ const P=window.__atlasDotsTest.pref; return P('dotsFrom')===6&&P('dotsTiny')===55&&P('clusPx')===40&&P('pinLook')==='icon'&&P('iconFrom')===7&&P('iconSize')===22; }),JSON.stringify(s));
   await pref(p,'dots',false); s=await settle(p);
   ok('switched off, the old way: no picture, and the 50-mile view shows the numbered discs as elements',s.cv===0&&s.n===null&&s.discs>0,JSON.stringify(s));
   await pref(p,'cluster',false); await view(p,9); const old9=await settle(p);
@@ -98,7 +98,7 @@ const { chromium } = require('playwright');
   let rw=await rows();
   ok('Settings: the choices are folded away until asked for',rw.every(x=>!x)&&await p.evaluate(()=>!!document.querySelector('#set-dots-more summary')),JSON.stringify(rw));
   await p.click('#set-dots-more summary'); await p.waitForTimeout(250); rw=await rows();
-  ok('Settings: opened, there are six: where bubbles start, how far they reach, how small pins get, icons or stars, where icons give way to dots, how large icons are',rw.every(x=>x)&&/^6:/.test(rw[0])&&/Never/.test(rw[0])&&/100 mi/.test(rw[0])&&/^icon:/.test(rw[3])&&/Stars/.test(rw[3])&&/^11:/.test(rw[4])&&/3 mi/.test(rw[4])&&/^22:/.test(rw[5]),JSON.stringify(rw));
+  ok('Settings: opened, there are six: where bubbles start, how far they reach, how small pins get, icons or stars, where icons give way to dots, how large icons are',rw.every(x=>x)&&/^6:/.test(rw[0])&&/Never/.test(rw[0])&&/100 mi/.test(rw[0])&&/^icon:/.test(rw[3])&&/Stars/.test(rw[3])&&/^7:/.test(rw[4])&&/3 mi/.test(rw[4])&&/50 mi/.test(rw[4])&&/100 mi/.test(rw[4])&&/^22:/.test(rw[5]),JSON.stringify(rw));
   await p.selectOption('#set-dotsFrom','0'); await p.waitForTimeout(400); await p.click('#sheet-x'); await view(p,6); s=await settle(p);
   ok('Settings: choosing "Never" there takes the bubbles off the 100-mile view',s.discsP===0&&s.n>2500,JSON.stringify(s));
   await p.click('#lb-opt'); await p.click('#sheet-set'); await p.waitForTimeout(300); await p.evaluate(()=>document.querySelector('#set-dots').click()); await p.waitForTimeout(500);
@@ -118,11 +118,12 @@ const { chromium } = require('playwright');
   await pref(p,'iconSize',26); const large=await lonePin(); await pref(p,'iconSize',18); const sml=await lonePin(); await pref(p,'iconSize',22);
   const avg=o=>o.pins.reduce((a,q)=>a+wide(q),0)/Math.max(1,o.pins.length);
   ok('how large the icons are is a setting',avg(large)>avg(lp)+1.5&&avg(sml)<avg(lp)-1.5,[avg(sml),avg(lp),avg(large)].map(x=>Math.round(x*10)/10).join(' < '));
-  await view(p,11,TOWN); s=await settle(p); const far11=s.look; await view(p,12,TOWN); s=await settle(p);
-  ok('from the 3-mile view out the pins are plain dots, and icons from the 1-mile view in',far11==='dot'&&s.look==='icon',far11+' at zoom 11, '+s.look+' at zoom 12');
-  await view(p,11,[42.8,-74.05]); await settle(p); lp=await lonePin();
+  // (the owner, December 22, 2026, with the icons on his phone: the dots "should really start at like 50 miles. Because most of the stuff has been pretty viewable")
+  await view(p,7,TOWN); s=await settle(p); const far7=s.look; await view(p,8,TOWN); s=await settle(p);
+  ok('from the 50-mile view out the pins are plain dots, and icons from the 20-mile view in',far7==='dot'&&s.look==='icon',far7+' at zoom 7, '+s.look+' at zoom 8');
+  await pref(p,'iconFrom',11); await view(p,11,[42.8,-74.05]); await settle(p); lp=await lonePin();      /* dots brought in to the 3-mile view, where pins stand apart enough to measure one */
   ok('a dot is small and round, whatever the kind',lp.look==='dot'&&lp.pins.length>=3&&lp.pins.every(q=>wide(q)<=15&&Math.abs(q.box[0]-q.box[1])<=2),JSON.stringify(lp).slice(0,300));
-  await view(p,10,[42.8,-74.05]); await pref(p,'iconFrom',0); s=await settle(p); const never=s.look; await pref(p,'iconFrom',9); s=await settle(p); const at10=s.look; await view(p,9,[42.8,-74.05]); s=await settle(p); const at9=s.look; await pref(p,'iconFrom',11);
+  await view(p,10,[42.8,-74.05]); await pref(p,'iconFrom',0); s=await settle(p); const never=s.look; await pref(p,'iconFrom',9); s=await settle(p); const at10=s.look; await view(p,9,[42.8,-74.05]); s=await settle(p); const at9=s.look; await pref(p,'iconFrom',7);
   ok('where icons give way to dots is a setting: "Never" keeps icons at every distance, "10 miles" keeps them to the 5-mile view',never==='icon'&&at10==='icon'&&at9==='dot',[never,at10,at9].join());
   await view(p,15,TOWN); await pref(p,'pinLook','star'); s=await settle(p); const stars=s.look; await pref(p,'pinLook','icon'); s=await settle(p);
   ok('"Stars and dots" brings back the pins as they were, on the same picture',stars==='star'&&s.look==='icon'&&s.cv===1,stars+' then '+s.look);
