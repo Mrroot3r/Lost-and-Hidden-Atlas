@@ -1,0 +1,26 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'blair-flats-angus-hotel-saint-paul':('', '', '', '', 'Looked: Read the Ramsey County History (Fall 1995) article and the Placeography entry: neither gives a groundbreaking, cornerstone or opening date, only the year built.', ''),
+ 'bonnie-blink-maryland-masonic-homes':('', '', '', '', "Looked: Read the Grand Lodge of Maryland's Maryland Masonic Homes page: it says only that the home began in 1934 as an infirmary and dormitory; no construction or opening dates.", ''),
+ 'first-baptist-church-jackson-mi':('', '', '', '', 'Looked: Read the WKAR report of March 2026 (built in 1872 only) and the Michigan Stained Glass Census page (no start or finish dates).', ''),
+ 'first-congregational-church-lewis-ny':('', '', '', '', 'Later: Wikipedia read gives years only; the Register form is scanned images with no text layer.', ''),
+ 'grace-episcopal-church-cedar-rapids':('', '', '', '', 'Later: crgraceepiscopal.org/our-history reset the connection again; the city marker page read gives no dates.', ''),
+ 'holdrege-carnegie-library-ne':('', '', '', '', "Later: The library's case-for-support PDF reset the connection again; no other source gave dates.", ''),
+ 'hubbell-house-mantorville':('', '', '', '', "Looked: Read Wikipedia and the Hubbell House restaurant's history page: both give only that the present building was built in 1856; no start or finish date.", ''),
+ 'jackson-carnegie-library':('', '', '1906', 'completed', "Wikipedia, Jackson Carnegie Library: 'Construction began in 1903, and was completed in 1906' (years only).", '', '1903'),
+ 'james-m-flake-house-snowflake':('', '', '', '', 'Later: Deseret News read gives no build dates; the Register nomination was not opened this run.', ''),
+ 'leland-hotel-detroit':('', '', '', '', "Later: Wikipedia answered 429 again; the Detroit historic district report PDF answered 403; Historic Detroit's page read gives only opened 1927.", ''),
+ 'ligonier-carnegie-library':('', '', '', '', "Later: in.gov library page answered 404; Wikipedia's Indiana Carnegie list gives only the grant date (April 8, 1907).", ''),
+ 'manhattan-building-muskogee':('', '', '', '', 'Looked: Read Wikipedia, the 1964 Pre-Depression Skyscrapers of Muskogee NRHP form text and a Security Info Watch article: none gives a start or finish date for this building, only the year 1911.', ''),
+ 'manti-carnegie-library-ut':('', '', '1912-01-02', 'dedicated', "Waymarking page on the Manti Carnegie Library (a history of the building): the Manti firm Fredericksen & Son was awarded the construction contract in early September and began work immediately (the page's account is of 1910; the building was projected to be done December 10, 1910); the dedication ceremony that opened the building was held January 2, 1912, and the library opened for business the next day.", "The same page gives 'built in 1910-11'; the projected completion of December 10, 1910 was not met.", '1910-09'),
+ 'morris-guards-armory-atlantic-city':('', '', '', '', "Looked: Read Jersey Digs: says only 'completed in 1901'; no start date or day. The city's inventory PDF was not read.", ''),
+ 'mull-house-coeymans':('', '', '', '', 'Later: Wikipedia read gives years only; the Register form is scanned images with no text layer.', ''),
+ 'norris-house-mccook':('', '', '', '', 'Later: history.nebraska.gov answered 403 again; Wikipedia gave no dates.', ''),
+ 'rose-hill-mansion-fayette':('', '', '', '', 'Later: Historic Geneva page answered 403; Wikipedia read gives years only.', ''),
+ 'safeway-office-warehouse-kansas-city-mo':('', '', '', '', "Looked: Read Wikipedia's article: it gives 1929 only, no start or finish date.", ''),
+ 'st-marys-mission-stevensville':('', '', '', '', "Looked: Read Wikipedia's article on St. Mary's Mission: says construction began under De Smet but gives no dated start or finish for the surviving buildings; the mission's own site gave nothing.", ''),
+ 'washington-park-lake-house-albany':('', '', '', '', "Looked: Read the Washington Park Conservancy page (no dates for the lake house) and Wikipedia's district article (no lake house dates).", ''),
+ 'william-chick-scarritt-house-kc':('', '', '', '', "Looked: Read Wikipedia's article: gives years only, no start or finish dates.", ''),
+ 'wpa-beach-house-gardner-lake':('', '', '', '', "Looked: Read the National Register form (92000826): says there are no exact entries for the beach house's construction dates; it was likely built between April 1937 and May or June 1938. Not a dated start or finish.", ''),
+}
