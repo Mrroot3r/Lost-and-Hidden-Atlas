@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'brooklyn-bridge-nyc':{'material':('limestone; granite', 'Wikipedia: the towers are built of limestone, granite and Rosendale cement')},
+ 'flick-cabin-way-park-custer':{'built_as':('house', "SDPB: Dr. Flick's log home"), 'material':('log', 'SDPB (1881 Courthouse Museum director): a 24 by 16 foot log home')},
+ 'moulin-du-domaine-lotbiniere':{'built_as':('grist mill', "Canada's Historic Places: a water-powered flour mill built in 1799"), 'material':('stone', "Canada's Historic Places and Wikipedia: stone masonry on stone foundations"), 'now':('house', 'Wikipedia: now a private residence')},
+ 'moulin-du-portage-lotbiniere':{'built_as':('grist mill', "Canada's Historic Places: a water-powered seigneurial flour mill"), 'fire':('1988 rebuilt', "Canada's Historic Places and Wikipedia: rebuilt from the masonry left after a fire in 1988"), 'material':('fieldstone', "Canada's Historic Places: walls of fieldstone set in mortar (murs en pierre des champs noyée dans le mortier)"), 'now':('performance hall', 'Wikipedia: now used as a performance hall')},
+ 'oldtown-covered-bridge-ky':{'cost':('$4,000', 'Kentucky historical marker 1585: completed in 1880 at a cost of $4,000'), 'material':('wood', "Wikipedia files it among Kentucky's wooden bridges; the Kentucky Atlas calls it a double post and brace bridge")},
+ 'sears-roebuck-complex-dallas':{'built_as':('mail-order plant and store', 'The Dallas Morning News, 2019: Sears distribution center and department store'), 'cost':('$625,000', 'The Dallas Morning News, 2019: in 1913 the company spent $625,000 to add a nine-story facility'), 'floors':('9', 'The Dallas Morning News, 2019: the nine-story 1913 building'), 'material':('brick', 'The Dallas Morning News, 2019: the historic red-and-white brick buildings'), 'now':('apartments and shops', 'The Dallas Morning News, 2019: 457 loft-style apartments and retail shops')},
+}
