@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'barbour-county-courthouse-philippi':('', '', '', '', "Looked: Register form read: 'construction and completion 1903-05', contractor in 1903; no cornerstone or finish day.", ''),
+ 'bell-laboratories-westbeth-manhattan':('', '', '', '', 'Looked: Wikipedia and westbeth.org history read: only the reopening as Westbeth in 1970; no dates for the 1896-98 building.', ''),
+ 'bigelow-house-findlay':('', '', '', '', "Looked: Wikipedia read: only 'Houses completed in 1889' category and the write-up's years; no cornerstone or finish date.", ''),
+ 'congress-hall-philadelphia':('', '', '', '', 'Later: Wikipedia 429; nps.gov pages opened but give no construction dates.', ''),
+ 'creek-county-courthouse-sapulpa':('', '', '', '', 'Looked: National Register nomination form and courthouses.co read: give 1914-1915 and cost only; no cornerstone, groundbreaking or finish date.', ''),
+ 'fayette-county-courthouse-fayetteville-wv':('', '', '', '', "Looked: Register form read: 'constructed in 1894-95'; no cornerstone, ground or finish date.", ''),
+ 'francis-hopkinson-house-bordentown':('', '', '', '', 'Later: Wikipedia 429; NHL form npgallery answered 504.', ''),
+ 'henry-t-sloane-house-manhattan':('', '', '1896', 'completed', "Wikipedia 'Henry T. Sloane House' infobox (wikitext read): construction_start_date 1894, completion_date 1896; years only, no day or month given.", '', '1894'),
+ 'john-f-kennedy-birthplace-brookline':('', '', '', '', 'Looked: Landmark form read: house erected after an April 1908 subdivision survey; no start or finish date.', ''),
+ 'john-paul-jones-house-portsmouth':('', '', '', '', "Looked: Portsmouth Historical Society page read: 'built in 1758 for Gregory Purcell'; no start or finish.", ''),
+ 'johnson-ferry-house-washington-crossing':('', '', '', '', 'Looked: American Battlefield Trust page read: no construction dates.', ''),
+ 'kiel-and-morgan-hotel-lynd':('', '', '', '', 'Later: City of Lynd and newspaper pages give only 1871; Minnesota courts page 403, Wikipedia not reached.', ''),
+ 'mary-baker-eddy-house-lynn':('', '', '', '', 'Later: Longyear page read, no construction dates; NHL nomination PDF not opened; Wikipedia not reached.', ''),
+ 'otter-tail-county-courthouse-fergus-falls':('', '', '', '', "Looked: Wikipedia wikitext read: 'completed in 1922'; no start date or cornerstone.", ''),
+ 'red-lake-county-courthouse-red-lake-falls':('', '', '', '', "Looked: Register nomination form and Wikipedia read: only 'constructed 1910' and 'completed in 1911'; no day or start/finish pair.", ''),
+ 'richthofen-castle-denver':('', '', '', '', 'Later: Front Porch article gives only 1887; Wikipedia answered 429 (also raw).', ''),
+ 'sac-county-courthouse-sac-city':('', '', '', '', 'Later: Register form read, years only; Wikipedia answered 429.', ''),
+ 'sarah-orne-jewett-house-south-berwick':('', '', '', '', 'Later: Historic New England 403; NHL form npgallery 504; Wikipedia not reached.', ''),
+ 'sauk-county-courthouse-baraboo':('', '', '', '', 'Looked: Wisconsin survey form and Wikipedia read: give 1906 and cost only; no cornerstone or ground date.', ''),
+ 'the-cliffs-beekman-house-mill-neck':('', '', '', '', 'Later: Wikipedia answered HTTP 429 (also with action=raw); no other source listed.', ''),
+ 'waushara-county-sheriffs-residence-jail-wautoma':('', '', '', '', 'Looked: Wisconsin survey form read: jail built 1908; no month or day for start or finish.', ''),
+}
