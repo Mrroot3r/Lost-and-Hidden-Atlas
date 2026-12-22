@@ -1,0 +1,17 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'brexton-st-josephs-sanitarium-asheville-nc':('', '', "Later: The Park Service's Asheville itinerary page for the Brexton (nps.gov/Nr/travel/asheville/bre.htm), in a browser again: 'Page not found ... Error code: 404'; gone, not blocked."),
+ 'bryan-carnegie-library-tx':('', '', "Later: The Brazos County history PDF (CarnegieLibrary.pdf) opened in the browser's PDF viewer, which gave no text to read; the BCS Public Libraries locations page was read and names nobody."),
+ 'bull-mansion-worcester':('Calvert Vaux', '', "Wikipedia's Grand Army of the Republic Hall (Worcester, Massachusetts), read in a browser: the house of 1876 'was designed by Calvert Vaux'; the 1912 addition for the G.A.R. was designed by the Worcester architect Stephen C. Earle."),
+ 'community-of-christ-auditorium-independence-mo':('', '', "Later: Wikipedia's Auditorium (Community of Christ), read in a browser, names no architect or builder (ground broken 1926, completed 1958). The church's organ visit page (cofchrist.org/visit-auditorium-organ) loaded, but the reader was given only a news teaser and nothing about the building."),
+ 'erie-station-elmira':('', '', "Later: The Library of Congress HAER page (loc.gov/item/ny0497) showed a robot check in the browser ('Performing security verification') and was left alone; elmira-ny.com's postcards page was read and names nobody for the Erie depot."),
+ 'firemans-fountain-chattanooga':('', '', 'Later: The Fountain Square nomination form (npgallery 79002438_text) opened in the browser as a PDF that gave no text to read; the WUTC page of March 2025 was read and names no designer.'),
+ 'ligonier-carnegie-library':('', '', "Later: The Town of Ligonier's library page on in.gov, in a browser again: 'Error - Page Not Found' (the site says its addresses changed); gone, not blocked. Nothing else to read."),
+ 'nj-state-sanatorium-glen-gardner-nj':('', '', 'Later: The New Jersey Natural Lands Trust page (deptest.nj.gov/njnlt/?p=564), in a browser: the navigation ended without loading a page.'),
+ 'old-granville-jail-museum-oxford':('', '', "Later: Granville County's notice (granvillecounty.org/?p=37845), in a browser, now lands on the county's front page: the notice is gone, not blocked. The Oxford Historic District form, read before, names nobody for the jail."),
+ 'public-hospital-1773-williamsburg-va':('', '', "Later: Colonial Williamsburg's Public Hospital page, in a browser: 'Error 404', the address no longer exists (gone, not blocked). Wikipedia's Eastern State Hospital (Virginia) and WYDaily 2014, read before, name nobody."),
+ 'spring-valley-carnegie-library':('', '', "Later: The library's history page (library.springvalleyil.us/?page_id=41), in a browser, was sent on to richardmautinolibrary.org and answered '404 ... Something went wrong': the library has a new site and the old page is gone, not blocked."),
+ 'stephenson-charcoal-kilns-mi':('', '', "Later: The article's page at commons.nmu.edu opened in a browser and its abstract names no builder; the full text is a download, not taken, and the CORE copy (core.ac.uk) again showed a robot check ('Performing security verification') and was left alone."),
+ 'wellsville-carnegie-library-oh':('', '', 'Later: wellsville.sb10.oplin.org/history, in a browser again: the page did not finish loading in one try and was left.'),
+}

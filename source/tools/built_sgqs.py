@@ -1,0 +1,16 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bull-mansion-worcester':('', '', '', '', "Looked: Wikipedia's Grand Army of the Republic Hall (Worcester, Massachusetts), read in a browser: 'built in 1876 as the home of George and Sarah Bull', sold to the G.A.R. in 1912 with an addition; no start or finish date.", ''),
+ 'cabin-run-covered-bridge-point-pleasant':('', '', '', '', "Looked: Wikipedia's Cabin Run Covered Bridge, read in a browser: 'The bridge was built in 1871', and nothing of when work began or ended.", ''),
+ 'center-of-progress-building-nys-fairgrounds':('', '', '', '', "Looked: Wikipedia's New York State Fair, read in a browser: a building plan 'was enacted in 1908 ... During this time, the Manufacturers and Liberal Arts Building, now the Center of Progress Building, was constructed', joined by two others in 1910; it gives no year or date for this building's start or finish.", ''),
+ 'churchill-mansion-darlings-lake':('', '', '', '', "Looked: The Canadian Register's page for Churchill Mansion, read in a browser: construction dates 1889/01/01 to 1890/12/31 and 'built as a summer residence for Aaron Flint Churchill in 1889-1890'; the years only, with no day or month and nothing said of when work began or ended.", ''),
+ 'commercial-hotel-wapella':('', '', '', '', "Looked: The Canadian Register's page for the Commercial Hotel, read in a browser: construction dates 1901/01/01 to 1901/12/31 and 'constructed in 1901 as the Mundell Hotel', which is the year only; no start or finish is stated.", ''),
+ 'estes-flat-iron-building-fall-river':('', '', '', '', "Looked: The Fall River Historical Society's 'Stuck in the Middle' (December 16, 2022), read in full in a browser: 'erected circa 1908 by J. Edmund Estes'; no start or finish date.", ''),
+ 'fountain-green-power-plant-ut':('', '', '', '', "Later: The Park Service's record 89000277 was read in a browser: significant year 1922, architects 'Unknown', and no start or finish date; the nomination itself is offered only as a PDF to download, which was not taken, so it is still unread.", ''),
+ 'goodrich-school-colonie':('', '', '', '', "Looked: Wikipedia's Goodrich School, read in a browser: a brick building 'built about 1922' with a wing 'dated to about 1926'; no start or finish date.", ''),
+ 'jud-christie-covered-bridge-millville':('', '', '', '', "Looked: Wikipedia's Jud Christie Covered Bridge No. 95, read in a browser: 'constructed in 1876' (builder William L. Lanning); no start or finish date.", ''),
+ 'lexington-house':('', '', '', '', "Looked: Wikipedia's Lexington House, read in a browser: 'built for John P. Van Valkenburg in 1883'; no start or finish date.", ''),
+ 'masonic-building-de-soto-ks':('', '', '', '', "Later: The Johnson County survey report of 2009 (kansashistory.gov, a PDF) opened in the browser's PDF viewer, which gave no text to read; nothing was read.", ''),
+ 'walker-charcoal-kiln':('', '', '', '', "Looked: Wikipedia's Walker Charcoal Kiln, read in a browser: it quotes a sign at the kiln, 'constructed around 1880 by Jake and Joe Carmichael'; no start or finish date.", ''),
+}
