@@ -16,7 +16,7 @@ def ok(name,cond,extra=''):
 H='the Register form, section 7: "a two-storey limestone block"'
 P=lambda k,v,h=H: R.problem(k,(v,h))
 
-ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain'},sorted(R.KEYS))
+ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain','trail_look'},sorted(R.KEYS))
 ok('every fact says how it is known',P('material','limestone') is None and P('material','limestone','seen') is not None and R.problem('material','limestone') is not None)
 ok('a key nobody knows is refused',P('colour','red') is not None)
 
@@ -128,11 +128,19 @@ try:
     ok('the refusal says what to do with words that do not fit: the nearest listed value, and the source\'s words in the how','nearest' in o.stderr and 'how' in o.stderr,o.stderr[-260:])
     ok('put_facts writes them with the command\'s own source',rows()['aa']['material']==('brick; limestone','red brick walls; https://example.org/p.jpg') and rows()['aa']['floors'][0]=='3',rows().get('aa'))
     # the hikes with no trail length on file, for a pass that fills them in from the managing agency's pages
-    o=run('hikes'); ok('hikes lists the places that are a hike and have no trail length on file, with where the walk starts and a source',o.returncode==0 and o.stdout.startswith('2 hike(s) have no trail length on file') and 'cc' in o.stdout and 'dd' in o.stdout and 'Meads Mountain Road lot' in o.stdout and 'https://example.org/overlook' in o.stdout and 'no parking point' in o.stdout and 'Old Jail' not in o.stdout,o.stdout+o.stderr)
+    o=run('hikes'); ok('hikes lists the places that are a hike and have no trail length on file, with where the walk starts and a source',o.returncode==0 and o.stdout.index('  cc ')<o.stdout.index('  dd ') and 'trail_look' in o.stdout and o.stdout.startswith('2 hike(s) have no trail length on file') and 'cc' in o.stdout and 'dd' in o.stdout and 'Meads Mountain Road lot' in o.stdout and 'https://example.org/overlook' in o.stdout and 'no parking point' in o.stdout and 'Old Jail' not in o.stdout,o.stdout+o.stderr)
     o=run('hikes','ny'); ok('hikes ny keeps to one state',o.returncode==0 and o.stdout.startswith('1 hike(s) in New York have no trail length on file') and 'cc' in o.stdout and 'dd ' not in o.stdout,o.stdout+o.stderr)
     o=run('hikes','zz'); ok('a state key nobody has is refused',o.returncode!=0 and 'zz' in o.stderr+o.stdout)
     run('set','cc','trail_len','2.5 miles','the state land page for the mountain: "2.5 miles one way to the ruins"','trail_way','one way','the same page')
     o=run('hikes'); ok('one whose length is recorded is no longer listed',o.returncode==0 and o.stdout.startswith('1 hike(s) have no trail length on file') and 'cc ' not in o.stdout and rows()['cc']['trail_len'][0]=='2.5 mi',o.stdout+o.stderr)
+    # A hike that was looked at and has no length to record (December 21, 2026, when the job was put on a schedule through the owner's
+    # Chrome): without a record of the look the list handed the same places out for ever, the ones nobody can settle first.
+    ok('trail_look is what was read, and begins Looked: or Later:',R.clean('trail_look','Looked: the forest page names the trail and gives no length')=='Looked: the forest page names the trail and gives no length' and R.clean('trail_look','Later: the page showed a robot check')=='Later: the page showed a robot check' and R.clean('trail_look','no idea') is None and R.clean('trail_look','Looked: x') is None)
+    o=run('set','dd','trail_look','Looked: the forest page names the trail and gives no length','read in a browser')
+    ok('a look that found no length is recorded',o.returncode==0 and rows()['dd']['trail_look'][0].startswith('Looked: '),o.stdout+o.stderr)
+    o=run('hikes'); ok('and that hike is not handed out again',o.returncode==0 and o.stdout.startswith('0 hike(s) have no trail length on file') and 'dd' not in o.stdout,o.stdout+o.stderr)
+    o=run('hikes','--looked'); ok('hikes --looked lists the ones looked at, with what was read',o.returncode==0 and 'dd' in o.stdout and 'gives no length' in o.stdout and 'cc ' not in o.stdout,o.stdout+o.stderr)
+    ok('a look is kept in the data and never shown on the map',R.trail(rows()['dd']) is None and 'trail_look' in R.KEYS)
     import ast
     ok('the file it writes is data and nothing else',isinstance(ast.literal_eval(open(f).read().split('FACTS=',1)[1]),dict))
 finally: shutil.rmtree(T,ignore_errors=True)
