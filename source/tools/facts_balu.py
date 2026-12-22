@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'baumgardners-mill-covered-bridge-pequea':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'bitzers-mill-covered-bridge-west-earl':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'buchers-mill-covered-bridge-east-cocalico':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'buck-hill-farm-covered-bridge-warwick':{'material':('wood', 'Wikipedia, Buck Hill Farm Covered Bridge: a Burr arch truss covered bridge with horizontal side boards')},
+ 'colemanville-covered-bridge-martic':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'erbs-covered-bridge-ephrata':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'forrys-mill-covered-bridge-west-hempfield':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'jacksons-sawmill-covered-bridge-bart':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'kauffmans-distillery-covered-bridge-rapho':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'kellers-mill-covered-bridge-ephrata':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'landis-mill-covered-bridge-east-hempfield':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'leaman-place-covered-bridge-paradise':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'lime-valley-covered-bridge-west-lampeter':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'neffs-mill-covered-bridge-strasburg':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'pinetown-covered-bridge-manheim-township':{'material':('wood', 'The marker at the bridge quotes the 1867 specifications: truss of white pine timber, weather-boarded, floored with three inch oak plank')},
+ 'pool-forge-covered-bridge-caernarvon':{'material':('wood', 'Wikipedia, the article on this bridge: wooden Burr arch trusses')},
+ 'red-run-covered-bridge-brecknock':{'material':('wood', 'Wikipedia, Red Run Covered Bridge: a wooden Burr arch truss')},
+ 'schencks-mill-covered-bridge-rapho':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'shearers-covered-bridge-manheim':{'material':('wood', 'Wikipedia, the article on this bridge: wooden Burr arch trusses')},
+ 'siegrists-mill-covered-bridge-rapho':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'weavers-mill-covered-bridge-caernarvon':{'material':('wood', 'Wikipedia, the article on this bridge: wooden Burr arch trusses')},
+ 'white-rock-forge-covered-bridge-colerain':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+ 'zooks-mill-covered-bridge-west-earl':{'material':('wood', 'Wikipedia, the article on this bridge: wooden trusses with a deck of oak planks')},
+}

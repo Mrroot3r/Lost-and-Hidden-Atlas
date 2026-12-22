@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bailey-covered-bridge-amity':{'fire':('1994 replaced', "Wikipedia's article, citing the state tourism page: the original structure was burned in 1994 and replaced with the current structure"), 'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'brownlee-covered-bridge-claysville':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'crawford-covered-bridge-west-finley':{'material':('wood', 'National Bridge Inventory, which classes the bridge as wood, a through truss')},
+ 'danley-covered-bridge-good-intent':{'material':('wood', 'National Bridge Inventory, which classes the bridge as wood, a through truss')},
+ 'day-covered-bridge-prosperity':{'material':('wood', "Wikipedia's article: covered with vertical plank sidings on both sides and portals")},
+ 'ebenezer-covered-bridge-mingo-creek':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'erskine-covered-bridge-west-alexander':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'henry-covered-bridge-mingo-creek':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'hughes-covered-bridge-amwell':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'jacksons-mill-covered-bridge-burgettstown':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'krepps-covered-bridge-cherry-valley':{'material':('wood', 'National Bridge Inventory, which classes the bridge as wood, a through truss')},
+ 'leatherman-covered-bridge-cokeburg':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'lyle-covered-bridge-raccoon':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'mays-covered-bridge-west-alexander':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'mcclurg-covered-bridge-hanover-township':{'material':('wood', "Wikipedia's article: red vertical plank siding and a cedar shake roof")},
+ 'miller-covered-bridge-west-finley':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'pine-bank-covered-bridge-avella':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'plants-covered-bridge-east-finley':{'material':('wood', 'National Bridge Inventory, which classes the bridge as wood, a through truss')},
+ 'ralston-freeman-covered-bridge-paris':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'sawhill-covered-bridge-taylorstown':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'sprowls-covered-bridge-east-finley':{'material':('wood', 'National Bridge Inventory, which classes the bridge as wood, a through truss')},
+ 'wright-covered-bridge-bentleyville':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+ 'wyit-sprowls-covered-bridge-east-finley':{'material':('wood', 'Register nomination for the covered bridges of Washington and Greene counties: most of them are made of white oak, with vertical siding')},
+}
