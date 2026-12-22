@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'antelope-creek-covered-bridge-eagle-point':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge with a cedar roof')},
+ 'cavitt-creek-covered-bridge-peel':{'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'crawfordsville-covered-bridge-crawfordsville-or':{'material':('wood', 'National Register form: a Howe truss with board and batten siding and a wood deck')},
+ 'gallon-house-covered-bridge-silverton':{'cost':('$3,000', 'Covered bridge society map'), 'material':('wood', 'National Register form: a Howe truss with board and batten siding on wood piers')},
+ 'gilkey-covered-bridge-scio':{'cost':('$1.6 million (2017 repair)', 'Wikipedia article on the bridge: the rehabilitation of 2017'), 'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'hannah-covered-bridge-scio':{'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'hoffman-covered-bridge-crabtree':{'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'horse-creek-covered-bridge-myrtle-creek':{'material':('wood', 'Wikipedia article on the bridge: rebuilt here from the timbers of the 1930 bridge')},
+ 'jordan-covered-bridge-stayton':{'fire':('1994-12 replaced', 'Wikipedia article on the bridge: Christmas lights set fire to the roof of the bridge that stood here before, and a new one opened in 1998'), 'material':('wood', 'Wikipedia article on the bridge: a Howe truss, nearly identical to the wooden bridge before it')},
+ 'larwood-covered-bridge-lacomb':{'material':('wood; concrete', 'National Register form: a Howe truss with board and batten siding on concrete piers')},
+ 'lost-creek-covered-bridge-lake-creek':{'material':('wood', 'Wikipedia article on the bridge: a wooden bridge with a shingle roof and plank floor')},
+ 'mckee-covered-bridge-ruch':{'material':('wood', 'National Register form: a Howe truss with vertical boards, a shingled roof and a wood deck')},
+ 'milo-academy-covered-bridge-milo':{'material':('steel; wood', 'National Register form: a steel truss with vertical board siding')},
+ 'neal-lane-covered-bridge-myrtle-creek':{'cost':('$1,000', 'Wikipedia article on the bridge: built by Douglas County for this sum'), 'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'pass-creek-covered-bridge-drain':{'material':('wood', 'Wikipedia article on the bridge: a Howe truss with cedar siding and some hand-hewn timbers')},
+ 'ritner-creek-covered-bridge-pedee':{'cost':('$6,963.78', 'National Register form: what the contractors were paid to build it'), 'material':('wood; concrete', 'National Register form: a Howe truss with board and batten siding on concrete piers')},
+ 'rochester-covered-bridge-sutherlin':{'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'sandy-creek-covered-bridge-remote':{'cost':('$8,188.63', 'Covered bridge society map'), 'material':('wood', 'National Register form: a Howe truss with board and batten siding and a shingled roof')},
+ 'shimanek-covered-bridge-scio':{'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'short-covered-bridge-cascadia':{'material':('wood; concrete', 'National Register form: a Howe truss with board and batten siding on concrete piers')},
+ 'weddle-covered-bridge-sweet-home':{'material':('wood', 'Wikipedia article on the bridge: a wooden covered bridge with board and batten siding')},
+ 'wimer-covered-bridge-wimer':{'material':('wood', 'Wikipedia article on the bridge: laminated beams, and trusses reinforced with metal braces')},
+}
