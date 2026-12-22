@@ -1,0 +1,170 @@
+# Seventeen more Oklahoma courthouses (the second part of the state's list), with the two Cherokee Nation courts at Tahlequah and near
+# Rose. Read from the National Register forms, Wikipedia, Courthouses.co and the Cherokee Nation's visitor pages.
+from data_b import N
+from data_ma import W
+
+def NR(n): return ['National Register record', 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+def NF(u): return ['National Register form', 'https://npgallery.nps.gov/GetAsset/' + u]
+def CO(s): return ['Courthouses.co', 'https://courthouses.co/us-states/o-u/oklahoma/' + s + '/']
+def ACC(a): return 'A working county courthouse at ' + a + '; the grounds are public. Visiting hours were not checked.'
+
+BATCH={'key':'court_ok2','label':'County courthouses, Oklahoma (part 2)','added':'2026-12-22 20:23'}
+
+PLACES=[
+N('creek-county-courthouse-sapulpa','Creek County Courthouse','Sapulpa','ok','gov','standing',35.99834,-96.11062,'exact','view','drive','','1914–1915',
+  'Creek County had been renting a building that cost $1,000 to put up; in 1914 it started on this one, at $132,350. The Register form could not name the architect. Courthouses.co gives Layton and Wemyss in one place and Layton and Forsyth in another.',
+  look='Granite blocks, six Corinthian columns and a carved band of Greek fret, with panels of marble set in the walls. There is a rotunda inside.',
+  hook='From a $1,000 rented building to a granite one at $132,350.',
+  accn=ACC('222 East Dewey Avenue'),
+  links=[NF('5eec13cc-819d-4e78-905a-364be2924321'), CO('creek-county'), NR('85000679')],
+  conf='mixed', brick='no', arch='Layton and Wemyss', builder='Manhattan Construction Company', archw='Courthouses.co, which also writes Layton and Forsyth; the National Register form has the architect as unknown'),
+
+N('osage-county-courthouse-pawhuska','Osage County Courthouse','Pawhuska','ok','gov','standing',36.66473,-96.34114,'exact','view','drive','','1912–1913',
+  'This one was put where nobody could miss it: at the top of a steep hill, seen for miles, with a long concrete stair up from the town. C. E. Hair and Company designed it and Donathan and Moore built it.',
+  look='Paired Corinthian columns, leaded glass and a metal cornice. Sources do not agree on the walls: one says concrete slabs made to look like stone, the other limestone below with buff brick and tile above. The old jail and sheriff\'s house stand to the north.',
+  hook='A long stair climbs the hill to the door.',
+  accn=ACC('600 Grandview Avenue'),
+  links=[NF('4688df2d-2951-4355-8b74-279856df7825'), CO('osage-county'), NR('84003395')],
+  conf='mixed', brick='no', arch='C. E. Hair and Company', builder='Donathan and Moore', archw='National Register form'),
+
+N('kiowa-county-courthouse-hobart','Kiowa County Courthouse','Hobart','ok','gov','standing',35.02517,-99.09239,'exact','view','drive','','1904–1905',
+  'Kiowa County built this before Oklahoma was a state. James Riely Gordon is given as the architect and J. W. Stokes as the builder, though the Register form lists only Stokes. A fire later wrecked the upstairs, and it was redone in 1972.',
+  look='Red brick and white limestone, with arched windows 20 feet tall and a round window on each side of them. The east part was added soon after the rest.',
+  hook='Older than the state it stands in.',
+  accn=ACC('316 South Main Street'),
+  links=[NF('4ef4e243-e7d0-4260-83d3-5ae29edc9754'), CO('kiowa-county'), NR('84003094')],
+  conf='mixed', brick='yes', bcol='red', arch='James Riely Gordon', builder='J. W. Stokes', archw='Courthouses.co names the architect; the National Register form lists only J. W. Stokes'),
+
+N('cleveland-county-courthouse-norman','Cleveland County Courthouse','Norman','ok','gov','standing',35.22,-97.4414,'exact','view','drive','','1938–1940',
+  'The county\'s first courthouse burned in 1904. The next, finished in 1906, had no safe place for the records, and that is what got this one built, with New Deal money, for $220,000. Ground was broken on December 17, 1938. The blue granite cornerstone, with a copper box inside, was set late in March 1940 but says 1939.',
+  look='Limestone in the Art Deco style, by Walter T. Vahlberg: fluted pilasters, carved flowers and rows of stone rosettes joined by thin lines along the top. The west addition is from 1979 and 1980.',
+  hook='Its cornerstone was set in 1940 and says 1939.',
+  accn=ACC('200 South Peters Avenue'),
+  links=[NF('bfaa9a4f-8590-42da-ba78-66037f98046c'), CO('cleveland-county'), NR('00001580')],
+  brick='no', arch='Walter T. Vahlberg', builder='Tankersley Construction Company', archw='National Register form'),
+
+N('grady-county-courthouse-chickasha','Grady County Courthouse','Chickasha','ok','gov','standing',35.05267,-97.93638,'exact','view','drive','','1934–1935',
+  'The walls are Texas shellstone. Behind the judge\'s bench hangs a big carving in walnut and holly, "Justice Tempered by Mercy", for which Derald T. Swineford, a student at the University of Oklahoma, was paid sixty dollars. The courtroom also has a painting of the Winnie Mae, the airplane Wiley Post took around the world; its owner was a Chickasha oilman and named it for his daughter.',
+  look='Fluted pilasters and carved panels in the Art Deco style, with cast aluminum trim, marble stairs and leather-covered courtroom doors. The cornerstone is two stones of black marble; the east one carries Masonic and Odd Fellows marks and two dates, A.D. 1934 and A.L. 5934.',
+  hook='A sixty-dollar student carving hangs behind the bench.',
+  accn=ACC('326 West Choctaw Avenue'),
+  links=[NF('3b3e7c38-46d5-4bf7-a979-34e4979a9634'), CO('grady-county'), NR('05000131')],
+  brick='no', arch='Layton, Hicks and Forsyth', builder='Harmon Construction Company', archw='National Register form'),
+
+N('jefferson-county-courthouse-waurika','Jefferson County Courthouse','Waurika','ok','gov','standing',34.16582,-98.00188,'exact','view','drive','','1931–1932',
+  'Over the door is cut the line "The foundation of justice is that no man shall suffer wrong." The county seat had come here from Ryan in 1912. The form dates it 1931 and another source 1931 to 1932.',
+  look='Four stories of buff brick with squares of dark brick set in for pattern, and a cornice that goes up in steps.',
+  hook='The words over the door say no one shall suffer wrong.',
+  accn=ACC('220 North Main Street'),
+  links=[NF('3bfb3933-6284-4f07-83e9-8bb8b6e7eed4'), CO('jefferson-county'), NR('84003065')],
+  brick='no', bcol='buff', arch='Layton, Hicks and Forsyth', builder='W. L. Scott and Sons', archw='National Register form',
+  stone='The foundation of justice is that no man shall suffer wrong.', stonew='National Register form quotes the words over the door'),
+
+N('pottawatomie-county-courthouse-shawnee','Pottawatomie County Courthouse','Shawnee','ok','gov','standing',35.33078,-96.92309,'exact','view','drive','','1934–1936',
+  'Shawnee took the county seat from Tecumseh in 1930 and used New Deal money to build this on part of Woodland Park. The form dates it 1934; another source has the work running to 1935 or 1936.',
+  look='An Art Deco block of stone with granite panels, metal tracery in the windows and round medallions of an Indian, a pair of scales and a pioneer. The jail was on the top floor.',
+  hook='An Indian, a pioneer and the scales of justice share the front.',
+  accn=ACC('325 North Broadway'),
+  links=[NF('06dee105-813a-439b-a999-381b275a2243'), CO('pottawatomie-county'), NR('84003424')],
+  conf='mixed', brick='no', arch='A. C. Davis; Branson A. Davis; Albon Davis', builder='W. R. Grimshaw Company; Kib Warren, Incorporated', archw='National Register form'),
+
+N('pawnee-county-courthouse-pawnee','Pawnee County Courthouse','Pawnee','ok','gov','standing',36.33855,-96.80278,'exact','view','drive','','1932–1933',
+  'Over the doors here are a cow\'s skull, an owl, an eagle and an open book, and carved Indian heads in feathered war bonnets look out from the top of the walls. Smith and Senter designed it and the Manhattan Construction Company built it in 1932; another source says it ran into 1933.',
+  look='Buff brick in the Art Deco style. Four carved panels at the front and four at the back show Indians and pioneers. Wikipedia counts two rattlesnakes in the carving as well.',
+  hook='A cow\'s skull and an owl watch over the doors.',
+  accn=ACC('500 Harrison Street'),
+  links=[W('Pawnee County Courthouse (Oklahoma)'), NF('23e6b6e1-417a-41d5-b211-1351cfd48a9f'), CO('pawnee-county'), NR('84003406')],
+  brick='no', bcol='buff', arch='Smith and Senter', builder='Manhattan Construction Company', archw='National Register form'),
+
+N('alfalfa-county-courthouse-cherokee','Alfalfa County Courthouse','Cherokee','ok','gov','standing',36.75522,-98.35665,'exact','view','drive','','1920–1921',
+  'This courthouse is faced with blocks of gypsum, the soft white rock that plaster is made from. Before it the county used a wooden schoolhouse of 1904. Tonini and Bramblet were the architects and Charles M. Dunning the builder.',
+  look='A pale, plain Classical block with four Tuscan columns across the front.',
+  hook='The walls are gypsum.',
+  accn=ACC('300 South Grand Avenue'),
+  links=[NF('a8b75ae3-dcbf-46dd-8dca-cf7c8a92175c'), CO('alfalfa-county'), NR('84002937')],
+  brick='no', arch='Tonini and Bramblet', builder='Charles M. Dunning', archw='National Register form'),
+
+N('cherokee-national-supreme-court-tahlequah','Cherokee National Supreme Court','Tahlequah','ok','gov','standing',35.91175,-94.97045,'exact','open','drive','','1844',
+  'This is the oldest government building in Oklahoma. A few years after they were forced west, the Cherokees made brick close by and built a home for their Supreme Court; the tribal paper, the Cherokee Advocate, called it the "finest building west of Little Rock".',
+  look='A small two-story building of red brick on a sandstone foundation, at the southeast corner of the old Capitol square. Inside is a museum of the Nation\'s courts, language and newspapers, with one of the Advocate\'s own printing presses.',
+  hook='Oklahoma\'s oldest government building was a tribal supreme court.',
+  accn='A free museum of the Cherokee Nation at 122 East Keetoowah Street.',
+  links=[['Cherokee Nation: Supreme Court Museum','https://www.visitcherokeenation.com/attractions/supreme-court-museum'], W('Cherokee National Supreme Court Museum'), NF('54a8b6d3-7da4-4ad8-9d53-46cff3e8263e'), NR('74001657')],
+  brick='yes', bcol='red', hours='Tuesday to Saturday, 10 a.m. to 4 p.m.'),
+
+N('saline-district-courthouse-rose','Saline Courthouse','Rose','ok','gov','standing',36.20801,-95.00975,'exact','open','drive','','1884',
+  'The Cherokee Nation had nine district courthouses, and this wooden one is the last. A law of 1883 allowed $1,000 for each and $200 for furniture. It was a court for only fourteen years. On September 20, 1897 the storekeeper here was shot from ambush, a man who had probably seen it was beaten to death, and the sheriff who looked into it was killed too. Nobody ever learned who did it. Later the courthouse was a home.',
+  look='A two-story wooden house on 14 acres in the country, since doubled in size, with a stone spring house said to have done duty as a jail and a small old cemetery. The Cherokee Nation repaired it and opened it as a museum in 2019.',
+  hook='The last of nine Cherokee courthouses, and the scene of an unsolved killing.',
+  accn='A free museum of the Cherokee Nation at 55870 South 490 Road, Rose.',
+  links=[['Cherokee Nation: Saline Courthouse Museum','https://visitcherokeenation.com/attractions/saline-courthouse-museum/'], W('Saline District Courthouse'), NF('943481dc-4aad-4b7e-8fb0-5adbb1f781ff'), NR('76001561')],
+  brick='no', hours='Tuesday to Saturday, 10 a.m. to 4 p.m.'),
+
+N('harmon-county-courthouse-hollis','Harmon County Courthouse','Hollis','ok','gov','standing',34.68434,-99.91919,'exact','view','drive','','1926–1927',
+  'In 1926 the Oklahoma firm of Layton, Hicks and Forsyth had this courthouse on its hands and the ones at Eufaula and McAlester too. W. L. Scott built it. One source has it finished in 1927.',
+  look='Four stories of brick in several colors, laid in patterns like a parquet floor, with limestone trim.',
+  hook='Brick laid like a parquet floor.',
+  accn=ACC('114 West Hollis Street'),
+  links=[NF('177d9b4f-c907-4ffe-85de-844bfb395c85'), CO('harrison-county'), NR('84003031')],
+  brick='some', bcol='mixed', arch='Layton, Hicks and Forsyth', builder='W. L. Scott', archw='National Register form'),
+
+N('mcintosh-county-courthouse-eufaula','McIntosh County Courthouse','Eufaula','ok','gov','standing',35.28702,-95.58410,'exact','view','drive','','1926–1927',
+  'In 1908 armed men came down from Checotah on a train to carry off the county seat, and went home without it. By the next year Eufaula had won for good. The courthouse of that time burned in 1925 and this one replaced it.',
+  look='Red brick with diamonds of stone set into the walls, by Layton, Hicks and Forsyth.',
+  hook='A trainload of armed men once came to steal the county seat.',
+  accn=ACC('110 North 1st Street'),
+  links=[NF('eefc019b-6ac6-4553-94d3-ee1031f80493'), CO('mcintosh-county'), NR('85000683')],
+  brick='yes', bcol='red', arch='Layton, Hicks and Forsyth', builder='Tankersley Construction Company', archw='National Register form'),
+
+N('nowata-county-courthouse-nowata','Nowata County Courthouse','Nowata','ok','gov','standing',36.70261,-95.63837,'exact','view','drive','','about 1910–1914',
+  'The county worked from rooms over a bank until those burned in 1909. J. W. Roberts designed this courthouse and C. C. Cleeper\'s company built it for $69,595. The Register form dates it 1910; another source has it built between 1912 and 1914.',
+  look='Red brick and stone under a hipped roof of red tile, which only the Grant County courthouse shares in Oklahoma, with a cupola and a two-column porch. An eagle in a wreath fills the pediment and NOWATA COUNTY is cut below.',
+  hook='A courthouse with a red tile roof and an eagle over the door.',
+  accn=ACC('229 North Maple Street'),
+  links=[NF('2983706f-98a6-406e-a24b-91004e7747f5'), CO('nowata-county'), NR('84003375')],
+  conf='mixed', brick='yes', bcol='red', arch='J. W. Roberts', builder='C. C. Cleeper Construction Company', archw='Courthouses.co; the National Register form has the builder and architect as unknown'),
+
+N('okfuskee-county-courthouse-okemah','Okfuskee County Courthouse','Okemah','ok','gov','standing',35.43316,-96.30393,'exact','view','drive','','1926–1927',
+  'It goes up in tiers like a wedding cake, and it is iced like one too, with stone garlands, carved rope and three urns at every corner. The Register form could not name the architect; another source gives Layton, Hicks and Forsyth.',
+  look='A stone building that steps back as it rises, with Doric pilasters. The courtroom is lit from a skylight.',
+  hook='A stone wedding cake with urns at the corners.',
+  accn=ACC('209 North 3rd Street'),
+  links=[NF('34e7487c-0d1a-4a33-86a4-07403b15fcf5'), CO('okfuskee-county'), NR('84003377')],
+  conf='mixed', brick='no', arch='Layton, Hicks and Forsyth', builder='Tankersley Construction Company', archw='Courthouses.co; the National Register form has the architect as unknown'),
+
+N('okmulgee-county-courthouse-okmulgee','Okmulgee County Courthouse','Okmulgee','ok','gov','standing',35.62217,-95.97458,'exact','view','drive','','1916–1917',
+  'Until this was built the county did its business in the Creek Nation\'s old capitol downtown. The form gives C. E. Hair as the architect, with Tonini and Bramblet, and the year 1916; another source ends the work in 1917.',
+  look='Red brick and white limestone with Ionic columns and carved torches. Walk round to the back for a curved bay 70 feet across.',
+  hook='It let the county move out of the Creek capitol.',
+  accn=ACC('314 West 7th Street'),
+  links=[NF('b483b075-34d8-47ed-91d9-ac55b24a13a7'), CO('okmulgee-county'), NR('84003390')],
+  brick='yes', bcol='red', arch='C. E. Hair; Tonini and Bramblet', builder='Kreipke-Shafer Construction Company', archw='National Register form and Courthouses.co'),
+
+N('pittsburg-county-courthouse-mcalester','Pittsburg County Courthouse','McAlester','ok','gov','standing',34.93315,-95.76721,'exact','view','drive','','1926; perhaps 1904–1905',
+  'The date on the front is 1926, but the building may be twenty years older. Courthouses.co says it went up in 1904 and 1905 as the Busby Hotel and was turned into a courthouse in 1926. The Register form, which gives Layton, Hicks and Forsyth as architects, says nothing about a hotel.',
+  look='Dark red brick and stone on a granite basement, with Ionic columns and a balcony. It is shaped like a U, the only courthouse in Oklahoma that is.',
+  hook='Its odd U shape may be that of an old hotel.',
+  accn=ACC('115 East Carl Albert Parkway'),
+  links=[NF('24e5bc1f-a7b8-4abe-95c6-aa8ba104ff18'), CO('pittsburg-county'), NR('84003415')],
+  conf='mixed', brick='yes', bcol='red', arch='Layton, Hicks and Forsyth', builder='Bailey-Burns Construction Company', archw='National Register form for the architects; Courthouses.co for the builder'),
+]
+
+PIN_NOTES={
+ 'creek-county-courthouse-sapulpa':"Coordinates from Wikipedia's list; the satellite picture shows the square building at the corner of its lawn under the pin.",
+ 'osage-county-courthouse-pawhuska':"Coordinates from Wikipedia's list; the pin is on the building at the top of the hill, with the slope and the stair below it.",
+ 'kiowa-county-courthouse-hobart':"Coordinates from Wikipedia's list; the building stands alone in the middle of its square under the pin.",
+ 'cleveland-county-courthouse-norman':"Coordinates from Wikipedia's list; the pin is on the flat-roofed building, with the blue-roofed addition joined on its west.",
+ 'grady-county-courthouse-chickasha':"Coordinates from Wikipedia's list; the pin is on the building facing Choctaw Avenue, with the later jail joined behind.",
+ 'jefferson-county-courthouse-waurika':"Coordinates from Wikipedia's list; the pin is on the building on the west side of Main Street.",
+ 'pottawatomie-county-courthouse-shawnee':"Coordinates from Wikipedia's list; the pin is on the tall middle building of three in a row on Broadway.",
+ 'pawnee-county-courthouse-pawnee':"Wikipedia's point falls on the lawn; moved 26 m west onto the building in the square, whose front walk shows plainly.",
+ 'alfalfa-county-courthouse-cherokee':"The Register record's point falls on the next lot; moved 54 m northwest onto the large building on Grand Avenue.",
+ 'cherokee-national-supreme-court-tahlequah':"Coordinates from the street map; the pin is on the small, square, hipped roof at the corner by the old Capitol square. Wikipedia's point is several hundred meters off.",
+ 'saline-district-courthouse-rose':"The street map and the Register form put it here, and the satellite picture shows the house, the path to it and the parking lot; Wikipedia's point, 230 m west, is only woods.",
+ 'harmon-county-courthouse-hollis':"Coordinates from Wikipedia's list; the building stands alone in its square under the pin.",
+ 'mcintosh-county-courthouse-eufaula':"Coordinates from Wikipedia's list, moved 9 m onto the middle of the roof.",
+ 'nowata-county-courthouse-nowata':"Coordinates from Wikipedia's list; the red tile roof shows plainly under the pin.",
+ 'okfuskee-county-courthouse-okemah':"Coordinates from Wikipedia's list; the stepped roof shows plainly under the pin.",
+ 'okmulgee-county-courthouse-okmulgee':"Coordinates from Wikipedia's list; the pin is on the building with the curved bay at its back.",
+ 'pittsburg-county-courthouse-mcalester':"Coordinates from Wikipedia's list, moved a few meters onto the roof; the U shape shows on the satellite picture.",
+}
