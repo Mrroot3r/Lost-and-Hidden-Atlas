@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bull-mansion-worcester':{'material':('granite', "Wikipedia's Grand Army of the Republic Hall (Worcester, Massachusetts), read in a browser: 'built in 1876 as the home of George and Sarah Bull', sold to the G.A.R. in 1912 with an addition; no start or finish date."), 'style':('Victorian Gothic; Stick', "Wikipedia's Grand Army of the Republic Hall (Worcester, Massachusetts), read in a browser: the house of 1876 'was designed by Calvert Vaux'; the 1912 addition for the G.A.R. was designed by the Worcester architect Stephen C. Earle.")},
+ 'churchill-mansion-darlings-lake':{'material':('wood', "The Canadian Register's page for Churchill Mansion, read in a browser: construction dates 1889/01/01 to 1890/12/31 and 'built as a summer residence for Aaron Flint Churchill in 1889-1890'; the years only, with no day or month and nothing said of when work began or ended.")},
+ 'commercial-hotel-wapella':{'material':('brick', "The Canadian Register's page for the Commercial Hotel, read in a browser: construction dates 1901/01/01 to 1901/12/31 and 'constructed in 1901 as the Mundell Hotel', which is the year only; no start or finish is stated.")},
+ 'estes-flat-iron-building-fall-river':{'built_as':('shops with flats above', "The Fall River Historical Society's 'Stuck in the Middle' (December 16, 2022), read in full in a browser: 'erected circa 1908 by J. Edmund Estes'; no start or finish date.")},
+ 'goodrich-school-colonie':{'material':('brick', "Wikipedia's Goodrich School, read in a browser: a brick building 'built about 1922' with a wing 'dated to about 1926'; no start or finish date."), 'style':('Classical Revival', "Wikipedia's Goodrich School, read in a browser: a brick building 'built about 1922' with a wing 'dated to about 1926'; no start or finish date.")},
+ 'lexington-house':{'built_as':('resort hotel', "Wikipedia's Lexington House, read in a browser: 'designed by local architect Jerome Campbell and built for John P. Van Valkenburg in 1883'.")},
+}
