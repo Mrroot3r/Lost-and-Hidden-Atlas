@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'andrew-dickson-white-house-cornell':('', '', '', '', "Later: National Register record npgallery.nps.gov/AssetDetail/NRIS/73001278, in a browser: 504 Gateway Time-out. Wikipedia's Andrew Dickson White House, read in a browser, says only 'Built 1871' and 'commissioned in 1871'.", ''),
+ 'benicia-capitol':('', '', '', '', "Looked: Wikipedia's Benicia Capitol State Historic Park, read in a browser, says only 'Built 1852' and that the Legislature met there from February 3, 1853; no day or month for a start or a finish of the building.", ''),
+ 'church-of-the-blessed-sacrament-albany':('', '', '', '', "Looked: The parish's History & Archives page (blessedsacramentalbany.org/history), read in a browser, says the parish was started in 1902 and 'the current parish church was built in 1902 with a temporary rear wall', expanded and completed in 1952; no cornerstone, start or dedication date. The Evangelist, read before, gives only 'a year later' for the dedication.", ''),
+ 'fm-howell-company-elmira':('', '', '', '', "Later: National Register record npgallery.nps.gov/AssetDetail/NRIS/84002069 not opened: the site was answering 504 Gateway Time-out to a browser. Wikipedia's F. M. Howell and Company, read in a browser, says only 'Built 1896' and that the company was founded in 1883.", ''),
+ 'hayward-carnegie-library':('', '', '', '', "Later: Wisconsin Historical Society property record HI18540, in a browser: a robot check ('Performing security verification'), left alone. Wisconsin Library Heritage Center's 'Carnegie Libraries in Superior and Hayward', read in a browser, gives no date for the building.", ''),
+ 'hervey-ely-house-rochester':('', '', '', '', "Later: National Register record npgallery.nps.gov/AssetDetail/NRIS/71000544, in a browser: did not load in one try (the site was answering 504 Gateway Time-out). Wikipedia's Hervey Ely House, read in a browser, says only 'built around 1837'.", ''),
+}
