@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'forty-mile-point-light-rogers-city':{'built_as':('light station', 'Wikipedia, Forty Mile Point Light'), 'cost':('$25,000', '40 Mile Point Lighthouse Society, About: at a cost of $25,000 the station was completed by the end of 1896'), 'floors':('2', '40 Mile Point Lighthouse Society, History: a two-story duplex'), 'height':('52 ft', '40 Mile Point Lighthouse Society, History: the 12-foot square tower stands 52 feet in height'), 'material':('brick', '40 Mile Point Lighthouse Society, History: each exterior wall is double brick walls with an air space'), 'now':("lighthouse museum and caretaker's quarters", "Wikipedia, Forty Mile Point Light: half of the lighthouse is now a museum, the other half caretaker's quarters")},
+ 'hartwick-pines-logging-museum':{'built_as':('museum buildings recreating logging camp structures', 'Michigan History Center: built in the 1930s by the CCC, the two museum buildings recreate original logging camp structures of the 1890s'), 'now':('museum', 'Michigan History Center, Hartwick Pines Logging Museum')},
+ 'speedwell-forge-mansion':{'built_as':("ironmaster's mansion", 'Wikipedia, Speedwell Forge'), 'material':('brownstone; fieldstone', 'Wikipedia, Speedwell Forge: a 2½-story brownstone and fieldstone dwelling'), 'now':('bed and breakfast', 'Wikipedia and the Speedwell Forge B&B page'), 'style':('Georgian', 'Wikipedia, Speedwell Forge: in the Georgian style, with a Georgian/Federal wing of about 1795')},
+ 'tawas-point-light':{'built_as':('lighthouse', 'Michigan History Center, Tawas Point Lighthouse'), 'now':('museum', 'Michigan History Center: guided tours through the museum')},
+}
