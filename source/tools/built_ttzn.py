@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'jacksonville-terminal-complex-fl':('', '', '', '', "Looked: The Park Service's record (npgallery, NRIS 76000590) and Wikipedia's Prime F. Osborn III Convention Center, both read in a browser. The record gives the significant years 1898 and 1919 and no day; Wikipedia says the second Union Station opened in 1919 on the site of the first, a year only, and gives no start", ''),
+ 'jonathan-child-house-rochester':('', '', '', '', "Looked: The Rochester Public Library's page on the Jonathan Child House (libraryweb.org) and the Park Service's record (npgallery, NRIS 71000543), both read in a browser. The library says 'Date Built: ca. 1835-1837'; the record gives the significant years 1837, 1838 and 1849. No start or finish date", ''),
+ 'landsford-plantation-house':('', '', '', '', "Later: The Park Service's record, npgallery.nps.gov/AssetDetail/NRIS/86003520, tried in a browser: the page did not finish loading in one try and showed nothing", ''),
+ 'london-public-library-carnegie':('', '', '', '', "Looked: The library's own About page (mylondonlibrary.org), the Skip Explores blog post and the Central Library Consortium page, all read in a browser. The library says only 'Since 1905'; the blog says the original building was built in 1905 with a $10,000 Carnegie grant; the consortium page is a 2014 news item with no building date. A year only", ''),
+ 'rudolf-hotel-valley-city':('', '', '', '', "Looked: The Park Service's record (npgallery, NRIS 83001926) and Wikipedia's Rudolf Hotel, both read in a browser. The record gives the significant years 1907 and 1909 and no day; Wikipedia says built in 1907. No start or finish date", ''),
+ 'weston-methodist-church-mo':('', '', '', '', "Looked: Wikipedia's Weston Historic District, read in a browser: it lists the Methodist Church (1868) among the notable buildings, a year only", ''),
+}
