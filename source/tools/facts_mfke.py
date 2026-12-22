@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'braley-covered-bridge-randolph':{'material':('wood', 'National Register form: timber multiple kingpost trusses sheathed with boards')},
+ 'brown-covered-bridge-shrewsbury':{'material':('wood', 'National Historic Landmark papers: wood walls and trusses of locally milled lumber')},
+ 'cilley-covered-bridge-tunbridge':{'material':('wood', 'Wikipedia, from the National Register form: king post trusses, vertical board siding')},
+ 'coburn-covered-bridge-east-montpelier':{'material':('wood', 'Wikipedia, from the National Register form: queenpost trusses, vertical board siding')},
+ 'cooley-covered-bridge-pittsford':{'material':('wood', 'National Register form: timber Town lattice trusses sheathed with boards')},
+ 'depot-covered-bridge-pittsford':{'material':('wood', 'Wikipedia, from the National Register form: Town lattice trusses, vertical board siding')},
+ 'flint-covered-bridge-tunbridge':{'material':('wood', 'National Register form: timber queenpost trusses sheathed with boards')},
+ 'gifford-covered-bridge-randolph':{'material':('wood', 'Wikipedia: material wood, vertical board siding')},
+ 'gorham-covered-bridge-pittsford':{'material':('wood', 'National Register form: timber Town lattice trusses sheathed with boards')},
+ 'hammond-covered-bridge-pittsford':{'material':('wood', 'Wikipedia, from the National Register form: Town lattice trusses, vertical board siding')},
+ 'howe-covered-bridge-tunbridge':{'material':('wood', 'National Register form: timber multiple kingpost trusses sheathed with boards')},
+ 'kingsbury-covered-bridge-randolph':{'material':('wood', 'National Register form: timber multiple kingpost trusses sheathed with boards')},
+ 'kingsley-covered-bridge-clarendon':{'material':('wood', 'National Register form: timber Town lattice trusses sheathed with boards')},
+ 'larkin-covered-bridge-tunbridge':{'material':('wood', 'National Register form: timber multiple kingpost trusses sheathed with boards')},
+ 'martin-covered-bridge-marshfield':{'material':('wood', 'National Register form: timber queenpost trusses sheathed with boards')},
+ 'mill-covered-bridge-tunbridge':{'material':('wood', 'Wikipedia: kingpost trusses, vertical board siding')},
+ 'moxley-covered-bridge-chelsea':{'material':('wood', 'Wikipedia, from the National Register form: timber trusses, vertical board siding')},
+ 'pine-brook-covered-bridge-waitsfield':{'material':('wood', 'National Register form: timber kingpost trusses sheathed with boards')},
+ 'sanderson-covered-bridge-brandon':{'material':('wood', 'National Register form: timber Town lattice trusses sheathed with boards')},
+ 'thetford-center-covered-bridge':{'material':('wood', 'National Register form: covered wood bridge with timber trusses and board siding')},
+ 'twin-covered-bridge-rutland':{'material':('wood', 'Wikipedia list of covered bridges in Vermont: a covered bridge with Town lattice trusses')},
+ 'union-village-covered-bridge-thetford':{'material':('wood', 'Wikipedia, from the National Register form: kingpost trusses, vertical board siding')},
+}
