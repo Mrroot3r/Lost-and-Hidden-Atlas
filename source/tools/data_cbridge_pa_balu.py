@@ -5,7 +5,7 @@ def R(n): return ['National Register record','https://npgallery.nps.gov/AssetDet
 def H(n): return ['Marker at the bridge (HMdb)','https://www.hmdb.org/m.asp?m='+n]
 LC=['Wikipedia, List of covered bridges in Lancaster County','https://en.wikipedia.org/wiki/List_of_covered_bridges_in_Lancaster_County,_Pennsylvania']
 NOLOT=' No parking lot was found: pull well off the road and do not block the bridge.'
-ONE=' Whether it takes cars now is not settled: Wikipedia\'s county list has it open, one lane, but the federal bridge inspection of March 2024 lists it as closed to traffic. Go by the posted limits.'
+ONE=' It takes cars, one lane (Wikipedia\'s county list). Go by the posted limits.'
 PLACES=[
 N('baumgardners-mill-covered-bridge-pequea','Baumgardner\'s Mill Covered Bridge','Pequea and Martic Townships','pae','bridge','standing',39.93064,-76.295318,'exact','public','drive','','1860; rebuilt 1987',
  'A blacksmith built this one. Davis Kitch got the job from the county in June 1860 and had the bridge up that October for $1,284. It is named for Thomas Baumgardner, a Lancaster merchant who bought the mill beside it in 1872. A flood in 1986 damaged it badly, and in the repair of 1987 it was raised 4 feet and made 9 feet longer to keep it out of the next one.',
@@ -14,10 +14,10 @@ N('baumgardners-mill-covered-bridge-pequea','Baumgardner\'s Mill Covered Bridge'
  accn='On Covered Bridge Road, just east of Route 324. The county owns it.'+ONE+NOLOT,
  links=[W('Baumgardener\'s Covered Bridge'),R('80003541'),H('176937')],builder='Davis Kitch',archw='The marker at the bridge: Davis Kitch Sr., a blacksmith by trade, built it in October 1860',brick='no'),
 N('bitzers-mill-covered-bridge-west-earl','Bitzer\'s Mill Covered Bridge','West Earl Township','pae','bridge','standing',40.140412,-76.151951,'exact','public','drive','','1846–',
- 'Long the oldest bridge in Lancaster County still carrying traffic. It cost $1,115 in 1846, and in 1962 a public outcry stopped a plan to put a concrete span in its place. In November 2023 a semi-trailer 13 feet 4 inches tall got stuck in the opening, which is posted at 10 feet 6 inches. The National Register gives the date as 1848.',
+ 'It has been called the oldest bridge in Lancaster County that still carries traffic. It cost $1,115 in 1846, and in 1962 a public outcry stopped a plan to put a concrete span in its place. In November 2023 a semi-trailer 13 feet 4 inches tall got stuck in the opening, which is posted at 10 feet 6 inches. The National Register gives the date as 1848.',
  look='A 90-foot span over the Conestoga River with Burr arches, steel hanger rods and an oak deck, red outside and bare wood inside, with white ends. Steel beams were added under the floor later.',
  hook='A 13-foot truck met a 10-and-a-half-foot bridge.',
- accn='On Cider Mill Road (Route 1013), southeast of Ephrata. It takes cars, one lane (Wikipedia\'s county list). The height limit is 10 feet 6 inches, and Wikipedia gives a weight limit of 20 tons. The county owns it.'+NOLOT,
+ accn='On Cider Mill Road (Route 1013), southeast of Ephrata. Whether it takes cars now is not settled: Wikipedia\'s county list has it open, one lane, but the federal bridge inspection of March 2024 lists it as closed to traffic. The height limit is 10 feet 6 inches, and Wikipedia gives a weight limit of 20 tons. The county owns it.'+NOLOT,
  links=[W('Bitzer\'s Mill Covered Bridge'),R('80003516'),LC],conf='mixed',builder='George Fink; Sam Reamsnyder',archw='Wikipedia, from the county\'s page; the National Register record names George Fink and Samuel Reamsnyder',brick='no'),
 N('buck-hill-farm-covered-bridge-warwick','Buck Hill Farm Covered Bridge','Warwick Township','pae','bridge','standing',40.132106,-76.300637,'exact','ask','walk','','about 1825; rebuilt 1844; moved 1966',
  'It crosses the inlet of a farm pond now, but it was made for Middle Creek, where it probably led to Abram Hess\'s store from about 1825. A flood wrecked it in 1844, the year it was sold to George Eichelberger, and Theodore D. Cochran rebuilt it for $799. In 1966 it was moved here, to a private farm south of Kissel Hill.',

@@ -1,0 +1,24 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'belknap-mountain-fire-tower-gilford':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail':('Green Trail', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_len':('0.7 mi', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_way':('one way', 'NH Division of Forests and Lands, Tower Quest brochure')},
+ 'craney-hill-fire-tower-henniker':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'deer-mountain-fire-tower-pittsburg':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_look':('Later: whoever manages the Deer Mountain trail in the Connecticut Lakes woods', "no page of the land manager's was read")},
+ 'federal-hill-fire-tower-milford':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'great-hill-fire-tower-tamworth':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_look':('Later: whoever manages the Great Hill trails (Hemenway State Forest, Tamworth)', "no page of the land manager's was read")},
+ 'green-mountain-fire-tower-effingham':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail':('High Watch Trail', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_len':('1.4 mi', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_way':('one way', 'NH Division of Forests and Lands, Tower Quest brochure')},
+ 'kearsarge-north-fire-tower-chatham':{'material':('wood', "Forest Fire Lookout Association's page: a wooden lookout of 1951"), 'trail_look':('Later: White Mountain National Forest, Kearsarge North Trail page', "no page of the land manager's was read")},
+ 'magalloway-mountain-fire-tower-pittsburg':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail':('Coot Trail', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_len':('0.7 mi', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_way':('one way', 'NH Division of Forests and Lands, Tower Quest brochure')},
+ 'milan-hill-fire-tower':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'mount-cardigan-fire-tower-orange':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail':('West Side Trail', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_len':('1.4 mi', 'NH Division of Forests and Lands, Tower Quest brochure'), 'trail_way':('one way', 'NH Division of Forests and Lands, Tower Quest brochure')},
+ 'mount-carrigain-fire-tower-lincoln':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_look':('Later: White Mountain National Forest, Signal Ridge Trail page', "no page of the land manager's was read")},
+ 'mount-kearsarge-fire-tower-warner':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_len':('0.6 mi', 'NH Division of Forests and Lands, Tower Quest brochure: from the upper lot in Rollins State Park'), 'trail_way':('one way', 'NH Division of Forests and Lands, Tower Quest brochure')},
+ 'oak-hill-fire-tower-loudon':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_look':('Later: City of Concord trails page for Oak Hill', "no page of the land manager's was read")},
+ 'pack-monadnock-fire-tower-peterborough':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'pawtuckaway-fire-tower-nottingham':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'pitcher-mountain-fire-tower-stoddard':{'fire':('1941 rebuilt', "Forest Fire Lookout Association's page: the 1941 forest fire took the cabin and the tower's cab, both replaced"), 'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'red-hill-fire-tower-moultonborough':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_look':('Later: Lakes Region Conservation Trust page for Red Hill', "no page of the land manager's was read")},
+ 'smarts-mountain-fire-tower-lyme':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower"), 'trail_look':("Later: Appalachian Trail manager's page for Smarts Mountain", "no page of the land manager's was read")},
+ 'stratham-hill-fire-tower':{'fire':('1997 rebuilt', "Forest Fire Lookout Association's page: the cab burned a second time in 1997"), 'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+ 'warner-hill-fire-tower-derry':{'material':('steel', "Forest Fire Lookout Association's page: a steel tower")},
+}
