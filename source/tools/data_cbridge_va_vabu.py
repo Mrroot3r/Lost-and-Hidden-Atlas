@@ -1,0 +1,60 @@
+from data_b import N
+from data_ma import W
+BATCH={'key':'cbridge_va_vabu','label':'Covered bridges, Virginia','added':'2026-12-22 21:22'}
+def R(n): return ['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
+def F(n): return ['National Bridge Inventory row (US Department of Transportation)','https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query?where=STRUCTURE_NUMBER_008%3D%27'+n+'%27+AND+STATE_CODE_001%3D%2751%27&outFields=*&returnGeometry=false&f=html']
+S=['Covered bridge society map','https://www.arcgis.com/home/item.html?id=053330c6a0ec40f89cb03f0094423d98']
+V=['Covered Bridges in Virginia, Virginia Places','https://virginiaplaces.org/transportation/bridgescovered.html']
+G=['Covered bridges of Giles County, Visit Southwest Virginia','https://visitswva.org/attractions/sinking-creek-bridge-and-covered-bridges-of-giles-county/']
+PLACES=[
+N('biedler-farm-covered-bridge-broadway','Biedler Farm Covered Bridge','Broadway','va','bridge','standing',38.58337,-78.71099,'exact','ask','drive','','1869, 1888 or 1896',
+ "A farmer who had served in the 2nd Virginia Infantry, Daniel Biedler, is given as the man behind this bridge on his own land. The date is anybody's choice: one local history says 1869, one bridge survey 1888, and the national covered bridge society 1896. It has been a farm bridge all its life, and later owners have looked after it with new siding and, in 1990, a new floor.",
+ look='About 92 feet in one span over Smith Creek, with a wooden arch bolted along the posts and braces on each side.',
+ hook='Three sources, three dates, 27 years apart.',
+ accn='Private, on a working farm northeast of Tenth Legion, and not open to visitors. Whether any of it can be seen from a public road was not confirmed, so do not go up the farm lane without asking.',
+ links=[['Biedler Farm Covered Bridge, Bridges and Tunnels','https://bridgestunnels.com/location/biedler-farm-covered-bridge/'],['The Age of the Covered Bridge, Chimney Rock Chronicle','https://thechimneyrockchronicle.com/?p=5939'],V,S],conf='mixed',builder='Daniel Biedler',archw='Bridges and Tunnels page and the Chimney Rock Chronicle, which both name him (one spells it Beidler)',brick='?'),
+N('jacks-creek-covered-bridge-woolwine','Jack\'s Creek Covered Bridge','Woolwine','va','bridge','standing',36.76430,-80.27357,'exact','public','walk','','1914; restored 1974',
+ "It is named for a creek it does not cross. The water under it is the Smith River; the name came with Jack's Creek Primitive Baptist Church, which the bridge was built to reach. Walter Weaver, a carpenter from Woolwine, designed it and Charlie Vaughan built it in 1914 (the covered bridge society says 1916). Cars were moved to a steel bridge next door in 1932. The flood that destroyed its neighbor, the Bob White bridge, in 2015 left this one standing.",
+ look='A plain oak bridge 48 feet long, covered in upright boards, with a gap under the eaves that lets in light and air. It had no paint until 1969.',
+ hook='Named for a creek it does not cross.',
+ accn='On Jacks Creek Road (Route 615), a tenth of a mile off Route 8 just south of Woolwine, beside the modern bridge. Owned by Patrick County and open to people on foot. An older visitor guide says to park on the right at the bridge.',
+ links=[W("Jack's Creek Covered Bridge"),R('73002050'),["Jack's Creek Covered Bridge, Virginia Department of Historic Resources",'https://dhr.virginia.gov/?p=14999'],V,S],conf='mixed',arch='Walter G. Weaver',builder='Charlie Vaughan',archw='Virginia Department of Historic Resources page: Walter Weaver designed it and Charlie Vaughan built it',brick='?'),
+N('link-farm-covered-bridge-newport-va','Link Farm Covered Bridge','Newport','va','bridge','standing',37.31107,-80.51690,'exact','view','drive','','1912',
+ "Drivers on the way up to Mountain Lake pass a little red bridge standing in a farm field, and this is it. It was put up in 1912 to reach the farm across Sinking Creek and has stayed in private hands since. It is one of only two old covered bridges left in Giles County; a third, the Reynolds bridge, lost its cover in a windstorm in 2017.",
+ look='Red board sides and a sheet-metal roof, about 50 feet long and 12 feet wide.',
+ accn='Private farm bridge, not open to visitors. It can be seen from Mountain Lake Road (Route 700) northwest of Newport. Look from the public road only, and stop where you do not block it.',
+ links=[V,G,['Link Farm Covered Bridge, Virginia Association of Counties','https://www.vaco.org/county-connections/visit-giles-county-and-the-link-farm-covered-bridge/'],S],brick='?'),
+N('meems-bottom-covered-bridge-mount-jackson','Meems Bottom Covered Bridge','Mount Jackson','va','bridge','standing',38.72082,-78.65517,'exact','public','drive','','1894; burned 1976; rebuilt 1979',
+ "Trucks hit this bridge 11 times between 2019 and 2021, in spite of warning signs and hanging chains, and it was shut for eight months while it was mended. It has had worse: vandals burned it in October 1976, and it went back up with its own salvaged timbers by 1979. John Woods built it in 1894 for F. H. Wissler, whose orchards were across the river. It is usually called the longest covered bridge in Virginia, though a mill passage at Danville is far longer, and it is the last one in the state that still carries public traffic.",
+ look='A 204-foot span with two great wooden arches rising from limestone abutments. The concrete piers and steel beams under it date from the rebuilding after the fire.',
+ hook='Arsonists and truck drivers have both had a go at it.',
+ accn='On Wissler Road (Route 720), just west of US 11 and about 1.5 miles south of Mount Jackson. State owned and open to cars, but nothing over 10 feet high, 12 feet wide or 13 tons. The parking area there is private property with a one-hour limit: read the signs. No toilets.',
+ links=[W('Meems Bottom Covered Bridge'),R('75002037'),['Meems Bottom Covered Bridge, Virginia Tourism (VA250)','https://va250.org/placestovisit-detail/?id=442'],['Meems Bottom reopened, Virginian Review, 2022','https://virginianreview.com/214446/'],['Meems Bottom Covered Bridge, SAH Archipedia','https://sah-archipedia.org/node/2642'],V,F('000000000017275')],builder='John Woods',archw='Wikipedia article, which says F. H. Wissler (spelled Whisler there) contracted John Woods to build it',brick='no'),
+N('sinking-creek-covered-bridge-newport-va','Sinking Creek Covered Bridge','Newport','va','bridge','standing',37.30699,-80.49765,'exact','public','walk','','1916; repaired 1998',
+ "People bought bricks to save this one. In 1998 the sale of bricks with names on them paid for new footings and paint, and the bricks became the path from the parking area to the bridge. It was built in 1916, by a man remembered only as Wingo, and it stayed when a newer bridge took over the traffic in Clover Hollow. Some people call it the Clover Hollow bridge.",
+ look='A red wooden bridge about 70 feet long with a tin roof, on stone abutments. It is the only one of the Giles County covered bridges you may walk through.',
+ hook='The path to it is made of donated bricks.',
+ accn='On Covered Bridge Road, off Clover Hollow Road (Route 601) about 1.2 miles northwest of Newport. Kept by Giles County and open to people on foot. There is a place to park and a short walk.',
+ links=[V,G,['Giles County covered bridge, SAH Archipedia','https://sah-archipedia.org/node/2069'],['Covered bridges, Cooperative Living, 2004','https://co-opliving.com/coopliving/issues/2004/June%202004/cover.htm'],S],brick='?'),
+N('bob-white-covered-bridge-remains-woolwine','Bob White Covered Bridge (remains)','Woolwine','va','bridge','ruins',36.77950,-80.24742,'site','view','drive','','1920–1921; destroyed 2015',
+ "On September 29, 2015, the Smith River rose fast after days of rain and took the whole bridge away. Walter Weaver and his family had put it up in 1920 and 1921, and it was named for the Bob White post office, which was named for the quail. Money was raised to try to build it again, but not enough came in. The state and the National Register have both struck it from their lists.",
+ look='Bare concrete where an 80-foot oak bridge used to rest: the abutments, and a support standing in the middle of the river.',
+ hook='Only its concrete feet are left.',
+ accn='On the old end of Bob White Road (once Route 869), off Route 8 southeast of Woolwine and about 200 yards downstream of the bridge that carries the road now. Patrick County owned the bridge. A visitor guide of 2004 said to park in the church lot beside it. How close you may walk today was not checked, so look from the lot or the bank and keep off the concrete.',
+ links=[W('Bob White Covered Bridge'),['Bob White Covered Bridge, Virginia Department of Historic Resources','https://dhr.virginia.gov/?p=14997'],V],builder='Walter G. Weaver',archw='Virginia Department of Historic Resources page: built under the direction of Walter Weaver, with his family',brick='?'),
+N('white-mill-covered-bridge-danville','White Mill Covered Bridge (Dan River Mills)','Danville','va','bridge','standing',36.59315,-79.39379,'exact','view','walk','','1921; panels removed 2021–2022',
+ "Most lists of covered bridges leave this one out, and it is nearly a fifth of a mile long. Dan River Mills finished it in 1921 to join its new weaving mill on the south bank, the White Mill, to the yarn mills on the north. A 1923 postcard already shows it. It has been out of use for years. The city cleared lead and asbestos from it in 2021 and 2022, taking metal panels off as it went, and asked for designs to turn it into a footbridge.",
+ look='A long, narrow, straight mill passage high over the river on a row of piers, 955 or 966 feet from end to end. How much of its covering is left after the clean-up was not checked.',
+ hook='A covered bridge almost a thousand feet long, for a cotton mill.',
+ accn='Closed: do not go onto it. The paved riverside trail on the north bank passes right under it, and it shows from there. No parking lot was found beside it. The state of the footbridge plan after 2022 was not checked.',
+ links=[['White Mill pedestrian bridge, Discover Danville, December 2022','https://www.discoverdanville.com/news/bids-sought-for-design-of-danvilles-white-mill-pedestrian-bridge/'],['Danville mills redevelopment, Cardinal News, November 2022','https://cardinalnews.org/?p=24668'],['Covered bridges in Virginia, Dale J. Travis','https://dalejtravis.com/cblist/cbva.htm'],['Cotton mills in Danville','https://rdricketts.com/pittsco/danrivermills.html'],['Dan River Mill No. 8 National Register form (PDF)','https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/108-0123_Dan_River_Mill-No-8_2009_NR_FINAL.pdf']],brick='?'),
+]
+PIN_NOTES={
+ 'white-mill-covered-bridge-danville':'The middle of the bridge, which shows plainly across the river on both the satellite picture and the federal aerial.',
+ 'biedler-farm-covered-bridge-broadway':'The pale roof shows where the two ends of the farm lane meet the river, on the satellite picture and more clearly on the federal aerial.',
+ 'jacks-creek-covered-bridge-woolwine':'Moved about 25 yards from the mapped position onto the pale roof beside the newer road bridge, clear on the federal aerial.',
+ 'link-farm-covered-bridge-newport-va':'Moved about 60 yards north of the published position onto the roof over the creek, clear on the federal aerial.',
+ 'meems-bottom-covered-bridge-mount-jackson':'Moved about 25 yards from the mapped position onto the middle of the long roof on the satellite picture.',
+ 'sinking-creek-covered-bridge-newport-va':'Moved about 60 yards from the published position onto the middle of the green roof, clear on the federal aerial, with the brick path at its south end.',
+ 'bob-white-covered-bridge-remains-woolwine':'The published positions for this bridge differ by about 50 yards. This one is where two of them meet the river, in line with the end of a track on the north bank; the river is in deep shade on the aerial pictures and no remains can be made out, so treat it as near the spot.',
+}
