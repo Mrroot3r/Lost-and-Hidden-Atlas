@@ -1,0 +1,23 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'arkansas-valley-lodge-wichita':{'material':('brick', 'The National Register form: brick building with a stone plaque of Masonic emblems')},
+ 'elks-lodge-501-joplin':{'cost':('$22,800', 'The National Register form gives the cost of the 1904-05 building'), 'material':('brick; limestone', 'The National Register form: brick and stone, with limestone quoins')},
+ 'gensky-grocery-jefferson-city':{'built_as':('grocery store', 'The National Register form: built in 1915 as the Gensky store'), 'material':('brick', 'The National Register form: brick laid in seven-course common bond'), 'now':('Prince Hall Masonic lodge', 'The National Register form: Capitol City Lodge No. 9 has owned it since 1950')},
+ 'ironton-lodge-hall':{'cost':('$8,000', 'The National Register form gives the cost of the 1873 hall as eight thousand dollars'), 'material':('brick', 'The National Register form: three-story brick building')},
+ 'kennett-city-hall-masonic-lodge':{'cost':('$6,000', 'The National Register form: day labor at a total cost of six thousand dollars'), 'material':('brick; stucco', 'The National Register form: red-pressed brick front, plastered over and painted white after a fire in the 1920s'), 'now':('county museum', 'Great River Road page: Dunklin County Museum')},
+ 'lambskin-temple-st-louis':{'material':('brick; terracotta', 'The National Register form: polychromatic brick with multi-colored terra cotta panels'), 'style':('Art Deco', 'The National Register form names the style')},
+ 'masonic-grand-lodge-topeka':{'cost':('$108,000', 'The National Register form gives the cost as about this much'), 'material':('limestone', 'The National Register form: concrete and steel faced in limestone')},
+ 'masonic-temple-kirksville':{'material':('limestone; brick', 'Wikipedia: Carthage limestone on two sides, yellow brick on the other two')},
+ 'masonic-temple-salina':{'material':('limestone', 'The National Register form: Indiana limestone over a concrete frame'), 'now':('offices and events hall', "The Temple's own page: run by the Salina Innovation Foundation")},
+ 'mlm-company-office-grandin':{'built_as':('lumber company office', 'The National Register form: head office of the Missouri Lumber and Mining Company'), 'material':('wood', 'The National Register form: frame building with white weatherboard, built of local pine')},
+ 'moolah-temple-st-louis':{'now':('apartments', 'Wikipedia: converted in 2004 to apartments and a movie theater; the theater closed in 2020')},
+ 'mount-zion-masonic-temple-west-plains':{'laid_by':('the Masons of West Plains', 'The National Register form: on December 15, 1933 the Masons celebrated the cornerstone ceremony and dedication'), 'material':('brick; limestone', 'The National Register form: buff brick walls, limestone on the raised basement and trim')},
+ 'new-masonic-temple-st-louis':{'height':('185 ft', 'Wikipedia gives the height as 185 feet'), 'material':('limestone; granite', 'Wikipedia: Bedford limestone trimmed in gray granite'), 'now':('apartments', 'Wikipedia: sold in 2017, apartments leasing from 2024')},
+ 'odd-fellows-hall-st-charles':{'material':('brick; cast iron', 'The National Register form: red brick with a cast-iron storefront by McMurray, Smith and Judge')},
+ 'scottish-rite-cathedral-joplin':{'cost':('$350,000', 'The National Register form gives the cost'), 'material':('terracotta; brick', 'The National Register form: glazed cream terra cotta on three walls, yellow-glazed brick on the rear')},
+ 'scottish-rite-cathedral-st-louis':{'cost':('$2,000,000', 'Wikipedia gives the cost as two million dollars'), 'material':('granite; limestone', "Wikipedia: granite and limestone; the city's preservation plan says limestone")},
+ 'shrine-mosque-springfield':{'cost':('$600,000', "The Abou Ben Adhem Shriners' own page gives the cost"), 'material':('brick; terracotta; stucco', 'The National Register form: red brick in common bond, glazed terra cotta ornament, stucco imitating ashlar on the lower walls')},
+ 'towanda-masonic-lodge-museum':{'material':('limestone', 'The National Register form: square-cut native limestone'), 'now':('town museum', 'The National Register form: sold to the city for a museum')},
+ 'union-implement-masonic-temple-independence':{'built_as':('farm implement store and Masonic temple', 'The National Register form: the lodge built its hall over the Union Implement store'), 'material':('brick; sandstone', 'The National Register form: pressed red brick on a rough sandstone base')},
+}

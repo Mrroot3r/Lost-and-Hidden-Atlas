@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'dalton-grange-hall-site':{'lost':('1987 demolished', 'Wikipedia: the building was demolished in 1987'), 'material':('wood', 'National Register form: wood frame, clapboarded')},
+ 'elks-building-quincy':{'material':('brick; limestone', 'National Register form: exterior wall fabric brick and limestone')},
+ 'elks-lodge-pawtucket':{'material':('brick', 'Wikipedia: facade faced in buff brick, laid in Flemish bond, and trimmed in cast stone'), 'style':('Mission/Spanish Revival', 'National Register record: architectural style Mission/Spanish Revival')},
+ 'foxboro-grange-hall':{'material':('wood', 'National Register form: blocky wood frame structure sheathed in clapboard')},
+ 'heritage-hall-slatersville':{'built_as':("chapel of St. Luke's Episcopal Mission", "NRI Now: built in 1897 as a chapel for the St. Luke's Episcopal Mission")},
+ 'masonic-block-reading':{'material':('brick; limestone', 'National Register form: exterior wall fabric brick; a limestone belt course over the third-floor windows'), 'style':('Second Renaissance Revival', 'National Register form: style, Second Renaissance Revival')},
+ 'masonic-building-newton':{'material':('brick', 'Wikipedia: a massive four-story redbrick Renaissance-style building')},
+ 'masonic-temple-barre':{'material':('brick; granite', 'National Register form: a brick Greek Revival style residence with granite sills, lintels and foundation')},
+ 'masonic-temple-burlington-vt':{'material':('brick', 'SAH Archipedia: the massive brick headquarters built at the head of Church Street'), 'style':('Richardsonian Romanesque', 'Wikipedia: designed in the Richardson Romanesque style')},
+ 'masonic-temple-quincy-ma':{'fire':('2013-09-30 damaged', 'Wikipedia: a 4-alarm fire on September 30, 2013 destroyed most of the interior; only the front remained'), 'masonic':('lodge', 'National Register form: a center for Masonic organizations in Quincy'), 'material':('limestone', 'National Register form: exterior wall fabric limestone')},
+ 'masonic-temple-springfield-ma':{'cost':('$1,000,000', 'National Register form: completed at a cost of $1,000,000'), 'material':('limestone', 'National Register form: its limestone facade and Neo-Classical tone'), 'now':('arts school', 'Lost New England: Springfield Conservatory of the Arts School, reopened fall 2019 after a major renovation')},
+ 'masonic-temple-st-johnsbury':{'material':('brick; granite; limestone', 'National Register form: steel frame and load bearing brick, granite, and limestone construction')},
+ 'masonic-temple-worcester':{'material':('brick', 'National Register form: a monumental brick building')},
+ 'norfolk-grange-hall-ma':{'built_as':('First Baptist Church of North Wrentham', 'National Register form: built in 1863 as the First Baptist Church of North Wrentham'), 'material':('wood', 'National Register form: a vernacular wood frame building sheathed in clapboard')},
+ 'odd-fellows-block-st-johnsbury':{'material':('brick', 'National Register form: wood frame building with brick veneer')},
+ 'odd-fellows-building-malden':{'cost':('$70,000', 'National Register form: the $70,000 spent to build the new structure was raised among the membership'), 'material':('brick; terracotta', 'National Register form: buff brick with ornamental terra cotta detail')},
+ 'odd-fellows-hall-beverly':{'cost':('$65,000', 'National Register form: it cost a total of $65,000 to build'), 'material':('brick; brownstone; granite', 'National Register form: red brick laid in black mortar trimmed with brownstone and white Concord granite'), 'style':('High Victorian Gothic', 'National Register form: the popular High Victorian Gothic Style')},
+ 'odd-fellows-hall-buckland':{'fire':('1895 rebuilt', 'Wikipedia: extensively damaged by fire in 1895, but the Odd Fellows rebuilt it'), 'material':('wood', 'National Register form: balloon frame structure sheathed with narrow clapboards')},
+ 'odd-fellows-hall-cambridge-ma':{'material':('brick; terracotta', 'National Register form: pressed brick with molded brick and terra cotta ornament')},
+ 'oddfellows-hall-east-providence':{'material':('wood', 'National Register form: shingled wood-frame structure'), 'style':('Shingle Style', 'National Register form: an excellent example of a small Shingle Style public building')},
+ 'third-meetinghouse-mattapoisett':{'material':('wood', 'Wikipedia: a two-story wood frame structure with a clapboarded exterior'), 'now':('condominiums', 'The Wanderer: now a four-unit condominium complex')},
+ 'west-stockbridge-grange-hall':{'built_as':('Methodist Episcopal church', 'National Register form: originally built as a Methodist Episcopal Church in 1838'), 'material':('wood', 'National Register form: wooden-frame post and beam construction with weatherboard sheathing')},
+}
