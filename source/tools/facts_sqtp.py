@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'allen-building-dallas':{'built_as':('office building', 'Dallas Landmark nomination (2014): planned as a hotel, changed to an office building of 357 offices on March 1, 1925'), 'floors':('18', "Dallas Landmark nomination (2014): '18 stories above grade'"), 'material':('brick; terracotta', 'Dallas Landmark nomination (2014): terra cotta on floors one to three and the 18th, brick from the fourth to the 17th'), 'style':('Commercial Style', "City of Dallas Historic Preservation page: 'typical of the Commercial Style of architecture'")},
+ 'chemung-district-school-no-10-lowman':{'built_as':('district schoolhouse', 'Wikipedia and the National Register record'), 'style':('Colonial Revival', 'National Register record 08000449')},
+ 'indian-queen-tavern-blacks-store-charlestown-md':{'built_as':('taverns', '1975 Register form: two eighteenth-century taverns'), 'material':('wood; log', 'Maryland Historical Trust and the 1975 Register form: the Indian Queen is a two-story frame structure; the Red Lyon is of hewn poplar logs covered with siding'), 'now':('houses', '1975 Register form: the Indian Queen converted to a residence by John Nelson Black')},
+ 'troy-cheshire-railroad-depot-nh':{'built_as':('railroad depot', 'Town of Troy and NH State Parks pages'), 'material':('wood', "Wikimedia Commons photograph 'Depot, Troy NH.jpg' (2021): clapboarded wooden depot"), 'now':('museum', 'Town of Troy: preserved and managed by the Troy Historical Society, open set hours')},
+}
