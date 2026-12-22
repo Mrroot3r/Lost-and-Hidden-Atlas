@@ -80,7 +80,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,dots:false,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,dots:false,dotsFrom:6,dotsTiny:70,clusPx:58,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -1084,7 +1084,7 @@ function drawScale(){ if(!map) return; if(drawScale.c) map.removeControl(drawSca
 /* send the recorder's settings to the phone; it reads them when a recording starts and when a mark is dropped */
 function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz'),blend:!!pref('blend')}).catch(()=>{}); }
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; dlog('set',k+'='+JSON.stringify(v)); saveNow(); applyTheme(); drawScale(); pushPrefs();
-  if(k==='cluster'||k==='heat'||k==='dots') syncMarkers();
+  if(k==='cluster'||k==='heat'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx') syncMarkers();
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
   if(k==='hideGone'||k==='quietGone'||k==='buzzVanished'){ NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(k==='hideGone') refresh(); if(view==='near') nmDraw(true); }
   if(k==='rawTrack'){ const sl=shownLog&&logById(shownLog); if(sl) showLog(sl,false); if(view==='log') renderLog(); }
@@ -1107,6 +1107,15 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
   const nmPick=(k,label,list,sub)=>{ const id='set-nm-'+k, x=el('select',{id:id},list.map(c=>el('option',{value:String(c[0]),text:c[0]?(KM()?c[2]:c[1]):'Off'}))); x.value=String(nmSet()[k]);
     x.addEventListener('change',()=>{ const o={}; o[k]=+x.value; nmSave(o); const n=$('#near-'+k); if(n) n.value=x.value; }); return el('label',{class:'field setrow',for:id},el('span',{text:label}),x,sub?el('small',{class:'snote',text:sub}):null); };
   const ks=el('textarea',{id:'set-kitSign',rows:'2',placeholder:'More walks: youtube.com/@yourchannel'}); ks.value=pref('kitSign'); ['change','blur'].forEach(ev=>ks.addEventListener(ev,()=>{ if(ks.value.trim()!==pref('kitSign')) setPref('kitSign',ks.value.trim()); }));
+  /* "Pins as one picture" and what goes with it. The owner, December 22, 2026, of where the bubbles start: "I shouldn't be having to have you change it
+     through an app update. Why don't we just make it a freaking setting?" So the numbers that were fixed in the app are choices here, shown while the switch is on.
+     The distances are what the scale bar in the map's corner reads at each zoom (5 to 9) in the middle latitudes. */
+  const dotsTog=tog('dots','Pins as one picture (a trial)','Every pin and numbered disc is painted on one picture that moves with the map, in place of an element for each: the map stays quick with thousands of places in view. The place you opened and your favourites keep pins of their own. While it is on, the choices under it say where the discs or the heat take over, how far a disc reaches and how small pins get far out. Off: the map as it was.');
+  const dotsMore=el('div',{id:'set-dots-more',hidden:!pref('dots')},
+    pick('dotsFrom','Bubbles start at',[[0,'Never']].concat((KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']]).map(c=>[c[0],c[1]+' and wider'])),'Where the numbered bubbles (or the heat) take over from the pins: the distance the scale bar in the corner of the map reads. Never: pins at every distance. Needs "Zoomed out, stand in for the pins" switched on.'),
+    pick('clusPx','A bubble gathers places',[[40,'Close together'],[58,'The usual way'],[80,'Far apart']],'Close together: more, smaller bubbles. Far apart: fewer, bigger ones.'),
+    pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'));
+  dotsTog.querySelector('input').addEventListener('change',e=>{ dotsMore.hidden=!e.target.checked; });
   const add=(...a)=>a.forEach(x=>{ if(x) lb.append(x); });      /* Element.append(null) would print the word "null" */
   add(H('Look and units'),
     pick('theme','Colours',[['auto','Follow the phone'],['light','Always light'],['dark','Always dark']]),
@@ -1122,7 +1131,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     tog('cluster','Zoomed out, stand in for the pins','The heat map below, or numbered discs, in place of hundreds of pins. Off: every pin at every zoom, which is slow where places are thick.'),
     tog('heat','Zoomed out, show a heat map','Off: numbered discs, each standing for the pins under it; tap one to open it up. On: colour shows where places are thick, blue for a few, red for many; tap it for a count, double-tap to zoom in.'),
     tog('pinchStand','Smooth pinching','While two fingers are down the pins are shown as one picture that stretches with the map, and they come back when you let go. Off: every pin is moved on its own, which is slow where places are thick.'),
-    tog('dots','Pins as one picture (a trial)','Every pin is painted on one picture that moves with the map, in place of an element for each: the map stays quick with thousands of places in view, and the pins show from the 50-mile view, with the discs or the heat only from 100 miles out. The place you opened and your favourites keep pins of their own. Off: the map as it was.'),
+    dotsTog, dotsMore,
     pick('dbl','A double tap on the map zooms in',[[1,'One step'],[2,'Two steps'],[3,'Three steps'],[4,'Four steps']],'A double tap on a pin goes straight to street level.'),
     tog('hideGone','Hide places with nothing to see','Takes places marked "Nothing visible" or "Marker only" off the map, the Places list and the Near tab. Choosing either one in Filters still shows them. Drowned places stay: something can show at low water.'),
     tog('nativeLeads','Show Native American sites among the leads','Mounds, pueblos, rock art, heiau and other sites mapped on OpenStreetMap, and old sites on reservation land: turquoise dots when Unchecked leads is on, and rows in the Near tab. Off unless you switch it on here. Many are sacred, protected by law or closed: go only where whoever looks after the place invites visitors.'),
@@ -2661,13 +2670,14 @@ function pinIcon(s,far,dx,dy){      /* far: a favourite while the numbered discs
 }
 /* Zoomed out to town level or wider, pins that would sit on top of each other are replaced by one numbered disc.
    A cell of the screen with four or more pins becomes a disc; the selected place always keeps its own pin. */
-const CLUSZ=9, HEATZ=9, DOTZ=6, CLUSPX=58, CLUSMIN=4;      /* HEATZ was 8 for a day (pins from zoom 9): round Albany that put 1,350 pins on the map and a pinch crawled, so the owner had it put back (November 22, 2026) */
+const CLUSZ=9, HEATZ=9, DOTZ=6, CLUSMIN=4;      /* HEATZ was 8 for a day (pins from zoom 9): round Albany that put 1,350 pins on the map and a pinch crawled, so the owner had it put back (November 22, 2026) */
 const DISCCOL=['rgba(37,99,176,.92)','rgba(13,124,134,.93)','rgba(124,77,160,.94)','rgba(196,61,95,.95)','rgba(199,49,22,.96)'];      /* the discs' colours by count, as .clus.c0 to .c4 in app.css: painted discs use these */
 const clusSize=n=>{ const st=n<10?0:n<30?1:n<100?2:n<300?3:4; return [st,[30,36,42,46,52][st]]; };      /* a disc's colour step and width by its count */
 /* When a search or a filter leaves few places, every one is its own pin however far out the map is: the discs and the heat stand in
    for a crowd, and FEWPINS pins is no crowd for a phone (the owner, November 24, 2026). With nothing narrowed the rule does not apply. */
 const FEWPINS=400;
-function clusterPlan(show){ if(!pref('cluster')||map.getZoom()>(pref('dots')?DOTZ:pref('heat')?HEATZ:CLUSZ)) return null;
+function clusterPlan(show){ const dots=pref('dots'), top=dots?(pref('dotsFrom')===undefined?DOTZ:+pref('dotsFrom')||0):pref('heat')?HEATZ:CLUSZ, CLUSPX=dots?Math.max(24,+pref('clusPx')||58):58;      /* with pins as one picture, where the stand-ins start (0: never) and how far a disc reaches are settings */
+  if(!pref('cluster')||!top||map.getZoom()>top) return null;
   if(activeCount()>0&&visible.length<=FEWPINS) return null;      /* the heat and the discs give way to pins at the same step, zoom 10 */
   if(pref('heat')) return heatPlan(show);
   const z=map.getZoom(), cells=new Map();
@@ -2689,7 +2699,7 @@ function clusterPlan(show){ if(!pref('cluster')||map.getZoom()>(pref('dots')?DOT
   return {single:single,groups:groups}; }
 /* The heat map, a trial (the owner, November 22, 2026: the discs make it "a little harder to find the clusters of pins", and he asked for
    "a smooth thing by colour"). Zoomed out, the places are counted in squares of HEATPX screen pixels, as the discs count them in
-   squares of CLUSPX, and each square is painted as a soft blob whose strength goes with the logarithm of its count; the blobs run
+   squares of HEATPX, and each square is painted as a soft blob whose strength goes with the logarithm of its count; the blobs run
    together, and the strength is turned into colour by the same steps as the discs, blue for a few to red for many. It is ONE
    picture laid on the map (an image overlay a screen and a half wide, so a drag shows no edge and a zoom animates it), made again
    when the zoom, the filters or the ground change. A favourite and the chosen place keep their pins. A tap on colour says about
@@ -2832,7 +2842,7 @@ function pinchPaint(mag){
 let dotSt=null, dotList=[], dotDiscs=[];
 /* far out a painted pin is smaller still: at the 50-mile view 2,700 pins of the usual far size were a carpet with no map under it. The size is
    chosen when the map is at rest and kept through a pinch, so the pins grow evenly under the fingers and do not jump at a zoom's edge */
-function dotsPaint(mag){ mag=mag||1; const z=map.getZoom(), tiny=mag!==1&&dotSt?dotSt.tiny:(z<7.5?0.7:z<8.5?0.85:1); const sz=map.getSize(); dotSt=pinsPicture(dotList,mag,sz.x*sz.y<600000?0.5:0.25,'pindots','pindots',dotSt?dotSt.cv:null,tiny,dotDiscs); }      /* half a view of margin on a phone, a quarter on a large screen: a drag past it makes the picture again (dotsMove) */
+function dotsPaint(mag){ mag=mag||1; const z=map.getZoom(), f=Math.min(1,Math.max(0.4,(+pref('dotsTiny')||70)/100)), tiny=mag!==1&&dotSt?dotSt.tiny:(z<7.5?f:z<8.5?Math.round((1+f)*50)/100:1); const sz=map.getSize(); dotSt=pinsPicture(dotList,mag,sz.x*sz.y<600000?0.5:0.25,'pindots','pindots',dotSt?dotSt.cv:null,tiny,dotDiscs); }      /* half a view of margin on a phone, a quarter on a large screen: a drag past it makes the picture again (dotsMove) */
 function dotsOff(){ if(dotSt){ dotSt.cv.remove(); dotSt=null; } dotList=[]; dotDiscs=[]; dotHover(null); }
 /* a drag longer than the picture's margin: it is made again as the view runs off its edge, at most four times a second, so there are pins under the finger all the way */
 function dotsMove(){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()||Date.now()-d.at<250) return; if(!L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds())) dotsPaint(1); }
@@ -2868,7 +2878,7 @@ function dotsListen(){ const box=map.getContainer(), at=ev=>{ const r=box.getBou
     requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), dc=discAt(pt); dotHover(dc?null:dotAt(pt),dc); }); });
   box.addEventListener('mouseleave',()=>dotHover(null)); }
 try{ window.__atlasDotsTest={shut:()=>deselect(),time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y]; };
-  return {n:d.pts.length,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
+  return {n:d.pts.length,tiny:d.tiny,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
     alphaAt:(x,y)=>{ const lp=map.containerPointToLayerPoint([x,y]); return d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x)*d.k),Math.round((lp.y-d.nw.y)*d.k),1,1).data[3]; }}; }; }catch(e){}
 function pinchFrame(e){
   /* The picture that is always there is its own stand-in, and it follows every change of zoom, not a pinch only: the map flying to a
@@ -3919,6 +3929,7 @@ const TRY=[
   {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.',app:1},
   {id:'test-builds',since:'0.1.313',what:'Test builds: the switch, the TEST tag, and not being pulled off a test',how:'Settings, near the bottom, "Where the app gets its places": switch "Offer test builds too" on. Nothing happens until I put a test out for you. Then a box should say "A TEST build is out" and what it tries; install it. The app should now wear a small TEST tag in the top corner, and it should NOT ask you to update to a normal app while the test is still open. Send a debug report from the test build.',app:1},
   {id:'old-views',since:'0.1.315',what:'Old views of towns',how:'Open Old Sacramento (California) or the Peekskill Downtown Historic District (New York), two green town dots. The photographs should include one labelled "Old view" with its year, 1866 or 1908, a few words about what it shows, and the credit. Tap it to see it large. Tell me whether the label reads right and whether an old view belongs after the modern picture or before it.'},
+  {id:'dots-choices',since:'0.1.330',what:'Choose where the bubbles start (with "Pins as one picture" on)',how:'Settings, Map: under "Pins as one picture" there are three choices now. "Bubbles start at": try "Never" and zoom all the way out, then 200 miles, 50 miles. "A bubble gathers places": close together or far apart. "Pins seen from far out are": tiny to full size. Tell me which you would keep as the usual.'},
   {id:'dots-picture',since:'0.1.326',what:'All the pins as one picture (a trial, off until you switch it on)',how:'Settings, Map: switch on "Pins as one picture (a trial)". Zoom out over New York to the 50-mile view: every pin should be there, smaller, with no numbered discs, and dragging and pinching should stay smooth. From 100 miles out the discs come back. Tap a pin: its place should open. Tap twice quickly: it should go to street level. Switch it off and the map is as it was. Tell me what feels wrong.'},
   {id:'kinds-split',since:'0.1.324',what:'Civic and Houses & bridges are split into nine more kinds',how:'Open Filters and tap "Civic". A row marked "Which" should open under the kinds: Other, Libraries, Government, Schools, Theatres, Lodges, Banks & shops. Tap "Libraries": only libraries should be left, in a light blue. Tap "Civic" again to clear it. "Houses & bridges" works the same way, and "Go inside" among the quick picks shows the places you can walk into.'},
   {id:'hike-mark',since:'0.1.321',what:'Hikes: a small green peak on the pin, and how far the walk is',how:'Find a place you know is a hike (try the Overlook Mountain House ruins near Woodstock, New York). Its pin should carry a small dark-green peak at its upper right, and the line under its name should say "Hike" and how far it is. Open "Getting there": the Effort line should say where the walk starts. Then zoom far out: the peaks should go away with the small pins.'},

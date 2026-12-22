@@ -43,7 +43,7 @@ go, line = Q.verdict(None, 'pictures')
 check('no file at all: go', go is True and line.startswith('GO:'), line)
 go, line = Q.verdict(q, 'no-such-job')
 check('a job name nobody knows goes, and says so', go is True and 'no-such-job' in line, line)
-check('every job has a floor', set(Q.FLOOR) == {'pictures', 'brick', 'dates', 'architects', 'hours', 'videos', 'leads', 'oldviews', 'later'}, Q.FLOOR)
+check('every job has a floor', set(Q.FLOOR) == {'pictures', 'brick', 'dates', 'architects', 'hours', 'videos', 'leads', 'oldviews', 'later', 'trails'}, Q.FLOOR)
 
 # --- asked from a clone, before any setup: the script and the built file only
 T = tempfile.mkdtemp(prefix='atlas-waiting-test-')
@@ -85,6 +85,8 @@ if os.path.exists('build/sites.json'):
     check('oldviews: the count the old-view tool prints', bool(m) and n.get('oldviews') == int(m.group(1)), (n.get('oldviews'), o[:120]))
     c1, o1 = run('python3 tools/built.py next 1 --tried'); c2, o2 = run('python3 tools/archs.py next 1 --tried'); m1 = re.match(r'(\d+) place', o1); m2 = re.match(r'(\d+) place', o2)
     check('later: the places behind a shut page, dates and architects together', bool(m1 and m2) and n.get('later') == int(m1.group(1)) + int(m2.group(1)), (n.get('later'), o1[:60], o2[:60]))
+    c, o = run('python3 tools/facts.py hikes 1'); m = re.match(r'(\d+) hike', o)      # the trails job, through the owner's Chrome (PROMPTS.md, job 15; on a schedule since December 22, 2026)
+    check('trails: the count the hikes list prints', bool(m) and n.get('trails') == int(m.group(1)), (n.get('trails'), o[:80]))
     check('videos: counted when the clone is known, a whole number', (n.get('videos') is None) or (isinstance(n['videos'], int) and n['videos'] >= 0), n.get('videos'))
     # and the build publishes them
     f = 'dist/web/data/waiting.json'
