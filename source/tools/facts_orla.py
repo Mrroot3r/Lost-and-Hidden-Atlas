@@ -1,0 +1,28 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'belknap-covered-bridge-rainbow':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'centennial-covered-bridge-cottage-grove':{'material':('wood', 'Wikipedia article: built from timbers salvaged from two older covered bridges')},
+ 'chitwood-covered-bridge-chitwood':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'coyote-creek-covered-bridge-crow':{'material':('wood', 'National Register form: a wooden Howe truss on wooden piers')},
+ 'currin-covered-bridge-cottage-grove':{'cost':('$4,024.88', 'National Register form: what the county spent building it with its own men'), 'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'deadwood-creek-covered-bridge-deadwood':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'dorena-covered-bridge-dorena':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'drift-creek-covered-bridge-rose-lodge':{'material':('wood', 'Wikipedia article on the bridge: the timbers of the old Howe truss bridge, with board-and-batten siding, were rebuilt at Bear Creek (the inventory lists a concrete span underneath)')},
+ 'earnest-covered-bridge-marcola':{'cost':('$2,449.58', 'National Register form: the cost of construction, 72 dollars of it for wrecking the old bridge'), 'material':('wood', 'National Register form: a wooden Howe truss on wooden piers')},
+ 'fisher-school-covered-bridge-fisher':{'cost':('$2,500', 'National Register form: built for just 2,500 dollars'), 'material':('wood', 'National Register form: a wooden Howe truss on wooden piers (new footings since the rebuilding of 2002 to 2004)')},
+ 'goodpasture-covered-bridge-vida':{'cost':('$13,154', 'Wikipedia article on the bridge, which gives this cost'), 'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'harris-covered-bridge-wren':{'cost':('$4,066.02', 'Covered bridge society map: county records give 1936 and this cost'), 'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'hayden-covered-bridge-alsea':{'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'lake-creek-covered-bridge-greenleaf':{'cost':('$3,155', 'National Register form: built for the modest price of 3,155 dollars'), 'material':('wood', 'National Register form: a wooden Howe truss on wooden piers (a concrete deck and pier were added in 1984, Wikipedia)')},
+ 'lowell-covered-bridge-lowell-or':{'material':('wood; concrete; steel', 'National Register form: a wooden Howe truss on steel pilings and concrete piers')},
+ 'mosby-creek-covered-bridge-cottage-grove':{'cost':('$4,125', 'National Register form: built in 1920 at a cost of 4,125 dollars'), 'material':('wood', 'National Register form: a wooden Howe truss on wooden piers')},
+ 'north-fork-yachats-covered-bridge-yachats':{'cost':('$1,500', 'National Register form: it cost the county just 1,500 dollars in 1938'), 'material':('wood', 'National Register form: a wooden queen post truss on wooden piers')},
+ 'office-covered-bridge-westfir':{'material':('wood', 'National Register form: horizontal tongue-and-groove siding and a shingled roof')},
+ 'parvin-covered-bridge-dexter':{'cost':('$3,617.82', 'National Register form: the cost of the structure'), 'material':('wood', 'National Register form: a wooden Howe truss on wooden piers')},
+ 'pengra-covered-bridge-jasper':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'stewart-covered-bridge-cottage-grove':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'unity-covered-bridge-lowell-or':{'cost':('$4,400', 'National Register form: the county spent only 4,400 dollars in 1936'), 'fire':('1975 damaged', 'National Register form: some roof shingles were replaced after a fire in 1975'), 'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+ 'wendling-covered-bridge-marcola':{'cost':('$2,241', 'National Register form: Lane County spent only 2,241 dollars to build it in 1938'), 'material':('wood', 'National Bridge Inventory, which lists the main span as wood')},
+ 'wildcat-creek-covered-bridge-walton':{'material':('wood; concrete', 'National Register form: a wooden Howe truss on concrete piers')},
+}
