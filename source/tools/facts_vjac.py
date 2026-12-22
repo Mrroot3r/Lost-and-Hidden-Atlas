@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'homan-gerard-house-mills-yaphank':{'style':('Federal', "Wikipedia, Homan-Gerard House and Mills, and Suffolk County's Yaphank Historic House Tours page (2024), both read in a browser: Wikipedia says the house is first documented in 1762 and was remodelled in 1790 by Daniel Homan Jr., its owner, and names no architect or builder; the county page only lists the tour")},
+ 'hot-springs-high-school-1914':{'fire':('1913 replaced', "Wikipedia, Hot Springs High School (Arkansas), read in a browser: it says only 'built in 1914' by Sanguinet & Staats, after the earlier school on the site burned in the fire of September 1913; no start, cornerstone or opening date")},
+ 'poland-covered-bridge':{'material':('wood', "Wikipedia, Poland Covered Bridge, read in a browser: it says only 'built by George W. Holmes in 1887' (construction end 1887); no date work began and no opening day")},
+ 'san-rafael-carnegie-library-ca':{'cost':('$25,000', "Wikipedia, List of Carnegie libraries in California, read in a browser, gives only the grant (December 20, 1904, $25,000) and that the building is a wing of the present library; the National Register cover document for California's Carnegie libraries (read from the Park Service's copy) names San Rafael among the triumphal-arch type still in use and gives no cornerstone or opening date for it")},
+ 'schuch-hotel-saginaw':{'material':('brick', "Wikipedia, Saginaw City Historic Business District, read in a browser: it says only 'Built in 1868', a three-story brick Italianate structure, first the Brockway House; no day or month that work began or that it opened")},
+ 'stamford-carnegie-library-tx':{'material':('brick; limestone', "SAH Archipedia, Stamford Carnegie Library (node 84940), read in a browser: 1910, a two-story building of tawny brick over a raised basement of rock-faced limestone, Ionic portico; it names no architect or builder. The city's library page (stamfordtx.org/library) answers that the page cannot be found")},
+}
