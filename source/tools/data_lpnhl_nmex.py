@@ -1,0 +1,180 @@
+# New Mexico's National Historic Landmarks that the Atlas did not have: Acoma and its mission church, the Puye cliff
+# dwellings, the CCC buildings of Bandelier, the log and stone buildings of the Los Alamos Ranch School, old Santa Fe, the
+# Carlsbad irrigation works, Columbus and Camp Furlong, Las Trampas, and two houses of the 1940s.
+# Read from the Landmark forms, Wikipedia and the pages of whoever runs each place.
+from data_b import N
+from data_ma import W
+
+def F(n, t): return ['National Historic Landmark form: ' + t, 'https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/' + n + '.pdf']
+
+ACOMA = 'The Pueblo of Acoma owns the mesa and shows it only by guided tour from the Sky City Cultural Center at its foot; you must register there, stay with the guide, and use the path when walking down. No tripods, video cameras, binoculars or sound recorders; a camera permit is bought first, and no pictures are allowed inside the church, in the cemetery courtyard or on feast days. The Pueblo lists closures on June 24 and 29, July 9 to 14 and July 25, a weekend early in October and the first weekend of December, and may close at short notice: call 800-747-0181. Its page gives two versions of the closed days (once Monday and Tuesday, once Monday to Wednesday) and dates its schedule April 2024, so check first.'
+AHOURS = 'Guided tours Wednesday to Sunday, 9:30 a.m. to 3:30 p.m. on the half hour; closed on listed feast and religious days'
+
+BATCH={'key':'lpnhl_nmex','label':'National Historic Landmarks, New Mexico','added':'2026-12-22 22:28'}
+
+PLACES=[
+N('acoma-pueblo-nm','Acoma Pueblo (Sky City)','Acoma','nm','town','standing',34.8962,-107.5818,'site','open','walk','','c. 1100–',
+  'A village of adobe and stone houses on the flat top of a sandstone mesa 357 feet high, one of the oldest continuously occupied places in the United States: pottery found here points to people living on the rock from perhaps 1100. A Spanish report of 1581 counted about 500 houses of three or four stories. In 1599 Spanish soldiers stormed the mesa, burned most of the village and killed about 800 people. Most Acoma families now live elsewhere on the reservation and keep a room or a house here for ceremonies; Wikipedia puts those living on top all year at about thirty.',
+  look='Three parallel rows of flat-roofed houses, each more than 200 yards long, with roof beams showing through the walls, and natural rock cisterns that hold the village\'s water. Most of the upper stories had been taken down, and modern doors and windows put in, by 1976 (Landmark form). At the south end stands the huge mission church, which has its own entry.',
+  hook='A village on a 357-foot rock, lived in for about nine centuries.',
+  accn=ACOMA,
+  links=[['Pueblo of Acoma: tours','https://acomaskycity.org/page/tours'],['Pueblo of Acoma: guidelines for visitors','https://acomaskycity.org/page/guidelines'],F('66000500','Acoma'),W('Acoma Pueblo')],
+  conf='mixed', th=None, thn=None, brick='no', hours=AHOURS,
+  apart='san-estevan-del-rey-acoma-nm: the village and the mission church at its south end'),
+
+N('san-estevan-del-rey-acoma-nm','San Estevan del Rey Mission Church','Acoma','nm','worship','standing',34.89532,-107.58258,'exact','open','walk','','1629–1642',
+  'A mission church 150 feet long, begun in 1629 under the Franciscan Juan Ramirez and finished about 1642. Everything in it was carried up the mesa on the backs of the Acoma, who were made to build it: the earth for the walls and the burying ground, and roof timbers 14 inches square and 40 feet long from the San Mateo Mountains 30 miles away. It came through the Pueblo Revolt of 1680 with little damage, and was repaired in 1799-1800 and in the early 1900s.',
+  look='Bare battered adobe walls 35 feet high between two square bell towers, with the round ends of the roof beams sticking out. One long wall is over 7 feet thick and the other almost 5, thinning as they rise. Inside: a tall whitewashed nave with a painted ceiling, a choir loft on carved brackets and an original painting on the end wall. The one-story friars\' quarters stand round a patio on the north side, and a walled cemetery lies in front.',
+  hook='Forty-foot roof beams, carried thirty miles and up a cliff by hand.',
+  accn='Seen on the Acoma tour. '+ACOMA,
+  links=[F('70000417','San Estevan del Rey Mission Church'),F('66000500','Acoma'),W('San Estevan Del Rey Mission Church'),['Pueblo of Acoma: tours','https://acomaskycity.org/page/tours'],['Pueblo of Acoma: guidelines for visitors','https://acomaskycity.org/page/guidelines']],
+  conf='mixed', th=None, thn=None, brick='no', hours=AHOURS),
+
+N('bandelier-ccc-buildings-nm','Bandelier CCC buildings (Frijoles Canyon Lodge)','Los Alamos','nm','inst','standing',35.77895,-106.27035,'exact','open','drive','','1933–1941',
+  'A make-believe New Mexican village of 31 buildings in Frijoles Canyon, put up by the Civilian Conservation Corps between 1933 and 1941 as the headquarters, museum and guest lodge of Bandelier National Monument. The camp took on mostly local men with no training and taught them stone cutting, carving and furniture making as they went. During the Second World War the lodge housed people working on the atomic bomb at Los Alamos. The lodge closed for good in 1978.',
+  look='Low buildings of cut volcanic tuff with flat roofs, carved porch posts and projecting beam ends, round three sides of a wooded plaza that is now the parking island. Inside the visitor center and the old lodge lobby are carved beams, flagstone floors and corner fireplaces. The cabins behind are park offices and staff housing. The canyon\'s cliff dwellings start a short walk up the trail.',
+  hook='The New Deal\'s own pueblo, beside the real ones.',
+  accn='National Park Service, Bandelier National Monument, off NM 4. The park\'s page says the canyon and trails are open dawn to dusk and the visitor center daily except Christmas Day; its hours and the entrance fee were not checked.',
+  links=[F('87001452','Bandelier CCC Historic District'),W('Bandelier CCC Historic District'),['National Park Service: Bandelier hours','https://www.nps.gov/band/planyourvisit/hours.htm']],
+  conf=None, th=None, thn=None, brick='no', hours='Visitor center daily (hours not checked); canyon and trails dawn to dusk; closed Christmas Day',
+  arch='Lyle Bennett', builder='Civilian Conservation Corps', archw='Landmark form: "Lyle Bennett and other National Park Service Personnel"; "built by the Civilian Conservation Corps"'),
+
+N('fuller-lodge-los-alamos-nm','Fuller Lodge (Los Alamos Ranch School)','Los Alamos','nm','school','standing',35.88215,-106.30200,'exact','open','drive','','1928',
+  'The great log dining hall and guest house of the Los Alamos Ranch School, where never more than 46 boys at a time studied and rode in the mountains. John Gaw Meem designed it in 1928 and picked the pine and aspen logs himself with the school\'s director, A. J. Connell. In November 1942 the army bought the school for the secret laboratory that built the atomic bomb, and the lodge became the scientists\' dining room, dormitory and meeting place.',
+  look='A big log building, 771 hand-picked logs by the historical society\'s count. The wings of stone and stucco at the ends were added after the war. It is the town\'s community center and also holds an art center.',
+  hook='The log hall where the atomic scientists ate their dinner.',
+  accn='Owned by Los Alamos County, 2132 Central Avenue, and used for concerts, weddings and public events. Its own opening hours were not checked. The history museum next door runs walking tours that pass it. Parking beside the museum\'s Guest Cottage at 1050 Bathtub Row.',
+  links=[['Los Alamos Historical Society: campus tour (PDF)','https://losalamoshistory.org/wp-content/uploads/2026/01/History-Museum-Campus-Tour-updated-1.27-KP.pdf'],W('Los Alamos Ranch School'),F('66000893','Los Alamos Scientific Laboratory')],
+  conf=None, th=None, thn=None, brick='?', hours='?',
+  arch='John Gaw Meem', archw='Wikipedia: "John Gaw Meem designed the school\'s Fuller Lodge in 1928"; the historical society\'s tour also names him',
+  apart='bathtub-row-los-alamos-nm: the lodge, and the row of school houses to its north'),
+
+N('bathtub-row-los-alamos-nm','Bathtub Row and the Ranch School houses','Los Alamos','nm','house','standing',35.88360,-106.30185,'site','open','walk','','1913–1933',
+  'The log and stone houses of the Los Alamos Ranch School\'s masters, given in 1943 to the leaders of the bomb laboratory. The name came from their "superior facilities", says the Landmark form, which has it as Washtub Row. J. Robert Oppenheimer lived in one from 1943 to 1945. The army\'s own wartime laboratory and huts were all pulled down, so these few school buildings are what is left of the wartime town.',
+  look='Walk the row from Fuller Lodge. The Guest Cottage of 1918, the school\'s infirmary, is the history museum; the Hans Bethe House of 1931 holds its Cold War gallery; the stone Power House replaced a wooden one that burned in 1933. The Oppenheimer house, a stone cottage, is seen from outside only. The Romero Cabin, a homestead of 1913, was moved here in 1985. By Ashley Pond a small shelter is built of stones from the ice house where bomb parts were put together.',
+  hook='The scientists\' houses with the bathtubs.',
+  accn='The Los Alamos Historical Society runs the museum at 1050 Bathtub Row ($5) and guided walks ($25; daily except Sunday). The Oppenheimer house is shut for repairs until April 2028. Other houses on the row are private homes: look from the street. Parking next to the Guest Cottage.',
+  links=[['Los Alamos Historical Society: plan your visit','https://losalamoshistory.org/plan-your-visit/'],['Los Alamos Historical Society: campus tour (PDF)','https://losalamoshistory.org/wp-content/uploads/2026/01/History-Museum-Campus-Tour-updated-1.27-KP.pdf'],F('66000893','Los Alamos Scientific Laboratory')],
+  conf=None, th=None, thn=None, brick='?', hours='Museum Monday to Friday 9 a.m. to 5 p.m., Saturday 10 a.m. to 4 p.m.; closed Sunday, Thanksgiving, Christmas and New Year\'s Day'),
+
+N('barrio-de-analco-santa-fe','Barrio de Analco: San Miguel Chapel and the Oldest House','Santa Fe','nm','town','standing',35.68346,-105.93757,'exact','open','walk','','1620, rebuilt 1710',
+  'The working people\'s quarter of Spanish Santa Fe, settled by 1620 across the river from the governor and the gentry; analco means "the other side of the water". Laborers, craftsmen and Indian servants lived here, some of them Tlaxcalans from Mexico. The Pueblo Revolt of 1680 burned it. It was built up again after 1692, and the chapel of San Miguel, often called the oldest church in the continental United States, was rebuilt on its first site in 1710.',
+  look='San Miguel is a buttressed adobe church; its stone buttresses date from 1887. Inside are a carved altar screen of 1798, a statue of St. Michael from 1709 and the bell that hung in the old tower. Across De Vargas Street is the two-story adobe called the Oldest House: tree rings date its lower ceiling beams to about 1740 to 1767; the date of 1620 often claimed for it has no proof. West along the street are the long, low Crespin and Tudesqui houses, both private homes, and south of the chapel the old St. Michael\'s College dormitory of 1878, which lost its top floor to a fire in 1926.',
+  hook='The oldest church and the "oldest house" on opposite corners.',
+  accn='Public streets at Old Santa Fe Trail and East De Vargas Street. San Miguel is a museum by day, at 401 Old Santa Fe Trail: $7, $5 for people over 65 and US veterans, free under 12, cards only; Mass at 3 p.m. on the first Sunday of the month. The houses are private: look from the street.',
+  links=[F('68000032','Barrio de Analco'),W('Barrio De Analco Historic District'),W('San Miguel Mission'),W('De Vargas Street House'),['San Miguel Chapel: visiting hours','https://www.sanmiguelchapelsantafe.org/']],
+  conf='mixed', th=None, thn=None, brick='?', hours='San Miguel Chapel Monday to Saturday 10 a.m. to 3 p.m., Sunday noon to 3 p.m.; closed Thanksgiving, Dec. 24 to 26 and 31, Jan. 1'),
+
+N('santa-fe-plaza-nm','Santa Fe Plaza','Santa Fe','nm','town','standing',35.68745,-105.93850,'exact','public','walk','','1609–1610',
+  'The square laid out when Pedro de Peralta founded Santa Fe in the winter of 1609-10, and the city\'s center ever since. From 1821 it was where the wagons of the Santa Fe Trail pulled up and unloaded after eight or ten weeks on the road, and here in 1846 General Kearny proclaimed New Mexico part of the United States. It was once a bare dirt field twice this size; the Americans fenced it, sowed it with alfalfa and halved it.',
+  look='A shaded block of cottonwoods, benches and flagstone walks, with the Palace of the Governors along the north side and shops in Pueblo and Territorial dress round the rest. A stone at the southeast corner marks the end of the Santa Fe Trail, and a slab records Kearny\'s proclamation. The Soldiers\' Monument in the middle lost its obelisk on October 12, 2020, when protesters pulled it down; what stands there today was not checked.',
+  hook='The end of the Santa Fe Trail.',
+  accn='A city park, open to all, between Palace Avenue and San Francisco Street.',
+  links=[F('66000491','Santa Fe Plaza'),W('Santa Fe Plaza')],
+  conf=None, th=None, thn=None, brick='?'),
+
+N('nps-old-santa-fe-trail-building','National Park Service Region III Office (Old Santa Fe Trail Building)','Santa Fe','nm','civic','standing',35.66710,-105.92281,'exact','view','drive','','1937',
+  'An office building laid out like a Spanish mission, designed in 1937 by the Park Service architect Cecil Doty for its southwest region. Young men of the Civilian Conservation Corps made the thousands of adobe bricks, cut the timbers and raised the walls; Works Progress Administration craftsmen did the rest. At 24,000 square feet it is the largest known adobe office building.',
+  look='Thick sloping walls, 3 to nearly 5 feet through, and a two-story entrance between heavy buttresses; the doors were sawn and sandblasted to look hand-hewn. Offices open onto a covered walk of peeled-log posts round a big patio. Inside are the furniture and tin lights made for it and a collection of Pueblo pottery, Navajo rugs and paintings of the 1930s.',
+  hook='The biggest adobe office in the country, made by hand in the Depression.',
+  accn='National Park Service, 1100 Old Santa Fe Trail, where it still has offices. The Park Service says the building is not open to the public, so look from outside.',
+  links=[F('70000067','National Park Service Southwest Regional Office'),W('National Park Service Southwest Regional Office'),['National Park Service: Old Santa Fe Trail Building','https://www.nps.gov/places/old-santa-fe-trail-building.htm']],
+  conf=None, th=None, thn=None, brick='no',
+  arch='Cecil Doty', builder='Civilian Conservation Corps', archw='Landmark form: "Cecil Doty, Architect"; the CCC "formed the thousands of adobe bricks, and erected the building"'),
+
+N('okeeffe-home-studio-abiquiu','Georgia O\'Keeffe Home and Studio','Abiquiu','nm','house','standing',36.20799,-106.31768,'exact','open','drive','','19th century or earlier; rebuilt 1946–1949',
+  'The adobe house where the painter Georgia O\'Keeffe lived and worked from 1949 to 1984. She spotted it as a ruin in the 1930s, climbed the wall to look round, and spent some ten years trying to buy it from the church, which sold it to her at the end of 1945 (Landmark form; Wikipedia says 1943). Her friend Maria Chabot ran the rebuilding, from 1946 to 1949. She said it was the door in the long patio wall, that made her want it.',
+  look='Three low adobe buildings joined round a patio, one room deep, with flat roofs on peeled beams; O\'Keeffe added big plate windows and skylights. Beside it are the studio, with its view over the Chama valley, and the walled garden, still watered by the village ditch.',
+  hook='She bought the house for a door.',
+  accn='Run by the Georgia O\'Keeffe Museum. Seen only on a booked tour, which starts at the museum\'s Welcome Center in Abiquiu, not at the house. The page read in December 2026 says it is closed for the winter and that 2027 tickets are still to be released. Pictures without flash are allowed; no tripods.',
+  links=[['Georgia O\'Keeffe Museum: Abiquiu visitor information','https://www.okeeffemuseum.org/visitor-information-home-and-studio'],F('98001197','Georgia O\'Keeffe Home and Studio'),W('Georgia O\'Keeffe Home and Studio')],
+  conf='mixed', th=None, thn=None, brick='no', hours='By booked tour only, March to November; Welcome Center Tuesday to Sunday 10 a.m. to 4 p.m.'),
+
+N('puye-cliff-dwellings-nm','Puye Cliff Dwellings and Harvey House','Santa Clara Pueblo','nm','town','ruins',35.97328,-106.22904,'site','open','walk','','c. 1250–1600',
+  'A town of the ancestors of Santa Clara Pueblo, cut into and built against a cliff of soft volcanic rock and spread over the mesa above. The two rows of cliff rooms, one over a mile long and about 740 rooms in all, and the big village on top were lived in from the 1200s until about 1600. In 1907 Edgar Hewett dug here, the first planned excavation of an old pueblo in the Rio Grande valley. Fred Harvey\'s company later built a guest house at the foot of the cliff for its tourists.',
+  look='Rooms hollowed in the rock, rock carvings, and steps worn into the cliff; on the mesa top, the walls of a village round a great plaza, with one house rebuilt. The Harvey House below the cliff is now the exhibit hall and shop.',
+  hook='A mile-long row of rooms carved in a cliff.',
+  accn='Belongs to Santa Clara Pueblo, which welcomes visitors and runs the tours from the Harvey House, off NM 30 on Santa Clara Canyon Road. Go only with a guide or on the trail the Pueblo opens. Prices not checked; weather can close it.',
+  links=[['Puye Cliff Dwellings, Santa Clara Pueblo','https://puyecliffdwellings.com/'],W('Puye Cliff Dwellings'),['National Register record: Puye Ruins','https://npgallery.nps.gov/AssetDetail/NRIS/66000481']],
+  conf=None, th=None, thn=None, brick='no', hours='Thursday to Monday 8 a.m. to 4 p.m., tours from 8:30; closed Tuesday, Wednesday, Dec. 24, 25 and 31 and Jan. 1'),
+
+N('hawikku-ruins-zuni-nm','Hawikku (Hawikuh) ruins','Zuni','nm','town','ruins',34.93250,-108.98490,'site','open','walk','','c. 1400–1680',
+  'The Zuni town that Europeans took for a city of gold. In 1539 Estevanico, an enslaved African who had already walked across the continent, came here ahead of a Spanish friar and was killed; he was the first outsider known to reach what is now New Mexico and Arizona. Coronado followed in 1540 and took a "small sandstone, dusty, crowded village" by force. It was given up in the Pueblo Revolt of 1680. The Museum of the American Indian dug here from 1917 to 1923.',
+  look='A long ridge above the Zuni River valley. Six blocks of sandstone rooms, one to three stories high and plastered with adobe, once covered 400 feet of it, with more than a thousand rooms of two periods, the later built on top of the earlier. Only low, worn walls are left.',
+  hook='One of the Seven Cities of Gold, and it was made of sandstone.',
+  accn='On the Zuni reservation, some 12 miles southwest of Zuni Pueblo. The Pueblo welcomes visitors and offers tours of Hawikku: book through the Zuni Visitors Center, 505-782-7238. Do not go to the site on your own. Fees were not checked; pictures need a permit.',
+  links=[['Zuni Pueblo MainStreet: visit Zuni','https://www.zunipueblomainstreet.org/visit-zuni'],F('66000502','Site of Hawikuh Pueblo'),W('Hawikuh Ruins')],
+  conf='mixed', th=None, thn=None, brick='no', hours='By booked tour only; ask the Zuni Visitors Center, 505-782-7238'),
+
+N('ernie-pyle-house-albuquerque','Ernie Pyle House and Library','Albuquerque','nm','house','standing',35.07026,-106.61313,'exact','open','drive','','1940',
+  'A plain small house built in 1940 for the newspaperman Ernie Pyle and his wife Jerry after years of living on the road. From here he went off to report the Second World War from beside the foot soldiers, and in 1945 he was killed in it. The city took over the house from his estate and opened it as a branch library in 1948.',
+  look='A one-story clapboard house with a hipped roof, iron railings and, along the south side, the picket fence Pyle built himself. The rooms are lined with library books and cases of his belongings, and there is a memorial to him in the yard.',
+  hook='A war reporter\'s living room where you can borrow a book.',
+  accn='A working branch of the Albuquerque and Bernalillo County library, 900 Girard Boulevard SE; walk in when it is open. Street parking.',
+  links=[['Albuquerque library: Ernie Pyle branch','https://abqlibrary.org/erniepyle'],W('Ernie Pyle House/Library'),['National Register record: Pyle, Ernie, House','https://npgallery.nps.gov/AssetDetail/NRIS/97001103']],
+  conf=None, th=None, thn=None, brick='?', hours='Tuesday to Saturday 10 a.m. to 6 p.m.',
+  arch='Arthur McCollum', archw='National Register record: architect McCollum, Arthur'),
+
+N('las-trampas-village-nm','Las Trampas village and plaza','Las Trampas','nm','town','standing',36.13095,-105.75870,'site','view','walk','','1751',
+  'A mountain village founded in 1751 by twelve families from Santa Fe, who lived behind a wall with a single gate because of Comanche and Apache raids. By 1776 sixty-three families, 278 people, lived round the plaza. Nobody built away from it until the 1850s, when an army post made the valley safer. About forty people live here now.',
+  look='The church of San José de Gracia, on its own page, on a plaza that still has its Spanish shape. The defensive wall and the first houses are gone: the dozen adobe and log houses round it date from 1850 or later (Landmark form, 1968). Two old irrigation ditches run along the valley, and one crosses a gully in a hand-hewn hollow log called a canoa.',
+  hook='A walled Spanish village, and a ditch that crosses a ravine in a hollow log.',
+  accn='A living village on NM 76, the High Road to Taos. The houses are private: look from the road and the plaza.',
+  links=[F('67000007','Las Trampas Historic District'),W('Las Trampas, New Mexico')],
+  conf=None, th=None, thn=None, brick='?',
+  apart='las-trampas-church-nm: the whole village and its plaza; the church has its own entry'),
+
+N('pecos-river-flume-carlsbad','Pecos River Flume (Carlsbad Irrigation District)','Carlsbad','nm','water','standing',32.44547,-104.25658,'exact','view','drive','','1903',
+  'A concrete aqueduct that carries an irrigation canal over the river it came from. It was built in 1903 for $50,000 in place of a wooden one. It is the showpiece of a scheme begun in the 1880s by two ranchers, Charles B. Eddy and Pat Garrett. A flood wrecked its dam in 1893 and another in 1904 (Wikipedia says 1903), and the government bought it out.',
+  look='Four arches of 100 feet each hold up a trough 18 feet deep, 47 feet above the river. A flood undercut it in 1904; it was repaired in 1906, and the stone points round the piers were added by the Civilian Conservation Corps in 1939. The canal still waters some 25,000 acres. The company\'s brick office of 1890 is downtown, on its own page.',
+  hook='The river that crosses over itself.',
+  accn='Belongs to the federal irrigation project and is in use. Look from the road below, near Callaway Drive just off US 285 on the north side of town; a state marker stands on Westridge Drive. Stay off the structure.',
+  links=[F('66000476','Carlsbad Irrigation District'),W('Carlsbad Irrigation District'),['Historical Marker Database: the flume','https://www.hmdb.org/m.asp?m=301295']],
+  conf='mixed', th=None, thn=None, brick='no',
+  arch='Thomas Taylor Johnston', archw='Landmark form: "designed by Thomas Taylor Johnston, a civil engineer from Chicago"'),
+
+N('first-national-bank-eddy-carlsbad','First National Bank of Eddy (Trinity Hotel)','Carlsbad','nm','bank','standing',32.41897,-104.22930,'exact','open','drive','','1890',
+  'The brick block put up in 1890 (a state magazine says 1892), when Carlsbad was a new town called Eddy, for the company that was watering the Pecos valley. The bank had the corner, the company\'s railway and land business the rest of the ground floor, and the irrigation engineers the upstairs. The irrigation district kept its offices here for about a century. New owners bought it in 2007 and made it a hotel of nine rooms, one of them the irrigation office, with a restaurant; the old safe is still there.',
+  look='Two stories of local brick that ran from yellow to dark pink, by the 1976 form, with rounded window arches, cast-iron columns and a sheet-metal cornice and pediments painted to pass for stone. A stone over the corner window reads "First National Bank".',
+  hook='A frontier bank you can sleep in.',
+  accn='A working hotel and restaurant at 201 South Canal Street, at Fox Street. The restaurant\'s hours were not checked.',
+  links=[['National Register form: First National Bank of Eddy','https://npgallery.nps.gov/NRHP/GetAsset/NRHP/76001196_text'],W('First National Bank of Eddy'),F('66000476','Carlsbad Irrigation District'),['New Mexico Magazine: the Trinity Hotel','https://www.newmexicomagazine.org/blog/post/dale-balzano-trinity-hotel-carlsbad/']],
+  conf='mixed', th=None, thn=None, brick='?', hours='?',
+  arch='Ernest Krause', builder='Caples and Hammer', archw='National Register form: "plans drawn by architect E. Krause of El Paso, Texas" and "contractors Caples and Hammer"; Wikipedia gives his first name'),
+
+N('columbus-camp-furlong-nm','Columbus and Camp Furlong (Pancho Villa State Park)','Columbus','nm','town','standing',31.82841,-107.64005,'site','open','walk','','1902–1917',
+  'Before dawn on March 9, 1916, about 485 of Pancho Villa\'s men crossed the border and attacked this railroad village and its cavalry camp, burning much of it and killing 18 Americans. General Pershing gathered thousands of soldiers here and led them after Villa, more than 300 miles into Mexico, with hundreds of trucks and the airplanes of the 1st Aero Squadron, which flew from a strip here.',
+  look='The yellow wooden depot of about 1902, now the historical society\'s museum; the yellow customs house, now the park\'s visitor center; and the two-story adobe Hoover Hotel, where townspeople sheltered from the bullets. In the state park are a wooden hall thought to be the camp\'s recreation hall, and one small adobe officers\' quarters with the walls of another. The brick schoolhouse, painted green in 1974, stands apart from the rest.',
+  hook='The town Pancho Villa raided.',
+  accn='The state park is at NM 9 and NM 11, with an exhibit hall; the village is across the highway. The depot museum keeps its own hours, which were not checked. The hotel and the houses are private: look from the street.',
+  links=[['New Mexico State Parks: Pancho Villa State Park','https://www.emnrd.nm.gov/spd/find-a-park/pancho-villa-state-park/'],['National Park Service: Village of Columbus and Camp Furlong','https://www.nps.gov/places/village-of-columbus-and-camp-furlong-columbus-new-mexico.htm'],F('75001164','Village of Columbus and Camp Furlong'),W('Village of Columbus and Camp Furlong')],
+  conf=None, th=None, thn=None, brick='?', hours='State park exhibit hall daily 9 a.m. to noon and 1 to 3 p.m.; park grounds 6 a.m. to 9 p.m.'),
+
+N('la-junta-tiptonville-watrous-nm','La Junta and Tiptonville (Watrous)','Watrous','nm','town','ruins',35.8206,-104.9975,'area','view','drive','','1835–1879',
+  'The valley where the two branches of the Santa Fe Trail, over the mountains and across the desert, came back together at the meeting of the Mora and Sapello rivers. For wagons coming from Missouri it was "the first settlement we had seen in 775 miles", as a soldier wrote in 1846. Ranchers and storekeepers grew up along the wheel tracks, with a stage station, a corral for the horses of Fort Union and the village of Tiptonville. In 1879 the railroad put its own town, Watrous, a little to the east, and the trail was finished.',
+  look='Tiptonville is a scatter of adobe houses and shops of about 1870, most of them empty and decayed by 1984, with old wheel ruts leading to it. Farther off are Samuel Watrous\'s long adobe ranch house and store of about 1849, since restored, the galleried Phoenix Ranch house of the 1860s, the log and adobe stage station, and the stone walls of the Fort Union corral.',
+  hook='Where the two Santa Fe Trails met.',
+  accn='Nearly all of it is private ranch land. No tours or open days were found, so look from NM 161 and the other public roads, and go up no ranch drive.',
+  links=[F('66000480','Watrous (La Junta)'),W('Watrous (La Junta)'),['National Park Service: Watrous','https://www.nps.gov/nr/travel/american_latino_heritage/watrous_la_junta.html']],
+  conf=None, th=None, thn=None, brick='?'),
+]
+
+PIN_NOTES={
+ 'acoma-pueblo-nm':'Among the rows of houses on the mesa top; the aerial shows them all round the ring.',
+ 'san-estevan-del-rey-acoma-nm':'On the long roof of the church, seen on the aerial, with the walled churchyard beside it.',
+ 'bandelier-ccc-buildings-nm':'On the range of buildings beside the parking island, seen on the aerial.',
+ 'fuller-lodge-los-alamos-nm':'On the red roof of the lodge, seen on the aerial.',
+ 'bathtub-row-los-alamos-nm':'At the Hans Bethe House, in the middle of the row; the houses stand among trees.',
+ 'barrio-de-analco-santa-fe':'On San Miguel Chapel, seen on the aerial; the Oldest House is across the street to the north.',
+ 'santa-fe-plaza-nm':'In the middle of the square, seen on the aerial.',
+ 'nps-old-santa-fe-trail-building':'On the entrance wing, seen on the aerial, with the patio to the west.',
+ 'okeeffe-home-studio-abiquiu':'On the main house, seen on the aerial. Tours start at the Welcome Center, not here.',
+ 'puye-cliff-dwellings-nm':'On the cliff between the mesa-top village and the Harvey House; all three show on the aerial.',
+ 'hawikku-ruins-zuni-nm':'On the dug-over ridge top, seen on the aerial.',
+ 'ernie-pyle-house-albuquerque':'The house on its corner lot, partly under trees.',
+ 'las-trampas-village-nm':'On the open plaza, seen on the aerial; the church is at its northeast side.',
+ 'pecos-river-flume-carlsbad':'On the flume where it crosses the river, seen on the aerial.',
+ 'first-national-bank-eddy-carlsbad':'On the building at the corner of Canal and Fox Streets, seen on the aerial.',
+ 'columbus-camp-furlong-nm':'On the depot, now the museum. The state park is across the highway.',
+ 'la-junta-tiptonville-watrous-nm':'The crossroads at Tiptonville, where the aerial shows a scatter of houses. The other buildings are spread over several miles.',
+}
