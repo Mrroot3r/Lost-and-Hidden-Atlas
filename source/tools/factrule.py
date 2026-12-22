@@ -65,7 +65,8 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'trail':"the trail's name or blazes, as the managing agency gives them, 80 characters at most",
       'trail_len':"how long the walk is, a number and mi or km as the agency's page gives it ('2.5 mi', '4 km')",
       'trail_way':'|'.join(TRAILWAY)+' (what trail_len measures)',
-      'trail_gain':"how much it climbs, a number and ft or m ('1400 ft')"}
+      'trail_gain':"how much it climbs, a number and ft or m ('1400 ft')",
+      'trail_look':"for a hike with no length to record: what was read, beginning 'Looked: ' (the manager's page was read and gives none) or 'Later: ' (no page of the manager's could be read: a robot check, a page that would not open, no link to one). Never shown; it keeps the place from being handed out again by facts.py hikes"}
 _WHEN=r'(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?'
 _NOT=re.compile(r'^(unknown|not known|none|n/?a|\?+|-+|various|unclear)$',re.I)
 def _sp(s): return re.sub(r'\s+',' ',str(s)).strip()
@@ -117,6 +118,7 @@ def clean(key,value):
     if key=='trail_way':
         w={'out and back':'round trip','out-and-back':'round trip','roundtrip':'round trip','return':'round trip','one-way':'one way','each way':'one way'}.get(v.lower(),v.lower())
         return w if w in TRAILWAY else None
+    if key=='trail_look': return v if re.match(r'(Looked|Later): \S',v) and 20<=len(v)<=240 else None
     if key=='trail_gain':
         m=re.fullmatch(r'(\d[\d,]*) ?(ft|feet|foot|m|metres?|meters?)',v.lower()); n=_int(m.group(1)) if m else None
         return ('%d %s'%(n,'ft' if m.group(2)[0]=='f' else 'm')) if n and n<=20000 else None

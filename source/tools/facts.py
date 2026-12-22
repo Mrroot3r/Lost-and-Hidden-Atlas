@@ -80,8 +80,9 @@ def main():
         sys.exit(0)
     if a[0]=='hikes':
         from states import STATES
-        want=None; n=40
+        want=None; n=40; looked='--looked' in a
         for x in a[1:]:
+            if x=='--looked': continue
             if x.isdigit(): n=int(x)
             else:
                 want=next((st for st in STATES if st['k']==x.lower()),None)
@@ -89,12 +90,19 @@ def main():
         regs={c for c,l in want['regions']} if want else None
         M=R.merge(table())
         H=[s for s in BY.values() if s.get('eff')=='hike' and not (M.get(s['id']) or {}).get('trail_len') and (regs is None or s.get('reg') in regs)]
-        H.sort(key=lambda s:(not s.get('th'),s.get('reg') or '',s.get('town') or '',s['id']))      # the ones with a parking point first: they group on the map today
+        # A hike somebody looked at and could record no length for (trail_look) is not handed out again: the list had the same places
+        # at its head every time, the ones nobody can settle first (December 21, 2026, when the job went on a schedule).
+        seen=[s for s in H if (M.get(s['id']) or {}).get('trail_look')]; H=[s for s in H if not (M.get(s['id']) or {}).get('trail_look')]
+        if looked:
+            print('%d hike(s)%s were looked at and have no trail length:'%(len(seen),' in '+want['name'] if want else ''))
+            for s in sorted(seen,key=lambda s:s['id'])[:n]: print('  %s  %s, %s · %s'%(s['id'],s.get('name',''),s.get('town',''),M[s['id']]['trail_look'][0]))
+            sys.exit(0)
+        random.shuffle(H); H.sort(key=lambda s:not s.get('th'))      # a different order each time, so two sessions seldom meet; the ones with a parking point first: they group on the map today
         print('%d hike(s)%s have no trail length on file%s'%(len(H),' in '+want['name'] if want else '','.' if not H else ' (the first %d):'%min(n,len(H))))
         for s in H[:n]:
-            src=next((l[1] for l in (s.get('links') or []) if isinstance(l,(list,tuple)) and len(l)>1 and str(l[1]).startswith('http')),'no source link on the place')
+            src=' , '.join([l[1] for l in (s.get('links') or []) if isinstance(l,(list,tuple)) and len(l)>1 and str(l[1]).startswith('http')][:6]) or 'no source link on the place'
             print('  %s  %s, %s [%s] · %s · %s'%(s['id'],s.get('name',''),s.get('town',''),s.get('reg',''),('walk starts at '+(s.get('thn') or 'the parking point')) if s.get('th') else 'no parking point yet (tools/parking.py)',src))
-        if H: print('For each: open the page of whoever manages the land, and record only what it says:\n  python3 tools/facts.py set <id> trail "<trail name, blaze colour if given>" "<the page and its words>" trail_len "2.5 mi" "<same>" trail_way "one way" "<same>" trail_gain "1400 ft" "<same>"\nA fact the page does not give is left out. Ruins reached by one trail share one parking point (th=): the place page then lists them together.')
+        if H: print('For each: open the page of whoever manages the land, and record only what it says:\n  python3 tools/facts.py set <id> trail "<trail name, blaze colour if given>" "<the page and its words>" trail_len "2.5 mi" "<same>" trail_way "one way" "<same>" trail_gain "1400 ft" "<same>"\nA fact the page does not give is left out. A hike whose page from the manager gives no length, or has no page you could read:\n  python3 tools/facts.py set <id> trail_look "Looked: <the page, and that it gives no length>" "<how it was read>"   (or "Later: <which page, and what it showed>")\nso that it is not handed out again (facts.py hikes --looked lists those). Ruins reached by one trail share one parking point (th=): the place page then lists them together.')
         sys.exit(0)
     if a[0]=='set':
         if len(a)<5 or (len(a)-2)%3: sys.exit('usage: facts.py set <id> <key> "<value>" "<how it is known>" [<key> "<value>" "<how it is known>" ...]')
