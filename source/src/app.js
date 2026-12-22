@@ -80,7 +80,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,dots:false,dotsFrom:6,dotsTiny:70,clusPx:58,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:11,iconSize:22,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -1084,7 +1084,7 @@ function drawScale(){ if(!map) return; if(drawScale.c) map.removeControl(drawSca
 /* send the recorder's settings to the phone; it reads them when a recording starts and when a mark is dropped */
 function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz'),blend:!!pref('blend')}).catch(()=>{}); }
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; dlog('set',k+'='+JSON.stringify(v)); saveNow(); applyTheme(); drawScale(); pushPrefs();
-  if(k==='cluster'||k==='heat'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx') syncMarkers();
+  if(k==='cluster'||k==='heat'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize') syncMarkers();
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
   if(k==='hideGone'||k==='quietGone'||k==='buzzVanished'){ NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(k==='hideGone') refresh(); if(view==='near') nmDraw(true); }
   if(k==='rawTrack'){ const sl=shownLog&&logById(shownLog); if(sl) showLog(sl,false); if(view==='log') renderLog(); }
@@ -1108,12 +1108,18 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     x.addEventListener('change',()=>{ const o={}; o[k]=+x.value; nmSave(o); const n=$('#near-'+k); if(n) n.value=x.value; }); return el('label',{class:'field setrow',for:id},el('span',{text:label}),x,sub?el('small',{class:'snote',text:sub}):null); };
   const ks=el('textarea',{id:'set-kitSign',rows:'2',placeholder:'More walks: youtube.com/@yourchannel'}); ks.value=pref('kitSign'); ['change','blur'].forEach(ev=>ks.addEventListener(ev,()=>{ if(ks.value.trim()!==pref('kitSign')) setPref('kitSign',ks.value.trim()); }));
   /* "Pins as one picture" and what goes with it. The owner, December 22, 2026, of where the bubbles start: "I shouldn't be having to have you change it
-     through an app update. Why don't we just make it a freaking setting?" So the numbers that were fixed in the app are choices here, shown while the switch is on.
-     The distances are what the scale bar in the map's corner reads at each zoom (5 to 9) in the middle latitudes. */
-  const dotsTog=tog('dots','Pins as one picture (a trial)','Every pin and numbered disc is painted on one picture that moves with the map, in place of an element for each: the map stays quick with thousands of places in view. The place you opened and your favourites keep pins of their own. While it is on, the choices under it say where the discs or the heat take over, how far a disc reaches and how small pins get far out. Off: the map as it was.');
-  const dotsMore=el('div',{id:'set-dots-more',hidden:!pref('dots')},
-    pick('dotsFrom','Bubbles start at',[[0,'Never']].concat((KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']]).map(c=>[c[0],c[1]+' and wider'])),'Where the numbered bubbles (or the heat) take over from the pins: the distance the scale bar in the corner of the map reads. Never: pins at every distance. Needs "Zoomed out, stand in for the pins" switched on.'),
-    pick('clusPx','A bubble gathers places',[[40,'Close together'],[58,'The usual way'],[80,'Far apart']],'Close together: more, smaller bubbles. Far apart: fewer, bigger ones.'),
+     through an app update. Why don't we just make it a freaking setting?", and later that day: "I want to make all these settings we add adjustable too
+     it'll make deciding the defaults easier if i can test". So each number that was fixed in the app is a choice here, in a fold under the switch (Settings
+     stays short), shown while the switch is on. What each starts as is what he chose after trying them. The distances are what the scale bar in the map's
+     corner reads at each zoom in the middle latitudes. */
+  const dotsTog=tog('dots','Pins as one picture','Every pin and numbered bubble is painted on one picture that moves with the map: the map stays quick with thousands of places in view, and close in each pin is the icon of its kind. The place you opened and your favourites keep pins of their own. Off: the old way, a separate element for every pin, slower, with stars and dots only.');
+  const far=a=>a.map(c=>[c[0],c[1]+' and wider']);
+  const dotsMore=el('details',{id:'set-dots-more',class:'setfold',hidden:!pref('dots')},el('summary',{text:'Pins and bubbles: sizes and distances'}),
+    pick('pinLook','Pins look like',[['icon','Icons'],['star','Stars and dots']],'Icons: a small picture of the kind of place. Stars and dots: as before, a star for a place still standing.'),
+    pick('iconFrom','Icons change to dots at',[[0,'Never']].concat(far(KM()?[[12,'2 km'],[11,'5 km'],[10,'10 km'],[9,'20 km'],[8,'30 km']]:[[12,'1 mi'],[11,'3 mi'],[10,'5 mi'],[9,'10 mi'],[8,'20 mi']])),'Seen from far out, icons pile into a blot, so they become plain dots. The distance is what the scale bar in the corner of the map reads. Never: icons at every distance.'),
+    pick('iconSize','Icons are',[[18,'Small'],[22,'Medium'],[26,'Large']]),
+    pick('dotsFrom','Bubbles start at',[[0,'Never']].concat(far(KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']])),'Where the numbered bubbles (or the heat) take over from the pins. Never: pins at every distance. Needs "Zoomed out, stand in for the pins" switched on.'),
+    pick('clusPx','A bubble gathers places',[[40,'Close together'],[58,'A middling way apart'],[80,'Far apart']],'Close together: more, smaller bubbles. Far apart: fewer, bigger ones.'),
     pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'));
   dotsTog.querySelector('input').addEventListener('change',e=>{ dotsMore.hidden=!e.target.checked; });
   const add=(...a)=>a.forEach(x=>{ if(x) lb.append(x); });      /* Element.append(null) would print the word "null" */
@@ -2656,14 +2662,58 @@ let dblFrom={t:0,z:0};
 function dblGroup(b,ll){ const n=Math.max(1,Math.min(4,+pref('dbl')||3)), z0=Date.now()-dblFrom.t<800?dblFrom.z:map.getZoom(), fit=map.getBoundsZoom(b.pad(0.25));      /* a tight group: until its pins fill the view; a loose one: the usual steps, toward the disc */
   const go=()=>{ if(fit>=z0+n) map.fitBounds(b.pad(0.25),{maxZoom:DBLZ}); else map.setView(ll,Math.min(map.getMaxZoom(),z0+n)); };
   if(map._animatingZoom) map.once('zoomend',()=>setTimeout(go,0)); else go(); }      /* the first tap's zoom is still running: a view set now would be undone when it lands */
+/* The icon of each kind of place (the owner, December 22, 2026: "now that there's so many pins on the map, the colors kind of make it less
+   useful ... it all sort of blends together. I was thinking, like, maybe it would be better to have icons"; of two mock-ups he chose the icon
+   alone over a badge: "They take up less screen space"). One solid shape a kind, on a 24 by 24 grid, plain enough to read at 18 px:
+   f is filled (even-odd, so a shape inside a shape is a hole; nz: non-zero), s is a line of width w. Every key of CAT has one
+   (tools/kind_test.py). pinDraw() paints them and pinIcon() makes the same shapes as elements for the chosen place and the favourites. */
+const GLYPH={
+  house:   {f:'M12 2.5 1.8 11.4h3V21.5h5.4v-6.3h3.6v6.3h5.400V11.400h3z'},
+  mansion: {f:'M12 1.800 6.200 6.500V9.300H2V21.500h20V9.300h-4.200V6.500zM4.500 12h2.700v3H4.500zM16.800 12h2.700v3h-2.700zM10.200 15.200h3.600v6.300h-3.600zM10.500 7.500h3v2.500h-3z'},
+  bridge:  {f:'M1.500 6.500h21v3.300h-1.300V21h-3.400v-3.500a5.800 5.800 0 0 0-11.600 0V21H2.800V9.800H1.500z'},
+  library: {f:'M12 6.300C9.800 4.600 6.800 4 2.500 4.400V19c4.300-.400 7.300.200 9.500 1.900 2.200-1.700 5.200-2.300 9.500-1.900V4.400c-4.300-.400-7.300.200-9.500 1.900zM11.200 8.300v9.800C9.500 17.200 7.400 16.800 4.700 16.800V6.500c2.700-.100 4.800.500 6.500 1.800zM12.800 8.300c1.700-1.300 3.800-1.900 6.500-1.800v10.300c-2.700 0-4.800.400-6.500 1.300z'},
+  gov:     {f:'M12 1.800 1.800 7.300V9.500h20.400V7.300zM3.800 11h2.800v7H3.800zM8.600 11h2.800v7H8.600zM12.600 11h2.800v7h-2.800zM17.400 11h2.800v7h-2.800zM2 19.300h20V22H2z'},
+  school:  {f:'M12 3.300 1 9l11 5.700L20.700 10.200V16h1.800V9zM5 12.800v4.300c1.900 2 4.200 3 7 3s5.100-1 7-3v-4.300l-7 3.600z'},
+  theatre: {f:'M3.500 3.500h17V11a8.500 8.500 0 0 1-17 0zM6.800 7.600c.700-.900 1.500-1.300 2.400-1.300s1.700.400 2.400 1.300l-.900.900c-.500-.500-1-.700-1.500-.700s-1 .200-1.500.700zM12.400 7.600c.700-.900 1.500-1.300 2.400-1.300s1.700.400 2.400 1.300l-.900.900c-.500-.500-1-.700-1.500-.700s-1 .200-1.500.700zM7.800 11.800h8.400c-.600 2.400-2 3.700-4.200 3.700s-3.600-1.300-4.200-3.700z'},
+  lodge:   {f:'M12 2 4.300 20.500h3L12 8.800l4.700 11.700h3zM2.500 9.800 12 19.300l9.500-9.500-1.900-1.900L12 15.500 4.400 7.900z', nz:1},
+  bank:    {f:'M3.800 3h16.400l2.300 6.200c0 1.500-1.200 2.700-2.700 2.700-1.100 0-2-.600-2.500-1.500-.500.900-1.400 1.500-2.500 1.500s-2.100-.600-2.600-1.500h-.400c-.500.900-1.500 1.500-2.600 1.500s-2-.600-2.500-1.500c-.500.900-1.400 1.500-2.500 1.500C2.700 11.900 1.500 10.700 1.500 9.200zM3.300 13.300h17.400v8.200H3.300zM5.800 15.300h6v3.700h-6zM14.300 15.300h3.700v6.200h-3.700z'},
+  worship: {f:'M11.100 1h1.800v2.200h2v1.700h-2v1.900l4.900 4.200v10.500h-4v-4.300a1.800 1.800 0 0 0-3.600 0v4.300h-4V11l4.900-4.200V4.900h-2V3.200h2z'},
+  burial:  {f:'M6.300 18.500V9.200a5.700 5.700 0 0 1 11.400 0v9.300zM11.100 7h1.800v2.200h2v1.700h-2v4.600h-1.800v-4.600h-2V9.200h2zM3.500 19.800h17V22h-17z'},
+  town:    {f:'M1.800 21.500v-9.300l4.700-3.500 2.200 1.600V3.500h7v6h6.500v12zM10.700 6h3v2.200h-3zM10.700 10.200h3v2.200h-3zM10.700 14.400h3v2.200h-3zM4.300 14h2.700v2.500H4.300zM17 12.800h2.700v2.500H17zM17 17h2.700v2.500H17z'},
+  civic:   {f:'M4.500 2.500h15v19h-15zM7.300 5.300h3v2.700h-3zM13.700 5.300h3v2.700h-3zM7.300 10h3v2.700h-3zM13.700 10h3v2.700h-3zM10.200 15.300h3.600v6.200h-3.600z'},
+  industry:{f:'M1.800 21.500V11l5.900 3.900V11l5.900 3.900V3h4.700l1.900 18.500zM4.500 16.800h2.700v2.500H4.500zM9.500 16.800h2.700v2.500H9.500zM14.500 16.800h2.700v2.500h-2.700z'},
+  rail:    {f:'M7.500 2h9a3.500 3.500 0 0 1 3.500 3.500v9.800a3.500 3.500 0 0 1-3.100 3.500l1.900 3.200h-2.500l-1.500-2.700H9.200L7.700 22H5.200l1.900-3.200A3.500 3.500 0 0 1 4 15.300V5.500A3.500 3.500 0 0 1 7.500 2zM6.500 5.800v5.200h11V5.800zM8.200 13.500a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zM15.800 13.500a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800z'},
+  canal:   {s:'M2 7.500c2.200-2.200 4.500-2.200 6.700 0s4.400 2.200 6.600 0 4.500-2.200 6.700 0M2 13c2.200-2.200 4.500-2.200 6.700 0s4.400 2.200 6.600 0 4.500-2.200 6.700 0M2 18.500c2.200-2.200 4.500-2.200 6.700 0s4.400 2.200 6.600 0 4.500-2.200 6.700 0', w:2.300},
+  hotel:   {f:'M2 5h2.300v8.500H22v6.500h-2.300v-2.700H4.300V20H2zM5.800 10a2.300 2.300 0 1 1 4.600 0 2.300 2.300 0 0 1-4.600 0zM11.800 8.300h6.400A3.800 3.800 0 0 1 22 12.100H11.800z'},
+  amuse:   {f:'M11.200 1h1.600v1.300l3-.300v2.200l-3-.300V5c2.200 3 5 5 8.700 6.200v2.300l-1.700.500v7.500h-5.600v-5.300h-4.400v5.300H4.200V14l-1.700-.500v-2.300C6.200 10 9 8 11.200 5z'},
+  fort:    {f:'M3.500 2.500h3.300V5.200h3.300V2.500h3.800V5.200h3.300V2.500h3.300V9l-2.200 2.200V21.500H5.700V11.200L3.500 9zM10.200 16a1.800 1.800 0 0 1 3.600 0v5.500h-3.600z'},
+  water:   {f:'M12 2c4.300 5.300 7 9.100 7 12.700a7 7 0 0 1-14 0C5 11.100 7.700 7.300 12 2zM8 14.500c0 2.300 1.500 4 3.800 4.200v-1.600c-1.300-.200-2.200-1.200-2.200-2.600z'},
+  inst:    {f:'M8.700 2.500h6.600v6.200h6.200v6.600h-6.200v6.200H8.700v-6.200H2.500V8.700h6.200z'},
+  light:   {f:'M9.800 1.500h4.400v2.800h1.600v2.400h-1.300l2.300 14.800H7.200L9.500 6.700H8.200V4.300h1.600zM10.300 12.500l-.500 3.300h4.400l-.500-3.300zM1.500 3.800l5 1.200v1.300l-5 1.300zM22.500 3.800l-5 1.200v1.300l5 1.300z'},
+  landmark:{f:'M12 1.200 14.600 4.800 16 18.500h2.700V22H5.300v-3.500H8L9.400 4.800z'},
+  curio:   {s:'M8.300 8.300a3.800 3.800 0 1 1 6 3.100c-1.500 1-2.300 1.800-2.300 3.400M12 19v.2', w:2.700},
+  lidar:   {s:'M2.500 19c2.200-7 5.300-10.500 9.500-10.500s7.300 3.500 9.500 10.500M7.800 19c1-3.300 2.400-5 4.200-5s3.200 1.700 4.200 5', w:2.200}
+};
+const glyphOf=cat=>GLYPH[cat]||GLYPH.landmark, GLYPHP={}, glyphPath=cat=>GLYPHP[cat]||(GLYPHP[cat]=new Path2D(glyphOf(cat).f||glyphOf(cat).s));
+/* the colour an icon is drawn in: its kind's, darkened where that is too pale to read as a shape on a street map (ten kinds: Houses, Bridges, Libraries, Banks & shops and six more).
+   A dot keeps the kind's own colour: with no shape to tell kinds apart, the colour has to. */
+const INK={}; function inkOf(col){ if(INK[col]) return INK[col]; const n=parseInt(col.slice(1),16), r=n>>16, g=(n>>8)&255, b=n&255, k=(0.2126*r+0.7152*g+0.0722*b)/255>0.55?0.55:1; return INK[col]=k===1?col:'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(b*k)+')'; }
+/* How the pins look just now: 'icon' (the kind's icon), 'dot' (a plain round dot: icons seen from far out, where they would pile into a blot),
+   or 'star' (stars and round pins as before: the choice "Stars and dots", and always the old way, with "Pins as one picture" off).
+   Where icons give way to dots is a setting (iconFrom: the widest zoom that shows dots), like every number here the owner may want to try another value of. */
+function pinLook(){ if(!pref('dots')||pref('pinLook')==='star') return 'star'; const from=pref('iconFrom')===undefined?11:+pref('iconFrom')||0; return map&&map.getZoom()<=from?'dot':'icon'; }
+const iconSize=()=>Math.max(14,Math.min(30,+pref('iconSize')||22));
 /* markers */
 const STARD='M12.00,1.60 L14.76,8.80 L22.46,9.20 L16.47,14.05 L18.47,21.50 L12.00,17.30 L5.53,21.50 L7.53,14.05 L1.54,9.20 L9.24,8.80Z';
 function pinIcon(s,far,dx,dy){      /* far: a favourite while the numbered discs are showing, drawn small; dx,dy: pixels it is pushed aside, off a disc */
-  const star=s.st==='standing'&&!s.mine;      /* a place of the reader's own stays a diamond: .pin.mine */
+  const look=pinLook(), star=look==='star'&&s.st==='standing'&&!s.mine;      /* a place of the reader's own stays a diamond: .pin.mine */
   const c=['pin']; if(HOLLOW[s.st]) c.push('hollow'); if(star) c.push('sq'); if(s.now) c.push('now'); if(s.mine) c.push('mine');
   const my=U.status[s.id]; if(my) c.push('my-'+my); if(isFav(s.id)) c.push('fav'); if(far) c.push('far'); if(sel&&sel.id===s.id) c.push('sel');
   const anc=[11-(dx||0),11-(dy||0)];
   const col=(CAT[s.cat]||CAT.landmark)[1], hk=s.eff==='hike'?HKSVG:'';      /* a hike carries a small peak at its upper right (hidden when zoomed far out: .zfar .hk) */
+  if(look==='icon'&&!s.mine){ const G=glyphOf(s.cat), d=G.f||G.s, sz=iconSize(); c.push('ic'); if(!G.f) c.push('ln'); const ruin=s.st!=='standing'&&!HOLLOW[s.st]; if(ruin) c.push('ruin');      /* the kind's icon: .pin.ic in app.css, drawn as pinDraw() paints it. Ruins and traces: in outline with the lower half filled in (an inner svg clips it) */
+    const fr=G.f&&!G.nz?' fill-rule="evenodd"':'', lw=G.f?'':' style="stroke-width:'+G.w+'"', ow=G.f?'':' style="stroke-width:'+(G.w+3.4)+'"';
+    return L.divIcon({className:'pinwrap',html:'<svg class="'+c.join(' ')+'" viewBox="0 0 24 24" style="--c:'+col+';--ci:'+inkOf(col)+';width:'+sz+'px;height:'+sz+'px">'+(s.now?'<path class="p" d="'+d+'"/>':'')+'<path class="o" d="'+d+'"'+ow+'/><path class="f" d="'+d+'"'+fr+lw+'/>'+(ruin?'<svg class="h" x="-3" y="12.6" width="30" height="14.4" viewBox="-3 12.6 30 14.4"><path d="'+d+'"'+fr+lw+'/></svg>':'')+'</svg>'+hk,iconSize:[sz,sz],iconAnchor:[sz/2-(dx||0),sz/2-(dy||0)]}); }
   /* a standing place is a star (an outline drawn under the fill, so it reads on any aerial); the rest are round */
   if(star) return L.divIcon({className:'pinwrap',html:'<svg class="'+c.join(' ')+'" viewBox="0 0 24 24" style="--c:'+col+'">'+(s.now?'<path class="p" d="'+STARD+'"/>':'')+'<path class="o" d="'+STARD+'"/><path class="f" d="'+STARD+'"/></svg>'+hk,iconSize:[22,22],iconAnchor:anc});      /* .p is the "changing now" pulse */
   return L.divIcon({className:'pinwrap',html:'<span class="'+c.join(' ')+'" style="--c:'+col+'"></span>'+hk,iconSize:[22,22],iconAnchor:anc});
@@ -2763,9 +2813,27 @@ const pinPool=new Map(); let clusSig='', pinGen=0; const PINFIRST=80, PINLOT=30;
    faded .my-filmed and .my-skip); a pulsing pin (.now) is drawn with a steady ring, as it is for a reader who has asked for
    less motion. A change to how a pin looks in app.css needs the same change here. */
 let pinchSt=null, pinStar=null;
-function pinDraw(g,s,x,y,far,ring,accent){
-  const col=(CAT[s.cat]||CAT.landmark)[1], star=s.st==='standing'&&!s.mine, fav=isFav(s.id), my=U.status[s.id], chosen=!!sel&&sel.id===s.id;
+function pinDraw(g,s,x,y,far,ring,accent,look,size){
+  const col=(CAT[s.cat]||CAT.landmark)[1], star=look!=='dot'&&look!=='icon'&&s.st==='standing'&&!s.mine, fav=isFav(s.id), my=U.status[s.id], chosen=!!sel&&sel.id===s.id;
   const halo=my==='ok'?[26,150,65]:my==='asked'?[224,138,0]:null, disc=(r,c)=>{ g.beginPath(); g.arc(x,y,r,0,6.2832); g.fillStyle=c; g.fill(); };
+  /* The kind's icon, alone: a white edge so it reads on any map, its kind's colour inside. Ruins or traces: in outline with the lower half filled in
+     (a line icon: faint above, full below). Nothing left of the place: the shape in outline, nothing filled.
+     Smaller where the map is far out but icons were asked for there. A place of the reader's own stays a diamond, below. */
+  if(look==='icon'&&!s.mine){ const G=glyphOf(s.cat), p=glyphPath(s.cat), ink=inkOf(col), hol=!!HOLLOW[s.st], sz=(size||22)*(far?0.72:1)*(fav?1.2:1), k=sz/24;
+    g.save(); g.translate(x-sz/2,y-sz/2); g.scale(k,k); g.lineJoin='round'; g.lineCap='round'; const line=(w,c)=>{ g.lineWidth=G.f?w:w+G.w; g.strokeStyle=c; g.stroke(p); };
+    if(chosen) line(3.4+6/k,accent);
+    if(s.now) line(8.5,'rgba(240,120,30,.6)');
+    if(halo) line(7,'rgba('+halo+',.9)'); else if(fav) line(5+2.4/k,'rgba(0,0,0,.6)');
+    line((fav?5:3.4)+1.6/k,'rgba(0,0,0,.3)'); line(fav?5:3.4,'#fff');
+    const rule=G.nz?'nonzero':'evenodd', ruin=s.st!=='standing'&&!hol;
+    if(G.f){ g.fillStyle=hol||ruin?'#fff':ink; g.fill(p,rule); if(hol||ruin){ g.lineWidth=1.5; g.strokeStyle=ink; g.stroke(p); }
+      if(ruin){ g.save(); g.beginPath(); g.rect(-3,12.6,30,15); g.clip(); g.fillStyle=ink; g.fill(p,rule); g.restore(); } }
+    else { if(hol) g.setLineDash([3,2.6]); g.lineWidth=G.w; g.strokeStyle=ink;
+      if(ruin){ g.globalAlpha=0.4; g.stroke(p); g.globalAlpha=1; g.save(); g.beginPath(); g.rect(-3,12.6,30,15); g.clip(); g.stroke(p); g.restore(); } else g.stroke(p);
+      g.setLineDash([]); }
+    g.restore();
+    if(s.eff==='hike'&&!far){ g.beginPath(); g.moveTo(x+7.5,y-13); g.lineTo(x+12,y-6); g.lineTo(x+3,y-6); g.closePath(); g.lineJoin='round'; g.lineWidth=1.6; g.strokeStyle='#fff'; g.stroke(); g.fillStyle='#14532d'; g.fill(); }
+    return; }
   if(star){ const k=(far?15:22)/24*(fav?1.25:1); g.save(); g.translate(x-12*k,y-12*k); g.scale(k,k); g.lineJoin='round'; if(!pinStar) pinStar=new Path2D(STARD);
     const line=(w,c)=>{ g.lineWidth=w; g.strokeStyle=c; g.stroke(pinStar); }, ow=fav?8:halo?7:5;
     if(chosen) line(ow+6/k,accent);
@@ -2789,7 +2857,7 @@ function pinDraw(g,s,x,y,far,ring,accent){
    6,000 pins drawn stroke by stroke took 114 ms on a slowed-down phone, and stamped they take a few. A faded pin (one marked
    filmed or skipped) is the whole stamp laid down faint: drawn faint part by part, its ring showed through its middle. */
 let stampSig='', stamps=new Map();
-function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs){ const t0=performance.now(); tiny=tiny||1;
+function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0=performance.now(); tiny=tiny||1; look=look||'star';
   const css=getComputedStyle(map.getContainer()), ring=(css.getPropertyValue('--pinring')||'').trim()||'#fff', accent=(css.getPropertyValue('--accent')||'').trim()||'#2563eb', far=map.getContainer().classList.contains('zfar');
   const vb=map.getBounds().pad(pad), nwLL=vb.getNorthWest(), nw=map.latLngToLayerPoint(nwLL), se=map.latLngToLayerPoint(vb.getSouthEast()), w=Math.round(se.x-nw.x), h=Math.round(se.y-nw.y), k=Math.min(pad>0.4?2:2.5,window.devicePixelRatio||1,Math.sqrt(12e6/(w*h))), edge=20*mag;      /* never more than 12 million pixels: on a large sharp screen the picture is a little soft sooner than 200 MB */
   /* the picture that is always there is painted over itself when it can be: a new canvas at every rest of the map was 24 MB asked for and thrown away each time */
@@ -2802,11 +2870,11 @@ function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs){ const t0=performan
   for(let i=0;i<list.length;i++){ const t=list[i], m=MV[t.id], la=m?m[0]:t.lat, lo=m?m[1]:t.lon; if(la<bS||la>bN||lo<bW||lo>bE) continue; const sn=Math.sin(Math.max(-85.0511287798,Math.min(85.0511287798,la))*D);
     const x=Math.round(sc*(lo/360+0.5))-ox, y=Math.round(sc*(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI)))-oy; if(x<-edge||y<-edge||x>w+edge||y>h+edge) continue;
     rows.push([(sel&&sel.id===t.id?2e6:isFav(t.id)?1e6:(SUBKIND[t.cat]||t.cat)==='landmark'?-1e6:0)+y,t,x,y]); }      /* the order the pins are stacked in: down the screen, favourites and the chosen place on top */
-  const ms=mag*tiny, sig=[ring,accent,far,ms,k].join(); if(sig!==stampSig){ stampSig=sig; stamps=new Map(); }
+  const ms=mag*tiny, sig=[ring,accent,far,ms,k,look,size].join(); if(sig!==stampSig){ stampSig=sig; stamps=new Map(); }
   /* a stamp is no larger than its pin: 6,000 stamps of 96 by 96, mostly air, were 55 million pixels to lay down and took 200 ms on a slowed-down phone */
   const favs=new Set(U.fav||[]), selId=sel?sel.id:'';
   const stamp=t=>{ const my=U.status[t.id]||'', fv=favs.has(t.id), ch=t.id===selId, key=(CAT[t.cat]||CAT.landmark)[1]+(t.st==='standing'&&!t.mine?'s':HOLLOW[t.st]?'h':'d')+(t.mine?'m':'')+(t.now?'n':'')+(fv?'f':'')+(ch?'c':'')+(t.eff==='hike'?'k':'')+my;
-    let s=stamps.get(key); if(!s){ const T=Math.ceil((!far||fv||ch?48:t.st==='standing'&&!t.mine?26:(my==='ok'||my==='asked'||t.now||t.mine)?22:16)*ms*k); s=document.createElement('canvas'); s.width=s.height=T; const sg=s.getContext('2d'); sg.setTransform(k*ms,0,0,k*ms,T/2,T/2); pinDraw(sg,t,0,0,far,ring,accent); stamps.set(key,s); } return s; };
+    let s=stamps.get(key); if(!s){ const T=Math.ceil((!far||fv||ch||look==='icon'?48:look==='star'&&t.st==='standing'&&!t.mine?26:(my==='ok'||my==='asked'||t.now||t.mine)?22:16)*ms*k); s=document.createElement('canvas'); s.width=s.height=T; const sg=s.getContext('2d'); sg.setTransform(k*ms,0,0,k*ms,T/2,T/2); pinDraw(sg,t,0,0,far,ring,accent,look,size); stamps.set(key,s); } return s; };
   const t2=performance.now(); rows.sort((a,b)=>a[0]-b[0]); const t3=performance.now();
   for(let i=0;i<rows.length;i++){ const a=rows[i], my=U.status[a[1].id], faint=my==='filmed'||my==='skip', s=stamp(a[1]), half=s.width/2; if(faint) g.globalAlpha=0.45;
     g.drawImage(s,Math.round(a[2]*k-half),Math.round(a[3]*k-half)); if(faint) g.globalAlpha=1; pts.push([a[1].id,a[2],a[3]]); }
@@ -2819,7 +2887,7 @@ function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs){ const t0=performan
       g.fillStyle='#fff'; g.font='600 '+Math.round((cs[0]===4?15:cs[0]===3?14:13)*mag*k)+'px '+fm; g.fillText(String(n),x*k,(y+0.5)*k); dd.push({x:x,y:y,r:r,c:c}); } }
   let pn=map.getPane(pane); if(!pn){ pn=map.createPane(pane); pn.style.zIndex=pane==='pindots'?590:600; pn.style.pointerEvents='none'; }      /* the picture that is always there lies just under the pins that are elements: the chosen place, a favourite, a disc */
   if(!reuse) pn.appendChild(cv); L.DomUtil.setTransform(cv,nw,1);
-  return {cv:cv,nwLL:nwLL,seLL:vb.getSouthEast(),nw:nw,z0:map.getZoom(),w:w,h:h,mag:mag,k:k,far:far,tiny:tiny,pts:pts,discs:dd,at:Date.now(),ms:[t1-t0,t2-t1,t3-t2,performance.now()-t3].map(x=>Math.round(x))};      /* ms: setting up, finding the places, ordering them, stamping them */
+  return {cv:cv,nwLL:nwLL,seLL:vb.getSouthEast(),nw:nw,z0:map.getZoom(),w:w,h:h,mag:mag,k:k,far:far,tiny:tiny,look:look,pts:pts,discs:dd,at:Date.now(),ms:[t1-t0,t2-t1,t3-t2,performance.now()-t3].map(x=>Math.round(x))};      /* ms: setting up, finding the places, ordering them, stamping them */
 }
 /* the stand-in for the length of a pinch: the pins that are on the map as elements, which are hidden meanwhile */
 function pinchPaint(mag){
@@ -2842,7 +2910,7 @@ function pinchPaint(mag){
 let dotSt=null, dotList=[], dotDiscs=[];
 /* far out a painted pin is smaller still: at the 50-mile view 2,700 pins of the usual far size were a carpet with no map under it. The size is
    chosen when the map is at rest and kept through a pinch, so the pins grow evenly under the fingers and do not jump at a zoom's edge */
-function dotsPaint(mag){ mag=mag||1; const z=map.getZoom(), f=Math.min(1,Math.max(0.4,(+pref('dotsTiny')||70)/100)), tiny=mag!==1&&dotSt?dotSt.tiny:(z<7.5?f:z<8.5?Math.round((1+f)*50)/100:1); const sz=map.getSize(); dotSt=pinsPicture(dotList,mag,sz.x*sz.y<600000?0.5:0.25,'pindots','pindots',dotSt?dotSt.cv:null,tiny,dotDiscs); }      /* half a view of margin on a phone, a quarter on a large screen: a drag past it makes the picture again (dotsMove) */
+function dotsPaint(mag){ mag=mag||1; const z=map.getZoom(), f=Math.min(1,Math.max(0.4,(+pref('dotsTiny')||70)/100)), look=mag!==1&&dotSt?dotSt.look:pinLook(), tiny=mag!==1&&dotSt?dotSt.tiny:(z<7.5?f:z<8.5?Math.round((1+f)*50)/100:1); const sz=map.getSize(); dotSt=pinsPicture(dotList,mag,sz.x*sz.y<600000?0.5:0.25,'pindots','pindots',dotSt?dotSt.cv:null,tiny,dotDiscs,look,iconSize()); }      /* half a view of margin on a phone, a quarter on a large screen: a drag past it makes the picture again (dotsMove) */
 function dotsOff(){ if(dotSt){ dotSt.cv.remove(); dotSt=null; } dotList=[]; dotDiscs=[]; dotHover(null); }
 /* a drag longer than the picture's margin: it is made again as the view runs off its edge, at most four times a second, so there are pins under the finger all the way */
 function dotsMove(){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()||Date.now()-d.at<250) return; if(!L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds())) dotsPaint(1); }
@@ -2877,9 +2945,12 @@ function dotsListen(){ const box=map.getContainer(), at=ev=>{ const r=box.getBou
   let wait=false; box.addEventListener('mousemove',ev=>{ if(!dotSt){ if(dotTipId) dotHover(null); return; } if(wait||!finePointer()) return; wait=true;
     requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), dc=discAt(pt); dotHover(dc?null:dotAt(pt),dc); }); });
   box.addEventListener('mouseleave',()=>dotHover(null)); }
-try{ window.__atlasDotsTest={shut:()=>deselect(),time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y]; };
-  return {n:d.pts.length,tiny:d.tiny,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
-    alphaAt:(x,y)=>{ const lp=map.containerPointToLayerPoint([x,y]); return d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x)*d.k),Math.round((lp.y-d.nw.y)*d.k),1,1).data[3]; }}; }; }catch(e){}
+try{ window.__atlasDotsTest={shut:()=>deselect(),pref:pref,time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y]; };
+  return {n:d.pts.length,tiny:d.tiny,look:d.look,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length,r:q.r}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
+    alphaAt:(x,y)=>{ const lp=map.containerPointToLayerPoint([x,y]); return d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x)*d.k),Math.round((lp.y-d.nw.y)*d.k),1,1).data[3]; },
+    /* how much is painted within r pixels of a point of the map's box: [width, height, painted pixels], in screen pixels */
+    inkBox:(x,y,r)=>{ const lp=map.containerPointToLayerPoint([x,y]), n=Math.round(2*r*d.k), im=d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x-r)*d.k),Math.round((lp.y-d.nw.y-r)*d.k),n,n).data; let x0=n,x1=-1,y0=n,y1=-1,c=0;
+      for(let j=0;j<n;j++) for(let i=0;i<n;i++) if(im[(j*n+i)*4+3]>60){ c++; if(i<x0) x0=i; if(i>x1) x1=i; if(j<y0) y0=j; if(j>y1) y1=j; } return c?[Math.round((x1-x0+1)/d.k),Math.round((y1-y0+1)/d.k),Math.round(c/d.k/d.k)]:[0,0,0]; }}; }; }catch(e){}
 function pinchFrame(e){
   /* The picture that is always there is its own stand-in, and it follows every change of zoom, not a pinch only: the map flying to a
      place (a tap in the list) changes zoom frame by frame with no pinch, and the picture stood still until the flight was over.
@@ -3929,8 +4000,7 @@ const TRY=[
   {id:'app-update',since:'0.1.311',what:'The app says when a newer app is out',how:'Nothing to do until I release the next app after this one. Then open the app, or come back to it after a quarter of an hour: within a few seconds a box at the top should say "A newer app is out" with both numbers. Tap Update: Chrome should start the download. Later should put the box away for about three hours. Settings, near the bottom, says the same under the app\'s number.',app:1},
   {id:'test-builds',since:'0.1.313',what:'Test builds: the switch, the TEST tag, and not being pulled off a test',how:'Settings, near the bottom, "Where the app gets its places": switch "Offer test builds too" on. Nothing happens until I put a test out for you. Then a box should say "A TEST build is out" and what it tries; install it. The app should now wear a small TEST tag in the top corner, and it should NOT ask you to update to a normal app while the test is still open. Send a debug report from the test build.',app:1},
   {id:'old-views',since:'0.1.315',what:'Old views of towns',how:'Open Old Sacramento (California) or the Peekskill Downtown Historic District (New York), two green town dots. The photographs should include one labelled "Old view" with its year, 1866 or 1908, a few words about what it shows, and the credit. Tap it to see it large. Tell me whether the label reads right and whether an old view belongs after the modern picture or before it.'},
-  {id:'dots-choices',since:'0.1.330',what:'Choose where the bubbles start (with "Pins as one picture" on)',how:'Settings, Map: under "Pins as one picture" there are three choices now. "Bubbles start at": try "Never" and zoom all the way out, then 200 miles, 50 miles. "A bubble gathers places": close together or far apart. "Pins seen from far out are": tiny to full size. Tell me which you would keep as the usual.'},
-  {id:'dots-picture',since:'0.1.326',what:'All the pins as one picture (a trial, off until you switch it on)',how:'Settings, Map: switch on "Pins as one picture (a trial)". Zoom out over New York to the 50-mile view: every pin should be there, smaller, with no numbered discs, and dragging and pinching should stay smooth. From 100 miles out the discs come back. Tap a pin: its place should open. Tap twice quickly: it should go to street level. Switch it off and the map is as it was. Tell me what feels wrong.'},
+  {id:'pin-icons',since:'0.1.333',what:'Pins are icons, and the one picture is how the map comes',how:'Nothing to switch on. Zoom in to a town: each place is a small picture of its kind (a house, a church, a factory). Solid: still standing. Half filled: ruins or traces. In outline: nothing left. From the 3-mile view out they are dots, and the bubbles start at the 100-mile view. Each of those is a choice in Settings, Map, under "Pins and bubbles: sizes and distances": try icons at every distance, larger icons, or "Stars and dots" to compare. Tell me which you would keep as the usual.'},
   {id:'kinds-split',since:'0.1.324',what:'Civic and Houses & bridges are split into nine more kinds',how:'Open Filters and tap "Civic". A row marked "Which" should open under the kinds: Other, Libraries, Government, Schools, Theatres, Lodges, Banks & shops. Tap "Libraries": only libraries should be left, in a light blue. Tap "Civic" again to clear it. "Houses & bridges" works the same way, and "Go inside" among the quick picks shows the places you can walk into.'},
   {id:'hike-mark',since:'0.1.321',what:'Hikes: a small green peak on the pin, and how far the walk is',how:'Find a place you know is a hike (try the Overlook Mountain House ruins near Woodstock, New York). Its pin should carry a small dark-green peak at its upper right, and the line under its name should say "Hike" and how far it is. Open "Getting there": the Effort line should say where the walk starts. Then zoom far out: the peaks should go away with the small pins.'},
   {id:'move-pin-send',since:'0.1.317',what:'Sending a moved pin, on a small or narrow screen',how:'Open any place on the Atlas, then push and hold on the map (right-click on a computer) and choose "Move the pin of ... here". The report opens already filled in, and the red "Send it" button should be in sight without scrolling, also in a narrow browser window. The line in the report should name the place.'},
@@ -4071,12 +4141,16 @@ function renderGuide(){
   const go=pg=>{ guidePage=pg; renderGuide(); };
   if(guidePage==='book'){ guideBook(v,sec,P,UL,links,go); return; }
   /* the legend, first and in view */
-  const cats=el('div',{class:'legend'}); Object.keys(CAT).forEach(k=>cats.append(el('span',null,el('span',{class:'dot',style:'--c:'+CAT[k][1]}),CAT[k][0])));
+  const icons=!!pref('dots')&&pref('pinLook')!=='star', glyphEl=(k,px,st)=>{ const G=glyphOf(k), c=inkOf((CAT[k]||CAT.landmark)[1]), x=el('span',{style:'flex:none;display:inline-flex'}), fr=G.nz?'':' fill-rule="evenodd"',
+      full=G.f?'<path d="'+G.f+'" fill="'+c+'"'+fr+'/>':'<path d="'+G.s+'" fill="none" stroke="'+c+'" stroke-width="'+G.w+'" stroke-linecap="round" stroke-linejoin="round"/>', line=G.f?'<path d="'+G.f+'" fill="#fff" stroke="'+c+'" stroke-width="1.5" stroke-linejoin="round"'+fr+'/>':full;
+    x.innerHTML='<svg class="gl" viewBox="0 0 24 24" width="'+px+'" height="'+px+'" aria-hidden="true" style="overflow:visible">'+(st?line+(st==='ruin'?'<svg x="-3" y="12.6" width="30" height="14.4" viewBox="-3 12.6 30 14.4">'+full+'</svg>':''):full)+'</svg>'; return x; };
+  const cats=el('div',{class:'legend'}); Object.keys(CAT).forEach(k=>cats.append(el('span',null,icons?glyphEl(k,16):el('span',{class:'dot',style:'--c:'+CAT[k][1]}),CAT[k][0])));
   const ring=c=>el('span',{style:'flex:none;display:inline-block;width:11px;height:11px;border:2px dashed '+c+';border-radius:50%'});
   const shapes=el('div',{class:'legend',style:'margin-top:8px'},
-    el('span',null,el('span',{class:'dot star',style:'--c:#666'}),'Star: still standing'),
-    el('span',null,el('span',{class:'dot',style:'--c:#666'}),'Circle: ruins or traces'),
-    el('span',null,el('span',{class:'dot hollow',style:'--c:#666'}),'Ring: nothing left'),
+    icons?el('span',null,glyphEl('house',16),'Solid: still standing'):el('span',null,el('span',{class:'dot star',style:'--c:#666'}),'Star: still standing'),
+    icons?el('span',null,glyphEl('house',16,'ruin'),'Half filled: ruins or traces'):el('span',null,el('span',{class:'dot',style:'--c:#666'}),'Circle: ruins or traces'),
+    icons?el('span',null,glyphEl('house',16,'gone'),'In outline: nothing left'):el('span',null,el('span',{class:'dot hollow',style:'--c:#666'}),'Ring: nothing left'),
+    icons?el('span',null,el('span',{class:'dot',style:'--c:#666'}),'A dot: any of these, from farther out'):null,
     el('span',null,el('span',{class:'dot mine',style:'--c:#666'}),'Diamond: a place you added'),
     el('span',null,ring('#888'),'Dashed ring: the pin is approximate'),
     el('span',null,ring('#f59e0b'),'Amber ring: a walk passed it'),
@@ -4217,7 +4291,7 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
 try{ window.__atlasKinds=()=>({all:Object.keys(CAT),cols:Object.keys(CAT).map(k=>CAT[k][1]),family:FAMILY}); }catch(e){}
-try{ window.__atlasGo={kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+try{ window.__atlasGo={kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,pinIcon:pinIcon,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
 /* The phone's record of every position fix for a walk (FixLine.java in the Android app): seconds,lat,lon,accuracy,speed,source,what[,keptLat,keptLon].
    fixSum() counts them: where they came from, what became of each, the accuracy the phone claimed, and jumps (15 m or more between two
    fixes at over 6 m a second: a person does not move like that). It cannot say where the reader really was; it says whether the phone's

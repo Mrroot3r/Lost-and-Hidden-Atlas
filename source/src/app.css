@@ -327,6 +327,34 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 @keyframes starpulse{0%{stroke-width:5;stroke-opacity:.75}100%{stroke-width:17;stroke-opacity:0}}
 .zfar .pin.sq{width:15px;height:15px;margin:3.5px}
 .pin.mine{border-radius:2px;transform:rotate(45deg)}
+/* The kind's icon as a pin (the chosen place and the favourites, which are elements; every other pin is painted by pinDraw() in app.js, and a change
+   here needs the same change there). A white edge so the shape reads on any map, the kind's colour inside (--ci: darkened where the colour is pale). */
+.pin.ic{margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;outline:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.pin.ic .o{fill:none;stroke:#fff;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.pin.ic .f{fill:var(--ci);stroke:none}
+.pin.ic.ln .f{fill:none;stroke:var(--ci);stroke-linejoin:round;stroke-linecap:round}
+.pin.ic.hollow{background:none;border:0}
+.pin.ic.hollow .f{fill:#fff;stroke:var(--ci);stroke-width:1.5;stroke-linejoin:round}
+.pin.ic.ln.hollow .f{fill:none;stroke-dasharray:3 2.6}
+.pin.ic.ruin .f{fill:#fff;stroke:var(--ci);stroke-width:1.5;stroke-linejoin:round}      /* ruins and traces: in outline, the lower half filled in by .h */
+.pin.ic.ln.ruin .f{fill:none;stroke-opacity:.4}
+.pin.ic .h{overflow:hidden}
+.pin.ic .h path{fill:var(--ci);stroke:none}
+.pin.ic.ln .h path{fill:none;stroke:var(--ci);stroke-linejoin:round;stroke-linecap:round}
+.pin.ic.sel{outline:none;filter:drop-shadow(0 0 2px var(--accent)) drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 1px var(--accent))}
+.pin.ic.fav{box-shadow:none;transform:scale(1.2);filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000)}
+.pin.ic.fav .o{stroke-width:5}
+.pin.ic.fav.sel{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 3px var(--accent))}
+.pin.ic.my-ok,.pin.ic.my-asked{box-shadow:none}
+.pin.ic.my-ok .o{stroke:rgba(26,150,65,.95);stroke-width:7}
+.pin.ic.my-asked .o{stroke:rgba(224,138,0,.95);stroke-width:7}
+.pin.ic.now{animation:none}
+.pin.ic .p{fill:none;stroke:rgb(240,120,30);stroke-linejoin:round;animation:starpulse 2.2s ease-out infinite}
+.zfar .pin.ic{width:auto;height:auto;margin:0;border-width:0;transform:scale(.72)}
+.zfar .pin.ic.fav{transform:scale(.86)}
+/* the fold of choices under "Pins as one picture" in Settings */
+.setfold{margin:2px 0 8px 14px;padding-left:8px;border-left:2px solid var(--accent)}
+.setfold>summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14px}
 .leaflet-marker-pane.pinch-on .pinwrap{display:none}
 canvas.pinstand,canvas.pindots{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
 /* a favourite: a thick white ring with a dark edge, and a little bigger, so it stands out at any zoom on any map */

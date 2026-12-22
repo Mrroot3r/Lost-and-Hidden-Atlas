@@ -16,6 +16,12 @@ const { chromium } = require('playwright');
 (async()=>{
   const fails=[]; const ok=(name,cond,extra)=>{ console.log((cond?'ok   ':'FAIL ')+name+(extra!==undefined?'  ['+extra+']':'')); if(!cond) fails.push(name); };
   const b=await chromium.launch(); const url=process.argv[2]||'http://localhost:8766/index.html';
+  /* Pins as one picture is how the app comes since December 22, 2026 (tools/dots_test.js is its test: one canvas, nothing to keep or drop as the map moves, and a
+     pinch that stretches that canvas). What this test says about pins, groups and the pinch is about the old way, pins as elements, still there behind the
+     switch in Settings: so every page here is put the old way as it opens. The rest (leads, pockets, lines, layers) is the same either way. */
+  { const nc=b.newContext.bind(b); b.newContext=async o=>{ const c=await nc(o), np=c.newPage.bind(c); c.newPage=async()=>{ const p=await np();
+      for(const k of ['goto','reload']){ const f=p[k].bind(p); p[k]=async(...a)=>{ const r=await f(...a); try{ await p.waitForFunction(()=>window.__atlasNM&&window.__atlasNM.setPref&&window.__atlasMap,null,{timeout:30000}); await p.evaluate(()=>window.__atlasNM.setPref('dots',false)); }catch(e){} return r; }; }
+      return p; }; return c; }; }
   const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}); await c.addInitScript(()=>{ try{ if(!localStorage.getItem('lost-hidden-atlas-v1')) localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify({set:{heat:false}})); }catch(e){} });      /* these checks are of the numbered discs, the backup since the heat map became what a first visit shows */ const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await c.route(u=>!/^http:\/\/localhost/.test(u.href),r=>r.fulfill({status:204,body:''}));
   await p.addInitScript(()=>{ try{ localStorage.setItem('lost-hidden-atlas-v1',JSON.stringify({v:1,set:{heat:false},ui:{base:'streets',view:[42.6526,-73.7562,13],hist:false,lines:{oldrail:true,canal:true,rail:true},leads:true,xl:{vanished:true,mines:true},pockets:true}})); }catch(e){} });

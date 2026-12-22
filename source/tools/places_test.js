@@ -9,6 +9,12 @@ const { chromium } = require('playwright');
 (async()=>{
   const fails=[]; const ok=(name,cond,extra)=>{ console.log((cond?'ok   ':'FAIL ')+name+(extra!==undefined?'  ['+extra+']':'')); if(!cond) fails.push(name); };
   const b=await chromium.launch(); const url=process.argv[2]||'http://localhost:8766/index.html';
+  /* Pins as one picture is how the app comes since December 22, 2026, and tools/dots_test.js is the test of that picture (what is painted, the icons, taps,
+     and the bubbles' reckoning with the starting values the app comes with). This test looks at pins and numbered discs as elements: the old way, still
+     there behind the switch in Settings. So every page here is put the old way as it opens. */
+  { const nc=b.newContext.bind(b); b.newContext=async o=>{ const c=await nc(o), np=c.newPage.bind(c); c.newPage=async()=>{ const p=await np();
+      for(const k of ['goto','reload']){ const f=p[k].bind(p); p[k]=async(...a)=>{ const r=await f(...a); try{ await p.waitForFunction(()=>window.__atlasNM&&window.__atlasNM.setPref&&window.__atlasMap,null,{timeout:30000}); await p.evaluate(()=>window.__atlasNM.setPref('dots',false)); }catch(e){} return r; }; }
+      return p; }; return c; }; }
   for(const [name,vp,dpr,mobile,scheme] of [['phone, dark',{width:390,height:844},2,true,'dark'],['desktop, dark',{width:1400,height:900},1,false,'dark'],['desktop, light',{width:1400,height:900},1,false,'light']]){
     const c=await b.newContext({viewport:vp,deviceScaleFactor:dpr,isMobile:mobile,hasTouch:mobile,colorScheme:scheme}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await c.route(u=>!/^http:\/\/localhost/.test(u.href),r=>r.fulfill({status:204,body:''}));
@@ -481,7 +487,7 @@ const { chromium } = require('playwright');
     const st=()=>p.evaluate(()=>({clus:document.querySelectorAll('.leaflet-marker-pane .clus').length,pins:document.querySelectorAll('.leaflet-marker-pane .pin').length,n:window.__atlasNM.visible().length}));
     await p.evaluate(()=>window.__atlasMap.setView([40,-95],4,{animate:false})); await p.waitForTimeout(900); const a0=await st();
     ok('few: with everything showing, the whole country is numbered discs',a0.clus>5&&a0.n>1000,JSON.stringify(a0));
-    await p.fill('#q','covered bridge'); await p.waitForTimeout(900); const a1=await st();
+    let a1=null; for(const w of ['lighthouse','lime kiln','covered bridge','trolley park','ice house']){ await p.fill('#q',w); await p.waitForTimeout(900); a1=await st(); if(a1.n>5&&a1.n<=400) break; }      /* a word that leaves few enough: the Atlas grows, and 'covered bridge' alone passed 400 in December 2026 */
     ok('few: a search that leaves a few hundred places or fewer shows every one as its own pin, zoomed right out',a1.n>5&&a1.n<=400&&a1.clus===0&&a1.pins>=Math.min(a1.n,5),JSON.stringify(a1));
     await p.fill('#q',''); await p.waitForTimeout(900); const a2=await st();
     ok('few: clearing it brings the discs back',a2.clus>5,JSON.stringify(a2));
