@@ -1,0 +1,58 @@
+from data_b import N
+BATCH={'key':'lookout_ri_ltri','label':'Fire lookouts, Rhode Island','added':'2026-12-22 22:48'}
+def F(t,u): return ['Forest Fire Lookout Association: '+t,'https://firelookout.ipage.com/lookouts/ri/'+u+'.htm']
+TBL=['Forest Fire Lookout Association: Rhode Island','https://www.firelookout.org/lookouts/us/ri/']
+SNE=['Forest Fire Lookout Association: southern New England report, 2022 (PDF)','https://firelookout.org/wp-content/uploads/2024/11/cr-sne-2022.pdf']
+PLACES=[
+N('tunk-hill-fire-tower-scituate','Tunk Hill Fire Tower','Scituate','riprov','landmark','standing',41.756572,-71.613138,'exact','view','walk','','1934–',
+ 'This lookout stands on the land Providence keeps round the Scituate Reservoir, and at 110 feet it is far taller than the usual 60 or 65. It was an Aermotor tower, put up for $2,390, and its service began in March 1934. In 2004 it was the first in the state to be put on the national list of historic lookouts.',
+ look='A very tall, narrow steel frame coming up out of pines. An aerial of March 2026 shows no roof on it.',
+ hook='110 feet of steel for $2,390.',
+ accn='On the City of Providence\'s watershed land round the Scituate Reservoir. No page read says that the woods or the tower are open to the public, so treat it as closed and look from the road.',
+ links=[F('Tunk Hill','scituate2'),TBL],brick='no',
+ builder='Atlantic Pump and Supply Company, Providence',archw='Forest Fire Lookout Association: an Aermotor tower, model MC39, built by this company for $2,390'),
+N('nooseneck-fire-tower-west-greenwich','Nooseneck Fire Tower','West Greenwich','riprov','landmark','standing',41.614875,-71.634385,'exact','view','drive','','moved here 1950',
+ 'You can see this one without leaving the pavement: it is right beside the West Greenwich fire station. It is a second-hand tower. It watched from Wickaboxet Hill, in the same town, until 1950, when it was moved here.',
+ look='A 60-foot steel tower with a small cab under a reddish roof, still there in an aerial of March 2026. The make is given as International Derrick.',
+ hook='A second-hand fire tower, next to the fire station.',
+ accn='On the fire station\'s grounds. Look from the road, keep clear of the bays and the drive, and ask at the station if you want to come closer. Whether anyone may climb it was not checked.',
+ links=[F('Nooseneck','wgreenwich3'),TBL],brick='no',
+ builder='International Derrick',archw='Forest Fire Lookout Association: type given as International Derrick'),
+N('pine-hill-fire-tower-exeter','Pine Hill Fire Tower','Exeter','risouth','landmark','standing',41.57887,-71.623529,'exact','view','walk','','1917; present tower 1946',
+ 'Volunteers got the lights back on at Pine Hill: by 2022 a group that restores Rhode Island\'s old lookouts had reconnected the power. The post goes back to 1917, when the tower was made of wood. The steel one came in 1946.',
+ look='A 65-foot steel tower with a white-roofed cab, in the woods.',
+ accn='No page read says who owns the land or whether visitors may walk in or climb. Ask the town or the state first.',
+ links=[F('Pine Hill','exeter'),SNE,TBL],brick='no'),
+N('mowry-fire-tower-north-smithfield','Mowry Fire Tower, Woonsocket Hill','North Smithfield','riprov','landmark','standing',41.97762,-71.553555,'exact','view','walk','','1926; present tower 1956',
+ 'When the state was done with this lookout, North Smithfield bought it. The town took over the tower and its land in 1990. A lookout had been posted on Woonsocket Hill since 1926, and the present tower replaced the first in 1956. Volunteers cleared the trees from round its feet about 2022.',
+ look='A 65-foot steel tower in a small clearing in the woods, with a newer radio mast right beside it.',
+ accn='The land belongs to the Town of North Smithfield. No page read says whether it is open or whether the tower may be climbed: ask the town.',
+ links=[F('Mowry','nsmithfield'),SNE,TBL],brick='no'),
+N('buck-hill-fire-tower-burrillville','Buck Hill Fire Tower','Burrillville','riprov','landmark','standing',41.975633,-71.777607,'exact','view','drive','','1938–',
+ 'The cab on top is a transplant. It came from the lookout on Chopmist Hill in Scituate. The tower under it dates from 1938 and stands in the north-west corner of the state, a few miles from both Connecticut and Massachusetts.',
+ look='A 65-foot steel tower with a white-roofed cab, right at the edge of the road.',
+ hook='Its head came from another tower.',
+ accn='Right on the south side of Buck Hill Road, where it can be seen from a car. Pull well off the pavement. No page read says that it may be climbed.',
+ links=[F('Buck Hill','burrillville'),TBL],brick='no'),
+N('escoheag-hill-fire-tower-west-greenwich','Escoheag Hill Fire Tower','West Greenwich','riprov','landmark','standing',41.607186,-71.773085,'exact','view','walk','','1938–',
+ 'Pines have closed in on Escoheag Hill until the old lookout barely clears them. It dates from 1938 and is 80 feet high. The lookout association lists it as still up but without its cab.',
+ look='An open steel frame with nothing on top, in pine woods a short way back from the road.',
+ accn='The public-land map shows it inside the state\'s Arcadia Management Area. No page read describes a path to it. A stripped tower with no cab is not for climbing.',
+ links=[F('Escoheag','wgreenwich'),TBL],brick='no'),
+N('shannock-hill-fire-tower-richmond','Shannock Hill Fire Tower','Richmond','risouth','landmark','standing',41.462292,-71.638072,'exact','view','walk','','',
+ 'Fireworks finished off the lookout on Shannock Hill. Nobody had watched for smoke there since the early 2000s, but the cab still held radio gear for the emergency services. In July 2022 three teenagers set off fireworks in it, and the fire gutted the cab. The state then talked of taking the whole tower down and putting up a new radio mast. An aerial of March 2026 shows the steel still standing.',
+ look='A steel frame, burned out at the top, at the end of a gravel clearing with houses not far off.',
+ hook='A fire tower gutted by fire.',
+ accn='The public-land map marks the lot closed to the public. The state may remove it, so check that it is there before making a trip. When it was built was not found.',
+ links=[SNE,TBL],conf='mixed',brick='no'),
+]
+NG='The coordinate is the national survey\'s own for this tower. '
+PIN_NOTES={
+'tunk-hill-fire-tower-scituate':NG+'The Rhode Island aerial of March 2026 shows the steel frame in a gap in the pines at the pin.',
+'nooseneck-fire-tower-west-greenwich':'From the lookout association\'s list. The Rhode Island aerial of March 2026 shows the tower and its shadow beside the fire station, at the pin.',
+'pine-hill-fire-tower-exeter':NG+'The aerial of March 2026 shows the tower and its white cab roof.',
+'mowry-fire-tower-north-smithfield':NG+'The aerial of March 2026 shows the steel frame there, with the new radio mast beside it.',
+'buck-hill-fire-tower-burrillville':NG+'The aerial of March 2026 shows the tower and its white cab roof at the edge of the road.',
+'escoheag-hill-fire-tower-west-greenwich':NG+'The aerial of March 2026 shows the bare steel top among the pines.',
+'shannock-hill-fire-tower-richmond':NG+'The aerial of March 2026 shows the steel frame at the end of a gravel clearing.',
+}
