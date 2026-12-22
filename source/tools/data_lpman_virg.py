@@ -1,0 +1,121 @@
+# Historic mansions, Virginia: the rows of Wikipedia's list of historic mansions in the United States that the Atlas lacked.
+# Colonial Heights, Richmond, Farmville, Smithfield, Afton, McLean, Leesburg.
+# Read from Wikipedia, the Virginia Department of Historic Resources, SAH Archipedia, Architecture Richmond, Historic Richmond,
+# the Historical Marker Database and the pages of whoever runs each house.
+from data_b import N
+from data_ma import W
+
+BATCH={'key':'lpman_virg','label':'Historic mansions, Virginia','added':'2026-12-22 15:38'}
+
+PLACES=[
+N('ellerslie-colonial-heights','Ellerslie','Colonial Heights','va','mansion','standing',37.27149,-77.40439,'exact','ask','drive','burned','1839; rebuilt about 1857; remodeled 1910',
+  'David Dunlop, a tobacco man, bought this tract above Swift Creek in 1839. The first house burned in June 1856, and the Belfast architect Robert Young designed a castle-like villa to replace it. In May 1864 it stood in the middle of the fighting at Swift Creek: Union guns hit it, and one cannonball stayed in the wall until 1910. It was then General Beauregard\'s headquarters and a rest camp for worn-out Confederate troops.',
+  look='A two-story stuccoed house with a tower. In 1910 the Richmond architects Carneal and Johnston took off the flat roof and battlements, put on wide hipped roofs, dormers and a long veranda, and raised the tower a story, so a mock castle turned into something close to a giant bungalow. The tower and the basic structure under it are the old ones. The red roofs stand out among the trees on the aerial.',
+  hook='A mock castle with a cannonball in its wall, remade as a giant bungalow.',
+  accn='A private home on a private drive; not open. The two state markers for it are on Longhorn Drive, about a tenth of a mile north of East Ellerslie Avenue, and are the place to stop. The house is set back in trees behind the street, and no page read says how much of it shows.',
+  links=[W('Ellerslie (Colonial Heights, Virginia)'), ['Virginia Department of Historic Resources: Ellerslie','https://www.dhr.virginia.gov/historic-registers/106-0001/'], ['Register nomination: Ellerslie','https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/106-0001_Ellerslie_1973_Final_Nomination.pdf'], ['The marker: Ellerslie','https://www.hmdb.org/m.asp?m=17078']],
+  conf='mixed', brick='no', bcol='maybe',
+  arch='Robert Young; Carneal and Johnston', archw='Virginia Department of Historic Resources: Robert Young for the house of 1857, Carneal and Johnston for the remodeling of 1910'),
+
+N('maymont-mansion-richmond','Maymont','Richmond','va','mansion','standing',37.53444,-77.47826,'exact','open','drive','','1889–1893',
+  'The industrialist James Dooley built this 33-room mansion on the highest hill of the land above the James River, and it is named for his wife, Sallie May. The Dooleys left the house and its 100 acres to the people of Richmond, and it opened to the public in March 1926, within six months of her death. After two years of work the mansion reopened in March 2026 under a new red slate roof like the first one.',
+  look='Rough stone walls, steep gables and polished pink granite porch columns; one source says the walls are granite trimmed with sandstone, another says Ohio sandstone. Inside are the Dooleys\' collections, Tiffany vases among them, and a room called the swan bedroom. In the grounds are an Italian garden finished in 1910, a Japanese garden begun the year after with a piece of the old Kanawha Canal in it, and a farm.',
+  hook='A Gilded Age couple left their whole estate to the city.',
+  accn='Run by the Maymont Foundation. The way in for the mansion is the Historic Estate entrance, 1700 Hampton Street, with free parking. Mansion $12 self-guided, $15 guided; the grounds and gardens are free. Closed Thanksgiving, December 25 and January 1, and the mansion also closes from early January to early March (January 4 to March 3 on the page read in December 2026).',
+  links=[W('Maymont'), ['Maymont: visit','https://maymont.org/visit/'], ['Maymont: the mansion reopens, 2026','https://maymont.org/press/pr-mansion-reopens-2026/'], ['SAH Archipedia: Maymont','https://sah-archipedia.org/node/1261'], ['The marker: Maymont mansion','https://www.hmdb.org/m.asp?m=304651']],
+  conf='mixed', brick='no', bcol='none', hours='Mansion Thursday to Sunday 11 a.m. to 5 p.m., last entry 4:30; closed early January to early March. Grounds daily 10 a.m. to 5 p.m.',
+  th=[37.53476,-77.47423], thn='Parking along Hampton Street, by the Historic Estate entrance',
+  arch='Edgerton S. Rogers; Noland and Baskervill', archw='SAH Archipedia: Edgerton S. Rogers designed the mansion; William Noland of Noland and Baskervill added the stable and farm buildings and the Italian garden'),
+
+N('poplar-hill-dunnington-mansion-farmville','Poplar Hill (the Dunnington Mansion)','Farmville','va','mansion','standing',37.24838,-78.40655,'exact','open','drive','','1840s; enlarged 1897',
+  'A brick house of the 1840s became a tobacco baron\'s mansion in 1897, when Walter Grey Dunnington added rooms, a big tower and a new entrance and turned the front round to face west. Developers bought the farm in 2000 and laid a golf course round it. The house was stripped inside for a clubhouse that was never made, and has stood empty since. A local foundation formed in 2021 to save it, and says it became the owner in May 2026.',
+  look='About 8,500 square feet of worn Victorian brick with a tower, alone in a ring of trees beside the golf course. Rain has done a good deal of damage inside; part of the roof was replaced before 2024. Tours go through the first and second floors.',
+  hook='An empty tobacco baron\'s mansion with a golf course round it, and you can go in.',
+  accn='Owned by the Dunnington Mansion Foundation; 971 Manor House Drive, off the golf course road. Go only on one of its ticketed tours: the next one listed is a photography tour on February 20, 2027, 3 to 5 p.m. Tickets and dates are on dunningtonmansion.org. The building is in poor repair and closed at all other times.',
+  links=[['Dunnington Mansion Foundation','https://dunningtonmansion.org/'], ['Abandoned: Poplar Hill','https://abandonedonline.net/location/poplar-hill/'], ['Farmville Herald: the house and its future, 2024','https://www.farmvilleherald.com/?p=138561'], ['Virginia 250: Dunnington Mansion','https://va250.org/placestovisit-detail?id=748']],
+  conf='mixed', brick='?', hours='Ticketed tours on announced dates only; next listed February 20, 2027, 3 to 5 p.m.'),
+
+N('berryman-house-smithfield','Berryman House','Smithfield','va','mansion','standing',36.98231,-76.62651,'exact','view','drive','','1902',
+  'This was a ham-and-peanut family\'s house. By one account the meat packer P. D. Gwaltney had it built as a wedding present for the daughter who married Frank R. Berryman. The state\'s survey of the town dates it 1902, the same year that Berryman had the old Methodist parsonage, a house of 1875, moved across the street to No. 344; Wikipedia\'s list says 1900.',
+  look='A big frame house of two and a half stories in the Georgian Revival style, on a stone base, with a summer house in the garden. The moved parsonage is over the road, and the Gwaltneys\' turreted houses are a few minutes\' walk up the same street.',
+  hook='They moved a parsonage across the street the year this went up.',
+  accn='A private home at 345 South Church Street, in the Smithfield Historic District; not open. Look from the sidewalk.',
+  links=[['Register nomination: Smithfield Historic District','https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/300-0087_Smithfield_Historic_District_1973_Final_Nomination.pdf'], W('List of historic mansions in the United States')],
+  conf='mixed', brick='no', bcol='none'),
+
+N('gwaltney-jr-house-smithfield','P. D. Gwaltney Jr. House','Smithfield','va','mansion','standing',36.98162,-76.62815,'exact','view','drive','','1900–1901',
+  'Pembroke Decatur Gwaltney Jr., whose family made Smithfield ham known across the country, picked this house out of a book: it follows style No. 45 in George F. Barber\'s "Modern Dwellings". His own notes on the building work survived, and the family used them to restore it. It stayed with the Gwaltneys until 2016.',
+  look='Queen Anne with everything on it: a corner turret, projecting bays, a porch wrapped round the front, a tile roof with copper finials and walls of clapboard and shingle on a granite base. The state calls its condition exceptional, with most of the first fixtures still there.',
+  hook='A ham king\'s mansion, chosen from a pattern book.',
+  accn='A private home at 304 South Church Street; not open. Look from the sidewalk. The Gwaltney house of 1877, with a tall cone-roofed tower, is down the street at No. 226.',
+  links=[W('P. D. Gwaltney Jr. House'), ['Virginia Department of Historic Resources: P. D. Gwaltney Jr. House','https://www.dhr.virginia.gov/historic-registers/300-0054/'], ['SAH Archipedia: the Gwaltney house of 1877','https://sah-archipedia.org/node/1456']],
+  brick='no', bcol='none',
+  arch='George F. Barber', archw='Virginia Department of Historic Resources: based on style No. 45 in George F. Barber\'s Modern Dwellings'),
+
+N('swannanoa-afton','Swannanoa','Afton','va','mansion','standing',38.02813,-78.86889,'exact','open','drive','','1912',
+  'James and Sallie May Dooley of Maymont in Richmond had this marble palace built on top of the Blue Ridge at Rockfish Gap as a summer house; he died in 1922 and she in 1925. It was a country club in the 1920s, then stood empty. From 1948 to 1998 it was leased to Walter Russell for his University of Science and Philosophy.',
+  look='An Italian villa faced in Georgia marble, with Italian marble inside, and terraced gardens. Over the stairs is a Tiffany window of Mrs. Dooley in her garden, said to have 4,000 pieces of glass. A 2023 visitor found the main rooms in fair order and the upstairs in need of a great deal of work.',
+  hook='A marble summer palace on a mountaintop, later leased for fifty years to a university of philosophy.',
+  accn='Privately owned, at 497 Swannanoa Lane, off the top of Afton Mountain near the south end of Skyline Drive. Seen only by booked tour; no 2026 dates were found, so call (540) 885-5653, the number on the state tourism page, before you drive up. The university\'s guest house next door also arranges inside tours for a fee.',
+  links=[W('Swannanoa (mansion)'), ['C-Ville Weekly: Afton Mountain\'s grand lady, 2023','https://c-ville.com/afton-mountains-grand-lady/'], ['Virginia tourism: Swannanoa','https://www.virginia.org/listing/swannanoa/5158/amp/'], ['University of Science and Philosophy: plan your visit','https://www.philosophy.org/plan-your-visit']],
+  brick='no', bcol='none', hours='Booked tours only; in 2023 the second Sunday and fourth Saturday of each month. Call first',
+  arch='Noland and Baskervill', archw='Wikipedia and the National Register record: Noland and Baskervill'),
+
+N('branch-house-richmond','Branch House (Branch Museum of Design)','Richmond','va','mansion','standing',37.55823,-77.46827,'exact','open','drive','','1916–1919',
+  'The banker John Kerr Branch and his wife Beulah had this house drawn round their collection of tapestries, armor and old woodwork. John Russell Pope\'s New York office took an English country house, Compton Wynyates, as the model; the drawings are signed by his partner Otto Eggers, who may have done most of the design. The family gave it to a charity in 1953. Sources start the work anywhere from 1913 to 1917; it was finished in 1919.',
+  look='A Tudor mansion set down on Monument Avenue: brick laid with diamond patterns, clustered chimneys, half-timbering and stone windows, all weathered on purpose to look centuries old. Inside are a great hall, a long gallery and carved woodwork from English houses of the 1500s, on eleven different levels.',
+  hook='Brand-new brick made to look four hundred years old.',
+  accn='2501 Monument Avenue. A museum of design is in it; $10, students $5, under 6 free.',
+  links=[W('Branch House'), ['Branch Museum of Design: visit','https://branchmuseum.org/visit'], ['Branch Museum of Design: history of the house','https://branchmuseum.org/history'], ['Virginia Department of Historic Resources: Branch House','https://www.dhr.virginia.gov/?p=15180'], ['SAH Archipedia: John Kerr Branch House','https://sah-archipedia.org/node/83304']],
+  conf='mixed', brick='?', hours='Tuesday to Saturday 10 a.m. to 5 p.m., Sunday 1 to 5 p.m.; closed Monday',
+  arch='John Russell Pope; Otto R. Eggers', archw='Virginia Department of Historic Resources: designed by John Russell Pope, with his partner Otto R. Eggers'),
+
+N('westbourne-richmond','Westbourne (Pinehurst)','Richmond','va','mansion','standing',37.57337,-77.50738,'exact','ask','drive','','1915–1919',
+  'The Richmond architect W. Duncan Lee drew this Georgian mansion in 1915 for the real estate man Abram McClellan, but it was not finished until late 1919. Douglas Southall Freeman, newspaper editor and biographer of Robert E. Lee, bought it in 1938 and wrote "Lee\'s Lieutenants" and most of his life of George Washington here, in a study on the third floor and, in summer, the sun room. The city had condemned it by 2015, when it had been empty for four years; Historic Richmond has since marked it restored.',
+  look='A two-and-a-half-story house of brick in English bond, with lower wings, a hipped slate roof and a portico of four tall Corinthian columns. It was planned to be seen down a long axis from Cary Street Road, but the grounds were sold off after Freeman died in 1953 and later houses now stand all round it.',
+  hook='Where Freeman wrote his Civil War histories, later condemned, now restored.',
+  accn='A private home at 330 Oak Lane, in Hampton Gardens; not open. Only the end of its driveway reaches the street, and no page read says how much of the house shows from there.',
+  links=[W('Westbourne (Richmond, Virginia)'), ['Register nomination: Westbourne','https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/127-5822_Westbourne_2000_Final_Nomination.pdf'], ['Historic Richmond: Westbourne','https://historicrichmond.com/property/westbourne/']],
+  brick='?',
+  arch='W. Duncan Lee', archw='National Register nomination: W. Duncan Lee\'s drawings are dated December 1, 1915'),
+
+N('merrywood-mclean','Merrywood','McLean','va','mansion','standing',38.93958,-77.12909,'exact','ask','drive','','1919',
+  'Newbold Noyes, an editor of the Washington Evening Star, built this Georgian house on a bluff over the Potomac in 1919. Hugh Auchincloss bought it in 1934, and two well-known stepchildren of his grew up in it one after the other: Gore Vidal, then Jacqueline Bouvier, later Mrs. Kennedy. In 1962 developers won permission for three 17-story apartment towers here. The Kennedy administration stopped them by taking a scenic easement over the land, which cost $744,500. The government of Saudi Arabia bought the house in 2018 for $43 million.',
+  look='A long brick house with a paneled library cut from the estate\'s own black walnut trees and gardens by Beatrix Farrand, on what is left of 47 acres. What anyone can see is what the easement saved: a wooded bluff over the river where the towers would have been.',
+  hook='Jackie Kennedy\'s girlhood home, saved from three 17-story towers.',
+  accn='Private, at 700 Chain Bridge Road; not open, and no page read says the house itself can be seen from a public road or trail.',
+  links=[W('Merrywood'), ['Ghosts of DC: how the towers were stopped','https://ghostsofdc.org/?p=32447'], ['American Aristocracy: Merrywood','https://americanaristocracy.com/houses/merrywood'], ['Bisnow: the sale of 2018','https://www.bisnow.com/news/washington-dc/land/saudi-government-buys-mclean-estate-from-aol-co-founder-for-43m-88987']],
+  brick='?'),
+
+N('selma-leesburg','Selma','Leesburg','va','mansion','standing',39.15945,-77.5482,'site','ask','drive','burned','1800–1810; rebuilt 1900–1902',
+  'The first Selma was the home of Armistead Thomson Mason, a U.S. senator killed by his own cousin in a duel in 1819. Fire took most of it in the early 1890s. The banker and grain exporter Elijah B. White had the present mansion built onto what was left, which became the kitchen wing. It was a wedding venue from 1976, then was sold in 1999, left to rot and vandalized, and was on the state\'s most-endangered list in 2009. New owners bought it in 2016 and have restored it as their home.',
+  look='A stuccoed brick house with a Roman Doric portico of four columns, pedimented dormers and tall end chimneys. The state counts it the earliest and best Colonial Revival house in Loudoun County. Some bricks in the old wing carry thumbprints; many were made by enslaved people. The speaking tubes that worked as an intercom are among the 1902 comforts.',
+  hook='A duelist\'s home, burned, rebuilt, abandoned, and brought back.',
+  accn='A private home north of Leesburg, among the houses and golf course that now cover the rest of the farm; not open. The owners have held a ticketed "Christmas at Selma" fundraiser each year. No page read says it can be seen from a public road.',
+  links=[W('Selma (Leesburg, Virginia)'), ['Selma Mansion Rebirth: history','https://selmamansionrebirth.com/?p=2584'], ['Northern Virginia Magazine: how Selma was restored, 2025','https://northernvirginiamag.com/home/2025/07/08/how-one-loudoun-county-family-restored-selma-mansion-to-its-original-glory/']],
+  brick='no', bcol='maybe',
+  arch='Noland and Baskervill', builder='Norris Brothers', archw='Selma Mansion Rebirth: Noland and Baskerville of Richmond designed the mansion and Norris Brothers of Leesburg did the builders\' work'),
+
+N('lewis-ginter-house-richmond','Lewis Ginter House','Richmond','va','mansion','standing',37.54907,-77.45276,'exact','view','drive','','1888–1892',
+  'Lewis Ginter, who made his money in cigarettes and gave Richmond the Jefferson Hotel, built this as his town house. He died in 1897 and left it to his niece, Grace Arents. In 1924 or 1925 it became the city\'s first public library, and since 1930 it has belonged to the school that is now Virginia Commonwealth University. The university took Ginter\'s name off the building in 2020.',
+  look='Red brick and rough brownstone in the heavy Richardsonian manner, with a three-story tower, a round-arched carriage entrance, carved stone panels, a Spanish tile roof and wrought iron by G. Krug and Sons. Later wings of 1939 and 1949 are at the back. The mahogany library and much of the plaster and paneling are still inside.',
+  hook='A cigarette king\'s town house that was Richmond\'s first public library.',
+  accn='University offices at 901 West Franklin Street, on the corner of Shafer Street in the middle of the campus; look from the sidewalk. No page read gives visiting hours.',
+  links=[W('Ginter House'), ['SAH Archipedia: Lewis Ginter House','https://sah-archipedia.org/node/1195'], ['Architecture Richmond: the VCU administration building','https://architecturerichmond.com/?p=4849']],
+  conf='mixed', brick='yes', bcol='red',
+  arch='Harvey L. Page; William Winthrop Kent', archw='Wikipedia names Harvey L. Page and William Winthrop Kent; SAH Archipedia and Architecture Richmond name Page'),
+]
+
+PIN_NOTES={
+ 'ellerslie-colonial-heights':'Placed on the red-roofed house in its own park just north of Longhorn Drive, seen on the satellite view beside the state markers; the Register nomination puts the estate on the same bend of Swift Creek. The point in the Wikipedia article is more than two miles to the south among small houses and was not used.',
+ 'maymont-mansion-richmond':'OpenStreetMap names the building Maymont Mansion; the ring is on it on the satellite view. The parking point is the curb beside the gate drive.',
+ 'poplar-hill-dunnington-mansion-farmville':'The street address, 971 Manor House Drive, falls on the red-and-gray-roofed house alone in a ring of trees, seen on the satellite view above the golf clubhouse.',
+ 'berryman-house-smithfield':'OpenStreetMap has No. 345 at this house; the pin was moved about 20 m to the middle of its large roof on the satellite view. Not matched to a picture of the house.',
+ 'gwaltney-jr-house-smithfield':'OpenStreetMap has 304 South Church Street on this building; moved 12 m to the middle of its many-angled roof on the satellite view.',
+ 'swannanoa-afton':'OpenStreetMap names the building Swannanoa; moved 15 m to the middle of the red-roofed house on the satellite view.',
+ 'branch-house-richmond':'OpenStreetMap has the building at 2501 Monument Avenue under the name the museum had before 2015; moved 13 m onto the L-shaped house on the satellite view.',
+ 'westbourne-richmond':'Placed on the large winged house behind 330 Oak Lane, seen on the satellite view at the end of its drive.',
+ 'merrywood-mclean':'OpenStreetMap has 700 Chain Bridge Road on this building; moved 24 m to the middle of the long house with many dormers on the satellite view.',
+ 'selma-leesburg':'Placed on the one great house in the farm\'s old grounds, with a drive, a grove and a barn, on the satellite view and as a house in a grove on the older government map. The land there is under a conservation easement, as the farm\'s last 50 acres are said to be. No map read prints the name, so this match is by size and setting; the point in the Wikipedia article is under half a mile west among new houses.',
+ 'lewis-ginter-house-richmond':'OpenStreetMap names the building Ginter House, 901 West Franklin Street; its orange tile roof is under the ring on the satellite view.',
+}
