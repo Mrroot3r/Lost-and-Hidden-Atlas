@@ -1596,3 +1596,4 @@ skip ny:85002325 20261222T212308 0cb0 onatlas pultneyville-gates-hall
 skip ny:74001303 20261222T212311 0cb0 onatlas north-blenheim-historic-district
 skip ny:08000659 20261222T212325 0cb0 onatlas geneseo-historic-district
 skip ny:89001947 20261222T213205 0cb0 nosource Wikipedia_gives_two_sentences;_the_Register_record,_form_and_Living_Places_copy_could_not_be_read
+skip ny:96000177 20261222T213208 0cb0 notwanted three_blocks_of_one_residential_street,_houses_and_carriage_houses
