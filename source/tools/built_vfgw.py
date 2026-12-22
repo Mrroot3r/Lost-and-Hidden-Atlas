@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'denver-warren-carnegie-library-co':('', '', '', '', "Looked: Read in a browser, December 22, 2026: the Denver Public Library's history page says the contracts for four branches were written in 1912 and that the Warren Branch 'opened in the summer of 1913', of buff brick and Indiana limestone; it gives no day for a start or the opening", ''),
+ 'first-baptist-church-jackson-mi':('', '', '', '', "Looked: Read in a browser, December 22, 2026: the Michigan Stained Glass Census page for First Baptist Church, 201 S. Jackson St., gives 'Date Built: 1870' and 'Date of Alterations: 1950' and no other date", ''),
+ 'francesville-carnegie-library':('', '', '', '', "Later: pulaskionline.org/fstpl/ opened in a browser on December 22, 2026 and is the county site's own '404 Page not found'; the library's page is gone from that address", ''),
+ 'hotel-symmes-aylmer':('', '', '', '', "Looked: Read in a browser, December 22, 2026: en.wikipedia.org/wiki/Symmes_Hotel says 'Wikipedia does not have an article with this exact name'; the Canadian Register of Historic Places page gives the construction date as 1831 and says it 'was built in 1831 for Charles Symmes', with no day or month for a start or a finish", ''),
+ 'prospect-place-trinway':('', '', '', '', "Later: gwacenter.org/faqhistorical did not finish loading in a browser in one try on December 22, 2026; Wikipedia's Prospect Place article, read in the browser, gives only 'built ... in 1856' and says an earlier house on the foundation burned shortly after its completion, with no dates", ''),
+ 'title-building-birmingham':('', '', '', '', "Later: bhamwiki.com/w/Title_Building showed a robot check in a browser on December 22, 2026 ('Performing security verification') and was left alone; the Old Photo Gallery page opened and gives only 'circa 1906' for its photograph", ''),
+}

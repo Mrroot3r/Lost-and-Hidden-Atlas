@@ -1,0 +1,11 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'first-baptist-church-jackson-mi':('J. R. Lewis', '', "The Michigan Stained Glass Census page for First Baptist Church, 201 S. Jackson St., Jackson, read in a browser on December 22, 2026, gives 'Architect: J.R. Lewis', of Jackson, and for the alterations of 1950 Claude Sampson of Jackson"),
+ 'first-presbyterian-church-independence-mo':('', '', "Looked: Read in a browser, December 22, 2026: the Clio entry for First Presbyterian Church on the Independence Missouri Heritage Trail (theclio.com/tour/855/15) says 'The present building was erected in 1888', a brick church with a red brick exterior, and names no architect or builder"),
+ 'huyck-felt-mill':('', '', "Looked: Read in a browser, December 22, 2026: the Helderberg Hilltowns page 'Rensselaerville - Then and Now' shows the 'Original Huyck Felt Mill at Rensselaerville, NY - 1870' and the remains of its foundations in 2002, and names no architect or builder"),
+ 'north-reformed-church-watervliet':('', '', "Looked: Read in a browser, December 22, 2026: the Troy Irish Genealogy Society's page on the North Reformed Dutch Church says it was erected in 1839, lost its steeple in 1854, had 'two disastrous fires – in 1900 and 1924' and that the annex was built in 1865, and names no architect or builder; its page on St. Patrick's names Edward W. Loth as architect of that other church only"),
+ 'saddlemire-homestead-knox':('', '', "Looked: Read in a browser, December 22, 2026: the Helderberg Hilltowns pages 'Saddlemire Homestead' and 'Historic Homes (Knox)' describe the museum the Knox Historical Society keeps there and name no architect or builder"),
+ 'west-tampa-carnegie-library':('', '', "Later: hcplc.org/hcplc/locations/wtp opened in a browser on December 22, 2026 and is the library system's own 'Not Found' page; the branch's page is gone from that address"),
+ 'woodburn-carnegie-library-or':('', '', "Later: the Newberg library's Oregon Carnegie passport PDF gave no readable text in a browser on December 22, 2026; the Oregon Encyclopedia page was read before and names nobody"),
+}
