@@ -1,0 +1,142 @@
+# National Historic Landmarks in Alabama that the Atlas did not yet have (from Wikipedia's state list, December 2026).
+# Read from the Wikipedia articles, the National Register and Landmark forms, and the pages of the Park Service, NASA, TVA,
+# the University of Alabama Museums, the Alabama Historical Commission, Historic Bethel, SAH Archipedia and others linked below.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+
+BATCH={'key':'lpnhl_alab','label':'National Historic Landmarks, Alabama','added':'2026-12-22 20:56'}
+
+PLACES=[
+N('barton-hall-cherokee','Barton Hall (Cunningham Plantation)','Cherokee','al','mansion','standing',34.75074,-88.00267,'exact','ask','drive','','1840–1849',
+  'Armstead Barton bought about 40,000 acres here and began this plantation house in 1840. He died in 1847 with it unfinished, and his widow saw it completed in 1849. It left the family in 1908, and a descendant bought it back in 1967. It is a Greek Revival house of a kind unusual for Alabama, with late Federal detail.',
+  look='A two-storey wood-framed house on a limestone foundation, with a belvedere on its hipped roof and one-storey wings behind. Four fluted Doric columns carry the front portico, and the Register form says the band above them is "decorated with triglyphs of the Doric order", repeated on the house, the belvedere and the wings. Inside, paired flights of stairs climb from the hall to a landing and split again on every floor up to the belvedere. The house stands at the far end of a long oval drive.',
+  hook='A staircase that divides and crosses all the way up to a rooftop lookout.',
+  accn='A private home, not open to the public. It stands well back from Cedar Lane, half a mile south of US 72 and west of Cherokee; the drive is private, and it was not confirmed that the house can be seen from the road.',
+  links=[W('Barton Hall (Alabama)'), NR('73000337','Barton Hall'), ['National Register form (1973)','https://npgallery.nps.gov/GetAsset/4fea5d9a-16bf-4693-90e8-d759f9d3b22f']],
+  conf=None, th=None, thn=None, brick='no',
+  trig='yes', legow='National Register form, 1973: the entablature of the portico "is decorated with triglyphs of the Doric order"'),
+
+N('bethel-baptist-church-collegeville-birmingham','Historic Bethel Baptist Church, parsonage and guardhouse','Birmingham','al','worship','standing',33.55177,-86.80077,'exact','open','drive','','1926; bombed 1956, 1958 and 1962',
+  'A red brick church finished in 1926 in the working-class neighbourhood of Collegeville. Its pastor from 1953 to 1961, Fred Shuttlesworth, led the Alabama Christian Movement for Human Rights, which had its headquarters here from 1956 to 1961 and helped the Freedom Riders in 1961. The church was bombed three times. The first, on the night of December 25, 1956, was twelve sticks of dynamite set between church and parsonage: it destroyed the parsonage and damaged the church. A new parsonage went up across the street in 1957 with materials saved from the old one.',
+  look='The two street fronts are of dearer ridged face brick, with buttresses, a battlemented porch, round-arched windows and diamond patterns in the brick of the gable. The Landmark form says pockmarks from the 1958 bomb show in the brick on the 33rd Street side. Across 29th Avenue stand the 1957 brick parsonage and the small frame house that served as the guardhouse. The lot beside the church is where the first parsonage stood.',
+  hook='The shrapnel marks of 1958 are still in the brick.',
+  accn='At 3233 29th Avenue North, on the corner of 33rd Street; part of Birmingham Civil Rights National Monument. Tours are booked through the church\'s own page, which gave these times in December 2026. The congregation meets in a newer church near by.',
+  links=[W('Bethel Baptist Church (Birmingham, Alabama)'), ['Historic Bethel: tours and hours','https://thehistoricbethel.org'], NR('05000455','Bethel Baptist Church, Parsonage, and Guardhouse'), ['Landmark nomination form','https://npgallery.nps.gov/GetAsset/53a9aa4c-e33b-47a9-a7b2-8375d4195c92']],
+  conf=None, th=None, thn=None, brick='yes', hours='Tours Monday, Wednesday and Friday 10 a.m. to 3 p.m.; Tuesday and Thursday by appointment'),
+
+N('brown-chapel-ame-selma','Brown Chapel A.M.E. Church','Selma','al','worship','standing',32.41251,-87.01611,'exact','view','drive','','1908',
+  'The congregation built its first church on this site in 1869, and the present one dates from 1908. In the first months of 1965 it was the Selma base of the Southern Christian Leadership Conference and the place where the Selma to Montgomery marches set out, which led to the Voting Rights Act of that year.',
+  look='A large church of dark red brick with white stone trim, twin square towers topped by eight-sided domed lanterns, a porch of three stone arches, and rose windows in the front and both side gables. The Landmark form describes ribbed barrel vaults, three balconies, five early chandeliers and organ pipes in the apse inside. The low rooms at the back were added in 1967.',
+  hook='The church the Selma marchers set out from.',
+  accn='At 410 Martin Luther King Jr. Street. An active congregation\'s church, shut since 2020 for heavy structural repair. A report of February 2026 said the sanctuary would open for a few days that March and that the work should end in late fall 2026; whether it has reopened for good was not confirmed, and the Park Service page lists it as not open to the public. See it from the street, and ask the church before planning to go in.',
+  links=[W('Brown Chapel A.M.E. Church (Selma, Alabama)'), ['National Park Service: Brown Chapel','https://www.nps.gov/places/alabama-brown-chapel-ame-church-selma.htm'], ['Alabama Political Reporter: reopening, February 2026','https://www.alreporter.com/2026/02/18/selmas-brown-chapel-ame-to-reopen-for-bloody-sunday-anniversary/'], ['Encyclopedia of Alabama','https://encyclopediaofalabama.org/article/brown-chapel-ame-church/'], NR('82002009','Brown Chapel African Methodist Episcopal Church')],
+  conf=None, th=None, thn=None, brick='yes', hours='?',
+  arch='A. J. Farley', archw='National Register record: architect "Farley, A.J."; the Encyclopedia of Alabama and the Park Service call him the builder, a Black builder born in Dallas County'),
+
+N('henry-d-clayton-house-clayton','Henry D. Clayton House','Clayton','al','house','standing',31.86573,-85.45231,'exact','ask','drive','','c. 1850',
+  'Henry D. Clayton Sr., a lawyer and later a Confederate general and president of the University of Alabama, built this plantation house of hand-sawn pine about 1850. His son Henry Jr. was born here in 1857, made it his home while he sat in Congress, and wrote the Clayton Antitrust Act of 1914.',
+  look='A one-and-a-half-storey white frame house on a brick foundation, with a porch on six square pine columns under the sweep of the roof. The Landmark form of 1976 lists the original smokehouse and other outbuildings, one of them the small cottage the younger Clayton used as his office.',
+  accn='Private, not open. It stands in a clearing in the woods about a mile south of Clayton, at the end of the old plantation drive, too far in to be seen from a public road on the aerial. Do not go up the drive without permission.',
+  links=[W('Henry D. Clayton House'), NR('76002259','Clayton, Henry D., House'), ['National Register form (1976)','https://npgallery.nps.gov/GetAsset/4c7745e1-d009-40b6-ac64-ed1fadd3839d']],
+  conf=None, th=None, thn=None, brick='?', builder='Henry D. Clayton Sr.', archw='National Register form, 1976: Clayton Sr. "built the house out of hand-sawn pine"'),
+
+N('jlm-curry-house-talladega','J. L. M. Curry House','Talladega','al','house','standing',33.45464,-86.05181,'exact','view','drive','','c. 1850',
+  'Home until 1865 of Jabez Lamar Monroe Curry, a lawyer and congressman who later, as agent of the Peabody and Slater funds, pressed the South to pay for public schools and to train teachers. His brother Jackson built the house, and Curry bought it because it was nearer his law office. Its exact age is not known. Wikipedia says it was moved to this spot about 1850; the Register form does not say so.',
+  look='A low frame house with a columned porch right across the front and round both sides. The roof looks flat but is a row of gables boxed in behind a tall parapet, which the Register form reads as a try at Greek Revival. At the back the gables and a high red brick basement show. One wing was Curry\'s office, once lined with bookshelves.',
+  accn='A private home and farm, not open. It stands on the north side of Alabama 21, about three miles east of the middle of Talladega and some 70 yards back from the road; look from the roadside only.',
+  links=[W('J. L. M. Curry Home'), NR('66000154','Curry, J. L. M., House'), ['National Register form','https://npgallery.nps.gov/GetAsset/5a5fb3bc-8987-4141-b4e3-6a07680a19df']],
+  conf='mixed', th=None, thn=None, brick='some', builder='Jackson Curry', archw='National Register form: "J.L.M. Curry\'s brother, Jackson, built the house"'),
+
+N('church-of-the-nativity-huntsville','Episcopal Church of the Nativity','Huntsville','al','worship','standing',34.73017,-86.58345,'exact','view','walk','','1857–1859',
+  'A Gothic Revival brick church ordered from the New York firm of Wills and Dudley after the rector, Henry C. Lay, saw a church of theirs going up in Mobile. Frank Wills died in April 1857 and Henry Dudley carried it on. A local builder, Hugh N. Moore, did the work, and since he did not know Gothic methods a man was sent down to supervise. The first services were held on Easter Eve, April 23, 1859. It is one of thirteen churches by Wills still standing in the United States.',
+  look='A buttressed nave of six bays and a corner bell tower with an eight-sided spire, 151 feet to the top. Inside are clustered wooden piers, open oak roof trusses, the original pews, and three tall windows in the apse that keep their first stained and painted glass. The words over the west door, "Reverence My Sanctuary", are credited by local tradition with saving the church when others were damaged in the Civil War. The roof is covered with 22,500 handmade copper shingles, finished in 2011. The Bibb Memorial Chapel beside it is of 1886.',
+  hook='Tradition says three words over the door saved it in the Civil War.',
+  accn='An active Episcopal parish at 212 Eustis Avenue, a block east of the courthouse square. Its service times and visiting hours could not be read, so ask the parish before you go in.',
+  links=[W('Episcopal Church of the Nativity (Huntsville, Alabama)'), ['SAH Archipedia','https://sah-archipedia.org/buildings/AL-01-089-0005'], NR('74000420','Episcopal Church of the Nativity')],
+  conf=None, th=None, thn=None, brick='?', hours='?',
+  arch='Frank Wills; Henry Dudley', builder='Hugh N. Moore', archw='Wikipedia and SAH Archipedia: designed by the firm of Wills and Dudley; Wikipedia: "a local builder, Hugh N. Moore"',
+  stone='Reverence My Sanctuary', stonew='SAH Archipedia quotes the words inscribed above the west door'),
+
+N('fort-mitchell-historic-site-al','Fort Mitchell Historic Site','Fort Mitchell','al','fort','traces',32.34628,-85.01691,'exact','open','walk','forts','1813–1840',
+  'The stockade was first built here in 1813, during the Creek War, and named for David Mitchell, a governor of Georgia. A government trading post for the Creek stood by it from 1817 to about 1820, then the Creek agency. The army built a second fort in 1825 and kept troops in it through the forced removal of the Creek in the 1830s; the last left in 1840. Digging that began in 1971 found very little of the first buildings still standing.',
+  look='The log stockade and its corner blockhouses are a modern rebuilding on the old site, and you can climb to the upper floor of a blockhouse. In the park are also a rebuilt trading post, a restored nineteenth-century log house, old burial grounds, a collection of carriages, and a visitor centre with exhibits and a film. The Chattahoochee Indian Heritage Center here remembers the Creek who were sent west. The fort\'s own remains are archaeological.',
+  accn='A park at 561 Highway 165, about ten miles south of Phenix City, beside Fort Mitchell National Cemetery. The pages read gave no opening hours and advise ringing first: (334) 855-1406.',
+  links=[W('Fort Mitchell Historic Site'), ['Encyclopedia of Alabama: Fort Mitchell','https://encyclopediaofalabama.org/article/h-2957'], ['Explore Southern History: Fort Mitchell','https://exploresouthernhistory.com/fortmitchell1.html'], NR('72000178','Fort Mitchell Site')],
+  conf=None, th=[32.34612,-85.02306], thn='Fort Mitchell visitor centre, Highway 165', brick='no', hours='?'),
+
+N('foster-auditorium-tuscaloosa','Foster Auditorium, University of Alabama','Tuscaloosa','al','theatre','standing',33.20785,-87.54402,'exact','view','walk','','1939',
+  'A university auditorium and gymnasium of 1939, paid for in part with New Deal money. On June 11, 1963, Governor George Wallace stood in a doorway here to stop two Black students, Vivian Malone and James Hood, from registering, and stepped aside when the National Guard was ordered in. Sources part on two points: the Landmark form names the Public Works Administration and puts Wallace at the north front entrance; Wikipedia names the Works Progress Administration and calls the door the rear one.',
+  look='A three-storey building of brick, concrete and limestone, with a ground floor of banded limestone, three doors, and above them a porch of six limestone Ionic columns under a pediment. Metal grilles and iron balconies dress the tall windows. On the north side is Malone-Hood Plaza, with a clock tower named for Autherine Lucy, the first Black student at the university. The building was renovated after 2009; how much of the old interior is left was not checked.',
+  hook='The door Governor Wallace stood in, June 11, 1963.',
+  accn='On the University of Alabama campus off Sixth Avenue, home of the university\'s women\'s volleyball team. The plaza and the outside can be seen on foot at any time; the building opens for events. University parking rules apply.',
+  links=[W('Foster Auditorium'), NR('05000457','Foster Auditorium, The University of Alabama'), ['Landmark nomination form','https://npgallery.nps.gov/GetAsset/0f527668-0e27-4aca-9386-21be570f1386']],
+  conf='mixed', th=None, thn=None, brick='?', arch='Miller, Martin and Lewis', archw='Landmark nomination form: "Architect/Builder: Miller, Martin, and Lewis"'),
+
+N('moundville-archaeological-park','Moundville Archaeological Park','Moundville','al','landmark','traces',33.00789,-87.63133,'exact','open','walk','','c. 1000–1500',
+  'A walled town of the Mississippian people on a bluff over the Black Warrior River, and the second largest of its kind in the country after Cahokia in Illinois. It was lived in from about 1000, ruled the valley round it from about 1150, and was mostly abandoned by 1500. Perhaps 1,000 to 3,000 people lived inside its wooden wall.',
+  look='Twenty-nine flat-topped earth mounds round a great open plaza. The pin is on Mound B, the tallest at 58 feet, with Mound A out in the plaza to the south. A museum in the park shows what was dug here.',
+  hook='A thousand-year-old town laid out in earth, with a 58-foot mound.',
+  accn='Run by the University of Alabama Museums at 634 Mound State Parkway; adults $8 in December 2026. The park\'s page says the north half is closed to the public until further notice, with Mound P and the museum still open, so ask how near you can get to the largest mounds. The park is shut to all from December 19, 2026 to January 3, 2027. Stay off anything signed as closed: this is an ancestral Native American town and burial place.',
+  links=[W('Moundville Archaeological Site'), ['Moundville Archaeological Park: hours and admission','https://moundville.museums.ua.edu/about/hours-location-admission/'], NR('66000149','Moundville')],
+  conf=None, th=[33.00608,-87.63535], thn='Museum parking', brick='no', hours='Park daily 8:30 a.m. to 6 p.m. (admissions to 4 p.m.); museum daily 9 a.m. to 5 p.m.; shut Thanksgiving and over Christmas'),
+
+N('bottle-creek-mounds-stockton','Bottle Creek Mounds','Stockton','al','landmark','traces',31.00880,-87.94057,'area','boat','boat','','c. 1250–1550',
+  'The chief town and ceremonial centre of the Pensacola culture, on Mound Island deep in the swamps of the Mobile-Tensaw Delta. People came to it by dugout canoe from about 1250 to 1550. The swamp and the big cypresses kept it from most of the looting that other mound sites suffered, and it was first dug by archaeologists in 1932.',
+  look='At least eighteen earth mounds in the forest, five of them round a central plaza. The Alabama Historical Commission gives the tallest as about 52 feet above the swamp; Wikipedia says roughly 45.',
+  hook='An island of mounds you reach by boat through a cypress swamp.',
+  accn='Owned and watched over by the Alabama Historical Commission, which offers seasonal guided tours and says that individual visits are not recommended, because of wild animals and to protect the site. It sends visitors to the events page of Historic Blakeley State Park for tour dates. Leave everything as it lies.',
+  links=[W('Bottle Creek Indian Mounds'), ['Alabama Historical Commission: Bottle Creek','https://ahc.alabama.gov/properties/bottlecreek/bottlecreek.aspx']],
+  conf='mixed', th=None, thn=None, brick='no', hours='Seasonal guided tours by boat only; dates from Historic Blakeley State Park'),
+
+N('redstone-test-stand-huntsville','Redstone Test Stand','Huntsville','al','industry','standing',34.63268,-86.66647,'exact','permit','drive','','1953–1961',
+  'Wernher von Braun\'s team put up this rocket test stand in 1953 for $25,000, out of salvaged materials. It was the first in the country that could hold a whole rocket down while its engine fired. In 362 test firings up to 1961 it proved the Redstone missile and the rockets grown from it, which launched the first American satellite and the first American in space.',
+  look='A steel frame 75 feet tall with outside stairs, two working platforms and a small gabled shed on top. The engineers watched from a blockhouse made of three old chemical tanks buried under a mound of earth. It is the oldest stand at the Marshall Space Flight Center. The two bigger landmark stands near by were blown down on January 10, 2026.',
+  hook='Built from scrap for $25,000, it helped put the first American in space.',
+  accn='Inside Redstone Arsenal, a guarded army post, so you cannot simply drive up. The way in for the public has been the U.S. Space & Rocket Center\'s bus tour of Marshall, for U.S. citizens with photo ID; the tour\'s page listed it as temporarily suspended when it was read in December 2026.',
+  links=[W('Redstone Test Stand'), ['National Park Service: Redstone Test Stand','https://www.nps.gov/articles/redstone-test-stand.htm'], ['Space & Rocket Center: Marshall bus tour','https://tempurl.rocketcenter.com/BusTour'], ['NASA: two historic test stands removed, January 2026','https://www.nasa.gov/centers-and-facilities/marshall/nasa-marshall-removes-2-historic-test-stands'], NR('76000341','Redstone Test Stand')],
+  conf=None, th=None, thn=None, brick='no'),
+
+N('swayne-hall-talladega-college','Swayne Hall, Talladega College','Talladega','al','school','standing',33.43367,-86.11337,'exact','view','walk','','1857',
+  'Built as a Baptist men\'s college and finished in 1857, partly by enslaved men whose owners gave their labour in place of money. One of them, Ambrose Headen, worked off a $900 pledge and prayed for the day his own children would be free. The American Missionary Association bought the building in 1867 to found Talladega College, and the children of the men who built it were among its first pupils. It was long the only place in Alabama where a Black student could earn a liberal arts degree.',
+  look='A three-storey brick building with a full-height porch of four fluted Doric columns and cast-iron balconies on the upper floors. The Register form of 1974 said its outside was unaltered and its original floor plan kept. Repairs were planned with a grant in 2023; the interior now was not checked. Other old college buildings stand round the same lawn.',
+  hook='Built by enslaved men whose children became its first students.',
+  accn='On the campus of Talladega College, north of West Battle Street. No source read gives visiting hours; see it from the campus walks and the street, and ask the college about going in.',
+  links=[W('Swayne Hall, Talladega College'), NR('74002223','Swayne Hall'), ['National Register form (1974)','https://npgallery.nps.gov/GetAsset/aff91446-8c99-4dc5-a1a4-5499ef199710'], ['Talladega College: repair grant, 2023','https://www.talladega.edu/news/ache-awards-talladega-college-408000-hbcu-deferred-maintenance-grant/']],
+  conf=None, th=None, thn=None, brick='?'),
+
+N('tuskegee-institute-campus','Tuskegee Institute campus (Tuskegee University)','Tuskegee','al','school','standing',32.42972,-85.70665,'site','open','walk','','1881–',
+  'Booker T. Washington opened a teachers\' school here on July 4, 1881, and moved it the next year to an old plantation. Students made the bricks and put up the buildings, and the school sold bricks to help pay its way. Robert R. Taylor, the first Black graduate of the Massachusetts Institute of Technology, designed the campus. George Washington Carver taught here, and both men are buried on the grounds.',
+  look='A hilly campus of old halls, most with red roofs. By date: the band building of 1889, once the smithy; Thrasher Hall of 1893, Taylor\'s first building here, whose outer walls alone are original; The Oaks, Washington\'s house of 1899; Tantum Hall of 1907; and the Carver Museum, where the pin is, built of student-made brick between 1913 and 1917 as the laundry. Near by are the five Willcox trade buildings and the quadrangle of about 1930 with Sage and James halls. Taylor\'s brick chapel of 1898 burned in 1957, and a modern one took its place.',
+  hook='A college whose students made the bricks and built the halls.',
+  accn='A working university, with the museum and The Oaks run by the National Park Service as Tuskegee Institute National Historic Site. The Park Service page gives the museum\'s hours, and says free ranger tours of The Oaks are by reservation only, Tuesday to Thursday. The other halls are for students and staff: look from the walks. Parking was not checked; ask the park at (334) 727-3200.',
+  links=[W('Tuskegee University'), ['National Park Service: hours','https://www.nps.gov/tuin/planyourvisit/hours.htm'], ['National Park Service: things to do','https://www.nps.gov/tuin/planyourvisit/things2do.htm'], ['National Park Service: Robert R. Taylor\'s buildings','https://www.nps.gov/articles/000/one-brick-at-a-time-robert-r-taylor-s-architectural-vision-for-tuskegee-institute.htm'], ['SAH Archipedia: Tuskegee University','https://sah-archipedia.org/buildings/AL-01-087-0056'], NR('66000151','Tuskegee Institute National Historic Site')],
+  conf=None, th=None, thn=None, brick='?', hours='Carver Museum Monday to Saturday 9 a.m. to 4:30 p.m.; The Oaks by reserved tour, Tuesday to Thursday',
+  arch='Robert R. Taylor', archw='Wikipedia: the campus "was designed by architect Robert Robinson Taylor"; SAH Archipedia names him for The Oaks, Tantum Hall and others'),
+
+N('wilson-dam-florence','Wilson Dam','Florence','al','water','standing',34.79682,-87.62511,'exact','public','drive','','1918–1925',
+  'The Army Corps of Engineers began this dam in 1918 to power two wartime nitrate plants, and the war ended before it was done. More than 18,000 people worked on it, in a town of their own. In 1921 Henry Ford offered to lease it and build a new city beside it; Congress would not agree. In 1933 it became the first dam of the new Tennessee Valley Authority. Sources give its finish as 1924 or 1925, the year its first generator ran.',
+  look='A concrete dam 137 feet high and close to 4,540 feet long, in a classical style, with a powerhouse 1,200 feet long at the south end and two sets of locks at the north. The main lock lifts boats 94 feet. The lake and locks let boats pass the Muscle Shoals, a dangerous stretch of shallows.',
+  hook='The dam Henry Ford tried to turn into a second Detroit.',
+  accn='A working dam of the Tennessee Valley Authority. See it from the overlook and visitor centre at the south end, on the Muscle Shoals side, which have parking and walking trails and are free; hours for the visitor centre were not given on the pages read. Whether tours of the inside run now was not checked.',
+  links=[W('Wilson Dam (Alabama)'), ['Tennessee Valley Authority: Wilson','https://tva.com/energy/our-power-system/hydroelectric/wilson'], ['Alabama Birding Trails: Wilson Dam Visitor Center','https://alabamabirdingtrails.com/sites/wilson-dam-visitor-center/'], ['Muscle Shoals National Heritage Area','https://msnha.una.edu/sites-attractions/wilson-lock-and-dam/'], NR('66000147','Wilson Dam')],
+  conf='mixed', th=[34.79281,-87.62668], thn='Wilson Dam visitor centre and trail parking', brick='no', builder='United States Army Corps of Engineers', archw='National Register form: "Wilson Dam was erected by the Army Corps of Engineers in 1918-25"'),
+]
+
+PIN_NOTES={
+ 'barton-hall-cherokee':'Started from the coordinate in the Wikipedia article and moved on the aerial to the big house with the belvedere at the south end of the oval drive.',
+ 'bethel-baptist-church-collegeville-birmingham':'Wikipedia\'s coordinate falls by the newer church; the address point for 3233 29th Avenue North is on the long roof at the corner of 33rd Street, and the pin is there.',
+ 'brown-chapel-ame-selma':'OpenStreetMap outline of the church, moved to the middle of the cross-shaped roof on the aerial.',
+ 'henry-d-clayton-house-clayton':'Coordinate from the Wikipedia article, moved on the aerial to the L-shaped house in the clearing at the end of the drive.',
+ 'jlm-curry-house-talladega':'Coordinate from the Wikipedia article; on the aerial the pin is on a broad-fronted house with wings, set back from the north side of Highway 21.',
+ 'church-of-the-nativity-huntsville':'OpenStreetMap outline of the church on Eustis Avenue, moved to the middle of the nave roof on the aerial.',
+ 'fort-mitchell-historic-site-al':'Wikipedia\'s coordinate falls in the national cemetery next door; the pin is on the square log stockade that shows in a clearing on the aerial, east of the visitor centre at 561 Highway 165.',
+ 'foster-auditorium-tuscaloosa':'OpenStreetMap outline of Foster Auditorium, moved to the middle of the roof on the aerial.',
+ 'moundville-archaeological-park':'Wikipedia\'s coordinate is the open plaza; the pin was moved on the aerial to the top of the large mound with a ramp at the north edge of the plaza.',
+ 'bottle-creek-mounds-stockton':'Coordinate from the Wikipedia article; the aerial shows only unbroken swamp forest, so the pin marks the area.',
+ 'redstone-test-stand-huntsville':'OpenStreetMap outline named Redstone Test Stand; on the aerial the pin is at the foot of a tall open steel tower that throws a long shadow.',
+ 'swayne-hall-talladega-college':'OpenStreetMap outline of Swayne Hall, moved to the middle of its roof on the aerial.',
+ 'tuskegee-institute-campus':'OpenStreetMap outline of the Carver Museum, the visitor\'s starting point, in the middle of the old campus; on the aerial the pin is on its red roof.',
+ 'wilson-dam-florence':'Wikipedia\'s coordinate is the middle of the river; the pin was moved on the aerial onto the dam where the powerhouse meets it, near the south end.',
+}
