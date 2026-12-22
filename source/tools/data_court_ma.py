@@ -1,0 +1,137 @@
+# Massachusetts county courthouses the Atlas did not have: Barnstable (1831 and the colonial one), Pittsfield, Lenox (now the library),
+# Dedham (two), Taunton (two), Plymouth, Boston, Cambridge and Waltham.
+# Read from Wikipedia, the National Register records and forms, SAH Archipedia, courthouses.co and the pages named at each place.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+def NF(u): return ['National Register form', 'https://npgallery.nps.gov/GetAsset/' + u]
+
+BATCH={'key':'court_ma','label':'County courthouses, Massachusetts','added':'2026-12-22 15:33'}
+
+PLACES=[
+N('barnstable-county-courthouse-barnstable','Barnstable County Courthouse','Barnstable','south','gov','standing',41.70146,-70.30446,'exact','view','drive','','1831–1832',
+  'The county\'s records and papers mostly burned with the old County House on the night of October 22, 1827, and this granite courthouse was the answer: ground was broken on November 7, 1831 and it was finished the next year, bringing the courts and every county office under one roof. Alexander Parris is given as the designer, though the National Register form says only that he may have been. Daniel Webster argued cases here. It has been enlarged again and again since 1879, always in the same Quincy granite.',
+  look='A two-story block of rough Quincy granite with paler granite corners and an eight-column cupola with a copper cap. The Greek Doric porch looks like stone and is wood: four fluted columns, a frieze with grooved blocks, and peg blocks under the eaves. Two Revolutionary cannons and bronzes of James Otis Jr. and Mercy Otis Warren stand on the lawn. The Register form describes a barrel-arched hallway and a courtroom with its old woodwork and a silver and tin codfish hanging among the chandeliers.',
+  hook='A stone temple on Cape Cod whose columns are wood in disguise.',
+  accn='A working county courthouse (Superior Court) at 3195 Main Street, Route 6A; the grounds are public. Visiting hours were not checked.',
+  links=[W('Barnstable County Courthouse'), NR('81000104','Barnstable County Courthouse'), NF('33ca1c0d-804f-443e-ae6e-86e8832f7e25')],
+  conf='mixed', brick='no', bcol='none',
+  arch='Alexander Parris', builder='Jacob and Abner Taylor', archw='Wikipedia (design by Parris); the National Register form lists Jacob and Abner Taylor with him under builder and architect',
+  lego='yes', trig='yes', legow='National Register form: the frieze of the porch "is detailed with triglyphs" and a "pediment with raking cornice and mutules" completes it'),
+
+N('olde-colonial-courthouse-barnstable','Olde Colonial Courthouse','Barnstable','south','gov','standing',41.70425,-70.3081,'exact','view','drive','','c1763; church from 1842',
+  'Cape Cod\'s second courthouse, a wood-framed Georgian building put up about 1763; the group that owns it says the surviving papers allow any year from 1763 to 1774. On September 27, 1774 a great crowd gathered here against Parliament\'s new rules for Massachusetts, and the county\'s officials agreed to ignore them. Wikipedia counts it as one of two colonial courthouses left in the state where such protests took place. After the granite courthouse opened it was remodeled in 1842 as a Baptist church, and in 1972 the history group Tales of Cape Cod took it over.',
+  look='A small white-village building by the road, about 30 by 40 feet when new, once with round-topped windows and a belfry. The 1842 church remodeling changed it. Interior not checked.',
+  hook='Where a Cape Cod crowd shut down the King\'s court in 1774.',
+  accn='Owned by the nonprofit Tales of Cape Cod, 3046 Main Street (Route 6A), which holds summer evening lectures and other events here. Its pages give no regular opening hours, and the Cape Cod Museum Trail page shows it closed every day; go for an event or look from the road.',
+  links=[W("Barnstable's Olde Colonial Courthouse"), ['Tales of Cape Cod: about the building','https://talesofcapecod.org/about-the-building']],
+  conf='mixed', brick='?'),
+
+N('berkshire-county-courthouse-pittsfield','Berkshire County Courthouse','Pittsfield','berk','gov','standing',42.44754,-73.25241,'exact','view','drive','','1871–1872',
+  'Pittsfield took the county seat from Lenox in 1868 and built this courthouse to hold it, to the design of Louis Weissbein of Boston. In May 1869, while it was going up, the building that housed the court in the meantime burned and the county\'s law library was saved by throwing the books out of an upstairs window into the mud. Sources give 1871 or 1872 for the finish, and no two agree on the style: Second Empire, Italianate, Romanesque Revival and Neo-Classical have all been used.',
+  look='A two-story courthouse of white marble quarried at Sheffield, with a projecting entrance, two columns and a pediment, facing Park Square. Its first mansard roof has been replaced. Behind it is the buff-brick registry building of the 1920s. Interior not checked.',
+  hook='A county courthouse in local white marble.',
+  accn='A working county courthouse at 76 East Street, on Park Square; the grounds are public. Visiting hours were not checked.',
+  links=[['Lost New England: Berkshire County Courthouse','https://lostnewengland.com/?p=7059'], ['Historic Buildings of Massachusetts: Berkshire County Courthouse','https://mass.historicbuildingsct.com/?p=6814'],
+         ['Courthouses.co: Berkshire County','https://courthouses.co/?p=44591'], ['Massachusetts law libraries: the fire of 1869','https://www.mass.gov/news/the-great-fire-that-nearly-destroyed-the-berkshire-law-library'],
+         NR('91001826','Park Square Historic District')],
+  conf='mixed', brick='no', bcol='none',
+  arch='Louis Weissbein', builder='A. B. and D. C. Munyan', archw='Lost New England (architect); Courthouses.co (contractors)'),
+
+N('lenox-library-lenox','Lenox Library (old Berkshire County Courthouse)','Lenox','berk','gov','standing',42.3573,-73.28423,'exact','open','drive','','1815–1816',
+  'The county\'s second courthouse, built in 1815 and 1816 when Lenox was the seat of Berkshire County. Captain Isaac Damon of Northampton designed it, and his drawings and contracts are still kept inside; it cost the county $26,059. The court left for Pittsfield at the end of the 1860s, Adeline Schermerhorn bought the building in 1871 to make a library free to all, and the library moved in in 1874. Edith Wharton worked in it in the early 1900s and made a friend there who helped inspire Ethan Frome.',
+  look='A red-brick block with a marble foundation and four tall engaged Ionic columns in pairs across the front, a fanlight over the door and an open cupola on eight slender columns with a 1787 bell. A larger wing of 1889 stands behind. A renovation of 2002 to 2004 brought back the courtroom\'s domed ceiling.',
+  hook='An 1816 courthouse where you can now borrow a book under the courtroom dome.',
+  accn='The town\'s public library, 18 Main Street. Hours from the library\'s own page. Street parking.',
+  links=[W('Lenox Library (Massachusetts)'), NR('73000291','Lenox Library'), NF('ddf186e6-8427-4540-87d1-4207e676d226'), ['Lenox Library: about the library','https://lenoxlib.org/about-the-library/'],
+         ['Lenox History: Second County Courthouse','https://lenoxhistory.org/?p=1915'], ['Courthouses.co: Berkshire County','https://courthouses.co/?p=44591']],
+  brick='yes', bcol='red', hours='Tuesday to Thursday 10 a.m. to 7 p.m., Friday and Saturday 10 a.m. to 5 p.m.; closed Sunday and Monday',
+  arch='Isaac Damon', builder='Ashbel Hill; Rufus Wright', archw='National Register form'),
+
+N('norfolk-county-courthouse-dedham','Norfolk County Courthouse (Sacco and Vanzetti trial)','Dedham','bos','gov','standing',42.2486,-71.17622,'exact','view','drive','','1825–1827; enlarged 1860s, 1890s',
+  'Local boosters wanted a temple of justice, not just a fireproof box, and Solomon Willard gave them a granite one with a Greek porch at each end. The cornerstone went down with Masonic ceremony, bells and cannon on July 4, 1825, over a lead box holding a miniature beaver hat and a piece of Plymouth Rock, and the courthouse was dedicated on February 20, 1827. Wings and a dome came in the 1860s and more wings and the present dome in the 1890s; sources disagree on whether Gridley Bryant or the firm of Wait and Cutter planned the second enlargement. In 1921 Sacco and Vanzetti were tried and condemned here, and the building is a National Historic Landmark for it.',
+  look='An H-shaped granite courthouse under a big dome on an eight-sided drum, with four-column Greek porches front and back; the shafts of the south porch stand on eight-sided bases. Inside, by the Register form, are white marble floors and walls, a marble staircase, a pair of oak telephone booths and the trial courtroom upstairs, little changed since 1921.',
+  hook='The courtroom where Sacco and Vanzetti were condemned.',
+  accn='A working courthouse (Superior Court), also called the William D. Delahunt Courthouse, at 650 High Street; the grounds are public. Visiting hours were not checked.',
+  links=[W('Norfolk County Courthouse'), NR('72001312','Norfolk County Courthouse'), NF('5084b1dc-c660-49ce-bdac-3a157fc97018'), ['SAH Archipedia: Norfolk County Court Buildings','https://sah-archipedia.org/buildings/MA-01-DH4']],
+  conf='mixed', brick='no', bcol='none',
+  arch='Solomon Willard; Gridley J. F. Bryant; Wait and Cutter', builder='Damon and Bates', archw='National Register form (Willard, Bryant); SAH Archipedia (Bryant in 1860, Wait and Cutter in the 1890s); Courthouses.co (contractor)'),
+
+N('dedham-district-court-dedham','Dedham District Court','Dedham','bos','gov','standing',42.249,-71.17512,'exact','view','drive','','1938',
+  'The last of the three classical county buildings on High Street, put up in 1938 across from the old granite courthouse. Its architects were Cram and Ferguson of Boston, a firm better known for churches. One list of courthouses gives 1938 to 1940.',
+  look='A two-story courthouse of Indiana limestone, brick and granite, plainer and smoother than its neighbors, with a four-column porch and a tall white pointed cupola on a hipped roof. The Registry of Deeds beside it is by Peabody and Stearns, 1903 to 1905. Interior not checked.',
+  accn='A working court at 631 High Street; the grounds are public. Visiting hours were not checked.',
+  links=[['SAH Archipedia: Norfolk County Court Buildings','https://sah-archipedia.org/buildings/MA-01-DH4'], ['Courthouses.co: Norfolk County','https://courthouses.co/?p=46291']],
+  conf='mixed', brick='some', bcol='red',
+  arch='Cram and Ferguson', archw='SAH Archipedia'),
+
+N('bristol-county-superior-courthouse-taunton','Bristol County Superior Courthouse','Taunton','south','gov','standing',41.90263,-71.09416,'exact','view','drive','','1894',
+  'Frank Irving Cooper\'s granite courthouse of 1894, the fourth on or near this spot since Taunton became the county seat in the 1740s. The brick courthouse of 1826 was moved aside to make room for it. A 300-pound copper torch 15 feet tall crowned the dome until 2003, when it was taken down as a hazard; it was put back on March 13, 2025. Peregrine falcons have nested up there since 2013.',
+  look='Rough granite and a great deal of copper: the hip roof and the twelve-sided dome are both sheathed in it, over a 170-foot tower with a round-arched arcade and small Byzantine-looking turrets. The dome is built of Guastavino tile and holds stacks of the law library. War memorials stand on the lawn. Next door is the brick Registry of Deeds, given as 1904 by some and 1918 by the National Register form.',
+  hook='A copper-domed tower with its lost torch back on top.',
+  accn='A working county courthouse at 9 Court Street, beside Taunton Green; the grounds are public. Visiting hours were not checked.',
+  links=[W('Bristol County Courthouse Complex'), NR('78000427','Bristol County Courthouse Complex'), NF('b8e5dcb1-0aac-4d1a-a21c-0f2cd3402430'), ['Courthouses.co: Bristol County','https://courthouses.co/?p=46294']],
+  brick='no', bcol='none',
+  arch='Frank Irving Cooper', builder='Beattie and Wilcox', archw='National Register form (architect); Courthouses.co (contractor)'),
+
+N('first-district-courthouse-taunton','First District Courthouse (District Center for the Arts)','Taunton','south','gov','standing',41.90279,-71.09508,'exact','open','drive','','1826; moved 1894',
+  'Bristol County\'s courthouse of 1826, which stood where the granite courthouse is now. It was moved west in 1894 to clear the site and went on as the district court. Leaks and failing structure had caught up with it by 2008, when the court moved out; it sat empty, was sold at auction in 2012, and opened in 2018, restored, as a theater and arts center.',
+  look='A two-story red-brick Greek temple front: four big white Ionic columns up ten stone steps, wide brick pilasters at the corners, and an eight-sided cupola with a copper cap and weathervane. The National Register form called it the best Greek Revival building in Taunton.',
+  hook='An 1826 courthouse that was picked up and moved to make way for a bigger one.',
+  accn='The District Center for the Arts, 15 Court Street. Open for shows and by arrangement: the center\'s page gives no hours and asks you to call for a tour.',
+  links=[W('Bristol County Courthouse Complex'), NR('78000427','Bristol County Courthouse Complex'), NF('b8e5dcb1-0aac-4d1a-a21c-0f2cd3402430'), ['District Center for the Arts','https://districtartcenter.com']],
+  brick='yes', bcol='red', hours='?'),
+
+N('old-county-courthouse-plymouth','1749 Court House (Old County Courthouse)','Plymouth','south','gov','standing',41.95547,-70.66449,'exact','open','drive','','1749',
+  'A wooden courthouse built in 1749 to plans by Peter Oliver, then a judge of the county court, on ground that had held Plymouth\'s public buildings since the first settlers. Local historians think the vaulted ceiling and roof of the 1670 courthouse were built into it. County and town shared it, with a market in the basement and the courtroom upstairs, until the town bought the whole in 1820 or 1821 and ran its offices from it into the 1950s. It is often called the oldest wooden courthouse in the country.',
+  look='A clapboard house-like building on Town Square, five windows wide, with twelve-over-twelve sash and a high brick basement on the downhill side. It was put back to its 1749 look around 1970. Inside are the upstairs courtroom and a free town museum with an 1828 fire engine and the town hearse.',
+  hook='A 1749 courtroom, a hearse and a fire engine, free to walk into.',
+  accn='A free town museum at 1 Market Street, on Town Square. The state tourism page says it is open daily from mid-June to mid-October but gives no times, and Wikipedia says June to September; the town\'s page gives no hours.',
+  links=[W('Old County Courthouse'), NR('72001297','Old County Courthouse'), NF('5c3e1eb7-a771-4d7f-a31b-3835c9f77b38'), ['Town of Plymouth: 1749 Courthouse','https://plymouth-ma.gov/Facilities/Facility/Details/1749-Courthouse-16'],
+         ['Visit Massachusetts: 1749 Court House','https://www.visitma.com/business/36/']],
+  brick='no', bcol='none', hours='Daily, mid-June to mid-October (times not given)',
+  arch='Peter Oliver', archw='National Register form'),
+
+N('suffolk-county-courthouse-boston','John Adams Courthouse (Suffolk County Courthouse)','Boston','bos','gov','standing',42.3592,-71.06113,'exact','view','walk','','1893–1894; enlarged 1909',
+  'The biggest work of George Clough, Boston\'s first city architect, who won the job in a competition with a design people at the time called German Renaissance. It was finished in 1893 or 1894. The plan had a high dome, redrawn several times and never built; when room ran short in 1909 Clough added two stories under a French mansard roof instead. Restored and renamed, it has housed the state\'s highest court again since 2002.',
+  look='A six-story granite pile closing the west side of Pemberton Square, with a recessed Ionic balcony and a clock over the main door. Inside is the Great Cross Hall, three stories high under a coffered barrel vault, its balconies carried on carved figures of Justice, Guilt, Innocence, Wisdom and others, with Daniel Chester French\'s statue of Rufus Choate.',
+  hook='Carved figures of Guilt and Innocence hold up the balconies.',
+  accn='The working home of the Supreme Judicial Court and the Appeals Court, 3 Pemberton Square. Visiting hours were not checked.',
+  links=[W('John Adams Courthouse'), NR('74000391','John Adams Courthouse'), NF('7cd67bed-e89b-4c80-8b51-f7a010cf824b')],
+  conf='mixed', brick='no', bcol='none',
+  arch='George A. Clough', archw='National Register form'),
+
+N('middlesex-county-courthouse-cambridge','Old Middlesex County Courthouse (Bulfinch Square)','Cambridge','bos','gov','standing',42.36995,-71.07965,'exact','view','walk','','1814–1816; enlarged 1848',
+  'Andrew Craigie\'s land company offered the county a free courthouse to get East Cambridge started, and Charles Bulfinch designed it; it went up between 1814 and 1816 or 1817. Ammi B. Young enlarged it in 1848 and gave it the clock tower, and his work is what you mostly see, since Bulfinch\'s building is now the core inside. In 1973 it was going to be flattened for a parking lot. The architect Graham Gund led the fight to keep it and restored the block in the 1980s as Bulfinch Square.',
+  look='A long red-brick building with tall arched wall panels, a cast-iron entrance porch and a big clock tower with a gilded dome. Sources differ on the skin: one says Young refaced it in brick in 1848, another that he coated it to look like stone and the pressed brick came in 1892. The red-brick Registry of Deeds of 1896 across the way has giant columns built of brick. Interior not checked.',
+  hook='Bulfinch\'s courthouse, saved from becoming a parking lot.',
+  accn='Offices and private tenants on Thorndike Street between Second and Third Streets, East Cambridge; seen from the street and the courtyard side.',
+  links=[W('Middlesex County Courthouse (Massachusetts)'), ['SAH Archipedia: Middlesex County Buildings','https://sah-archipedia.org/buildings/MA-01-EC13'], ['Courthouses.co: Middlesex County','https://courthouses.co/?p=46324']],
+  conf='mixed', brick='yes', bcol='red',
+  arch='Charles Bulfinch; Ammi B. Young', archw='SAH Archipedia'),
+
+N('second-district-court-waltham','Eastern Middlesex County Second District Court','Waltham','bos','gov','standing',42.37873,-71.22451,'exact','view','drive','','1938–1940',
+  'An Art Deco courthouse designed by Charles R. Greco of Cambridge, whose firm did several courts and armories nearby. It was the first big step of the eastern Middlesex courts out of East Cambridge and the pet project of its judge, P. Sarsfield Cunniff. About 750 people came to the dedication on April 22, 1940.',
+  look='Yellow brick with cast-stone trim, a flight of steps between high stone shoulders with lamps on rams\' heads, tall windows filled with glass brick, and a pyramid roof with a skylight. The lobby walls are covered in mosaic tile.',
+  hook='Rams\' heads hold the lamps at the door.',
+  accn='A working district court at 38 Linden Street; the grounds are public. Visiting hours were not checked.',
+  links=[W('Eastern Middlesex County Second District Court'), NR('89001516','Eastern Middlesex County Second District Court'), NF('80145af7-0e2b-49ae-8685-23bd56d336bf')],
+  brick='no', bcol='buff',
+  arch='Charles R. Greco', archw='National Register form'),
+]
+
+PIN_NOTES={
+ 'barnstable-county-courthouse-barnstable':'OpenStreetMap courthouse at 3195 Main Street; the state aerial shows the building at the pin.',
+ 'olde-colonial-courthouse-barnstable':'OpenStreetMap building at 3046 Main Street; the state aerial shows the small roof at the pin, in the bend of the road.',
+ 'berkshire-county-courthouse-pittsfield':'Coordinate from the list of courthouses, moved 9 m east onto the big white roof south of Park Square on the state aerial.',
+ 'lenox-library-lenox':'OpenStreetMap library at 18 Main Street; the state aerial shows the building at the pin.',
+ 'norfolk-county-courthouse-dedham':'OpenStreetMap courthouse at 650 High Street; the state aerial shows the long building and its dome at the pin.',
+ 'dedham-district-court-dedham':'OpenStreetMap courthouse at 631 High Street; the state aerial shows the building at the pin.',
+ 'bristol-county-superior-courthouse-taunton':'Put by eye on the green copper roof facing Taunton Green on the state aerial.',
+ 'first-district-courthouse-taunton':'The building next west of the Registry of Deeds (11 Court Street on OpenStreetMap), as the National Register form orders the three; the state aerial shows its roof at the pin.',
+ 'old-county-courthouse-plymouth':'OpenStreetMap museum in Town Square; the state aerial shows the small roof standing alone in the square at the pin.',
+ 'suffolk-county-courthouse-boston':'OpenStreetMap courthouse at 3 Pemberton Square; on the state aerial the pin is inside the block, which lies mostly in the shadow of taller buildings.',
+ 'middlesex-county-courthouse-cambridge':'OpenStreetMap outline of Bulfinch Square, moved 8 m east onto the roofs on the state aerial; partly in shadow.',
+ 'second-district-court-waltham':'OpenStreetMap courthouse at 38 Linden Street; the state aerial shows the building at the pin.',
+}
