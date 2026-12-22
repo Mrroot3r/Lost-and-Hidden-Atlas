@@ -1,0 +1,9 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'carroll-county-courthouse-ossipee':{'built_as':('county courthouse', 'Its National Register form'), 'cost':('$43,457.30', 'Its National Register form, from the 1916 county report'), 'material':('brick', 'Its National Register form: brick walls with limestone trim'), 'now':('charter school', 'Conway Daily Sun, September 22, 2025'), 'style':('Colonial Revival', 'Its National Register form')},
+ 'cheshire-county-courthouse-keene':{'built_as':('county courthouse', 'Its National Register form'), 'cost':('$28,000', 'Its National Register form: nearly $28,000'), 'floors':('2', 'Its National Register form'), 'material':('brick', 'Its National Register form: locally produced brick on a granite foundation'), 'now':('county courthouse', 'Its Wikipedia article')},
+ 'grafton-county-courthouse-woodsville':{'built_as':('county courthouse', 'The courthouses.co page on it'), 'floors':('2', 'The courthouses.co page on it'), 'material':('brick', 'The courthouses.co page on it: two story red brick'), 'now':('housing', 'The courthouses.co page on it'), 'style':('Romanesque', 'The courthouses.co page on it')},
+ 'hillsborough-county-courthouse-nashua':{'built_as':('county courthouse', 'Its National Register form'), 'floors':('2', 'Its National Register form'), 'material':('brick', 'Its National Register form: red brick on a rock-faced granite basement'), 'style':('Classical Revival', 'Its National Register form')},
+ 'old-sullivan-county-courthouse-newport-nh':{'built_as':('courthouse and town hall', 'Its National Register form'), 'material':('brick', 'Its National Register form: of local brick'), 'now':('restaurant', 'OpenTable page of the Old Courthouse restaurant'), 'style':('Federal', 'Its National Register form')},
+}
