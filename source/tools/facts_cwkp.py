@@ -1,0 +1,6 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'first-presbyterian-port-gibson':{'material':('brick; stucco', "SAH Archipedia's entry for First Presbyterian Church, Port Gibson (from Buildings of Mississippi, 2021), read in a browser: 'Architect: James Jones' and '1859-1860, James Jones. 609 Church St.'"), 'style':('Romanesque Revival', "SAH Archipedia's entry for First Presbyterian Church, Port Gibson (from Buildings of Mississippi, 2021), read in a browser: 'Architect: James Jones' and '1859-1860, James Jones. 609 Church St.'")},
+ 'spratt-allen-aull-house-lexington-mo':{'material':('brick', "Wikipedia's article on the house, read in a browser, says only that it was built about 1840; the Missouri State Parks list of Lafayette County Register listings, read in a browser, gives only the name, address and listing date (7/08/93)."), 'style':('Greek Revival', "Wikipedia's article on the house, read in a browser, says only that it was built about 1840; the Missouri State Parks list of Lafayette County Register listings, read in a browser, gives only the name, address and listing date (7/08/93).")},
+}
