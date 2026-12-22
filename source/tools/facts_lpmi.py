@@ -1,0 +1,18 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'andrew-carr-house-minot':{'material':('wood', 'National Register form: clapboard siding and shingled gables, covered with asbestos shingles in 1959'), 'now':('bed and breakfast', 'North Dakota Tourism listing for the Dakotah Rose Bed and Breakfast'), 'style':('Classical Revival', 'National Register record: Classical Revival')},
+ 'baker-house-alcester':{'material':('concrete', 'National Register form: concrete walls marked in a wave design meant to resemble stucco'), 'style':('Neoclassical Eclectic', 'National Register form: Neoclassical Eclectic style country house')},
+ 'beare-house-grand-forks':{'material':('wood', 'National Register form: frame dwelling, weatherboard now covered with vinyl siding'), 'style':('Queen Anne; Classical Revival', 'National Register form: Queen Anne; Classical Revival')},
+ 'brandt-house-bismarck':{'material':('brick', 'National Register form: comb-finished yellow-beige brick trimmed with dark red-brown brick, made by the Hebron Brick Company'), 'style':('Tudor Revival', 'National Register form: English Tudor Revival')},
+ 'bremond-block-austin':{'material':('brick', 'Handbook of Texas: the John Bremond House is of the local tan brick'), 'now':('association offices', 'Texas Classroom Teachers Association page: its headquarters'), 'style':('Second Empire', 'Handbook of Texas: the 1886 Second Empire style John Bremond house')},
+ 'coghlan-castle-st-john':{'material':('fieldstone; granite; sandstone', 'National Register form: granite fieldstone walls with sandstone lintels and carved blocks'), 'now':('empty, being stabilized', 'Minot Daily News, January 2018: exterior stabilized, unsafe to enter')},
+ 'drummond-home-hominy':{'material':('sandstone; wood', 'National Register form: first story of huge sandstone blocks, second and third stories of frame construction, shingled'), 'now':('house museum', 'Oklahoma Historical Society page on the Drummond Home')},
+ 'edward-steves-jr-house-san-antonio':{'material':('limestone', 'San Antonio house registry: Material: Limestone')},
+ 'gottlieb-storz-house-omaha':{'material':('brick; stone', 'National Register form: tan brick and tan stone trim'), 'now':('private home', 'SAH Archipedia: it remains a private residence'), 'style':('Jacobethan Revival', 'National Register form: Jacobethan Revival')},
+ 'hummel-house-san-antonio':{'cost':('$6,000', 'San Antonio house registry: Charles Hummel built this house in 1884 for $6000'), 'material':('limestone', 'Texas Historical Commission marker: two-story limestone house')},
+ 'j-nelson-kelly-house-grand-forks':{'cost':('$8,000', 'National Register form: building permit of August 12, 1897, estimated cost of $8,000'), 'material':('wood', 'National Register form: wood frame with original pine clapboard siding'), 'style':('Colonial Revival; Queen Anne', 'National Register record: Colonial Revival, Queen Anne')},
+ 'karcher-sahr-house-pierre':{'material':('wood', "National Register form: the walls' clapboard surface"), 'style':('Neo-Classical', 'National Register form: Neo-Classical house')},
+ 'villa-philbrook-tulsa':{'material':('stucco; limestone', 'Wikipedia: stucco with ground white marble, Kasota limestone quoins, on a steel and concrete frame'), 'now':('art museum', "Philbrook Museum of Art's own visit page"), 'style':('Italian Renaissance', 'Wikipedia: an Italian Renaissance villa')},
+ 'waddel-mansion-webster':{'material':('wood', 'National Register form: walls of wood clapboard, put over the original stucco in 1940'), 'style':('Craftsman', 'National Register form: an upscale Craftsman Style house')},
+}

@@ -1,0 +1,146 @@
+# Historic mansions of Washington, Oregon, Alaska and Hawaii that the Atlas lacked, from Wikipedia's list of historic mansions
+# in the United States. Read: Wikipedia, the National Register records and forms, and the pages of Historic Seattle, Washington
+# Place, Bishop Museum, the Manoa Heritage Center, Historic Hawaii Foundation, SAH Archipedia, Spokane Historical, the Spokane
+# Journal of Business and the Pacific Coast Architecture Database.
+from data_b import N
+from data_ma import W
+
+def NR(n, t): return ['National Register record: ' + t, 'https://npgallery.nps.gov/AssetDetail/NRIS/' + n]
+
+BATCH={'key':'lpman_wash','label':'Historic mansions, Washington, Oregon, Alaska and Hawaii','added':'2026-12-22 17:42'}
+
+PLACES=[
+N('ward-house-seattle','Ward House','Seattle','wa','house','standing',47.61867,-122.32426,'exact','view','drive','','1882',
+  'George W. Ward, a carpenter who went into real estate, built this wooden house for himself in 1882, on Pike Street; it is one of the oldest houses left in Seattle. By 1897 it was a boarding house, and in 1906 it was shifted 60 feet and turned a quarter round to face Boren Avenue, out of the way of new building, where it ended up squeezed between two apartment blocks. Vacant and due to be torn down, it was saved in 1986: at 2 in the morning on April 6 movers took it up to Capitol Hill, where it was restored and turned into offices.',
+  look='A two-story wooden Victorian house with a small front porch, called carpenter Gothic by one architect and Italian Villa by another list, on a new basement at the corner of Denny Way and Belmont Avenue East. Interior not checked.',
+  hook='An 1882 carpenter\'s house that has moved twice, the last time at 2 in the morning.',
+  accn='Private offices at 520 East Denny Way; not open, look from the sidewalk. Historic Seattle holds a preservation easement on it. Parking not checked.',
+  links=[W('Ward House (Seattle)'), NR('72001277','Ward House'), ['Historic Seattle: Ward House','https://historicseattle.org/project/ward-house/']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='', builder='George W. Ward', archw='Wikipedia: "designed, built and originally owned by carpenter and real estate speculator George W. Ward and his wife"'),
+
+N('meeker-mansion-puyallup','Meeker Mansion (Ezra Meeker Mansion)','Puyallup','wa','mansion','standing',47.19096,-122.29062,'exact','open','drive','','1886–1890',
+  'Ezra Meeker came over the Oregon Trail, grew rich on hops and was called the Hop King of the World; his wife, Eliza Jane, had this house built to her own specifications, and they cooked their first meal in it on December 10, 1890. The hop crop failed and the money went, and the house became a hospital, then from 1915 a home for Civil War widows and orphans, then a nursing home. The Puyallup Historical Society was given it on condition that it be moved, found that it could not be, bought the land instead, and has been restoring it since 1970.',
+  look='A white clapboard Italianate house with ornate wooden trim, a porte-cochere, a widow\'s walk and a sandstone foundation. Inside are six original fireplaces with carved mantels and tile, ceilings painted by Frederick Nelson Atwood, leaded stained glass, a cherry staircase and rooms finished in different woods. English hollies, a ginkgo, a sequoia and redwoods stand in the grounds.',
+  hook='The house the Hop King built, down to the painted ceilings that a nursing home had covered over.',
+  accn='A museum owned and run by the Puyallup Historical Society, 312 Spring Street. Its own site says it gives tours, but the days and prices could not be read there; check before you go. Parking not checked. Sources give the building dates as 1885 to 1890, 1886 to 1890, or 1887.',
+  links=[W('Ezra Meeker Mansion'), NR('71000879','Meeker, Ezra, Mansion'), ['Meeker Mansion Museum','https://meekermansion.org/'], ['Pacific Coast Architecture Database: Meeker Mansion','https://pcad.lib.washington.edu/building/8268']],
+  conf='mixed', th=None, thn=None, brick='no', hours='?',
+  arch='Farrell and Darmer', archw='Wikipedia: "contracting with Tacoma architects Farrell and Darmer"; the Pacific Coast Architecture Database credits the same firm'),
+
+N('patsy-clark-mansion-spokane','Patsy Clark Mansion','Spokane','wa','mansion','standing',47.65485,-117.44513,'exact','view','drive','','1897–1898',
+  'Patrick "Patsy" Clark left Ireland at 20, worked his way up through the mines of Butte and the Coeur d\'Alenes, and had Kirtland Cutter design a house to show for it. It was finished in 1898, and nearly every room is in a different style. It was later an inn, then for many years a restaurant; a law firm bought it in 2002 to save it from going further downhill, and it was sold again in 2020.',
+  look='Light ochre brick, laid in very thin tinted joints, over smooth russet-pink sandstone, with sandstone columns and arches, round corner towers and a metal roof pressed to look like Spanish tile. Two gargoyles guard the entrance. The Register form describes a Moorish foyer, a dining room with 27 carved monks\' heads, each with its own expression, and on the stairs a 14-foot peacock window reported to be the largest leaded window Tiffany Studios made for a house. A two-story brick carriage house stands behind.',
+  hook='Twenty-seven carved monks and a 14-foot Tiffany peacock, paid for with mining money.',
+  accn='Private, at 2208 West Second Avenue facing Coeur d\'Alene Park in Browne\'s Addition: offices upstairs, and the main floor is let for weddings and other events (Spokane Journal of Business, 2020). No public hours were found; look from the street. One newspaper gives the building date as 1889, which another source says is only when Clark ordered it.',
+  links=[W('Patsy Clark Mansion'), NR('75001873','Clark Mansion'), ['Spokane Historical: Patrick Clark Mansion','https://mail.spokanehistorical.org/items/show/281'], ['Spokane Journal of Business: Patsy Clark Mansion changes hands','https://www.spokanejournal.com/local-news/patsy-clark-mansion-changes-hands/']],
+  conf='mixed', th=None, thn=None, brick='no', bcol='buff', hours='',
+  arch='Kirtland Cutter', archw='National Register form: "Kirtland Kelsey Cutter was architect for the Clark Mansion"'),
+
+N('ashford-mansion-ashford','Ashford Mansion (Ashford House)','Ashford','wa','mansion','standing',46.75978,-122.02697,'exact','view','drive','','1903',
+  'Walter and Cora Ashford settled here in 1888, laid out the town in 1891 and gave it a post office, a store and a dance hall; she was postmistress for more than forty years. In 1903, just before the railway came, they built this house on the wagon road to Mount Rainier, designed by Cora, by one account after a Georgian mansion she had seen in England. It was the family home and also a private hotel for well-to-do people from Tacoma on their way to the park, and it stayed in the family until 1967.',
+  look='A big two-and-a-half-story wooden house against the forest: clapboards below and shingles above, clipped gables, a porch along the whole front and two-tier porches on both sides, and colored glass round the edges of the front transoms. The Register form says neighbors called it a mansion because everything else in the valley was so plain. Interior not checked.',
+  hook='The house of the woman who ran Ashford\'s post office, on the old wagon road to Mount Rainier.',
+  accn='Private, on Mount Tahoma Canyon Road East in Ashford, a few miles from the Nisqually entrance to Mount Rainier National Park. It has been a bed and breakfast and was later rented for events, but no page that shows its present use could be read, so take it as not open and look from the road. The web address often given for it now shows an unrelated gambling site.',
+  links=[W('Ashford Mansion'), NR('84003560','Ashford House')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Cora Ashford', archw='National Register form: "Builder/Architect Cora Ashford, designer"'),
+
+N('bitar-mansion-portland-or','Bitar Mansion (Harry A. and Ada Green House)','Portland, Oregon','or','mansion','standing',45.5218,-122.62931,'exact','view','drive','','1927–1928',
+  'Herman Brookman designed this house for the furniture maker Harry Green and his wife Ada, on the edge of Laurelhurst Park; it is by far the largest in the neighborhood. Robert Bitar, a Lebanese immigrant who had opened a grocery with his brother at 15, took a liking to it while delivering the Greens\' groceries, and in 1951 he bought it. He was honorary consul of Lebanon for over thirty years.',
+  look='Off-white stucco and red clay tile, with round and octagonal towers, a bell-shaped dome over the door, spiral columns, cast shells and three big brick chimneys. The iron and bronze gates, grilles and porch are by the Portland craftsman Johan Konrad Tuerck, and peacocks turn up throughout. A half-round bathhouse and pool, and a ballroom in the basement, are not seen from the street. The Register form of 2013 found few alterations and repairs under way; interior not checked.',
+  hook='The mansion a grocery delivery boy grew up to buy.',
+  accn='A private house at 3316 SE Ankeny Street; not open, look from the street. Laurelhurst Park is behind it, though the form says the planting along the line has grown up between them. Wikipedia gives the building date as 1927, the Register form 1928.',
+  links=[W('Bitar Mansion'), NR('13000805','Green, Harry A. and Ada, House'), ['National Register form: Green House','https://npgallery.nps.gov/GetAsset/8b2ca439-f6fd-459a-b32a-06986dcbb04c'], ['Pacific Coast Architecture Database: Harry Green House','https://pcad.lib.washington.edu/building/19457']],
+  conf='mixed', th=None, thn=None, brick='?', hours='',
+  arch='Herman Brookman', archw='Pacific Coast Architecture Database: "Herman S. Brookman (architect)"; the National Register record names Brookman too'),
+
+N('jm-davis-house-juneau','J. M. Davis House','Juneau','ak','house','standing',58.30316,-134.41103,'site','view','walk','','1892',
+  'Mrs. Davis was a well-off English artist who came to Juneau to paint the gold camp; on the boat she met J. M. Davis, a prospector and miner, and married him. In 1892 they paid $25 to clear the title to this spot above the town, had Sixth Street cleared to reach it, and built what the Register form calls Juneau\'s first mansion. About 1900 they added a west wing as her studio, and some of her paintings are in the state museum. Their son Trevor, a photographer known for his Alaskan landscapes, grew up here, and for some years it was let to the Coast Guard admiral.',
+  look='A two-story wooden house with a cross-gable roof, bays, and patterned shingles in the gable toward Sixth Street. The long veranda was soon closed in against the Taku winds. Interior not checked.',
+  hook='A painter and a prospector met on the boat to Juneau, and this is the house they built.',
+  accn='A private house at 202 Sixth Street, uphill from the Capitol; not open, look from the street. Parking not checked.',
+  links=[W('J. M. Davis House'), NR('82002073','Davis, J. M., House')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  builder='J. M. Davis', archw='National Register form: "Builder/Architect Mr. & Mrs. J.M. Davis"'),
+
+N('burkhart-dibrell-house-ketchikan','Burkhart-Dibrell House (Monrean House)','Ketchikan','ak','house','standing',55.34399,-131.64842,'exact','view','walk','','1904',
+  'H. Z. Burkhart, who built Ketchikan\'s first large sawmill, put up this house in 1904 at the head of Main Street, by one account as an advertisement for the merits of lumber. In 1916 it was bought by Captain Walter Dibrell, superintendent of lighthouses for all Alaska. Wikipedia calls it the only important Queen Anne house left in the town.',
+  look='A tall wooden house with a round corner tower under a conical roof and a gold spire, narrow siding, and diamond-shaped shingles in the east gable. The hill is so steep that Main Street was not cut through here, and the basement shows as a full story on the downhill side. A sun porch and an east wing were added early, and the old window sashes are gone. Interior not checked.',
+  hook='A lumberman\'s house, built to show off his lumber.',
+  accn='A private house at 500 Main Street; not open, look from the street or the foot of the hill. Parking not checked.',
+  links=[W('Burkhart-Dibrell House'), NR('82004902','Burkhart-Dibrell House'), ['SAH Archipedia: Burkhart House','https://sah-archipedia.org/node/7677']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  builder='H. Z. Burkhart', archw='Wikipedia: "built in 1904 by H. Z. Burkart"; SAH Archipedia says built for H. Z. Burkhart'),
+
+N('see-house-sitka','See House (Bishop Rowe\'s house)','Sitka','ak','house','standing',57.05179,-135.32833,'exact','view','walk','','1905',
+  'Peter Trimble Rowe, the first Episcopal bishop of Alaska, sketched this house in 1898 along with the church in front of it, and H. L. Duhring Jr. of Philadelphia drew the plans, but there was no money to build it until 1905. The Register form says Rowe built it with his own hands. It was his family\'s home and his headquarters for journeys he made for 47 years to the Yukon, Nome and the Aleutians, often alone. He died in 1942 and is buried on the lawn.',
+  look='A two-story wooden house with a Gothic look to match St. Peter\'s by-the-Sea: bays facing the harbor, heavy window frames, shingles over most of the walls with some fieldstone showing. The form describes ceiling beams and exposed timbers inside, a basement used for classes and meetings, and the bishop\'s study upstairs; interior not checked.',
+  hook='The house a bishop drew, waited six years for, and then built himself.',
+  accn='Belongs to St. Peter\'s by-the-Sea, 611 Lincoln Street, and stands behind the church as its rectory; the house itself is not open, but the church in front is a place people may go into. Parking not checked.',
+  links=[W('See House'), NR('78000537','See House')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='H. Louis Duhring Jr.', builder='Peter Trimble Rowe', archw='National Register form: "H. L. Duhring, Jr. from design by Peter Trimble Rowe", and "built with his own hands" of the bishop',
+  apart='st-peters-by-the-sea-sitka: the church; this is the bishop\'s house behind it, with a National Register listing of its own'),
+
+N('mills-house-sitka','May Mills House (Rose Hill)','Sitka','ak','house','standing',57.05103,-135.33538,'exact','view','walk','','1911–1913',
+  'The Seattle architect Clyde Maclaren designed this house in July 1911 for May Mills, sister of the merchant W. P. Mills, and it was finished two years later. She lived here until 1938 and took in orphans, as many as eight at a time. The lights were made to run on either carbide gas or electricity, and some of the first fittings were still there when it was listed. It was later divided into two apartments.',
+  look='A two-story wooden Colonial Revival house on a hillock above the downtown, with a glassed-in sun porch of small panes across the front, square pillars and four sets of Palladian windows: one in each gable end and one in the front and back dormers. The Register form of 1977 mentions a big balm of Gilead tree that May Mills planted in the front yard; whether it still stands was not checked. Interior not checked.',
+  hook='One woman, a house called Rose Hill, and as many as eight orphans.',
+  accn='A private house at 315 Seward Street; not open, look from the street. A different Mills house, W. P. Mills\'s, stands on an island in the harbor. Parking not checked.',
+  links=[W('Mills House (Sitka, Alaska)'), NR('78000536','Mills House')],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Clyde A. Maclaren', archw='National Register form: "designed for Miss May Mills by Seattle architect Clyde A. Maclaren in July of 1911"'),
+
+N('washington-place-honolulu','Washington Place','Honolulu','hi','mansion','standing',21.30871,-157.85675,'exact','open','walk','','1844–1847',
+  'Captain John Dominis had this house built between 1844 and 1847 and was lost at sea on the way to China to buy its furniture. His widow took boarders, and one of them, the American commissioner, named it for George Washington in 1848. Her son\'s wife became Queen Liliʻuokalani, the last ruler of the Hawaiian Kingdom: she was arrested here after the overthrow, came back, and lived here until she died in 1917. From about 1920 until 2002 it was the home of twelve governors.',
+  look='A white Greek Revival house with verandas on two levels all round: coral-stone walls and square coral columns below, wood above, with a hipped roof. The door with its fanlight and sidelights and the granite steps go back to the start. The carriage porch was added in 1921–22. The governors\' new house of 2002 stands behind.',
+  hook='Coral stone, a captain lost at sea, and the last queen of Hawaii.',
+  accn='A state museum at 320 South Beretania Street. Its own page says the regular tours, free and booked ahead with an ID to show at the door, are suspended for restoration work, with a registered open house now and then; ask before you go. It can be seen from the street. Parking not checked.',
+  links=[W('Washington Place'), NR('73000666','Washington Place'), ['Washington Place: tours and gardens','https://washingtonplace.hawaii.gov/tours-and-gardens/']],
+  conf=None, th=None, thn=None, brick='no', hours='Tours suspended for restoration work (page read in December 2026); normally Thursday 10 a.m., booked ahead',
+  arch='Isaac Hart', archw='National Register record: "Hart, Isaac"; Wikipedia: "designed by the master carpenter Isaac Hart"'),
+
+N('kualii-cooke-house-honolulu','Kūaliʻi (Charles Montague Cooke Jr. House)','Mānoa, Honolulu','hi','mansion','standing',21.31221,-157.81456,'exact','view','drive','','1911–1912',
+  'Charles Montague Cooke Jr., grandson of a founder of Castle & Cooke and a museum scientist who spent his life on Hawaiian land snails, had this Tudor house built on a rise in the Mānoa Valley in 1911, with stone quarried on the spot. A bell by the kitchen door called the dairy workers in from the fields for lunch. His family still kept it when the Mānoa Heritage Center was set up in 1996 to look after the land and the old Hawaiian temple below the house, and the center says the house will open as a museum one day.',
+  look='Blue-gray lava rock on the first story, half-timber and stucco above, a steep roof with finials on the gables, heavy stone chimneys at both ends and a carriage porch on stone piers with a sitting room over it, added in 1937. It stands behind a stone wall and a wide lawn with monkeypod trees.',
+  hook='A Tudor manor of Hawaiian lava rock, built by a man who studied snails.',
+  accn='2859 Mānoa Road. The house is not open; look from the road at the gate. The Mānoa Heritage Center does invite visitors to its garden and to Kūkaʻōʻō Heiau, the temple below the house, on guided tours by reservation only: its calendar gives 2856 Oʻahu Avenue as the address and lists most tours at 1:30 p.m. on weekdays. It is closed from December 24, 2026 and opens again on January 4, 2027.',
+  links=[W('Charles Montague Cooke Jr. House and Kūkaʻōʻō Heiau'), NR('85003402','Cooke, Charles Montague, Jr., House'), ['Mānoa Heritage Center: visit','https://www.manoaheritagecenter.org/kipa-mai/'], ['Mānoa Heritage Center: tour calendar','http://calendar.manoaheritagecenter.org/']],
+  conf=None, th=None, thn=None, brick='no', hours='',
+  arch='Emory and Webb', archw='National Register form: "In 1911, Emory & Webb, a major architectural firm in Honolulu, designed this house"'),
+
+N('canavarro-castle-honolulu','Canavarro Castle (Georges de S. Canavarro House)','Nuʻuanu, Honolulu','hi','mansion','standing',21.33782,-157.84599,'site','ask','drive','','1924–1927',
+  'Hart Wood, who led a group of Honolulu architects looking for a style to suit the islands, designed this Mediterranean villa for Georges de Souza Canavarro, son of the Portuguese consul-general. A Korean national association bought it in 1947 and later let it stand empty; in 2002 a Korean cultural center bought it and restored it as a meeting place and museum of the Korean independence movement. By April 2025 it was for sale again, set up as eight rental apartments.',
+  look='White stucco inside and out and red tile roofs, stepping down a steep slope in the shape of a cross, so that it reads like a small hill town. In the middle is an open court with a tiled fountain; the form also names iron gates, metal-studded wooden doors, coffered ceilings and tiled floors. Interior not checked.',
+  hook='A Mediterranean hill town in one house, on the side of a Honolulu valley.',
+  accn='Private, at 2756 Rooke Avenue, a dead-end street next to the Oahu Country Club. Older pages call it a museum, but a sale listing of April 2025 shows it as rental apartments, and nothing newer was found. Do not go up the drive without asking; what can be seen from the public street was not checked.',
+  links=[W('Georges de S. Canavarro House'), NR('80001274','Canavarro, Georges de S., House'), ['Historic Hawaii Foundation: 2756 Rooke Avenue','https://historichawaii.org/2014/03/03/2756-rooke-avenue-george-de-s-canavarro-house'], ['Sale listing, April 2025','https://estately.com/listings/info/2756-rooke-avenue-honolulu-hi-96817']],
+  conf='mixed', th=None, thn=None, brick='no', hours='',
+  arch='Hart Wood', builder='Kobayashi', archw='National Register form: "Kobayashi builder, Hart Wood Architect"'),
+
+N('shangri-la-doris-duke-honolulu','Shangri La (Doris Duke\'s house)','Black Point, Honolulu','hi','mansion','standing',21.2566,-157.79466,'exact','open','drive','','1936–1938',
+  'Doris Duke came home from a honeymoon through the Islamic world and built this house by the sea near Diamond Head, with Marion Sims Wyeth as architect. For nearly sixty years she bought and ordered pieces for it: painted ceilings from Morocco, tile from Iran, painted wooden rooms from Syria. It opened to the public in 2002 as a museum of Islamic art.',
+  look='A low house of courtyards and terraces above the sea, with a formal Mughal garden, water running down in steps, a pool, and a playhouse modelled on a 17th-century pavilion in Isfahan. The great treasure is a prayer niche of luster tile from Kashan in Iran, by Wikipedia\'s account the best kept of six that survive.',
+  hook='A honeymoon souvenir that took sixty years to finish.',
+  accn='Owned by the Doris Duke Foundation. You cannot drive or park there or in the streets round it: buy a ticket ahead and ride the shuttle from Bishop Museum (about 20 minutes, 75 minutes at the house; $45, or $25 for Hawaii residents). Tickets go on sale on the first Thursday of the month and sell out. The hours are from Bishop Museum\'s page. A news report of September 2025 says the Honolulu Museum of Art also runs tours on Thursdays and Fridays.',
+  links=[W('Shangri La (Doris Duke)'), ['Bishop Museum: Shangri La tours','https://www.bishopmuseum.org/shangrila/'], ['Aloha State Daily: Shangri La\'s ticket system, September 2025','https://alohastatedaily.com/2025/09/29/your-guide-to-shangri-las-new-ticket-system']],
+  conf=None, th=None, thn=None, brick='?', hours='By tour only: select Saturdays at 9 and 11 a.m., 1 and 3 p.m. from Bishop Museum, booked ahead',
+  arch='Marion Sims Wyeth', archw='Wikipedia: "The structure was designed by Marion Sims Wyeth"'),
+]
+
+PIN_NOTES={
+'ward-house-seattle':'OpenStreetMap building named Ward House at 520 East Denny Way; on the aerial the ring sits on a gray roof at the street corner.',
+'meeker-mansion-puyallup':'OpenStreetMap building named Meeker Mansion; on the aerial a house among trees stands in the ring between larger flat roofs.',
+'patsy-clark-mansion-spokane':'OpenStreetMap building named Patsy Clark Mansion; on the aerial an orange-red roof with round corners faces the park, with the carriage house behind.',
+'ashford-mansion-ashford':'OpenStreetMap building named Ashford Mansion moved 8 m onto the large house at the edge of the clearing on the aerial.',
+'bitar-mansion-portland-or':'OpenStreetMap building named Bitar Mansion; on the aerial the long red-roofed house runs along the edge of the park.',
+'jm-davis-house-juneau':'OpenStreetMap address point for 202 Sixth Street, agreeing with Wikipedia within 20 m; on a dark aerial it falls at the street side between a blue and a red roof, and which of them is the house could not be told, so site precision.',
+'burkhart-dibrell-house-ketchikan':'Wikipedia point moved 12 m onto the house at the head of Main Street on the aerial, where the street stops.',
+'see-house-sitka':'OpenStreetMap building named See House moved 11 m south onto the house behind the church on the aerial.',
+'mills-house-sitka':'OpenStreetMap building named Mills House; on the aerial a gray-roofed house above a lawn on Seward Street.',
+'washington-place-honolulu':'OpenStreetMap point for the museum; on the aerial it falls on the house in its garden, where the gray and the white roofs meet.',
+'kualii-cooke-house-honolulu':'OpenStreetMap building named for the Cooke residence at 2859 Manoa Road, some 500 m from the point Wikipedia gives; on the aerial a steep brown roof above a round drive.',
+'canavarro-castle-honolulu':'Wikipedia\'s point is about 400 m off, in a street of small houses. Moved to the red-tiled house with white terraces and an open court against the woods above Rooke Avenue, 90 m from the OpenStreetMap address point: matched to the written description by eye, so marked as the site and not exact.',
+'shangri-la-doris-duke-honolulu':'OpenStreetMap point moved about 42 m from the lawn onto the main house, the white roofs round an open court above the sea on the aerial; the pool and playhouse are to the west.',
+}
