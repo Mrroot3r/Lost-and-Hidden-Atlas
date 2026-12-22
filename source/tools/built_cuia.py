@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'adair-county-courthouse-greenfield':('', '1891-07-04', '1892-03-25', 'completed', 'Wikipedia: cornerstone laid July 4, 1891; Courthouses.co: completed March 25, 1892', ''),
+ 'allamakee-county-courthouse-waukon':('', '1939-05-25', '1940', 'completed', 'National Register form: cornerstone May 25, 1939; National Register record: 1940', ''),
+ 'appanoose-county-courthouse-centerville':('', '1903-05-21', '1904-09-12', 'dedicated', 'Wikipedia: cornerstone laid May 21, 1903, dedicated September 12, 1904', ''),
+ 'audubon-county-courthouse-audubon':('1938-11', '', '1940-06-11', 'dedicated', 'National Register form: first shovel of dirt turned in November 1938; dedicated June 11, 1940', ''),
+ 'benton-county-courthouse-vinton':('', '1905-10-14', '1906', 'completed', 'Wikipedia: cornerstone laid October 14, 1905, completed in 1906', ''),
+ 'bremer-county-courthouse-waverly':('', '', '1937-06', 'dedicated', 'National Register form: excavation began in April 1936; dedicated in June 1937', 'The form gives June 10, Wikipedia June 6, 1937', '1936-04'),
+ 'buchanan-county-courthouse-independence':('1938-11-15', '1939-09-20', '1940-05-22', 'dedicated', 'National Register form: ground broken November 15, 1938, cornerstone September 20, 1939, dedicated May 22, 1940', ''),
+ 'cass-county-courthouse-atlantic':('', '', '1934-12-21', 'dedicated', 'National Register form: work began in March 1934; completed and dedicated December 21, 1934', 'Wikipedia has the dedication on December 26, 1934', '1934-03'),
+ 'clay-county-courthouse-spencer':('', '', '1901-09', 'opened', 'Wikipedia: construction began in 1900; Courthouses.co: opened in September 1901', '', '1900'),
+ 'crawford-county-courthouse-denison':('', '1904-07-30', '1905', 'completed', 'National Register form: cornerstone July 30, 1904, completed in 1905', ''),
+ 'dallas-county-courthouse-adel':('', '', '1902-09-19', 'dedicated', 'National Register form: dedicated September 19, 1902', ''),
+ 'delaware-county-courthouse-manchester':('', '', '1895-01-07', 'dedicated', 'Wikipedia: dedicated January 7, 1895', ''),
+ 'des-moines-county-courthouse-burlington':('', '', '1940-04-06', 'dedicated', 'National Register form: the courtroom was dedicated April 6, 1940', ''),
+ 'fayette-county-courthouse-west-union':('', '1923-06-21', '1924-10-08', 'dedicated', 'Wikipedia: cornerstone laid June 21, 1923, dedicated October 8, 1924', ''),
+ 'floyd-county-courthouse-charles-city':('1940-08-15', '1940-10-19', '1941-10-10', 'dedicated', 'National Register form: ground broken August 15, 1940, cornerstone October 19, 1940, dedicated October 10, 1941', ''),
+ 'hancock-county-courthouse-garner':('', '1899-06-08', '1899-11', 'completed', 'National Register form: cornerstone laid June 8, 1899, building finished in November 1899', ''),
+ 'harrison-county-courthouse-logan':('', '1910-10-05', '1911-11-03', 'dedicated', 'National Register form: cornerstone laid October 5, 1910, dedicated November 3, 1911', ''),
+ 'howard-county-courthouse-cresco':('', '', '1880', 'completed', 'Wikipedia: begun in 1879 and completed a year later', 'Courthouses.co gives 1878 to 1880', '1879'),
+ 'humboldt-county-courthouse-dakota-city':('', '1938-04-30', '1939-02-25', 'dedicated', 'National Register form: cornerstone laid April 30, 1938, dedicated February 25, 1939', 'The form says the ground was dug before the winter of 1937-38'),
+ 'ida-county-courthouse-ida-grove':('', '', '1883', 'completed', 'Wikipedia: construction begun in 1880 and completed in 1883', '', '1880'),
+ 'iowa-county-courthouse-marengo':('', '', '1893-12-20', 'dedicated', 'Wikipedia: dedicated December 20, 1893', ''),
+ 'jasper-county-courthouse-newton':('', '', '1911-04-06', 'dedicated', 'National Register form: dedicated April 6, 1911', ''),
+ 'johnson-county-courthouse-iowa-city':('', '', '1901', 'dedicated', 'National Register form and Wikipedia: work began in 1899, dedicated in 1901', '', '1899'),
+}

@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'benton-county-courthouse-corvallis':{'cost':('about $70,000', 'National Register form'), 'material':('brick; stucco; granite', 'National Register form'), 'style':('High Victorian Italianate', 'National Register form')},
+ 'clatsop-county-courthouse-astoria':{'material':('sandstone; brick; terracotta', 'National Register form')},
+ 'crook-county-courthouse-prineville':{'cost':('$48,590', 'Courthouses.co'), 'material':('stone', 'Courthouses.co: basalt')},
+ 'douglas-county-courthouse-roseburg':{'floors':('3', 'Courthouses.co'), 'material':('concrete', 'Courthouses.co')},
+ 'jackson-county-courthouse-jacksonville-or':{'floors':('2', 'Courthouses.co'), 'material':('brick', 'Courthouses.co'), 'now':('city hall', 'Courthouses.co'), 'style':('Italianate', 'Courthouses.co')},
+ 'jackson-county-courthouse-medford':{'cost':('$265,000', 'Courthouses.co'), 'material':('limestone; granite; terracotta', 'Courthouses.co'), 'now':('county offices', 'Courthouses.co'), 'style':('Art Deco', 'Wikipedia article')},
+ 'jefferson-county-courthouse-madras-or':{'built_as':('city hall', 'National Register form'), 'cost':('$5,250', "National Register form: the builder's winning bid"), 'floors':('2', 'National Register form'), 'material':('brick', 'National Register form'), 'style':('Classical Revival', 'National Register form')},
+ 'linn-county-courthouse-albany-or':{'floors':('2', 'Courthouses.co'), 'material':('concrete', 'Courthouses.co'), 'style':('Neo-Classical Revival', 'Courthouses.co')},
+ 'morrow-county-courthouse-heppner':{'cost':('$56,969', 'Courthouses.co'), 'material':('stone; brick', 'National Register form: basalt over brick')},
+ 'old-tillamook-county-courthouse':{'material':('concrete; stucco; stone', 'National Register form for the Moro courthouse, and Courthouses.co for the stone corners'), 'now':('museum', 'Tillamook County Pioneer Museum')},
+ 'oregon-supreme-court-building-salem':{'cost':('$320,000', 'Wikipedia article'), 'floors':('3', 'Wikipedia article'), 'material':('terracotta', 'Oregon Encyclopedia'), 'style':('Beaux Arts', 'Wikipedia article')},
+ 'original-wasco-county-courthouse-the-dalles':{'cost':('$2,500', 'Historical Marker Database'), 'floors':('2', 'Wikipedia article'), 'material':('wood', 'Historical Marker Database'), 'now':('museum', 'Travel Oregon')},
+ 'pioneer-courthouse-portland-or':{'cost':('$396,500', 'National Register form'), 'material':('sandstone', 'Wikipedia article'), 'style':('Italianate', 'Wikipedia article')},
+ 'polk-county-courthouse-dallas-or':{'fire':('1898 replaced', 'Courthouses.co: the wooden courthouse of 1852 burned in 1898'), 'floors':('2', 'Courthouses.co'), 'material':('limestone; concrete', 'Courthouses.co'), 'style':('Romanesque', 'Courthouses.co')},
+ 'second-wasco-county-courthouse-the-dalles':{'cost':('$23,000', 'Courthouses.co'), 'floors':('2', 'Courthouses.co'), 'material':('brick', 'Courthouses.co'), 'style':('Italianate', 'Clio names the style')},
+ 'sherman-county-courthouse-moro':{'floors':('2', 'National Register form'), 'material':('brick', 'National Register form'), 'style':('Queen Anne', 'National Register form')},
+ 'tillamook-county-courthouse-tillamook':{'floors':('3', 'Courthouses.co'), 'material':('brick; concrete', 'Courthouses.co'), 'style':('Art Deco', 'Courthouses.co')},
+ 'wallowa-county-courthouse-enterprise-or':{'cost':('$31,300', 'National Register form'), 'height':('65 ft', 'National Register form: to the top of the cupola'), 'material':('stone', 'National Register form: Bowlby stone, a volcanic tuff')},
+ 'wasco-county-courthouse-the-dalles':{'cost':('$159,000', 'Courthouses.co'), 'floors':('2', 'Courthouses.co'), 'material':('stone', 'Courthouses.co'), 'style':('Classical Revival', 'Courthouses.co')},
+ 'washington-county-courthouse-hillsboro-or':{'cost':('$126,783', 'Courthouses.co'), 'material':('brick', 'Courthouses.co'), 'style':('Neoclassical', 'Courthouses.co')},
+ 'wheeler-county-courthouse-fossil':{'cost':('$9,025', 'Courthouses.co'), 'floors':('2', 'Courthouses.co'), 'material':('brick; stone', 'National Register form for the Moro courthouse'), 'style':('Queen Anne; Richardsonian Romanesque', 'National Register form for the Moro courthouse')},
+}

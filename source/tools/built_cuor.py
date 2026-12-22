@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'benton-county-courthouse-corvallis':('', '', '1889', 'completed', 'National Register form: constructed in 1888 and 1889', 'The same form also says it was dedicated on July 4, 1888', '1888'),
+ 'clatsop-county-courthouse-astoria':('', '1904-08-23', '1908-01-30', 'completed', 'National Register form: cornerstone August 23, 1904, officially completed January 30, 1908, in use from January 10', ''),
+ 'crook-county-courthouse-prineville':('', '', '1909', 'completed', 'Courthouses.co: built 1908 to 1909', '', '1908'),
+ 'douglas-county-courthouse-roseburg':('', '', '1929', 'completed', 'Courthouses.co: built 1928 to 1929', '', '1928'),
+ 'jackson-county-courthouse-jacksonville-or':('', '', '1884', 'completed', 'Courthouses.co: built 1883 to 1884', 'Wikipedia gives 1883', '1883'),
+ 'jackson-county-courthouse-medford':('', '', '1932', 'completed', 'Courthouses.co: built 1931 to 1932', '', '1931'),
+ 'jefferson-county-courthouse-madras-or':('', '', '1917-08', 'occupied', 'National Register form: the county moved in by August 23, 1917; bids had been called for in April', ''),
+ 'linn-county-courthouse-albany-or':('', '', '1940', 'completed', 'Courthouses.co: built 1938 to 1940', '', '1938'),
+ 'morrow-county-courthouse-heppner':('', '', '1903-03', 'occupied', 'National Register form: the digging was finished May 27, 1902, and the paper of March 12, 1903 says it was done and the officers had moved in', '', '1902-05'),
+ 'old-tillamook-county-courthouse':('', '', '1905', 'completed', 'Courthouses.co: built 1904 to 1905', '', '1904'),
+ 'oregon-supreme-court-building-salem':('', '', '1914-02-14', 'occupied', 'Wikipedia: begun in 1912, first session February 14, 1914', '', '1912'),
+ 'original-wasco-county-courthouse-the-dalles':('', '', '1859', 'completed', 'National Register form: opened for use in 1859; Courthouses.co gives 1858 to 1859', '', '1858'),
+ 'pioneer-courthouse-portland-or':('', '', '1875-10-01', 'completed', 'National Register form: 1869 to 1875, official completion October 1, 1875', '', '1869'),
+ 'polk-county-courthouse-dallas-or':('', '', '1899', 'completed', 'Courthouses.co: built 1898 to 1899', 'The same page also gives 1898 to 1900', '1898'),
+ 'second-wasco-county-courthouse-the-dalles':('', '', '1884', 'completed', 'Courthouses.co: built 1883 to 1884', 'Clio says built in 1883; the city marker says completed in 1881', '1883'),
+ 'sherman-county-courthouse-moro':('', '', '1899', 'completed', 'National Register form: built in 1899', 'Courthouses.co gives 1898 to 1899'),
+ 'tillamook-county-courthouse-tillamook':('', '', '1933', 'completed', 'Courthouses.co: built 1932 to 1933', '', '1932'),
+ 'wallowa-county-courthouse-enterprise-or':('', '', '1910-01-05', 'opened', 'National Register form: begun January 1909, opened for business January 5, 1910', 'The same form says it was completed in May 1910', '1909-01'),
+ 'wasco-county-courthouse-the-dalles':('', '', '1914', 'completed', 'Courthouses.co: built 1912 to 1914; Clio says the courts moved in 1914', ''),
+ 'washington-county-courthouse-hillsboro-or':('', '', '1929', 'completed', 'Courthouses.co: built 1928 to 1929', 'Wikipedia gives 1930', '1928'),
+ 'wheeler-county-courthouse-fossil':('', '', '1901', 'completed', 'National Register form for the Moro courthouse: constructed in 1901', 'Courthouses.co gives 1900 to 1901 and also 1901 to 1902'),
+}
