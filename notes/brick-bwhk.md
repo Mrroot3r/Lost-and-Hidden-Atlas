@@ -1,6 +1,6 @@
 # brick-bwhk (red-brick look, scheduled run, 2026-12-22)
 
-Answers: yes 2 (both red), some 1 (mixed), no 8 (colours: none 6, painted 1... see below), parked 4, left unset.
+Answers: yes 2 (red), some 1 (mixed), no 5 (colour none 4, painted 1); parked 3; the rest of the list left unset.
 
 - yes: sage-chapel-cornell (red), ulster-performing-arts-center-kingston (red).
 - some: fort-edward-dh-station (mixed; frame walls over a part-whitewashed red brick base).
