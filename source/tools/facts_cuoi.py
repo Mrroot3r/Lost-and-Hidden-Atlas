@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'belmont-county-courthouse-st-clairsville':{'material':('sandstone', 'Wikipedia article on the building'), 'style':('Second Empire', 'Wikipedia article on the building')},
+ 'brown-county-courthouse-georgetown-oh':{'fire':('1977 damaged', 'Wikipedia: an arson fire in 1977; restored and dedicated again in 1982'), 'material':('brick', 'Courthouses.co'), 'style':('Greek Revival', 'Wikipedia article on the building')},
+ 'clermont-county-courthouse-batavia-oh':{'cost':('$100,000', 'Wikipedia article on the building'), 'material':('brick; limestone', 'Wikipedia article on the building'), 'style':('Neoclassical', 'Wikipedia article on the building')},
+ 'clinton-county-courthouse-wilmington-oh':{'cost':('$300,000', 'Wikipedia: the budget'), 'material':('stone', 'Wikipedia article on the building'), 'style':('Greek Revival', 'Wikipedia article on the building')},
+ 'columbiana-county-courthouse-lisbon-oh':{'cost':('$98,717', 'Courthouses.co; Wikipedia says $106,000'), 'material':('sandstone', 'Courthouses.co'), 'style':('Italianate', 'Wikipedia article on the building')},
+ 'crawford-county-courthouse-bucyrus':{'material':('sandstone', 'Courthouses.co')},
+ 'defiance-county-courthouse-defiance':{'cost':('$72,000', 'Wikipedia article on the building'), 'material':('brick', 'Courthouses.co'), 'style':('Italianate', 'Wikipedia article on the building')},
+ 'erie-county-courthouse-sandusky':{'style':('Art Deco', 'Wikipedia article on the building')},
+ 'fairfield-county-courthouse-lancaster-oh':{'cost':('$138,921', 'Wikipedia article on the building'), 'material':('stone', 'Wikipedia: locally quarried stone')},
+ 'greene-county-courthouse-xenia':{'cost':('$191,746', 'Wikipedia, which also prints $191,764.50'), 'material':('sandstone', 'Courthouses.co'), 'style':('Richardsonian Romanesque', 'Wikipedia article on the building')},
+ 'lake-county-courthouse-painesville':{'cost':('$413,681', 'Courthouses.co'), 'style':('Beaux-Arts', 'Wikipedia article on the building')},
+ 'lawrence-county-courthouse-ironton':{'cost':('$150,000', 'Courthouses.co'), 'material':('stone', 'Courthouses.co')},
+ 'noble-county-courthouse-caldwell-oh':{'cost':('$183,000', 'Wikipedia; Courthouses.co says $140,830'), 'material':('brick', 'Wikipedia: red brick made at nearby Ava, Ohio'), 'style':('Renaissance Revival', 'Wikipedia article on the building')},
+ 'old-lake-county-courthouse-painesville':{'built_as':('Lake County Courthouse', 'Wikipedia article on the building'), 'fire':('2011-09-10 damaged', 'Wikipedia: a spotlight set the cupola alight; repaired within a year'), 'material':('brick', 'Courthouses.co'), 'now':('Painesville City Hall', 'Wikipedia article on the building')},
+ 'old-perry-county-courthouse-somerset-oh':{'cost':('$6,600', 'Wikipedia article on the building'), 'material':('brick', 'Wikipedia article on the building'), 'style':('Federal', 'Wikipedia article on the building')},
+ 'sandusky-county-courthouse-fremont-oh':{'material':('brick; stone', 'Wikipedia article on the building'), 'style':('Greek Revival', 'Wikipedia article on the building')},
+ 'van-wert-county-courthouse-van-wert':{'material':('brick; stone', 'Wikipedia article on the building'), 'style':('Second Empire', 'National Register record')},
+ 'wayne-county-courthouse-wooster':{'cost':('$75,000', 'Courthouses.co'), 'style':('Second Empire', 'Wikipedia article on the building')},
+ 'williams-county-courthouse-bryan-oh':{'cost':('$185,000', 'Courthouses.co'), 'material':('brick; stone', 'Courthouses.co'), 'style':('Romanesque', 'National Register record')},
+ 'wood-county-courthouse-bowling-green-oh':{'cost':('$255,746', 'Wikipedia: final cost; the winning bid was $153,803'), 'material':('sandstone; granite', 'Wikipedia article on the building'), 'style':('Romanesque', 'Wikipedia article on the building')},
+ 'wyandot-county-courthouse-upper-sandusky':{'cost':('$140,372', 'Courthouses.co'), 'material':('stone', 'Courthouses.co'), 'style':('Beaux Arts', 'Courthouses.co')},
+}
