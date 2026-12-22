@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'amador-hotel-las-cruces':{'material':('adobe', 'City of Las Cruces')},
+ 'billy-the-kid-courthouse-mesilla':{'built_as':('house', "National Register study of the state's courthouses"), 'material':('adobe', 'Waymarking page'), 'now':('gift shop', 'Marker at the building')},
+ 'chaves-county-courthouse-roswell':{'cost':('$164,000', 'SAH Archipedia'), 'style':('Beaux-Arts', 'SAH Archipedia')},
+ 'colfax-county-courthouse-raton':{'cost':('$260,000', 'National Register form'), 'floors':('5', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'curry-county-courthouse-clovis':{'cost':('$150,000', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'de-baca-county-courthouse-fort-sumner':{'cost':('$29,814', 'National Register form')},
+ 'grant-county-courthouse-silver-city':{'style':('Art Deco', 'Courthouses.co')},
+ 'harding-county-courthouse-mosquero':{'built_as':('school', 'National Register form and Courthouses.co'), 'now':('courthouse', 'National Register form')},
+ 'las-cruces-union-high-school':{'built_as':('high school', 'Courthouses.co'), 'now':('courthouse', 'Courthouses.co')},
+ 'lea-county-courthouse-lovington':{'style':('Art Deco', 'National Register form')},
+ 'los-luceros-hacienda-alcalde':{'material':('adobe', 'Wikipedia, from the National Register form'), 'now':('State historic site', 'National Park Service')},
+ 'luna-county-courthouse-deming':{'cost':('$40,800', 'National Register form')},
+ 'mckinley-county-courthouse-gallup':{'bricks':('500000', 'National Register form'), 'cost':('$227,272', 'National Register form'), 'style':('Pueblo Revival', 'National Register form'), 'workers':('50', 'National Register form')},
+ 'new-mexico-supreme-court-building':{'cost':('$307,000', 'National Register form'), 'style':('Territorial Revival', 'National Register form')},
+ 'old-guadalupe-county-courthouse-santa-rosa':{'cost':('$13,935', 'National Register form'), 'material':('sandstone', 'National Register form: red sandstone')},
+ 'puerto-de-luna-courthouse-ruins':{'fire':('1902 ruin', 'Courthouses.co: burned about 1902'), 'material':('sandstone', 'Courthouses.co: red sandstone')},
+ 'quay-county-courthouse-tucumcari':{'cost':('$218,118', 'Courthouses.co'), 'style':('Art Deco', 'Courthouses.co')},
+ 'roosevelt-county-courthouse-portales':{'cost':('$198,164', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'sierra-county-courthouse-ruins-hillsboro':{'material':('brick', 'Courthouses.co')},
+ 'tome-jail-nm':{'material':('stone', 'National Register form: black volcanic rock with a red sandstone lintel')},
+ 'union-county-courthouse-clayton':{'cost':('$30,000', 'National Register form')},
+}
