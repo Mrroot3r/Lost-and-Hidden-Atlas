@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'adams-county-courthouse-natchez':{'material':('brick', 'Courthouses.co says the walls are brick'), 'style':('Federal; Colonial Revival', 'Courthouses.co: built Federal, remodeled in the Colonial Revival style about 1925')},
+ 'amite-county-courthouse-liberty':{'cost':('$11,949', 'National Register form: Robert Stewart Jr. won the contract at this price'), 'material':('brick', 'National Register form describes a brick building')},
+ 'attala-county-courthouse-kosciusko':{'cost':('$20,000', 'National Register form: estimated at about this sum'), 'fire':('1858 replaced; 1860 replaced; 1896 replaced', 'National Register form: the three courthouses before this one burned in these years'), 'material':('brick', 'National Register form describes a brick building'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'chickasaw-county-courthouse-houston':{'material':('brick; stone', 'Courthouses.co describes brick and stone'), 'style':('Beaux Arts', 'Courthouses.co names the style')},
+ 'clarke-county-courthouse-quitman':{'fire':('1864 replaced', "National Register form: the first courthouse was sacked and burned by General Sherman's troops in 1864"), 'material':('brick', 'National Register form describes red brick with tan brick trim'), 'style':('Neo-Classical Revival', 'National Register form names the style')},
+ 'covington-county-courthouse-collins':{'material':('brick', 'National Register form describes orange-colored brick'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'desoto-county-courthouse-hernando':{'fire':('1863 replaced; 1940 replaced', 'Courthouses.co: the first courthouse burned in 1863 and the second in 1940'), 'material':('brick', 'Courthouses.co describes a red brick building'), 'style':('Colonial Revival', 'Courthouses.co names the style')},
+ 'franklin-county-courthouse-meadville':{'material':('brick', 'National Register form describes red brick with stone trim')},
+ 'holmes-county-courthouse-lexington-ms':{'material':('brick', 'National Register form describes red and tan brick'), 'style':('Romanesque; Queen Anne', 'National Register form names both styles')},
+ 'jefferson-davis-county-courthouse-prentiss':{'material':('brick', 'National Register form describes orange-colored brick'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'jones-county-courthouse-ellisville':{'material':('brick; terracotta', 'National Register form describes beige brick with glazed terra cotta'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'lafayette-county-courthouse-oxford-ms':{'fire':('1864 replaced', 'National Register form: the courthouse before this one was destroyed when Union troops burned Oxford in 1864'), 'material':('stucco', 'National Register form describes stuccoed walls'), 'style':('Greek Revival; Italianate', 'National Register form names both styles')},
+ 'lawrence-county-courthouse-monticello':{'floors':('3', 'National Register form: three stories'), 'material':('brick; limestone', 'National Register form describes red brick and limestone'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'lowndes-county-courthouse-columbus':{'material':('brick', 'Courthouses.co describes a red brick building'), 'style':('Classical Revival', 'Courthouses.co names the style')},
+ 'marion-county-courthouse-columbia':{'material':('stone; brick', 'National Register form: a stone veneer over brick'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'monroe-county-courthouse-aberdeen':{'cost':('$40,000', 'National Register form: almost this sum'), 'material':('brick', 'National Register form describes a brick building'), 'style':('Greek Revival', 'National Register form names the style')},
+ 'prentiss-county-courthouse-booneville':{'cost':('$47,609', 'Courthouses.co gives the contract at this sum'), 'fire':('1924 rebuilt', 'Courthouses.co: the courthouse of 1904-05 burned in 1924 and was rebuilt'), 'floors':('3', 'Courthouses.co: three stories'), 'material':('brick', 'Courthouses.co describes a brick building'), 'style':('Spanish Revival', 'Courthouses.co names the style')},
+ 'simpson-county-courthouse-mendenhall':{'cost':('$59,900', "National Register form: the builder's bid"), 'floors':('3', 'National Register form: three stories'), 'material':('brick', 'National Register form describes yellow brick'), 'style':('Neo-Classical', 'National Register form names the style')},
+ 'stone-county-courthouse-wiggins':{'cost':('$29,515.18', 'Wikipedia gives the cost to the cent'), 'material':('brick', 'Courthouses.co describes a red brick building')},
+ 'union-county-courthouse-new-albany':{'material':('brick', 'National Register form describes golden-tan brick with stone trim'), 'style':('Classical Revival', 'National Register form names the style')},
+ 'walthall-county-courthouse-tylertown':{'material':('brick; stone', 'National Register form describes red brick and stone')},
+ 'washington-county-courthouse-greenville-ms':{'material':('brownstone', 'National Register form describes brown stone from Illinois'), 'style':('Richardsonian Romanesque', 'National Register form names the style')},
+}
