@@ -1586,3 +1586,4 @@ skip mn:98001220 20261221T212257 01a4 nosource 2_buildings_only;_Winona_commerci
 released 20261221T212035 01a4
 njs 20261222T082034 aa88
 skip nj:89002013 20261222T082414 aa88 nosource Form_is_photo_captions_only;_Wikipedia_has_no_description
+skip nj:80000354 20261222T082619 aa88 nosource Form_is_photo_captions_only;_NPS_page_unreachable;_Wikipedia_thin
