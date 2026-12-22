@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'franklin-carnegie-library-in':('', '', '', '', "Looked: The sale listing for 196 East Madison Street (estately.com), read in a browser: it calls it a '1915 Carnegie Library' ('1915 build') made into five condos in 1990, and gives no date when work began or the library opened.", ''),
+ 'melfort-court-house':('', '', '', '', "Looked: Canadian Register of Historic Places, place 7508, read in a browser: it says 'Built in 1928' and 'Constructed in 1928' and gives the construction dates only as the whole year 1928; no day or month when work began or ended.", ''),
+ 'portal-ranger-station-az':('', '', '', '', "Looked: The Living New Deal page and Wikipedia's article, read in a browser. Living New Deal, quoting the University of Arizona: the office and pump house 'were built by Civilian Conservation Corps enrollees from the nearby Cave Creek camp, F10A, between 1934 and 1935', the residence 'sometime before 1930'; Wikipedia says built in 1934. Neither says when work began or ended.", ''),
+ 'pythian-castle-weiser-id':('', '', '', '', "Looked: Wikipedia's article on the Knights of Pythias Lodge Hall, read in a browser: 'a building built in 1904'; it gives no cornerstone, start or finish date.", ''),
+ 'territorial-governor-mansion-gum-springs-shawnee-ks':('', '', '', '', "Later: The Johnson County survey report (kansashistory.gov, a PDF) opened in the browser's PDF viewer but its text could not be read; the KCUR guide was read in a browser and says only 'Built in the 1850s'.", ''),
+ 'weston-historical-museum-mo':('', '', '', '', "Looked: The Weston Historical Museum's own site (home page and Visit Us page) and the Advisory Council on Historic Preservation's Weston page, read in a browser: the Council says the museum 'is housed in the former Weston Baptist Church'; none gives a date for the building.", ''),
+}
