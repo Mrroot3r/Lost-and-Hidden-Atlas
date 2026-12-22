@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks on GitHub's workflow files (.github/workflows/*.yml), for two faults that left research unmerged or a job red
-on December 10, 2026:
+on December 10, 2026, and a third that left the site unpublished for hours on December 22 (number 3, at the end):
 
 1. A workflow that installs system packages (the test browser's, with apt) must name its runner image. "ubuntu-latest" is
    whatever GitHub is rolling out that week: on some machines of the ubuntu-26.04 image of December 7 the list of Ubuntu's
@@ -33,4 +33,12 @@ for f in files:
         before=' '.join(y for _,y in code if i-4<=_<i)
         again='retry.sh gh workflow run' in x or (re.search(r'\bif gh workflow run\b',x) and re.search(r'for i in 1 2 3',before))
         ok('%s line %d: starting another workflow is tried again when GitHub refuses'%(name,i),bool(again),x.strip()[:90])
+# 3. The site build pushes its commit of built files with tools/site_push.sh, which puts it on top of a main that moved while
+#    the site was building (tools/site_push_test.py). A bare "git push" in the workflow published nothing whenever a merge
+#    landed during the build: on December 22, 2026, with research merging every few minutes, that was every build for hours.
+sf=os.path.join(REPO,'.github','workflows','site.yml')
+if os.path.exists(sf):
+    st='\n'.join(x for x in open(sf,encoding='utf-8').read().split('\n') if not x.strip().startswith('#'))
+    ok('site.yml: the built files are pushed by tools/site_push.sh, never by a bare push that gives up when main has moved','bash source/tools/site_push.sh' in st and 'git push origin HEAD:main' not in st)
+    ok('site.yml: the app is still built, and Pages asked, only when something was published',"steps.publish.outputs.pushed != 'no'" in st and 'pushed=no' in st and 'pushed=yes' in st)
 print('%d FAILED'%len(fails) if fails else 'workflow test passed'); sys.exit(1 if fails else 0)
