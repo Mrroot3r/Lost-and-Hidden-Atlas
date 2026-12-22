@@ -136,6 +136,10 @@ for s in sites:
     if _fi: s['fi']=_fi
     _tr=factrule.trail(_FACTS.get(s['id'],{}))
     if _tr: s['tr']=_tr
+    # A place sorted into a kind after it was written (the fact "kind": tools/kinds.py, tools/kindrule.py). Civic and "Houses, bridges &
+    # landmarks" were split on December 21, 2026; the place lists keep the kind a place was written with.
+    _kd=(_FACTS.get(s['id'],{}).get('kind') or ('',))[0]
+    if _kd: s['cat']=_kd
 # Who designed or built a place, found out after it was written: tools/archs_*.py, each ARCH={id:(architects, builder, how it is known)}
 # (tools/archs.py writes them). A place's own arch= and builder= win, field by field; among these files the later name wins.
 ARCHS={}

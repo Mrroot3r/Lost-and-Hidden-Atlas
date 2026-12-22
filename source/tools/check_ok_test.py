@@ -7,8 +7,9 @@ the file that no longer raises any warning is reported so the file can be tidied
 import sys,os,json,subprocess,tempfile,re
 W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO=sys.argv[1] if len(sys.argv)>1 else open(os.path.join(W,'.repo')).read().strip()
-fails=[]
+fails=[]; ran=[0]
 def ok(name,cond,extra=''):
+    ran[0]+=1
     print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(extra)[:160]+']') if extra!='' else ''))
     if not cond: fails.append(name)
 def run(okfile):
@@ -24,6 +25,14 @@ ok('an accepted place is not warned about again',kind[0] not in w2 and edge[0] n
 ok('the others still are',all(i in w2 for i in kind[1:]+edge[1:]))
 ok('the summary says how many were accepted',bool(re.search(r'2 (more )?(warnings? )?(already )?(looked at|accepted)',out)),[l for l in out.split('\n') if 'accepted' in l or 'looked at' in l][:2])
 ok('an id in the file that raises no warning is pointed out',bool(re.search(r'no-such-place-id',out)))
+# The warning that a bridge is not 'civic' was reworded when the kinds were split (December 21, 2026: a bridge is cat='bridge'
+# now). It is a judgement about a kind like the others, and one accepted under the old words stays accepted.
+brg=[i for i,t in warns if "is cat='bridge'" in t]
+if brg:
+    one=os.path.join(d,'brg.json'); json.dump({brg[0]:'looked at: the bridge is in the name of the branch library'},open(one,'w'))
+    w3=[i for i,t in re.findall(r'^warning: \S+?:([a-z0-9-]+): (.*)$',run(one),re.M)]
+    ok('an accepted warning about a bridge\'s kind is not printed again',brg[0] not in w3,f'{len(brg)} such warnings')
+else: ok('(no bridge is filed under civic in the sources, so there is nothing to accept)',True)
 n=lambda s:int(re.search(r'(\d+) errors',s).group(1))
 ok('errors are counted the same either way',n(base)==n(out),f'{n(base)} and {n(out)}')
 # A river town on the far bank of a coarse outline (the outlines come from the Census Bureau's 1:20,000,000 file: Ohio is 98 points).
@@ -34,4 +43,4 @@ el=where(40.6187,-80.5773,'oh'); ch=where(38.3498,-81.6326,'oh'); col=where(39.9
 ok('state line: downtown East Liverpool, Ohio is warned about, not refused',el.startswith('warning')and 'oh' in el,el)
 ok('state line: a pin in Charleston, West Virginia filed under Ohio is still an error',ch.startswith('error'),ch)
 ok('state line: a pin in Columbus is simply fine',col.startswith('ok'),col)
-print(f'{len(fails)} FAILED' if fails else 'check_ok test: 9 checks passed'); sys.exit(1 if fails else 0)
+print(f'{len(fails)} FAILED' if fails else f'check_ok test: {ran[0]} checks passed'); sys.exit(1 if fails else 0)

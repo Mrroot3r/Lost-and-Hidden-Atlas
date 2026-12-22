@@ -16,7 +16,7 @@ def ok(name,cond,extra=''):
 H='the Register form, section 7: "a two-storey limestone block"'
 P=lambda k,v,h=H: R.problem(k,(v,h))
 
-ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain','trail_look'},sorted(R.KEYS))
+ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain','trail_look','kind'},sorted(R.KEYS))
 ok('every fact says how it is known',P('material','limestone') is None and P('material','limestone','seen') is not None and R.problem('material','limestone') is not None)
 ok('a key nobody knows is refused',P('colour','red') is not None)
 
@@ -152,10 +152,11 @@ if os.path.exists(WS+'/build/sites.json') and os.path.exists(HERE+'/build_sites.
     try:
         bs()      # a plain build first, to compare like with like: straight after all.sh the places also carry drive times and public-land status, which a plain build does not put on
         S0=json.load(open(WS+'/build/sites.json',encoding='utf-8')); a_,b_=[x['id'] for x in S0 if x['st']=='standing' and 'fi' not in x and not x['id'].startswith('lm-')][:2]
-        open(tf,'w').write('FACTS={\n %r:{\'fire\':(\'1871 rebuilt; 1904 damaged\',%r),\'material\':(\'brick\',%r),\'trail\':(\'Spur Trail (red blazes)\',%r),\'trail_len\':(\'2.5 mi\',%r),\'trail_way\':(\'one way\',%r),\'trail_gain\':(\'1400 ft\',%r)},\n %r:{\'material\':(\'wood\',%r),\'style\':(\'Greek Revival\',%r)},\n}\n'%(a_,H,H,H,H,H,H,b_,H,H))
+        open(tf,'w').write('FACTS={\n %r:{\'fire\':(\'1871 rebuilt; 1904 damaged\',%r),\'material\':(\'brick\',%r),\'trail\':(\'Spur Trail (red blazes)\',%r),\'trail_len\':(\'2.5 mi\',%r),\'trail_way\':(\'one way\',%r),\'trail_gain\':(\'1400 ft\',%r)},\n %r:{\'material\':(\'wood\',%r),\'style\':(\'Greek Revival\',%r),\'kind\':(\'lodge\',%r)},\n}\n'%(a_,H,H,H,H,H,H,b_,H,H,H))
         o=bs(); S1={x['id']:x for x in json.load(open(WS+'/build/sites.json',encoding='utf-8'))}; B0={x['id']:x for x in S0}
         ok('built: a fire goes on the map as years and letters',o.returncode==0 and S1[a_].get('fi')==[[1871,'r'],[1904,'d']],(a_,S1[a_].get('fi'),o.stderr[-200:]))
         ok('built: a trail goes on the map as [name, length, way, climb]',S1[a_].get('tr')==['Spur Trail (red blazes)','2.5 mi','one way','1400 ft'],S1[a_].get('tr'))
+        ok('built: a place sorted into a kind after it was written carries that kind on the map, and one that was not keeps its own',S1[b_].get('cat')=='lodge' and B0[b_].get('cat')!='lodge' and S1[a_].get('cat')==B0[a_].get('cat'),(B0[b_].get('cat'),S1[b_].get('cat')))
         ok('built: the facts nothing shows yet are not shipped',set(S1[b_])==set(B0[b_]) and set(S1[a_])-set(B0[a_])=={'fi','tr'},(set(S1[b_])-set(B0[b_]),set(S1[a_])-set(B0[a_])))
     finally:
         if os.path.exists(tf): os.remove(tf)

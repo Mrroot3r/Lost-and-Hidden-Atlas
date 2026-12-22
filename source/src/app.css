@@ -128,6 +128,8 @@ button.chip:hover{border-color:var(--mute)}
 /* a chip that is switched on is filled with the accent colour and ticked: the old pale tint could not be told from "off" on a dark screen */
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .chip[aria-pressed="true"]::before{content:"\2713";font-size:11px;line-height:1}
+.chip[aria-pressed="mixed"]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}      /* a family of kinds with some of its parts chosen */
+.fgrp .chips.subk{margin:2px 0 2px 14px;padding-left:8px;border-left:2px solid var(--accent)}
 .chip[aria-pressed="true"] .dot{box-shadow:0 0 0 1.5px var(--accent-ink)}
 button.chip[aria-pressed="true"]:hover{border-color:var(--ink)}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,#888);box-shadow:0 0 0 1.5px var(--panel),0 0 0 2.5px rgba(0,0,0,.35)}
