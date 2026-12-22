@@ -1,0 +1,46 @@
+from data_b import N
+from data_ma import W
+def R(n): return ['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
+BATCH={'key':'cbridge_mi_mich','label':'Covered bridges, Michigan','added':'2026-12-22 22:07'}
+def F(n): return ['National Bridge Inventory row (US Department of Transportation)','https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query?where=STRUCTURE_NUMBER_008%3D%27'+n+'%27+AND+STATE_CODE_001%3D%2726%27&outFields=*&returnGeometry=false&f=html']
+def D(t,u): return [t+', D. W. Mossner','https://dwmossner.blogspot.com/'+u]
+PLACES=[
+N('ackley-covered-bridge-dearborn','Ackley Covered Bridge','Dearborn','mi','bridge','standing',42.304239,-83.224427,'exact','open','walk','','1832; moved 1937–1938',
+ "More than a hundred neighbors turned out to build this bridge in 1832, over Wheeling Creek in the southwest corner of Pennsylvania. In 1937 a concrete bridge was about to take its place. Elizabeth Evans bought the old one from the state for $25, the price of its timber, and gave it to Henry Ford. It was taken apart that December, sent to Dearborn by train, and dedicated in July 1938 over a pond dug for it.",
+ look="A single span; its length is given as anything from 72 to 80 feet. The frame is white oak shaped by hand. Uprights with slanting braces lean in toward the middle, a plan called a multiple kingpost, and the museum says this is the oldest one of its kind left in the country.",
+ hook='An 1832 bridge bought for $25.',
+ accn="Inside Greenfield Village, part of The Henry Ford, so you need a ticket. It is in the Porches and Parlors district, a good walk or a shuttle ride from the entrance.",
+ hours='2026: Apr 17 to May 24 and Sept 7 to Oct 3, Tue to Sun; May 25 to Sept 6, daily; 9:30 a.m. to 5 p.m. Later October and November not listed. Closed in winter',
+ links=[['Ackley Covered Bridge in Pennsylvania, The Henry Ford','https://www.thehenryford.org/collections/explore/articles/ackley-covered-bridge-in-pennsylvania'],['Hours, The Henry Ford','https://www.thehenryford.org/visit/plan-your-visit/hours'],D('Ackley','2019/10/michigan-covered-bridges-ackley.html')],conf='mixed',builder='Daniel Clouse; Joshua Ackley',archw='The Henry Ford, which calls Daniel Clouse the contractor and Joshua Ackley a builder of the bridge',brick='?'),
+N('ada-covered-bridge','Ada Covered Bridge','Ada','mi','bridge','standing',42.952518,-85.486411,'exact','public','walk','','1980; copy of an 1867 bridge',
+ "Snow, then fire. The roof of the old bridge fell in under heavy snow in 1979, people gave money to mend it, and soon after the work was done it burned to nothing. They raised money again, with help from the Amway company, which is based here, and this copy was up by the end of 1980. William Holmes built the first one in 1867. The story goes that farmers parked wagons full of stones on it in high water, to hold it down.",
+ look="A 125-foot bridge over the Thornapple River. The walls copy the Brown truss, long slanting timbers crossing in X shapes, a pattern patented in 1857 and used for only a few bridges in Michigan. The abutments are concrete.",
+ hook='Farmers weighed it down with wagons of stone.',
+ accn="At 7490 Thornapple River Drive, between the village and a park called Leonard Field. For people on foot and bicycles only; cars have used the bridge downriver since 1930. There is a paved lot at the park, close to the east end.",
+ links=[W('Ada Covered Bridge'),R('70000275'),D('Ada (visited April 2018)','2019/03/michigan-covered-bridges-ada.html')],th=[42.95206,-85.48570],thn='Leonard Field lot',brick='no'),
+N('fallasburg-covered-bridge-lowell','Fallasburg Covered Bridge','Lowell','mi','bridge','standing',42.980421,-85.326735,'exact','public','drive','','1871; repaired 1905, 1945 and 1994',
+ "The sign over the entrance threatens a $5 fine for crossing faster than a walk. Jared N. Bresee of Ada built the bridge in 1871 for $1,500, after ice and high water had smashed the ones before it. The village was started by the Fallas brothers in 1837 and had a chair factory, a sawmill and a grist mill. A heavy cement truck drove through in 2013 and did damage, but cars still use it.",
+ look="A 100-foot bridge of white pine, boarded with rough pine outside. Inside, slanting timbers cross in X shapes with no uprights between them, the Brown truss. It is on concrete and fieldstone from 1905.",
+ hook='$5 fine for going faster than a walk.',
+ accn="On Covered Bridge Road over the Flat River, about 5 miles north of Lowell. County owned, one lane, and open to cars when inspected in September 2024. The limit is 3 tons, and the headroom is listed as 10 feet, so read the signs. A gravel lot in Fallasburg Park is near the west end.",
+ links=[W('Fallasburg Bridge'),D('Fallasburg','2019/04/michigan-covered-bridges-fallasburg.html'),F('000000000005183')],th=[42.98065,-85.32784],thn='Fallasburg Park lot, west of the bridge',builder='Jared N. Bresee',archw='State historical marker at the bridge, quoted in the Wikipedia article',brick='no'),
+N('langley-covered-bridge-centreville','Langley Covered Bridge','Centreville','mi','bridge','standing',41.967437,-85.528663,'exact','public','drive','','1887; rebuilt 1950–1951, 2008–2009 and 2023–2024',
+ "Twice in one week of December 2024, a trailer that was too tall hit the steel frames set up to keep tall trailers out. The frames did their job and the bridge was not hurt. It is the longest covered bridge in Michigan, 282 feet, built in 1887 by Pierce Bodmer of nearby Parkville for about $3,000. When a dam raised the river, around 1910, the whole bridge was lifted 8 feet.",
+ look="Three spans of 94 feet each, end to end over the wide water behind the dam, with a row of windows along the side. The frame is white pine in X shapes, a Howe truss. Since 1951 steel and concrete underneath have carried the load.",
+ hook='The longest covered bridge in Michigan, and the most bumped.',
+ accn="On Covered Bridge Road, about 3 miles north of Centreville. County owned and one lane. The limits are strict: 3 tons and 7 feet of headroom. It reopened to cars in January 2024 after a $3.2 million overhaul, shut that spring for paint, and shut again in December 2024 to mend the height frames. No newer report was found, so check with the St. Joseph County Road Commission. No parking lot was found near it: do not block the road.",
+ links=[W('Langley Covered Bridge'),['Langley Covered Bridge back open after second closure, 2024','https://www.yahoo.com/news/langley-covered-bridge-back-open-130246048.html'],['Bridge closed after height limiters hit, Wilcox Newspapers','https://wilcoxnewspapers.com/langley-covered-bridge-closed-until-further-notice-after-height-limiters-hit'],D('Langley','2019/04/michigan-covered-bridges-langley.html'),F('000000000010314')],builder='Pierce Bodmer',archw='Wikipedia article; a road commission talk of 2025 spells the name Bodner',brick='no'),
+N('whites-covered-bridge-smyrna','Whites Covered Bridge','Smyrna','mi','bridge','standing',43.014585,-85.297863,'exact','public','drive','','2020; copy of a bridge of the 1860s',
+ "In 84 days, with second-hand lumber and no engines, Jared N. Bresee and Joseph H. Walker put up the first covered bridge here. The people of Smyrna found old drill holes in the floor planks and held back $25 of the pay. It lasted until July 7, 2013, when somebody set it on fire. A local society raised the money for this copy, built in 2020 and opened to cars in February 2021. The marker says the old bridge was from 1867; other sources say 1869.",
+ look="A new wooden bridge of about 120 feet on the old spot, built to match the one that burned, with slanting timbers crossed in X shapes. It has one lane, 14 feet wide.",
+ hook='The village docked the builders $25 for used planks.',
+ accn="On Whites Bridge Road over the Flat River, south of Smyrna, down about 2 miles of gravel road. County owned and open to cars, with a posted weight limit, when inspected in October 2023. The headroom is listed as about 12 feet. A gravel lot at the north end has a ramp to the river that kayakers use.",
+ links=[W('Whites Bridge'),D('Whites (visited May 2022)','2022/05/michigan-bridges-whites.html'),F('000000000004039')],th=[43.01502,-85.29777],thn='Gravel lot at the north end of the bridge',conf='mixed',brick='?'),
+]
+PIN_NOTES={
+ 'ackley-covered-bridge-dearborn':'The middle of the bridge as mapped on OpenStreetMap; the roof shows across the pond on the satellite picture. The Wikipedia list coordinate is about 800 m west and was not used.',
+ 'ada-covered-bridge':'The middle of the bridge as mapped on OpenStreetMap; the roof shows over the river on the satellite picture.',
+ 'fallasburg-covered-bridge-lowell':'The middle of the bridge as mapped on OpenStreetMap; the roof shows over the river on the satellite picture.',
+ 'langley-covered-bridge-centreville':'The middle of the bridge as mapped on OpenStreetMap; the long pale roof shows over the water on the satellite picture.',
+ 'whites-covered-bridge-smyrna':'The middle of the bridge as mapped on OpenStreetMap; the roof shows over the river on the satellite picture. The Wikipedia coordinate is in woods about 120 m away and was not used.',
+}

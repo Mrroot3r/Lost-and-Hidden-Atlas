@@ -1,0 +1,23 @@
+from data_b import N
+from data_ma import W
+def R(n): return ['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
+BATCH={'key':'cbridge_mo_mozu','label':'Covered bridges, Missouri','added':'2026-12-22 22:07'}
+def D(t,u): return [t+', D. W. Mossner (visited October 2021)','https://dwmossner.blogspot.com/'+u]
+PLACES=[
+N('locust-creek-covered-bridge-laclede','Locust Creek Covered Bridge','Laclede','mo','bridge','standing',39.754941,-93.217003,'site','public','walk','','1868; moved 2025',
+ "For about 80 years this bridge had no river. The creek was straightened after World War II, and mud piled up under the bridge until the state had to jack it up twice, in 1991 and 2002. So on February 26, 2025, three movers put wheels under all 62 and a half tons of it and drove it down US 36 at 8 miles an hour, with a police escort, to a new spot over Locust Creek about 5 miles away. Bishop and Eaton built it in 1868, on a road that later carried cars coast to coast.",
+ look="At 151 feet, the longest of the four covered bridges left in Missouri. It is a Howe truss of white pine: big wooden X shapes held tight with upright iron rods. Older visitors carved their names inside.",
+ hook='A bridge that drove down the highway to find its creek.',
+ accn="In Pershing State Park, 29277 Highway 130, Laclede, where it is to be the start of the boardwalk trail. The pin marks the trail's creek crossing; the covered bridge was set a little way downstream of the iron bridge there. The bridge and trail were closed for the move, and no source read gives the day they opened again, so call the park first (660-963-2299). There is a paved lot at the trail.",
+ links=[W('Locust Creek Covered Bridge State Historic Site'),R('70000340'),['Bridge Over Troubled Waters, Missouri Resources, 2025','https://missouriresources.mo.gov/bridge-over-troubled-waters/'],['Locust Creek Covered Bridge move, KCHI, 2025','https://kchi.com/news/locust-creek-covered-bridge-move/'],['Closing notice, Missouri Department of Natural Resources, 2024','https://dnr.mo.gov/communications/news/locust-creek-covered-bridge-state-historic-site-close-dec-24']],th=[39.75439,-93.21651],thn='Boardwalk trail lot, Pershing State Park',conf='mixed',builder='Bishop and Eaton',archw='National Register record and Missouri Resources magazine',brick='?'),
+N('union-covered-bridge-paris','Union Covered Bridge','Paris','mo','bridge','standing',39.432875,-92.102559,'exact','public','walk','','1871; repaired 1968, 1988 and 2018–2019',
+ "Part of this bridge is another bridge. A flood in 1967 wrecked the covered bridge at Mexico, Missouri, and its timbers were used to mend this one. Joseph C. Elliott built it in 1871 and it opened that September 17, named for the Union Church close by and not for the Civil War. An overloaded truck cracked its beams in 1970, after 99 years of traffic, and cars were kept off from then on. A $913,000 repair was finished in 2019.",
+ look="The only Burr arch bridge left in Missouri: double arches of oak on each side, bolstering the frame. The curves were cut by hand with an adze and you can still see the blade marks. Narrow overlapping boards cover the sides and run down below the floor. It is about 120 feet long, on stone abutments.",
+ hook='Blade marks from 1871 on the great oak arches.',
+ accn="Union Covered Bridge State Historic Site, 20700 Monroe County Road 962, about 9 miles southwest of Paris off Route C. Free to walk through; no cars. There is a gravel parking area a few steps from the east end. Mark Twain State Park looks after it.",
+ links=[W('Union Covered Bridge State Historic Site'),['Union Covered Bridge, SAH Archipedia','https://sah-archipedia.org/buildings/MO-01-137-0001'],['Rededication notice, Missouri Department of Natural Resources, 2019','https://dnr.mo.gov/communications/news/missouri-state-parks-hosts-ribbon-cutting-union-covered-bridge-state-historic-site-may-22'],R('70000342'),D('Union','2021/11/bridges-of-missouri-union.html')],th=[39.43300,-92.10206],thn='Gravel parking east of the bridge',builder='Joseph C. Elliott',archw='SAH Archipedia, which says Joseph C. Elliott built it in 1871',brick='no'),
+]
+PIN_NOTES={
+ 'locust-creek-covered-bridge-laclede':'Placed on the boardwalk trail crossing of Locust Creek as mapped on OpenStreetMap. The aerials read are older than the move of 2025 and show only the iron bridge there, so the covered bridge itself could not be seen; it stands within a short way downstream.',
+ 'union-covered-bridge-paris':'The middle of the bridge as mapped on OpenStreetMap; the long pale roof shows over the river on the aerial, and the parking point is the gravel beside the road east of it.',
+}
