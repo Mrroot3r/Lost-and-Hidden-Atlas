@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'antelope-county-courthouse-neligh':('', '', '1895-01-11', 'dedicated', 'National Register form: work began August 2, 1894, dedicated January 11, 1895', '', '1894-08-02'),
+ 'box-butte-county-courthouse-alliance':('', '1913-11', '1914-12', 'dedicated', 'National Register form: Odd Fellows laid the cornerstone in November 1913, dedicated in December 1914', ''),
+ 'cass-county-courthouse-plattsmouth':('', '1891-06-29', '1892-05-23', 'dedicated', 'National Register form: cornerstone June 29, 1891, dedicated May 23, 1892', ''),
+ 'chase-county-courthouse-imperial':('', '', '1912-01-24', 'occupied', 'National Register form: contract let June 7, 1911, the county moved in January 24, 1912', '', '1911'),
+ 'cherry-county-courthouse-valentine':('', '1901-07-13', '1901-11-14', 'completed', 'National Register form: cornerstone July 13, 1901, accepted November 14, 1901; the county moved in November 25 and 26', ''),
+ 'clay-county-courthouse-clay-center-ne':('', '1918-08-19', '1919-08-06', 'occupied', 'National Register form: cornerstone August 19, 1918, the county moved in August 6, 1919', ''),
+ 'colfax-county-courthouse-schuyler':('', '1921-07-21', '1922-12', 'completed', 'National Register form: cornerstone July 21, 1921, finished December 1922', ''),
+ 'dawson-county-courthouse-lexington-ne':('', '1913-07-01', '1914-03', 'completed', 'National Register form: work began May 1913, cornerstone July 1, 1913, accepted in early March 1914', '', '1913-05'),
+ 'deuel-county-courthouse-chappell':('', '1915-05-15', '1915', 'completed', 'National Register form: cornerstone May 15, 1915, finished the same year', ''),
+ 'dodge-county-courthouse-fremont':('', '', '1918-10-19', 'dedicated', 'National Register form: dedicated October 19, 1918; the contractor was chosen January 24, 1917', ''),
+ 'dundy-county-courthouse-benkelman':('', '1921-06-01', '1921-09', 'occupied', 'National Register form: cornerstone June 1, 1921, the county moved in that September', ''),
+ 'fillmore-county-courthouse-geneva-ne':('1892-12', '', '1894-02-22', 'dedicated', 'National Register form: ground was broken in December 1892, dedicated February 22, 1894', ''),
+ 'garden-county-courthouse-oshkosh-ne':('', '1922-03-04', '1922', 'completed', 'National Register form: construction began in 1921, cornerstone March 4, 1922, finished that year', '', '1921'),
+ 'gosper-county-courthouse-elwood-ne':('', '', '1939-11-09', 'dedicated', 'National Register form: dedicated November 9, 1939, accepted December 1', ''),
+ 'greeley-county-courthouse-greeley-ne':('', '1913-07-10', '1914-05', 'completed', 'National Register form: cornerstone July 10, 1913, complete in May 1914, the county moved in May 26 to June 2', ''),
+ 'holt-county-courthouse-oneill':('', '', '1937-02-20', 'completed', 'National Register form: accepted February 20, 1937', ''),
+ 'hooker-county-courthouse-mullen':('', '', '1912-09-21', 'completed', 'National Register form: accepted September 21, 1912', ''),
+ 'howard-county-courthouse-st-paul-ne':('', '1913-06-05', '1915', 'completed', 'National Register form: cornerstone June 5, 1913; built 1912 to 1915, the old courthouse was put up for demolition in February 1915', ''),
+ 'johnson-county-courthouse-tecumseh-ne':('', '1888', '1889-07-04', 'dedicated', 'National Register form: cornerstone in the summer of 1888, dedicated July 4, 1889', ''),
+ 'kearney-county-courthouse-minden-ne':('', '1906-07-17', '1907-08-28', 'completed', 'National Register form: work began May 10, 1906, cornerstone July 17, 1906, accepted August 28, 1907', '', '1906-05-10'),
+ 'knox-county-courthouse-center-ne':('', '', '1934-10', 'completed', 'National Register form: construction commenced February 26, 1934, completed late in October, dedicated November 13', '', '1934-02-26'),
+}
