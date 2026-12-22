@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'hamburg-state-sanatorium-pa':('', '', "Looked: Western Pennsylvania Disability History and Action Consortium, 'Closing of Hamburg Center' (September 17, 2018), read in a browser: it tells of the closing on August 3, 2018 and names no architect or builder"),
+ 'homan-gerard-house-mills-yaphank':('', '', "Looked: Wikipedia, Homan-Gerard House and Mills, and Suffolk County's Yaphank Historic House Tours page (2024), both read in a browser: Wikipedia says the house is first documented in 1762 and was remodelled in 1790 by Daniel Homan Jr., its owner, and names no architect or builder; the county page only lists the tour"),
+ 'mountain-iron-carnegie-library-mn':('', '', "Looked: The library's About page (mipl.specialdistrict.org/about), read in a browser: it shows only the start of the library's mission statement and names no architect or builder"),
+ 'sotterley-hollywood':('', '', "Looked: Wikipedia, Sotterley (Hollywood, Maryland), and the home page of sotterley.org, both read in a browser: Wikipedia gives 'Built 1703' and a c. 1717 post-in-ground first phase and names no architect or builder; the site's home page tells of visiting only"),
+ 'southwick-hall-lowell-textile-school':('', '', "Looked: Clio, Lowell Textile School (theclio.com/tour/1100/9), read in a browser: it says the school moved to Southwick Hall in 1903 thanks to Frederick Fanning Ayer's gift of more than $150,000 and names no architect or builder"),
+ 'stamford-carnegie-library-tx':('', '', "Looked: SAH Archipedia, Stamford Carnegie Library (node 84940), read in a browser: 1910, a two-story building of tawny brick over a raised basement of rock-faced limestone, Ionic portico; it names no architect or builder. The city's library page (stamfordtx.org/library) answers that the page cannot be found"),
+}
