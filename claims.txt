@@ -1594,3 +1594,4 @@ released 20261222T082034 aa88
 conf 20261222T212100 0cb0
 skip ny:85002325 20261222T212308 0cb0 onatlas pultneyville-gates-hall
 skip ny:74001303 20261222T212311 0cb0 onatlas north-blenheim-historic-district
+skip ny:08000659 20261222T212325 0cb0 onatlas geneseo-historic-district
