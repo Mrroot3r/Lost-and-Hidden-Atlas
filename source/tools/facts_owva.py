@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bickham-covered-bridge-huntsville':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'blackburn-wesner-covered-bridge-slate-run':{'cost':('$378', 'Metro Parks: the bridge cost $378 when it was built in 1885'), 'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'chambers-road-covered-bridge-olive-green':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'charles-holliday-covered-bridge-millersport':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'cox-covered-bridge-vinton-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'culbertson-covered-bridge-union-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'george-hutchins-covered-bridge-lancaster':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'governor-bebb-covered-bridge-okeana':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'harshaville-covered-bridge-adams-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'hizey-covered-bridge-pickerington':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'jasper-road-covered-bridge-germantown':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'kirker-covered-bridge-west-union':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'mccolly-covered-bridge-logan-county':{'cost':('$3,103.60', 'Logan County Historical Society: Anderson Green Company built it for $3,103.60 in 1876'), 'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'mclain-covered-bridge-alexandria':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'mount-olive-road-covered-bridge-allensville':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'otway-covered-bridge-scioto-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'pottersburg-covered-bridge-north-lewisburg':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'south-salem-covered-bridge-ohio':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'spain-creek-covered-bridge-north-lewisburg':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'swartz-covered-bridge-wyandot-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'west-engle-mill-covered-bridge-greene-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+}

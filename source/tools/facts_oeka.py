@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bowman-mill-covered-bridge-new-lexington':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'church-hill-road-covered-bridge-elkton':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'davis-farm-covered-bridge-licking-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'foraker-covered-bridge-graysville':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'harra-covered-bridge-watertown':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'henry-covered-bridge-washington-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'hopewell-church-covered-bridge-perry-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'indian-camp-covered-bridge-guernsey-county':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'jacks-hollow-covered-bridge-mount-perry':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'manchester-covered-bridge-olive-green':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'milton-dye-covered-bridge-jesse-owens-state-park':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'parks-covered-bridge-chalfants':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'parrish-covered-bridge-sharon':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'root-covered-bridge-decaturville':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'rosseau-covered-bridge-mcconnelsville':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'salt-creek-covered-bridge-norwich':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'scottown-covered-bridge':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'shaeffer-campbell-covered-bridge-st-clairsville':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'shinn-covered-bridge-bartlett':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'shoults-covered-bridge-fallsburg':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'skull-fork-covered-bridge-freeport':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+ 'thomas-j-malone-covered-bridge-beaver-creek-state-park':{'material':('wood', 'State historic bridge inventory (2016), which lists its material as wood')},
+}

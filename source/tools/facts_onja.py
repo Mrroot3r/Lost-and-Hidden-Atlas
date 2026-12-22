@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'ballard-road-covered-bridge-jamestown':{'material':('wood', 'Wikipedia article: built of wood with iron elements, on limestone abutments')},
+ 'bethel-new-hope-covered-bridge-new-hope-oh':{'material':('wood', 'Covered Bridges Now page: solid wood siding')},
+ 'bigelow-covered-bridge-chuckery':{'material':('wood', 'Wikipedia article: a wooden truss bridge')},
+ 'brown-covered-bridge-new-hope-oh':{'material':('wood', 'Bridges and Tunnels page: primary material timber')},
+ 'brubaker-covered-bridge-gratis':{'material':('wood', 'National Bridge Inventory: main span of wood')},
+ 'charleton-mill-road-covered-bridge-wilberforce':{'material':('wood', 'National Bridge Inventory: main span of wood')},
+ 'christman-covered-bridge-eaton':{'cost':('$4,250', 'Wikipedia article: total cost of approximately $4,250'), 'material':('wood', 'National Bridge Inventory: main span of wood')},
+ 'dixon-branch-covered-bridge-lewisburg':{'cost':('$1,824', 'The Register-Herald, August 2016: $1,824 for the bridge, abutments and grading')},
+ 'eldean-covered-bridge-troy':{'material':('wood', 'This Local Life article: mostly white pine')},
+ 'geeting-covered-bridge-lewisburg':{'cost':('$2,691', 'Wikipedia article: built in 1894 at a cost of $2,691'), 'material':('wood', 'Wikipedia article: white pine boards from Cadillac, Michigan')},
+ 'george-miller-road-covered-bridge-russellville':{'material':('wood', 'Bridges and Tunnels page: primary material timber')},
+ 'harshman-covered-bridge-fairhaven':{'cost':('$3,184', 'The Register-Herald, November 2016: original cost $3,184'), 'material':('wood', 'National Bridge Inventory: main span of wood')},
+ 'jediah-hill-covered-bridge-cincinnati':{'material':('wood', 'Wikipedia article, which calls it a wooden covered bridge')},
+ 'lynchburg-covered-bridge-ohio':{'cost':('$3,138.66', 'Bridges and Tunnels page and Wikipedia article: $3,138.66'), 'material':('wood', 'Wikipedia article, which calls it a wooden covered bridge')},
+ 'mccafferty-road-covered-bridge-vera-cruz':{'material':('wood', 'National Bridge Inventory: main span of wood')},
+ 'north-pole-road-covered-bridge-ripley':{'material':('wood', 'National Bridge Inventory: main span of wood')},
+ 'pughs-mill-black-covered-bridge-oxford-oh':{'material':('wood', 'Wikipedia article: this wooden bridge')},
+ 'roberts-covered-bridge-eaton':{'fire':('1986-08-05 rebuilt', 'The Register-Herald, April 2016: set on fire August 5, 1986, during the county fair; rededicated 1991')},
+ 'stevenson-road-covered-bridge-xenia':{'material':('wood', 'Portland Bolt project page: its wooden members had deteriorated')},
+ 'stonelick-covered-bridge-perintown':{'fire':('1991 damaged', 'Clermont County engineer leaflet: 1991, fire damaged the structure'), 'material':('wood', 'WVXU, April 2015: 57 percent of the original timber was used in the rebuilding')},
+ 'warnke-covered-bridge-lewisburg':{'cost':('$459', 'Wikipedia article: the original cost of the bridge was $459'), 'material':('wood', 'National Bridge Inventory: main span of wood')},
+}
