@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'benewah-county-courthouse-st-maries':{'cost':('$87,990', 'National Register form'), 'material':('brick; terracotta', 'National Register form'), 'style':('Classical Revival', 'National Register form')},
+ 'bonneville-county-courthouse-idaho-falls':{'material':('concrete; sandstone', 'National Register form')},
+ 'boundary-county-courthouse-bonners-ferry':{'material':('concrete', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'caribou-county-courthouse-soda-springs':{'cost':('$68,990', 'Courthouses.co'), 'material':('brick', 'National Register form'), 'style':('Classical Revival', 'National Register form')},
+ 'cassia-county-courthouse-burley':{'material':('brick; terracotta', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'coeur-dalene-city-hall-old':{'cost':('$35,420', 'National Register form'), 'material':('brick', 'National Register form'), 'now':('restaurant and businesses', "A newspaper's description of 2015")},
+ 'elmore-county-courthouse-mountain-home':{'material':('sandstone', 'National Register form'), 'style':('Classical Revival', 'National Register form')},
+ 'franklin-county-courthouse-preston':{'cost':('$135,000', 'National Register form'), 'material':('concrete', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'fremont-county-courthouse-st-anthony':{'material':('brick', 'National Register form'), 'style':('Neo-Classical Revival', 'National Register form')},
+ 'gem-county-courthouse-emmett':{'cost':('$66,276', 'National Register form'), 'material':('concrete', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'jerome-county-courthouse-jerome':{'material':('brick; terracotta', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'kootenai-county-courthouse-coeur-dalene':{'material':('brick; terracotta', 'National Register form'), 'style':('Georgian Revival', 'National Register form')},
+ 'lemhi-county-courthouse-salmon':{'material':('brick', 'National Register form'), 'style':('Classical Revival', 'National Register form')},
+ 'madison-county-courthouse-rexburg':{'material':('brick', 'National Register form'), 'style':('Beaux Arts', 'National Register form')},
+ 'moscow-city-hall-idaho':{'built_as':('post office and federal courthouse', 'National Register form'), 'material':('brick; terracotta', 'National Register form'), 'now':('city hall', 'Wikipedia: Moscow City Hall (Idaho)')},
+ 'oneida-county-courthouse-malad-city':{'material':('brick; terracotta', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'owyhee-county-courthouse-murphy':{'material':('brick', 'National Register form'), 'style':('Art Deco', 'National Register form')},
+ 'payette-city-hall-and-courthouse':{'material':('brick', 'National Register form'), 'now':('vacant', 'Payette County history pages (payettecounty.info)'), 'style':('Neo-Classical Revival', 'National Register form')},
+ 'pierce-courthouse-idaho':{'cost':('$3,700', 'National Register form'), 'material':('log', 'National Register form')},
+ 'power-county-courthouse-american-falls':{'material':('brick', 'National Register form'), 'style':('Classical Revival with Prairie details', 'National Register form')},
+ 'teton-county-courthouse-driggs':{'material':('brick', 'National Register form'), 'now':('privately owned', 'Trout Architects and Wikipedia'), 'style':('Classical Revival with Prairie details', 'National Register form')},
+ 'washington-county-courthouse-weiser':{'fire':('1938-02 replaced', 'National Register form'), 'material':('concrete', 'National Register form'), 'style':('Moderne / Art Deco', 'National Register form')},
+}
