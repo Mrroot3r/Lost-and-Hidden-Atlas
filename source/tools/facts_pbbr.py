@@ -13,7 +13,6 @@ FACTS={
  'hillig-castle-liberty':{'material':('stone', 'Wikipedia: made entirely of local Neversink River stone')},
  'king-memorial-fountain-albany':{'cost':('$20,000', 'Waymarking: Henry L. King left $20,000 for the memorial')},
  'laurel-glen-mausoleum-cuttingsville':{'material':('granite', 'University of Vermont: constructed entirely of smooth faced granite')},
- 'nipper-albany':{'height':('28 ft', 'Albany Institute of History and Art: twenty-eight feet tall')},
  'old-chapel-umass-amherst':{'material':('granite; sandstone', 'Wikipedia: primarily granite, with sandstone trim')},
  'poets-seat-tower-greenfield':{'height':('46 ft', 'Scenes from the Trail: a 46-foot sandstone observation tower'), 'material':('sandstone', 'Wikipedia: a 1912 sandstone observation tower')},
  'retreat-tower-brattleboro':{'height':('65 ft', 'Masonry Magazine: the Gothic-style, 65-foot tower')},

@@ -7,7 +7,7 @@ from data_b import N
 from data_ma import W
 def L(a,b): return [a,b]
 def REG(n,t): return ['National Register record: '+t,'https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
-BATCH={'key':'vt_zjfb','label':'Southern Vermont and northwest Connecticut (wide pass)','added':'2026-12-23 04:27'}
+BATCH={'key':'vt_zjfb','label':'Southern Vermont and northwest Connecticut (wide pass)','added':'2026-12-23 05:14'}
 PLACES=[
 N('laurel-glen-mausoleum-cuttingsville','Laurel Glen Mausoleum','Shrewsbury (Cuttingsville)','vtc','burial','standing',43.48544,-72.87929,'exact','public','drive','cemeteries','1880–1882',
   'A marble man in mourning clothes is climbing the steps of a tomb beside Route 103, with a wreath and a key in his hands. He is John P. Bowman, a tanner who grew rich selling leather to the army in the Civil War and had lost both his daughters and his wife by 1880. He had the tomb built for them, and then built a house straight across the road so that he could sit and look at it. Ten thousand people came in the first year. There was an usher and a guest book.',
@@ -88,7 +88,7 @@ N('merwinsville-hotel-gaylordsville','Merwinsville Hotel','New Milford (Gaylords
   look='Three storeys of clapboard right against the tracks, with a two-storey porch along the side where the passengers got down.',
   hook='He made the railroad stop for dinner for thirty years.',
   accn='Kept by volunteers at 1 Brown\'s Forge Road. Open for tours on Sunday afternoons in July and August, and at other times by appointment. The tracks are in use: stay off them.',
-  links=[W('Merwinsville Hotel'),L('Merwinsville Hotel: plan a trip','https://www.merwinsvillehotel.org/contact-us/plan-a-trip/'),REG('77001398','Merwinsville Hotel')],brick='?',hours='Sun afternoons, July and August; or by appointment'),
+  links=[W('Merwinsville Hotel'),L('Merwinsville Hotel: plan a trip','https://www.merwinsvillehotel.org/contact-us/plan-a-trip/'),REG('77001398','Merwinsville Hotel')],brick='some',bcol='red',hours='Sun afternoons, July and August; or by appointment'),
 N('norfolk-world-war-memorial-ct','World War I Memorial','Norfolk','ct','curio','standing',41.99453,-73.20225,'exact','public','walk','','1921',
   'Norfolk asked for a war memorial with no statue on it, made of local stone, simple, and big enough to say something about war. Alfredo S. G. Taylor, a New York architect who spent his summers here and designed more than thirty buildings in the town, gave them this in 1921: three legs of granite that curve up to one point, with a bell hung underneath.',
   look='Fifteen feet of rough granite on a grass triangle, with stone benches built into it. The bell is a copy of the Liberty Bell.',

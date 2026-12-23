@@ -7,16 +7,9 @@
 from data_b import N
 from data_ma import W
 def L(a,b): return [a,b]
-BATCH={'key':'hud_wvya','label':'Around Albany and the Catskills, New York (wide pass)','added':'2026-12-23 04:27'}
+BATCH={'key':'hud_wvya','label':'Around Albany and the Catskills, New York (wide pass)','added':'2026-12-23 05:14'}
 def REG(n,t): return ['National Register record: '+t,'https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
 PLACES=[
-N('nipper-albany','Nipper, the RCA dog','Albany','alb','curio','standing',42.66421,-73.74286,'exact','view','drive','','1900; dog 1958',
-  'A white terrier 28 feet tall, with black ears and a cocked head, has sat on the roof of a warehouse on North Broadway since 1958. He is the dog of the old RCA trademark, listening to the phonograph. The building under him is a reinforced-concrete warehouse of 1900, built for the American Gas Meter Company and done up in 1958 for an appliance distributor that sold RCA goods. W. L. Stensgaard of Chicago made the dog on a steel skeleton. He came to Albany by rail in five pieces, and the Albany ironworks of James McKinney lifted him up with a ten-storey crane.',
-  look='Four tons of dog, head on one side, four floors above the street. The real Nipper lived in England in the 1800s and was painted listening to a gramophone. The warehouse below him was empty in 2026, with a red placard warning firefighters of danger inside.',
-  hook='A four-ton dog, shipped to Albany in five pieces.',
-  accn='Look from the street and the sidewalks round 991 Broadway; he can be seen from the highway too. The warehouse is private, unused and marked as unsafe (Associated Press, April 2026): stay out of it. Its future was undecided then, though nobody was seriously talking of moving the dog.',
-  links=[L('Albany Institute: Nipper','https://www.albanyinstitute.org/online-exhibition/50-objects/section/nipper'),L('Society for Commercial Archeology: 991 Broadway','https://sca-roadside.org/991-broadway/'),L('Associated Press, on WCAX, April 30, 2026','https://www.wcax.com/2026/04/30/nipper-stay-future-beloved-dog-statue-new-york-warehouse-is-up-air/')],
-  brick='no',bcol='maybe',builder='James McKinney & Co.',archw='The Society for Commercial Archeology: McKinney & Company of Albany put the dog up'),
 N('king-memorial-fountain-albany','King Memorial Fountain (Moses)','Albany','alb','curio','standing',42.65500,-73.77008,'exact','public','walk','','1893',
   'Moses stands on a pile of rock in Washington Park and strikes water from it. Henry L. King left $20,000 for a public memorial to his father, Rufus H. King, a merchant and banker in the city, and the fountain was put up in 1893, about fifteen years after Henry died. J. Massey Rhind was the sculptor. The boulders were brought from Storm King Mountain on the Hudson.',
   look='Moses at the top with his staff raised, and four figures on the rock below him: a mother feeding her child, a young woman with a water jug, a man with sword and shield, and an old man with a staff. They stand for infancy, youth, manhood and old age. The bronze plaque at ground level in front carries the names and the date.',
@@ -103,7 +96,6 @@ N('kimlin-cider-mill-poughkeepsie','Kimlin Cider Mill','Poughkeepsie','midh','in
   links=[W('Kimlin Cider Mill'),REG('03000020','Kimlin Cider Mill')],brick='no',bcol='none'),
 ]
 PIN_NOTES={
- 'nipper-albany':'Moved to the white figure on the corner of the warehouse roof, seen on the state aerial.',
  'king-memorial-fountain-albany':'The fountain basin seen on the state aerial, 7 m from the Waymarking position.',
  'robert-burns-statue-albany':'The coordinate in Wikipedia; the ring path round the statue shows there on the state aerial.',
  'graceland-cemetery-receiving-vault-albany':'The Register list coordinate; the vault building shows under it on the state aerial.',

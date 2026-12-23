@@ -2,11 +2,11 @@
 state: Massachusetts
 region: berk, pv
 date: 2026-12-23
-places: 28
+places: 27
 file: data_berk_smwz.py
 
 ## What this batch is
-Twenty-eight places in the northern and middle Berkshires, on the Mohawk Trail and in the Pioneer Valley, Massachusetts: monuments and towers, mills, churches, bridges, two cemeteries and two rock places. One of three lists made by one "wide" pass outward from Albany that the owner asked for (`hud_wvya` and `vt_zjfb` are the others). Sources: Wikipedia, National Register forms (Coleman Bridge, Phillips and Norad mills), iBerkshires, the Greenfield Recorder, Historic North Adams, Rural Intelligence, the National Park Service, Waymarking, Berkshires Outside, the Western Mass Hilltown Hikers and the places' own pages. Every pin was looked at on the state's 2023 bare-tree aerial; about half moved. Not checked: anything on the ground; how you walk in to Stafford Hill; where to park for Rattlesnake Gutter; opening days at the Ramsdell library, Lenox Station and Poet's Seat; service times; how the Phillips mill is used. The Balance Rock pin is the park's map point, about 100 m from the parking lot: the rock itself could not be picked out. Red brick stays '?' for the South Mountain hall: Wikimedia would not hand over its picture that night. The White Church at Blandford still waits for a picture for the same reason (one of its two candidates is heavily recoloured).
+Twenty-seven places in the northern and middle Berkshires, on the Mohawk Trail and in the Pioneer Valley, Massachusetts: monuments and towers, mills, churches, bridges, two cemeteries and two rock places. One of three lists made by one "wide" pass outward from Albany that the owner asked for (`hud_wvya` and `vt_zjfb` are the others). Sources: Wikipedia, National Register forms (Coleman Bridge, Phillips and Norad mills), iBerkshires, the Greenfield Recorder, Historic North Adams, Rural Intelligence, the National Park Service, Waymarking, Berkshires Outside, the Western Mass Hilltown Hikers and the places' own pages. Every pin was looked at on the state's 2023 bare-tree aerial; about half moved. Not checked: anything on the ground; how you walk in to Stafford Hill; where to park for Rattlesnake Gutter; opening days at the Ramsdell library, Lenox Station and Poet's Seat; service times; how the Phillips mill is used. The Balance Rock pin is the park's map point, about 100 m from the parking lot: the rock itself could not be picked out. The White Church at Blandford still waits for a picture, because Wikimedia refused that night (one of its two candidates is heavily recoloured).
 
 **How they rank for the owner (S is best). The place pages say nothing of this.**
 
@@ -20,7 +20,6 @@ Twenty-eight places in the northern and middle Berkshires, on the Mohawk Trail a
 | A | Beaver Mill, North Adams | Stone below, brick above |
 | A | Mount Greylock tower | 93 feet of granite with carving up high |
 | A | Old Stone Church, Lanesborough | Stone Gothic with wooden spikes |
-| A | Mammoth Cheese monument, Cheshire | The funny story |
 | A | Bardwell's Ferry Bridge | 198-foot iron lens in a deep valley; closed |
 | A | Old Chapel, Amherst | Detail high up, 44 bells |
 | A | Hail to the Sunrise, Charlemont | Odd: a white lodge's idea of a Mohawk |

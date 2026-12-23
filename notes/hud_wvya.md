@@ -2,17 +2,16 @@
 state: New York
 region: alb, cat, hud, midh, mohw, sar
 date: 2026-12-23
-places: 15
+places: 14
 file: data_hud_wvya.py
 
 ## What this batch is
-Fifteen places outward from Albany, New York, nearest first: four in the city (Nipper, the Moses fountain, the Burns statue and the Graceland receiving vault), the Boot Monument at Saratoga, the Red Rock in Columbia County, Beardslee Castle, seven in the Catskills and at Rhinebeck, and the Kimlin Cider Mill at Poughkeepsie. It is one of three lists made by one "wide" pass that the owner asked for (whole categories, one look per place, a day's drive round Albany); the others are `berk_smwz` and `vt_zjfb`. Sources: Wikipedia, the Albany Institute, the Society for Commercial Archeology, an Associated Press story of April 30, 2026, Waymarking, the Governor's lists of Register nominations, the National Park Service, Hudson Valley One, Chronogram, NYS Music and the places' own pages, all read with `page.py` and `wiki_raw.py`. Every pin was looked at on the state's bare-tree aerial; three moved by more than 100 m (Hillig's Castle, the Woodstock church, the Vosburg mill). Not checked: anything on the ground; the visiting hours of Graceland Cemetery; who owns the Red Rock; service times at the Woodstock church; whether the Maverick grounds are open between concerts; what the Vosburg and Kimlin buildings are like today. Red brick was settled from pictures or a source for all but Hillig's Castle; three have a picture from Commons chosen by looking (Nipper, the Moses fountain, the Woodstock church), and Commons has none for Hillig's Castle, the Vosburg mill, the Graceland vault or the Red Rock.
+Fourteen places outward from Albany, New York, nearest first: three in the city (the Moses fountain, the Burns statue and the Graceland receiving vault), the Boot Monument at Saratoga, the Red Rock in Columbia County, Beardslee Castle, seven in the Catskills and at Rhinebeck, and the Kimlin Cider Mill at Poughkeepsie. It is one of three lists made by one "wide" pass that the owner asked for (whole categories, one look per place, a day's drive round Albany); the others are `berk_smwz` and `vt_zjfb`. Sources: Wikipedia, the Albany Institute, the Society for Commercial Archeology, an Associated Press story of April 30, 2026, Waymarking, the Governor's lists of Register nominations, the National Park Service, Hudson Valley One, Chronogram, NYS Music and the places' own pages, all read with `page.py` and `wiki_raw.py`. Every pin was looked at on the state's bare-tree aerial; three moved by more than 100 m (Hillig's Castle, the Woodstock church, the Vosburg mill). Not checked: anything on the ground; the visiting hours of Graceland Cemetery; who owns the Red Rock; service times at the Woodstock church; whether the Maverick grounds are open between concerts; what the Vosburg and Kimlin buildings are like today. Red brick was settled from pictures or a source for all but Hillig's Castle; two have a picture from Commons chosen by looking (the Moses fountain, the Woodstock church), and Commons has none for Hillig's Castle, the Vosburg mill, the Graceland vault or the Red Rock.
 
 **How they rank for the owner (S is best), from the owner's own list of tastes. The place pages say nothing of this.**
 
 | Rank | Place | Why |
 |---|---|---|
-| S | Nipper, Albany | A 28-foot dog on a roof, in plain sight; made for a long lens; the building's future is undecided |
 | S | Boot Monument, Saratoga | A monument to a traitor's leg that will not say whose it is |
 | S | Brunel Sculpture Garden, Boiceville | 30-foot concrete giants beside Route 28; the artist's ashes are in one |
 | A | The Red Rock | A painted boulder with a marble column on it, and the town that was called Pilfershire |
@@ -31,7 +30,10 @@ Fifteen places outward from Albany, New York, nearest first: four in the city (N
 |---|---|---|---|
 | Church of St. John the Evangelist: what is left | Stockport, NY (Register 72000827) | The wooden church was sold in 2017, taken down in 2018 and 2019. Wikipedia: about 2,200 burials since 1821 and one of the county's two original lychgates | Whether the lychgate still stands |
 | Platte Clove Post Office | Platte Clove, NY (Register 05000637) | 1885, tiny | A source that describes it |
+| Coloured tiles in a road, Washington Park | Albany, NY; no position yet | Reported by the owner from the ground, December 2026: old tiles of several colours, laid like a puzzle cube, showing under the asphalt in the middle of a park road; thought to be early 1900s. The brick path under the grass reported with it is on the Atlas as `washington-park-buried-brick-walk` | The spot (a pin or a photograph), and a source on how the park's roads were paved |
 | Clarksville Cave | Clarksville, NY | Cave open to the public | Its manager's page on access, and a history to it |
+
+The owner looked at a picture of every place on December 23, 2026 and took out two of the pass's 58: Nipper, the RCA dog on the warehouse at 991 Broadway in Albany, and the Mammoth Cheese monument in Cheshire, Massachusetts. Do not add them again. The rule given with it: old buildings and old odd things are wanted, an old monument too; a newer monument to something old, or a big statue, is not.
 
 Not leads, because they are gone or the Atlas has them: Victory Mills, Victory, NY (burned May 31, 2025, then demolished); St. Mary's of the Mountain, Hunter, NY (razed April 12, 2017); the Zoller-Frasier and Lunn-Musser barns (see `barn_ny_rbny`); Amsterdam City Hall (already on the Atlas).
 

@@ -8,7 +8,7 @@ from data_b import N
 from data_ma import W
 def L(a,b): return [a,b]
 def REG(n,t): return ['National Register record: '+t,'https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
-BATCH={'key':'berk_smwz','label':'Berkshires and Pioneer Valley, Massachusetts (wide pass)','added':'2026-12-23 04:27'}
+BATCH={'key':'berk_smwz','label':'Berkshires and Pioneer Valley, Massachusetts (wide pass)','added':'2026-12-23 05:14'}
 PLACES=[
 N('stafford-hill-memorial-cheshire','Stafford Hill Memorial','Cheshire','berk','curio','standing',42.57455,-73.11544,'exact','view','walk','','1927',
   'A round stone tower on eight arches stands by itself near the top of a farm ridge in Cheshire. It is a copy of the old stone tower at Newport, Rhode Island, and it is a tomb: Colonel Joab Stafford lies in the middle of it. Stafford came from Newport, surveyed this land in 1766, bought 200 acres and led a militia company from here to the Battle of Bennington in 1777. He died in 1802. The Sons of the American Revolution put the tower over him in 1927.',
@@ -36,12 +36,6 @@ N('old-stone-church-lanesborough','Old Stone Church (St. Luke\'s, now Hinterland
   accn='Private: it is let as lodging and for events. On Route 7 north of the village. Look from the road unless you have booked.',
   links=[W('St. Luke\'s Episcopal Church (Lanesborough, Massachusetts)'),L('Rural Intelligence: Hinterland Hall','https://ruralintelligence.com/road-trips/modern-conversion-hinterland-hall-rises-from-the-old-stone-church'),L('iBerkshires: St. Luke\'s at 250','https://www.iberkshires.com/story/54740/St.-Luke-s-Celebrates-250-Years-Restoring-Organ-Windows-Of-Old-Church.html'),REG('72000127','St. Luke\'s Episcopal Church')],
   conf='mixed',brick='no',bcol='none'),
-N('cheshire-mammoth-cheese-monument','Mammoth Cheese monument','Cheshire','berk','curio','standing',42.56227,-73.15782,'exact','public','drive','','cheese 1801–1802',
-  'John Leland, the Baptist preacher in Cheshire, was a keen supporter of Thomas Jefferson. He got the farmers of the town to pool the milk of about 900 cows and make one enormous cheese for the new president, squeezed in a cider press because nothing else was big enough. Jefferson had it by the start of 1802. Its weight is given as 1,235 pounds, and as 1,255. The monument is a concrete cheese press with a plaque to Leland.',
-  look='A concrete cheese press at Church and School streets. A second monument, a big wheel of cheese by the artist Brent Whitney, was unveiled in June 2021 beside the rail trail on Church Street.',
-  hook='A concrete monument to a 1,235-pound cheese for the president.',
-  accn='At a street corner in the village, free to walk up to. The Ashuwillticook Rail Trail passes close by.',
-  links=[W('Cheshire Mammoth Cheese'),L('Waymarking: Monument to Jefferson\'s Mammoth Cheese','https://waymarking.com/waymarks/wmEV1B_Monument_to_Jeffersons_Mammoth_Cheese_Cheshire_MA'),L('iBerkshires: the new monument, 2021','https://www.iberkshires.com/story/65202/Cheshire-Unveils-New-Monument-to-the-Big-Cheese-.html')],conf='mixed',brick='no'),
 N('quaker-meetinghouse-adams','Quaker Meeting House','Adams','berk','worship','standing',42.62710,-73.12565,'exact','open','walk','cemeteries','1782–1784',
   'Quakers from Rhode Island settled Adams in the 1760s and built this plain meeting house in the early 1780s; sources give 1782 and 1784. It had one door for men and one for women, and part of the wall between them inside could be moved. Meetings ended in 1842. Susan B. Anthony was born in the town in 1820.',
   look='A bare two-storey clapboard box with plank doors and shutters, on the high ground of the Maple Street Cemetery. The grass near it is full of Quaker graves with no stones, which was their custom.',
@@ -113,7 +107,7 @@ N('south-mountain-concert-hall-pittsfield','South Mountain Concert Hall','Pittsf
   'Elizabeth Sprague Coolidge loved chamber music and could pay for it. She first had her own quartet play at home, and in 1918 built this hall for it on a wooded hill outside Pittsfield. It looks like a country church. Bartok, Stravinsky and Schoenberg all had new pieces played here.',
   look='A long wooden hall with a hipped roof and a cupola, set in 200 acres of woods.',
   accn='Run by a nonprofit. Wikipedia says its woods are open all year as a nature preserve; that was not found on a page of the hall\'s own, so ask first. The hall itself is for concert days.',
-  links=[W('South Mountain Concert Hall'),REG('73001943','South Mountain Concert Hall')],brick='?'),
+  links=[W('South Mountain Concert Hall'),REG('73001943','South Mountain Concert Hall')],brick='some',bcol='red'),
 N('east-lawn-cemetery-williamstown','East Lawn Cemetery and Burbank Chapel','Williamstown','berk','burial','standing',42.70897,-73.19474,'exact','public','walk','cemeteries','1842; chapel 1937',
   'Williamstown\'s third burying ground, begun in 1842 when the old one was filling up. Near the gate is a small Gothic chapel designed in 1935 by Frank Rushmore Watson and dedicated in 1937. A man from Pottstown, Pennsylvania, paid for it because his mother came from an old family here.',
   look='The chapel by the entrance, and the older stones on the ground given by Asahel Foote.',
@@ -176,7 +170,6 @@ PIN_NOTES={
  'greylock-war-memorial-tower':'The base of the tower seen on the state aerial.',
  'balance-rock-lanesborough':'The map point for the park, about 100 m west of the parking lot that shows on the bare-ground LiDAR. The rock itself was not picked out, so the pin is only near it.',
  'old-stone-church-lanesborough':'The church seen on the state aerial west of Route 7. The coordinate in Wikipedia is 7 km too far north.',
- 'cheshire-mammoth-cheese-monument':'The Waymarking position; it falls on the street corner on the state aerial.',
  'quaker-meetinghouse-adams':'Moved 40 m from the coordinate in Wikipedia to the building in the cemetery, seen on the state aerial.',
  'phillips-woolen-mill-adams':'The address point; the long mill roof shows there on the state aerial.',
  'norad-mill-north-adams':'The address point; the mill shows there on the state aerial.',
