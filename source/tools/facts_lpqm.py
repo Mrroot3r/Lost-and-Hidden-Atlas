@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'elks-building-bellingham':{'material':('brick; stone', 'National Register form: faced with buff colored Roman brick with light toned stone trim')},
+ 'elks-building-olympia':{'material':('concrete; brick; terracotta', 'The 1988 inventory form: four story concrete structure with a brick veneer and blue and white terra cotta')},
+ 'elks-building-vancouver-wa':{'material':('brick', 'National Register form: three-story brick with panels of multi-colored brick in geometric patterns')},
+ 'elks-temple-bremerton':{'material':('wood; brick; terracotta', 'National Register form: wood frame construction with a brick veneer, terra cotta arches and medallions')},
+ 'falls-city-masonic-hall-fall-city':{'material':('wood', 'National Register form: two-story wood frame hall with rustic and shiplap siding')},
+ 'green-lake-masonic-lodge-seattle':{'material':('brick; terracotta', 'City of Seattle historic sites survey: clad in brown wire-cut brick with extensive terra cotta trim')},
+ 'ioof-public-hall-stanwood':{'material':('wood', 'National Register form: two-story wooden falsefront building with drop siding')},
+ 'masonic-hall-farmington':{'material':('wood', 'National Register form: wood frame hall with patterned shingles and jigsaw ornament')},
+ 'masonic-hall-north-bend':{'material':('concrete', 'HistoryLink essay 2384: two-story concrete building')},
+ 'masonic-hall-skykomish':{'material':('wood', 'HistoryLink essay 2387: wood frame, two and one-half stories')},
+ 'masonic-lodge-campbell-building-kirkland':{'material':('brick; cast iron', 'National Register form: brick in common bond with cast iron columns; Wikipedia: pressed-tin cornice and window caps'), 'now':('shops, with the Masonic lodge upstairs', 'Wikipedia: the lodge uses the upper floor; the 1982 Register form: first floor rented to small businesses')},
+ 'masonic-lodge-centralia':{'material':('brick', 'National Register form for the downtown district describes a red brick building of timber beam and column on concrete')},
+ 'masonic-temple-hoquiam':{'material':('concrete; brick; stone', 'National Register form: poured concrete frame faced in raked Rugby brick, Caen stone portal')},
+ 'masonic-temple-hotel-maison-yakima':{'material':('brick; terracotta', 'National Register form lists reinforced concrete foundation, brick walls, slate roof and terra cotta'), 'now':('hotel', 'City of Yakima page: Hotel Maison opened in December 2015')},
+ 'masonic-temple-port-angeles':{'material':('wood; concrete block; brick', 'National Register form: wood frame faced in rusticated concrete blocks, windows framed with brick surrounds')},
+ 'masonic-temple-tenino':{'material':('sandstone', 'National Register form for the downtown district: two-story sandstone building of smooth and rough-cut blocks')},
+ 'naval-lodge-elks-building-port-angeles':{'material':('concrete; brick; terracotta', 'National Register form: reinforced concrete surfaced with a veneer of brick, tile hip roof, terra cotta')},
+ 'odd-fellows-hall-148-carnation':{'material':('wood', 'National Register form: wood frame with shiplap siding and a gambrel roof of cedar shingles')},
+ 'odd-fellows-hall-cheney':{'material':('brick; fieldstone', 'National Register form: load-bearing brick walls on a foundation of rough basalt fieldstone, cast iron storefront')},
+ 'opera-house-odd-fellows-hall-colville':{'material':('brick; stone', 'National Register form: brick exterior bearing walls on concrete foundations, cast stone finishes')},
+ 'prince-hall-masonic-temple-seattle':{'material':('brick; stone', 'City of Seattle landmark nomination: variegated rug-cut brick with cast stone trim')},
+ 'queen-anne-masonic-lodge-seattle':{'built_as':('telephone exchange', 'City of Seattle landmark nomination: built in 1905 as the Garfield exchange'), 'material':('brick; concrete', 'City of Seattle landmark nomination: brick, the front a heavily painted concrete surface, the sides painted')},
+ 'washington-hall-seattle':{'material':('wood; brick; stucco', 'National Register form: wood frame building clad in red brick, parapet clad in textured stucco')},
+}
