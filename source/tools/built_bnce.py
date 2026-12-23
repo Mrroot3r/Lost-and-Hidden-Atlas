@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'brown-covered-bridge-shrewsbury':('', '', '', '', 'Later: NHL paper PDF returned HTTP 404; Wikipedia gives only 1880.', ''),
+ 'catoosa-county-courthouse-ringgold-ga':('', '', '1939-09-02', 'dedicated', "National Register form (npgallery GetAsset 82a76f0d): 'Construction was begun on Monday, October 3, 1938'; the courthouse was 'officially opened to the public with a dedication and open house on Saturday, September 2, 1939' after an almost two month delay in finishing.", '', '1938-10-03'),
+ 'furnas-county-courthouse-beaver-city':('', '', '', '', "Looked: Read Courthouses.co: covers the county's earlier courthouses; no cornerstone or dedication date for the 1949-1950 building.", ''),
+ 'george-underhill-house-locust-valley':('', '', '', '', 'Looked: Read Wikipedia: c. 1790 only; no start or finish date.', ''),
+ 'grover-cleveland-home-westland-princeton':('', '', '', '', 'Looked: Read Wikipedia and the NHL form: 1850s only; no start or finish date.', ''),
+ 'holmes-creek-covered-bridge-charlotte':('', '', '', '', 'Looked: Read Wikipedia: c. 1870 only; no start or finish date.', ''),
+ 'honeymoon-covered-bridge-jackson':('', '', '', '', 'Looked: Read Wikipedia: about 1876 only; no start or finish date.', ''),
+ 'ironton-lodge-hall':('', '', '', '', 'Looked: Read the National Register form (50 pages) and Wikipedia: built 1873 by C. W. Forster for $8,000; no cornerstone, start or finish date.', ''),
+ 'johnson-county-courthouse-wrightsville-ga':('', '', '', '', "Later: Wikipedia returned HTTP 429; the National Register form (2 pages) gives only 'Date of Construction: 1895'.", ''),
+ 'lydia-pinkham-house-lynn':('', '', '', '', 'Looked: Read the Landmark form and Wikipedia: no cornerstone, start or finish date for the house.', ''),
+ 'maple-hill-farm-norwich':('', '', '', '', 'Later: Wikipedia returned HTTP 429; SAH Archipedia is not reachable from the shell.', ''),
+ 'marion-county-courthouse-marion-ks':('', '', '', '', 'Looked: Read Wikipedia and Courthouses.co: built 1906 only; no cornerstone or dedication date.', ''),
+ 'mille-lacs-county-courthouse-milaca':('', '', '', '', 'Later: mncourts.gov courthouse history returned HTTP 403; Wikipedia gives only 1923.', ''),
+ 'moffatt-ladd-house-portsmouth':('', '', '', '', 'Looked: Read Wikipedia and the NHL form: built 1763 only; no start or finish date.', ''),
+ 'north-oriental-covered-bridge-meiserville':('', '', '', '', 'Later: Wikipedia returned HTTP 429; not otherwise read.', ''),
+ 'odd-fellows-lodge-goldsboro':('', '', '', '', 'Looked: Read Wikipedia: built 1906 only; no cornerstone or opening date.', ''),
+ 'pinnacle-mountain-fire-tower-unicoi':('', '', '', '', 'Looked: Read the Tennessee Eastman Hiking Club page: c.1930 only; no start or finish date.', ''),
+ 'ransom-gillis-house-detroit':('', '', '', '', 'Looked: Read Wikipedia and Historic Detroit: both give only the year 1876 (opened 1876); no cornerstone, groundbreaking or finish date.', ''),
+ 'van-dyne-civic-building-troy':('', '', '', '', 'Looked: Read Wikipedia and HMdb: built 1894 only; HMdb dates are later gifts to the town (1914, 1916).', ''),
+ 'whitehead-light-st-george':('', '', '', '', 'Looked: Read Wikipedia and Lighthousefriends: tower built 1852 after the Lighthouse Board formed; no month or day for start or finish.', ''),
+ 'wright-county-courthouse-clarion':('', '', '', '', 'Looked: Read the National Register form (3 pages) and Courthouses.co: years 1891-1892 only; no cornerstone or dedication date.', ''),
+}
