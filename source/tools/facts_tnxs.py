@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'dakota-state-romanesque-halls-madison':{'built_as':('college buildings', 'Madison Historic District form 76001742'), 'style':('Romanesque', 'Madison Historic District form 76001742')},
+ 'first-baptist-lauderdale-selma':{'built_as':('church', 'Register form and church history'), 'material':('stone', 'Old Town Historic District form 03001137, building 343: rough-cut stone; built of stone'), 'now':('church', "First Baptist Church of Selma's own pages"), 'style':('High Victorian Gothic', 'Old Town Historic District form 03001137, building 343')},
+ 'indian-mound-park-dauphin-island':{'built_as':('shell middens', 'Wikipedia and Outdoor Alabama: prehistoric shell middens, Mississippian period')},
+ 'old-childress-county-jail':{'built_as':('county jail', 'Courthouses.co and the 2016 nomination'), 'material':('stucco', 'Childress Commercial Historic District nomination 2016: stucco exterior'), 'now':('county adult probation office', '2016 nomination: Adult Probation Department'), 'style':('Neoclassical', 'Childress Commercial Historic District nomination 2016')},
+ 'southern-aid-society-dunbar-theater-dc':{'built_as':('insurance company offices, apartments and movie theater', 'Register form and HMdb marker'), 'material':('brick', 'Register form 86003071: four story tan brick building; secondary facades in common red brick'), 'now':('bank', 'Cinema Treasures: converted into a Wells Fargo bank'), 'style':('Italian Renaissance', 'Register form 86003071: based on Italian renaissance models')},
+ 'ybor-city-museum-ferlita-bakery':{'built_as':('bakery', 'Wikipedia: the former Ferlita Bakery building'), 'fire':('1922 replaced', 'Wikipedia, Ybor City Museum State Park: the bakery was destroyed by a fire in 1922, leaving only the brick bread oven, and was rebuilt larger'), 'material':('brick', 'Unit management plan 2016: constructed of tan brick masonry'), 'now':('museum', 'Florida State Parks brochure: the bakery opened as a museum in 1980')},
+}
