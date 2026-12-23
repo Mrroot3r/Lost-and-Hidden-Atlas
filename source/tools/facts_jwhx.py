@@ -1,0 +1,6 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'madison-carnegie-library-oh':{'built_as':('Carnegie library', "Looked: the Madison Historical Society's About page and its Capital Fund Drive page, read in a browser. They say the building was constructed as a Carnegie library in 1918 (the fund drive page says 1919), with a 1915 grant, and opened in April 1919; they name no architect and no builder."), 'now':('historical society museum', "Looked: the Madison Historical Society's About page and its Capital Fund Drive page, read in a browser. They say the building was constructed as a Carnegie library in 1918 (the fund drive page says 1919), with a 1915 grant, and opened in April 1919; they name no architect and no builder.")},
+ 'tioga-county-courthouse-wellsboro':{'material':('sandstone', "Looked: SAH Archipedia's entry (Buildings of Pennsylvania) and the Courthouses.co page for Tioga County, both read in a browser. Archipedia says the Assembly authorized borrowing for the public buildings in 1835 and gives no date for a start or a finish; Courthouses.co says built 1834-1835 and that the county minutes of 1834 were lost in a flood.")},
+}
