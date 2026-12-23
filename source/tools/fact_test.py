@@ -16,7 +16,7 @@ def ok(name,cond,extra=''):
 H='the Register form, section 7: "a two-storey limestone block"'
 P=lambda k,v,h=H: R.problem(k,(v,h))
 
-ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain','trail_look','kind'},sorted(R.KEYS))
+ok('the keys',set(R.KEYS)=={'material','style','built_as','now','fire','laid_by','masonic','lost','cost','floors','height','bricks','workers','trail','trail_len','trail_way','trail_gain','trail_look','kind','off'},sorted(R.KEYS))      # 'off': a place taken off the map (tools/off.py, tools/off_test.py; December 23, 2026)
 ok('every fact says how it is known',P('material','limestone') is None and P('material','limestone','seen') is not None and R.problem('material','limestone') is not None)
 ok('a key nobody knows is refused',P('colour','red') is not None)
 

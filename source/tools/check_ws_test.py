@@ -32,15 +32,30 @@ N('zz-wscheck-po-sorted','Made-up Post Office','Nowhere','alb','gov','standing',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-po-new','Second Made-up Post Office','Nowhere','alb','gov','standing',42.52,-73.92,'area','view','drive','','1937',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-late','Made-up Diner','Nowhere','alb','landmark','standing',42.53,-73.93,'area','view','drive','','1953',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-late-ok','Made-up Stone Chapel','Nowhere','alb','worship','standing',42.54,-73.94,'area','view','drive','','1950',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-late-tower','Made-up Mountain fire tower','Nowhere','alb','landmark','standing',42.55,-73.95,'area','view','drive','','1958',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-late-ruin','Made-up ski area','Nowhere','alb','amuse','ruins',42.56,-73.96,'area','view','drive','','1962–1980',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-off','Made-up Motel','Nowhere','alb','hotel','standing',42.58,-73.98,'area','view','drive','','1952',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-again','Made-up Motel','Nowhere','alb','hotel','standing',42.58,-73.98,'area','view','drive','','1952',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-old-site','Made-up Light','Nowhere','alb','light','standing',42.57,-73.97,'area','view','drive','','1986 rebuild; station from 1784',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 ]
-PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.'}
+PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.',
+ 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.'}
 '''
 # one of the two made-up post offices has been sorted since it was written: the fact "kind" says so
-FACTS = "FACTS={\n 'zz-wscheck-po-sorted':{'kind':('post', 'its name says what it was built as')},\n}\n"
+FACTS = "FACTS={\n 'zz-wscheck-po-sorted':{'kind':('post', 'its name says what it was built as')},\n 'zz-wscheck-off':{'off':('late', 'A test: a motel of 1952, after the year line')},\n}\n"
 
 
-def run(ws, *args):
-    p = subprocess.run([sys.executable, os.path.join(ws, 'tools', 'check.py')] + list(args), cwd=ws, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+def run(ws, *args, **env):
+    p = subprocess.run([sys.executable, os.path.join(ws, 'tools', 'check.py')] + list(args), cwd=ws, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=dict(os.environ, **env))
     return p.returncode, p.stdout
 
 
@@ -67,6 +82,23 @@ def main():
         kindw = [l for l in o.split('\n') if "the name reads as cat='post'" in l]
         check('a new place written as a government building whose name says post office is warned about', any('zz-wscheck-po-new' in l for l in kindw), o[-900:])
         check('and one that has been sorted into its kind since is not', not any('zz-wscheck-po-sorted' in l for l in kindw), kindw)
+        # The year line (December 23, 2026; tools/agerule.py): a new standing place whose every date is after 1945 is warned about,
+        # unless it is a fire tower or a covered bridge, or what is left of something; one somebody has looked at and recorded as a
+        # late building in an old style is not warned about again.
+        latew = [l for l in o.split('\n') if 'after 1945' in l]
+        check('a new standing place of 1953 is warned about', any('zz-wscheck-late:' in l for l in latew), o[-1200:])
+        check('a fire tower, a ruin and a rebuilt light on an old station are not', not any(x in l for l in latew for x in ('zz-wscheck-late-tower', 'zz-wscheck-late-ruin', 'zz-wscheck-old-site')), latew)
+        # A place taken off the map (the fact "off": tools/off.py) keeps its entry, so a second entry on the same spot is still
+        # refused, and the line says why: it was taken off, and is not to be added again.
+        again = [l for l in o.split('\n') if 'zz-wscheck-again' in l and 'zz-wscheck-off' in l]
+        check('a new entry on the spot of a place that was taken off is refused, and the line says it was taken off', any('taken off the map' in l for l in again), again or o[-900:])
+        check('a place that is off already is not warned about for its date', not any('zz-wscheck-off:' in l for l in latew), latew)
+        okf = os.path.join(T, 'ok.json')
+        with open(okf, 'w') as f: f.write('{"zz-wscheck-late-ok": "old style: a stone chapel in the Gothic manner, says the nomination"}')
+        check('a late place nobody has spoken for is warned about', any('zz-wscheck-late-ok:' in l for l in latew), latew)
+        c2, o2 = run(ws, '--workspace', CHECKED_OK=okf)
+        late2 = [l for l in o2.split('\n') if 'after 1945' in l]
+        check('and one recorded as a late building in an old style is not warned about again', not any('zz-wscheck-late-ok:' in l for l in late2) and any('zz-wscheck-late:' in l for l in late2), late2)
         check('a mistake in a list that is only in the workspace is found', c != 0 and 'zz-wscheck-test-mill' in o and 'zzwrongtag' in o, o)
         check('the folder of links it works in is cleared away afterwards', links() == before, links())
         check('nothing was written into the workspace beside the made-up list', sorted(os.listdir(ws)) == ['build', 'lidar', 'src', 'tools'] or sorted(os.listdir(ws)) == sorted(d for d in ('build', 'lidar', 'src', 'tools') if os.path.exists(os.path.join(ws, d))), os.listdir(ws))

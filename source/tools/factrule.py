@@ -53,6 +53,10 @@ FIRE=('rebuilt','damaged','replaced','ruin','burned')
 LOST=('demolished','fire','flood','storm','collapse','moved','other')
 MASONIC=('cornerstone','lodge','both')
 TRAILWAY=('one way','round trip','loop')
+# Why a place is off the map (tools/off.py; the owner, December 23, 2026): late, a standing building put up after the year
+# line that is none of the kinds that stay (tools/agerule.py); modern, a modernist or brutalist one; notwanted, anything else
+# that is "not what the Atlas is for". The place's entry and id stay in its list; the build leaves it out.
+OFF=('late','modern','notwanted')
 KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'style':"the style as a source names it, 80 characters at most (several with '; ')",
       'built_as':'what it was built as, 60 characters at most',
@@ -62,6 +66,7 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'masonic':'|'.join(MASONIC),
       'kind':"the kind of place (cat), for a place sorted after it was written: one of the app's kinds, as tools/kindrule.py lists them ('library', 'gov', 'house' ...). The build lays it over the place's cat; a place that belongs where it is carries the kind it has. A new place is written with its kind and needs none",
       'lost':"'<1964 | c1960 | 1964-03> <%s>'"%'|'.join(LOST),
+      'off':'|'.join(OFF)+": the place is taken off the map and why (late: put up after the year line and none of the kinds that stay; modern: modernist or brutalist; notwanted: not what the Atlas is for). The how says who asked and why. Written and taken back by tools/off.py, never by hand: the build leaves the place out, and its entry and id stay in its list",
       'cost':"what it cost, as the source gives it, with its money ('$85,000')",
       'floors':'a whole number, 1 to 150',
       'height':"a number and ft or m ('120 ft')",
@@ -99,6 +104,7 @@ def clean(key,value):
     if key=='kind':
         import kindrule      # the one list of kinds; asked for here and not at the top, so the tools that carry this file alone still load it
         return v.lower() if v.lower() in kindrule.KINDS else None
+    if key=='off': return v.lower() if v.lower() in OFF else None
     if key=='fire':
         ev=[]
         for p in (x.strip().lower() for x in v.split(';') if x.strip()):
@@ -188,6 +194,21 @@ def lost_parts(value):
     """(year, True when only about, how) of a lost value, or None"""
     m=re.fullmatch(r'(c?)'+_WHEN+r' (\w+)',str(value or ''))
     return (int(m.group(2)),bool(m.group(1)),m.group(5)) if m else None
+
+def off(row):
+    """why a place's facts say it is off the map ('late', 'modern', 'notwanted'), or '' when they do not"""
+    v=(row or {}).get('off') if isinstance(row,dict) else None
+    return v[0] if isinstance(v,(list,tuple)) and v and v[0] in OFF else ''
+
+def split_off(sites,facts):
+    """(the places that stay on the map, those that are off, each with off=[why, who asked and why]) from the built
+    places and the merged facts. tools/build_sites.py writes the first to build/sites.json and the second to build/off.json."""
+    kept=[]; gone=[]
+    for s in sites:
+        row=facts.get(s['id']) or {}
+        if off(row): gone.append(dict(s,off=[row['off'][0],str(row['off'][1])]))
+        else: kept.append(s)
+    return (kept,gone) if gone else (sites,[])
 
 def file_problems(name,facts,ids):
     """the lines tools/check.py prints for one facts_*.py file: a place that does not exist, a row or a value that cannot be kept"""

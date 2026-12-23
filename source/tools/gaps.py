@@ -35,6 +35,11 @@ def state_says_gone(st,reg):
         for r in reg: by.setdefault(form._words(r['n']),[]).append(str(r.get('ref','')))
         return {x for e in ix for x in by.get(form._words(e['name']),[])}
     except Exception: return set()
+def atlas():
+    """the places the Atlas has for this count: those on the map, and those taken off it (tools/off.py; build/off.json),
+    so that a listing the owner did not want is not handed out as missing and researched a second time"""
+    S=json.load(open('build/sites.json',encoding='utf-8'))
+    return S+(json.load(open('build/off.json',encoding='utf-8')) if os.path.exists('build/off.json') else [])
 def left(st,lines=None):
     """(listings left in the state, or None when it cannot be measured; the state's name or why not).
     Listings a session set aside (choose.py --skip) and those the state's index marks demolished are not counted."""
@@ -50,7 +55,7 @@ def left(st,lines=None):
     if not os.path.exists('build/sites.json'): subprocess.run([sys.executable,'tools/build_sites.py'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     reg=json.load(open(f,encoding='utf-8')); lines=claim_lines() if lines is None else lines
     skip={k.split(':',1)[1] for k in dry.skipped(lines) if k.startswith(st+':')}|state_says_gone(st,reg)
-    return dry.gaps(reg,json.load(open('build/sites.json',encoding='utf-8')),None,skip=skip),S['name']
+    return dry.gaps(reg,atlas(),None,skip=skip),S['name']
 def table_lines(st,g,dry_now,near=None,n=3,passed=()):
     """the lines choose.py and this tool print: where to go, and where not to"""
     t=dry.county_table(g); out=[]

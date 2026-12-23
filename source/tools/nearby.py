@@ -20,6 +20,13 @@ if not os.path.exists('build/sites.json'):                # a fresh workspace: m
 S=[s for s in json.load(open('build/sites.json')) if d(s['lat'],s['lon'])<=km]
 print(f'== Already in the Atlas within {km:g} km: {len(S)}')
 for s in sorted(S,key=lambda s:d(s['lat'],s['lon'])): print(f"  {d(s['lat'],s['lon']):4.1f} km {comp(s['lat'],s['lon']):2}  {s['id']}  |  {s['name']}, {s['town']}  [{s['st']}/{s['acc']}]"+("   <- a thin landmark pin from the first catalogue. If you write a full entry for this same place, give yours was='"+s['id']+"' so it replaces the pin (GUIDE.md section 4); do not leave both" if s['id'].startswith('lm-') else ''))
+# Places taken off the map (tools/off.py; build/off.json): named here so that nobody researches one and adds it a second time.
+if os.path.exists('build/off.json'):
+    O=[s for s in json.load(open('build/off.json')) if d(s['lat'],s['lon'])<=km]
+    WHY={'late':'put up after 1945 and none of the kinds of later place that stay','modern':'a modernist or brutalist building','notwanted':'not what the Atlas is for'}
+    if O:
+        print(f'== Taken off the map within {km:g} km: {len(O)}. Do not add these again; GUIDE.md section 5, rule 8 says what is wanted, and tools/off.py list says who asked for each:')
+        for s in sorted(O,key=lambda s:d(s['lat'],s['lon'])): print(f"  {d(s['lat'],s['lon']):4.1f} km {comp(s['lat'],s['lon']):2}  {s['id']}  |  {s['name']}, {s.get('town','')}  [off: {WHY.get(s['off'][0],s['off'][0])}]")
 for f,title in (('leads','OpenStreetMap leads (mapped ruins and old sites)'),('vanished','Vanished places (federal names file)'),('mines','Old mines and quarries (USGS)')):
     p='build/%s.json'%f
     if not os.path.exists(p): continue

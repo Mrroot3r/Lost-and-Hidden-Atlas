@@ -190,8 +190,9 @@ print('''What to do with each (GUIDE.md section 15):
   VISIT  run the pin check on the place; change the pin or the text only where the report agrees with what you can see or
          source, and write "a visitor reported on <date>".
   PROBLEM  somebody says a place is not what the Atlas is for, is gone, or has its pin or a fact wrong. Open the place and its
-         sources and look at its pin. Right: correct the entry, or take it out of its place list (GUIDE.md section 5, rule 8
-         says what the Atlas is for). Wrong or unclear: leave the place and say why in the note. Never remove a place on a
-         report alone.
+         sources and look at its pin. Right: correct the entry, or take the place off the map with
+         python3 tools/off.py take <id> late|modern|notwanted "<who asked and why>"  (its entry stays in its list, so it can be
+         called back; GUIDE.md section 5, rule 8 says what the Atlas is for and where the year line is). Wrong or unclear:
+         leave the place and say why in the note. Never remove a place on a report alone.
   Then   GitHub ones: put "Closes #N" in the pull request for each one dealt with. Form ones: add its ref (form-...) and a
          word on what was done to source/inbox/done.txt in the clone.''')

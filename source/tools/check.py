@@ -11,6 +11,7 @@ Exit code 1 on any error. Warnings are for a person to read."""
 import sys,os,re,json,glob,importlib,math
 import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule, factrule
 import kindrule
+import agerule
 SRC_ONLY='--sources' in sys.argv; _args=[a for a in sys.argv[1:] if not a.startswith('--')]
 # --workspace (December 21, 2026; test: tools/check_ws_test.py). A workspace keeps the files a clone has under source/ in
 # folders of its own (tools/, src/, build/, lidar/), so a folder of links is laid out the way a clone is, checked as
@@ -87,6 +88,14 @@ def _sorted():
         try: _SORTED[0]={i for f,d in lookrule.read(os.path.join(T,'facts_*.py'),'FACTS') for i,row in d.items() if isinstance(row,dict) and row.get('kind')}
         except Exception: _SORTED[0]=set()
     return _SORTED[0]
+_OFFS=[None]
+def _offs():
+    """{id: why} for the places a facts file says are off the map (tools/off.py): read once, as text, like the kinds above"""
+    if _OFFS[0] is None:
+        import lookrule, factrule
+        try: _OFFS[0]={i:factrule.off(row) for i,row in factrule.merge(lookrule.read(os.path.join(T,'facts_*.py'),'FACTS')).items() if factrule.off(row)}
+        except Exception: _OFFS[0]={}
+    return _OFFS[0]
 mk=open(os.path.join(T,'make.py'),encoding='utf-8').read()
 TAGS=set(re.findall(r"^ \['(\w+)',",mk,re.M))|{'now'}
 BOUNDS=[float(x) for x in re.search(r"MAXB=\[\[([\d.,\-\[\]]+)\]\]",app).group(1).replace('[','').replace(']','').split(',')]
@@ -150,6 +159,12 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
         if _ad[:10]>='2026-12-23' and p['cat'] in kindrule.FROM and p['id'] not in _sorted():      # a place the sorting tool has since given its kind (the fact "kind") has been answered
             _kk=kindrule.sort({'name':p['name'],'cat':p['cat'],'new':k})
             if _kk[0]: warn.append(f"{w}: the name reads as cat='{_kk[0]}' ({kindrule.LABEL[_kk[0]]}), not '{p['cat']}' (GUIDE.md section 4, the kinds of place)")
+        # The year line (tools/agerule.py; the owner, December 23, 2026, on a diner of 1953: "a lot of post-World War II stuff"): a
+        # standing place whose every date is after 1945 is warned about unless it is a fire tower or a covered bridge. A late building
+        # in an old style, or an abandoned one still standing, is spoken for with tools/unchecked.py --ok; anything else is left out.
+        if _ad[:10]>='2026-12-24' and p['id'] not in _offs():      # one that has been taken off the map has had its answer
+            _lw=agerule.warning(p)
+            if _lw: warn.append(f"{w}: {_lw}")
         _tip=p.get('tip') or ''      # a place that began as a reader's lead carries the day it was sent (GUIDE.md section 15)
         if _tip and not(re.fullmatch(r'20\d\d-[01]\d-[0-3]\d',_tip) and _tip<=_ad[:10]): err.append(f"{w}: tip='{_tip}' must be the day the reader sent it, as YYYY-MM-DD, and not after the batch's own date")
         _bk=p.get('brick') or ''
@@ -404,14 +419,17 @@ _newest=sorted(stamps)[-1][1] if stamps else None
 for _x in dupes.find([p for _,p in ALLP]):
     _new=[i for i in (_x['b'],_x['a']) if _file[i]==_newest]      # the entry the sentence is written about: the one in the batch being published
     _n=_new[0] if _new else (_x['a'] if _x['b'].startswith('lm-') else _x['b'])
-    (err if _new else warn).append(f"{_file[_n]}:{dupes.line(_x,_byid,_n)}")
+    _o=next((i for i in (_x['a'],_x['b']) if i in _offs()),None)      # one of the two has been taken off the map (tools/off.py)
+    _was=(f" NOTE: {_o} was taken off the map ({_offs()[_o]}: tools/off.py list says who asked and why). It is not wanted: do not add it again under another id" if _o else '')
+    (err if _new else warn).append(f"{_file[_n]}:{dupes.line(_x,_byid,_n)}{_was}")
 # Warnings a session has looked at and accepted (tools/checked_ok.json: place id -> what was looked at and why it stands) are
-# not printed again: the same seventeen warnings every day taught everyone to stop reading them. Only the two kinds of
-# warning that are judgement calls can be accepted this way: the kind of place, and a pin just outside a coarse state outline.
+# not printed again: the same seventeen warnings every day taught everyone to stop reading them. Only the kinds of warning
+# that are judgement calls can be accepted this way: the kind of place, a pin just outside a coarse state outline, and (since
+# December 23, 2026) a standing place later than the year line that is a late building in an old style or an abandoned one.
 _okf=os.environ.get('CHECKED_OK') or os.path.join(REPO,'source','tools','checked_ok.json')
 try: _OK=json.load(open(_okf,encoding='utf-8')) if os.path.exists(_okf) else {}
 except ValueError: _OK={}; err.append('source/tools/checked_ok.json is not valid JSON')
-_soft=lambda t:('reads as a place of worship' in t) or ('just outside' in t) or ("is cat='bridge'" in t) or ("the name reads as cat='" in t)      # the last two: the kinds split out of civic and landmark on December 21, 2026
+_soft=lambda t:('reads as a place of worship' in t) or ('just outside' in t) or ("is cat='bridge'" in t) or ("the name reads as cat='" in t) or (') is after %d. '%agerule.LINE in t)      # the last two: the kinds split out of civic and landmark on December 21, 2026
 _wid=lambda t:(re.match(r'\S+?:([a-z0-9-]+): ',t) or [None,None])[1]
 _used={_wid(t) for t in warn if _soft(t) and _wid(t) in _OK}
 _n0=len(warn); warn=[t for t in warn if not(_soft(t) and _wid(t) in _OK)]

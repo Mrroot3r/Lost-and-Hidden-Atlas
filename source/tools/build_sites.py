@@ -213,6 +213,12 @@ dup=sorted({i for i in ids if ids.count(i)>1})
 if dup: raise SystemExit('Duplicate place ids: '+', '.join(dup)+'. Ids are shared across every state, so add a town or state suffix to the NEW one (queens-fort-exeter). Never rename an id that is already published.')
 import plainwords      # workshop talk out of what a reader sees ("in this session", a tool's name in a pin note): wording only
 sites=[plainwords.site(x) for x in sites]
+# A place taken off the map (the fact "off": tools/off.py, tools/factrule.py; the owner, December 23, 2026: "Take them off, send
+# me the list", so that he can call any back). Its entry, its id and all that is recorded about it stay in the lists; it is left
+# out of the map here and written to build/off.json, which is not shipped: tools/start.py and tools/gaps.py read it, so that a
+# place taken off is not researched and added a second time, and tools/off.py back puts it on the map again.
+sites,_OFF=factrule.split_off(sites,_FACTS)
+steady.dump(_OFF,'build/off.json',indent=1,ensure_ascii=False)
 steady.dump(sites,'build/sites.json',indent=1,ensure_ascii=False)      # whole or not at all: facts.py, nearby.py and the rest read it while builds run
 from collections import Counter
 print(len(sites),Counter(s['cat'] for s in sites),Counter(s['st'] for s in sites),Counter(s['prec'] for s in sites),Counter(s['reg'] for s in sites))
