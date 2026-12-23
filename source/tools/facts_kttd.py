@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'edgell-covered-bridge-lyme':{'cost':('$1,825.27', "Looked: the Valley News story of April 2025 and coveredbridges.net, both read in a browser. Valley News: 'first constructed 1885'; coveredbridges.net: 'built in 1885 by Walter Piper ... for a total cost of $1,825.27', put together on the town common and moved to its place. No date of a start or a finish. The state's page (nh.gov/nhdhr/bridges/p49.html) now answers Page Not Found.")},
+ 'mcdermott-covered-bridge-langdon':{'cost':('$450', "Looked: Wikipedia's article and the National Register record (npgallery.nps.gov/AssetDetail/NRIS/73000177), both read in a browser. Wikipedia: the 1840 bridge 'was destroyed by a flood in October 1869' and this one 'was built soon afterward, by Albert Granger for $450'; the record gives the significant year 1869. No date of a start or a finish. The state's page (nh.gov/nhdhr/bridges/p35.html) now answers Page Not Found.")},
+ 'pelton-mill-poughkeepsie':{'fire':('1854 rebuilt', "Looked: Wikipedia's article, the National Register record (npgallery.nps.gov/AssetDetail/NRIS/82001156) and the Poughkeepsie Public Library District's page on the Peltons, all read in a browser. Wikipedia: 'built about 1834 and rebuilt after the fire of 1854'; the record gives the years 1834 and 1854; the library's page is about the Peltons' house and says of the factory only that it had 'a massive fire' in 1854. No date of a start or a finish.")},
+}
