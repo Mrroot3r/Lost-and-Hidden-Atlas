@@ -1,9 +1,9 @@
 # brick-wtgg (red brick, scheduled run, 2026-12-23)
 
-Short run: Wikimedia refused pictures often (HTTP 429), so only 16 places were looked at in about 40 minutes.
+Short run: Wikimedia refused pictures often (HTTP 429), so only 9 places could be settled in about 40 minutes.
 
-Answers: yes 2, some 2, no 4, parked 2, unset 0 of those looked at (others had no picture or were refused and were left alone).
-Colours: red 4, none 3, maybe 1.
+Answers: yes 2, some 2, no 3, parked 2. Others had no picture or were refused and stay unset.
+Colours: red 4, none 2, maybe 1.
 Materials recorded: wood, stone, brick, sandstone (tools/facts_nrtr.py).
 
 Where I hesitated:
