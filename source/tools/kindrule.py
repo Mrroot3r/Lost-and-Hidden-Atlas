@@ -18,29 +18,41 @@ Test: tools/kind_test.py, which also holds KINDS to the app's own list (CAT in s
 import re
 
 # every kind, in the order the app lists them (CAT in src/app.js: the test keeps the two the same)
-KINDS=('amuse','hotel','canal','rail','industry','worship','burial','town','civic','library','gov','school','theatre','lodge','bank','fort','water','inst','park','light','landmark','house','mansion','bridge','rock','curio','lidar')
-NEW=('library','gov','school','theatre','lodge','bank','house','mansion','bridge')
+KINDS=('amuse','hotel','canal','rail','industry','worship','burial','town','civic','library','gov','post','school','theatre','lodge','bank','shop','fort','water','inst','park','light','landmark','house','mansion','bridge','rock','curio','lidar')
+NEW=('library','gov','post','school','theatre','lodge','bank','shop','house','mansion','bridge')
 # a family: the kind a filter chip stands for, and the kinds that were split out of it (the app's FAMILY is the same list)
-FAMILY={'civic':('library','gov','school','theatre','lodge','bank'),'landmark':('house','mansion','bridge')}
+FAMILY={'civic':('library','gov','post','school','theatre','lodge','bank','shop'),'landmark':('house','mansion','bridge')}
 def family(kind):
     """The old kind a split kind came out of ('house' -> 'landmark'), and any other kind itself. Code that treated one of
     the catch-alls in a way of its own (the old-map step skips landmarks) asks this, so the split changes nothing there."""
     for old,parts in FAMILY.items():
         if kind in parts: return old
     return kind
-FROM={'civic':('library','gov','school','theatre','lodge','bank'),
+# Two of the new kinds were split again on December 23, 2026 (the owner, with the icons on his phone: post offices "have like the
+# government building sign, which I think isn't the right fit ... you could just have a piece of mail"; and banks "could have the
+# same symbol, but with like a $ sign"): a post office is 'post', out of 'gov', and a shop, a market or any other commercial
+# building is 'shop', out of 'bank', which is now banks alone. A building put up as a post office AND a courthouse or a custom
+# house (a federal building) says two things and stays 'gov'.
+FROM={'civic':('library','gov','post','school','theatre','lodge','bank','shop'),
       'landmark':('house','mansion','bridge'),
-      'inst':('school','mansion')}
+      'inst':('school','mansion'),
+      'gov':('post',),
+      'bank':('shop',)}
+# the kinds that hold what nobody has sorted yet: tools/kinds.py next hands out their places. 'gov' and 'bank' are kinds in their own
+# right: a courthouse is not waiting for a look.
+CATCHALL=('civic','landmark','inst')
 
 # Words that hold "house" or "hall" and are not a dwelling or say which hall it is: taken out of the name before "house" is looked for.
 _NOT_HOUSE=r"(opera|court|custom|customs|meeting|school|town|state|engine|fire|hose|toll|station|club|carriage|coach|ice|power|pump|round|light|public|counting|market|gate|boat|bath|spring|smoke|packing|ware|block|guard|pilot|play|store|work|poor|alms|field|chapter|summer|spite|tea|glass|green|hot|malt|oast|slaughter|wheel|well|weigh|lake|watch|treasure|cook|bake|brew|still|sugar)[ -]?house"
 _P={
  'library':r"\blibrar(y|ies)\b|\bathen(a|ae|æ)um\b",
- 'gov':r"\bcourt ?house\b|\b(city|town|village|borough|township|municipal|county|federal|state office) (hall|building|offices?)\b|\bpost office\b|\bcustoms? ?house\b|\b(jail|gaol|lockup|calaboose)\b|\barmou?ry\b|\bfire ?(house|station|hall)\b|\bfire (department|headquarters)\b|\bengine (house|company)\b|\bhose (house|company)\b|\bpolice\b|\bstate ?house\b|\bcapitol\b(?! (avenue |street |hill |city )?(theat|cinema|records|avenue|street|hill|reef|peak|city|dome|rock))|\bcity-county\b|\bhall of records\b|\bland office\b|\bregistry of deeds\b|\bcounty clerk\b|\bsurrogate\b",
+ 'gov':r"\bcourt ?house\b|\b(city|town|village|borough|township|municipal|county|federal|state office) (hall|building|offices?)\b|\bcustoms? ?(house|building|office)\b|\b(jail|gaol|lockup|calaboose)\b|\barmou?ry\b|\bfire ?(house|station|hall)\b|\bfire (department|headquarters)\b|\bengine (house|company)\b|\bhose (house|company)\b|\bpolice\b|\bstate ?house\b|\bcapitol\b(?! (avenue |street |hill |city )?(theat|cinema|records|avenue|street|hill|reef|peak|city|dome|rock))|\bcity-county\b|\bhall of records\b|\bland office\b|\bregistry of deeds\b|\bcounty clerk\b|\bsurrogate\b",
+ 'post':r"\bpost ?offices?\b|\bbureau de poste\b",
  'school':r"\bschool(house)?s?\b|\bacadem(y|ies)\b|\bcollege\b|\buniversity\b|\bseminary\b|\bkindergarten\b",
  'theatre':r"\btheat(re|er)s?\b|\bopera\b|\bmusic hall\b|\bplayhouse\b|\bauditorium\b|\bcinema\b|\bnickelodeon\b|\bvaudeville\b",
  'lodge':r"\bmasonic\b|\bmasons?\b|\bodd ?fellows\b|\bi\.? ?o\.? ?o\.? ?f\b|\bgrange\b(?! ronde)|\belks\b|\bb\.? ?p\.? ?o\.? ?e\b|\bpythia(n|s)\b|\bscottish rite\b|\bshrine(rs)?\b|\bred ?men\b|\bwoodmen\b|\bg\.? ?a\.? ?r\.? (hall|post|memorial)\b|\beagles\b|\bmoose (lodge|hall|temple|home|club|building)\b|\border of moose\b|\blodge (no\.?|number|#) ?\d+|\bfraternal\b|\bknights of\b|\beastern star\b|\bforesters\b",
- 'bank':r"\bbanks?\b|\bsavings\b|\btrust (company|co\.?)\b|\bbuilding (and|&) loan\b|\b(general |department |drug ?|hardware |country |company )?stores?\b|\bblock\b|\bmercantile\b|\bemporium\b|\barcade\b|(?<!machine )(?<!blacksmith )(?<!repair )(?<!print )(?<!car )(?<!carriage )(?<!wagon )(?<!pattern )(?<!boiler )(?<!railroad )(?<!work)\bshops?\b|\bpharmacy\b|\bapothecary\b|\bmarket\b",
+ 'bank':r"\bbanks?\b(?! (street|row)\b)|\bsavings\b|\btrust (company|co\.?)\b|\bbuilding (and|&) loan\b|\bloan (and|&) trust\b|\bbanking\b",
+ 'shop':r"\b(general |department |drug ?|hardware |country |company )?stores?\b|\bblock\b|\bmercantile\b(?! ((national|state|trust|savings) )?bank)|\bemporium\b|\barcade\b|(?<!machine )(?<!blacksmith )(?<!repair )(?<!print )(?<!car )(?<!carriage )(?<!wagon )(?<!pattern )(?<!boiler )(?<!railroad )(?<!work)\bshops?\b|\bpharmacy\b|\bapothecary\b|\bmarket\b(?! (street|square|place|avenue|road)\b)",
  'mansion':r"\bmansions?\b|\bmanor\b|\bcastle\b(?! (hill|rock|island|hall|clinton|pinckney|williams?|garden|peak|creek|point|valley|street|avenue|road|dome|mountain|crags?|lake|bay|park|san marcos)\b)|\bestate\b|\bch(a|â)teau\b|\bvilla\b|\bplantation\b",
  'house':r"\bhouses?\b|\bhomestead\b|\bcottages?\b|\bcabin\b|\bresidence\b|\bfarmhouse\b|\bhome\b|\brow ?houses\b|\bparsonage\b|\bbungalow\b|\bduplex\b|\btenement\b|\bapartments?\b|\bbirthplace\b",
  'bridge':r"\bbridges?\b|\bviaduct\b|\btrestle\b|\bstone arch\b",
@@ -99,9 +111,10 @@ def sort(s):
     if cat=='inst' and w==['school'] and not _SCHOOL_SURE.search(main): return (None,'a "school" among the institutions may be a state institution: needs a look')
     if len(w)==1 and w[0] in _NOT and _NOT[w[0]].search(main): return (None,'its name also says it is something else: needs a look')
     if '?' in w: return (None,'its name says a school of a kind that needs a look')
+    if w==[cat]: return (None,'its name says the kind it has')      # a courthouse among the government buildings, a bank among the banks
     if len(w)>1: return (None,'its name says more than one thing: '+', '.join(w))
     if len(w)==1 and w[0] in FROM[cat]: return (w[0],'its name says what it was built as')
     if len(w)==1: return (None,'its name says '+w[0]+', which is not often found among these: needs a look')
     return (None,'its name does not say')
 
-LABEL={'library':'Libraries','gov':'Courthouses, town halls & post offices','school':'Schools & colleges','theatre':'Theatres & opera houses','lodge':'Lodges & fraternal halls','bank':'Banks & shops','house':'Houses','mansion':'Mansions & estates','bridge':'Bridges'}
+LABEL={'library':'Libraries','gov':'Courthouses & town halls','post':'Post offices','school':'Schools & colleges','theatre':'Theatres & opera houses','lodge':'Lodges & fraternal halls','bank':'Banks','shop':'Shops & commercial buildings','house':'Houses','mansion':'Mansions & estates','bridge':'Bridges'}

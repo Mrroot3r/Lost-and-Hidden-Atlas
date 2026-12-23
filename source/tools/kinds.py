@@ -5,6 +5,10 @@
    python3 tools/kinds.py sort [--dry]    record every place whose name, or the list it came in, plainly says one kind
    python3 tools/kinds.py next [N]        N places still in a catch-all (30 unless you say), a different draw each time, with the
                                           reason the rule left each one and the start of its write-up
+   python3 tools/kinds.py again [--dry]   after a kind is split a second time (post offices out of the government buildings,
+                                          shops out of the banks, December 23, 2026): ask the name rule again about every place
+                                          the rule itself had sorted, and move the ones it now puts elsewhere. A place somebody
+                                          settled from its write-up is left alone.
 
 An answer is the fact "kind" (tools/facts_<four letters>.py), and tools/build_sites.py lays it over the place's cat. For a
 place from next, read its write-up and record what it was BUILT AS, in the write-up's own words:
@@ -34,6 +38,28 @@ def main():
     has=lambda s:bool((M.get(s['id']) or {}).get('kind'))
     # the thin landmark pins (ids beginning lm-) are made by the build from the landmark list and are in no place list: they keep their kind
     todo=[s for s in S if s.get('cat') in K.FROM and not has(s) and not s['id'].startswith('lm-')]
+    waiting=[s for s in todo if s.get('cat') in K.CATCHALL]      # what next hands out and the count speaks of: 'gov' and 'bank' are kinds, and a courthouse is not waiting for a look
+    if a and a[0]=='again':
+        # the answers the name rule gave (it says so in "how it is known"), asked again in their own files: a later split may move them
+        RULE=('its name says what it was built as',); T=table(); moved={}
+        for f,d in T:
+            for pid,row in d.items():
+                k=row.get('kind') if isinstance(row,dict) else None
+                if not k or k[1] not in RULE or k[0] not in K.FROM: continue
+                s_=next((x for x in S if x['id']==pid),None)
+                if not s_: continue
+                nk,why=K.sort(dict(s_,cat=k[0]))
+                if nk and nk!=k[0]: moved.setdefault(f,{})[pid]=(nk,why)
+        n={}
+        for d in moved.values():
+            for k,why in d.values(): n[k]=n.get(k,0)+1
+        said=', '.join('%d %s'%(n[k],k) for k in K.NEW if k in n) or 'none'; tot=sum(len(d) for d in moved.values())
+        if '--dry' in a: print('%d place(s) would be moved (%s); nothing was written.'%(tot,said)); return
+        for f,d in moved.items():
+            cur={k:dict(v) for k,v in L.read(f,'FACTS')[0][1].items()}
+            for pid,kw in d.items(): cur[pid]['kind']=tuple(kw)
+            open(f,'w',encoding='utf-8').write(HEAD+'FACTS={\n'+''.join(' %r:{%s},\n'%(k,', '.join('%r:%r'%(x,tuple(cur[k][x])) for x in sorted(cur[k]))) for k in sorted(cur))+'}\n')
+        print('%d place(s) moved (%s), each in the file its answer was in (%d file(s)). Run tools/build_sites.py to see them on the map.'%(tot,said,len(moved))); return
     if a and a[0]=='sort':
         found={}; 
         for s in todo:
@@ -44,10 +70,10 @@ def main():
         said=', '.join('%d %s'%(n[k],k) for k in K.NEW if k in n) or 'none'
         if '--dry' in a: print('%d place(s) would be sorted (%s); nothing was written.'%(len(found),said)); return
         f=put_many(found) if found else '(no file)'
-        print('%d place(s) sorted into %s: %s. %d are left in a catch-all for a look (python3 tools/kinds.py next). Run tools/build_sites.py to see them on the map.'%(len(found),f,said,len(todo)-len(found))); return
+        print('%d place(s) sorted into %s: %s. %d are left in a catch-all for a look (python3 tools/kinds.py next). Run tools/build_sites.py to see them on the map.'%(len(found),f,said,len([s for s in waiting if s['id'] not in found]))); return
     if a and a[0]=='next':
         N=int(a[1]) if len(a)>1 and a[1].isdigit() else 30
-        left=[s for s in todo if not K.sort(s)[0]]; random.shuffle(left)
+        left=[s for s in waiting if not K.sort(s)[0]]; random.shuffle(left)
         left.sort(key=lambda s:'does not say' in K.sort(s)[1])      # the ones the name half answers come first: they are the quick ones
         print('%d place(s) are still in a catch-all with nothing on file%s'%(len(left),'.' if not left else ' (%d of them):'%min(N,len(left))))
         for s in left[:N]:
@@ -60,5 +86,7 @@ def main():
         k=(M.get(s['id']) or {}).get('kind')
         if k: done[k[0]]=done.get(k[0],0)+1
     print('Sorted so far: '+(', '.join('%d %s'%(done[k],k) for k in K.KINDS if k in done) or 'none')+'.')
-    print('Left in a catch-all with nothing on file: %d (the rule can sort %d of them: python3 tools/kinds.py sort; the rest need a look: python3 tools/kinds.py next).'%(len(todo),sum(1 for s in todo if K.sort(s)[0])))
+    print('Left in a catch-all with nothing on file: %d (the rule can sort %d of them: python3 tools/kinds.py sort; the rest need a look: python3 tools/kinds.py next).'%(len(waiting),sum(1 for s in waiting if K.sort(s)[0])))
+    more=sum(1 for s in todo if s.get('cat') not in K.CATCHALL and K.sort(s)[0])
+    if more: print('And %d place(s) among the government buildings or the banks whose name says post office or shop: python3 tools/kinds.py sort moves them.'%more)
 if __name__=='__main__': main()

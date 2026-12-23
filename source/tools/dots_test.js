@@ -144,6 +144,21 @@ const { chromium } = require('playwright');
   if(one){ await p.touchscreen.tap(one.x,one.y); await p.waitForTimeout(700);
     const own=await p.evaluate(()=>{ const e=document.querySelector('.leaflet-marker-pane svg.pin.ic.sel'); return e?{paths:e.querySelectorAll('path').length,w:Math.round(e.getBoundingClientRect().width)}:null; });
     ok('the chosen place keeps a pin of its own, and it is its icon',(await state(p)).sel===one.id&&!!own&&own.paths>=2&&own.w>=20,JSON.stringify(own));
+    // the ring round the chosen place (the owner, December 23, 2026: among a crowd of one icon, LiDAR finds seen from far out, he could not tell which one he had tapped).
+    // A circle well clear of the icon, centred on it, the only one on the map, taking no taps; it keeps its size when the icons are drawn small from far out.
+    const ringOf=()=>p.evaluate(()=>{ const e=document.querySelector('.leaflet-marker-pane svg.pin.ic.sel'), r=e&&e.parentNode.querySelector('.selring'); if(!r) return null; const a=e.getBoundingClientRect(), b=r.getBoundingClientRect(), cs=getComputedStyle(r);
+      return {w:Math.round(b.width),h:Math.round(b.height),icon:Math.round(a.width),dx:Math.round((b.left+b.width/2)-(a.left+a.width/2)),dy:Math.round((b.top+b.height/2)-(a.top+a.height/2)),round:cs.borderTopLeftRadius,taps:cs.pointerEvents,line:parseFloat(cs.borderTopWidth),n:document.querySelectorAll('.leaflet-marker-pane .selring').length}; });
+    const ring=await ringOf();
+    ok('the chosen place has a ring round it: a circle well clear of its icon, centred on it, the only one on the map, and it takes no taps',!!ring&&ring.n===1&&ring.w===ring.h&&ring.w>=ring.icon+14&&Math.abs(ring.dx)<=1&&Math.abs(ring.dy)<=1&&ring.round==='50%'&&ring.taps==='none'&&ring.line>=2.5,JSON.stringify(ring));
+    const wasFar=await p.evaluate(()=>{ const c=window.__atlasMap.getContainer(), f=c.classList.contains('zfar'); c.classList.add('zfar'); return f; }); await p.waitForTimeout(80); const ringFar=await ringOf();
+    await p.evaluate(f=>{ if(!f) window.__atlasMap.getContainer().classList.remove('zfar'); },wasFar);
+    ok('from far out, where the icon is drawn small, the ring is as large as before',!!ring&&!!ringFar&&ringFar.w===ring.w&&ringFar.icon<=ring.icon,JSON.stringify({near:ring,far:ringFar}));
+    // painted, as it is for the length of a pinch (pinDraw), the chosen place has the same ring: a whole circle in the accent colour, well outside the icon
+    const cring=await p.evaluate(id=>{ const cv=document.createElement('canvas'); cv.width=cv.height=96; const g=cv.getContext('2d'); g.translate(48,48);
+      window.__atlasGo.pinDraw(g,{id:id,cat:'lidar',st:'ruins'},0,0,false,'#ffffff','#ff00ff','icon',22);
+      const d=g.getImageData(0,0,96,96).data, hit=r=>{ let n=0; for(let a=0;a<360;a+=10){ const x=Math.round(48+r*Math.cos(a*Math.PI/180)), y=Math.round(48+r*Math.sin(a*Math.PI/180)), i=(y*96+x)*4; if(d[i]>200&&d[i+1]<90&&d[i+2]>200&&d[i+3]>200) n++; } return n; };
+      let best=0, at=0; for(let r=12;r<=34;r++){ const n=hit(r); if(n>best){ best=n; at=r; } } return {best:best,at:at}; },one.id);
+    ok('painted for a pinch, the chosen place has the same ring: a whole circle in the accent colour, well outside the icon',cring.best>=34&&cring.at>=17,JSON.stringify(cring));
     // the same three as elements (the chosen place and favourites are elements): photographed, and the kind's colour counted above and below the middle
     const dom={}; for(const cat of ['inst','canal']) for(const st of ['standing','ruins','gone']){
       await p.evaluate(([cat,st])=>{ let b=document.getElementById('icprobe'); if(!b){ b=document.createElement('div'); b.id='icprobe'; b.style.cssText='position:fixed;left:0;top:0;width:44px;height:44px;z-index:99999;background:#808080;display:flex;align-items:center;justify-content:center'; document.body.appendChild(b); }
@@ -158,7 +173,7 @@ const { chromium } = require('playwright');
   else ok('(a pin stood apart to tap in the town view)',false);
   // the legend shows the icons
   const leg=await p.evaluate(async()=>{ const t=document.querySelector('#tab-guide,[data-tab="guide"]'); if(t) t.click(); await new Promise(r=>setTimeout(r,400)); const L=document.querySelector('.guide-legend'); return L?{icons:L.querySelector('.legend').querySelectorAll('svg.gl').length,kinds:window.__atlasKinds().all.length,text:L.textContent.slice(0,60),said:/Solid[^.]*standing/.test(L.textContent)&&/Half[^.]*ruins/.test(L.textContent)&&/outline[^.]*nothing left/i.test(L.textContent)&&/dot[^.]*farther out/i.test(L.textContent)}:null; });
-  ok('the legend shows each kind beside its icon, and says what solid, half filled, outline and a dot mean',!!leg&&leg.icons===leg.kinds&&leg.kinds===27&&leg.said,JSON.stringify(leg));
+  ok('the legend shows each kind beside its icon, and says what solid, half filled, outline and a dot mean',!!leg&&leg.icons===leg.kinds&&leg.kinds===29&&leg.said,JSON.stringify(leg));
   await p.evaluate(()=>{ const t=document.querySelector('#tab-map,[data-tab="map"],#tab-list,[data-tab="list"]'); if(t) t.click(); }); await p.waitForTimeout(300);
 
   // ---- a filter: only what passes is painted
