@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'berean-baptist-church-marion-al':('', '2026-12-23', 'churches of the same name in Washington, D.C., and Florida', 3),
+ 'bryand-brand-house-folsom-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-colored-missionary-baptist-uniontown-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gus-mitchell-store-vilula-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'heiberger-methodist-church-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'heiberger-post-office-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'holy-cross-episcopal-uniontown-al':('', '2026-12-23', 'churches of the same name in Ohio, Slovenia and Poland', 3),
+ 'lea-house-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lockett-martin-house-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'marion-methodist-church-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'marion-presbyterian-church-al':('', '2026-12-23', 'people named Marion, and a church in Missouri', 3),
+ 'old-marion-city-hall-al':('', '2026-12-23', "another town's city hall, in Oregon", 3),
+ 'old-marion-depot-al':('', '2026-12-23', 'depots in Florida, Ohio and Pennsylvania', 3),
+ 'old-uniontown-high-school-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-uniontown-methodist-church-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'presidents-house-marion-military-institute-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'reverie-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'smith-building-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'the-camellias-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'uniontown-al':('', '2026-12-23', 'only Westwood, which has an entry of its own, and a machine shop in another state', 3),
+ 'westwood-uniontown-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Westwood_Plantation_01.jpg/960px-Westwood_Plantation_01.jpg', 900, 623, 'Alex Bush', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Westwood_Plantation_01.jpg', '2026-12-23', 'name'),
+}
