@@ -11,10 +11,20 @@ building's own mapped name."""
 import json,urllib.request,urllib.parse,time,sys,os,re
 UA={'User-Agent':'lost-hidden-atlas-research/1.0'}
 NYBOX='-75.2,41.6,-73.2,44.3'
-def box(q):
-    m=re.search(r',\s*([A-Za-z]{2})\b(?:\s+\d{5})?\s*$',q)
+def _state(q):
+    """the key of the state or province an address ends in, by its two letters or its name spelled out ("Golden, CO", "Golden, Colorado 80401"), or None"""
+    m=re.search(r',\s*([A-Za-z][A-Za-z .]*?)(?:\s+\d{5}(?:-\d{4})?)?\s*$',q)
     if not m: return None
-    try: rs=json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'build','states.json')))[m.group(1).lower()]
+    w=re.sub(r'\s+',' ',m.group(1).strip().lower())
+    if len(w)==2: return w
+    try:
+        sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import states
+        return {s['name'].lower():s['k'] for s in states.STATES}.get(w)
+    except Exception: return None
+def box(q):
+    k=_state(q)
+    if not k: return None
+    try: rs=json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'build','states.json')))[k]
     except Exception: return None
     xs=[r[i] for r in rs for i in range(0,len(r),2)]; ys=[r[i] for r in rs for i in range(1,len(r),2)]
     return '%.3f,%.3f,%.3f,%.3f'%(min(xs)-0.05,min(ys)-0.05,max(xs)+0.05,max(ys)+0.05)

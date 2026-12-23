@@ -88,5 +88,16 @@ try:
     try: safe_data.must(tmp); ok('must() stops the program',False)
     except SystemExit as e: ok('must() stops the program, saying why',str(e).startswith('STOP'))
 finally: shutil.rmtree(tmp)
+# A list that was in the folder when the folder was listed and is gone when it is read: where several sessions share one workspace, another one
+# has just moved or renamed it. It is no longer a list, so there is nothing in it to prove: the read used to end in a bare FileNotFoundError, in
+# build_sites.py, check.py and dupes.py alike (December 22, 2026). A link that points nowhere stands in for the file that went.
+tmp=tempfile.mkdtemp()
+try:
+    shutil.copy(os.path.join(HERE,'data_b.py'),tmp); open(os.path.join(tmp,'data_here.py'),'w').write("X=1\n"); os.symlink(os.path.join(tmp,'no_such_file.py'),os.path.join(tmp,'data_gone.py'))
+    try: files,b=safe_data.check_folder(tmp); ok('a list that is gone by the time it is read is passed over, not a crash',not b and not any(f.endswith('data_gone.py') for f in files) and any(f.endswith('data_here.py') for f in files),str(([os.path.basename(f) for f in files],b))[:200])
+    except Exception as e: ok('a list that is gone by the time it is read is passed over, not a crash',False,repr(e)[:160])
+    try: n=safe_data.must(tmp); ok('and must() carries on with the lists that are there',n==2,str(n))
+    except BaseException as e: ok('and must() carries on with the lists that are there',False,repr(e)[:160])
+finally: shutil.rmtree(tmp)
 files,b=safe_data.check_folder(HERE); ok('every real place list passes (%d files)'%len(files),len(files)>100 and not b,'; '.join(b)[:300])
-print('\n%d FAILED'%len(fails) if fails else '\nsafe_data test: %d checks passed'%(len(GOOD)+len(BAD)+4)); sys.exit(1 if fails else 0)
+print('\n%d FAILED'%len(fails) if fails else '\nsafe_data test: %d checks passed'%(len(GOOD)+len(BAD)+6)); sys.exit(1 if fails else 0)

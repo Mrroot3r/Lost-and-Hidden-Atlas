@@ -25,6 +25,10 @@ ok('material: one or several from the list',P('material','limestone') is None an
 ok('material: written as the list has it, whatever the capitals or spaces',R.clean('material',' Limestone;  Brick ')=='limestone; brick' and R.clean('material','cast iron')=='cast iron')
 ok('material: a word that is not on the list is refused, and the list is named',P('material','masonry') is not None and 'limestone' in P('material','masonry') and P('material','limestone; nice') is not None)
 ok('material: "stone" is there for a source that does not say which',P('material','stone') is None)
+# (December 22, 2026: a research pass found these refused, with nothing to say what to write instead)
+ok('material: "terra cotta" in two words is terracotta, and wood shingles are wood',R.clean('material','Terra Cotta; brick')=='terracotta; brick' and R.clean('material','wood shingle')=='wood' and R.clean('material','wood shingles; wood')=='wood')
+ok('material: bluestone and metal are materials',P('material','bluestone') is None and P('material','metal') is None)
+ok('a how that is too short says so, with its length: a bare "Wikipedia" used to be told only to "say how it is known"',all(w in str(P('material','limestone','Wikipedia')) for w in ('too short','9 ','Wikipedia')),P('material','limestone','Wikipedia'))
 ok('material: the same one twice is one',R.clean('material','brick; Brick; granite')=='brick; granite')
 
 # style and use: the source's words, short

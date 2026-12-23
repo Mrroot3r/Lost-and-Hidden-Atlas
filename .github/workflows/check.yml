@@ -31,6 +31,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build the site from this pull request's sources
+        # A check needs no old-map crops (the site build after the merge cuts them), so that step gets five minutes here, not its usual ten:
+        # with the budgets of the drive-time and land-status steps the asking then fits well inside this job's 30 minutes
+        # (source/tools/workflow_test.py, source/tools/netsteps_test.py).
+        env:
+          ATLAS_TOPO_BUDGET: '300'
         run: |
           bash source/tools/retry.sh pip install --quiet requests Pillow numpy rasterio
           bash source/tools/ci_build.sh

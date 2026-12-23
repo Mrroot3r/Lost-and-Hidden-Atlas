@@ -22,6 +22,7 @@ ok('no date at all is refused',bool(R.row_problem(row())))
 ok('dates that run backwards are refused',bool(R.row_problem(row(c='1893-06',f='1892-02'))) and bool(R.row_problem(row(g='1892-08',c='1892-06'))))
 ok('a bare year at one end and a month at the other in the same year is not "backwards"',R.row_problem(row(c='1892',f='1892-11'))is None)
 ok('it must say how the dates are known',bool(R.row_problem(row(c='1892-06',f='1893-02',how='a book'))))
+ok('and a how that is too short is told so, with its length (a bare "Wikipedia")','too short' in str(R.row_problem(row(c='1892-06',f='1893-02',how='Wikipedia'))) and '9 ' in str(R.row_problem(row(c='1892-06',f='1893-02',how='Wikipedia'))),R.row_problem(row(c='1892-06',f='1893-02',how='Wikipedia')))
 ok('the finish must be one of the known kinds',bool(R.row_problem(row(c='1892-06',f='1893-02',k='ended'))) and R.row_problem(row(c='1892-06',f='1893-02',k='opened'))is None)
 ok('a guess is refused',bool(R.row_problem(row(c='1892-06',f='1893-02',how='Probably about then, judging by the style of it.'))))
 # ---- how long

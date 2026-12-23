@@ -74,7 +74,7 @@ def row_problem(row):
     for (n1,a),(n2,b) in zip(seq,seq[1:]):
         if _lohi(b)[1]<_lohi(a)[0]: return 'the dates run backwards: %s is after %s'%(n1,n2)
     if bg and f and _lohi(parse(f))[1]<_lohi(parse(bg))[0]: return 'the dates run backwards: work began after it was finished'
-    if len(how)<12: return 'say how the dates are known (how): the source and what it says'
+    if len(how)<12: return "how the dates are known is too short ('%s', %d characters; a dozen at least): name the source and what it says, 'Wikipedia: cornerstone laid June 14, 1892'"%(how,len(how))
     if re.search(r'\b(probably|perhaps|presumably|likely|i think|guess|judging by|from the style|about then|must have)\b',how,re.I): return 'how the dates are known reads as a guess: give the source, or leave the date out'
     if len(note)>300: return 'the note is too long (300 characters at most)'
     return None

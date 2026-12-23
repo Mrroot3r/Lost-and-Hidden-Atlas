@@ -41,4 +41,12 @@ if os.path.exists(sf):
     st='\n'.join(x for x in open(sf,encoding='utf-8').read().split('\n') if not x.strip().startswith('#'))
     ok('site.yml: the built files are pushed by tools/site_push.sh, never by a bare push that gives up when main has moved','bash source/tools/site_push.sh' in st and 'git push origin HEAD:main' not in st)
     ok('site.yml: the app is still built, and Pages asked, only when something was published',"steps.publish.outputs.pushed != 'no'" in st and 'pushed=no' in st and 'pushed=yes' in st)
+# 4. The check on a pull request builds the site, and three steps of that build ask outside services: drive times, land status and old-map
+#    crops. Each has a time budget; the old-map step had none until December 22, 2026, and on a day the Geological Survey's list of maps
+#    answered 504 the check on #2556 (78 new places) ran into the job's 30 minutes. A check needs no crops (the site build after the merge
+#    cuts them), so check.yml gives that step a short budget, and the three together must fit in half the job's time.
+c=open(os.path.join(REPO,'.github','workflows','check.yml'),encoding='utf-8').read()
+tm=re.search(r'timeout-minutes:\s*(\d+)',c); tb=re.search(r"ATLAS_TOPO_BUDGET:\s*'?(\d+)'?",c)
+ok('check.yml: the build is given a budget for the old-map step, and the asking of all three steps fits in half the check\'s time',
+   bool(tm and tb) and int(tb.group(1))>0 and int(tb.group(1))+2*240<=int(tm.group(1))*60/2,'limit %s min, old maps %s s'%(tm and tm.group(1),tb and tb.group(1)))
 print('%d FAILED'%len(fails) if fails else 'workflow test passed'); sys.exit(1 if fails else 0)
