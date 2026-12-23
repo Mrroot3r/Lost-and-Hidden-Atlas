@@ -25,7 +25,6 @@ Places you read about and could not finish. One row each.
 | St. Luke's Chapel; Battles Wharf Historic District | Point Clear and Battles Wharf, AL (30.47632, -87.92050; 30.49409, -87.92796) | Chapel of 1898; summer cottages from 1842; both seen on the aerial | A write-up each; for Battles Wharf, whether the bay-front path is open to the public today |
 | Sunnyside Hotel | Magnolia Springs, AL (30.39970, -87.77658) | Hotel of 1897, now a bed and breakfast | A write-up |
 | Orange Beach Schoolhouse | Orange Beach, AL (30.28450, -87.58286) | One-room school of 1910, now the history museum; seen on the aerial | A write-up |
-| Downtown Atmore; Downtown Brewton | Escambia County, AL | Railroad town centers on the Register | A write-up each; Escambia had heavy damage in October 2026 |
 | Zurhorst House | 200 Fels Avenue, Fairhope, AL | Register 88001006; ornamental concrete block, 1906 | Anything after 1988 on its state |
 | Original Fairhope Library; Greeno Masonic Lodge; Walker Building; Theatre 98 | Fairhope, AL | 1908, 1911, 1921 and 1924; the city's 2015 survey describes each | A write-up each; present state |
 | Twin Beech Cemetery | About a mile southwest of Twin Beech A.M.E. Zion Church, Fairhope, AL | A county marker of 2017 gives its founding as 1817 | Exact spot, access, a second source for the date |
