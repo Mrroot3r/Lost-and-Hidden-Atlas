@@ -45,6 +45,45 @@ go, line = Q.verdict(q, 'no-such-job')
 check('a job name nobody knows goes, and says so', go is True and 'no-such-job' in line, line)
 check('every job has a floor', set(Q.FLOOR) == {'pictures', 'brick', 'dates', 'architects', 'hours', 'videos', 'leads', 'oldviews', 'later', 'trails'}, Q.FLOOR)
 
+# --- a job that asks Wikimedia: is Wikimedia answering this network? (December 22, 2026: the old-views job ran three times a day
+#     for three days and stopped each time after "three refusals in a row". From a cloud session fourteen of fourteen questions
+#     were refused: Wikimedia gives each network address a small allowance a minute, a cloud session shares its address with
+#     every other session on it, and no Commons login was set where the job ran, so it had no allowance of its own.)
+calls = []
+def asker(answers):
+    it = iter(answers)
+    def ask(): calls.append('ask'); return next(it)
+    return ask
+naps = []
+check('the tool has a word about Wikimedia for the jobs that ask it', callable(getattr(Q, 'commons', None)))
+if callable(getattr(Q, 'commons', None)):
+    del calls[:]; go, line = Q.commons('brick', login=False, ask=asker([('busy', 5)] * 9), sleep=naps.append)
+    check('a job that asks Wikimedia nothing is not held up, and no question is asked for it', go is True and line == '' and not calls, (go, line, calls))
+    del calls[:]; go, line = Q.commons('oldviews', login=True, ask=asker([('busy', 5)] * 9), sleep=naps.append)
+    check('with a Commons login set the job goes without a question: the tool logs in by itself and has its own allowance', go is True and not calls and 'login' in line.lower(), (go, line, calls))
+    del calls[:]; del naps[:]; go, line = Q.commons('oldviews', login=False, ask=asker([('ok', 0)]), sleep=naps.append)
+    check('no login, and Wikimedia answers: go, and the line says no login is set', go is True and calls == ['ask'] and not naps and 'no commons login' in line.lower(), (go, line))
+    del calls[:]; del naps[:]; go, line = Q.commons('oldviews', login=False, ask=asker([('busy', 12), ('busy', 40), ('busy', 3600)]), sleep=naps.append)
+    check('no login, and Wikimedia refuses three times running: stop', go is False and line.startswith('STOP:') and len(calls) == 3, (go, line))
+    check('it waited as long as each refusal said before asking again, and not after the last', len(naps) == 2 and naps[1] >= 41 and sum(naps) <= 95, naps)
+    check('never less than twenty seconds, so the three questions are not all asked in one bad moment (the first live run asked all three in six seconds)', min(naps) >= 20, naps)
+    del calls[:]; del naps[:]; Q.commons('oldviews', login=False, ask=asker([('busy', 3600), ('busy', 3600), ('busy', 3600)]), sleep=naps.append)
+    check('and never so long that the whole check outlasts the two minutes a session gives a command', max(naps) <= 45 and sum(naps) <= 95, naps)
+    check('the stop line names the cause and the cure: no login in this environment, and the two settings by name', 'ATLAS_COMMONS_USER' in line and 'ATLAS_COMMONS_PASS' in line and 'too many requests' in line.lower() and 'oldviews' in line, line)
+    check('and tells the session what to do, as every stop line does', 'do not set up' in line.lower() and 'one line' in line.lower(), line)
+    del calls[:]; del naps[:]; go, line = Q.commons('pictures', login=False, ask=asker([('busy', 0), ('ok', 0)]), sleep=naps.append)
+    check('refused once and then answered: go (the pictures job is asked about too)', go is True and len(calls) == 2 and len(naps) == 1 and naps[0] >= 5, (go, naps))
+    def broken(): raise RuntimeError('no network, or no requests module before setup')
+    go, line = Q.commons('oldviews', login=False, ask=broken, sleep=naps.append)
+    check('a check that cannot ask never stops a job', go is True, (go, line))
+    q2 = {'v': 1, 'jobs': {'oldviews': 500, 'pictures': 3}}
+    del calls[:]; out = Q.word(q2, 'pictures', login=False, ask=asker([('busy', 5)] * 9), sleep=naps.append)
+    check('a job stopped by its count is not asked about Wikimedia as well', out.startswith('STOP: only 3') and not calls, out)
+    del calls[:]; out = Q.word(q2, 'oldviews', login=False, ask=asker([('busy', 5)] * 9), sleep=naps.append)
+    check('a job with plenty to do and a Wikimedia that refuses gets ONE line, the stop', out.startswith('STOP:') and out.count('\n') == 0 and 'GO:' not in out, out)
+    del calls[:]; out = Q.word(q2, 'oldviews', login=True, ask=asker([]), sleep=naps.append)
+    check('and one that can go gets its count and the word about the login in one line', out.startswith('GO: 500') and out.count('\n') == 0 and 'login' in out.lower(), out)
+
 # --- asked from a clone, before any setup: the script and the built file only
 T = tempfile.mkdtemp(prefix='atlas-waiting-test-')
 try:
