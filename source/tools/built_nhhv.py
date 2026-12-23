@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'austin-house-hartford':('', '', '', '', 'Later: Wikipedia gave only the year 1930; NHL form npgallery 94001189_text answered HTTP 504; Wadsworth page not read.', ''),
+ 'baptist-church-sperry-ia':('', '', '', '', 'Looked: Wikipedia and the NR form (77000509) read: only the year 1847, no cornerstone, start or dedication date.', ''),
+ 'crystal-grottoes-boonsboro':('', '', '1922', 'opened', "Wikipedia, Crystal Grottoes: 'Blasting produced the entrance which is still used, and in 1922 the cave was opened to the public'. No start date given (the cave was found in 1920, which is not a start of work).", ''),
+ 'david-bradford-house-washington-pa':('', '', '1788', 'completed', "Wikipedia, David Bradford House: 'Completed in 1788, it was the home of David Bradford'. No start date given.", ''),
+ 'former-geological-survey-building-ottawa':('', '', '', '', 'Looked: Wikipedia read: only year 1863 (category), no start or finish date.', ''),
+ 'francois-baby-house-windsor':('', '', '', '', 'Looked: Wikipedia and city of Windsor museum page read: house was unfinished when Hull took it on July 12, 1812; no start or finish date.', ''),
+ 'fugate-house-ruins-monkton':('', '', '', '', 'Later: dendrochronology.com FUGx1 page answered 404; no other source.', ''),
+ 'goodpasture-covered-bridge-vida':('', '', '', '', "Looked: Wikipedia read: only the year 1938 (category 'completed in 1938'), no start or finish date.", ''),
+ 'governors-mansion-marshall':('', '', '', '', 'Looked: Wikipedia read: only the year 1839, no start or finish date.', ''),
+ 'housatonic-congregational-church':('', '', '', '', "Looked: Wikipedia read: 'built in 1892'; no start or finish date.", ''),
+ 'joslin-round-barn-waitsfield':('', '', '', '', 'Later: en.wikipedia Joslin_Farm answered 429 and nps.gov cv5.htm answered 404.', ''),
+ 'kaese-mill-accident-md':('', '', '', '', "Looked: Wikipedia ('constructed about 1868') and NR nomination (53929231) read: no start or finish date for the mill.", ''),
+ 'kochenderfer-covered-bridge-saville':('', '', '', '', "Later: Wikipedia gave only 'erected in 1919'; the NR nomination at npgallery 64000707_text answered HTTP 504.", ''),
+ 'maguire-williams-house-elkins':('', '', '', '', 'Looked: Wikipedia read: gives only the year 1838/1839 (category), no start or finish date.', ''),
+ 'masonic-temple-building-denver':('', '', '', '', 'Looked: Wikipedia read: only 1889 (category), no cornerstone or dedication date; Denver Library page read, no dates.', ''),
+ 'molly-brown-house-denver':('', '', '', '', "Looked: Wikipedia read: 'built in 1889' (its category says 1887); no start or finish date.", ''),
+ 'nathan-denison-house-forty-fort':('', '', '', '', 'Looked: Wikipedia and Luzerne County Historical Society page read: only c. 1790, no start or finish date.', ''),
+ 'noble-county-courthouse-perry':('', '', '', '', 'Looked: Wikipedia and NR form (3695b0b7) read: no cornerstone, start or dedication date.', ''),
+ 'old-solano-county-courthouse-fairfield':('', '', '', '', "Looked: Wikipedia read: 'originally built in 1911'; no start or finish date.", ''),
+ 'pont-saint-placide-baie-saint-paul':('', '', '', '', 'Later: fr.wikipedia page answered HTTP 429 (rate limit); no other source.', ''),
+ 'presidents-house-naval-war-college-newport':('', '', '', '', 'Looked: Wikipedia read: only year 1896, no start or finish date.', ''),
+ 'richard-talbott-inn-madison':('', '', '', '', 'Looked: Madison Historic District NR form (73000020) searched for Talbott: only says Talbott-Hyatt house erected before 1820; no start or finish date for this inn.', ''),
+ 'tree-rock-buford':('', '', '', '', 'Looked: HMDB marker page read: nothing about construction dates (a natural rock).', ''),
+ 'wupperman-block-davenport':('', '', '', '', 'Looked: Wikipedia and the NR form (npgallery 83002525) read: form says only that the block was probably built c. 1859 by a named owner; no start or finish date.', ''),
+}
