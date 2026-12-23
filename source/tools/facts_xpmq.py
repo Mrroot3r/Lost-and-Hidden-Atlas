@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'cudahy-tower-milwaukee':{'built_as':('apartments', 'SAH Archipedia: opened 1909 as Buena Vista Flats'), 'floors':('14', 'SAH Archipedia: fourteen-story north tower; the 1909 south end is seven stories'), 'material':('brick; terracotta', 'SAH Archipedia: white-glazed brick on the 1909 block, white-glazed terra-cotta on the 1929 tower'), 'now':('apartments', 'SAH Archipedia: remains a rental apartment building')},
+ 'ladbury-church-dazey':{'built_as':('church', "National Register form: built as Kensal's first church, 1899-1900"), 'material':('wood', 'National Register form (2005): walls wood, horizontal siding and shingles'), 'now':('meeting place', 'National Register form: closed to services 1936, used since for Memorial Day services, picnics, funerals and gatherings'), 'style':('Late Gothic Revival', 'National Register record and form')},
+ 'milwaukee-downer-quad':{'built_as':("women's college", 'National Register form: built for Milwaukee-Downer College'), 'material':('brick; sandstone', 'National Register form (1974): all of red sandstone and St. Louis red pressed brick'), 'now':('university buildings', 'National Register form and Wikipedia: part of the University of Wisconsin-Milwaukee'), 'style':('Collegiate Gothic', 'National Register form (1974) and Wikipedia: collegiate Gothic')},
+}
