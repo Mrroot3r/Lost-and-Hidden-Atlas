@@ -36,6 +36,16 @@ ok('the places that are off are taken out of the map',[s['id'] for s in kept]==[
 ok('and kept beside it with the reason and who asked',[(s['id'],s['off']) for s in off]==[('a',['late',WHY]),('c',['modern','The owner, 2026-12-23: a concrete arena of 1973'])] and off[0]['name']=='A Diner' and off[0]['lat']==42.1,off)
 ok('a map with nothing off is left as it is',R.split_off(sites,{})==(sites,[]))
 
+# ---- the built site against the place lists (check.py, when it has a built site to look at) ----
+# GitHub's check builds the site and then holds it to the lists: every place in a list must be in the site. A place that is off the
+# map is in its list and NOT in the site, and that is right (the first pull request with places taken off failed on exactly this).
+P=R.built_problems
+ok('a site that has every place in the lists is fine',P(['a','b','c'],{'a','b','c','lm-x'},{})==[])
+ok('a place in a list and not in the site is still an error',any('b' in l and 'rebuild' in l for l in P(['a','b','c'],{'a','c'},{})),P(['a','b','c'],{'a','c'},{}))
+ok('unless it has been taken off the map',P(['a','b','c'],{'a','c'},{'b':'late'})==[],P(['a','b','c'],{'a','c'},{'b':'late'}))
+ok('a place that is off and still in the site means the site was not rebuilt',any('b' in l and 'off' in l and 'rebuild' in l for l in P(['a','b','c'],{'a','b','c'},{'b':'late'})),P(['a','b','c'],{'a','b','c'},{'b':'late'}))
+ok('a place in the site that is in no list is an error, a thin landmark pin excepted',any('zz' in l for l in P(['a'],{'a','zz','lm-x'},{})) and not any('lm-x' in l for l in P(['a'],{'a','zz','lm-x'},{})))
+
 # ---- the tool, in a scratch copy ----
 T=tempfile.mkdtemp(prefix='atlas-off-test-')
 try:

@@ -220,9 +220,8 @@ if not SRC_ONLY:
     if not mm: err.append('index.html has no d-sites block')
     else:
         D=json.loads(mm.group(1).replace('<\\/','</')); built={s['id'] for s in D['sites']}
-        miss=sorted(set(ids)-built); extra=sorted(i for i in built-set(ids) if not i.startswith('lm-'))
-        if miss: err.append('in the place lists but not in the built site (rebuild needed): '+', '.join(miss[:12]))
-        if extra: err.append('in the built site but not in the place lists: '+', '.join(extra[:12]))
+        import factrule as _fr      # a place taken off the map (tools/off.py) is in its list and not in the site, and that is right
+        err.extend(_fr.built_problems(ids,built,_offs()))
         for s in D['sites']:
             if s.get('tm') and not os.path.exists(os.path.join(REPO,'topo',s['id']+'.webp')): err.append(f"topo/{s['id']}.webp is missing")
         v=D.get('v','')

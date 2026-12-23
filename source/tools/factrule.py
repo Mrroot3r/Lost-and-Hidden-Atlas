@@ -210,6 +210,16 @@ def split_off(sites,facts):
         else: kept.append(s)
     return (kept,gone) if gone else (sites,[])
 
+def built_problems(ids,built,off):
+    """the lines tools/check.py prints when the built site and the place lists disagree. ids: every id in the lists; built: the
+    ids in the built site; off: {id: why} for the places taken off the map, which are in their lists and must NOT be in the site"""
+    ids=set(ids); out=[]
+    miss=sorted(ids-set(built)-set(off)); extra=sorted(i for i in set(built)-ids if not i.startswith('lm-')); still=sorted(set(off)&set(built))
+    if miss: out.append('in the place lists but not in the built site (rebuild needed): '+', '.join(miss[:12]))
+    if extra: out.append('in the built site but not in the place lists: '+', '.join(extra[:12]))
+    if still: out.append('taken off the map (tools/off.py) but still in the built site (rebuild needed): '+', '.join(still[:12]))
+    return out
+
 def file_problems(name,facts,ids):
     """the lines tools/check.py prints for one facts_*.py file: a place that does not exist, a row or a value that cannot be kept"""
     if not isinstance(facts,dict): return ['%s: FACTS must be {id: {key: (value, how it is known)}}'%name]
