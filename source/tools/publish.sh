@@ -28,7 +28,8 @@ if [ "$CUR" != "$BR" ]; then
   # - the name was made ahead of time, or is an old tip that main has since passed: everything on it is in the base, and the
   #   push is a plain fast-forward. But this clone is shallow, and when the old tip lies further back than the history fetched
   #   above, git cannot see that it is behind and refuses the push as "non-fast-forward" or "fetch first". The history between
-  #   the two is fetched here (back to the old tip's day, a week at most), and the push then goes through without force;
+  #   the two is fetched here (back to the old tip's day, a week at most; or three hundred commits), and the push then goes through
+  #   without force;
   # - the name holds commits of its own (an earlier pull request's branch, open or merged). The branch made below starts from
   #   the base, so a push could only be forced, which is never done: stop now and say what to do instead.
   OLD=$(git ls-remote origin "refs/heads/$BR" 2>/dev/null | cut -f1 || true)
@@ -40,6 +41,10 @@ if [ "$CUR" != "$BR" ]; then
       if [ -n "$WHEN" ] && [ "$WHEN" -ge "$(( $(date +%s) - 7*86400 ))" ]; then
         git fetch -q --shallow-since="$(( WHEN - 3600 ))" origin "${BASE#origin/}:refs/remotes/$BASE" 2>/dev/null || true
       fi
+      # Failing that, a hundred commits further back at a time, three times at most. (Fetching by date fails outright from a remote
+      # that is itself shallow, when the date reaches past its first commit: "remote did not send all necessary objects". GitHub
+      # is never that, but the copy of it in tools/publish_test.py is, on GitHub's own test machine.)
+      for _n in 1 2 3; do in_base && break; git fetch -q --deepen=100 origin "${BASE#origin/}:refs/remotes/$BASE" 2>/dev/null || break; done
     fi
     if in_base; then echo "NOTE: origin already has a branch named $BR, and everything on it is in ${BASE#origin/}. The push will go through as it is; never force one."
     else
