@@ -26,7 +26,7 @@ N('bolivar-carnegie-library-mo','Bolivar Carnegie Library','Bolivar','mo','civic
   'Brick with terra cotta and tooled limestone.',
   '','120 East Jackson Street. Genealogy library, open to visitors.',
   [W('Bolivar Public Library'),['Polk County Genealogical Society: library','https://pcgsmo.com/library.htm'],L],brick='?',hours='Mon, Wed, Fri, Sat 10–2'),
-N('cape-girardeau-carnegie-library-mo','Cape Girardeau Carnegie Library (City Hall)','Cape Girardeau','mo','civic','standing',37.30500,-89.52027,'exact','view','walk','','1916–',
+N('cape-girardeau-carnegie-library-mo','Cape Girardeau Carnegie Library (City Hall)','Cape Girardeau','mo','civic','standing',37.30477,-89.52020,'exact','view','walk','','1916–',
   "Opened on April 1, 1922 with 3,000 books, built with $25,000 from Carnegie and local money. After the library moved in 1980 it held county offices. Its 1959 addition was torn down in 2020, and the old library and the Common Pleas Courthouse were joined by a new middle building to make City Hall, dedicated in 2022.",
   'Brick.',
   '','44 North Lorimier Street. City offices.',
@@ -174,7 +174,7 @@ N('park-college-carnegie-library-mo','Carnegie Library, Park College (Norrington
 PIN_NOTES={
   'albany-carnegie-library-mo':'On the building, from the address, checked on the aerial.',
   'bolivar-carnegie-library-mo':'On the building, from the address, checked on the aerial.',
-  'cape-girardeau-carnegie-library-mo':'On City Hall, from the address, checked on the aerial.',
+  'cape-girardeau-carnegie-library-mo':'On the southern of the two old buildings joined as City Hall, which is the library; the northern one, with the cupola, is the Common Pleas Courthouse. From the address, and moved about 25 m south on the aerial on December 22, 2026: the pin had been on the courthouse.',
   'excelsior-springs-carnegie-library-mo':'Near; at the address point for 339 East Broadway, by the corner a local paper names.',
   'fayette-carnegie-library-mo':'On the building, from the address, checked on the aerial.',
   'fulton-carnegie-library-mo':'On the library, from its Court Street address; the old part faces Market Street.',

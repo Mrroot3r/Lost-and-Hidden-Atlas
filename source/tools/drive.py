@@ -9,16 +9,50 @@ RANGE=450
 # What the routing server said last time is kept in build/drive.json (in the repository as source/build/drive.json), so a
 # build asks only about places it has not seen, and a build while the server is down still has every older place's
 # times. A place it could not ask about goes without (the app then shows its own rough estimate, marked ~) and is asked
-# about again by the next build. The whole file is thrown away when the list of start cities changes.
-CF='build/drive.json'; SIG=hashlib.md5(json.dumps(HUBS).encode()).hexdigest()[:10]
-try: C=json.load(open(CF)); C=C if C.get('hubs')==SIG else {'hubs':SIG,'t':{}}
-except Exception: C={'hubs':SIG,'t':{}}
+# about again by the next build.
+# When the list of start cities changes, only what changed is asked about again (December 22, 2026; before that the whole
+# file was thrown away, and adding three cities in the far north would have left most of the map with estimates until
+# several builds had asked about every place again). The file names the cities it was made with ('list': key and
+# position). A city taken off the list or moved: its times go from every place. A city added or moved: the places within
+# range of where it is now are asked about again. A file from before the list was kept has only a signature of it
+# ('hubs'); if that is the signature of today's list without some cities no saved place has a time from, those are the
+# cities added since. A file whose cities cannot be worked out is thrown away whole. Test: tools/netsteps_test.py.
+import itertools
+CF='build/drive.json'; sig=lambda L:hashlib.md5(json.dumps(L).encode()).hexdigest()[:10]; SIG=sig(HUBS); sig2=lambda text:hashlib.md5(text.encode()).hexdigest()[:10]
+NOW=[[h[0],h[2],h[3]] for h in HUBS]
+def madewith(C):
+    """The start cities (key, lat, lon) a saved file was made with, or None when that cannot be known."""
+    if isinstance(C.get('list'),list): return C['list']
+    if C.get('hubs')==SIG: return NOW
+    seen={k for v in C.get('t',{}).values() for k in v[0]}
+    new=[i for i,h in enumerate(HUBS) if h[0] not in seen]; part=[json.dumps(h) for h in HUBS]; tries=0
+    assert '['+', '.join(part)+']'==json.dumps(HUBS)
+    for n in range(1,len(new)+1):
+        for sub in itertools.combinations(new,n):
+            tries+=1
+            if tries>200000: return None                                      # not worth more: ask about everything
+            if sig2('['+', '.join(x for i,x in enumerate(part) if i not in sub)+']')==C.get('hubs'): return [[h[0],h[2],h[3]] for i,h in enumerate(HUBS) if i not in sub]
+    return None
+def saved():
+    try: C=json.load(open(CF)); t=C['t']; was=madewith(C)
+    except Exception: return {}
+    if was is None: return {}
+    was={h[0]:(h[1],h[2]) for h in was}; now={h[0]:(h[1],h[2]) for h in NOW}
+    gone={k for k in was if now.get(k)!=was[k]}; new=[now[k] for k in now if was.get(k)!=now[k]]
+    if not gone and not new: return t
+    keep={}
+    for k,v in t.items():
+        la,lo=map(float,k.split(','))
+        if any(mi(la,lo,h[0],h[1])<=RANGE for h in new): continue          # asked about again, from every city in its range
+        keep[k]=[{h:x for h,x in v[0].items() if h not in gone},v[1]]
+    return keep
 key=lambda s:'%.5f,%.5f'%tuple(dest(s))
 def dest(s): return s.get('th') or [s['lat'],s['lon']]
 def mi(a,b,c,d):
     p=math.pi/180; x=math.sin((c-a)*p/2)**2+math.cos(a*p)*math.cos(c*p)*math.sin((d-b)*p/2)**2
     return 3958.8*2*math.asin(math.sqrt(x))
 def near(s): d=dest(s); return [hi for hi,h in enumerate(HUBS) if mi(d[0],d[1],h[2],h[3])<=RANGE]
+C={'hubs':SIG,'list':NOW,'t':saved()}
 for s in S:
     c=C['t'].get(key(s))
     if c: s['dt']=dict(c[0]); s['snap']=c[1]

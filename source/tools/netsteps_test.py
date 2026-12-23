@@ -23,20 +23,23 @@ def hold():
         except OSError: return
 threading.Thread(target=hold,daemon=True).start(); DEAD='http://127.0.0.1:%d'%dead.getsockname()[1]
 # a service that answers as the real ones do
+ASKED=[]            # how many places each question to the stand-in routing server was about
 class H(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
     def do_GET(self):
         u=urlparse(self.path); q=parse_qs(u.query)
         if '/table/' in u.path:
             ns=len(q['sources'][0].split(';')); nd=len(q['destinations'][0].split(';'))
+            ASKED.append(nd)
             j={'code':'Ok','durations':[[3600.0]*nd for _ in range(ns)],'distances':[[80467.0]*nd for _ in range(ns)],'destinations':[{'distance':12.0} for _ in range(nd)]}
         elif 'broken' in u.path: j={'error':{'code':500,'message':'Service is starting'}}
         else: j={'features':[{'attributes':{'Unit_Nm':'Test State Forest','MngNm_Desc':'State','Pub_Access':'OA','DesTp_Desc':'','GIS_Acres':10}}]}
         b=json.dumps(j).encode(); self.send_response(200); self.send_header('Content-Type','application/json'); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b)
 live=HTTPServer(('127.0.0.1',0),H); threading.Thread(target=live.serve_forever,daemon=True).start(); LIVE='http://127.0.0.1:%d'%live.server_address[1]
 PLACES=[dict(id='test-place-%d'%i,name='Test place %d'%i,lat=42.65+i*0.01,lon=-73.75-i*0.01,st='standing') for i in range(8)]
-def run(tool,env,sites=PLACES):
+def run(tool,env,sites=PLACES,saved=None):
     T=tempfile.mkdtemp(); os.makedirs(T+'/build'); json.dump(sites,open(T+'/build/sites.json','w'))
+    for f,j in (saved or {}).items(): json.dump(j,open(T+'/build/'+f,'w'))
     e=dict(os.environ); e.update(env); e['PYTHONPATH']=HERE; t=time.time()
     try: r=subprocess.run([sys.executable,os.path.join(HERE,tool)],cwd=T,env=e,capture_output=True,text=True,timeout=120); out=r.stdout+r.stderr; rc=r.returncode
     except subprocess.TimeoutExpired: out='STILL RUNNING AFTER 120 s'; rc=-1
@@ -64,6 +67,49 @@ ok('the places are all still there, with no drive times made up',len(S)==8 and a
 ok('nothing is saved for a place that was not answered',not F.get('drive.json',{}).get('t'),F.get('drive.json'))
 rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'})
 ok('drive.py with a routing server that answers records drive times for every place',rc==0 and all(s.get('dt') and list(s['dt'].values())[0]==[60,50.0] for s in S) and len(F.get('drive.json',{}).get('t',{}))==8,out[-200:])
+
+# A start city is added (December 22, 2026: Whitehorse, Yellowknife and Iqaluit). The saved answers were thrown away whole
+# whenever the list of start cities changed, so adding three cities in the far north made the build ask about all 19,000
+# places again, a budget's worth at a time, and the places it had not reached showed a rough estimate where they had a
+# routed time the day before. Now only the places within range of an added or moved city are asked about again.
+import hashlib,math
+sys.path.insert(0,HERE); from states import HUBS
+def miles(a,b,c,d):
+    p=math.pi/180; x=math.sin((c-a)*p/2)**2+math.cos(a*p)*math.cos(c*p)*math.sin((d-b)*p/2)**2
+    return 3958.8*2*math.asin(math.sqrt(x))
+X=HUBS[-1]                                                                      # the city "just added"
+Y=max(HUBS,key=lambda h:miles(h[2],h[3],X[2],X[3]))                             # a city a long way from it
+assert miles(X[2],X[3],Y[2],Y[3])>1200,'the test needs two start cities far apart'
+NEARX=[dict(id='near-new-%d'%i,name='Near the new city %d'%i,lat=X[2]+0.01*i,lon=X[3]+0.01*i,st='standing') for i in range(4)]
+FAR=[dict(id='far-%d'%i,name='Far from it %d'%i,lat=Y[2]+0.01*i,lon=Y[3]+0.01*i,st='standing') for i in range(4)]
+K=lambda s:'%.5f,%.5f'%(s['lat'],s['lon'])
+legacy=lambda L:hashlib.md5(json.dumps(L).encode()).hexdigest()[:10]
+BEFORE=[h for h in HUBS if h[0]!=X[0]]
+old={'hubs':legacy(BEFORE),'t':dict([(K(s),[{},0]) for s in NEARX]+[(K(s),[{Y[0]:[77,66.0]},5]) for s in FAR])}
+del ASKED[:]
+rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'},sites=NEARX+FAR,saved={'drive.json':old})
+by={s['id']:s for s in S}
+ok('a start city is added: the places out of its range keep the drive times they had',rc==0 and all(by[s['id']].get('dt')=={Y[0]:[77,66.0]} for s in FAR),str([by[s['id']].get('dt') for s in FAR])[:160]+out[-120:])
+ok('and only the places within its range are asked about',sum(ASKED)==4,ASKED)
+ok('which then have a time from the new city',all(by[s['id']].get('dt',{}).get(X[0])==[60,50.0] for s in NEARX),str(by[NEARX[0]['id']].get('dt'))[:160])
+ok('the saved file now says which start cities it was made with',F.get('drive.json',{}).get('list')==[[h[0],h[2],h[3]] for h in HUBS] and len(F.get('drive.json',{}).get('t',{}))==8,str(F.get('drive.json',{}).get('list'))[:80])
+# a city taken off the list, and one that moved, in a saved file that names its cities
+made=[[h[0],h[2],h[3]] for h in BEFORE]+[['zzz',Y[2]+0.5,Y[3]+0.5],[X[0],X[2]+6.0,X[3]]]
+old={'hubs':'whatever','list':made,'t':dict([(K(s),[{X[0]:[11,9.0]},3]) for s in NEARX]+[(K(s),[{Y[0]:[77,66.0],'zzz':[20,15.0]},5]) for s in FAR])}
+del ASKED[:]
+rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'},sites=NEARX+FAR,saved={'drive.json':old})
+by={s['id']:s for s in S}
+ok('a start city is taken off the list: its times go from every place, and the other times stay',rc==0 and all(by[s['id']].get('dt')=={Y[0]:[77,66.0]} for s in FAR),str(by[FAR[0]['id']].get('dt'))[:160]+out[-120:])
+ok('a start city that moved: the places within range of where it is now are asked about again, and no others',sum(ASKED)==4 and all(by[s['id']].get('dt',{}).get(X[0])==[60,50.0] for s in NEARX),str(ASKED)+str(by[NEARX[0]['id']].get('dt'))[:120])
+# a saved file whose list of cities cannot be worked out is still thrown away whole
+old={'hubs':'0000000000','t':dict([(K(s),[{Y[0]:[77,66.0]},5]) for s in NEARX+FAR])}
+del ASKED[:]
+rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'},sites=NEARX+FAR,saved={'drive.json':old})
+ok('a saved file made with a list of cities that cannot be worked out is not trusted: every place is asked about',rc==0 and sum(ASKED)==8 and all(list(s['dt'].values())[0]==[60,50.0] for s in S),ASKED)
+# nothing changed: nothing is asked
+del ASKED[:]
+rc,out,took,S,F2=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'},sites=NEARX+FAR,saved={'drive.json':F['drive.json']})
+ok('and a build with the same cities and the same places asks nothing',rc==0 and sum(ASKED)==0 and F2.get('drive.json')==F.get('drive.json'),ASKED)
 
 # topo_all.py --missing: the old-map crop for each place that has none. It asks the Geological Survey's list of maps for every such place and then
 # fetches a map. It had no budget: each place was allowed four waits of 60 seconds, so on a day the list answered 504 a pull request of 78 places

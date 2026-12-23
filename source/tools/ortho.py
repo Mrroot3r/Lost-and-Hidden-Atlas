@@ -88,6 +88,21 @@ def ortho(la,lo,half,px):
                 break
             except Exception: pass
     return Image.new('RGB',(px,px),'#444'),'no aerial could be fetched'
+def closest(la,lo,half,px,fetch=None):
+    """The aerial for a square, as ortho() gives it, and when the close view has no picture, the same square from a step or two back.
+    In the far north and in parts of Quebec the imagery stops a zoom level or two short of what a close square asks for: tools/look.py
+    answered "no aerial" there while tools/pincheck.py, which asks for a wider square, drew the same bridges (December 22, 2026). So twice
+    the width is asked for, then four times, and the middle is enlarged: the ground shown is the ground asked for, only softer, and the
+    label says so. Test: tools/ortho_test.py."""
+    fetch=fetch or ortho; im=None; label='no aerial could be fetched'
+    for wide in (1,2,4):
+        im,label=fetch(la,lo,half*wide,px)
+        if not label.startswith('no aerial'):
+            if wide>1:
+                m=px//2; q=px//(2*wide); im=im.crop((m-q,m-q,m+q,m+q)).resize((px,px),Image.LANCZOS)
+                label+=' (%s back: no closer picture here, so this one is soft)'%('one step' if wide==2 else 'two steps')
+            return im,label
+    return im,label
 if __name__=='__main__':
     if sys.argv[1:2]==['--which']: print(which(float(sys.argv[2]),float(sys.argv[3]))); sys.exit(0)
     la,lo=float(sys.argv[1]),float(sys.argv[2]); half=int(sys.argv[3]) if len(sys.argv)>3 else 100

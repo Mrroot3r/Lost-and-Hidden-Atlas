@@ -158,7 +158,7 @@ const { chromium } = require('playwright');
   else ok('(a pin stood apart to tap in the town view)',false);
   // the legend shows the icons
   const leg=await p.evaluate(async()=>{ const t=document.querySelector('#tab-guide,[data-tab="guide"]'); if(t) t.click(); await new Promise(r=>setTimeout(r,400)); const L=document.querySelector('.guide-legend'); return L?{icons:L.querySelector('.legend').querySelectorAll('svg.gl').length,kinds:window.__atlasKinds().all.length,text:L.textContent.slice(0,60),said:/Solid[^.]*standing/.test(L.textContent)&&/Half[^.]*ruins/.test(L.textContent)&&/outline[^.]*nothing left/i.test(L.textContent)&&/dot[^.]*farther out/i.test(L.textContent)}:null; });
-  ok('the legend shows each kind beside its icon, and says what solid, half filled, outline and a dot mean',!!leg&&leg.icons===leg.kinds&&leg.kinds===25&&leg.said,JSON.stringify(leg));
+  ok('the legend shows each kind beside its icon, and says what solid, half filled, outline and a dot mean',!!leg&&leg.icons===leg.kinds&&leg.kinds===27&&leg.said,JSON.stringify(leg));
   await p.evaluate(()=>{ const t=document.querySelector('#tab-map,[data-tab="map"],#tab-list,[data-tab="list"]'); if(t) t.click(); }); await p.waitForTimeout(300);
 
   // ---- a filter: only what passes is painted

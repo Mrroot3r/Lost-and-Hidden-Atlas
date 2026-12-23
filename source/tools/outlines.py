@@ -22,8 +22,8 @@ from shapely.ops import unary_union
 C='cache/outl'; os.makedirs(C,exist_ok=True)
 SRC={'us':('https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_20m.zip','cb_2023_us_state_20m'),
      'ne':('https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip','ne_10m_admin_1_states_provinces')}
-PROV={'BC':'bc','AB':'ab','SK':'sk','MB':'mb','ON':'on','QC':'qc','NB':'nb','NS':'ns','PE':'pe','NL':'nl'}   # territories are left out
-COARSE={'ak':0.05,'bc':0.04,'qc':0.04,'nl':0.04,'on':0.03,'mb':0.03,'sk':0.03,'ab':0.03,'ns':0.02,'nb':0.02}   # simplify tolerance in degrees; 0.012 otherwise
+PROV={'BC':'bc','AB':'ab','SK':'sk','MB':'mb','ON':'on','QC':'qc','NB':'nb','NS':'ns','PE':'pe','NL':'nl','YT':'yt','NT':'nt','NU':'nu'}   # the three territories since December 22, 2026: their National Historic Sites could not be added without them
+COARSE={'ak':0.05,'yt':0.05,'nt':0.06,'nu':0.08,'bc':0.04,'qc':0.04,'nl':0.04,'on':0.03,'mb':0.03,'sk':0.03,'ab':0.03,'ns':0.02,'nb':0.02}   # simplify tolerance in degrees; 0.012 otherwise
 def get(k):
     url,name=SRC[k]; d=os.path.join(C,name)
     if not os.path.exists(os.path.join(d,name+'.shp')):

@@ -18,7 +18,7 @@ Test: tools/kind_test.py, which also holds KINDS to the app's own list (CAT in s
 import re
 
 # every kind, in the order the app lists them (CAT in src/app.js: the test keeps the two the same)
-KINDS=('amuse','hotel','canal','rail','industry','worship','burial','town','civic','library','gov','school','theatre','lodge','bank','fort','water','inst','light','landmark','house','mansion','bridge','curio','lidar')
+KINDS=('amuse','hotel','canal','rail','industry','worship','burial','town','civic','library','gov','school','theatre','lodge','bank','fort','water','inst','park','light','landmark','house','mansion','bridge','rock','curio','lidar')
 NEW=('library','gov','school','theatre','lodge','bank','house','mansion','bridge')
 # a family: the kind a filter chip stands for, and the kinds that were split out of it (the app's FAMILY is the same list)
 FAMILY={'civic':('library','gov','school','theatre','lodge','bank'),'landmark':('house','mansion','bridge')}

@@ -50,6 +50,37 @@ def placeholder(t):
     """the one-page stand-in for a form that was never scanned, or nothing at all"""
     t=(t or '').strip(); return len(t)<400 or ('not yet been digitized' in t and len(t)<1500)
 
+# ---- which Park Service file is the nomination, and where else it can be had (from a research pass of December 22, 2026) ----
+def is_form(t):
+    """does this text read as a nomination, not the sheet of photographs that is filed beside it? A record page often lists both; the
+    photographs' captions were being reported as "the form, read" (many Vermont forms of the 1970s, and listings in a dozen states)."""
+    t=t or ''
+    if placeholder(t) or len(t)<1500: return False
+    form=len(re.findall(r'(?i)statement of significance|\bdescription\b|\bsignifican(t|ce)\b|nomination form|inventory|national register of historic places',t))
+    photos=len(re.findall(r'(?i)\bphoto(graph)?s?\b|\bcamera facing\b|\bnegative\b',t))
+    return form>=3 and photos<=form*2
+def best_file(files):
+    """of the files fetched, [(address, text, how it was read)], the one to keep: (address, text, how, is it the nomination), or None.
+    The first that reads as a nomination; failing that the longest that is not the stand-in page, marked as not the nomination."""
+    real=[f for f in files if not placeholder(f[1])]
+    for u,x,how in real:
+        if is_form(x): return (u,x,how,True)
+    if not real: return None
+    u,x,how=max(real,key=lambda f:len(f[1])); return (u,x,how,False)
+def other_addresses(ref):
+    """four more Park Service addresses for a listing's form. When the files the record lists answer 504 or hold only the stand-in page, one of
+    these often opens. Ask them one at a time: several calls at once are what bring the 504s on."""
+    return ['https://npgallery.nps.gov/GetAsset/NRHP/%s_text'%ref,'https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/%s.pdf'%ref,
+            'https://npgallery.nps.gov/GetAsset/NHLS/%s_text'%ref,'https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/%s.pdf'%ref]
+# a file found to be better than the ones the record page lists: tried first
+KNOWN_FILE={'98000251':'e466484d-b699-4bb3-8ee1-4d63ce3a6fac','13000805':'8b2ca439-f6fd-459a-b32a-06986dcbb04c'}
+def known_files(ref): return ['https://npgallery.nps.gov/GetAsset/'+KNOWN_FILE[ref]] if ref in KNOWN_FILE else []
+# numbers for which the Park Service hands back the text of ANOTHER place (seen December 22, 2026): what comes back must be read against the name
+WRONG_TEXT={'68000035':'the text copy filed under this number is of Slabsides, not Riverby','72001173':'','78001882':'','07001440':'','11000940':''}
+def wrong_text(ref):
+    if ref not in WRONG_TEXT: return None
+    return WRONG_TEXT[ref] or 'the Park Service has handed back the text of another place for this number'
+
 ABBR={'co':'company','bldg':'building','bros':'brothers','st':'saint','ste':'sainte','mt':'mount','ft':'fort','rr':'railroad','ry':'railway','no':'number','ave':'avenue','hd':'historic district','apts':'apartments'}
 def _words(name):
     s=unicodedata.normalize('NFKD',name or '').encode('ascii','ignore').decode().lower().replace("'",'')
@@ -269,14 +300,24 @@ def look(ref,st=None,name=None):
             except Exception: pass
     elif r.status_code==200: print('1. PARK SERVICE RECORD: it has no record page for this number (listings of the last ten years or so often have none, and so do some older ones: 85003101 and 98000586 had none on December 8, 2026). The state\'s copy is the road for these.')
     else: print('1. PARK SERVICE RECORD: did not answer (HTTP %s). Try again; it is seldom down for long.'%r.status_code)
-    txt=None
-    for a in rec.get('assets',[])[:3]:
-        p=_get('https://npgallery.nps.gov/GetAsset/'+a,timeout=240)
+    txt=None; files=[]; best=None
+    # the files the record lists (the nomination, and often the sheet of photographs), then four other addresses the same form may be at; one call
+    # at a time, and no further once something reads as a nomination
+    for n,u in enumerate(known_files(ref)+['https://npgallery.nps.gov/GetAsset/'+a for a in rec.get('assets',[])[:4]]+other_addresses(ref)):
+        try: p=_get(u,timeout=240)
+        except Exception: continue
         if p.status_code==200 and p.content[:5]==b'%PDF-':
-            t,how=_pdf_text(p.content,os.path.join(out,ref+'_nps_'+a[:8]+'.pdf'))
-            if not placeholder(t): txt=(t,how,'https://npgallery.nps.gov/GetAsset/'+a); break
-    if txt: print('2. PARK SERVICE FORM: read (%s), %d characters   %s'%(txt[1],len(txt[0]),txt[2])); got.append('the form (Park Service)')
-    else: print('2. PARK SERVICE FORM: only the placeholder ("not yet digitized"), or no file. That is common and is not the end.')
+            t,how=_pdf_text(p.content,os.path.join(out,ref+'_nps_%d.pdf'%n))
+            files.append((u,t,how)); best=best_file(files)
+            if best and best[3]: break
+    if best: txt=(best[1],best[2],best[0])
+    if best and best[3]: print('2. PARK SERVICE FORM: read (%s), %d characters   %s'%(txt[1],len(txt[0]),txt[2])); got.append('the form (Park Service)')
+    elif best:
+        print('2. PARK SERVICE FILE: read (%s), %d characters, but it does NOT read as the nomination: it looks like the sheet of photographs filed with it, captions only.   %s'%(txt[1],len(txt[0]),txt[2]))
+        print('   Captions say what a picture shows, which is worth having, but they are not the form: do not report the form as read. The state\'s copy is tried next.')
+        got.append('the captions of the photographs (not the nomination)'); txt=None
+    else: print('2. PARK SERVICE FORM: only the placeholder ("not yet digitized"), or no file, at the record\'s own files and at four other addresses. That is common and is not the end.')
+    if wrong_text(ref): print('   !! CHECK WHAT CAME BACK AGAINST THE NAME: '+wrong_text(ref)+'.')
     if not txt and st and name:
         t,how,u=state_copy(st,name,ref,out,rec.get('Locations',''))
         if re.search(r'demolish|delist|razed|destroyed',how or '',re.I): print('   >>> THE STATE\'S INDEX SAYS IT IS GONE OR DELISTED: '+how.split('index line: ')[-1]+'   Do not write it up as standing. Set it aside:  python3 tools/choose.py --skip <clone> %s %s gone "<that line>"'%(st,ref))
@@ -287,6 +328,8 @@ def look(ref,st=None,name=None):
         t,u=living_places(st,name,rec.get('Locations',''),ref)
         if t: txt=(t,'Living Places\' adaptation of the nomination, not the form itself: cite it as that',u); print('4. LIVING PLACES: read, %d characters   %s'%(len(t),u)); got.append('the nomination\'s text as Living Places prints it')
         else: print('4. LIVING PLACES: '+u)
+    if not txt and best and not best[3]:
+        f=os.path.join(out,ref+'_photos.txt'); open(f,'w',encoding='utf-8').write('SOURCE: %s\nHOW: %s (the sheet of photographs, not the nomination)\n\n%s'%(best[0],best[2],best[1])); print('   the captions are kept in research/forms/%s_photos.txt'%ref)
     if txt:
         f=os.path.join(out,ref+'.txt'); open(f,'w',encoding='utf-8').write('SOURCE: %s\nHOW: %s\n\n%s'%(txt[2],txt[1],txt[0]))
         print('   kept in research/forms/%s.txt  Search it:  grep -n -i -E "built|erected|architect|brick|stone|stor(y|ies)|altered|present" research/forms/%s.txt | head -40'%(ref,ref))
