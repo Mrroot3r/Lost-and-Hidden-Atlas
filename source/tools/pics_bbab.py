@@ -1,0 +1,6 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'east-navidad-river-bridge-schulenburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/GENERAL_VIEW_OF_THE_EAST_NAVIDAD_RIVER_BRIDGE%2C_SOUTH_SIDE%2C_LOOKING_NORTHWEST._-_East_Navidad_River_Bridge%2C_Spanning_East_Navidad_River_at_FM1579%2C_Schulenburg%2C_Fayette_County%2C_TX_HAER_TX%2C75-SCHU.V%2C1-2.tif/lossy-page1-960px-thumbnail.tif.jpg', 900, 713, 'Bruce Harms', 'Public domain', 'https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_OF_THE_EAST_NAVIDAD_RIVER_BRIDGE,_SOUTH_SIDE,_LOOKING_NORTHWEST._-_East_Navidad_River_Bridge,_Spanning_East_Navidad_River_at_FM1579,_Schulenburg,_Fayette_County,_TX_HAER_TX,75-SCHU.V,1-2.tif', '2026-12-22', 'name'),
+ 'powell-library-ucla':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/2019_UCLA_Powell_Library_2.jpg/960px-2019_UCLA_Powell_Library_2.jpg', 900, 723, 'Beyond My Ken', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:2019_UCLA_Powell_Library_2.jpg', '2026-12-22', 'pin+name'),
+}
