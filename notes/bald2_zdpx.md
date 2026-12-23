@@ -21,8 +21,6 @@ Places you read about and could not finish. One row each.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Fairhope Hotel (Summit Street Inn) | 131 Fairhope Avenue, Fairhope, AL (30.52333, -87.90648) | Built 1925 by Marmaduke Dyson; being turned back into a six-room hotel (Fairhope Times, July 2024) | Whether it has opened, and how it looks now |
-| Museum of Loxley | 4100 Second Avenue, Loxley, AL (30.62091, -87.74839) | Produce office of 1935, open Tuesday and Thursday 9 to 3 | How old and whole the building is; a write-up |
 
 ## Tips
 - Five more places here are researched, with pins seen on the aerial, and only need writing up: Whittier Hall and the Beckner House (Fairhope), St. Luke's Chapel (Point Clear), the Sunnyside Hotel (Magnolia Springs) and the Orange Beach Schoolhouse. Their rows are still in `notes/baldal_qzrv.md`.

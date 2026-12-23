@@ -21,19 +21,12 @@ Places you read about and could not finish. One row each.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Whittier Hall; Beckner House | Fairhope, AL (30.52473, -87.90593; 30.52132, -87.90456) | Boarding house of about 1905 and a house of 1906 (Register 88001007); forms read; both seen on the aerial | A write-up each |
-| St. Luke's Chapel; Battles Wharf Historic District | Point Clear and Battles Wharf, AL (30.47632, -87.92050; 30.49409, -87.92796) | Chapel of 1898; summer cottages from 1842; both seen on the aerial | A write-up each; for Battles Wharf, whether the bay-front path is open to the public today |
-| Sunnyside Hotel | Magnolia Springs, AL (30.39970, -87.77658) | Hotel of 1897, now a bed and breakfast | A write-up |
-| Orange Beach Schoolhouse | Orange Beach, AL (30.28450, -87.58286) | One-room school of 1910, now the history museum; seen on the aerial | A write-up |
 | Zurhorst House | 200 Fels Avenue, Fairhope, AL | Register 88001006; ornamental concrete block, 1906 | Anything after 1988 on its state |
-| Original Fairhope Library; Greeno Masonic Lodge; Walker Building; Theatre 98 | Fairhope, AL | 1908, 1911, 1921 and 1924; the city's 2015 survey describes each | A write-up each; present state |
+| Original Fairhope Library; Greeno Masonic Lodge; Walker Building | Fairhope, AL | 1908, 1911 and 1921; the city's 2015 survey describes each | A write-up each; present state |
 | Twin Beech Cemetery | About a mile southwest of Twin Beech A.M.E. Zion Church, Fairhope, AL | A county marker of 2017 gives its founding as 1817 | Exact spot, access, a second source for the date |
-| Yancey Crane Cemetery | US 98, Daphne, AL (hmdb.org/m.asp?m=291861) | Burials from 1860 or earlier, one of them brought over on the Clotilda | How a visitor reaches it, and by whose leave |
 | Orrell House | County Road 6, Bon Secour, AL (30.3165, -87.7040) | Register 88002815; cottage of about 1900 | Whether it stands |
-| Nelson House | Highway 59, Latham, AL (31.0856, -87.8312) | Register 88002814; Creole cottage of 1912 | Whether it stands and shows from the road |
 | Baldwin Lodge No. 142 | Highway 59 at County Road 21, Stockton, AL | Oldest lodge in the county, 1850; once a school too | The building's date; proof it stands |
 | Kennedy Mill site | Rains Creek, Highway 225, AL (marker 30.96620, -87.86300) | Two sawmills of 1811 (hmdb.org/m.asp?m=66379) | Whether any of the dam shows, and whose land it is |
-| Hamburg potato shed | 121 East Rose Avenue, Foley, AL | Tin shed of about 1915 to 1919, the last in Foley by the 2019 form | What it is now |
 | Our Lady of Bon Secour Cemetery; Orange Beach Community Cemetery | Bon Secour and Orange Beach, AL | Old burial grounds; graves from 1868 and before | Exact spots, access |
 | Marlow Ferry landing | Fish River, AL (30.45988, -87.80419) | Troops camped or crossed here in 1814 and 1865 (Wikipedia) | Whether anything old is left |
 
