@@ -1,0 +1,70 @@
+from data_b import N
+from data_ma import W
+BATCH={'key':'leads_nhzp','label':'Leads: covered bridge, lookout, cabins, mansions, a mill village','added':'2026-12-23 19:26'}
+PLACES=[
+N('buckeye-furnace-covered-bridge','Buckeye Furnace Covered Bridge','Wellston','oh','bridge','standing',39.05467,-82.45883,'site','view','drive','','1872',
+  "A Smith truss covered bridge built in 1872, named for the Buckeye Furnace a short way off and built to reach its company town. The Smith design came from Robert W. Smith of Tippecanoe and later Toledo, who patented it in 1867 and sold parts or plans to other builders; this one was put up by Dency, McCurdy and Company, a local firm that bought the right to use it. Early in this century a modern span replaced it on the road, and the Jackson County Engineer and the Ohio Historical Society moved the covered bridge beside its old spot. It is on the National Register (1975).",
+  "A covered bridge 68.5 feet long and 16 feet wide, with a clear span of 58.5 feet, by the newer road bridge on Buckeye Road (County Road 165). A historical marker stands on Buckeye Road. Whether you may walk through it is not checked.",
+  "A factory-designed covered bridge for an iron furnace's village.",
+  "Beside Buckeye Road (County Road 165), about 0.1 mile east of Buckeye Park Road, near the Buckeye Furnace state historic site. Seen from the public road; no parking is mapped and who owns the bridge today is not checked.",
+  [W('Buckeye Furnace Covered Bridge'),['Historical marker (HMdb)','https://www.hmdb.org/m.asp?m=308672'],['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/75001442']],
+  conf='', th=None, thn=None, brick='?', hours='', builder='Dency, McCurdy and Company', archw='Historical marker: "This bridge was actually built by Dency, McCurdy, and Company, a local firm that purchased the rights to use Smith\'s design"',
+  apart='buckeye-furnace-jackson: the iron furnace and its site are a separate place a short way off; this is the covered bridge on the road to it'),
+
+N('story-mansion-bozeman','Story Mansion (T. Byron Story Mansion)','Bozeman','mt','mansion','standing',45.67291,-111.03946,'area','open','drive','','1910',
+  "T. Byron Story, son of the cattle baron Nelson Story, built this mansion and carriage house in 1910 with his wife Katherine and their five children. The Montana historical marker gives the architect as C. S. Haire, known for the state capitol addition; an earlier reading of the district's Register form named Fred F. Willson, and that has not been checked again. It mixes Queen Anne, Shingle and Tudor Revival, cost an estimated $50,000, and fills a whole block. Story sold it in 1922 to the Sigma Alpha Epsilon fraternity, which kept it until 2003, when the City of Bozeman bought it.",
+  "A 22-room house of 9,000 square feet: a foundation of stone from Bridger Canyon, a first storey of brick from Hebron, North Dakota, shingles and false half-timbering above, steep roofs, a porch, a half-round tower and a covered carriage entrance. The Friends of the Story Mansion give a free open house with a tour of the first floor on the first Sunday of each month. Rest of the interior not checked.",
+  "The cattle baron's son's mansion, a fraternity house for eighty years.",
+  "Owned by the City of Bozeman, which rents it out for events; the Friends of the Story Mansion hold the monthly open house and events on the lawn (Story Mansion Park). On South Willson Avenue at West College Street; a historical marker stands at 811 South Willson Avenue. Street parking; not checked.",
+  [['Historical marker (HMdb)','https://www.hmdb.org/m.asp?m=192236'],['Friends of the Story Mansion','https://friendsofthestory.org/'],['Friends of the Story Mansion: events','https://friendsofthestory.org/current-events/']],
+  conf='mixed', th=None, thn=None, brick='?', hours='Free open house first Sunday of each month, noon to 2 p.m.', arch='C. S. Haire', archw='Montana historical marker: "designed by renowned architect C. S. Haire" (an earlier reading of the district Register form gave Fred F. Willson; not checked)'),
+
+N('kellogg-boy-scout-cabin','Kellogg Boy Scout Cabin','Kellogg','id','landmark','standing',47.53690,-116.12770,'area','view','walk','','1945',
+  "A one-storey log cabin in the Park Rustic style, built in 1945 for the Boy Scouts and other youth groups as part of a park honouring 51 Kellogg residents who died in the Second World War; the park was dedicated in 1946. The Bunker Hill Company built it and gave it to the city. It has never been moved and is still used by youth and community groups. It was listed on the National Register in 2021.",
+  "Smooth round logs, saddle-notched with no chinking, vertical boards in the gables, a split-face granite chimney, and a carved and painted totem pole by the door put up by the Scouts at some later date. Inside, by the Register form: four log king-post trusses, a big granite fireplace with a split-log mantel and original built-in storage. The original window sashes are gone. The inside is open only to groups that use it.",
+  "A war-memorial log cabin built by the mining company for the town's Scouts.",
+  "In the southeast corner of Kellogg City Park, owned by the City of Kellogg, beside the pool building at 2 South Hill Street. A paved lot is about 70 feet north of the cabin, by the pool. Seen from the park; the Trail of the Coeur d'Alenes runs along the park's north side.",
+  [['National Register form (Idaho State Historical Society)','https://history.idaho.gov/wp-content/uploads/Kellogg_Boy_Scout_Cabin_100007006.pdf'],['Idaho Capital Sun','https://idahocapitalsun.com/briefs/two-unique-buildings-in-kellogg-now-listed-on-national-register-of-historic-places/'],['Idaho Heritage Trust','https://www.idahoheritagetrust.org/projects-grants/kellogg-boy-scout-house/']],
+  conf='', th=None, thn=None, brick='no', bcol='none', hours='', builder='Bunker Hill Company', archw='Idaho Heritage Trust: "constructed and donated to the City by the former Bunker Hill Company"'),
+
+N('sitting-bull-crystal-cavern-dance-pavilion','Sitting Bull Crystal Cavern Dance Pavilion','Rockerville','sd','theatre','standing',43.97263,-103.31327,'site','view','drive','','1934–1957',
+  "An eight-sided theatre in the round built in 1934 by the Duhamel family beside US Highway 16, on the road from Rapid City to Mount Rushmore, near the Sitting Bull Crystal Caverns they had opened. It housed the Duhamel Sioux Indian Pageant, a Lakota performance begun by Black Elk about 1927 and given each summer until 1957; Wikipedia calls it the first public dance pageant created by Native Americans themselves. The caverns closed to the public in 2015 and the land was sold to a developer in 2020. The pavilion is on the National Register (1995).",
+  "Walls of white vertical boards on a poured concrete foundation, an octagonal roof and cupola. The Register form and Wikipedia say it is used for storage. It stands about 50 m from the highway on the aerial; whether it still stands as described since the sale is not checked.",
+  "Black Elk's pageant house on the road to Mount Rushmore.",
+  "Private land on the south side of US Highway 16 northeast of Rockerville. Not open: the caverns closed in 2015. Look only from the public road, and do not enter.",
+  [W('Sitting Bull Crystal Cavern Dance Pavilion'),W('Sitting Bull Crystal Caverns'),['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/95001475']],
+  conf='mixed', th=None, thn=None, brick='no', bcol='none', hours='', arch='Alex Duhamel; Bud Duhamel; Peter Duhamel', archw='National Register record: architects "Duhamel, Alex, Bud and Peter"'),
+
+N('calimus-butte-lookout','Calimus Butte Lookout','Chiloquin','or','landmark','standing',42.63156,-121.55946,'area','public','drive','','1930',
+  "A fire lookout on Calimus Butte north of Chiloquin. The present cupola cabin replaced the first one in 1930. The lookout was run first by the Klamath Indian Agency, then by the Oregon Department of Forestry from 1960, and by the Winema National Forest from the mid-1970s. It is on the National Historic Lookout Register and is staffed every summer.",
+  "A cupola-style lookout cabin, a small cab on the roof of a one-storey cabin, on the summit. Whether visitors are welcomed up to it is not checked.",
+  "A cupola lookout still staffed each fire season.",
+  "In the Fremont-Winema National Forest (the federal public-land map). Road access, gates and seasonal closures were not checked: ask the Chiloquin Ranger District before driving up, and keep clear of the staffed lookout unless invited. The pin marks the summit area only.",
+  [['Fire lookout history (firelookout.com)','https://firelookout.com/or/calimusbutte.html']],
+  conf='mixed', th=None, thn=None, brick='?', hours=''),
+
+N('maj-william-warner-house-kc','Major William Warner House','Kansas City','kcmo','house','standing',39.10163,-94.59085,'site','view','drive','','1880',
+  "Built in 1880 in Quality Hill, the fashionable neighbourhood on the western bluffs, for William Warner, lawyer and politician: United States District Attorney for western Missouri under McKinley and Roosevelt, and a United States Senator from 1905 to 1911. The contractor was Edwin T. Allen. It was restored in 1966 by the architects Monroe and Lefebvre, who owned it and had their offices there when it was listed on the National Register in 1977.",
+  "A house about 40 by 64 feet with walls of soft orange-red brick on uncoursed limestone foundations, segmental-arched windows with white cast-concrete lintels cut with scrolls and circles, keystones with a fleur-de-lis, a mansard roof with dormers and a brick chimney. Today's use and interior not checked.",
+  "A senator's mansard-roofed brick house in Quality Hill.",
+  "Private, at 1021 Pennsylvania Avenue, mid-block between 10th and 11th Streets. Seen from the street; street parking.",
+  [['National Register form (Missouri State Parks)','https://mostateparks.com/sites/g/files/zuston361/files/media/pdf/2025/02/warner-maj-william-house.pdf'],['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/77000811']],
+  conf='', th=None, thn=None, brick='yes', bcol='red', hours='', builder='Edwin T. Allen', archw='National Register form: "BUILDER/ARCHITECT Edwin T. Allen - contractor"'),
+
+N('peace-dale-mills-office-building','Peace Dale Mills and Office Building','Peace Dale, South Kingstown','risouth','industry','standing',41.4514,-71.4961,'area','view','walk','','1847–1948',
+  "The woollen mills of the Hazard family, whose Peace Dale Manufacturing Company built most of the village round them. Rowland Hazard II, an amateur architect, designed a stone weaving mill and, across the road, a granite building for the offices, the company store, the post office and a hall: the Register form and Wikipedia give 1856, and the museum now in it says 1858. Hazard also designed the mill office, the counting house, in 1881. The family sold the mills in 1918, and woollen making ended in 1948, when the machinery was taken out.",
+  "On Kingstown Road at the centre of the village: the 1881 mill office, a small stone building with a heavy corbelled brick cornice, brick panels under the windows and stained-glass transoms; what is left of the 1847 stone mill, kept by the family, with its Greek Revival wooden belfry and a weathervane shaped like a shuttle; and the three-storey granite Office Building at 604 Kingstown Road, on the corner of Columbia Street. Opposite stand the Hazard Memorial of 1891 to 1892 (the library) and Daniel Chester French's bronze \"The Weaver\". The mill dam, headrace and penstock house on Saugatucket Pond are north of the road. Today's use of the mill buildings not checked.",
+  "A whole woollen village designed by the mill owner himself.",
+  "Seen from Kingstown Road (Route 108) and the village streets. The Office Building has been owned by the Town of South Kingstown since 1983 and houses the Peace Dale Museum of Art and Culture on a long lease; the museum's hours could not be read. The pin marks the village centre, not one building.",
+  [W('Peace Dale, Rhode Island'),['Peace Dale Historic District, National Register form (Rhode Island)','https://preservation.ri.gov/pdfs_zips_downloads/national_pdfs/south_kingstown/soki_peace-dale-hd.pdf'],['Peace Dale Museum of Art and Culture','https://peacedalemuseum.org/the-museum/']],
+  conf='mixed', th=None, thn=None, brick='?', hours='', arch='Rowland Hazard II', archw='Peace Dale Historic District Register form: he designed "the mill and the office building erected in 1856"; the mill office of 1881 is attributed to him'),
+]
+PIN_NOTES={
+ 'buckeye-furnace-covered-bridge':'The position given for the bridge in an earlier note; the aerial shows a long roof at the edge of the ring, beside the drive.',
+ 'story-mansion-bozeman':'The position given in an earlier note for the mansion; the historical marker is at 811 South Willson Avenue; the aerial shows houses under trees and cannot pick out the mansion, so the pin marks the area.',
+ 'kellogg-boy-scout-cabin':'The position given in an earlier note; the Register form puts the cabin in the southeast corner of Kellogg City Park; the aerial shows the pin on the path by the ball field and cannot pick out the cabin, so the pin marks the area.',
+ 'sitting-bull-crystal-cavern-dance-pavilion':'The coordinates of the Wikipedia article; the aerial shows an eight-sided roof at the pin, about 50 m south of US Highway 16.',
+ 'calimus-butte-lookout':'The position given in an earlier note for the lookout; the aerial shows a clearing on the summit with a small building and vehicles at the pin.',
+ 'maj-william-warner-house-kc':'Address lookup of 1021 Pennsylvania Avenue; the aerial shows the pin on a building mid-block.',
+ 'peace-dale-mills-office-building':'The coordinates of the Wikipedia article on Peace Dale, the village centre; the pin marks the area, not one building.',
+}
