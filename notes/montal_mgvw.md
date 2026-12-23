@@ -20,19 +20,13 @@ Places read about while doing this batch and not added.
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Knox Hall | South Perry Street, Montgomery, AL | Columned mansion of the 1840s, Stephen D. Button; page on exploringmontgomery.com | A second source, a pin |
-| First Presbyterian Church | Adams Avenue, Montgomery, AL | Dedicated 1847, builder John Figh; now an outreach of First Baptist | A write-up, a pin |
-| Dexter Avenue Methodist Church | Dexter Avenue, Montgomery, AL | Romanesque church of 1900 | A write-up, a pin |
-| Oakwood Cemetery | Montgomery, AL (32.38444, -86.29472) | Laid out 1819; Wikipedia article read | A write-up |
-| Tulane Building | 800 High Street, Montgomery, AL | Register 79000398; Black-owned grocery building, 1904 to 1908; form read | Whether it still stands |
 | Smith-Joseph-Stratton House | 302 Alabama Street, Montgomery, AL | Register 85000736; about 1855 | A write-up, a pin |
 | Gerald-Dowdell House | 405 South Hull Street, Montgomery, AL | About 1854 | A write-up, a pin |
 | Governor Shorter House | 305 South Lawrence Street, Montgomery, AL | About 1855; page on exploringmontgomery.com | A second source, a pin |
-| Teague House; Figh-Pickett House | 468 South Perry and 512 South Court Streets, Montgomery, AL | In the Perry Street Historic District; photographs of both on Commons. The second is the county historical society | A write-up each |
-| Wharton-Chappell House | 1020 Maxwell Boulevard, Montgomery, AL | Register 16000445; about 1854; empty in 2016 | Whether it still stands; the city's page refuses tools (403) |
+| Teague House | 468 South Perry Street, Montgomery, AL | In the Perry Street Historic District; photographs of it on Commons | A write-up |
 | Yancey Law Office | Montgomery, AL | Register 73000371; 1846, much altered, its landmark status was withdrawn in 1986 | Whether enough old fabric is left |
-| Central Bank Building | 1 Dexter Avenue, Montgomery, AL | Stephen D. Button, 1850s | A write-up, a pin |
-| Kress store; Jefferson Davis Hotel; federal courthouse | Montgomery, AL | 1929; 1927 to 1929; 1933 (Frank Lockwood) | A write-up each |
-| Lower Commerce Street and Cottage Hill districts | Montgomery, AL | Register districts, a warehouse row and an old neighborhood | One town entry at most |
+| Jefferson Davis Hotel; federal courthouse | Montgomery, AL | 1927 to 1929; 1933 (Frank Lockwood) | A write-up each |
+| Cottage Hill district | Montgomery, AL | Register district, an old neighborhood | One town entry at most |
 | Chantilly | Montgomery County, AL | Plantation house of about 1835, private | A second source, a pin |
 
 ## Tips
