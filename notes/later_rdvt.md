@@ -42,7 +42,7 @@ Result: 2 places got a date, 6 dates and 1 architect recorded as looked, 4 dates
 | | gainesvilletimes.com Vardeman column | two sentences, then a wall asking the reader to register; left alone | later |
 | fairlawn-mansion-superior | superiorpublicmuseums.org/fairlawn-mansion | no: Chrome's "Privacy error" page (a certificate fault) | later |
 
-27 pages opened and were read; 10 did not (5 at NPGallery, 1 robot check, 1 registration wall, 1 certificate fault, 2 that never loaded), and 1 PDF was not tried.
+22 pages opened and were read and 1 more opened only to say the page is gone; 9 did not open (4 at NPGallery, 1 robot check, 1 registration wall, 1 certificate fault, 2 that never loaded), and 1 PDF was not tried.
 
 ## What was not checked
 
