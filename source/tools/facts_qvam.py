@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'alexander-webb-wilson-house-eutaw-al':{'material':('wood', 'Government building survey sheet of 1936: siding of heart pine boards')},
+ 'asa-white-house-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: white clapboard walls'), 'style':('Federal; Greek Revival', "National Register form: 'a stylistic mixture of Federal and Greek Revival details'")},
+ 'attoway-davis-house-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: clapboard walls')},
+ 'beckham-palmer-house-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: white clapboard walls')},
+ 'catlin-wilson-house-eutaw-al':{'material':('wood', "National Register form: 'the Wilson House has flush boards rather than plaster on the wall'")},
+ 'coleman-banks-house-eutaw-al':{'material':('wood', "photographs on Rural Southwest Alabama looked at; National Register form for Antebellum Homes in Eutaw: 'the main house of frame'"), 'style':('Greek Revival', "National Register form, 1970: 'is a Greek Revival structure'")},
+ 'daniel-wright-house-eutaw-al':{'material':('wood', "Rural Southwest Alabama: 'It is a one-story wood-frame structure'"), 'style':('Greek Revival', "Rural Southwest Alabama: 'a premier example of Greek Revival architecture'")},
+ 'dew-abrams-house-eutaw-al':{'material':('wood', 'sale photograph of October 2025 looked at: white clapboard walls')},
+ 'edwin-reese-house-eutaw-al':{'material':('wood', "Rural Southwest Alabama: 'The two-story wood-frame residence'"), 'style':('Greek Revival', "Rural Southwest Alabama: 'an imposing example of the Greek Revival style'")},
+ 'elliott-banks-house-eutaw-al':{'material':('wood', "Greene County Historical Society: 'The framed story and a half building'")},
+ 'freemount-perkins-house-eutaw-al':{'material':('wood', "Rural Southwest Alabama: 'a two-story wood framed building on a raised brick foundation'"), 'style':('Greek Revival', "Rural Southwest Alabama: 'a historic Greek Revival style house'")},
+ 'gustave-braune-house-eutaw-al':{'built_as':('law office, then a house', "National Register form: Oliver's 'former single room law office', later 'the stem of a T shape'"), 'material':('wood', 'photographs on Rural Southwest Alabama looked at: white clapboard walls')},
+ 'magnolia-on-main-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: white clapboard walls'), 'style':('Greek Revival; Victorian', "Rural Southwest Alabama: 'The facade of this house is Greek Revival style with Ionic columns while the interior is Victorian'")},
+ 'malloy-house-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: clapboard and shingle walls'), 'style':('Queen Anne', "Rural Southwest Alabama: 'a free-classic Queen Anne'")},
+ 'meriwether-house-eutaw-al':{'material':('wood', "Rural Southwest Alabama: 'a two-story wood framed building on a brick foundation'"), 'style':('Greek Revival', "Rural Southwest Alabama: 'a historic vernacular Greek Revival style house'")},
+ 'murphy-henderson-house-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: white clapboard walls'), 'style':('Queen Anne', "Rural Southwest Alabama: 'This two-storied Queen Anne style home was built in 1896'")},
+ 'rev-john-gray-house-eutaw-al':{'material':('wood', 'photograph of October 2015 on Wikimedia Commons looked at: tan clapboard walls'), 'style':('Federal', "National Register form: 'a very good example of the I-house type with Federal period refinements'")},
+ 'schoppert-house-eutaw-al':{'material':('wood', "Rural Southwest Alabama: 'This two-story wood-frame house'")},
+ 'sipsey-wills-house-eutaw-al':{'material':('wood', "National Register form, 1983: 'a one story, frame cottage'; 'Siding is of clapboard'"), 'style':('Greek Revival', "National Register form, 1983: 'a very good example of an early Greek Revival cottage'")},
+ 'stephen-hale-house-eutaw-al':{'material':('wood', 'photograph of 2015 on Wikimedia Commons looked at: white clapboard walls'), 'style':('Greek Revival', "National Register form: 'pedimented Greek Doric portico for entrance'")},
+ 'vaughn-morrow-house-eutaw-al':{'material':('wood', "National Register form: 'Walls are of flush boards on the porch and clapboards elsewhere'"), 'now':('historical society headquarters', "Rural Southwest Alabama: 'restored by the Greene County Historical Society and now serves as its headquarters'"), 'style':('Creole cottage', "National Register form: 'Termed a Creole Cottage by Clay Lancaster'")},
+ 'webb-house-shadowlawn-eutaw-al':{'material':('wood', 'photographs on Rural Southwest Alabama looked at: white clapboard walls'), 'style':('Greek Revival', "National Register form: 'the application of Greek Revival pediment, entablature and doorway'")},
+}
