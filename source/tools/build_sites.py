@@ -135,6 +135,8 @@ _FACTS=factrule.merge(lookrule.read('tools/facts_*.py','FACTS'))
 for s in sites:
     _fi=factrule.fires((_FACTS.get(s['id'],{}).get('fire') or ('',))[0])
     if _fi: s['fi']=_fi
+    _fu=factrule.fires_undated((_FACTS.get(s['id'],{}).get('fire') or ('',))[0])
+    if _fu: s['fu']=_fu      # fires no source dates, as letters (the app's fireWords reads both)
     _tr=factrule.trail(_FACTS.get(s['id'],{}))
     if _tr: s['tr']=_tr
     # A place sorted into a kind after it was written (the fact "kind": tools/kinds.py, tools/kindrule.py). Civic and "Houses, bridges &

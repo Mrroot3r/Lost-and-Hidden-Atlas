@@ -40,9 +40,20 @@ ok('built as, and now: a few words',P('built_as','county jail') is None and P('n
 ok('fire: the year and what came of it',P('fire','1871 rebuilt') is None and P('fire','1904 replaced') is None and P('fire','1936 ruin') is None and P('fire','1920 damaged') is None)
 ok('fire: several, oldest first whatever order they were given in',P('fire','1871 rebuilt; 1904 damaged') is None and R.clean('fire','1904 damaged; 1871 rebuilt')=='1871 rebuilt; 1904 damaged')
 ok('fire: a full date is kept',P('fire','1871-10-08 rebuilt') is None and P('fire','1871-10 rebuilt') is None)
-ok('fire: no year, a year that cannot be, or no outcome is refused',P('fire','rebuilt') is not None and P('fire','1871') is not None and P('fire','3871 rebuilt') is not None and P('fire','1871 burned') is not None and P('fire','1871-13 rebuilt') is not None)
+ok('fire: no year, a year that cannot be, or no outcome is refused',P('fire','rebuilt') is not None and P('fire','1871') is not None and P('fire','3871 rebuilt') is not None and P('fire','1871 exploded') is not None and P('fire','1871-13 rebuilt') is not None)
 
 ok('fire: what the map carries: the year and a letter for what came of it',R.fires('1871 rebuilt; 1904-03 damaged')==[[1871,'r'],[1904,'d']] and R.fires('1880 replaced')==[[1880,'p']] and R.fires('1936-07-04 ruin')==[[1936,'u']] and R.fires('')==[] and R.fires(None)==[])
+# a fire a source dates only roughly, or not at all, or of which it does not say what came (a research pass, December 22, 2026: each was
+# refused, and the owner: "A rough date for fires is interesting. That's fine.")
+ok('fire: about a year, when the source says no more',P('fire','c1871 rebuilt') is None and R.clean('fire','c1871 rebuilt')=='c1871 rebuilt')
+ok('fire: no date given at all is written ?',P('fire','? rebuilt') is None and P('fire','? damaged') is None)
+ok('fire: a source that says it burned and not what came of it',P('fire','1890 burned') is None and P('fire','c1890 burned') is None and P('fire','? burned') is None)
+ok('fire: oldest first, a rough year in its place, an undated one last',R.clean('fire','? damaged; 1904 rebuilt; c1871 burned')=='c1871 burned; 1904 rebuilt; ? damaged',R.clean('fire','? damaged; 1904 rebuilt; c1871 burned'))
+ok('fire: what the map carries for the dated ones: a third number 1 for "about", b for burned',R.fires('c1871 rebuilt; 1890 burned; ? damaged')==[[1871,'r',1],[1890,'b']],R.fires('c1871 rebuilt; 1890 burned; ? damaged'))
+# An undated fire is carried apart, as letters only. The Android app keeps the page code it was built with: one built before this
+# change would have printed a year of 0 as "Burned 0, rebuilt". A key it has never heard of it simply does not show.
+ok('fire: an undated fire is never among the dated ones, and is carried as its letter in a list of its own',all(x[0]>0 for x in R.fires('? rebuilt; ? damaged; 1904 rebuilt')) and R.fires('? rebuilt')==[] and R.fires_undated('c1871 rebuilt; ? damaged; ? rebuilt')=='dr' and R.fires_undated('1871 rebuilt')=='' and R.fires_undated(None)=='',(R.fires('? rebuilt; 1904 rebuilt'),getattr(R,'fires_undated',lambda v:'no fires_undated')('? damaged; ? rebuilt')))
+ok('fire: other ways of writing a rough date are still refused, so one place has one form',all(P('fire',v) is not None for v in ('about 1871 rebuilt','1871? rebuilt','c 1871 rebuilt','circa 1871 rebuilt','c1871','?','c3871 rebuilt','c1871-05 rebuilt')),[v for v in ('about 1871 rebuilt','1871? rebuilt','c 1871 rebuilt','circa 1871 rebuilt','c1871','?','c3871 rebuilt','c1871-05 rebuilt') if P('fire',v) is None])
 # Masons and the cornerstone
 ok('who laid the cornerstone: the source\'s words',P('laid_by','the Grand Lodge of Kansas, A.F. & A.M.') is None and P('laid_by','x') is not None)
 ok('Masonic involvement: at the cornerstone, as a lodge\'s building, or both',all(P('masonic',v) is None for v in ('cornerstone','lodge','both')) and P('masonic','yes') is not None)
