@@ -8,7 +8,6 @@ Sixteen National Register places in west-central and south-central Alabama (Gree
 |---|---|
 | Rest of Eutaw (Greene County Courthouse 71000098, Basil Hall, Gray, Hale, Webb and other 1982 antebellum houses; Glenville 82002019) | Only thin Wikipedia stubs and no usable form text; Glenville has no coordinate in Wikipedia |
 | Gainesville: Colgin Hill, Gibbs House, Park and Bandstand, Mobley and Watson houses | Not read |
-| Montgomery: Stone Plantation 01001411, Scott Street Firehouse, Bell Building, Governor's Mansion | Not read |
 | Old town centres Thomasville, Greenville, Jacksonville | Not worked |
 
 ## Tips
