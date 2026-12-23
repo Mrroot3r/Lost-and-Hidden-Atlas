@@ -1,0 +1,10 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'daggett-rock-phillips':{'trail':('Daggett Rock Trail', 'Maine Trail Finder page, which names the Phillips Historical Society as owner and steward'), 'trail_len':('0.6 mi', 'Maine Trail Finder page, which names the Phillips Historical Society as owner and steward'), 'trail_way':('round trip', 'Maine Trail Finder page, which names the Phillips Historical Society as owner and steward')},
+ 'ethan-allens-cave-salisbury-vt':{'trail_look':("Looked: the state's pages on led walks give half a mile, and a mile out and back, from the entrance station, with no trail named; Trail Finder does not name the cave", 'Vermont Forests, Parks and Recreation event pages')},
+ 'jockey-cap-fryeburg':{'trail_look':("Looked: Maine Trail Finder gives 0.7 mi round trip; the town owns the land since about 2024 and no page of the town's with a length was found", 'Maine Trail Finder, Jockey Cap; Sun Journal')},
+ 'maiden-cliff-cross-camden':{'trail':('Maiden Cliff Trail', 'Maine Natural Areas Program page on Maiden Cliff'), 'trail_len':('1 mi', 'Maine Natural Areas Program page on Maiden Cliff: about a mile to the cliff'), 'trail_way':('one way', 'Maine Natural Areas Program page on Maiden Cliff')},
+ 'monadnock-summit-names':{'trail':('White Dot Trail', 'New Hampshire State Parks, Monadnock hiking map, March 2026'), 'trail_gain':('1790 ft', 'New Hampshire State Parks, Monadnock hiking map, March 2026: headquarters 1,375 ft, summit 3,165 ft'), 'trail_len':('2 mi', 'New Hampshire State Parks, Monadnock hiking map, March 2026: White Dot Trail, headquarters to the summit'), 'trail_way':('one way', 'New Hampshire State Parks, Monadnock hiking map, March 2026')},
+ 'purgatory-falls-devils-bean-pot':{'trail_look':("Looked: the Town of Lyndeborough's page on parking gives no length; a walker's account gives 0.5 mi round trip to the upper falls", 'Town of Lyndeborough page and trailspotting.com, 2022')},
+}
