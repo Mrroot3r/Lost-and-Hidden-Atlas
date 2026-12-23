@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'barton-county-courthouse-lamar':('', '', '', '', "Later: The University of Missouri Extension page (publications/ued6005) answered '404 Error' in a browser too: the site was redesigned and the address is gone. Courthouses.co, read in a browser, says 'Built: 1887 - 1888' and 'constructed in 1887 to 1888 at a cost of $32,500', with no cornerstone, start or finish date.", ''),
+ 'daniel-school-wy':('', '', '', '', "Later: sublette.com's Daniel School House page showed Chrome's 'Privacy error' (a certificate fault) in a browser and was left. Wikipedia, read in a browser, says only that it 'was built ... by contractor A.F. Atwood in 1920'.", ''),
+ 'fine-arts-flower-building-altamont':('', '', '', '', "Later: The Park Service record (npgallery AssetDetail 03001518) did not finish loading in a browser in one try. Wikipedia, read in a browser, says only 'built in 1896'; the Altamont Fair hours page, read in a browser, says nothing of the building.", ''),
+ 'martins-mill-covered-bridge-hartland':('', '', '', '', "Looked: Wikipedia's article and the Park Service record (npgallery AssetDetail 73000213), both read in a browser. Wikipedia says the bridge 'was built about 1880 by James Tasker'; the record gives the significant year 1880. Neither gives a start or a finish date.", ''),
+ 'pine-street-bridge-yankton':('', '', '', '', 'Later: The nomination form (npgallery NRHP/GetAsset/NRHP/99001697_text) opened in a browser as a PDF whose text could not be read. The Park Service record (AssetDetail 99001697), read in a browser, gives only the significant year 1912.', ''),
+ 'stacker-house-dover':('', '', '', '', "Later: The Register form on npgallery.nps.gov (GetAsset c370eb14) did not finish loading in a browser in one try. Wikipedia's Stewart County list, read in a browser, gives only the listing (April 11, 1988) and the address.", ''),
+}
