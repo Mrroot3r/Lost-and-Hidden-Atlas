@@ -2,7 +2,7 @@
 
 A scheduled run of job 13. Twelve places whose pages would not open for the dates job were tried again in one tab of the owner's Chrome, read only; the tab was closed at the end. No new places, no pins, no text about places. `archs.py next 6 --tried` said nothing waits for an architect. Files: `tools/built_ayfg.py`, `tools/archs_ayfg.py`, `tools/facts_ayfg.py`.
 
-Twenty-one addresses were tried. Seventeen opened and were read, two of them as the site's own "page not found" page. Two did not finish loading in one try and were left: one National Register record on npgallery.nps.gov and one PDF on home.nps.gov. **No site showed a robot check**, a sign-in or a payment wall. No page told the reader to do anything.
+Twenty addresses were tried. Eighteen opened and were read, two of them as the site's own "page not found" page. Two did not finish loading in one try and were left: one National Register record on npgallery.nps.gov and one PDF on home.nps.gov. **No site showed a robot check**, a sign-in or a payment wall. No page told the reader to do anything.
 
 Two places got a date, seven were recorded as looked, three as later (for all three the second failed try, so the tool says they rest). Five places got a name along the way: two an architect, three a builder (one place both).
 
