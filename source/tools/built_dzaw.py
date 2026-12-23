@@ -1,0 +1,8 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'blessed-sacrament-academy-birmingham':('', '1912-10-27', '1913-10-08', 'dedicated', "National Register form 80000689: 'On October 27, 1912 the cornerstone was laid for the convent; the building was dedicated in solemn cermony on October 8, 1913.'", "The church's Register form says the school opened for classes in September 1913; the Magic City Religion page gives September 2, 1913."),
+ 'ensley-baptist-church-birmingham':('', '', '1929-07-07', 'dedicated', 'Birmingham Historical Society tour notes: the dedication program in the church bulletin for 7 July 1929', 'Built in two parts: the education building behind in 1924-25 and the sanctuary in front in 1928-29. The Encyclopedia of Alabama gives 1924 for the building.'),
+ 'grace-episcopal-church-birmingham':('', '1924-07-24', '1927-10-09', 'opened', 'The parish history: the cornerstone was laid on July 24, 1924, and the first service in the new building was held on October 9, 1927', 'The 1991 Birmingham Historical Society tour notes give the first service as October 2, 1927. The parish history says the ceiling and heating were not yet in, and that windows were still being installed in February 1928.'),
+ 'south-highland-presbyterian-church-birmingham':('', '1892-01-01', '', '', '1995 Birmingham Historical Society tour notes: the cornerstone of the new church was laid on 1 January 1892; they cite the Birmingham Age-Herald of January 2, 1892', ''),
+}
