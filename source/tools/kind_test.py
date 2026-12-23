@@ -31,7 +31,7 @@ ok('the families a filter chip stands for are the same in the app and the rules'
 ok('every new kind has a place it is split from, and a name',all(any(k in v for v in K.FROM.values()) for k in K.NEW) and set(K.LABEL)==set(K.NEW))
 
 # ---- sorting by name ----
-for name,cat,want in (('Dubuque County Courthouse','civic','gov'),('Clearmont Jail','civic','gov'),('Selkirk Post Office and Customs Building','civic','gov'),('Old Town Hall','civic','gov'),
+for name,cat,want in (('Dubuque County Courthouse','civic','gov'),('Clearmont Jail','civic','gov'),('Old Town Hall','civic','gov'),
                       ('Napoleon Carnegie Library','civic','library'),('Fulton Opera House','civic','theatre'),('State Theatre','civic','theatre'),('Capitol Theatre, Port Hope','civic','theatre'),
                       ('Masonic Temple','civic','lodge'),('Odd Fellows Hall','civic','lodge'),('Gilman State Bank','civic','bank'),('Buck Creek School','civic','school'),('Octagonal Schoolhouse','civic','school'),
                       ('Rush Rhees Library, University of Rochester','civic','library'),('Recitation Hall, Wittenberg University','inst','school'),
@@ -45,6 +45,23 @@ for name,cat,part in (('Town Hall and Library','civic','more than one'),('Grange
     k,why=S(name,cat); ok('%s is left where it is (%s)'%(name,part),k is None and part in why,(k,why))
 ok('a place in a kind that was not split is never sorted',S('First Baptist Church','worship')[0] is None and S('Smith House Hotel','hotel')[0] is None)
 ok('an opera house, a court house and a meeting house are not houses',K.says('Fulton Opera House')==['theatre'] and K.says('Old Court House')==['gov'] and 'house' not in K.says('Friends Meeting House'))
+
+# ---- post offices, banks and shops (December 23, 2026) ----
+# The owner, with the icons on his phone: post offices "have like the government building sign, which I think isn't the right fit ...
+# you could just have a piece of mail as a post office"; and banks "could have the same symbol, but with like a $ sign". So a post
+# office is a kind of its own, split from the courthouses and town halls, and a bank is split from the shops it shared a kind with.
+for name,cat,want in (('Hudson Post Office','civic','post'),('US Post Office (Hudson)','gov','post'),('Old Post Office (Oneonta City Hall)','gov','post'),("Lee's Summit History Museum (1939 post office)",'gov','post'),
+                      ('Ancien bureau de poste','gov','post'),('Old Brick Store','civic','shop'),('Gilligan and Stevens Block','bank','shop'),('Nickels Arcade','bank','shop'),('West Side Market','bank','shop'),
+                      ('Gilman State Bank','civic','bank'),('Mercantile National Bank Building','civic','bank'),('Cedar Rapids Savings Bank Building (Guaranty Bank)','civic','bank')):
+    k,why=S(name,cat); ok('%s, among %s, is sorted as %s'%(name,cat,want),k==want,(k,why))
+for name,cat,part in (('Selkirk Post Office and Customs Building','civic','more than one'),('U.S. Post Office and Courthouse','gov','more than one'),('Farmers Bank Block','bank','more than one'),
+                      ('Dubuque County Courthouse','gov','the kind it has'),('Gilman State Bank','bank','the kind it has'),('Searcy Municipal Courthouse (old Post Office)','gov','the kind it has'),
+                      ('Tiffany and Company Building','bank','does not say')):
+    k,why=S(name,cat); ok('%s, among %s, is left where it is (%s)'%(name,cat,part),k is None and part in why,(k,why))
+ok('post offices and shops are kinds with a name, split from the government buildings and the banks, and both are in the civic family',
+   K.LABEL.get('post')=='Post offices' and 'shop' in K.LABEL and K.LABEL.get('bank')=='Banks' and 'post' in K.FROM.get('gov',()) and 'shop' in K.FROM.get('bank',()) and K.family('post')=='civic' and K.family('shop')=='civic',[K.LABEL.get('post'),K.LABEL.get('shop'),K.LABEL.get('bank')])
+ok('the catch-alls, whose places wait for a look, are still the three they were: a courthouse is not waiting to be sorted',tuple(getattr(K,'CATCHALL',()))==('civic','landmark','inst'))
+ok('the fact "kind" takes the two new kinds',R.clean('kind','post')=='post' and R.clean('kind','shop')=='shop')
 
 # ---- kept as a fact ----
 ok('the fact "kind" takes a kind on the list and nothing else',R.clean('kind','library')=='library' and R.clean('kind','civic')=='civic' and R.clean('kind','Library')=='library' and R.clean('kind','castle') is None,sorted(R.KEYS))
@@ -69,7 +86,7 @@ ok('a castle that is a hill, a fort or the end of a road is not a mansion',_s('C
 ok('trails on an old estate are not the mansion, and Trail End is one',_s('Sage Estate Trails (the Fern Brook estate woods)','inst') is None and _s('Trail End (Kendrick Mansion)','landmark')=='mansion',[_s('Trail End (Kendrick Mansion)','landmark')])
 ok('a funeral home, a fire tower with its cabin, a memorial building and a park\'s lake house are not houses',all(_s(x,'landmark') is None for x in ('H. W. Gates Funeral Home',"Mount Adams Fire Tower and observer's cabin",'Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)')) and _s('J. Stuart Wells House (Parsons Funeral Home)','landmark')=='house' and _s('Elvis Presley Birthplace','landmark')=='house' and _s("Grey Owl's Cabin, Ajawaan Lake",'landmark')=='house',
    [(x,_s(x,'landmark')) for x in ('H. W. Gates Funeral Home',"Mount Adams Fire Tower and observer's cabin",'Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)','J. Stuart Wells House (Parsons Funeral Home)','Elvis Presley Birthplace',"Grey Owl's Cabin, Ajawaan Lake")])
-ok('a fire department\'s shops are not shops',_s('Rochester Fire Department Headquarters and Shops','civic')!='bank' and _s('Sackville Harness Shop','civic')=='bank',_s('Rochester Fire Department Headquarters and Shops','civic'))
+ok('a fire department\'s shops are not shops',_s('Rochester Fire Department Headquarters and Shops','civic') not in ('bank','shop') and _s('Sackville Harness Shop','civic')=='shop',_s('Rochester Fire Department Headquarters and Shops','civic'))
 ok('a battle site or a farm named for a bridge is not a bridge',_s("Quinton's Bridge battle site",'landmark') is None and _s('Hopkins Covered Bridge Farm, near Lewes','landmark') is None and _s('Roseman Covered Bridge','landmark')=='bridge' and _s('Old North Bridge and Battle Monument','landmark')=='bridge',
    [_s("Quinton's Bridge battle site",'landmark'),_s('Hopkins Covered Bridge Farm, near Lewes','landmark'),_s('Roseman Covered Bridge','landmark'),_s('Old North Bridge and Battle Monument','landmark')])
 # ---- every kind has an icon (the pins are icons since December 22, 2026: GLYPH in app.js)
@@ -110,8 +127,15 @@ try:
            dict(id='e-house',name='Smith House',town='X',cat='landmark',st='standing',story='A house.'),
            dict(id='f-church',name='First Church',town='X',cat='worship',st='standing',story='A church.'),
            dict(id='lm-thin-mansion',name='Schuyler Mansion',town='Albany',cat='landmark',st='standing',story=''),
-           dict(id='g-cl',name='Livermore History Center',town='Livermore',cat='civic',st='standing',new='carnegie_cab_qmzt',story='The old library.')]
+           dict(id='g-cl',name='Livermore History Center',town='Livermore',cat='civic',st='standing',new='carnegie_cab_qmzt',story='The old library.'),
+           dict(id='h-po',name='US Post Office (Hudson)',town='Hudson',cat='gov',st='standing',story='A post office of 1911.'),
+           dict(id='i-court',name='Greene County Courthouse',town='Catskill',cat='gov',st='standing',story='A courthouse.'),
+           dict(id='j-store',name='Pearce General Store',town='Pearce',cat='bank',st='standing',story='A store.'),
+           dict(id='k-oldpo',name='Old Post Office',town='X',cat='gov',st='standing',story='Built as the post office in 1936.'),
+           dict(id='l-hand',name='Federal Building (old post office)',town='X',cat='gov',st='standing',story='Built as a post office and courthouse.')]
     json.dump(sites,open(T+'/build/sites.json','w'))
+    # what the first sort of December 21 left on file, before post offices were a kind: both called gov, one by the rule and one by a person
+    open(T+'/tools/facts_zzzz.py','w').write("FACTS={\n 'k-oldpo':{'kind':('gov', 'its name says what it was built as')},\n 'l-hand':{'kind':('gov', 'the write-up: built as a post office and courthouse')},\n}\n")
     run=lambda *a: subprocess.run([sys.executable,T+'/tools/kinds.py']+list(a),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=dict(os.environ,ATLAS_HELPER='kindtest'))
     def rows():
         out={}
@@ -119,13 +143,22 @@ try:
             if f.startswith('facts_'):
                 s=open(T+'/tools/'+f).read(); out.update(ast.literal_eval(s[s.index('FACTS=')+6:]))
         return out
-    o=run('sort','--dry'); ok('sort --dry says what it would do and writes nothing',o.returncode==0 and '4 place(s)' in o.stdout and not rows(),o.stdout+o.stderr)
+    base=rows()
+    o=run('sort','--dry'); ok('sort --dry says what it would do and writes nothing',o.returncode==0 and '6 place(s)' in o.stdout and rows()==base,o.stdout+o.stderr)
     o=run('sort'); r=rows()
-    ok('sort records the places whose name or list says one kind',o.returncode==0 and {k:v['kind'][0] for k,v in r.items()}=={'a-lib':'library','b-court':'gov','e-house':'house','g-cl':'library'},(o.stdout+o.stderr,r))
+    ok('sort records the places whose name or list says one kind',o.returncode==0 and {k:v['kind'][0] for k,v in r.items()}=={'a-lib':'library','b-court':'gov','e-house':'house','g-cl':'library','h-po':'post','j-store':'shop','k-oldpo':'gov','l-hand':'gov'},(o.stdout+o.stderr,r))
+    ok('a post office among the government buildings and a store among the banks are sorted; a courthouse there is left as it is',r.get('h-po',{}).get('kind',('',))[0]=='post' and r.get('j-store',{}).get('kind',('',))[0]=='shop' and 'i-court' not in r,r)
     ok('each answer says how it is known',r.get('a-lib',{}).get('kind',('',''))[1]=='its name says what it was built as' and not R.problem('kind',r['a-lib']['kind']) and 'Carnegie' in r.get('g-cl',{}).get('kind',('',''))[1])
     o=run('sort'); ok('a second sort finds nothing new',o.returncode==0 and '0 place(s)' in o.stdout,o.stdout)
     o=run('next','9'); ok('next lists the places still in a catch-all, with the reason and the start of the write-up',o.returncode==0 and 'c-both' in o.stdout and 'd-plain' in o.stdout and 'more than one' in o.stdout and 'with the library upstairs' in o.stdout and 'a-lib' not in o.stdout and 'f-church' not in o.stdout,o.stdout+o.stderr)
+    ok('next does not hand out a courthouse: the government buildings and the banks are kinds, not catch-alls',o.returncode==0 and 'i-court' not in o.stdout and 'Greene County' not in o.stdout,o.stdout)
     ok('and says how to record an answer',"facts.py set" in o.stdout and 'kind' in o.stdout)
+    # a kind split a second time: a place the name rule had called gov is asked again, and one a person settled is left alone
+    o=run('again','--dry'); ok('again --dry says which places the name rule would now move, and writes nothing',o.returncode==0 and '1 place(s)' in o.stdout and rows().get('k-oldpo',{}).get('kind',('',))[0]=='gov',o.stdout+o.stderr)
+    o=run('again'); r2=rows()
+    ok('again moves a place the name rule itself had sorted, when the rule now says another kind',o.returncode==0 and r2.get('k-oldpo',{}).get('kind',('',''))==('post','its name says what it was built as'),(o.stdout+o.stderr,r2.get('k-oldpo')))
+    ok('and leaves alone a place a person settled, whatever its name says',r2.get('l-hand',{}).get('kind',('',''))==('gov','the write-up: built as a post office and courthouse'),r2.get('l-hand'))
+    ok('the answer is changed in the file it was in, not written a second time in another',sum(1 for f in os.listdir(T+'/tools') if f.startswith('facts_') and 'k-oldpo' in open(T+'/tools/'+f).read())==1)
     subprocess.run([sys.executable,T+'/tools/facts.py','set','c-both','kind','gov','the write-up: built in 1890 as the town hall'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=dict(os.environ,ATLAS_HELPER='kindtest'))
     subprocess.run([sys.executable,T+'/tools/facts.py','set','d-plain','kind','civic','the write-up: an office tower, which is what Civic keeps'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=dict(os.environ,ATLAS_HELPER='kindtest'))
     o=run('next','9'); ok('a place somebody settled, into a new kind or as staying where it is, is not handed out again',o.returncode==0 and 'c-both' not in o.stdout and 'd-plain' not in o.stdout and o.stdout.startswith('0 place(s)'),o.stdout+o.stderr)

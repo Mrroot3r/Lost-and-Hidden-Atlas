@@ -367,7 +367,12 @@ canvas.pinstand,canvas.pindots{position:absolute;left:0;top:0;transform-origin:0
 .pin.sq.fav.sel{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 3px var(--accent))}
 .btn.favb{min-width:36px;padding-inline:8px;font-size:16px;line-height:1}.btn.favb.on{color:#e11d48}
 .pin.my-filmed,.pin.my-skip{opacity:.45}
-.pin.sel{outline:3px solid var(--accent);outline-offset:3px}
+/* The chosen place: a ring round it, well clear of the pin and the same size however small the pins are drawn (pinIcon() adds the element and
+   sets --d, its width; pinDraw() in app.js paints the same circle for the length of a pinch). Accent, with a white edge inside and out so it
+   shows on a pale map and on an aerial alike, and a dark hairline outside the white for the themes whose accent is pale. It settles onto the pin once when the place is chosen, so the eye finds it. */
+.selring{position:absolute;left:50%;top:50%;width:var(--d,38px);height:var(--d,38px);margin:calc(var(--d,38px)/-2) 0 0 calc(var(--d,38px)/-2);box-sizing:border-box;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff,0 0 0 2.5px rgba(0,0,0,.55),inset 0 0 0 2.5px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.4);pointer-events:none;animation:selpop .3s ease-out}
+@keyframes selpop{0%{transform:scale(1.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.selring{animation:none}}
 .pin.now{animation:pulse 2.2s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 0 rgba(240,120,30,.7)}100%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 12px rgba(240,120,30,0)}}
 @media (prefers-reduced-motion:reduce){.pin.now{animation:none;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 4px rgba(240,120,30,.6)} .pin.sq.now{box-shadow:none} .pin.sq .p{animation:none;stroke-width:9;stroke-opacity:.6}}

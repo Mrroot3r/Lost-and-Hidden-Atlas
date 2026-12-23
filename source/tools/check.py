@@ -79,6 +79,14 @@ def near_state(lat,lon,k,m=1000):
             dx,dy=bx-ax,by-ay; L=dx*dx+dy*dy; t=max(0,min(1,-(ax*dx+ay*dy)/L)) if L else 0
             if (ax+t*dx)**2+(ay+t*dy)**2<=m*m: return True
     return False
+_SORTED=[None]
+def _sorted():
+    """the ids of the places whose kind is on file as a fact (tools/facts_*.py): read once, as text, before any list is run"""
+    if _SORTED[0] is None:
+        import lookrule
+        try: _SORTED[0]={i for f,d in lookrule.read(os.path.join(T,'facts_*.py'),'FACTS') for i,row in d.items() if isinstance(row,dict) and row.get('kind')}
+        except Exception: _SORTED[0]=set()
+    return _SORTED[0]
 mk=open(os.path.join(T,'make.py'),encoding='utf-8').read()
 TAGS=set(re.findall(r"^ \['(\w+)',",mk,re.M))|{'now'}
 BOUNDS=[float(x) for x in re.search(r"MAXB=\[\[([\d.,\-\[\]]+)\]\]",app).group(1).replace('[','').replace(']','').split(',')]
@@ -139,7 +147,7 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
         if p['cat']=='civic' and re.search(r'\bbridge\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: a road or covered bridge is cat='bridge' (a railway bridge is 'rail'), not 'civic'")
         # Civic and "Houses, bridges & landmarks" were split on December 21, 2026 (tools/kindrule.py): a place written after that whose
         # name plainly says one of the new kinds is written with it, not left for the sorting tool
-        if _ad[:10]>='2026-12-23' and p['cat'] in kindrule.FROM:
+        if _ad[:10]>='2026-12-23' and p['cat'] in kindrule.FROM and p['id'] not in _sorted():      # a place the sorting tool has since given its kind (the fact "kind") has been answered
             _kk=kindrule.sort({'name':p['name'],'cat':p['cat'],'new':k})
             if _kk[0]: warn.append(f"{w}: the name reads as cat='{_kk[0]}' ({kindrule.LABEL[_kk[0]]}), not '{p['cat']}' (GUIDE.md section 4, the kinds of place)")
         _tip=p.get('tip') or ''      # a place that began as a reader's lead carries the day it was sent (GUIDE.md section 15)
