@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ '57-63-rue-saint-louis-quebec':{'material':('stone', 'The Canadian Register: stone houses with tin roofs')},
+ 'ancien-palais-de-justice-quebec':{'material':('stone', 'French Wikipedia: the walls are of stone'), 'style':('Second Empire', 'French Wikipedia: inspired by the Second Empire style')},
+ 'ancienne-douane-quebec':{'material':('granite', 'The Canadian Register: a granite façade')},
+ 'capitole-de-quebec':{'fire':('1918-03-29 damaged', "French Wikipedia: the registrar's offices were set on fire in the conscription riot of March 29, 1918"), 'style':('Beaux-Arts', "Wikipedia's list of National Historic Sites: Beaux Arts-style theatre with a rounded facade")},
+ 'cathedrale-holy-trinity-quebec':{'style':('Palladian', "Wikipedia's list of National Historic Sites: a simple Palladian-style church")},
+ 'cercle-de-la-garnison-quebec':{'fire':('1954 rebuilt', 'Parks Canada: the interior burned in the winter of 1954-1955')},
+ 'chapelle-bon-pasteur-quebec':{'material':('stone', "Wikipedia's list of National Historic Sites: a five-storey stone-faced chapel")},
+ 'chateau-frontenac-quebec':{'fire':('1926 rebuilt', 'French Wikipedia: damaged by fire in 1926, the interior rebuilt soon after'), 'material':('stone; brick; steel', 'French Wikipedia: grey cut stone and orange Glenboig brick over a steel frame'), 'style':('Château', 'French Wikipedia: the hotel is in the Château style')},
+ 'eglise-notre-dame-de-lorette-wendake':{'fire':('1862 rebuilt', 'French Wikipedia: burned in 1862 and rebuilt in 1865')},
+ 'forts-et-chateaux-saint-louis-quebec':{'fire':('1834 ruin', 'French Wikipedia: the château was destroyed by flames in 1834')},
+ 'hotel-de-ville-de-quebec':{'material':('stone', 'Wikipedia: a stone building of 1896')},
+ 'hotel-dieu-monastere-augustines-quebec':{'fire':('1755 rebuilt', 'French Wikipedia: the hospital burned in 1755 and was built again')},
+ 'la-fabrique-dominion-corset-quebec':{'built_as':('corset factory', 'French Wikipedia: Dominion Corset of Georges-Élie Amyot from 1897 to 1988, in a factory built in 1871'), 'fire':('1911 rebuilt', 'French Wikipedia: rebuilt in 1911 after a fire'), 'now':('university art school', "French Wikipedia: Laval University's school of visual arts since 1993")},
+ 'maison-girardin-beauport':{'material':('fieldstone; stucco', 'The Canadian Register: fieldstone walls with a lime roughcast')},
+ 'maison-henry-stuart-quebec':{'material':('brick', "Wikipedia's list of National Historic Sites: a brick cottage set in a garden"), 'style':('Regency; cottage orné', 'French Wikipedia: a remarkable example of a Regency cottage; the national list: cottage orné')},
+ 'maison-loyola-quebec':{'style':('Gothic Revival', 'City of Quebec: the oldest known Gothic Revival public building in Canada')},
+ 'maison-sewell-quebec':{'material':('stone', 'The Canadian Register: cut and hammer-dressed stone')},
+ 'maison-tetu-quebec':{'material':('stone', "Wikipedia's list of National Historic Sites: a three-storey stone townhouse")},
+ 'manege-militaire-voltigeurs-quebec':{'fire':('2008-04-04 rebuilt', 'Wikipedia, in English and French: burned in the night of April 4 to 5, 2008, reopened in 2018'), 'material':('stone', 'City of Quebec: stone from Beauport and Deschambault'), 'style':('Château', 'Wikipedia: an early example of the French-inspired Château style')},
+ 'morrin-centre-quebec':{'built_as':('prison', 'French Wikipedia: the common jail of Quebec, from 1813 to 1867'), 'material':('stone', "Wikipedia's list of National Historic Sites: a four-storey Palladian-style stone prison"), 'now':('library and cultural centre', 'French Wikipedia: cultural centre with the library of the Literary and Historical Society')},
+ 'nouvelle-douane-quebec':{'fire':('1864 damaged; 1909 rebuilt', 'The Canadian Register and the City of Quebec: fires in 1864 and 1909, the interior redone in 1910'), 'material':('stone', 'The Canadian Register: smooth cut stone with vermiculated work')},
+ 'parc-montmorency-quebec':{'fire':('1854-02-01 replaced', 'French Wikipedia: the parliament burned on February 1, 1854, its successor of 1859 in 1883 or 1884')},
+ 'vieux-seminaire-de-quebec':{'fire':('1701 rebuilt; 1705 rebuilt; 1865 rebuilt', 'French Wikipedia: fires in 1701, 1705 and 1865, rebuilt after each')},
+}

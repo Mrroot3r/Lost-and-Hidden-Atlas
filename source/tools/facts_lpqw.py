@@ -1,0 +1,14 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'ancien-bureau-de-poste-saint-hyacinthe':{'built_as':('post office and customs house', "Parks Canada's directory: built 'to house the post office, customs, and other government services'"), 'material':('limestone', "Parks Canada's directory: 'the rugged texture of the grey limestone walls'")},
+ 'dispensaire-de-la-garde-la-corne':{'built_as':('nursing station', "Wikipedia, List of National Historic Sites of Canada in Quebec: 'one of the best preserved of the 174 nursing stations'"), 'material':('wood', "Wikipedia, List of National Historic Sites of Canada in Quebec: 'Two wooden buildings'"), 'now':('museum', "Tourisme Abitibi-Témiscamingue's page: guided tours, a former health dispensary")},
+ 'eglise-saint-joachim-chateauguay':{'material':('fieldstone', "Parks Canada's directory: 'coursed fieldstone exterior walls'"), 'style':('neo-baroque', "Parks Canada's directory, of the facade: neo-baroque")},
+ 'first-geodetic-survey-station-chelsea':{'trail':('King Mountain Trail', "National Capital Commission's King Mountain page"), 'trail_len':('1.9 km', "National Capital Commission's King Mountain page: the King Mountain Trail is 1.9 km")},
+ 'gare-du-grand-tronc-saint-jean-sur-richelieu':{'built_as':('railway station', 'Wikipedia: built in 1890 by the Grand Trunk Railway'), 'now':('tourist information office', 'Wikipedia: today it operates as a town tourism office')},
+ 'maison-de-salaberry-chambly':{'floors':('3', "Canadian Register: 'a large, three-storey stone house'"), 'material':('stone', "Canadian Register: 'a large, three-storey stone house' of cut stone"), 'now':('private house', 'Canadian Register: current function, residence (single dwelling)')},
+ 'mine-lamaque-cite-de-l-or-val-dor':{'built_as':('gold mine', 'Wikipedia: the underground Lamaque gold mine'), 'now':('mine museum', 'Wikipedia: operating since 1995 as a place where people tour the mine')},
+ 'mission-saint-francois-xavier-kahnawake':{'material':('stone', "Canadian Register: 'neatly-dressed large, square stone blocks'")},
+ 'penitencier-saint-vincent-de-paul-laval':{'built_as':('federal penitentiary', 'French Wikipedia: a federal penitentiary opened in 1873'), 'fire':('1962-06-17 damaged', 'French Wikipedia: on June 17, 1962 prisoners set fires that destroyed nine buildings'), 'material':('stone', "Parks Canada's directory: 'abundant use of stone materials'")},
+ 'sir-wilfrid-laurier-house-saint-lin-laurentides':{'material':('brick', "Parks Canada's directory: 'a small brick house in the Quebec Vernacular style'"), 'now':('historic house museum', "Parks Canada's hours page: guided tours in summer"), 'style':('Quebec Vernacular', "Parks Canada's directory: 'a small brick house in the Quebec Vernacular style'")},
+}
