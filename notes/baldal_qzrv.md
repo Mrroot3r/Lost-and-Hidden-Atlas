@@ -21,30 +21,19 @@ Places you read about and could not finish. One row each.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Lebanon Chapel AME Church | Fairhope, AL (30.51372, -87.89439) | Register listing; 1923; roof seen on the aerial; form read | A write-up |
-| Whittier Hall; Beckner House | Fairhope, AL | Boarding house of about 1905 and a house of 1906 (Register 88001007); forms read | A write-up each; pins |
-| Pine Needles, old American Legion Post 199 | Fairhope, AL (30.51325, -87.91900) | Register 100002858; retreat of 1913 for the Mobile Women's Business Club | Which of two roofs it is |
-| Grand Hotel; St. Luke's Chapel; Battles Wharf Historic District | Point Clear and Battles Wharf, AL | The hotel's third building, 1941; chapel of 1898; summer cottages from 1842 | A write-up each; pins |
-| Moore Brothers Store; Sunnyside Hotel | Magnolia Springs, AL (30.40119, -87.77082; 30.39970, -87.77658) | Store of 1923, now a restaurant; hotel of 1897, now a bed and breakfast | A write-up each |
-| People's Supply Company; State Bank; Svea Land Company office; Little Bohemian Hall | Silverhill, AL (30.54494, -87.75062; 30.54531, -87.75156) | Swedish and Czech farm colony; store of 1902, bank of 1927, land office of 1897, hall of 1920; silverhillala.com says what stands | A write-up each; the last two pins |
-| Downtown Foley | Foley, AL (depot 30.40686, -87.6829) | Railroad town of 1905; depot and Hotel Magnolia (Register 100003122); the Masonic Temple is already on the map | A write-up |
-| St. Mark's Lutheran; Old St. Mark's at the heritage museum | Elberta, AL (30.41709, -87.59869) | Brick church of 1927; wooden one of 1909 moved to the museum | A write-up each |
-| Swift Presbyterian | Miflin, AL (about 30.3752, -87.6279) | Church of 1905 to 1907; seen standing on a picture of February 3, 2025 | A write-up; the exact pin |
-| St. Raphael's (Loxley library); Jenkins Farm House | Loxley, AL (30.61972, -87.75282) | Church of 1924, now the town library; farm of 1935 (Register 16000862) | A write-up each |
-| Orange Beach Schoolhouse | Orange Beach, AL | One-room school of 1910, now the history museum | A write-up; pin |
-| Stockton Methodist; Montpelier Methodist | Stockton, AL (31.00404, -87.85282) | Church of 1929; church of 1895 moved to Bicentennial Park | A write-up each |
-| Concrete Water Tower | Hand Avenue and West 3rd Street, Bay Minette, AL (30.88436, -87.77480) | Goblet-shaped tower of 1915 | It was NOT seen near there on a picture of September 20, 2025: find out if it still stands |
-| L&N Depot; Old Post Office | Bay Minette, AL | Wooden depot of about 1911; post office of 1937 to 1939 with a mural | The depot's address; a write-up each |
+| Whittier Hall; Beckner House | Fairhope, AL (30.52473, -87.90593; 30.52132, -87.90456) | Boarding house of about 1905 and a house of 1906 (Register 88001007); forms read; both seen on the aerial | A write-up each |
+| St. Luke's Chapel; Battles Wharf Historic District | Point Clear and Battles Wharf, AL (30.47632, -87.92050; 30.49409, -87.92796) | Chapel of 1898; summer cottages from 1842; both seen on the aerial | A write-up each; for Battles Wharf, whether the bay-front path is open to the public today |
+| Sunnyside Hotel | Magnolia Springs, AL (30.39970, -87.77658) | Hotel of 1897, now a bed and breakfast | A write-up |
+| Orange Beach Schoolhouse | Orange Beach, AL (30.28450, -87.58286) | One-room school of 1910, now the history museum; seen on the aerial | A write-up |
 | Downtown Atmore; Downtown Brewton | Escambia County, AL | Railroad town centers on the Register | A write-up each; Escambia had heavy damage in October 2026 |
 | Zurhorst House | 200 Fels Avenue, Fairhope, AL | Register 88001006; ornamental concrete block, 1906 | Anything after 1988 on its state |
-| Original Fairhope Library; Greeno Masonic Lodge; Walker Building; Fairhope Hotel; Theatre 98 | Fairhope, AL | 1908, 1911, 1921, 1925 and 1924; the city's 2015 survey describes each | A write-up each; present state |
+| Original Fairhope Library; Greeno Masonic Lodge; Walker Building; Theatre 98 | Fairhope, AL | 1908, 1911, 1921 and 1924; the city's 2015 survey describes each | A write-up each; present state |
 | Twin Beech Cemetery | About a mile southwest of Twin Beech A.M.E. Zion Church, Fairhope, AL | A county marker of 2017 gives its founding as 1817 | Exact spot, access, a second source for the date |
 | Yancey Crane Cemetery | US 98, Daphne, AL (hmdb.org/m.asp?m=291861) | Burials from 1860 or earlier, one of them brought over on the Clotilda | How a visitor reaches it, and by whose leave |
 | Orrell House | County Road 6, Bon Secour, AL (30.3165, -87.7040) | Register 88002815; cottage of about 1900 | Whether it stands |
 | Nelson House | Highway 59, Latham, AL (31.0856, -87.8312) | Register 88002814; Creole cottage of 1912 | Whether it stands and shows from the road |
 | Baldwin Lodge No. 142 | Highway 59 at County Road 21, Stockton, AL | Oldest lodge in the county, 1850; once a school too | The building's date; proof it stands |
 | Kennedy Mill site | Rains Creek, Highway 225, AL (marker 30.96620, -87.86300) | Two sawmills of 1811 (hmdb.org/m.asp?m=66379) | Whether any of the dam shows, and whose land it is |
-| Museum of Loxley | 4100 Second Avenue, Loxley, AL | Packing shed office of 1935 | What it looks like |
 | Hamburg potato shed | 121 East Rose Avenue, Foley, AL | Tin shed of about 1915 to 1919, the last in Foley by the 2019 form | What it is now |
 | Our Lady of Bon Secour Cemetery; Orange Beach Community Cemetery | Bon Secour and Orange Beach, AL | Old burial grounds; graves from 1868 and before | Exact spots, access |
 | Marlow Ferry landing | Fish River, AL (30.45988, -87.80419) | Troops camped or crossed here in 1814 and 1865 (Wikipedia) | Whether anything old is left |
