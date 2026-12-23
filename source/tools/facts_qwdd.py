@@ -1,0 +1,7 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'clearwater-county-courthouse-bagley':{'cost':('$92,606', "Looked: the Minnesota Judicial Branch's courthouse history page, read in a browser: it shows the courthouse 'during construction in 1938' and gives the cost, designer and builder, but no date for the start or the finish."), 'floors':('3', "Looked: the Minnesota Judicial Branch's courthouse history page, read in a browser: it shows the courthouse 'during construction in 1938' and gives the cost, designer and builder, but no date for the start or the finish.")},
+ 'marion-carnegie-library-sc':{'fire':('1920 damaged', "Looked: South Carolina Picture Project's page on the Marion County Library, read in a browser: a Carnegie grant was asked for in 1904, the town had $7,500 by 1905, and the library 'was completed in 1905'; it gives no start of work and no day or month for the finish. Wikipedia's list of Carnegie libraries gives only the grant date.")},
+ 'navajo-bridge-marble-canyon':{'cost':('$390,000', "Wikipedia's Navajo Bridge, read in a browser: its fact box gives construction start June 1927 for the first bridge, and the text says it was dedicated on June 14-15, 1929."), 'material':('steel', "Wikipedia's Navajo Bridge, read in a browser: its fact box gives construction start June 1927 for the first bridge, and the text says it was dedicated on June 14-15, 1929.")},
+}
