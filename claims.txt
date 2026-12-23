@@ -1604,3 +1604,4 @@ skip ny:99000057 20261223T041806 23f5 gone St._Mary's_of_the_Mountain,_Hunter:_r
 skip ny:09001271 20261223T041809 23f5 gone Victory_Mills,_Victory:_burned_May_31,_2025,_then_demolished_(Wikipedia)
 skip ny:72000827 20261223T041812 23f5 gone St._John_the_Evangelist,_Stockport:_taken_down_in_2018_and_2019_(Wikipedia)
 skip ma:82000474 20261223T041814 23f5 gone Renfrew_Mill_No._2,_Adams:_burned_November_1984_(Wikipedia)
+released 20261223T034028 23f5
