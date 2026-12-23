@@ -65,4 +65,19 @@ ok('the state may be given by its two letters',buf.getvalue().count('NOT IN Nort
 nom.ask=lambda q:[NC,AZ]; buf=io.StringIO()
 with contextlib.redirect_stdout(buf): nom.main(['Cape Hatteras Lighthouse'],sleep=slept.append)
 ok('a name given with no state is printed as it comes, with nothing flagged',buf.getvalue().count('NOT IN')==0 and buf.getvalue().find('35.25')<buf.getvalue().find('34.47'),buf.getvalue()[:300])
+# a long list of names (the rocks and caves pass, December 23, 2026): at one question a second and more, forty names ran past the two
+# minutes a session's command is allowed and the tool was killed, with nothing to say which names were never asked. It now stops
+# itself when its time is up and hands back the names left, as a command to run next.
+nom.ask=lambda q: HIT; T=[0.0]
+def clock(): T[0]+=4.0; return T[0]      # every look at the clock is four seconds on
+out=io.StringIO()
+with contextlib.redirect_stdout(out): nom.main(['Name %d'%k for k in range(60)],sleep=slept.append,clock=clock,budget=100)
+t=out.getvalue(); done=t.count('-> 42.65')
+ok('with sixty names it stops when its time is up, before the session would kill it',0<done<60,done)
+ok('it says how many names were not asked',str(60-done) in t and 'not asked' in t.lower(),t[-400:])
+ok('and gives them back as a command to run next, the first of them first','python3 tools/nom.py' in t and '"Name %d"'%done in t and '"Name 59"' in t and '"Name 0"' not in t.split('python3 tools/nom.py')[-1],t[-300:])
+out=io.StringIO(); T[0]=0.0
+with contextlib.redirect_stdout(out): nom.main(['A Hall','B Hall'],sleep=slept.append,clock=clock,budget=100)
+ok('a short list is asked in full and nothing is said about time',out.getvalue().count('-> 42.65')==2 and 'not asked' not in out.getvalue().lower())
+ok('the time allowed can be set for a session that has longer (ATLAS_NOM_BUDGET)','ATLAS_NOM_BUDGET' in open(os.path.join(HERE,'nom.py'),encoding='utf-8').read())
 print('%d FAILED'%len(fails) if fails else 'name search test passed'); sys.exit(1 if fails else 0)

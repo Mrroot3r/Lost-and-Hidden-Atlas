@@ -14,7 +14,9 @@ prints WHAT TO TRY NEXT (tools/form.py --ladder): never stop at the archive. Hou
 must be written with that date ("as of an archived copy of March 2024"), because they may have changed.
 A page that is drawn by script comes back nearly empty; the tool says so. Then search the web for the page's own words
 limited to that site: search results often link a plain copy of the same page that this tool can read."""
-import sys,re,os,hashlib,html,requests
+import sys
+if not sys.argv[1:] or any(x in ('-h','--help','help') for x in sys.argv[1:]): print(__doc__); sys.exit(0)      # before anything is fetched: --help used to be read as a web address
+import re,os,hashlib,html,requests
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import form
 a=sys.argv[1:]; N=1500; ALL='--all' in a
 if ALL: a.remove('--all'); N=12000

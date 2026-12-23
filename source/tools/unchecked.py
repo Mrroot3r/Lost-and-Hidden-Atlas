@@ -17,6 +17,7 @@ place in it is right.
 
 Needs the gh command signed in to the repository."""
 import sys,json,subprocess
+if any(x in ('-h','--help','help') for x in sys.argv[1:]): print(__doc__); sys.exit(0)      # before anything is asked of GitHub: --help used to list every waiting pull request
 REPO='Mrroot3r/Lost-and-Hidden-Atlas'; LAB='not double-checked'
 def gh(*a,inp=None):
     r=subprocess.run(['gh','api']+list(a),capture_output=True,text=True,input=inp)

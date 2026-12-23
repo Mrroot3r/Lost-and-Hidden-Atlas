@@ -24,6 +24,38 @@ if [ "$CUR" != "$BR" ]; then
   git fetch --depth=50 origin main -q
   BASE="${BASE:-origin/main}"
   [ "$BASE" = "origin/main" ] || git fetch --depth=50 origin "${BASE#origin/}:refs/remotes/$BASE" -q
+  # A branch name origin already has (December 23, 2026). Two cases, and both used to end in a refused push after all the work:
+  # - the name was made ahead of time, or is an old tip that main has since passed: everything on it is in the base, and the
+  #   push is a plain fast-forward. But this clone is shallow, and when the old tip lies further back than the history fetched
+  #   above, git cannot see that it is behind and refuses the push as "non-fast-forward" or "fetch first". The history between
+  #   the two is fetched here (back to the old tip's day, a week at most; or three hundred commits), and the push then goes through
+  #   without force;
+  # - the name holds commits of its own (an earlier pull request's branch, open or merged). The branch made below starts from
+  #   the base, so a push could only be forced, which is never done: stop now and say what to do instead.
+  OLD=$(git ls-remote origin "refs/heads/$BR" 2>/dev/null | cut -f1 || true)
+  if [ -n "$OLD" ]; then
+    in_base() { git merge-base --is-ancestor "$OLD" "$BASE" 2>/dev/null; }
+    if ! in_base; then
+      git fetch -q --depth=1 origin "$BR" 2>/dev/null || true
+      WHEN=$(git log -1 --format=%ct "$OLD" 2>/dev/null || true)
+      if [ -n "$WHEN" ] && [ "$WHEN" -ge "$(( $(date +%s) - 7*86400 ))" ]; then
+        git fetch -q --shallow-since="$(( WHEN - 3600 ))" origin "${BASE#origin/}:refs/remotes/$BASE" 2>/dev/null || true
+      fi
+      # Failing that, a hundred commits further back at a time, three times at most. (Fetching by date fails outright from a remote
+      # that is itself shallow, when the date reaches past its first commit: "remote did not send all necessary objects". GitHub
+      # is never that, but the copy of it in tools/publish_test.py is, on GitHub's own test machine.)
+      for _n in 1 2 3; do in_base && break; git fetch -q --deepen=100 origin "${BASE#origin/}:refs/remotes/$BASE" 2>/dev/null || break; done
+    fi
+    if in_base; then echo "NOTE: origin already has a branch named $BR, and everything on it is in ${BASE#origin/}. The push will go through as it is; never force one."
+    else
+      echo "STOP: origin already has a branch named $BR, and it cannot be shown from here to be behind ${BASE#origin/}: it holds commits of its own (an earlier pull request's branch, open or merged), or it is more than a week old."
+      echo "  A push to that name would be refused as non-fast-forward, and a forced push is never the answer. Nothing was changed. Either"
+      echo "  - publish under a new name:   ATLAS=$W bash $W/tools/publish.sh $REPO $BR-2"
+      echo "  - or, to add to that branch's open pull request, build on it (the head of this file says how):"
+      echo "      BASE=origin/$BR ATLAS=$W bash $W/tools/publish.sh $REPO $BR"
+      exit 1
+    fi
+  fi
   git checkout -q -B "$BR" "$BASE"
 fi
 # A workspace set up before somebody else's work was merged would undo that work here: publishing copies the whole of
@@ -104,7 +136,7 @@ cat <<MSG
    edit GUIDE.md, LEADS.md or PROMPTS.md: sessions run side by side and those edits collide. Any other change: this
    is the time to edit GUIDE.md or CLAUDE.md in the clone, on this branch. Then: git -C $REPO add -A
 1. git -C $REPO commit            (say what changed, what you verified and what you could not)
-2. git -C $REPO push -u origin $BR
+2. git -C $REPO push -u origin $BR      (refused as non-fast-forward? Do not force it: publish again under a new branch name)
 3. Open a pull request into main and stop. The owner merges it. Do not merge it yourself.
    GitHub builds the site on the pull request to test it, and again after the merge to publish it.
 MSG

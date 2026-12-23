@@ -33,6 +33,7 @@ if DRY:      # which places and which sheet, and nothing fetched
 PX=420; HALF=150
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import landunit
+from sheettext import say      # a name with a letter the sheet's letters lack (é) is written with the plain letter, not as an empty box
 from ortho import ortho            # each state's own leaf-off aerial where it publishes one, Esri satellite elsewhere (tools/ortho.py has the list)
 def merc(la,lo): return lo*20037508.34/180, math.log(math.tan((90+la)*math.pi/360))*20037508.34/math.pi
 PADQ='https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0/query'
@@ -41,9 +42,8 @@ def land(s):
     says how the answer is read: a reply that is not the service's own is "lookup failed", never "no public land", and a unit
     with no public access is not named)."""
     if s.get('pl'): return landunit.words(s['pl'])
-    try:
-        return landunit.read(requests.get(PADQ,params={'geometry':'%s,%s'%(s['lon'],s['lat']),'geometryType':'esriGeometryPoint','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'Unit_Nm,Pub_Access,MngNm_Desc','returnGeometry':'false','f':'json'},timeout=40).json())
-    except Exception: return 'land lookup failed'
+    # asked up to three times: from a session's network the service drops about one question in three (December 23, 2026)
+    return landunit.ask(lambda: requests.get(PADQ,params={'geometry':'%s,%s'%(s['lon'],s['lat']),'geometryType':'esriGeometryPoint','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'Unit_Nm,Pub_Access,MngNm_Desc','returnGeometry':'false','f':'json'},timeout=25).json())
 WARN=[]
 tiles=[]; ltiles=[]
 def lidar_tile(s,i):
@@ -60,7 +60,7 @@ def lidar_tile(s,i):
     except Exception as e: im=Image.new('RGB',(PX,PX),'#444'); note='no LiDAR picture: '+str(e)[:40]
     d=ImageDraw.Draw(im); c=PX//2; r=30/(2*HALF)*PX
     d.ellipse([c-r,c-r,c+r,c+r],outline='#ff2d95',width=2); d.line([c-8,c,c+8,c],fill='#ff2d95',width=2); d.line([c,c-8,c,c+8],fill='#ff2d95',width=2)
-    d.rectangle([0,0,PX,34],fill='#000000'); d.text((5,3),f"{i}  [{s['prec']}/{s['st']}]",fill='#ffffff'); d.text((5,18),note,fill='#ffb347' if note.startswith('NO') else '#bbbbbb')
+    d.rectangle([0,0,PX,34],fill='#000000'); d.text((5,3),say(f"{i}  [{s['prec']}/{s['st']}]"),fill='#ffffff'); d.text((5,18),say(note),fill='#ffb347' if note.startswith('NO') else '#bbbbbb')
     return im,note
 todo=[]
 for i in ids:
@@ -73,7 +73,7 @@ for i in ids:
     todo.append((i,s))
     if s.get('th'):                                        # the parking or trailhead point gets its own tile: it can land on a house too
         t=dict(s); t['lat'],t['lon']=s['th'][0],s['th'][1]; t['_th']=s.get('thn') or 'trailhead'; todo.append((i+' TRAILHEAD',t))
-FAILED=[]
+FAILED=[]; NOLAND=[]
 for i,s in todo:
     im=None; src=''
     for k in range(2):                                     # the state's aerial, then Esri, are both tried inside ortho(); a second go after a pause is for a dead moment on the network
@@ -85,13 +85,14 @@ for i,s in todo:
             import time; time.sleep(5)
     if im is None: im=Image.new('RGB',(PX,PX),'#7a1010'); src='DOWNLOAD FAILED: not a picture of the ground'; FAILED.append(i)
     ld=land(s)
-    if s.get('_th'):
+    if landunit.failed(ld): NOLAND.append(i)      # not an answer about the land: no access warning can be drawn from it either way
+    elif s.get('_th'):
         if not ld or landunit.closed(ld): WARN.append('%s (%s) is not on mapped public land: look at its tile and make sure it is a lot or a road shoulder, not a house or a yard'%(i,s['_th']))
     elif s.get('acc')=='public' and (not ld or landunit.closed(ld)): WARN.append('%s is marked public, but the pin is %s'%(i,('on land the public-land map calls closed: '+ld) if ld else 'not on mapped public land: say in the access note who owns it and how you know, or change the access type'))
     d=ImageDraw.Draw(im); c=PX//2; r=30/(2*HALF)*PX
     d.ellipse([c-r,c-r,c+r,c+r],outline='#ff2d95',width=3); d.line([c-8,c,c+8,c],fill='#ff2d95',width=2); d.line([c,c-8,c,c+8],fill='#ff2d95',width=2)
-    d.rectangle([0,0,PX,34],fill='#000000'); d.text((5,3),f"{i}  [{s['prec']}/{s['st']}]" if not s.get('_th') else f"{i}: {s['_th']}"[:66],fill='#ffffff' if not s.get('_th') else '#8fd3ff'); d.text((5,18),f"{s['lat']},{s['lon']}  {src}",fill='#bbbbbb')
-    d.rectangle([0,PX-16,PX,PX],fill='#000000'); d.text((5,PX-14),('land at the pin: '+ld) if ld else 'land at the pin: not on mapped public land',fill='#7CFC98' if ld and not landunit.closed(ld) else '#ffb347')
+    d.rectangle([0,0,PX,34],fill='#000000'); d.text((5,3),say(f"{i}  [{s['prec']}/{s['st']}]" if not s.get('_th') else f"{i}: {s['_th']}"[:66]),fill='#ffffff' if not s.get('_th') else '#8fd3ff'); d.text((5,18),say(f"{s['lat']},{s['lon']}  {src}"),fill='#bbbbbb')
+    d.rectangle([0,PX-16,PX,PX],fill='#000000'); d.text((5,PX-14),say(('land at the pin: '+ld) if ld else 'land at the pin: not on mapped public land'),fill='#7CFC98' if ld and not landunit.closed(ld) and not landunit.failed(ld) else '#ffb347')
     tiles.append(im); print(i,'|',src,'| land at the pin:',ld or 'not on mapped public land')
     if LIDAR:
         lim,note=lidar_tile(s,i); ltiles.append(lim); print(' ',note)
@@ -102,5 +103,6 @@ for T,suf in ((tiles,''),(ltiles,'_lidar')):
         for k,im in enumerate(part): sh.paste(im,((k%cols)*PX,(k//cols)*PX))
         p=f'research/pincheck_{tag}{suf}_{n//PER+1}.jpg'; sh.save(p,quality=82); print('wrote',p)
 for w in WARN: print('CHECK ACCESS:',w)
+if NOLAND: print('LAND NOT CHECKED for',', '.join(NOLAND)+': the public-land service did not answer in three tries. That says nothing about the land. Run the pin check again for these before calling a place public.')
 for f in FAILED: print('WARNING: no aerial came back for',f,'(red tile). That is a failed download, NOT empty ground: run the pin check again for it.')
 print('To move a pin onto something you can see: python3 tools/pix.py pin <lat> <lon> <x> <y>   (lat,lon = the pin over the tile; x,y = the pixel in the sheet)')

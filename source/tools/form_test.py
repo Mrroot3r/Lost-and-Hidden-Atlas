@@ -122,5 +122,79 @@ ok('a nomination with a long log of its photographs still reads as the nominatio
 ok('and a sheet of captions does not become one by being long',not form.is_form(PHOTOS*6))
 ok('six more numbers that hand back another place are on the list',all(form.wrong_text(r) for r in ('71000078','74000917','75000286','80001682','79000358','79000009')) and 'Milwaukee' in form.wrong_text('79000009'),[r for r in ('71000078','74000917','75000286','80001682','79000358','79000009') if not form.wrong_text(r)])
 ok('an Iowa form read from its text layer comes with a warning that the typed-in lines may be missing',bool(form.typed_warning('ia','text layer')) and 'page' in form.typed_warning('ia','text layer').lower() and not form.typed_warning('ny','text layer') and not form.typed_warning('ia','read from the page pictures (OCR)'),form.typed_warning('ia','text layer') if hasattr(form,'typed_warning') else 'no typed_warning')
+# ---- the rocks and caves pass, December 23, 2026 ----
+# 1. "Address Restricted". Lovelock Cave, Council Rocks, Burro Schmidt's Tunnel, Indian God Rock and Beaver Valley Rock Shelter each
+#    sent a session round every address for a form the Park Service does not give out: the record says so in two words.
+ok('a record that says "Address Restricted" is known as one whose form is kept back',form.restricted({'Title':'Lovelock Cave','Locations':'State: Nevada County: Churchill County Lovelock ; Address Restricted'}) and form.restricted({'Note':'Address Restricted'}) and not form.restricted({'Locations':"State: Illinois County: Jackson County Grand Tower ; Devil's Backbone Park"}) and not form.restricted({}))
+import io as _io,contextlib as _cl,json as _json
+RECR='<b>Title:</b> Lovelock Cave <b>National Register Information System ID:</b> 84002073 <b>Areas Of Significance:</b> PREHISTORIC <b>Resource Type:</b> SITE <b>Date Published:</b> 5/24/1984 <b>Parks:</b> National Register of Historic Places <b>Locations:</b> State: Nevada County: Churchill County Lovelock ; Address Restricted <b>Rating:</b>'
+class _Rec: status_code=200; text=RECR; content=RECR.encode()
+class _R404: status_code=404; text=''; content=b''
+_asked=[]; _called=[]; _sc=form.state_copy
+form._get=lambda u,timeout=90: (_asked.append(u) or (_Rec if 'AssetDetail' in u else _R404))
+form.state_copy=lambda *a,**k: (_called.append(a) or (None,'x',None))
+_b=_io.StringIO()
+with _cl.redirect_stdout(_b): form.look('84002073')
+_o=_b.getvalue(); form.state_copy=_sc
+ok('for such a listing it says in one line that the form is kept back, and that this says nothing about visiting','Address Restricted' in _o and 'kept back' in _o and 'visit' in _o and 'is not the end' not in _o,_o[:700])
+ok('it does not go to the state for a copy of a form no state gives out',_called==[],_called)
+ok('and it still reads the record and tries the record\'s own files once',"Lovelock Cave" in _o and 'READ: the record' in _o and not any('pdfhost' in u for u in _asked),[u for u in _asked][:6])
+# 1a. the record page that answers 504 (three of the day's numbers did, and each came back on a second asking): it is asked up to
+#     three times, a pause between, before the tool says it did not answer
+class _R504: status_code=504; text='Gateway Time-out'; content=b''
+_n=[0]; _slept=[]; _pz=getattr(form,'_pause',None); form._pause=_slept.append
+def _g504(u,timeout=90):
+    if 'AssetDetail' in u:
+        _n[0]+=1; return _R504 if _n[0]<3 else _Rec
+    return _R404
+form._get=_g504; _b=_io.StringIO()
+with _cl.redirect_stdout(_b): form.look('84002073')
+ok('a record page that answers 504 twice and then opens is read',_n[0]==3 and 'Lovelock Cave' in _b.getvalue() and 'did not answer' not in _b.getvalue(),[_n[0],_b.getvalue()[:200]])
+ok('with a pause before each new asking',len(_slept)==2 and all(x>0 for x in _slept),_slept)
+_n[0]=-99; del _slept[:]; _b=_io.StringIO()
+with _cl.redirect_stdout(_b): form.look('84002073')
+ok('one that answers 504 every time is said not to have answered, after three askings',_b.getvalue().count('did not answer (HTTP 504')==1 and 'three' in _b.getvalue() and len(_slept)==2,_b.getvalue()[:300])
+if _pz is not None: form._pause=_pz
+# 2. Illinois. The Park Service has scanned few Illinois forms; the state keeps its own, listed in the map service behind its
+#    historic-resources viewer: one layer of properties (its own number, the name, the Register's number where it was typed in)
+#    and one index of files by the state's number.
+ILROWS=[{'REFNUM':'205544','SignificantName':'Cave-In-Rock','OtherName':'Big Cave; Rock and Cave','NRCertNo':'          ','RESTRICTED':'0'},
+        {'REFNUM':'200166','SignificantName':'Grand Tower Mining, Manufacturing and Transportation Company Site','NRCertNo':'79000839','RESTRICTED':'0'},
+        {'REFNUM':'123684','SignificantName':'Thompson, James S., House','NRCertNo':'02000846','RESTRICTED':'0'}]
+ok('Illinois\'s row for a listing is found by the Register\'s number',(form.il_pick(ILROWS,'79000839','whatever it is called') or {}).get('REFNUM')=='200166')
+ok('and by its name where the state left the number blank',(form.il_pick(ILROWS,'98000984','Cave-In-Rock') or {}).get('REFNUM')=='205544')
+ok('a name that only shares a surname with another listing finds nothing',form.il_pick(ILROWS,'00000000','Thompson Brothers Rock Art') is None and form.il_pick([],'79000839','x') is None)
+D='https://idnr.maps.arcgis.com/sharing/rest/content/items/34ae51293546453295c8a1a0b5d34a11/data'
+ok('the file\'s address is taken out of the viewer the state wraps some of them in',form.il_file('https://docs.google.com/viewer?url='+D)==D and form.il_file(D)==D)
+ok('an address that is not in the state\'s own file store is not fetched',form.il_file('https://example.org/x.pdf') is None and form.il_file('http://idnr.maps.arcgis.com.example.org/x') is None and form.il_file('') is None and form.il_file(None) is None)
+class _J:
+    def __init__(s,o): s.status_code=200; s.text=_json.dumps(o); s.content=s.text.encode()
+class _PDF: status_code=200; text=''; content=b'%PDF-1.4 stand-in'; url=D
+def _il(rows,files,log):
+    def g(u,timeout=90):
+        log.append(u)
+        if '/FeatureServer/0/query' in u: return _J({'features':[{'attributes':r} for r in rows]})
+        if '/FeatureServer/1/query' in u: return _J({'features':[{'attributes':{'refnum':'200166','url':f}} for f in files]})
+        return _PDF if u==D else _R404
+    return g
+_pt=form._pdf_text; form._pdf_text=lambda b,path: (FORM,'text layer'); _log=[]
+form._get=_il([ILROWS[1]],['https://docs.google.com/viewer?url='+D],_log)
+_t,_how,_u=form.state_copy('il','Grand Tower Mining, Manufacturing and Transportation Company Site','79000839',form.W)
+ok('Illinois: the state\'s own file is read, and the answer says whose it is',_t==FORM and 'Illinois' in (_how or '') and _u==D,[_how,_u])
+ok('the question to the state names the Register\'s number',any('79000839' in u for u in _log),_log[:1])
+_log=[]; form._get=_il([dict(ILROWS[1],RESTRICTED='1')],[D],_log)
+_t,_how,_u=form.state_copy('il','Grand Tower Mining, Manufacturing and Transportation Company Site','79000839',form.W)
+ok('a property Illinois marks restricted is not fetched, and the answer says so',_t is None and 'restricted' in _how.lower() and D not in _log,_how)
+_log=[]; form._get=_il([ILROWS[1]],[],_log)
+_t,_how,_u=form.state_copy('il','Grand Tower Mining, Manufacturing and Transportation Company Site','79000839',form.W)
+ok('a property with no file in the state\'s index says that, with the state\'s own number for it',_t is None and '200166' in _how and 'no file' in _how,_how)
+_log=[]; form._get=_il([],[],_log)
+_t,_how,_u=form.state_copy('il','Thompson Brothers Rock Art','78003447',form.W)
+ok('a listing the state\'s layer does not hold says so',_t is None and 'not' in _how.lower() and 'Illinois' in _how,_how)
+form._get=lambda u,timeout=90: _R403
+_t,_how,_u=form.state_copy('il','Cave-In-Rock','98000984',form.W)
+ok('Illinois after a 403: says this machine is not let through, not "try again"',_t is None and 'not let through' in _how,_how)
+form._pdf_text=_pt
+ok('a state with no road yet is told which states have one, Illinois among them','Illinois' in form.state_copy('nv','Lovelock Cave','84002073',form.W)[1],form.state_copy('nv','Lovelock Cave','84002073',form.W)[1])
 form._get=_real_get; form.W=_real_w
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

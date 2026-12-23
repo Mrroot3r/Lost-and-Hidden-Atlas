@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Find a mapped feature by WHERE it is, not by its name: what OpenStreetMap has inside a box round a point.
-   python3 tools/osmnear.py <lat> <lon> [metres=500] [layer ...] [-g pattern]
+   python3 tools/osmnear.py <lat> <lon> [metres=500] [layer ...] [-g pattern]      several layers in one call, apart or joined by commas
         layers: railways highways waterways buildings amenities tourism trails water landuse leisure shops pois educational medical
                 (default: railways highways waterways tourism). Also: roads (highways), parking (amenities tagged parking).
         -g pattern   keep only features whose tags match, e.g. -g 'tunnel|bridge|ruins|abandoned|disused'
@@ -45,15 +45,23 @@ def centre(g):
     if pts: return tuple(pts[len(pts)//2])
     if 'x' in g and 'y' in g: return (g['x'],g['y'])
     return None
+def words(rest):
+    """the layers asked for: several may be given, apart or joined by commas ("buildings,tourism"); none means the usual four"""
+    return [w for x in rest for w in re.split(r'[,\s]+',x) if w] or ['railways','highways','waterways','tourism']
 SKIP={'OBJECTID','osm_id','osm_version','osm_timestamp','osm_uid','osm_user','osm_changeset','Shape__Length','Shape__Area','source_transform','source_date','source_ref','attribution'}
 def main(a):
     import requests
     pat=None
-    if '-g' in a: i=a.index('-g'); pat=re.compile(a[i+1],re.I); a=a[:i]+a[i+2:]
+    if '-g' in a:
+        i=a.index('-g')
+        if i+1>=len(a): sys.exit("-g takes a pattern after it:  -g 'ruins|bunker|historic'")
+        try: pat=re.compile(a[i+1],re.I)
+        except re.error as e: sys.exit('-g: the pattern %r cannot be read (%s)'%(a[i+1],e))
+        a=a[:i]+a[i+2:]
     if len(a)<2: sys.exit(__doc__)
     la,lo=float(a[0]),float(a[1]); rest=a[2:]; m=500.0
     if rest and re.match(r'^\d+(\.\d+)?$',rest[0]): m=float(rest[0]); rest=rest[1:]
-    words=rest or ['railways','highways','waterways','tourism']
+    words=globals()['words'](rest)
     dla=m/111320; dlo=m/(111320*math.cos(math.radians(la)))
     for word in words:
         ly,own,why=layer(word)

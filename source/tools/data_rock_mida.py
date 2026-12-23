@@ -126,11 +126,11 @@ N('killiansburg-cave-sharpsburg','Killiansburg Cave','Sharpsburg','md','rock','s
   links=[['C&O Canal Trust: Killiansburg Cave','https://www.canaltrust.org/pyv/killiansburg-cave/'],['Atlas Obscura: Killiansburg Cave','https://www.atlasobscura.com/places/killiansburg-cave'],['C&O Canal Trust: Natural Refuge','https://www.canaltrust.org/?p=1768']],
   brick='no',th=[39.46483,-77.77657],thn='Snyders Landing'),
 
-N('moll-dyer-rock-leonardtown','The Moll Dyer Rock','Leonardtown','md','rock','standing',38.28847,-76.63446,'site','public','drive','','legend of the 1690s; rock moved 1972 and 2021',
+N('moll-dyer-rock-leonardtown','The Moll Dyer Rock','Leonardtown','md','rock','standing',38.28838,-76.63425,'site','public','drive','','legend of the 1690s; rock moved 1972 and 2021',
   'The story goes that in the freezing February of 1697 or 1698 the people of Leonardtown blamed an old woman, Moll Dyer, for a deadly sickness, and burned her out of her hut. She was found days later frozen to a boulder, one hand on the stone and the other raised in a curse. No record of any of it has been found. In 1968 a newspaperman found a rock in the woods said to be hers; in 1972 the National Guard hauled it to the old jail, and in 2021 it was moved again, to the lawn of Tudor Hall.',
   look='A boulder of about 875 pounds with a marker beside it. People look for the print of her hand and knees in the top. The marker warns, not too seriously, that touching it brings bad luck and broken cameras.',
   hook='The rock a "witch" is said to have frozen to, moved by the National Guard and still blamed for bad luck.',
-  accn="On the grounds of Tudor Hall, 41680 Tudor Place, the St. Mary's County Historical Society's house. The pin is on the grounds; the exact place of the rock was not checked from above.",
+  accn="On the grounds of Tudor Hall, 41680 Tudor Place, the St. Mary's County Historical Society's house. The pin is where the Historical Marker Database puts the marker that stands beside the rock, close to the house; the rock itself was not made out from above.",
   links=[['HMDB: The Legend of Moll Dyer','https://www.hmdb.org/m.asp?m=187333'],W('Moll Dyer'),['Bay Weekly: Moll Dyer Rock Relocated','https://bayweekly.com/moll-dyer-rock-relocated']],
   conf='mixed',brick='no',apart='tudor-hall-leonardtown: the house whose grounds the boulder was moved to in 2021'),
 
@@ -167,7 +167,7 @@ PIN_NOTES={
  'muddy-creek-falls-edison-camp':'On the white water of the falls, seen on the satellite picture; the camp marker is about 60 metres south.',
  'king-and-queen-seat-rocks':'On the bare crag, seen on the satellite picture.',
  'killiansburg-cave-sharpsburg':'OpenStreetMap\'s point, which agrees with the canal trust\'s; the cave is under trees on the Maryland bank.',
- 'moll-dyer-rock-leonardtown':'On the lawn of Tudor Hall; the boulder itself was not made out from above.',
+ 'moll-dyer-rock-leonardtown':'The position the Historical Marker Database gives for the marker beside the rock (38° 17.303′ N, 76° 38.055′ W), about 20 m from the middle of Tudor Hall; the boulder itself was not made out from above.',
  'crystal-grottoes-boonsboro':'OpenStreetMap\'s cave entrance, by the entrance house and lot seen on the satellite picture.',
  'braddocks-rock-washington':'The marker\'s published position, on the grass beside the bridge ramp; the well cover was not made out on the satellite picture.',
 }

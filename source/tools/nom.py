@@ -1,4 +1,6 @@
 # look a named feature up in OpenStreetMap (Nominatim), one request a second:  python3 tools/nom.py "name, town, state" ...
+# A long list stops itself after about 100 seconds (ATLAS_NOM_BUDGET sets another number) and prints the names it did not reach as
+# the next command to run.
 # Give several names in ONE command: the pause between them is kept here. Run one command a name, back to back, and the
 # service answers HTTP 429 after about ten. When a name finds nothing, find the thing by what it is and where:
 #   python3 tools/osmnear.py <lat> <lon> 800 buildings tourism -g 'ruins|bunker|museum|historic'
@@ -49,13 +51,20 @@ def in_order(j,state):
     if not state: return [(x,False) for x in j]
     off=lambda x: state.lower() not in str(x.get('display_name') or '').lower()
     return sorted(((x,off(x)) for x in j),key=lambda p:p[1])
-def main(names,sleep=time.sleep):
+BUDGET=100      # seconds for one command: a session's command is ended at two minutes, and a list of forty names took longer
+def main(names,sleep=time.sleep,clock=time.time,budget=None):
+    budget=float(os.environ.get('ATLAS_NOM_BUDGET') or BUDGET) if budget is None else budget; t0=clock(); names=list(names)
     # When the service refuses a name through all its waits, the names after it are asked once each and not waited for: five
     # names used to mean five rounds of waiting, past the two minutes a session's command is allowed, and the tool was killed
     # with nothing printed (December 2026). A name that is answered ends that: the next refusal is waited out again.
     HINT='. The name search is refusing requests for now: use tools/osmnear.py by tag or tools/geo.py by address, or wait a few minutes. Helpers side by side share its one question a second.'
     shut=False
-    for q in names:
+    for n,q in enumerate(names):
+        if n and clock()-t0>budget:      # time is up: say which names were never asked, as the command to run next, and stop cleanly
+            rest=names[n:]
+            print('NOT ASKED, %d name(s): the %d seconds for one command ran out after %d (one question a second is all the service allows). Run the rest next:'%(len(rest),int(budget),n))
+            print('  python3 tools/nom.py '+' '.join('"%s"'%x.replace('"','\\"') for x in rest),flush=True)
+            return
         try:
             j=patient(q,sleep,(0,) if shut else (5,15,30,0)); shut=False
             st=asked_state(q)

@@ -30,4 +30,16 @@ c=O.centre(L); ok('for an L-shaped building it is inside the building\'s span, n
 ok('for a line it is the vertex half way along, as before',O.centre({'paths':[[[0,0],[1,1],[2,2]]]})==(1,1))
 ok('for a point it is the point',O.centre({'x':-73.5,'y':42.5})==(-73.5,42.5))
 ok('nothing to draw: None',O.centre({}) is None)
+# several layers in one call (the rocks and caves pass, December 23, 2026: "buildings,tourism" was looked up as one layer of that
+# name and refused, which read as "one layer a call"; and -g with nothing after it ended in a traceback)
+ok('layers may be given apart or joined by commas',O.words(['buildings','tourism'])==['buildings','tourism'] and O.words(['buildings,tourism','pois'])==['buildings','tourism','pois'] and O.words(['buildings, tourism'])==['buildings','tourism'],O.words(['buildings,tourism','pois']) if hasattr(O,'words') else 'no words()')
+ok('with none given the usual four are asked',O.words([])==['railways','highways','waterways','tourism'])
+try: O.main(['38.2','-76.6','200','buildings','-g']); r='ran'
+except SystemExit as e: r=str(e)
+except Exception as e: r='died: '+type(e).__name__
+ok('-g with no pattern after it is refused in words, not with a traceback',r not in ('ran',) and not r.startswith('died') and '-g' in r,r[:120])
+try: O.main(['38.2','-76.6','200','buildings','-g','[unclosed']); r='ran'
+except SystemExit as e: r=str(e)
+except Exception as e: r='died: '+type(e).__name__
+ok('and so is a pattern that cannot be read',not r.startswith('died') and r!='ran' and 'pattern' in r,r[:120])
 print('%d FAILED'%len(fails) if fails else 'osmnear test passed'); sys.exit(1 if fails else 0)

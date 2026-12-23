@@ -99,5 +99,27 @@ try:
     try: n=safe_data.must(tmp); ok('and must() carries on with the lists that are there',n==2,str(n))
     except BaseException as e: ok('and must() carries on with the lists that are there',False,repr(e)[:160])
 finally: shutil.rmtree(tmp)
+# A list checked by name from OUTSIDE the tools folder (a draft a helper keeps elsewhere until it is ready; the rocks and caves pass,
+# December 23, 2026): "imports from data_b, which is not a file in this folder" was said of every good draft. Asked by name on the
+# command line, the lists it imports from are looked for beside this tool as well, and the answer says so. The build's own gate,
+# must() and check_folder(), is as strict as before: a list in a folder imports only from lists in that folder.
+import subprocess
+tmp=tempfile.mkdtemp()
+try:
+    d=os.path.join(tmp,'data_draft_abcd.py'); open(d,'w').write("from data_b import N\nBATCH={'key':'t','label':'T','added':'2026-12-23 00:00'}\nPLACES=[]\nPIN_NOTES={}\n")
+    ok('read as the build reads it, a list alone in another folder still may not import from a list that is not there',bool(safe_data.check_file(d,{})))
+    ok('read with the tools folder to fall back on, its import from data_b is found',safe_data.check_file(d,{},also=HERE)==[],'; '.join(safe_data.check_file(d,{},also=HERE) if 'also' in safe_data.check_file.__code__.co_varnames else ['check_file takes no also='])[:200])
+    r=subprocess.run([sys.executable,os.path.join(HERE,'safe_data.py'),d],capture_output=True,text=True)
+    ok('asked by name on the command line, a good draft outside tools/ passes, and the answer says where its imports were read',r.returncode==0 and 'only data' in r.stdout and 'tools' in r.stdout and 'data_b' in r.stdout,(r.stdout+r.stderr)[-300:])
+    e=os.path.join(tmp,'data_evil_abcd.py'); open(e,'w').write("from data_b import N\nimport os\nPLACES=[]\n")
+    r=subprocess.run([sys.executable,os.path.join(HERE,'safe_data.py'),e],capture_output=True,text=True)
+    ok('a draft outside tools/ that holds more than data is still refused',r.returncode==1 and 'import' in r.stdout,(r.stdout+r.stderr)[-200:])
+    g=os.path.join(tmp,'data_other_abcd.py'); open(g,'w').write("from data_b import no_such_name_zz\nPLACES=[]\n")
+    ok('and one that imports a name data_b does not define is refused whichever folder data_b is read from',bool(safe_data.check_file(g,{},also=HERE)) if 'also' in safe_data.check_file.__code__.co_varnames else False)
+    n=0
+    try: safe_data.must(tmp)
+    except SystemExit: n=1
+    ok('the build\'s gate does not fall back: a folder whose lists import from lists it does not hold is stopped',n==1)
+finally: shutil.rmtree(tmp)
 files,b=safe_data.check_folder(HERE); ok('every real place list passes (%d files)'%len(files),len(files)>100 and not b,'; '.join(b)[:300])
-print('\n%d FAILED'%len(fails) if fails else '\nsafe_data test: %d checks passed'%(len(GOOD)+len(BAD)+6)); sys.exit(1 if fails else 0)
+print('\n%d FAILED'%len(fails) if fails else '\nsafe_data test: %d checks passed'%(len(GOOD)+len(BAD)+12)); sys.exit(1 if fails else 0)

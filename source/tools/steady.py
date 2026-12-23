@@ -1,7 +1,8 @@
 """Small things that keep sessions, and helpers inside one session, from tripping over each other in one workspace.
 
-key(kf)       the four letters that name this workspace's own answer file (built_<letters>.py, facts_<letters>.py and the
-              like), kept in key file kf and made the first time. Helpers working side by side in ONE workspace would all
+key(kf)       the four letters that name this workspace's own answer files (built_<letters>.py, facts_<letters>.py and the
+              like), kept in key file kf and made the first time. They are the same four for every tool in the workspace
+              (shared(), below: .atlaskey in the workspace's root). Helpers working side by side in ONE workspace would all
               get the same letters and so write one file between them, each rewriting it whole: the last to finish wins
               and the others' rows are lost. A helper is given a name of its own,
                   ATLAS_HELPER=h2 python3 tools/built.py set ...
@@ -20,13 +21,42 @@ def helper():
     if h=='': return ''
     if not re.fullmatch(r'[a-z0-9]{1,12}',h): raise SystemExit('ATLAS_HELPER=%r will not do: give 1 to 12 small letters or digits, such as h2. It names one helper, so that its rows go in files of its own.'%h)
     return h
+def _held(f):
+    """the four letters a key file holds, or '' when it is missing, empty or holds something else"""
+    try: k=open(f).read().strip()
+    except OSError: return ''
+    return k if re.fullmatch(r'[a-z0-9]{4}',k) else ''
+def shared(kf,h=''):
+    """(the workspace's one set of letters, the file they are kept in) for a tool whose key file kf does not exist yet. Until
+    December 23, 2026 each tool drew letters of its own and kept them where it pleased (facts.py in .factskey in the workspace's
+    root, built.py in tools/.built_key): a session that set one by hand found the other tool writing a file with other letters,
+    and a fresh setup, which empties tools/, gave built.py new letters and left facts.py its old ones. Now the letters are the
+    workspace's: kept in .atlaskey in its root, taken from another tool's key file when that is all there is, drawn when there is
+    neither. A helper (ATLAS_HELPER) has an .atlaskey.<name> of its own."""
+    root=os.path.dirname(os.path.abspath(kf))
+    if os.path.basename(root)=='tools': root=os.path.dirname(root)
+    suf='.'+h if h else ''; common=os.path.join(root,'.atlaskey'+suf)
+    if not _held(common):
+        import glob
+        end=('key'+suf); sib=[f for f in glob.glob(os.path.join(root,'.*'))+glob.glob(os.path.join(root,'tools','.*')) if os.path.basename(f).endswith(end) and f!=common and _held(f)]
+        k=_held(max(sib,key=os.path.getmtime)) if sib else ''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))
+        try:
+            with open(common,'x') as f: f.write(k)      # 'x': of several asking at once, one writes and the rest read what it wrote
+        except FileExistsError: pass
+        except OSError: return k,common      # a root that cannot be written to: the letters still serve this tool
+    for _ in range(50):
+        k=_held(common)
+        if k: return k,common
+        import time; time.sleep(0.02)      # another asker has made the file and not yet written its letters
+    k=''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))      # .atlaskey holds something that is not four letters: leave it, and draw
+    return k,common
 def key(kf):
     h=helper(); kf=kf+('.'+h if h else '')
     if not os.path.exists(kf):
         try:
-            k=''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))
+            k,_=shared(kf,h)
             with open(kf,'x') as f: f.write(k)      # 'x': of several asking at once, one writes and the rest read what it wrote
-            import sys; print("(The letters '%s' were drawn for this workspace's own answer files and are kept in %s. They need not match your batch's letters: do not rename a file that carries them, it goes out with your pull request as it is.)"%(k,os.path.basename(kf)),file=sys.stderr)
+            import sys; print("(The letters '%s' are this workspace's own, for all its answer files, and are kept in %s. They need not match your batch's letters: do not rename a file that carries them, it goes out with your pull request as it is.)"%(k,os.path.basename(kf)),file=sys.stderr)
         except FileExistsError: pass
     for _ in range(50):
         k=open(kf).read().strip()
