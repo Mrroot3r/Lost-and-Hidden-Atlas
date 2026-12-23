@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'dowagiac-carnegie-library':('', '', "Later: Both Leader Publications articles are still sent on to heraldpalladium.com/leaderpub/, which shows unrelated current news (tried ?p=845945 in a browser). The library's About page and Wikipedia's list of Carnegie libraries in Michigan were read in a browser and name nobody (the list gives the grant: January 13, 1903, $12,500)."),
+ 'kloman-charcoal-kilns-wilson-mi':('', '', "Later: The CORE copy of the Straka and Gueller survey (core.ac.uk/download/524789615.pdf) again showed a robot check in a browser ('Just a moment... Performing security verification') and was left alone."),
+ 'louis-miller-museum-hoosick-falls':('', '', "Later: hoosickhistory.com opened in a browser (title 'Research and Resources - Hoosick History') but the text reader returned only a banner line about August 2027 events; the page's body could not be read."),
+ 'mount-morris-tb-sanatorium-murray-hill-ny':('', '', "Later: livingstonarts.org/new-deal-gallery opened in a browser but gave no readable text ('No text content found'). Living New Deal's page was read in a browser and names only the artists of the paintings, no architect or builder."),
+ 'richmond-state-hospital-in':('', '', "Looked: Indiana FSSA's history and campus tours pages and the Asylum Projects page, all read in a browser. They say the site was bought in 1878, construction began in the summer of 1884 and the hospital formally opened July 29, 1890, on the cottage plan; none names an architect or a builder. The Waynet 2007 page is gone from its address."),
+ 'st-georges-masonic-temple-schenectady':('', '', "Later: The state's National Register PDF (parks.ny.gov ...StGeorgesLodgeNo6MasonicTempleandClubSchenectadySchenectadyCo.pdf) was sent on, in a browser, to parks.ny.gov/sites/default/files/... and showed 'Page Not Found'."),
+}
