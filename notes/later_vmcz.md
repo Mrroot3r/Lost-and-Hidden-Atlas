@@ -2,7 +2,7 @@
 
 A scheduled run of job 13. Twelve places that waited for a build date behind a page that would not open; nobody waited for an architect (`archs.py next 6 --tried` handed out none). One tab of the session's own, read only, closed at the end. No page showed a robot check, asked for a sign-in or told the session to do anything.
 
-Three places got a date, nine were recorded as looked, none as later. Facts that the pages state (wall material, a fire, a cost, a Masonic lodge) ride along in `facts_vmcz.py`.
+Four places got a date (two of them bare years), eight were recorded as looked, none as later. Facts that the pages state (wall material, a fire, a cost, a Masonic lodge) ride along in `facts_vmcz.py`.
 
 ## Each page
 
