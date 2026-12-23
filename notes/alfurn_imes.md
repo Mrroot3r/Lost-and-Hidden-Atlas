@@ -18,7 +18,6 @@ Not checked: nothing on the ground. What, if anything, remains at Round Mountain
 | Stonewall Furnace | Langdon City, Cherokee County, AL | Built after the Civil War by J. M. Selkirk (Gadsden Messenger) | Everything but the name |
 | Furnace Hill, Sheffield | W. 20th Street at W. 15th Street, Sheffield, Colbert County, AL (34.7593, -87.7080) | Five coke furnaces 1886 to 1895, run by Sloss-Sheffield until 1927; 1976 marker (HMdb 28428) | Whether anything is left half a mile west; a later-era coke works, left out of this charcoal-era batch |
 | Wares Furnace (Horace Ware's charcoal furnace) | about 6 miles south of Columbiana, Shelby County, AL (federal names file 33.11178, -86.6022) | Ware's second furnace, built to supply Shelby (Encyclopedia of Alabama) | Whether it is the same spot as Shelby Iron Works or a separate site, and what is left |
-| Red Mountain Park mines | Birmingham, AL (33.4454, -86.8622) | State park on old U.S. Steel ore mines, trails pass mine sites (Wikipedia, Alabama Travel) | Which mine ruins, their positions, the park's own page |
 
 ## Tips
 - HMdb opened with `page.py` today (December 8, 2026) for every marker tried, and `nearbylist.asp` worked too; to list a nearby list's markers by number, read the cached page in `research/pages/` with a small Python regex on `m.asp?m=`. The shell's grep here is ugrep and refuses `.{0,400}` patterns ("exceeds complexity limits"): use Python for context snippets.
