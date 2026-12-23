@@ -13,7 +13,6 @@ Twelve National Register places in three Alabama counties, taken from the thinne
 |---|---|---|---|
 | Butler Chapel AME Zion Church | Tuskegee (32.41882,-85.69934) | National Register 95001022; no Wikipedia article | A source read for its history |
 | Founders Hall | Athens State, Athens (34.80552,-86.96639) | National Register 85000254 | Wikipedia has no article; read the form |
-| Cotton Hill | Athens (34.7325,-86.8985) | National Register 14001003 | Not read |
 | Tuskegee VA Hospital district | Tuskegee (32.44464,-85.71313) | 1923 home for Black veterans, 27 buildings, listed 2012 | Which buildings stand, access |
 | Girard, Phenix City, houses and districts | Phenix City | Eight Register listings (e.g. Girard High School, 83003480) | Not read |
 
