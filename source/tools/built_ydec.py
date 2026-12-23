@@ -1,0 +1,24 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'ailman-house-silver-city':('', '', '1881-02', 'completed', "National Register form (npgallery 75001163): Meredith contracted with Robert Black to build two identical brick houses; the Ailman House 'was completed in February of 1881'. No start date given.", ''),
+ 'bald-mountain-lookout-palouse-divide':('', '', '', '', "Looked: Read the Recreation.gov campground page (page.py): says 'built in 1956 and used as a fire lookout until 1984', a bare year; no start or finish date.", ''),
+ 'black-creek-fire-tower-robbins':('', '', '', '', 'Looked: Searched the text of National Register form 100001828 (npgallery) for construction, completion, dedication and opening sentences; none gave a date for the tower. Searched by keyword, not read start to finish.', ''),
+ 'buffington-harbor-breakwater-light':('', '', '', '', 'Looked: Read the Lighthousefriends page (5 KB, via page.py); it says the light is of concrete on the breakwater but gives no start, completion or lighting date in the text read.', ''),
+ 'champ-clark-house-bowling-green-mo':('', '', '', '', 'Looked: National Register form 76001114: original construction date unknown, Clark bought it in 1899; no construction dates.', ''),
+ 'doncaster-round-barn-twin-bridges':('', '', '', '', "Looked: Searched the text of National Register form 15000150 (npgallery) for date sentences; it says only 'built in 1882', a bare year, with no start or finish. Searched by keyword, not read start to finish.", ''),
+ 'eells-stow-house-milford':('', '', '', '', 'Looked: National Register form 77001407: c. 1700 house, only alterations noted; no construction dates.', ''),
+ 'hamill-house-georgetown-co':('', '', '', '', "Looked: Searched the text of National Register form 72000267 for date sentences (it says Watson began building a frame house in a year it ties to the camp's early days, later converted by Hamill; no cornerstone or finish date) and read the Historic Georgetown museum page (852 characters), which gives no dates.", ''),
+ 'le-sueur-county-courthouse-le-center':('', '', '', '', 'Later: mncourts.gov courthouse history page answered 403; Wikipedia text did not load; Register form 81000682 has no 1896-97 dates', ''),
+ 'maj-william-warner-house-kc':('', '', '', '', 'Looked: Searched the text of National Register form 77000811 (Missouri State Parks) for cornerstone, ground, began, completed, dedicated, opened, erected and built-in sentences; it only says the house was built in Quality Hill, with no start or finish date. Searched by keyword, not read start to finish.', ''),
+ 'malbone-castle-newport':('', '', '', '', "Later: Wikipedia article text did not load through page.py; Register form 76000039 read, gives only 'built 1848-1849'", ''),
+ 'nisland-fair-pavilion':('', '', '', '', "Looked: Searched the text of National Register form 86000934 for date sentences; it says the fairgrounds were 'built in 1921', year only, nothing for the pavilion alone. Searched by keyword.", ''),
+ 'parkman-tavern-concord':('', '', '', '', 'Looked: Searched the text of National Register form 79000358 (npgallery) for cornerstone, ground, began, completed, dedicated, opened, erected and built-in sentences; none gave a date. The form was searched by keyword, not read start to finish.', ''),
+ 'pinnacle-knob-fire-tower-cumberland-falls':('', '', '', '', 'Looked: Read the Peek at Kentucky blog post (page.py): says only that the tower was built in 1937 by the CCC, a bare year; no start or finish date.', ''),
+ 'sand-mountain-lookout-santiam-pass':('', '', '', '', 'Later: firelookout.com Sand Mountain page opened but returned only 604 characters, no dates', ''),
+ 'starke-round-barn-red-cloud':('', '', '', '', "Looked: Searched the text of National Register form 72000761 for date sentences; it says only 'built in 1902-1903' by the Starke brothers, years only, no start or finish. Searched by keyword.", ''),
+ 'stissing-mountain-fire-tower-pine-plains':('', '', '', '', 'Later: Scenic Hudson page returned 1272 characters with no dates; no other source read', ''),
+ 'twin-covered-bridge-rutland':('', '', '', '', 'Later: dalejtravis.com bridge page opened but returned only 327 characters, no dates', ''),
+ 'wichita-county-courthouse-leoti':('', '', '', '', 'Looked: Read the Courthouses.co county page (2.4 KB via page.py); it lists no construction, cornerstone or dedication dates for this courthouse.', ''),
+ 'winona-county-courthouse-winona':('', '', '', '', 'Later: Wikipedia article text did not load through page.py; Register form 70000313 read, gives only 1888-1889 significant years', ''),
+}
