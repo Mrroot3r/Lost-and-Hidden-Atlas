@@ -243,11 +243,10 @@ const HAY=new Map(), fold=x=>String(x||'').toLowerCase().normalize('NFD').replac
    rebuilt"). fi: [[year, letter]] from a source (tools/factrule.py, the fact "fire"): r this building burned and was rebuilt,
    d it was damaged, p an EARLIER building on the spot burned and this one took its place, u it burned and is a ruin. Each
    kind in its own words, one flame. A letter this copy does not know says nothing. */
-function fireWords(s){ const f=Array.isArray(s.fi)?s.fi:[], ys=k=>f.filter(x=>x&&x[1]===k).map(x=>x[0]), and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:''+a[0], out=[];
-  if(ys('r').length) out.push('Burned '+and(ys('r'))+', rebuilt');
-  if(ys('u').length) out.push('Burned '+and(ys('u')));
-  if(ys('d').length) out.push('Fire '+and(ys('d')));
-  if(ys('p').length) out.push('Earlier building burned '+and(ys('p')));
+function fireWords(s){ const f=(Array.isArray(s.fi)?s.fi:[]).concat((typeof s.fu==='string'?s.fu:'').split('').map(c=>[0,c])), of=k=>f.filter(x=>x&&k.indexOf(x[1])>=0), and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:''+a[0], out=[];
+  /* fi: dated fires, [year, letter, 1 when the year is only about right]; fu: the letters of fires no source dates (kept apart so that an app built before this never meets a year of 0); b, burned with nothing said of what came of it, reads as a fire */
+  const say=(k,a,b)=>{ const e=of(k); if(!e.length) return; const y=e.filter(x=>x[0]).map(x=>(x[2]?'about ':'')+x[0]); out.push(a+(y.length?' '+and(y):'')+b); };
+  say('r','Burned',', rebuilt'); say('u','Burned',''); say('db','Fire',''); say('p','Earlier building burned','');
   return out.length?'\u{1F525} '+out.map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t).join('; '):''; }
 /* the line under a place's name: its second name, town, years, brick, Legos, and a fire */
 function subBits(s){ return [s.name2,s.town,s.years,hikeWords(s),brickWords(s),legoWords(s),fireWords(s)].filter(Boolean).join(' \u00b7 '); }

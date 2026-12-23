@@ -35,4 +35,8 @@ app=open(os.path.join(W,'src','app.js'),encoding='utf-8').read()
 B=[float(x) for x in re.search(r"MAXB=\[\[([\d.,\-\[\]]+)\]\]",app).group(1).replace('[','').replace(']','').split(',')]
 on=lambda la,lo:B[0]<=la<=B[2] and B[1]<=lo<=B[3]
 ok('the map reaches Adak and St. Paul Island in the west, Alert in the north, Key West in the south and St. John\'s in the east',on(51.88,-176.66) and on(57.12,-170.28) and on(82.50,-62.35) and on(24.56,-81.78) and on(47.56,-52.71),B)
+# Puerto Rico (a research pass, December 22, 2026: fifteen old lighthouses on Wikipedia's list and no region to put them in)
+ok('Puerto Rico is there, with a region and San Juan to start from','pr' in K and 'pr' in regs and any(h[1]=='San Juan' for s in states.STATES if s['k']=='pr' for h in s['hubs']),[k for k in K if k.startswith('p')])
+ok('Old San Juan, Ponce, and the lights at Cabo Rojo and Arecibo are inside its outline',inside('pr',18.4655,-66.1170) and inside('pr',18.0111,-66.6141) and inside('pr',17.9335,-67.1920) and inside('pr',18.4829,-66.6990),[inside('pr',18.4655,-66.1170),inside('pr',18.0111,-66.6141),inside('pr',17.9335,-67.1920),inside('pr',18.4829,-66.6990)])
+ok('and the map reaches its south coast and the island of Vieques',on(17.93,-67.19) and on(18.09,-65.47) and on(18.38,-65.72),B)
 print('%d FAILED'%len(fails) if fails else 'states test passed'); sys.exit(1 if fails else 0)

@@ -8,7 +8,7 @@ The app and check.py use the outlines to tell which state a point is in. They do
 outlines are kept coarse. Outlines already in build/states.json are never changed unless you name their key.
 
 Sources, downloaded once into cache/outl/ (needs: pip install pyshp shapely):
-  US states   Census cartographic boundary file, 1:20,000,000 (cb_2023_us_state_20m), www2.census.gov
+  US states   Census cartographic boundary file, 1:20,000,000 (cb_2023_us_state_20m), www2.census.gov (Puerto Rico is in it too, and has had an outline since December 23, 2026)
   Canada      Natural Earth 1:10,000,000 admin-1 states and provinces, naciscdn.org
 How each outline is made: the state's shape is pushed out by about 3 km so that pins on a shore, a pier or a
 near island still fall inside it, then every other state's and province's land is cut away so neighbours do
@@ -39,7 +39,6 @@ def load():
     r=get('us')
     for sr in r.shapeRecords():
         k=sr.record['STUSPS'].lower()
-        if k=='pr': continue
         g=shape(sr.shape.__geo_interface__).buffer(0)
         G[k]=west_only(g) if k=='ak' else g
     n=get('ne')

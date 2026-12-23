@@ -194,6 +194,9 @@ STATES=[
   'hubs':[('van','Vancouver',49.2616,-123.1133)]},
  # The three territories (December 22, 2026): a research pass could not add their National Historic Sites, having no region to put them in.
  # A start city each; few of their places can be driven to from it, and the drive-time step simply finds none in range.
+ {'k':'pr','name':'Puerto Rico','imagery':'fallback (Esri satellite and world hillshade)','owners':'not built','legal':False,      # since December 23, 2026: fifteen old lighthouses waited with no region to go in
+  'regions':[('pr','Puerto Rico')],
+  'hubs':[('sju','San Juan',18.4655,-66.1057)]},
  {'k':'yt','name':'Yukon','imagery':'fallback (Esri satellite and world hillshade)','owners':'not built','legal':False,
   'regions':[('yt','Yukon')],
   'hubs':[('whi','Whitehorse',60.7212,-135.0568)]},

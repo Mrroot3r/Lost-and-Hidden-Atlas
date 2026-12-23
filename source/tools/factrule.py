@@ -19,6 +19,8 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
                damaged    this building was damaged and repaired
                replaced   an EARLIER building on the spot burned; this one took its place
                ruin       it burned and was left: what is there is the ruin
+               burned     it burned, and the source does not say what came of it
+             A source that gives only a rough year is written c1871, and one that gives no date at all ?  ('? rebuilt').
              This one is shown: a flame and a few words under the place's name (the owner: "a flame icon if the building
              has been burned and rebuilt"). Every kind gets the flame, in its own words; the map carries years and
              letters only (fires()).
@@ -47,7 +49,7 @@ MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slat
            'adobe','tabby','coquina','earth','concrete','concrete block','cast iron','iron','steel','metal','terracotta','stucco','tile','glass','bluestone')
 # another way of writing one of them (a research pass of December 22, 2026 found each of these refused): wood shingles are walls of wood
 SAME_MATERIAL={'terra cotta':'terracotta','terra-cotta':'terracotta','wood shingle':'wood','wood shingles':'wood','shingle':'wood','shingles':'wood','wood frame':'wood','sheet metal':'metal','pressed metal':'metal','blue stone':'bluestone'}
-FIRE=('rebuilt','damaged','replaced','ruin')
+FIRE=('rebuilt','damaged','replaced','ruin','burned')
 LOST=('demolished','fire','flood','storm','collapse','moved','other')
 MASONIC=('cornerstone','lodge','both')
 TRAILWAY=('one way','round trip','loop')
@@ -55,7 +57,7 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'style':"the style as a source names it, 80 characters at most (several with '; ')",
       'built_as':'what it was built as, 60 characters at most',
       'now':'what it is now, 60 characters at most',
-      'fire':"'<1871 | 1871-10 | 1871-10-08> <%s>' (several with '; ')"%'|'.join(FIRE),
+      'fire':"'<1871 | 1871-10 | 1871-10-08 | c1871 (about) | ? (no date given)> <%s>' (several with '; ')"%'|'.join(FIRE),
       'laid_by':"who laid the cornerstone, in the source's words, 100 characters at most",
       'masonic':'|'.join(MASONIC),
       'kind':"the kind of place (cat), for a place sorted after it was written: one of the app's kinds, as tools/kindrule.py lists them ('library', 'gov', 'house' ...). The build lays it over the place's cat; a place that belongs where it is carries the kind it has. A new place is written with its kind and needs none",
@@ -100,10 +102,11 @@ def clean(key,value):
     if key=='fire':
         ev=[]
         for p in (x.strip().lower() for x in v.split(';') if x.strip()):
-            m=re.fullmatch(_WHEN+r' ('+'|'.join(FIRE)+')',p)
-            if not m or not _when_ok(m.group(1),m.group(2),m.group(3)): return None
+            if re.fullmatch(r'\? ('+'|'.join(FIRE)+')',p): ev.append(p); continue      # no date given
+            m=re.fullmatch(r'(c?)'+_WHEN+r' ('+'|'.join(FIRE)+')',p)
+            if not m or not _when_ok(m.group(2),m.group(3),m.group(4)) or (m.group(1) and m.group(3)): return None      # "about" goes with a year alone: about a month is nobody's rough date
             ev.append(p)
-        ev=sorted(set(ev),key=lambda p:p.split(' ')[0])
+        ev=sorted(set(ev),key=lambda p:('9999' if p[0]=='?' else p.split(' ')[0].lstrip('c')))      # oldest first, an undated fire last
         return '; '.join(ev) if ev else None
     if key=='lost':
         m=re.fullmatch(r'(c?)'+_WHEN+r' ('+'|'.join(LOST)+')',v.lower())
@@ -161,11 +164,25 @@ def trail(row):
     """what the map carries of one place's trail facts: [name, length, way, climb], '' for one not on record; None when none is"""
     t=[str((row.get(k) or ('',))[0] or '') for k in ('trail','trail_len','trail_way','trail_gain')]
     return t if any(t) else None
-_FL={'rebuilt':'r','damaged':'d','replaced':'p','ruin':'u'}
+_FL={'rebuilt':'r','damaged':'d','replaced':'p','ruin':'u','burned':'b'}
 def fires(value):
     """what the map carries for a fire fact: [[year, letter]] with r rebuilt, d damaged, p an earlier building burned and this
-    one replaced it, u a ruin. The place page puts a flame and a few words in the line under the name (fireWords in app.js)."""
-    return [[int(p.split(' ')[0][:4]),_FL[p.split(' ')[-1]]] for p in str(value or '').split('; ') if p.split(' ')[-1] in _FL]
+    one replaced it, u a ruin, b burned with nothing said of what came of it. A rough year carries a third number, 1. A fire with no
+    date given is not here but in fires_undated(). The place page puts a flame and a few words in the line under the name (fireWords
+    in app.js)."""
+    out=[]
+    for p in str(value or '').split('; '):
+        w=p.split(' ')
+        if w[-1] not in _FL: continue
+        if w[0]=='?': continue                                                      # no date given: carried apart (fires_undated)
+        elif w[0][:1]=='c': out.append([int(w[0][1:5]),_FL[w[-1]],1])               # about that year: a third number, 1
+        else: out.append([int(w[0][:4]),_FL[w[-1]]])
+    return out
+
+def fires_undated(value):
+    """the letters of the fires no source dates ('? rebuilt; ? damaged' gives 'dr'), which the map carries as 'fu'. They are kept out
+    of fires(): the Android app runs the page code it was built with, and one built before December 23, 2026 would print a year of 0."""
+    return ''.join(_FL[p.split(' ')[-1]] for p in str(value or '').split('; ') if p[:2]=='? ' and p.split(' ')[-1] in _FL)
 
 def lost_parts(value):
     """(year, True when only about, how) of a lost value, or None"""
