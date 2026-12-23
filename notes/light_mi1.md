@@ -18,7 +18,6 @@ What was not checked, or stands on weak ground:
 
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
-| Lake St. Clair Light | St. Clair Shores, Michigan | Built 1938 to 1941 with Public Works money; replaced the first radio-controlled lightship in the country; white with a green band, about 40 ft; Coast Guard. Lighthousefriends.com puts it at 42.46539, -82.75452, read here as on the American side of the lake, not confirmed against a chart | check.py reads that spot as Ontario (the outline in the lake is more than 3 km off), so it was left out. An entry is written (in the working folder, not here) and only needs the state-line check to let it by |
 | St. Marys River Upper Range Rear keeper's house, Birch Point | Brimley area, Michigan | The old keeper's house survives beside a modern light; private, seen from the water | A position and a date |
 | Grand Island Harbor range keeper's house of 1868 | Munising, Michigan | Moved to Oak and Superior Streets without its tower; a private home | Which house it is |
 | Detroit Waterworks intake crib | Detroit River, Michigan | A round stone crib in the river with a light on it | A date and a source |
