@@ -1,0 +1,28 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bank-of-eutaw-al':{'built_as':('bank', 'Rural Southwest Alabama: the Bank of Eutaw opened on Feb. 15, 1882'), 'material':('brick; stucco', "National Register form 79000385, 1979, building 2: '1 story, brick with stucco, lower level rustication, 3 arched openings'")},
+ 'banks-and-company-eutaw-al':{'material':('brick; stucco', "National Register form 79000385, 1979, building 29: '2 story, brick with stucco, corner entrance'"), 'now':('hardware store', "Greene County Democrat, August 20, 2026, names it as a place the health system shops; a photographer's caption of 2022 calls it a hardware store")},
+ 'bethsalem-presbyterian-boligee-al':{'material':('wood', 'photograph of June 29, 2023, looked at: white clapboard walls')},
+ 'boligee-presbyterian-church-al':{'material':('wood', 'photograph of February 10, 2024, looked at: white clapboard walls')},
+ 'clarks-bookstore-row-eutaw-al':{'built_as':('bookstore', "National Register form 79000385, 1979: 'probably constructed in the early 1850's to house J. B. Clark's bookstore'"), 'material':('brick', "National Register form 79000385, 1979, building 8b: '1 story, brick, gabled roof'")},
+ 'clinton-baptist-church-al':{'material':('wood', "Greene County Historical Society: 'a one-story, 40-foot by 60-foot frame structure'"), 'style':('Greek Revival', "HMdb marker: 'a vernacular interpretation of the Greek Revival style of architecture'")},
+ 'ebenezer-presbyterian-clinton-al':{'material':('wood', 'Alabama Archives photograph 20775, looked at: white weatherboard walls on brick piers'), 'style':('Greek Revival', "Greene County genealogy page: 'This historic Greek Revival style church was organized in 1828'")},
+ 'eutaw-christian-church-al':{'material':('brick', "National Register form 79000385, 1979, building 10: '1908; 1 1/2 story, brick, gabled nave, octagonal pressed metal spire'")},
+ 'eutaw-courthouse-square-al':{'fire':('1908 rebuilt; c1918 rebuilt', 'National Register form 79000385, 1979: fire destroyed the west side in 1908 and, ten years later, all but one building on the south side'), 'material':('brick; stucco; concrete block', "National Register form 79000385, 1979: 'Brick, stucco and concrete block which simulates stone are the dominant materials'")},
+ 'eutaw-grand-jury-building-al':{'built_as':('grand jury building', 'National Register form 79000385, 1979, building 36: Greene County Grand Jury Building, 1842'), 'material':('brick; stucco', "National Register form 79000385, 1979, building 36: 'Federal, 2 story, brick with stucco'"), 'style':('Federal', 'National Register form 79000385, 1979, building 36')},
+ 'eutaw-post-office-al':{'material':('brick', "the City of Eutaw's color picture of the post office, looked at: red brick with white trim"), 'now':('post office', 'New Deal Art Registry gives it as the working post office, with its hours')},
+ 'eutaw-probate-office-al':{'built_as':('county probate and records office', 'National Register form 79000385, 1979, building 37: Greene County Probate Office, 1856'), 'material':('brick; stucco', "National Register form 79000385, 1979, building 37: 'Greek Revival, brick with stucco'"), 'style':('Greek Revival', 'National Register form 79000385, 1979, building 37')},
+ 'everhope-eutaw-al':{'material':('wood', "National Register form: 'Exterior wall treatment is flush board'"), 'style':('Greek Revival', "National Register form: 'this fine and intact Greek Revival style house'")},
+ 'first-presbyterian-church-eutaw-al':{'cost':('$5,500', "National Register form: 'a new sanctuary was erected at a cost of $5,500'"), 'material':('wood', "Greene County Historical Society: 'exterior walls are of 6-inch heart of pine weatherboarding'"), 'style':('Greek Revival', "Greene County Historical Society: 'a two-story framed structure in the Greek Revival style'")},
+ 'glover-tavern-forkland-al':{'built_as':('house, later a tavern', "caption of the April 2026 photograph: 'Constructed in 1830 as the William Glover home. It later served as a tavern'"), 'material':('wood', 'photograph of April 8, 2026, looked at: white weatherboard walls under a tin roof')},
+ 'half-house-eutaw-al':{'material':('wood', 'photographs looked at: gray clapboard walls')},
+ 'mesopotamia-female-seminary-eutaw-al':{'built_as':('school for girls', 'Greene County Democrat, August 20, 2026: the Mesopotamia Female Seminary, a female academy'), 'material':('wood', 'photographs looked at (Rural Southwest Alabama): white clapboard walls')},
+ 'new-hope-presbyterian-knoxville-al':{'material':('wood', 'photograph of 2006 on the Greene County genealogy page, looked at: white boarded walls')},
+ 'old-boligee-high-school-al':{'material':('brick', 'photographs of 2017 and 2019, looked at: red brick walls')},
+ 'old-downtown-boligee-al':{'material':('brick', 'photographs of 2020, looked at: red brick store, tan brick bank front')},
+ 'pleasant-ridge-presbyterian-al':{'material':('wood', 'photographs of 2016 on HMdb, looked at: white weatherboard walls'), 'style':('Greek Revival', "Early history of the church: 'In 1859 a Greek Revival church building was constructed'")},
+ 'sardis-methodist-west-greene-al':{'material':('wood', 'photograph on the Greene County genealogy page, looked at: white weatherboard walls')},
+ 'st-marks-episcopal-boligee-al':{'material':('wood', 'photograph of October 29, 2019, looked at: white wooden walls')},
+ 'st-stephens-episcopal-eutaw-al':{'fire':('1913-02-14 rebuilt', "Rural Southwest Alabama: the first church 'burned on the evening of February 14, 1913, following a Lenten service'")},
+}
