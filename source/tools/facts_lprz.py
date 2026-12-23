@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'anne-arundel-free-school-davidsonville':{'material':('sandstone', 'National Register form 83002920: rust-brown sandstone walls')},
+ 'bennetts-adventure-allen':{'material':('brick', 'National Register form 75000928: built of brick laid in English bond')},
+ 'best-endeavor-churchville':{'material':('stone; stucco', 'National Register form 90001993: partially stuccoed stone telescope house')},
+ 'cedar-park-galesville':{'material':('brick; wood', 'National Register form 69000061: frame house of hewn timbers later encased in brick')},
+ 'christ-church-accokeek':{'fire':('1856-12-24 rebuilt', "Wikipedia's article: burned on Christmas Eve 1856, rededicated June 18, 1857"), 'material':('brick', "Wikipedia's article: a brick chapel; the fire of 1856 left only the brick shell")},
+ 'darnalls-chance-upper-marlboro':{'material':('brick', 'National Register form 78003118: brick walls of the mid-18th-century house')},
+ 'harmony-hall-fort-washington':{'material':('brick', 'National Register form 80000673: house of red brick set in Flemish bond')},
+ 'howard-lodge-sykesville':{'material':('brick', 'National Register form 12000845: brick in Flemish, all-header and English bond')},
+ 'jeremiah-brown-house-rising-sun':{'material':('limestone; fieldstone; wood', 'National Register form 87001391: older half of Pennsylvania limestone and local fieldstone, 1904 half frame')},
+ 'la-grange-la-plata':{'material':('wood; brick', 'National Register form 76000990: frame house with brick ends')},
+ 'long-hill-wetipquin':{'material':('wood; brick', 'National Register form 74000978: beaded clapboard fronts and brick ends in Flemish bond')},
+ 'market-masters-house-bladensburg':{'material':('stone', 'National Register form 90000553: walls stone')},
+ 'melwood-park-upper-marlboro':{'material':('brick; stucco', 'National Register form 76002169: brick in Flemish bond, front and gable ends covered with stucco scored to resemble stone')},
+ 'mitchell-house-fair-hill':{'material':('granite; fieldstone; wood', 'National Register form 80001806: coursed granite on a fieldstone foundation, with frame additions')},
+ 'ogle-hall-annapolis':{'material':('brick', 'SAH Archipedia: the first full two-story, classically detailed, brick house in Annapolis')},
+ 'old-trinity-church-church-creek':{'material':('brick', "Wikipedia's article: built around 1675 of red brick")},
+ 'pemberton-hall-salisbury':{'material':('brick', 'National Register form 71000379: brick in Flemish bond with glazed headers')},
+ 'portland-manor-lothian':{'material':('wood', 'National Register form 96000434: frame house with brick nogging in the walls')},
+ 'presbury-meetinghouse-aberdeen-proving-ground':{'material':('brick', 'National Register form 74000955: the walls are all solid brick')},
+ 'rigbie-house-berkley':{'material':('wood; stone', 'National Register form 73000925: weatherboarded frame section and a stone east wing')},
+ 'stagg-hall-port-tobacco':{'material':('wood', 'National Register form 88003061: frame house of beaded boards with brick end chimneys')},
+ 'waterloo-princess-anne':{'material':('brick', 'National Register form 86000257: Flemish bond brick house')},
+}

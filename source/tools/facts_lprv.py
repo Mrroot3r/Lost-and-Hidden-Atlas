@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'abraham-staats-house-south-bound-brook':{'material':('wood', 'National Register form: walls of wood shingle and weatherboard')},
+ 'ayers-allen-house-metuchen':{'material':('wood', 'National Register form: shingled frame farmhouse')},
+ 'barrow-mansion-jersey-city':{'material':('wood', 'Wikipedia: the wooden Greek Revival structure'), 'style':('Greek Revival', 'Wikipedia: the wooden Greek Revival structure')},
+ 'bishop-irick-farmstead-southampton':{'material':('brick', 'National Register form: Flemish bond with glazed headers')},
+ 'boudinot-southard-farmstead-ross-farm-basking-ridge':{'style':('Colonial Revival', 'National Register record: architectural styles, Colonial Revival')},
+ 'caspar-westervelt-house-teaneck':{'material':('sandstone', 'National Register form: evenly cut sandstone, 20-inch walls')},
+ 'cobb-house-monmouth-battlefield-manalapan':{'style':('Italianate', 'Wikipedia, Monmouth Battlefield State Park: the Italianate Cobb House')},
+ 'daniel-demarest-house-dumont':{'material':('brick; sandstone', 'National Register form: brick front in Flemish bond, red sandstone sides and rear')},
+ 'isaac-watson-house-hamilton':{'material':('stone', 'National Register form: the stone house of 1708')},
+ 'john-reading-farmstead-raritan-township':{'material':('brick', 'National Register form: brick with glazed headers'), 'style':('Georgian', 'National Register record: architectural styles, Georgian')},
+ 'morgan-house-olde-stone-house-washington-township':{'fire':('1980 rebuilt', 'Wikipedia: burned three months after the township bought it in September 1980, then restored'), 'material':('stone', 'Wikipedia: local ironstone, coursed ashlar front')},
+ 'nathaniel-drake-house-plainfield':{'material':('wood', 'National Register form: frame, cedar shingles later covered with clapboards')},
+ 'newark-airport-building-one':{'cost':('$700,000', 'National Register form: built with the Civil Works Administration with a total cost of $700,000'), 'material':('concrete; brick', 'National Register form: concrete, faced with bands of poured concrete and windows with brick inserts'), 'style':('Art Deco', 'National Register form: designed in the Art Deco style')},
+ 'oakley-farmhouse-freehold-township':{'now':('township farm museum', 'Wikipedia: museum of Freehold Township')},
+ 'robinson-plantation-house-clark':{'material':('wood', 'National Register form: rare example of late 17th century frame construction')},
+ 'st-johns-parsonage-hampton-homestead-elizabeth':{'material':('brick', 'National Register form: red brick in Flemish bond')},
+ 'updike-parsonage-barn-cranbury':{'material':('wood', 'Wikipedia: hand-hewn white oak structure')},
+ 'van-veghten-house-bridgewater':{'material':('brick', 'National Register form: Flemish bond with black glazed headers')},
+ 'village-inn-englishtown':{'material':('wood', 'National Register form: hewn oak frame, shingled over older siding')},
+ 'vreeland-homestead-nutley':{'material':('brownstone', 'National Register form: dressed brown sandstone from a local quarry')},
+ 'william-green-house-ewing':{'material':('brick', 'National Register form: earliest known extant brick house in Mercer County')},
+}
