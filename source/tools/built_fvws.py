@@ -1,0 +1,28 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'benjamin-flagg-house-worcester':('', '', '', '', 'Looked: Read the National Register form and Wikipedia: no cornerstone, groundbreaking or completion date.', ''),
+ 'boundary-county-courthouse-bonners-ferry':('', '', '', '', "Looked: Read the National Register form ('completed in 1940') and Wikipedia: a bare finish year only, no start.", ''),
+ 'buck-stevens-octagon-brasher-falls':('', '', '', '', 'Looked: Read Wikipedia: built 1855-57 / completed 1857 as a year only; no dated start or finish.', ''),
+ 'ceralvo-masonic-hall-school-ceralvo':('', '', '', '', 'Looked: Read Wikipedia: built 1897 after a fire; no dated start or finish.', ''),
+ 'dodge-greenleaf-house-otisville':('', '', '', '', 'Looked: Read Wikipedia: built c. 1855 only.', ''),
+ 'elks-building-olympia':('', '', '', '', 'Looked: Read Wikipedia and the Washington inventory form: built 1919 only, no dated start or finish.', ''),
+ 'erie-harbor-north-pier-light':('', '', '', '', "Looked: Read Wikipedia and Lighthousefriends: the light 'commenced operation in 1857' (year only); no dated start or finish.", ''),
+ 'ioof-hall-russell-gulch':('', '', '', '', 'Looked: Read the National Register form: no cornerstone, groundbreaking or finish date for the 1895 hall.', ''),
+ 'masonic-temple-port-hope-mi':('', '', '', '', 'Looked: Read Wikipedia: built 1867 only, no dated start or finish.', ''),
+ 'mcguire-mountain-lookout-eureka':('', '', '', '', 'Looked: Read the Recreation.gov rental page: no construction dates.', ''),
+ 'milwaukee-breakwater-light':('', '', '', '', "Looked: Read Wikipedia and the National Register form: 1926 as a year only; the form's dates concern the breakwater sections.", ''),
+ 'mull-covered-bridge-burgoon':('', '', '', '', "Looked: Read Wikipedia and the Sandusky County Park District history PDF: 'built 1851' only; no dated start or finish.", ''),
+ 'nassau-county-courthouse-fernandina-beach':('', '', '', '', 'Looked: Read Wikipedia and Courthouses.co: built 1891-1892 as years only; no cornerstone or dated finish.', ''),
+ 'old-dakota-county-courthouse-hastings-mn':('', '', '', '', "Later: mncourts.gov courthouse history answered HTTP 403; Wikipedia gives only 'completed in 1871' and the Register form gave no dates", ''),
+ 'old-masonic-hall-bellville':('', '', '', '', "Looked: Read Wikipedia and the Texas marker (HMDB): the marker's 1858 building is an earlier lodge building; no dated start or finish for the 1886 hall.", ''),
+ 'pitt-county-courthouse-greenville-nc':('', '', '', '', "Looked: Read Wikipedia and the state's National Register form: 'built in 1910' only, no dated start or finish for this courthouse.", ''),
+ 'pomham-rocks-light-east-providence':('', '', '1871-12-01', 'opened', "Lighthousefriends.com: the lighthouse 'went into operation on December 1, 1871' (Congress had provided money for the light on July 15, 1870; no start of work is dated).", ''),
+ 'pool-forge-covered-bridge-caernarvon':('', '', '', '', 'Looked: Read Wikipedia: built 1859 only.', ''),
+ 'robert-stuart-house-mackinac-island':('', '', '', '', 'Looked: Read Wikipedia and the City of Mackinac Island museum page: no cornerstone, groundbreaking or completion date found.', ''),
+ 'sears-roebuck-complex-chicago':('1905-01-24', '', '1906', 'completed', "Homan Square's history page: the Thompson-Starrett Company got the construction contract and ground was broken on January 24, 1905; 'By October 1906 the Mail Order Plant was complete' (the same page says the company moved its operations in on January 22, 1906).", 'Homan Square: Sears transferred its entire operations to the new facility on January 22, 1906, before the plant was complete.'),
+ 'warren-county-courthouse-belvidere':('', '', '', '', 'Looked: Read Wikipedia (built 1826 as a year only) and the Register district form (its dates concern a church): no dated start or finish for the courthouse.', ''),
+ 'wicomico-county-courthouse-salisbury':('', '', '', '', "Looked: Read Wikipedia (Wicomico County Courthouses) and Courthouses.co: both give only 'built 1878-1879', no cornerstone, groundbreaking or finish date.", ''),
+ 'yarrow-ryan-estate-nissequogue':('', '', '', '', "Looked: Read Wikipedia and the Nissequogue Golf Club history page: 'constructed in 1929' only, no dated start or finish.", ''),
+ 'york-county-courthouse-york-sc':('', '', '', '', 'Looked: Read Wikipedia and the National Register form: no dated start or finish.', ''),
+}
