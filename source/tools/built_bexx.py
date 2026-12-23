@@ -1,0 +1,10 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'fort-worth-union-depot-ashton':('', '', '', '', "Looked: Wikipedia's article, read in a browser, gives 'Built 1899' and 'Opened 1900' in its box and says the depot 'was built by the Gulf, Colorado and Santa Fe Railroad ... in 1900 and renovated in 1938'; no cornerstone, no day or month, and no start stated as one.", ''),
+ 'knechts-covered-bridge-springtown':('', '', '', '', "Looked: Wikipedia's article on Knecht's Mill Covered Bridge, read in a browser, says only 'Built in 1873 in the town truss style'; it gives no start and no finish.", ''),
+ 'norge-storage-site-teller':('', '', '', '', "Looked: Wikipedia's article on the Norge Storage Site, read in a browser, says only 'Built c. 1910' and that the airship was stored there in May 1926; it gives no start and no finish for the building.", ''),
+ 'old-clay-county-courthouse-clay-wv':('', '', '', '', "Looked: Wikipedia's article, read in a browser, says it was 'designed by Frank Packard and built in 1902'; SAH Archipedia's entry (Buildings of West Virginia), read in a browser, gives '1902, Frank Packard' and no other date. Neither gives a cornerstone, a start or a finish.", ''),
+ 'railway-steel-spring-foundry-hudson':('', '', '', '', "Looked: the New York State Parks announcement of March 13, 2026 as carried by nystia.org, read in a browser, says 'Constructed in 1905 for the Railway Steel Spring Company and designed by local architect Henry S. Moule'; it gives no start and no finish.", ''),
+ 'vineland-carnegie-library':('', '', '', '', "Looked: 6abc's report of February 13, 2026, read in a browser, says only 'The building dates back to 1904'; NJ Monthly's article of April 8, 2013, read in a browser, says the Vineland library is now a senior center and gives no date for it.", ''),
+}
