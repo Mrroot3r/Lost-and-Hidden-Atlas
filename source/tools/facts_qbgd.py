@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'coby-hall-irvine-place-florence':{'material':('brick', 'Sannoner Historic District form: 2 story, brick, full basement')},
+ 'edward-oneal-house-florence':{'material':('wood', 'Sannoner Historic District form: clapboarded')},
+ 'first-presbyterian-florence-al':{'material':('brick', 'Downtown Florence Historic District form'), 'style':('Gothic Revival', 'Downtown Florence Historic District form')},
+ 'florence-post-office-mckinley-building':{'cost':('between $120,000 and $130,000', 'Alabama Cultural Resource Survey'), 'floors':('3', 'Downtown Florence Historic District form'), 'material':('limestone', 'Alabama Cultural Resource Survey')},
+ 'florence-wagon-works-ruins':{'built_as':('wagon factory', 'National Register form'), 'workers':('175', 'City of Florence: 175 workers in 1904')},
+ 'florence-water-tower-al':{'height':('70 ft', 'National Register form: the stone tower, without the 30-foot tank'), 'material':('stone', 'National Register form: wrought iron tank on a stone masonry buttressed tower')},
+ 'james-martin-house-florence-al':{'material':('wood', 'National Register form: frame, story and a half')},
+ 'karsner-kennedy-house-florence':{'material':('brick', 'National Register form: 13-inch walls of soft red brick'), 'style':('Federal', 'National Register form')},
+ 'kennedy-douglass-wilson-park-houses':{'now':('arts center', 'florencealmuseums.com'), 'style':('Georgian Revival', 'National Register form: the 1918 Douglass house')},
+ 'mapleton-florence-al':{'material':('wood', 'National Register form: frame, clapboard sheathing, on a brick foundation'), 'style':('Federal', 'National Register form: Adamesque and Federal-period work')},
+ 'newman-museum-waterloo-al':{'material':('wood', 'Historical marker: two-story frame house'), 'now':('museum', 'Muscle Shoals National Heritage Area')},
+ 'old-railroad-bridge-sheffield-al':{'fire':('1862-04 rebuilt', 'Colbert County Tourism and the historical marker: burned by the Confederate army in April 1862, rebuilt 1870')},
+ 'popes-tavern-florence':{'built_as':('house and boarding house', 'Encyclopedia of Alabama'), 'now':('museum', 'florencealmuseums.com')},
+ 'rogers-hall-courtview-florence':{'built_as':("plantation owner's town house", 'National Register form: built for George Washington Foster'), 'now':('university offices', 'The Flor-Ala, 2017'), 'style':('Greek Revival', 'National Register form')},
+ 'southall-drugs-florence-al':{'floors':('2', 'Historical marker'), 'material':('brick', 'Downtown Florence Historic District form')},
+ 'st-michaels-st-florian-al':{'material':('stone', 'Alabama Cultural Resource Survey: stone from Shoal Creek')},
+ 'sweetwater-mansion-florence-al':{'material':('brick', 'National Register form: brick made on the place, front in Flemish bond')},
+ 'trinity-episcopal-florence-al':{'fire':('1893 replaced', 'Historical marker: the first church burned in 1893 and this one was built in 1894'), 'material':('brick', 'Sannoner Historic District form: brick, limestone trim'), 'style':('Gothic Revival', 'Sannoner Historic District form')},
+ 'w-c-handy-birthplace-florence':{'material':('log', 'Encyclopedia of Alabama: the logs were numbered and stored'), 'now':('museum', 'Encyclopedia of Alabama')},
+ 'wesleyan-hall-florence-al':{'built_as':('college hall', 'National Register form: built for LaGrange College, chartered as Florence Wesleyan University'), 'floors':('3', 'National Register form: three story and attic'), 'now':('university classrooms', 'The Flor-Ala, 2017'), 'style':('Gothic Revival', 'National Register form and the historical marker')},
+ 'william-koger-house-smithsonia':{'material':('brick', 'National Register form')},
+}
