@@ -1,0 +1,19 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L2444c368e2':('gone', '', 'New Buffalo Light', 'New Buffalo, MI', 'Lost c1859 other. US Lighthouse Society research catalog, New Buffalo: light station established 1840, discontinued 1859, disposition destroyed, existing no'),
+ 'L4b84407603':('nosource', '', 'Rock-House', 'Cobleskill, NY, Hubb Shutts Road (HMdb 48403 at 42.72602, -74.48134)', "HMdb 48403 read with its 1882 Roscoe history extract: the cave was 'at the foot of the mountain' near the Young house, never located; the marker stands on Hubb Shutts Road by a private address. Nothing read places the rock shelter or says anyone may visit it"),
+ 'L54a9148676':('dropped', '', 'Smith-Ransome Japanese Bridge', 'Shelter Island, NY (41.05063, -72.31930)', "Register form 100002080 read: the bridge and seawall stand on the 'Beach Reservation' parcel owned since 1969 by the South Ferry Hills Association, a private membership corporation, reached from Merkel Lane; nothing read says the public may go there or see it from a public road"),
+ 'L5a85ef992b':('added', 'east-bloomfield-village-green', 'East Bloomfield Historic District', 'East Bloomfield, Ontario County, NY (42.89522, -77.43472)', ''),
+ 'L6d2b333384':('nosource', '', 'Small covered bridge made from the Welle Hess wreckage', 'A restaurant in Orange Township, Columbia County', 'Wikipedia (Welle Hess Covered Bridge No. S1) says only that Ed Campbell built a small-scale replica from the wreckage at his restaurant in Orange Township in 1983; a web search found no page naming the restaurant, its address, or whether the replica still stands'),
+ 'L86dc8a72f2':('onmap', 'watkins-glen-gorge', 'Glen Mountain House', 'Watkins Glen State Park, NY (HMdb 261001, 42.37378, -76.87580)', ''),
+ 'L885ad5a8c1':('later', '', 'Historic Spanish Point', 'Osprey, FL (27.2013, -82.4903)', "selby.org/historic-spanish-point/ and selby.org/visit/ (the operator, Marie Selby Botanical Gardens) answered 403 to the shell; Wikipedia read (packing house and chapel are reconstructions), but the operator's hours and which buildings are original still need its page"),
+ 'L8a15bc197d':('added', 'tabard-inn-dc', 'Tabard Inn', '1739 N St NW, Washington (38.90744, -77.04009)', ''),
+ 'La1d6065f99':('added', 'downtown-ymca-erie', 'Downtown YMCA', 'Erie, PA', ''),
+ 'Lb4400eadee':('gone', '', 'Stanly County Courthouse of 1893', 'Albemarle, NC', 'Lost c1971 demolished. courthouses.co (Stanly County): the second courthouse, designed and built by L. A. Moody in 1892-1893, was remodeled in 1926 and torn down when the present (modern) courthouse was built in 1971-1972 on the site'),
+ 'Lc4cb5335b2':('onmap', 'battleford-court-house', 'Battleford Court House', 'Battleford, SK (52.73685, -108.31143, Wikipedia)', ''),
+ 'Ld7b892206c':('nosource', '', 'Hamilton Campbell House', 'near Jefferson, Oregon', 'Register record 79002119 and historypointer read; a web search for its demolition, collapse or fire found nothing written. Without a written source the earlier aerial look (debris in 2024) cannot carry an entry either way'),
+ 'Ld8a6890c85':('gone', '', 'Tri-Counties Tuberculosis Sanatorium', 'Scottsboro, AL (federal names point 34.67370, -86.06415)', 'Lost 1937 fire. Asylum Projects (citing Gist, The Story of Scottsboro, 1968): the 26-room brick sanatorium, opened September 6, 1937, was destroyed by fire on November 20, 1937; status Demolished. Nothing read says it was rebuilt or that anything is left'),
+ 'Lde2c89537b':('onmap', 'st-thomas-episcopal-new-windsor', 'St. Thomas Episcopal Church', 'New Windsor', ''),
+ 'Lf6640b2649':('added', 'smith-murphy-octagon-house-davenport', 'Smith/Murphy Octagon House', '512 E. 6th Street, Davenport; 41.52600, -90.56775', ''),
+}
