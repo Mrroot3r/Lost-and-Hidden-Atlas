@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'carmen-ioof-home':{'cost':('$75,000', 'National Register form: total cost with the three later wings'), 'laid_by':('J. B. A. Robertson, later the fourth governor of Oklahoma', 'National Register form: he laid the cornerstone on 13 October 1906'), 'material':('brick', 'National Register form: red brick with buff brick trim')},
+ 'carmen-ioof-lodge-84':{'material':('brick', 'National Register form: red brick')},
+ 'cherokee-ioof-lodge-219':{'material':('brick', 'National Register form: red brick with white brick trim')},
+ 'elks-lodge-building-oklahoma-city':{'material':('limestone', 'National Register form: cut limestone')},
+ 'elks-victory-lodge-rubys-grill-okc':{'material':('brick', 'National Register form: red brick front with buff brick trim')},
+ 'enid-masonic-temple':{'material':('brick; limestone', 'National Register form for the Enid Downtown Historic District: brick with limestone trim')},
+ 'farmersville-masonic-lodge-214':{'material':('limestone', 'State historical marker: limestone quarried nearby')},
+ 'first-national-bank-masonic-lodge-fairfax':{'material':('brick; stone', 'National Register form: red brick with ashlar stone trim')},
+ 'fort-worth-elks-lodge-124':{'material':('brick', 'State historical marker: steel frame faced in brick with cast stone')},
+ 'fort-worth-masonic-temple':{'cost':('$625,000', 'National Register form: the adjusted budget'), 'material':('limestone', 'National Register form: smooth Indiana limestone')},
+ 'ioof-building-buffalo-ok':{'material':('brick', 'National Register form: red brick with yellow brick decoration')},
+ 'masonic-building-kerrville':{'material':('limestone', 'Wikipedia and the state historical marker: local limestone')},
+ 'masonic-lodge-570-san-angelo':{'material':('stucco', 'Wikipedia: stuccoed walls')},
+ 'masonic-lodge-hall-waxahachie':{'material':('brick', 'State historical marker: "three-story brick building"')},
+ 'masonic-temple-atoka':{'material':('brick', 'National Register form: red brick walls')},
+ 'mcalester-scottish-rite-temple':{'material':('brick; stone', 'National Register form: buff brick and stone')},
+ 'odd-fellows-home-checotah':{'material':('brick; sandstone', 'National Register form: red brick walls on a quarry-faced ashlar sandstone foundation, sandstone trim')},
+ 'old-masonic-hall-bellville':{'material':('wood', 'SAH Archipedia: wood-framed hall')},
+ 'plano-national-bank-ioof-lodge':{'fire':('1895 replaced', 'State historical marker: fire destroyed the building the bank and the lodge shared in 1895; this one followed in 1896')},
+ 'royal-arch-masonic-lodge-austin':{'material':('brick', 'Wikipedia: beige brick')},
+ 'royse-city-masonic-lodge-663':{'material':('brick', 'Wikipedia: "a two-story brick building"; the state marker names brick pilasters')},
+ 'scottish-rite-cathedral-san-antonio':{'cost':('$1.5 million', 'Wikipedia: built for $1.5 million')},
+ 'tonkawa-masonic-lodge-157':{'cost':('$100,000', 'National Register form: about $100,000, up from an estimate of $75,000'), 'material':('brick; limestone', 'National Register form: red brick with limestone bands and doorway')},
+}

@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'chinese-odd-fellows-building-boise':{'material':('brick', 'The Register form: two-story brick commercial building')},
+ 'el-zaribah-shrine-auditorium-phoenix':{'material':('brick; stucco', 'The Register form: brick walls, stuccoed and painted')},
+ 'elks-building-globe':{'material':('brick; concrete', 'The Register form: fired red-brick building with a 1963 concrete addition')},
+ 'elks-lodge-468-kingman':{'material':('stone', 'The Register form: rusticated cut stone, local tufa')},
+ 'hailey-masonic-lodge':{'material':('brick', 'Wikipedia: covered in red brick brought from Salt Lake City')},
+ 'ioof-building-buhl':{'material':('stone', 'The Register form: dressed local basalt front, rubble sides')},
+ 'ioof-building-kingman':{'material':('concrete; stucco', 'The Register form: reinforced concrete, stuccoed')},
+ 'ioof-hall-blackfoot':{'material':('stone; brick', 'The Register form: rough lava-rock structure with a brick facade')},
+ 'ioof-hall-harrison':{'material':('brick', 'The Register form: fired red brick, hollow brick tile on the south wall')},
+ 'masonic-temple-coeur-dalene':{'material':('brick; terracotta', 'The Register form: brick with terra cotta columns and keystones')},
+ 'masonic-temple-globe':{'material':('concrete; stucco', 'The Register form: reinforced concrete, stuccoed')},
+ 'masonic-temple-harrison':{'fire':('1917 replaced', 'The Register form: the first brick temple burned in the July 1917 fire'), 'material':('brick; stone', 'The Register form: pressed red brick front on a random ashlar stone basement')},
+ 'masonic-temple-kingman':{'material':('concrete', 'The Register form: cast-in-place concrete')},
+ 'masonic-temple-phoenix':{'material':('brick; concrete', 'KJZZ: Neo-Classic-style brick and concrete structure')},
+ 'masonic-temple-yuma':{'material':('concrete', "The lodge's page: reinforced concrete")},
+ 'odd-fellow-home-caldwell':{'material':('stucco', 'The Register form: two-story stucco structure')},
+ 'odd-fellows-hall-ashton':{'material':('brick; sandstone', 'The Register form: red pressed brick on local sandstone')},
+ 'odd-fellows-hall-montpelier':{'material':('stone', 'The Register form: two-story cut stone building')},
+ 'odd-fellows-hall-salmon':{'material':('wood', 'The Register form: two-story frame building with a wooden front')},
+ 'rosedale-odd-fellows-temple-boise':{'material':('concrete', 'The Register form: concrete block with a rock-faced cast stone front')},
+ 'salmon-odd-fellows-hall-1907':{'material':('brick; terracotta', 'The Register form: buff brick with terra cotta details')},
+ 'schieffelin-hall-tombstone':{'fire':('1882 damaged', 'Wikipedia: scorched in the 1882 fire'), 'material':('adobe', 'Wikipedia: adobe walls 16 inches thick')},
+ 'wood-river-center-grange-shoshone':{'material':('wood', 'The Register form: white drop siding; 1946 addition of concrete block')},
+}
