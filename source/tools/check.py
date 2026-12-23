@@ -60,6 +60,11 @@ def state_of(lat,lon):
 # again (Ohio is 98 points), and along a big river they wander: downtown East Liverpool, Ohio is 1.1 km inside "West Virginia" and
 # downtown Steubenville 0.8 km. At 1 km a researched place was refused (November 24, 2026); 3 km clears every river town tried.
 EDGE=3000
+# Out on a lake or a bay the outlines follow no boundary at all: Lake St. Clair Light stands in Michigan's half of the lake, more
+# than 3 km from either shore, the coarse outline of Ontario covers the spot, and the light was refused and left off the map
+# (December 22, 2026). A place of the kind 'light' up to WATER metres from its own state's outline is warned about, to be looked at
+# and accepted like any state-line pin; anything else there, and a light further off, is still an error (tools/check_ok_test.py).
+WATER=25000
 CITY_REG={'kcmo':(39.10,-94.58,60,'Kansas City, Missouri','mo')}      # region: (lat, lon, km, what it is, the region for everything further out)
 def near_state(lat,lon,k,m=1000):
     """is the point within m metres of state k's outline? The outlines are simplified to about a kilometre and run a few
@@ -78,13 +83,14 @@ mk=open(os.path.join(T,'make.py'),encoding='utf-8').read()
 TAGS=set(re.findall(r"^ \['(\w+)',",mk,re.M))|{'now'}
 BOUNDS=[float(x) for x in re.search(r"MAXB=\[\[([\d.,\-\[\]]+)\]\]",app).group(1).replace('[','').replace(']','').split(',')]
 # ---- place lists ----
-# python3 tools/check.py <clone> --where <lat> <lon> <region>: what the state-line check would say of one pin, for a session
+# python3 tools/check.py <clone> --where <lat> <lon> <region> [kind]: what the state-line check would say of one pin, for a session
 # that wants to know before it writes the place up
 if '--where' in sys.argv:
     _i=sys.argv.index('--where'); _la,_lo,_rg=float(sys.argv[_i+1]),float(sys.argv[_i+2]),sys.argv[_i+3]; _w=REG_STATE.get(_rg); _s=states_at(_la,_lo)
     if _rg not in REG: print(f"error: region '{_rg}' is not listed in tools/states.py")
     elif not _w or _w in _s: print(f"ok: the pin is in {_w or 'a region with no state'}")
     elif near_state(_la,_lo,_w,EDGE): print(f"warning: the outlines put the pin in {_s[0] if _s else 'no state'}, within {EDGE//1000} km of {_w}'s line: fine if it is on the {_w} side on the aerial")
+    elif sys.argv[_i+4:_i+5]==['light'] and near_state(_la,_lo,_w,WATER): print(f"warning: the pin is just outside {_w}'s outline, out on the water where the coarse outlines follow no boundary (they put it in {_s[0] if _s else 'no state'}): fine if the light stands in {_w}'s waters on the chart or the aerial")
     elif not _s and near_state(_la,_lo,_w,150000): print(f"warning: the pin is outside every state's outline, as an island or a shore can be: fine if it is on {_w}'s shore")
     else: print(f"error: the pin is in {_s[0] if _s else 'no listed state'} but region '{_rg}' belongs to {_w}")
     sys.exit(0)
@@ -166,6 +172,7 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
         # Island, Dauphin Island and Mobile Point all stopped a session). If its own state's outline is within 150 km it is taken for that
         # state's island or shore and only warned about; a pin inside ANOTHER state's outline is still an error.
         elif want and not sts and near_state(p['lat'],p['lon'],want,150000): warn.append(f"{w}: the pin is outside every state's outline, as an island or a stretch of coast can be (the outlines are coarse); fine if it is on {want}'s shore or one of its islands on the aerial")
+        elif want and want not in sts and p['cat']=='light' and near_state(p['lat'],p['lon'],want,WATER): warn.append(f"{w}: the pin is just outside {want}'s outline, out on the water where the coarse outlines follow no boundary (they put it in {stt or 'no state'}); fine if the light stands in {want}'s waters on the chart or the aerial")
         elif p['reg'] in REG_STATE and want not in sts: err.append(f"{w}: the pin is in {stt or 'no listed state'} but region '{p['reg']}' belongs to {REG_STATE[p['reg']]}; check the coordinate and the region")
         if p.get('th') and not(isinstance(p['th'],(list,tuple)) and len(p['th'])==2): err.append(f'{w}: th must be [lat, lon]')
         if not p['story'].strip(): err.append(f'{w}: empty story')

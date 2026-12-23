@@ -88,7 +88,10 @@ try:
 finally: shutil.rmtree(T2,ignore_errors=True)
 
 import glob
-ok('no tool or test is named facts_<something>.py, which would be read as a list of facts',not [f for f in glob.glob(HERE+'/facts_*.py') if not __import__('re').fullmatch(r'facts_[a-z]{4}\.py',os.path.basename(f))],[os.path.basename(f) for f in glob.glob(HERE+'/facts_*.py')])
+# Four small letters or digits: tools/steady.py draws letters only, but a list named facts_rkn2.py, a real list of facts, merged by itself on
+# December 23, 2026 (publish.sh lets a data file's name hold digits) and this check, which wanted letters only, failed the full run on main.
+_odd=[os.path.basename(f) for f in glob.glob(HERE+'/facts_*.py') if not __import__('re').fullmatch(r'facts_[a-z0-9]{4}\.py',os.path.basename(f))]
+ok('no tool or test is named facts_<something>.py, which would be read as a list of facts',not _odd,_odd)
 # ---- the tool, on a made-up workspace ----
 T=tempfile.mkdtemp(prefix='factstest_')
 try:

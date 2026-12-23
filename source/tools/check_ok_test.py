@@ -43,4 +43,14 @@ el=where(40.6187,-80.5773,'oh'); ch=where(38.3498,-81.6326,'oh'); col=where(39.9
 ok('state line: downtown East Liverpool, Ohio is warned about, not refused',el.startswith('warning')and 'oh' in el,el)
 ok('state line: a pin in Charleston, West Virginia filed under Ohio is still an error',ch.startswith('error'),ch)
 ok('state line: a pin in Columbus is simply fine',col.startswith('ok'),col)
+# A light out in a lake (a research pass, December 22, 2026: Lake St. Clair Light, 42.46539, -82.75452, stands in Michigan's half of the
+# lake, more than 3 km from either shore; the coarse outline of Ontario covers the spot, and the light was refused and left off the map).
+# Out on the water the outlines follow no boundary at all. A place of the kind 'light' up to 25 km from its own state's outline is warned
+# about, to be looked at and accepted like any state-line pin; anything else there, and a light further off than that, is still an error.
+def where2(la,lo,reg,kind): return subprocess.run([sys.executable,os.path.join(W,'tools','check.py'),REPO,'--where',str(la),str(lo),reg,kind],capture_output=True,text=True).stdout.strip()
+sc=where(42.46539,-82.75452,'mi'); scl=where2(42.46539,-82.75452,'mi','light'); far=where2(43.65,-79.38,'mi','light'); eh=where2(42.46539,-82.75452,'mi','house')
+ok('open water: a pin in the middle of Lake St. Clair filed under Michigan, kind not given, is an error as before',sc.startswith('error'),sc)
+ok('open water: the same pin for a lighthouse is warned about, not refused',scl.startswith('warning') and 'just outside' in scl and 'mi' in scl,scl)
+ok('open water: a lighthouse in Toronto filed under Michigan is still an error',far.startswith('error'),far)
+ok('open water: a house at that spot in the lake is still an error',eh.startswith('error'),eh)
 print(f'{len(fails)} FAILED' if fails else f'check_ok test: {ran[0]} checks passed'); sys.exit(1 if fails else 0)

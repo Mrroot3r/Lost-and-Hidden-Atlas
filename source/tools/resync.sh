@@ -56,9 +56,35 @@ for f in (sorted(os.listdir(T)) if os.path.isdir(T) else []):
     if f.endswith('.webp') and 'topo/'+f not in had: shutil.copy(os.path.join(T,f),os.path.join(W,'mine','topo'))
 PY
 cp "$W/build/topo/meta.json" "$W/mine/topo-meta.json" 2>/dev/null || true
+# What this session's builds asked the land-status service and the routing server about its own new pins. setup.sh refills build/
+# from main, which has not heard of those pins: until December 22, 2026 the answers went with it, and the next build asked for every
+# one of them again (a research pass found padus.py asking for all its new pins after each resync).
+cp "$W/build/padus.json" "$W/mine/padus.json" 2>/dev/null || true
+cp "$W/build/drive.json" "$W/mine/drive.json" 2>/dev/null || true
 # 2. a clean workspace from today's main (the LiDAR ledger is folded together, not replaced)
 git checkout -q --detach origin/main
 bash source/tools/setup.sh "$W" | grep -v "^NOTE\|^  \|Workspace ready" || true
+# 2b. the answers this session's builds had for pins main does not know: put back beside main's (main's own answer for a pin wins)
+ASKED="$(python3 - "$W" <<'PY'
+import json,sys
+W=sys.argv[1]
+def load(p):
+    try: return json.load(open(p))
+    except Exception: return None
+n=d=0
+m=load(W+'/mine/padus.json'); b=load(W+'/build/padus.json')
+if isinstance(m,dict) and isinstance(b,dict):
+    for k,v in m.items():
+        if k not in b: b[k]=v; n+=1
+    if n: json.dump(b,open(W+'/build/padus.json','w'))
+m=load(W+'/mine/drive.json'); b=load(W+'/build/drive.json')
+if isinstance(m,dict) and isinstance(b,dict) and isinstance(m.get('t'),dict) and isinstance(b.get('t'),dict) and m.get('hubs')==b.get('hubs'):      # made with the same list of start cities
+    for k,v in m['t'].items():
+        if k not in b['t']: b['t'][k]=v; d+=1
+    if d: json.dump(b,open(W+'/build/drive.json','w'),separators=(',',':'))
+print('%d %d'%(n,d))
+PY
+)"
 # 3. put this session's work back. A file that main changed too is not overwritten: it is left in mine/ and named.
 BOTH=""; LATER=""
 for d in tools src; do
@@ -88,6 +114,7 @@ if os.path.exists(a) and os.path.exists(b):
     now.update(add); json.dump(now,open(b,'w'))
 PY
 echo "Caught up with main. Kept from this session: $(ls "$W/mine/tools" "$W/mine/src" 2>/dev/null | grep -v ':' | grep -c . ) file(s) in tools/ and src/, $N old-map crop(s), and the LiDAR ledger."
+[ "${ASKED:-0 0}" != "0 0" ] && echo "Also kept: what this session's builds had asked about its own pins: land status for ${ASKED% *} pin(s), drive times for ${ASKED#* }."
 if [ -n "$LATER" ]; then echo "Written while this ran, and kept as they now are (not the copy taken at the start):"; for f in $LATER; do echo "  $f"; done; fi
 if [ -n "$BOTH" ]; then
   echo "NEEDS A DECISION: main changed these files and so did this session. The workspace now has main's version; yours is in $W/mine/:"; for f in $BOTH; do echo "  $f"; done

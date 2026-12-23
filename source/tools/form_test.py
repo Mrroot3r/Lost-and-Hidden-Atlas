@@ -113,5 +113,14 @@ A=form.other_addresses('85000942')
 ok('the other Park Service addresses for a number: the Register\'s text copy and its PDF, then the landmarks\' two',A==['https://npgallery.nps.gov/GetAsset/NRHP/85000942_text','https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/85000942.pdf','https://npgallery.nps.gov/GetAsset/NHLS/85000942_text','https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/85000942.pdf'],A)
 ok('a file known to be better than the ones the record lists is tried first',form.known_files('98000251')==['https://npgallery.nps.gov/GetAsset/e466484d-b699-4bb3-8ee1-4d63ce3a6fac'] and form.known_files('85000942')==[])
 ok('a number whose text copy is known to be of another place says so',bool(form.wrong_text('68000035')) and bool(form.wrong_text('72001173')) and form.wrong_text('85000942') is None,form.wrong_text('68000035'))
+# a nomination with a long list of its photographs is still the nomination (96000525, Renick Farm, West Virginia: twenty-five form
+# words, seventy photograph words, and it was kept as "photographs, captions only"; a research pass, December 22, 2026)
+LONGLOG=('7. Description\nArchitectural Classification: Late 18th century colonial\nNarrative Description\nThe house is a two-story stone dwelling. '*3
+         +'8. Statement of Significance\nThe farm is significant under Criterion C. '*3+'9. Major Bibliographical References\nCounty deed books.\n10. Geographical Data\nVerbal Boundary Description: the parcel.\n11. Form Prepared By\n'
+         +''.join('Photograph No. %d. Photographer: a name. Original photograph furnished by owner. Negative with the state office. Camera facing southwest.\n'%k for k in range(1,26)))
+ok('a nomination with a long log of its photographs still reads as the nomination',form.is_form(LONGLOG),len(LONGLOG))
+ok('and a sheet of captions does not become one by being long',not form.is_form(PHOTOS*6))
+ok('six more numbers that hand back another place are on the list',all(form.wrong_text(r) for r in ('71000078','74000917','75000286','80001682','79000358','79000009')) and 'Milwaukee' in form.wrong_text('79000009'),[r for r in ('71000078','74000917','75000286','80001682','79000358','79000009') if not form.wrong_text(r)])
+ok('an Iowa form read from its text layer comes with a warning that the typed-in lines may be missing',bool(form.typed_warning('ia','text layer')) and 'page' in form.typed_warning('ia','text layer').lower() and not form.typed_warning('ny','text layer') and not form.typed_warning('ia','read from the page pictures (OCR)'),form.typed_warning('ia','text layer') if hasattr(form,'typed_warning') else 'no typed_warning')
 form._get=_real_get; form.W=_real_w
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

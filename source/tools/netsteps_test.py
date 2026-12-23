@@ -28,6 +28,7 @@ class H(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
     def do_GET(self):
         u=urlparse(self.path); q=parse_qs(u.query)
+        if '/refused/' in u.path: self.send_response(403); self.send_header('Content-Length','0'); self.end_headers(); return
         if '/table/' in u.path:
             ns=len(q['sources'][0].split(';')); nd=len(q['destinations'][0].split(';'))
             ASKED.append(nd)
@@ -144,4 +145,34 @@ ok('a list that answers 504 at once: after three places in a row it stops asking
 ok('and says so','next build' in out and not N,out[-200:])
 G.hits=0; rc,out,took,M,N=topo({'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
 ok('a list that answers, with no map for the spot: every place is asked about once and remembered, so it is not asked again',rc==0 and G.hits==8 and len(N or {})==8,'%d questions, %s remembered: %s'%(G.hits,len(N or {}),out[-120:]))
+
+# The state's Register list, which form.py's search by name sends for (a research pass, December 22, 2026: the search "fails or
+# hangs when mapservices.nps.gov answers 403", and "hangs for Alabama"). The downloader asked a refused page five times with
+# waits between, each allowed three minutes, and form.py ran it with no limit and threw its words away.
+def run2(args,env,limit=60):
+    T=tempfile.mkdtemp(); e=dict(os.environ); e.update(env); e['PYTHONPATH']=HERE; t=time.time()
+    try: r=subprocess.run([sys.executable]+args,cwd=T,env=e,capture_output=True,text=True,timeout=limit); out=r.stdout+r.stderr; rc=r.returncode
+    except subprocess.TimeoutExpired: out='STILL RUNNING AFTER %d s'%limit; rc=-1
+    took=time.time()-t; made=os.path.exists(T+'/cache/nrhp/al.json'); shutil.rmtree(T,ignore_errors=True); return rc,out,took,made
+rc,out,took,made=run2([os.path.join(HERE,'nrhp_state.py'),'al'],{'ATLAS_NRHP_URL':LIVE+'/refused/'})
+ok('the Register list from a service that refuses (403) ends at once, with no list written',rc!=0 and took<15 and not made,'%.0f s, exit %s: %s'%(took,rc,out[-160:]))
+ok('and says it was refused, which waiting does not cure','403' in out and 'refus' in out.lower(),out[-200:])
+rc,out,took,made=run2([os.path.join(HERE,'nrhp_state.py'),'al'],{'ATLAS_NRHP_URL':DEAD+'/','ATLAS_NRHP_BUDGET':'6'})
+ok('from a service that never answers it gives up when its time is spent',rc!=0 and took<40 and not made,'%.0f s, exit %s: %s'%(took,rc,out[-160:]))
+sys.path.insert(0,HERE); import form as _form
+def _slow(*a,**k): raise subprocess.TimeoutExpired(a[0] if a else 'gaps.py',k.get('timeout',0))
+ok('form.py has its own way to send for the list',callable(getattr(_form,'state_list',None)))
+if callable(getattr(_form,'state_list',None)):
+    T=tempfile.mkdtemp(); here=os.getcwd(); os.chdir(T)
+    try:
+        rows,why=_form.state_list('al',run=_slow)
+        ok('a list that does not come in time: the search by name stops and says so, and what to do instead',rows is None and 'reference number' in why and 'did not come' in why,why)
+        class _R: stdout='  retry HTTP Error 403: Forbidden\nThe Park Service refused (HTTP 403)'; stderr=''; returncode=1
+        rows,why=_form.state_list('al',run=lambda *a,**k:_R)
+        ok('a list that was refused: the search says the Park Service refused, in its own words',rows is None and '403' in why,why)
+        os.makedirs('cache/nrhp'); json.dump([{'ref':'85000942','n':'Test Mill','town':'Testville'}],open('cache/nrhp/al.json','w'))
+        called=[]
+        rows,why=_form.state_list('al',run=lambda *a,**k:called.append(1))
+        ok('a list already here is read, and nothing is sent for',rows and rows[0]['ref']=='85000942' and not called,(rows,why))
+    finally: os.chdir(here); shutil.rmtree(T,ignore_errors=True)
 print('%d FAILED'%len(fails) if fails else 'network steps test passed'); sys.exit(1 if fails else 0)

@@ -148,7 +148,7 @@ N('delhi-courthouse-square','Delaware County Courthouse Square','Delhi','cat','c
   'Public streets and green in the Village of Delhi. The courthouse is a working county building; hours not checked. Park on the village streets. The pin is the Register list\'s point for the district.',
   [W('Delaware County Courthouse Square District'),REG],
   brick='?'),
-N('rock-rift-fire-tower','Rock Rift fire tower and the lost Route 10','Tompkins','cat','landmark','standing',42.10389,-75.21833,'exact','public','hike','','1934',
+N('rock-rift-fire-tower','Rock Rift fire tower and the lost Route 10','Tompkins','cat','landmark','standing',42.10390,-75.22670,'exact','public','hike','','1934',
   'A steel fire tower (an International Derrick Co. 1933 model) built in 1934 by the Civilian Conservation Corps on Tower Mountain above the Cannonsville Reservoir, staffed from 1935 and taken out of service in 1989 (or 1987, by the Register list). The state gave it to the Town of Tompkins in 2017; the land under it is New York City watershed land. Listed on the National Register in 2018. The hamlets of Rock Rift and Beerston below were razed in the 1960s for the reservoir.',
   'The tower with its cab of nine-paned windows. On the way, the Finger Lakes Trail passes through a stone quarry just before the tower and follows stretches of abandoned old NY 10, a paved road going under moss, and the old O&W rail bed, the "evidence of the past" of the drowned valley (FLT hike sheet, Catskill Mountain Club). Whether the cab can be climbed now was not checked; the undated FLT sheet called it a tower "waiting to be restored".',
   'A CCC fire tower over a valley New York City drowned.',
@@ -176,5 +176,5 @@ PIN_NOTES={
  'hamden-covered-bridge':'Wikipedia coordinate.',
  'downsville-covered-bridge':'Wikipedia coordinate was on the river 38 m off; moved onto the covered bridge seen on the aerial (pix.py).',
  'delhi-courthouse-square':'NRHP list point for the district.',
- 'rock-rift-fire-tower':'Wikipedia coordinate for the tower, in leafless woods on the aerial (the tower itself is not clear). Parking moved onto the gravel pull-off at the NY 10 / NY 268 junction seen on the aerial (pix.py).',
+ 'rock-rift-fire-tower':'On the tower: on the leaf-off aerial a tall structure\'s long shadow starts at the pin, in a small clearing on Tower Mountain, and OpenStreetMap maps an observation tower at the same point. Moved there on December 23, 2026 from Wikipedia\'s coordinate, which is about 690 m east in unbroken woods with no tower to be seen. Parking is on the gravel pull-off at the NY 10 / NY 268 junction seen on the aerial.',
 }
