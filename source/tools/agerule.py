@@ -26,7 +26,7 @@ import re
 LINE=1945
 NOT_BUILT=('rock','lidar')      # kinds that are not buildings: a cave found in 1947 is not a building of 1947
 LEFT=('ruins','traces','gone','water','marker')      # what is left of a place: abandoned and vanished places stay, whatever their date
-_Y=re.compile(r'(?<![\d,.])(1[5-9]\d\d|20[0-2]\d)(?![\d,]|\.\d)')
+_Y=re.compile(r'(?<!\d)(?<!\d[,.])(1[5-9]\d\d|20[0-2]\d)(?!\d|[,.]\d)')      # a year, not part of a count ('1,950 acres', '7,000 years'): a comma or a full stop after it is only punctuation unless a figure follows
 _TOWER=re.compile(r'\bfire ?tower\b|\bfire lookout\b|\blookout tower\b|\blookout( cab)?$|\blookout \(',re.I)
 _COVERED=re.compile(r'\bcovered\b|\bcouvert\b',re.I)
 

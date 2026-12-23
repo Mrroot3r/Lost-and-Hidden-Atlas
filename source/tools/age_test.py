@@ -25,6 +25,9 @@ P=lambda years,st='standing',cat='civic',name='A Made-up Building',**k: dict(dic
 
 ok('the line is 1945',A.LINE==1945)
 ok('the years in a place\'s dates are read, ranges and all',A.years('1949–1950')==[1949,1950] and A.years('about 1905–1954')==[1905,1954] and A.years('1986 rebuild; station from 1784')==[1986,1784] and A.years('19th century')==[] and A.years('')==[] and A.years(None)==[],[A.years('1949–1950'),A.years('19th century')])
+ok('a year followed by a comma or a full stop, or written tight against "c.", is still a year',A.years('c. 1835, moved 1978')==[1835,1978] and A.years('c.1835')==[1835] and A.years('Built 1892. Burned 1911.')==[1892,1911] and A.years('1947; 1955')==[1947,1955],[A.years('c. 1835, moved 1978'),A.years('c.1835'),A.years('Built 1892. Burned 1911.')])
+ok('a house of about 1835 that was moved in 1978 is not late',not A.late(P('c. 1835, moved 1978',cat='house')))
+ok('a count with a comma or a decimal in it is not a year',A.years('1,950 acres')==[] and A.years('2,000 feet of track; 1.1950 miles')==[],[A.years('1,950 acres'),A.years('2,000 feet of track; 1.1950 miles')])
 ok('a figure that is not a year is not read as one',A.years('carved over some 7,000 years')==[] and A.years('serial number 399; 1953')==[1953],A.years('carved over some 7,000 years'))
 
 # ---- late: it stands, and every date it gives is after the line ----
