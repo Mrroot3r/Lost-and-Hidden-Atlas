@@ -98,5 +98,20 @@ for _r,_blocked,_what in ((_R403,True,'a 403'),(_RPX,True,'a refused tunnel'),(_
     _t,_why,_a=form.state_copy('mo','Anderson Electric Car Co. Building','12001234','/tmp/x.pdf')
     if _blocked: ok('Missouri after %s: says this machine is not let through, and to use the web fetch tool'%_what,_t is None and 'not let through' in _why and 'web fetch tool' in _why and 'few minutes' not in _why,_why)
     else: ok('Missouri after %s: says the index did not answer, try again'%_what,_t is None and 'did not answer' in _why and 'not let through' not in _why,_why)
+# ---- which Park Service file is the nomination (December 22, 2026). A record page often lists two files, the nomination and the sheet of
+#      photographs filed with it; the first one was taken, and where that was the photographs their captions were reported as "the form, read".
+#      And when the listed files answer 504 or hold only the stand-in page, the same form is often to be had at four other addresses.
+FORM=('NATIONAL REGISTER OF HISTORIC PLACES INVENTORY - NOMINATION FORM. 7. DESCRIPTION. The mill is a three-storey brick building of 1872 on a stone foundation. '
+      '8. STATEMENT OF SIGNIFICANCE. The mill is significant in the industrial history of the county. ')*12
+PHOTOS=('Smith Mill, Jones County. Photo 1 of 9: north front, camera facing south. Photo 2 of 9: east side, camera facing west. Photographer: J. Doe, 1984. Negative at the state office. ')*14
+ok('a nomination reads as a form, and a sheet of photograph captions does not',form.is_form(FORM) and not form.is_form(PHOTOS) and not form.is_form('This document has not yet been digitized.'))
+ok('of the files tried, the nomination is the one kept, wherever it comes in the list',form.best_file([('u1',PHOTOS,'pdf'),('u2',FORM,'pdf')])[0]=='u2' and form.best_file([('u2',FORM,'pdf'),('u1',PHOTOS,'pdf')])[0]=='u2',form.best_file([('u1',PHOTOS,'pdf'),('u2',FORM,'pdf')])[0])
+b=form.best_file([('u1',PHOTOS,'pdf')])
+ok('with only the photographs to be had they are kept, and marked as not the nomination',b[0]=='u1' and b[3] is False,b[0])
+ok('nothing but stand-in pages: nothing kept',form.best_file([('u1','This document has not yet been digitized.','pdf'),('u2','','pdf')]) is None)
+A=form.other_addresses('85000942')
+ok('the other Park Service addresses for a number: the Register\'s text copy and its PDF, then the landmarks\' two',A==['https://npgallery.nps.gov/GetAsset/NRHP/85000942_text','https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/85000942.pdf','https://npgallery.nps.gov/GetAsset/NHLS/85000942_text','https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/85000942.pdf'],A)
+ok('a file known to be better than the ones the record lists is tried first',form.known_files('98000251')==['https://npgallery.nps.gov/GetAsset/e466484d-b699-4bb3-8ee1-4d63ce3a6fac'] and form.known_files('85000942')==[])
+ok('a number whose text copy is known to be of another place says so',bool(form.wrong_text('68000035')) and bool(form.wrong_text('72001173')) and form.wrong_text('85000942') is None,form.wrong_text('68000035'))
 form._get=_real_get; form.W=_real_w
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

@@ -101,6 +101,7 @@ N('newton-county-courthouse-jasper','Newton County Courthouse','Jasper','ar','go
   look='A plain two-story, H-shaped building of local stone and concrete, with "Newton County" in a decorated concrete panel over the door and a small plaque reading USA 1939 WPA. The Register form calls the stone limestone; the Encyclopedia of Arkansas says granite from the Little Buffalo River. An elk statue came in 2017.',
   hook='Rebuilt fireproof after the sheriff was accused of burning the last one.',
   accn=ACC('100 Court Street'),
+  apart='jasper-commercial-district-ar: that entry is the courthouse square and the business blocks round it, taken as one old town centre; this one is the courthouse building in the middle of it.',
   links=[EA('newton-county-courthouse-9258/'), W('Newton County Courthouse (Arkansas)'), NF('af186c67-4642-4e40-997d-1c8f5bb8d1af'), NR('94001412')],
   brick='no', bcol='none', conf='mixed',
   builder='Works Progress Administration', archw='National Register form'),

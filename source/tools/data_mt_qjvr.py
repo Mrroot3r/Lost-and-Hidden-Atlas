@@ -5,7 +5,7 @@ from data_ma import W
 BATCH={'key':'mt_qjvr','label':'Montana: Great Falls, Bozeman, Miles City, Dillon, Lewistown and the high plains','added':'2026-11-24 06:29'}
 
 PLACES=[
-N('gallatin-history-museum-old-county-jail-bozeman','Gallatin History Museum (Old Gallatin County Jail)','Bozeman','mt','civic','standing',45.67970,-111.04167,'exact','open','drive','','1911–',
+N('gallatin-history-museum-old-county-jail-bozeman','Gallatin History Museum (Old Gallatin County Jail)','Bozeman','mt','civic','standing',45.67973,-111.04219,'exact','open','drive','','1911–',
   'The county jail of Gallatin County, used from 1911 to 1982 and now the home of the Gallatin History Museum. It is on the National Register of Historic Places. The museum says its archive holds more than 20,000 historic photographs.',
   'A jail turned museum at 317 West Main Street, beside the old courthouse block. Cell interiors and what original ironwork survives were not checked.',
   'A working county jail until 1982, now a local history museum.',
@@ -111,7 +111,7 @@ N('st-leos-church-lewistown','St. Leo\'s Catholic Church','Lewistown','mt','wors
 ]
 
 PIN_NOTES={
-'gallatin-history-museum-old-county-jail-bozeman':'Coordinate from the Register list entry for the Gallatin County Jail.',
+'gallatin-history-museum-old-county-jail-bozeman':'On the building at 317 West Main Street, the next one west of the county courthouse, where OpenStreetMap maps the museum; checked on the aerial. Moved about 40 m west on December 22, 2026: the Register list\'s coordinate for the jail fell beside the courthouse.',
 'cm-russell-house-studio-great-falls':'Coordinate from the Register list and the museum article; it falls on the museum block, and the house and studio were not picked out on the aerial.',
 'paris-gibson-square-great-falls':'Coordinate from the Wikipedia article; marks the school building.',
 'cascade-county-courthouse-great-falls':'The Wikipedia coordinate fell on the lawn east of the building; moved about 55 m west to the courthouse as OpenStreetMap places it.',

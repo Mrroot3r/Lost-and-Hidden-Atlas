@@ -192,6 +192,17 @@ STATES=[
  {'k':'bc','name':'British Columbia','imagery':'fallback (Esri satellite and world hillshade)','owners':'not built','legal':False,
   'regions':[('bc','British Columbia')],
   'hubs':[('van','Vancouver',49.2616,-123.1133)]},
+ # The three territories (December 22, 2026): a research pass could not add their National Historic Sites, having no region to put them in.
+ # A start city each; few of their places can be driven to from it, and the drive-time step simply finds none in range.
+ {'k':'yt','name':'Yukon','imagery':'fallback (Esri satellite and world hillshade)','owners':'not built','legal':False,
+  'regions':[('yt','Yukon')],
+  'hubs':[('whi','Whitehorse',60.7212,-135.0568)]},
+ {'k':'nt','name':'Northwest Territories','imagery':'fallback (Esri satellite and world hillshade)','owners':'not built','legal':False,
+  'regions':[('nt','Northwest Territories')],
+  'hubs':[('ykf','Yellowknife',62.4540,-114.3718)]},
+ {'k':'nu','name':'Nunavut','imagery':'fallback (Esri satellite and world hillshade)','owners':'not built','legal':False,
+  'regions':[('nu','Nunavut')],
+  'hubs':[('iqa','Iqaluit',63.7467,-68.5170)]},
 ]
 REG={c:l for s in STATES for c,l in s['regions']}
 REG_STATE={c:s['k'] for s in STATES for c,l in s['regions']}

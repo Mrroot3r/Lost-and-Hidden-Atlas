@@ -144,9 +144,9 @@ N('vaughan-smitherman-museum-selma','Vaughan-Smitherman Museum (old Dallas Count
   'Few buildings have had as many jobs. Selma\'s Masonic lodge put it up in 1847 as a school, the Central Masonic Institute. It was a Confederate hospital, then a Freedmen\'s Bureau hospital, the Dallas County courthouse from 1866 to about 1901, a military school, and from 1911 to 1960 Vaughan Memorial Hospital. The city side bought it in 1969 for $82,500 and it opened to visitors in 1971.',
   look='Three stories of red brick, seven bays wide, with four tall white Ionic columns. The floors are given over to Selma\'s history, its military past and the hospital years.',
   hook='School, two hospitals, courthouse, military academy, hospital again, museum.',
-  accn='A museum at 109 Union Street, open to visitors on the days given.',
-  hours='Tue–Sat 9–4',
-  links=[W('Joseph T. Smitherman Historic Building'), ['Encyclopedia of Alabama','https://encyclopediaofalabama.org/article/vaughan-smitherman-museum/']],
+  accn='A museum at 109 Union Street. Alabama\'s tourism site, read in December 2026, says it is currently closed and to call for news; an older listing gave Tuesday to Saturday, 9 to 4. Ring before making the trip, and look from the street if it is shut.',
+  hours='?',
+  links=[W('Joseph T. Smitherman Historic Building'), ['Encyclopedia of Alabama','https://encyclopediaofalabama.org/article/vaughan-smitherman-museum/'], ['Alabama tourism: Vaughan-Smitherman Museum','https://alabama.travel/places-to-go/vaughan-smitherman-museum']],
   brick='yes', bcol='red'),
 
 N('elmore-county-courthouse-wetumpka','Elmore County Courthouse','Wetumpka','al','gov','standing',32.53651,-86.20503,'exact','view','drive','','1931–1932',

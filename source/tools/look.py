@@ -7,7 +7,7 @@ at half_m 350: take the trailhead from the managing body's page or tools/parking
 import sys,io,os,math,requests
 from PIL import Image,ImageDraw
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from ortho import ortho
+from ortho import closest      # ortho(), and a step or two back where the close view has no picture
 PX=560
 def merc(la,lo): return lo*20037508.34/180, math.log(math.tan((90+la)*math.pi/360))*20037508.34/math.pi
 if len(sys.argv)<3 or sys.argv[1] in('-h','--help'): sys.exit(__doc__)
@@ -21,7 +21,7 @@ for a in sys.argv[2:]:
     x,y=merc(la,lo); hh=h/math.cos(math.radians(la))
     im=None; src=''
     for k in range(2):                                     # ortho() tries the state's aerial and then Esri; a second go is for a dead moment on the network
-        try: im,src=ortho(la,lo,h,PX)
+        try: im,src=closest(la,lo,h,PX)
         except Exception: im=None
         if im is not None and not src.startswith('no aerial'): break
         im=None; time.sleep(4)
