@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'all-hallows-church-snow-hill':{'material':('brick', 'The National Register form says the church is brick')},
+ 'burch-house-port-tobacco':{'material':('wood', 'The National Register form says it is a timber-framed structure')},
+ 'chesterville-brick-house':{'built_as':('store with a dwelling', 'The National Register form says its plan reflects its use as a commercial building'), 'material':('brick', 'The National Register form says it is a brick building moved in 1973')},
+ 'fort-garrison-stevenson':{'built_as':('frontier fort', 'The National Register form says it served as a stronghold for rangers'), 'material':('fieldstone', 'The National Register form says the fort is of fieldstone')},
+ 'fugate-house-ruins-monkton':{'material':('stone', 'The Oxford Tree-Ring Laboratory calls it a one-story stone house')},
+ 'hager-house-hagerstown':{'material':('fieldstone', "The city's museum page says the walls are 22 inches of uncut fieldstone"), 'now':('city museum', "The city's page lists tours of the house")},
+ 'hilleary-house-bladensburg':{'material':('sandstone', 'The National Register form says the walls are broken sandstone, once stuccoed')},
+ 'hogshead-artisans-house-annapolis':{'material':('wood', 'The National Register form says the walls are beaded weatherboards')},
+ 'hopeful-unity-worton':{'material':('brick', 'The National Register form says the house is constructed of brick')},
+ 'larkins-hill-farm-harwood':{'material':('brick', 'The National Register form says the gambrel-roofed house is brick')},
+ 'leggs-dependence-stevensville':{'material':('brick', 'The National Register form says it is brick, all-header bond on the creek side')},
+ 'lloyd-street-synagogue-baltimore':{'cost':('$20,000', 'The National Register form says the building cost 20,000 dollars'), 'material':('brick', 'The National Register form says it is an American common bond brick building'), 'style':('Greek Revival', 'Wikipedia says it was designed in the fashionable Greek Revival style')},
+ 'manokin-presbyterian-church-princess-anne':{'material':('brick', 'The National Register form says the walls of 1765 are Flemish bond brick')},
+ 'marshall-hall-ruins-bryans-road':{'fire':('1981 ruin', 'The National Park Service page says fire gutted the house in 1981'), 'material':('brick', 'The National Register form says the house is Flemish bond brick')},
+ 'maryland-inn-annapolis':{'material':('brick', 'Wikipedia quotes an advertisement of 1782 for an elegant brick house')},
+ 'mcdowell-hall-st-johns-college':{'built_as':("governor's mansion", 'SAH Archipedia says it was begun as a house for Governor Thomas Bladen'), 'fire':('1909-02-20 rebuilt', "St. John's College says the fire of February 20, 1909 destroyed the upper two floors"), 'material':('brick; brownstone', 'SAH Archipedia says Flemish bond brick with brown sandstone quoins')},
+ 'primrose-hill-annapolis':{'material':('brick', 'The National Register form says it is a brick dwelling of about 1760')},
+ 'readbourne-centreville':{'material':('brick', 'The National Register form says the house is brick in Flemish bond')},
+ 'reeds-creek-farm-centreville':{'material':('brick', 'The National Register form says the house is brick in Flemish bond')},
+ 'rose-hill-chestertown':{'material':('brick', 'The National Register form says the house is brick in three bonds')},
+ 'st-johns-broad-creek-fort-washington':{'material':('brick', 'The National Register form says it is a rectangular brick structure')},
+ 'the-ridge-derwood':{'material':('brick', 'The National Register form says it is a brick house measuring 36 by 30 feet')},
+ 'william-paca-house-annapolis':{'material':('brick', 'The National Register form says the house is brick, all-header bond on the street front'), 'now':('museum', 'Historic Annapolis lists house and garden tours')},
+}
