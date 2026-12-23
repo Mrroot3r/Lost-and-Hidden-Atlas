@@ -51,7 +51,7 @@ def put_facts(pid,got,how):
     """write the facts take() found, with the command's own words for how they are known; says so in one line"""
     if not got: return
     how=' '.join(str(how).split())
-    if len(how)<12: sys.exit('Nothing was recorded: the facts need the source too.')
+    if len(how)<12: sys.exit("Nothing was recorded: how it is known is too short ('%s', %d characters; a dozen at least). Name the source and what it says: 'Wikipedia: built of local limestone'."%(how,len(how)))
     f,n=put(pid,{k:(v,how) for k,v in got.items()})
     print('Facts recorded in %s for %s: %s.'%(f,pid,'; '.join('%s = %s'%kv for kv in got.items())))
 HINT='While the source is open, a fact it gives can ride along:  --fact <key> "<value>"  (any number; keys: %s; python3 tools/facts.py keys).'

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Checks that the two build steps that ask an outside service (drive.py: drive times from a routing server; padus.py:
-public-land status from a map service) can never stall a build. On December 11, 2026 the check on pull request #2108 sat
+"""Checks that the build steps that ask an outside service (drive.py: drive times from a routing server; padus.py:
+public-land status from a map service; topo_all.py --missing: old-map crops, since December 22, 2026) can never stall a build. On December 11, 2026 the check on pull request #2108 sat
 in "Build the site" for 29 minutes and was cancelled at the job's 30: the pull request brought 35 places whose answers
 were not in the saved files (its session could not reach either service), one of the services was slow, and each place
 was allowed three waits of 40 seconds. Now each step has a time budget for all its asking (ATLAS_NET_BUDGET seconds,
@@ -64,4 +64,38 @@ ok('the places are all still there, with no drive times made up',len(S)==8 and a
 ok('nothing is saved for a place that was not answered',not F.get('drive.json',{}).get('t'),F.get('drive.json'))
 rc,out,took,S,F=run('drive.py',{'ATLAS_OSRM_URL':LIVE,'ATLAS_NET_BUDGET':'60'})
 ok('drive.py with a routing server that answers records drive times for every place',rc==0 and all(s.get('dt') and list(s['dt'].values())[0]==[60,50.0] for s in S) and len(F.get('drive.json',{}).get('t',{}))==8,out[-200:])
+
+# topo_all.py --missing: the old-map crop for each place that has none. It asks the Geological Survey's list of maps for every such place and then
+# fetches a map. It had no budget: each place was allowed four waits of 60 seconds, so on a day the list answered 504 a pull request of 78 places
+# sat in "Build the site" until the check's 30 minutes ran out (pull request #2556, December 22, 2026). Now it has one (ATLAS_TOPO_BUDGET seconds,
+# 600 unless set, 0 for no limit), it stops asking after three places in a row got no answer, and what it did not get to waits for the next build.
+class G(BaseHTTPRequestHandler):
+    hits=0
+    def log_message(self,*a): pass
+    def do_GET(self):
+        G.hits+=1
+        if 'gone' in self.path: self.send_response(504); self.send_header('Content-Length','0'); self.end_headers(); return
+        b=json.dumps({'items':[]}).encode(); self.send_response(200); self.send_header('Content-Type','application/json'); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b)
+lst=HTTPServer(('127.0.0.1',0),G); threading.Thread(target=lst.serve_forever,daemon=True).start(); LIST='http://127.0.0.1:%d'%lst.server_address[1]
+TP=[dict(id='topo-place-%d'%i,name='Topo place %d'%i,lat=42.65+i*0.01,lon=-73.75-i*0.01,st='standing',cat='industry',tags=[],prec='exact') for i in range(8)]
+KEPT={'b':[1,2,3,4],'y':1903,'q':'Troy','sc':62500}
+def topo(env,old=None):
+    """run the step on eight places; old: ids that already have a crop on file. Returns exit code, output, seconds, meta.json, none.json"""
+    T=tempfile.mkdtemp(); os.makedirs(T+'/build/topo'); json.dump(TP,open(T+'/build/sites.json','w'))
+    if old: json.dump({i:KEPT for i in old},open(T+'/build/topo/meta.json','w'))
+    e=dict(os.environ); e.update(env); e['PYTHONPATH']=HERE; t=time.time()
+    try: r=subprocess.run([sys.executable,os.path.join(HERE,'topo_all.py'),'--missing'],cwd=T,env=e,capture_output=True,text=True,timeout=100); out=r.stdout+r.stderr; rc=r.returncode
+    except subprocess.TimeoutExpired: out='STILL RUNNING AFTER 100 s'; rc=-1
+    took=time.time()-t; rd=lambda f:json.load(open(T+'/build/topo/'+f)) if os.path.exists(T+'/build/topo/'+f) else None
+    m,n=rd('meta.json'),rd('none.json'); shutil.rmtree(T,ignore_errors=True); return rc,out,took,m,n
+rc,out,took,M,N=topo({'ATLAS_TNM_URL':DEAD+'/products','ATLAS_TOPO_BUDGET':'5'},old=['topo-place-0','topo-place-7'])
+ok('topo_all.py with a map list that never answers stops asking when its budget is spent, and ends well',rc==0 and took<40,'%.0f s, exit %s: %s'%(took,rc,out[-200:]))
+ok('it says how many places it did not get to, and that the next build asks again',bool(re.search(r'\b[1-6] place',out)) and 'next build' in out,out[-240:])
+ok('the crops already on file are all kept, the last place\'s too, though the step stopped before reaching it',M=={'topo-place-0':KEPT,'topo-place-7':KEPT},M)
+ok('nothing is remembered as "no old map" for a place whose question got no answer',not N,N)
+G.hits=0; rc,out,took,M,N=topo({'ATLAS_TNM_URL':LIST+'/gone','ATLAS_TOPO_BUDGET':'0'})
+ok('a list that answers 504 at once: after three places in a row it stops asking, budget or no budget',rc==0 and 0<G.hits<=12 and took<60,'%d questions in %.0f s, exit %s: %s'%(G.hits,took,rc,out[-160:]))
+ok('and says so','next build' in out and not N,out[-200:])
+G.hits=0; rc,out,took,M,N=topo({'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
+ok('a list that answers, with no map for the spot: every place is asked about once and remembered, so it is not asked again',rc==0 and G.hits==8 and len(N or {})==8,'%d questions, %s remembered: %s'%(G.hits,len(N or {}),out[-120:]))
 print('%d FAILED'%len(fails) if fails else 'network steps test passed'); sys.exit(1 if fails else 0)

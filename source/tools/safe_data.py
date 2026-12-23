@@ -131,8 +131,15 @@ def check_file(path,cache=None):
 
 def check_folder(folder):
     cache={}; bad=[]; files=sorted(glob.glob(os.path.join(folder,'data_*.py'))+glob.glob(os.path.join(folder,'bricks_*.py'))+glob.glob(os.path.join(folder,'hours_*.py'))+glob.glob(os.path.join(folder,'legos_*.py'))+glob.glob(os.path.join(folder,'archs_*.py'))+glob.glob(os.path.join(folder,'stones_*.py'))+glob.glob(os.path.join(folder,'built_*.py'))+glob.glob(os.path.join(folder,'lead_*.py'))+glob.glob(os.path.join(folder,'facts_*.py'))+glob.glob(os.path.join(folder,'pics_*.py')))
-    for f in files: bad+=check_file(f,cache)
-    return files,bad
+    # A list that was there when the folder was listed and is gone when it is read (several sessions can share one workspace, and another has just
+    # moved or renamed it) is no longer a list: it is passed over, here and by the tools that then load the lists, where it used to end the run
+    # in a bare FileNotFoundError (tools/safe_data_test.py).
+    kept=[]
+    for f in files:
+        if not os.path.exists(f): continue
+        try: bad+=check_file(f,cache); kept.append(f)
+        except FileNotFoundError: pass
+    return kept,bad
 
 def must(folder):
     """stop the program, saying why, unless every place list in the folder is only data. Call it before importing any."""

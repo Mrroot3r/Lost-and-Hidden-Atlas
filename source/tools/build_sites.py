@@ -27,6 +27,7 @@ BATCHES=[]; C=[]; PNC={}; BATCH_OF={}
 for f in sorted(glob.glob('tools/data_*.py')):
     name=os.path.basename(f)[:-3]
     if name in ('data_a','data_b'): continue
+    if not os.path.exists(f): continue      # gone since the folder was listed: another session sharing this workspace moved it (tools/safe_data.py)
     m=importlib.import_module(name)
     for need in ('BATCH','PLACES','PIN_NOTES'):
         if not hasattr(m,need): raise SystemExit(f'{name}.py must define {need} (see GUIDE.md section 4)')
@@ -214,4 +215,4 @@ steady.dump(sites,'build/sites.json',indent=1,ensure_ascii=False)      # whole o
 from collections import Counter
 print(len(sites),Counter(s['cat'] for s in sites),Counter(s['st'] for s in sites),Counter(s['prec'] for s in sites),Counter(s['reg'] for s in sites))
 miss=[e['i'] for e in E if e['i'] not in {r[0] for r in A} and e['i'] not in {b['p'] for b in B}]
-print('unused entries',miss)
+if miss!=[89,112]: print('unused entries',miss)      # two rows of the first sheet were never places; said only if that ever changes

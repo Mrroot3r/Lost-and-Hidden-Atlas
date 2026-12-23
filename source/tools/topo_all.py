@@ -1,8 +1,15 @@
-import json,urllib.request,urllib.parse,os,re,io,sys,time,base64
+import json,urllib.request,urllib.parse,os,re,io,sys,time,base64,socket
 sys.path.insert(0,'tools')
-from topocrop import crop
 from kindrule import family      # houses, mansions and bridges were the kind 'landmark' until December 21, 2026 and are still left out here
 UA={'User-Agent':'lost-hidden-atlas-research/1.0'}
+# All the asking of one run has a time budget (ATLAS_TOPO_BUDGET seconds, 600 unless set, 0 for no limit), as drive.py and padus.py have
+# (tools/netsteps_test.py). Until December 22, 2026 it had none: each place was allowed four waits of 60 seconds for the list of maps, and on
+# a day the list answered 504 a pull request of 78 places sat in "Build the site" until the check's 30 minutes ran out (#2556). When the
+# budget is spent, or three places in a row get no answer, the step stops asking; the places it did not get to have no old-map crop until
+# the next build, which asks again, as it always has for a place whose question failed. The crops already on file are kept either way.
+TNM=os.environ.get('ATLAS_TNM_URL','https://tnmaccess.nationalmap.gov/api/v1/products')
+BUDGET=float(os.environ.get('ATLAS_TOPO_BUDGET','600') or 0); T0=time.time(); left=lambda: (BUDGET-(time.time()-T0)) if BUDGET>0 else 1e9
+socket.setdefaulttimeout(120)      # a map that stops arriving half way is given up, not waited on for ever
 S=json.load(open('build/sites.json'))
 os.makedirs('cache/tnm',exist_ok=True); os.makedirs('cache/topo',exist_ok=True); os.makedirs('build/topo',exist_ok=True)
 OVR=json.load(open('src/topo_override.json')) if os.path.exists('src/topo_override.json') else {}
@@ -10,13 +17,16 @@ def tnm(lat,lon):
     key=f"{lat:.3f}_{lon:.3f}"; p=f'cache/tnm/{key}.json'
     if os.path.exists(p): return json.load(open(p))
     d=0.0005
-    u='https://tnmaccess.nationalmap.gov/api/v1/products?'+urllib.parse.urlencode({'datasets':'Historical Topographic Maps','bbox':f'{lon-d},{lat-d},{lon+d},{lat+d}','prodFormats':'GeoTIFF','max':100})
+    u=TNM+'?'+urllib.parse.urlencode({'datasets':'Historical Topographic Maps','bbox':f'{lon-d},{lat-d},{lon+d},{lat+d}','prodFormats':'GeoTIFF','max':100})
+    j=None
     for a in range(4):
+        if left()<=0: break
         try:
-            j=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60)); break
+            j=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=max(1,min(60,left())))); break
         except Exception as e:
-            time.sleep(3); j=None
-    if j is None: return []
+            j=None
+            if a<3 and left()>3: time.sleep(3)
+    if j is None: return None      # no answer: not the same as an answer with no maps in it, and not remembered
     items=[]
     for it in j.get('items',[]):
         m=re.search(r'_(\d{4})_(\d+)_geo\.tif$',it['downloadURL'])
@@ -39,6 +49,7 @@ def fetch(url):
     p='cache/topo/'+url.split('/')[-1]
     if not os.path.exists(p):
         for a in range(3):
+            if left()<=0: break
             try:
                 urllib.request.urlretrieve(url,p+'.part'); os.rename(p+'.part',p); break
             except Exception as e: time.sleep(3)
@@ -55,20 +66,29 @@ if sys.argv[1:2]==['--missing']:
 else: only=set(sys.argv[1:])
 def none(s,why): NONE[s['id']]='%.5f,%.5f'%(s['lat'],s['lon']); print(why,s['id'])
 old=json.load(open('build/topo/meta.json')) if os.path.exists('build/topo/meta.json') else {}
+stop=''; missed=0; quiet=0      # why the asking stopped; places left without a crop this time; places in a row that got no answer
 for s in S:
     if family(s['cat'])=='landmark': continue
     if only and s['id'] not in only:
         if s['id'] in old: meta[s['id']]=old[s['id']]
         continue
-    it=pick(tnm(s['lat'],s['lon']),s)
-    if not it:
-        if os.path.exists(f"cache/tnm/{s['lat']:.3f}_{s['lon']:.3f}.json"): none(s,'no map')      # the map list answered and had nothing; a failed request is not remembered
-        else: print('map list did not answer',s['id'])
+    # the loop goes on to the end even after the asking has stopped: the places after this one keep the crops they have (the lines above)
+    if not stop and left()<=0: stop='the %d s for asking ran out'%BUDGET
+    if stop: missed+=1; continue
+    items=tnm(s['lat'],s['lon'])
+    if items is None:
+        print('map list did not answer',s['id']); missed+=1; quiet+=1
+        if quiet>=3: stop='the list of maps did not answer for three places in a row'
+        elif left()<=0: stop='the %d s for asking ran out'%BUDGET
         continue
+    quiet=0
+    it=pick(items,s)
+    if not it: none(s,'no map'); continue      # the map list answered and had nothing; a failed request is not remembered
     tif=fetch(it['url'])
-    if not tif: print('dl fail',s['id']); continue
+    if not tif: print('dl fail',s['id']); missed+=1; continue
     hw=1200 if s['prec']=='area' else 800
     try:
+        from topocrop import crop      # asked for here: it needs rasterio, which the steps above do not
         im,bb=crop(tif,s['lat'],s['lon'],hw,512)
     except Exception as e:
         print('crop fail',s['id'],e); continue
@@ -81,4 +101,5 @@ for s in S:
     print(s['id'],it['year'],quad,os.path.getsize(f"build/topo/{s['id']}.webp"))
 json.dump(meta,open('build/topo/meta.json','w'))
 json.dump(dict(sorted(NONE.items())),open(NF,'w'))
+if missed: print('WARNING: %d place%s got no old-map crop this time (%s); the next build asks again'%(missed,'' if missed==1 else 's',stop or 'the list of maps or the map itself did not come'))
 print('done',len(meta))

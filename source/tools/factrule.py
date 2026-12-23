@@ -44,7 +44,9 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
 The numbers are kept raw. No arithmetic is done on them here, and nothing on the map explains a build time with them."""
 import re
 MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slate','fieldstone','cobblestone','stone','wood','log','canvas',
-           'adobe','tabby','earth','concrete','concrete block','cast iron','steel','terracotta','stucco','tile','glass')
+           'adobe','tabby','earth','concrete','concrete block','cast iron','steel','metal','terracotta','stucco','tile','glass','bluestone')
+# another way of writing one of them (a research pass of December 22, 2026 found each of these refused): wood shingles are walls of wood
+SAME_MATERIAL={'terra cotta':'terracotta','terra-cotta':'terracotta','wood shingle':'wood','wood shingles':'wood','shingle':'wood','shingles':'wood','wood frame':'wood','sheet metal':'metal','pressed metal':'metal','blue stone':'bluestone'}
 FIRE=('rebuilt','damaged','replaced','ruin')
 LOST=('demolished','fire','flood','storm','collapse','moved','other')
 MASONIC=('cornerstone','lodge','both')
@@ -81,7 +83,8 @@ def clean(key,value):
     v=_sp(value)
     if key=='material':
         out=[]
-        for p in (x.strip().lower() for x in v.split(';')):
+        for p in (re.sub(r'\s+',' ',x.strip().lower()) for x in v.split(';')):
+            p=SAME_MATERIAL.get(p,p)      # one spelling for one thing
             if p not in MATERIALS: return None
             if p not in out: out.append(p)
         return '; '.join(out) if out else None
@@ -135,7 +138,7 @@ def problem(key,v):
     c=clean(key,v[0])
     if c is None: return "%s='%s' cannot be kept: it takes %s. The value is a short code, so give the nearest that fits, and keep the source's own words (a second stone, a lining, how the fire went) in the how, the last argument: they are kept with the fact"%(key,str(v[0])[:60],KEYS[key])
     if str(v[0])!=c: return "%s='%s' must be written '%s' (tools/facts.py writes it so)"%(key,v[0],c)
-    if len(_sp(v[1]))<12: return "%s: say how it is known: the source and what it says, or the picture's address"%key
+    if len(_sp(v[1]))<12: return "%s: how it is known is too short ('%s', %d characters; a dozen at least). Name the source and what it says, 'Wikipedia: built of local limestone', or give the picture's address"%(key,_sp(v[1]),len(_sp(v[1])))
     return None
 
 def row_problem(row):

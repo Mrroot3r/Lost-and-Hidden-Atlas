@@ -299,7 +299,7 @@ def look(ref,st=None,name=None):
 
 if __name__=='__main__':
     a=sys.argv[1:]
-    if not a: sys.exit(__doc__)
+    if not a or a[0] in ('--help','-h','help'): sys.exit(__doc__)      # --help used to be read as a state and looked up
     os.chdir(W)
     if a[0]=='--ladder':
         for i,l in enumerate(ladder(a[1] if len(a)>1 else ''),1): print('%d. %s'%(i,l))

@@ -121,7 +121,7 @@ if __name__=='__main__':
     P+=list(B)
     for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
         nm=os.path.basename(f)[:-3]
-        if nm not in('data_a','data_b'): P+=list(getattr(importlib.import_module(nm),'PLACES',[]))
+        if nm not in('data_a','data_b') and os.path.exists(f): P+=list(getattr(importlib.import_module(nm),'PLACES',[]))      # a list gone since the folder was listed is passed over (tools/safe_data.py)
     byid={p['id']:p for p in P}; f=find(P,only=set(a) if a else None)
     for x in f: print('%4d m  %-5s %s  |  %s\n          "%s"  |  "%s"'%(round(x['m']),x['kind'],x['a'],x['b'],byid[x['a']]['name'],byid[x['b']]['name']))
     print('%d pair(s) of entries that look like one place and are not settled%s. (Landmark pins, lm-..., are compared by tools/check.py only.)'%(len(f),' for '+', '.join(a) if a else ''))

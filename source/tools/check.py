@@ -101,6 +101,7 @@ keys=set(); stamps=[]
 for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
     name=os.path.basename(f)[:-3]
     if name in('data_a','data_b'): continue
+    if not os.path.exists(f): continue      # gone since the folder was listed (tools/safe_data.py)
     m=importlib.import_module(name)
     for need in('BATCH','PLACES','PIN_NOTES'):
         if not hasattr(m,need): err.append(f'{name}: missing {need}')
@@ -350,6 +351,7 @@ for dp,dn,fn in (os.walk(REPO) if not WS else [x for _d in ('tools','src') for x
     for f in fn:
         if not f.endswith(('.md','.py','.js','.json','.html','.sh','.txt','.css','.yml','.java','.xml','.gradle','.properties')): continue
         p=os.path.join(dp,f)
+        if not os.path.exists(p): continue      # gone since the folder was walked (another session sharing the workspace moved it)
         if os.path.getsize(p)>3_000_000: continue
         for a in set(MAIL.findall(open(p,encoding='utf-8',errors='ignore').read())):
             if not any(o in a for o in OKMAIL) and not re.search(r'\.(png|jpg|webp|js|css)$',a): err.append(f'{os.path.relpath(p,_rb)}: contains what looks like an email address ({a})')
