@@ -1,0 +1,28 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'alki-point-light':{'height':('37 ft', 'Wikipedia: a 37-foot octagonal tower')},
+ 'browns-point-light-tacoma':{'height':('34 ft', 'Lighthousefriends.com: a 34-foot concrete tower'), 'material':('concrete', 'National Register form: a concrete tower'), 'style':('Modernistic', 'Wikipedia: architectural style Modernistic')},
+ 'burrows-island-light-anacortes':{'height':('34 ft', 'Wikipedia: a 34-foot tower'), 'material':('wood', 'Lighthousefriends.com: a square wooden tower on the fog signal building')},
+ 'bush-point-light-whidbey-island':{'cost':('$6,197', 'Lighthousefriends.com: finished in 1933 for 6,197 dollars'), 'material':('concrete', 'Lighthousefriends.com: a tower of reinforced concrete')},
+ 'cape-disappointment-light':{'height':('53 ft', 'Lighthousefriends.com: a 53-foot tower')},
+ 'cape-flattery-light-tatoosh-island':{'height':('65 ft', 'Wikipedia: a 65 ft tower'), 'material':('sandstone; brick', 'Lighthousefriends.com: a brick tower rising through a sandstone dwelling')},
+ 'cattle-point-light-san-juan-island':{'height':('34 ft', 'Wikipedia: a 34 ft octagonal concrete tower'), 'material':('concrete', 'Wikipedia: a 34 ft octagonal concrete tower')},
+ 'destruction-island-light':{'height':('94 ft', 'Wikipedia: a 94 ft conical tower (Lighthousefriends.com says 92)')},
+ 'dofflemyer-point-light-olympia':{'height':('30 ft', 'National Register form: a 30-foot-high white concrete eight-sided pyramidal structure'), 'material':('concrete', 'National Register form: a 30-foot-high white concrete eight-sided pyramidal structure')},
+ 'ediz-hook-light-port-angeles':{'built_as':('lighthouse and fog signal building', 'Lighthousefriends.com: a fog signal building with an attached octagonal light tower'), 'cost':('$9,381', 'Lighthousefriends.com: completed in 1908 at a cost of 9,381 dollars'), 'now':('private house', 'Wikipedia: a private residence since 1946')},
+ 'grays-harbor-light-westport':{'height':('107 ft', 'Wikipedia: 107 ft, the tallest lighthouse in Washington'), 'material':('brick; sandstone', 'Wikipedia: brick walls coated with cement on a sandstone foundation'), 'style':('Italianate', 'National Register record: Italianate')},
+ 'lightship-swiftsure-seattle':{'material':('steel', 'Wikipedia: a steel-hulled lightship'), 'now':('museum ship', 'Northwest Seaport: a museum ship')},
+ 'lime-kiln-light-san-juan-island':{'height':('38 ft', 'Wikipedia: a 38 ft octagonal concrete tower'), 'material':('concrete', 'National Register form: an octagonal concrete tower engaged in a concrete fog signal building')},
+ 'marrowstone-point-light':{'cost':('$1,112', 'Lighthousefriends.com: the 1917 fog signal building cost 1,112 dollars'), 'material':('concrete', 'Lighthousefriends.com: a square cement building')},
+ 'mukilteo-light':{'height':('38 ft', 'Lighthousefriends.com: a 38-foot tower'), 'material':('wood', 'Wikipedia: built of wood'), 'now':('museum', 'Wikipedia: museum exhibits run by the Mukilteo Historical Society')},
+ 'new-dungeness-light-sequim':{'height':('63 ft', 'National Register form: the tower was shortened to a height of 63 feet'), 'material':('sandstone; brick', 'National Register form: sandstone blocks for the house and brick for the tower'), 'trail_len':('11 mi', 'Dungeness National Wildlife Refuge page: about 11 miles round trip to the lighthouse'), 'trail_way':('round trip', 'Dungeness National Wildlife Refuge page: about 11 miles round trip to the lighthouse')},
+ 'north-head-light-ilwaco':{'height':('65 ft', 'Wikipedia: a 65 ft tower'), 'material':('brick', 'Lighthousefriends.com: brick with a plaster overlay')},
+ 'orchard-point-light-manchester':{'cost':('$3,280', 'Elinor DeWire: built for 3,280 dollars'), 'height':('20 ft', 'Elinor DeWire: a 20-foot pyramidal tower of reinforced concrete'), 'material':('concrete', 'Elinor DeWire: a 20-foot pyramidal tower of reinforced concrete')},
+ 'patos-island-light':{'height':('38 ft', 'Wikipedia: a 38-foot tower'), 'material':('wood', 'National Register form: a wood framed structure of Greek cross plan')},
+ 'point-no-point-light-hansville':{'height':('30 ft', 'Wikipedia: a 30 ft brick and stucco tower'), 'material':('brick; stucco', 'Wikipedia: a 30 ft brick and stucco tower')},
+ 'point-robinson-light-maury-island':{'height':('38 ft', 'Wikipedia: a 38 ft tower'), 'style':('Colonial Revival; Classical Revival', 'National Register record: Colonial Revival, Classical Revival')},
+ 'slip-point-light-keepers-house':{'built_as':("lighthouse keepers' house", "Lighthousefriends.com: the keepers' duplex")},
+ 'turn-point-light-stuart-island':{'height':('16 ft', 'Lighthouse Directory: a 16 ft concrete tower'), 'material':('concrete', 'Wikipedia: a square concrete tower was added in 1936')},
+ 'west-point-light-seattle':{'cost':('$25,000', 'Wikipedia: built at a cost of 25,000 dollars'), 'height':('23 ft', 'Wikipedia: a 23-foot lighthouse'), 'material':('brick; stucco', 'National Register form: square stuccoed brick masonry tower')},
+}
