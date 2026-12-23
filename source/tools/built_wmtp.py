@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'blessing-masonic-lodge-411':('', '', '', '', 'Looked: Wikipedia and HMdb: built c. 1875, moved 1907; no cornerstone or finish date.', ''),
+ 'bonham-house-flat-grove-saluda':('', '', '', '', 'Later: Wikipedia answered HTTP 429; Register record not opened.', ''),
+ 'cloverfields-queenstown-md':('', '', '', '', 'Later: Tree-ring report dendrochronology.com answered 404; the foundation page gave no dates.', ''),
+ 'cote-round-barn-dunseith':('', '', '', '', 'Looked: Register form: barn built in 1943, the year the Cotes bought the farm; no months.', ''),
+ 'denton-house-new-hyde-park':('', '', '', '', "Looked: Wikipedia: completed 1795 (year only, no source for days); the 1991 date is the McDonald's opening.", ''),
+ 'devils-millhopper-gainesville':('', '', '', '', 'Later: Florida State Parks history page answered HTTP 403.', ''),
+ 'fuller-bemis-house-waltham':('', '', '', '', 'Later: Register form PDF 89001495 answered HTTP 504; Wikipedia read gives only 1776.', ''),
+ 'green-county-courthouse-monroe':('', '', '', '', "Looked: Register form: 'constructed in 1891'; no cornerstone or finish date.", ''),
+ 'hartford-hall-valhalla':('', '', '1932', 'completed', "Wikipedia on the John Hartford House: designed by Mann and MacNeille and 'completed in 1932'; no start given.", ''),
+ 'mcclellan-house-georgetown-co':('', '', '', '', 'Looked: Register form: built between 1864 and 1866 by Erskine McClellan; no dates.', ''),
+ 'new-dorp-light-staten-island':('', '', '1856', 'completed', "Wikipedia on New Dorp Light: funds approved August 31, 1852 and 'the structure was completed in 1856'; no start given.", 'Lighthousefriends.com quotes an 1855 report: contract dated June 11, 1855, work to be completed October 25, 1855 (a plan, not a finish).'),
+ 'odd-fellows-rebekah-hall-cornish-me':('', '', '', '', "Looked: Register nomination form: 'built in 1902'; no start or finish dates.", ''),
+ 'old-marine-hospital-charleston':('', '', '', '', "Looked: NHL nomination form and Wikipedia: 'Built 1831-33' only; no cornerstone, start or finish dates.", ''),
+ 'point-hueneme-light':('', '', '1940-12', 'completed', "Lighthousefriends.com: the new art moderne tower 'was completed in December 1940'; no start date for the tower itself is given (the February 4, 1939 groundbreaking it names was for the harbor).", 'Wikipedia says the extant lighthouse was completed in 1941.'),
+ 'pont-du-sault-saint-adalbert':('', '', '', '', "Looked: pontscouverts.com (French): 'Construction : 1943'; no month or day.", ''),
+ 'pythian-temple-theater-columbus':('', '', '1926', 'opened', "Wikipedia (York Rite Masonic Temple / Pythian Temple page): financed by the Knights of Pythias and 'opened in 1926'; no start given.", ''),
+ 'quartz-hill-lookout-fort-jones':('', '', '', '', 'Later: californialookouts.weebly.com answered HTTP 403.', ''),
+ 'redwood-library-newport':('', '', '1750-03', 'completed', "Wikipedia: the building, designed by Peter Harrison, was 'completed in March 1750'; the same page says it was constructed between 1748 and 1750, which gives no start day.", ''),
+ 'sampson-white-joiner-shop-duxbury':('', '', '', '', 'Later: NPS executive summary PDF answered HTTP 504; the Delaware news page gives only a painted 1789.', ''),
+ 'st-francis-inn-st-augustine':('', '', '', '', "Looked: HMdb marker and the inn's own site: 'Built 1791' only.", ''),
+ 'stewart-covered-bridge-cottage-grove':('', '', '', '', "Looked: Wikipedia and the NPS Register record page: only 'completed in 1930', no day or start.", ''),
+ 'vernon-parish-courthouse-leesville':('', '', '', '', "Looked: Register form text and courthouses.co: 'Built 1909-1910' (and a different 1907-1909 for the third courthouse); no cornerstone or finish day.", ''),
+ 'windmill-point-light-detroit':('', '', '1933-04-01', 'opened', "Lighthousefriends.com on Windmill Point Light: 'On April 1, 1933, the present ... lighthouse commenced operation right next to the river'; the page gives no start for this tower (its May 1875 to October 1875 dates are the earlier lighthouse).", ''),
+}
