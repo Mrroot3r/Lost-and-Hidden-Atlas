@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'beavertail-light-jamestown':{'material':('granite', 'Wikipedia: made of granite')},
+ 'block-island-north-light-new-shoreham':{'cost':('$15,000', 'Lighthousefriends.com: Congress gave this sum in 1866'), 'material':('granite; cast iron', 'National Register form: 18-inch granite, tower of three-quarter-inch iron')},
+ 'block-island-southeast-light':{'height':('67 ft', 'National Register form'), 'material':('brick; granite; cast iron', 'National Register form'), 'style':('High Victorian Gothic', 'National Register form')},
+ 'bristol-ferry-light-bristol':{'material':('brick', 'Wikipedia; Lighthousefriends.com'), 'now':('private house, let by the night', 'Lighthousefriends.com; Lighthouse Directory')},
+ 'bullocks-point-light-east-providence':{'lost':('1939 demolished', 'Wikipedia: wrecked in the 1938 hurricane, the house demolished in 1939')},
+ 'castle-hill-light-newport':{'height':('34 ft', 'Lighthouse Directory'), 'material':('granite', 'Lighthouse Directory: granite tower'), 'style':('Romanesque', 'National Register record')},
+ 'conanicut-island-light-jamestown':{'material':('wood', 'Lighthousefriends.com: wooden two-story dwelling with tower'), 'now':('private house', "Wikipedia's article: now a private residence"), 'style':('Late Gothic Revival', "Wikipedia's article names the style")},
+ 'dutch-island-light-jamestown':{'height':('42 ft', 'Wikipedia: a new 42-foot brick tower in 1857'), 'material':('brick', 'Wikipedia: 42-foot brick tower')},
+ 'fuller-rock-light-providence':{'lost':('1923-02-04 other', 'Wikipedia: gas tanks exploded and the tower was destroyed')},
+ 'gull-rocks-light-newport':{'lost':('c1960 fire', 'Lighthousefriends.com: the dwelling was burned by contractors in July 1961; Wikipedia says demolished in 1960')},
+ 'hog-island-shoal-light-portsmouth':{'height':('60 ft', 'Lighthousefriends.com'), 'material':('cast iron', 'Lighthouse Directory')},
+ 'ida-lewis-rock-light-newport':{'now':('yacht club', 'National Register form'), 'style':('Greek Revival', 'National Register form')},
+ 'musselbed-shoals-light-portsmouth':{'lost':('1939 demolished', 'Wikipedia: damaged in the 1938 hurricane and demolished in 1939')},
+ 'nayatt-point-light-barrington':{'material':('brick; stone', 'Lighthousefriends.com: stone dwelling of 1828; Wikipedia: brick tower'), 'now':('private house', 'Lighthousefriends.com')},
+ 'newport-harbor-light-goat-island':{'material':('granite', 'Lighthousefriends.com: granite tower')},
+ 'pomham-beacon-east-providence':{'height':('25 ft', 'Lighthouse Directory'), 'material':('stone', 'Lighthouse Directory: conical stone tower')},
+ 'pomham-rocks-light-east-providence':{'material':('wood', 'Lighthouse Directory')},
+ 'poplar-point-light-north-kingstown':{'material':('wood; stone', "Wikipedia: stone keeper's dwelling and wooden tower"), 'now':('private house', 'Wikipedia: altered by later owners; the Lighthouse Directory: private')},
+ 'rose-island-light-newport':{'material':('wood', 'Wikipedia; Lighthousefriends.com: wood-framed')},
+ 'sakonnet-light-little-compton':{'height':('66 ft', 'National Register form: caisson and tower together'), 'material':('cast iron', 'National Register form')},
+ 'sandy-point-light-prudence-island-ri':{'material':('granite', 'Lighthousefriends.com: granite blocks')},
+ 'wickford-harbor-light-north-kingstown':{'lost':('1930 demolished', 'Wikipedia: torn down in 1930')},
+}
