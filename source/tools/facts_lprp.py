@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'acadian-house-guilford':{'material':('wood', 'The Register form: a two and a half story clapboard house')},
+ 'buckingham-house-milford':{'material':('wood', 'The Register form: the front has very wide beaded clapboards')},
+ 'denison-homestead-mystic':{'material':('wood', 'The Register form: a well maintained 1717 shingled house')},
+ 'eells-stow-house-milford':{'fire':('1910 damaged', 'The Register form: after a fire in 1910 the floor of the front room was raised'), 'material':('wood', 'The Register form: a gable-roofed frame dwelling with clapboards')},
+ 'elisha-bushnell-house-old-saybrook':{'material':('wood', 'The Register form: exterior walls of clapboards on a frame')},
+ 'harrison-house-branford':{'material':('wood', 'The Register form: a two and a half story clapboard salt box')},
+ 'hoyt-barnum-house-stamford':{'material':('wood', 'The Register form: a small wood frame farmhouse, clapboard on three sides and shingle on the west')},
+ 'hyland-house-guilford':{'material':('wood', 'The Register form: the plank constructed house is clapboard sided')},
+ 'john-glover-house-newtown':{'material':('wood', 'The Register form: a wood house with a wood-shingled gable roof')},
+ 'john-randall-house-north-stonington':{'material':('wood', 'The Register form: a gable-roofed frame dwelling covered with aged wooden shingles')},
+ 'john-whittlesey-jr-house-old-saybrook':{'material':('wood', 'The Register form: a frame dwelling, sided with clapboard')},
+ 'jonathan-murray-house-madison':{'material':('wood', 'The Register form: a two-story clapboard structure on a stone foundation')},
+ 'nehemiah-royce-house-wallingford':{'material':('wood', 'The Register form: clapboarded walls, most of the clapboards not original')},
+ 'parker-house-old-saybrook':{'material':('wood', 'The Register form: exterior siding of clapboards')},
+ 'pelatiah-leete-house-guilford':{'material':('wood', 'The Register form: a clapboard sided frame house')},
+ 'pond-weed-house-darien':{'material':('wood', 'The Register form: a frame house, the siding beaded clapboards')},
+ 'pratt-house-essex':{'material':('wood', 'The Register form: a gable-roofed frame dwelling sheathed in clapboards')},
+ 'putnam-cottage-greenwich':{'material':('wood', 'The Register form: an 18th-century Connecticut frame dwelling')},
+ 'solomon-goffe-house-meriden':{'material':('wood', 'The Register form: a gambrel-roofed 18th-century frame dwelling'), 'now':('museum', 'The state tourism listing: a historic house museum owned by the City of Meriden')},
+ 'strong-porter-house-coventry':{'material':('wood', 'The Register form: a 2 1/2-story clapboarded house')},
+ 'thomas-lee-house-east-lyme':{'material':('wood', 'The Register form: the outside clapboards are riven oak and unpainted')},
+ 'thomas-lyon-house-greenwich':{'material':('wood', 'The Register form: a two-story frame building with shingled walls')},
+}
