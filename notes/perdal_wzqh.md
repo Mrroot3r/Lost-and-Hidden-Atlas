@@ -13,32 +13,10 @@ Read with `form.py` (the Register forms, all with text), the 2022 addition to th
 Not checked: nothing was seen on the ground. At Judson College no source since the sale of April 2026 says building by building what still stands. The Todd House in Plantersville was matched by position and roof shape only. The Burwell house's nomination would not open and no recent photograph of it was found. The builder's year for the Scott home and for the Sprott store is not known, and the pages say so. Whether the Beloit community center has opened again, and whether the repairs at the old jail were done, was not confirmed. Red brick was left open at Plantersville, the Burwell house and the Carnegie library. The Skinner House (87001418) was left out because it stands behind trees on private land and may not show from the road; its row stays in `selma_dmyh`.
 
 ## Leads
-Places you read about and could not finish. The first twenty-two have been read about and located, with the pin matched to a roof on the aerial, and need only a write-up and a fresh look at the pin.
+Places you read about and could not finish. (Twenty-two that stood first here were added in the batch `perry_hvtc`.)
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Uniontown Historic District | Uniontown, AL (32.45059, -87.51438) | Register 00000137; cotton town rebuilt after a fire of the 1880s, with notable churches, old houses and a cemetery; roofs checked on the July 2025 aerial | A write-up as one town entry |
-| Old Uniontown Methodist Church | Uniontown, AL (32.45283, -87.51486) | Red brick Greek Revival church of 1857 to 1858; closed in 2025, being made into a music venue in 2026 (Black Belt News Network) | A write-up |
-| First Colored Missionary Baptist Church | Uniontown, AL (32.44808, -87.51145) | Towered red brick church of 1906 to 1907, for a freed people's congregation; photographed April 2026 (HMDB) | A write-up |
-| Church of the Holy Cross | Uniontown, AL (32.45153, -87.51708) | Red brick Episcopal church of 1900 to 1901; roof whole in July 2025 | A write-up; whether it still holds services |
-| Old Uniontown High School | Uniontown, AL (32.45719, -87.51221) | Roofless school shell of 1925 with a painted bird on its wall (Abandoned Alabama, 2022); walls stand on the July 2025 aerial | A write-up; the owner |
-| Westwood | Uniontown, AL (32.45971, -87.51465) | Register 74000433, 84000719 and 84000488; plantation house begun 1836 beside Highway 61, built by enslaved workers | A write-up |
-| Old Marion City Hall | Marion Military Institute, Marion, AL (32.62293, -87.32283) | Tiny law office of 1832 covered in sawn woodwork, then the city hall, moved to the campus in 1968; now a military hall of honor | A write-up; hours |
-| Lea House | 302 West Green Street, Marion, AL (32.63369, -87.32167) | House of the 1830s where Sam Houston was married in 1840 | A write-up |
-| Reverie | Marion, AL (32.63184, -87.32049) | Mansion of 1858, a Union headquarters, called a privately owned house museum by the Encyclopedia of Alabama in 2026 | A write-up; the owner's own word on tours |
-| Marion Presbyterian Church | Marion, AL (32.63124, -87.31867) | Brick church of 1872 to 1877 with a battlemented tower | A write-up |
-| Marion United Methodist Church | Marion, AL (32.63451, -87.31893) | Brick Gothic church of 1882 to 1887 with a patterned slate roof | A write-up |
-| Berean Baptist Church | Marion, AL (32.62871, -87.31871) | Freed people's church of 1873, remodeled and faced in brick in 1951 | A write-up |
-| Smith Building | Washington Street, Marion, AL (32.63295, -87.31933) | Store of the 1880s on the square, rescued with its roof falling in and made a gallery | A write-up; whether the gallery still runs |
-| Lockett-Martin House | Marion, AL (32.63094, -87.32336) | House of about 1840 tied to the story of the first Confederate flag | A write-up |
-| Old Marion Depot | Marion, AL (32.61801, -87.31760) | Brick depot of 1907, restored in 1998, home of the chamber of commerce | A write-up |
-| Henry House | south of Marion, AL (32.61005, -87.31839) | Register 86002744; columned house of 1846 to 1850, restored. The state's list also calls it Myrtle Hall, but no other source does | A write-up |
-| Gus Mitchell Store and Fellowship Hall | Vilula, AL (32.54973, -87.27054) | Country store with its own dance hall beside it, by 1924 to 1957; photographed April 2026 (HMDB) | A write-up |
-| Heiberger Post Office | Heiberger, AL (32.75993, -87.28568) | Tiny white country post office of about 1895, moved in 1904, closed in 1959 | A write-up |
-| Heiberger Methodist Church | Heiberger, AL (32.77481, -87.27670) | Country church of 1906 to 1909 with an unpainted wooden inside | A write-up; service times |
-| The Camellias | south of Marion, AL (32.58612, -87.30820) | House of the early 1830s with a log dogtrot cabin behind it | A write-up |
-| Bryand Brand House | Folsom, AL (32.67413, -87.39616) | Register 10000523; planter's house of about 1845, moved in 1978, seen only across a field | A write-up |
-| President's House, Marion Military Institute | Marion, AL (32.62511, -87.32024) | Register 79000401; columned house of 1912, still the president's quarters | A write-up |
 | Fairhope Plantation | Uniontown, AL (32.44544, -87.49102) | Register 92000630; Gothic plantation house of 1857 to 1861. Rural Southwest Alabama says it cannot be seen from the highway and the drive is private | A lawful way to see it |
 | Lillie Grove Missionary Baptist Church | southeast of Marion, AL (32.52354, -87.21754) | Church of 1934 with a cemetery and a marker (HMDB 297114) | A second source; what the walls are |
 | Ocmulgee Baptist Church, Perry County | east of Marion, AL (32.53128, -87.10354) | Congregation of 1820 with an early graveyard; the aerial shows a large modern complex | What is left of the old church |
