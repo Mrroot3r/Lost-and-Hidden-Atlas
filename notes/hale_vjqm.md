@@ -25,26 +25,11 @@ Places read about while doing this batch and not added. The first thirteen were 
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Gayle-Tunstall House | Main Street, Greensboro (32.70352, -87.59936) | Red brick house of the 1820s with a marker in front, tied to the diary of Sarah Haynsworth Gayle. Researched in full, pin seen on the aerial. | Only the writing up |
-| Governor Seay's Law Office (Hale County Library) | Main Street, Greensboro (32.70398, -87.59311) | Small law office of the 1870s with a tall false front, given to the town as a library in 1925. Researched in full. | Only the writing up |
-| Salem Baptist Church | Greensboro (32.70743, -87.58918) | Large brick church that Black Baptists began in 1895; state register since 1992. Researched in full. | A street picture; the writing up |
-| Woodlawn (Drake-Northrup House) | Main Street, Greensboro (32.70267, -87.58867) | The Register form calls its design unique in the state. Seen from Main Street. Researched in full. | Only the writing up |
-| Hobson Bethel Methodist Church | Newbern (32.59455, -87.53341) | White church of 1884 with a corner steeple. Researched in full. | Only the writing up |
-| Chantilly | Newbern (32.59781, -87.53373) | House more than 150 years old, moved nine miles from Greensboro; federal survey drawings. Researched in full. | Only the writing up |
-| White-Morrisette House | Newbern (32.58953, -87.53350) | House of 1890 built by the village merchant, now the headquarters of Auburn's Rural Studio. Researched in full. | Only the writing up |
-| Bank of Newbern (Newbern Library) | Newbern (32.59858, -87.53328) | One-room brick bank of 1906, now a library. Researched in full. | Only the writing up |
-| Alfred Hatch Place and the lost French town of Arcola | Arcola (32.56656, -87.76997) | The one brick plantation house known in the Canebrake, on the ground of a town founded by Napoleonic exiles. About 240 yards from the road. Researched in full. | How much shows from the road |
-| Battersea | Gallion (32.51066, -87.70273) | Plantation house with a log house inside it; photographed from the road in 2011. Researched in full. | Only the writing up |
 | Freetown | Gallion (32.49346, -87.66698) | Town founded by freed families in 1867. The old Bethlehem church burned in 2022, so a marker and the church ground are what is left. | Whether that is enough to see |
-| Emory School (Tunstall School) | Cedarville (32.61279, -87.69667) | Rosenwald school of about 1915, standing close to a paved county road. Researched in full. | Only the writing up |
-| Akron Presbyterian Church | Akron (32.87558, -87.73782) | Wooden Gothic church with a battlemented corner tower. Researched in full. | Only the writing up |
-| First United Methodist Church | 1404 Main Street, Greensboro (32.70447, -87.59586) | Brick, 1908, by John A. Straiton, with exact dates and cost. | Any picture of it |
 | Elm Ridge; Payne House (Atkins' Ridge) | Greensboro (32.72301, -87.62952; 32.69073, -87.57683) | Two raised plantation cottages on the Register, near Highways 14 and 61. | How much shows from the road |
 | Walthall House | Newbern (32.59439, -87.53227) | Federal survey of 1936: planned by a widow to suit herself. | A source that ties the house on the aerial to the name |
 | Bermuda Hill; Millwood; St. James Presbyterian Church; Oak Grove Baptist Church | Prairieville; Greensboro; Moundville; Gallion | Two Register houses and two Black churches on the state register, all standing by the aerial. | Whether the houses show from a public road; histories of the churches |
-| Johnston-Torbert House; Poellinitz House | 1101 and 1001 South Street, Greensboro | District form: a brick Federal house of about 1825 and a frame one of about 1830. | Whether they stand, and pins |
 | Webb-Bonds-Bamberg House | 504 Main Street, Greensboro (32.70420, -87.58619) | House of about 1855 with six big square columns; federal survey pictures of 1935 show a carriage house and quarters. | A present picture |
-| Snedecor-Walton-Washburn House | 802 Main Street, Greensboro | Raised cottage of about 1867 to 1870 built by the maker of the old county maps. | A present picture and a pin |
 | Greensboro Cotton Oil Mill | East of Jones Street, Greensboro (about 32.6998, -87.6064) | Founded 1902 (Yerby, page 196). Long old foundations show on the aerial there. | What the foundations are; a fire insurance map would settle it |
 | Stokes graveyard | Northern edge of Greensboro | The first burying ground, burials from 1827; toppled tombs in 1908 (Yerby). | Position and owner |
 | Old French Graveyard | About 8 miles west of Greensboro on the Sawyerville road | Graves of French exiles, photographed in 1908 (Yerby, page 141). | Position, owner, whether stones are left |
