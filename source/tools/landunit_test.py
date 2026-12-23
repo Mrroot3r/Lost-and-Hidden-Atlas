@@ -40,4 +40,28 @@ ok('pincheck.py reads the answer with it',"landunit" in src and ".json().get('fe
 src=open(os.path.join(HERE,'parking.py'),encoding='utf-8').read()
 ok('parking.py reads the land under a lot the same way',"landunit" in src and ".get('features',[])" not in src)
 ok('parking.py ends quietly when its output is cut short (piped to head), and has a limit on its land questions',"SIGPIPE" in src and "LAND_BUDGET" in src)
+# The land service that sometimes does not answer (the rocks and caves pass, December 23, 2026: "the land lookup fails at random on
+# about a third of tiles"). From a machine with an open network it answered 82 of 82, so the fault is on the road to it and not in
+# the question: the pin check now asks up to three times, a pause between, says what the last failure was, and draws a failed
+# lookup as a failure, not in the green of public land.
+slept=[]; n=[0]
+def flaky():
+    n[0]+=1
+    if n[0]<3: raise OSError('Connection reset by peer')
+    return {'features':[F('Test State Forest','OA')]}
+ok('a lookup that fails twice and then answers gives the answer',L.ask(flaky,sleep=slept.append)=='Test State Forest (OA)' and n[0]==3,[n[0],slept])
+ok('with a pause before each new try',len(slept)==2 and all(x>0 for x in slept),slept)
+n[0]=0; del slept[:]
+def dead(): n[0]+=1; raise TimeoutError('timed out')
+w=L.ask(dead,sleep=slept.append)
+ok('one that never answers is asked three times and then called a failed lookup, with what the last failure was',n[0]==3 and w.startswith('land lookup failed') and 'TimeoutError' in w and '3' in w,w)
+ok('a failed lookup can be told from an answer, and is neither public land nor closed land',L.failed(w) and not L.failed('Test State Forest (OA)') and not L.failed(None) and not L.closed(w))
+n[0]=0
+def none(): n[0]+=1; return {'features':[]}
+ok('"no mapped unit here" is an answer: it is taken at once and not asked again',L.ask(none,sleep=slept.append) is None and n[0]==1,n[0])
+n[0]=0
+def busy(): n[0]+=1; return {'error':{'code':503,'message':'Service is starting'}}
+ok('a reply that is not the service\'s own is a failure too, and is asked again',L.failed(L.ask(busy,sleep=slept.append)) and n[0]==3,n[0])
+src=open(os.path.join(HERE,'pincheck.py'),encoding='utf-8').read()
+ok('the pin check asks through it, and tells a failed lookup from land',"landunit.ask(" in src and "landunit.failed(" in src and "except Exception: return 'land lookup failed'" not in src)
 print('%d FAILED'%len(fails) if fails else 'land unit test passed'); sys.exit(1 if fails else 0)

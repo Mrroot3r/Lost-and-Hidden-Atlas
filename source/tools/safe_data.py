@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """A place list is data, and this proves it before anything runs it.
+   python3 tools/safe_data.py <one list>    reads that list alone, wherever it is kept (a draft outside tools/ too)
    python3 tools/safe_data.py [folder]      reads every data_*.py, bricks_*.py, hours_*.py, legos_*.py, archs_*.py, stones_*.py, built_*.py, lead_*.py, facts_*.py and pics_*.py in the folder (default: this one)
 
 Why it exists. Research sessions write these files with nobody watching, their pull requests merge by themselves, and
@@ -43,8 +44,10 @@ def top_names(tree):
                 out.update(x.id for x in ast.walk(t) if isinstance(x,ast.Name))
     return out
 
-def check_file(path,cache=None):
-    """the problems in one file, as a list of lines; empty when the file is only data"""
+def check_file(path,cache=None,also=None,used=None):
+    """the problems in one file, as a list of lines; empty when the file is only data. A list imports only from lists in its
+    own folder. `also` names a second folder to look in for a list that is not there (the tools folder, for a draft checked by
+    name from somewhere else); the names of lists read from it are added to `used`. The build never passes it."""
     cache={} if cache is None else cache; name=os.path.basename(path); folder=os.path.dirname(path); bad=[]
     def no(node,why): bad.append('%s line %d: %s'%(name,getattr(node,'lineno',0),why))
     try: tree=ast.parse(open(path,encoding='utf-8').read(),name)
@@ -53,6 +56,9 @@ def check_file(path,cache=None):
     def exports(mod):
         if mod not in cache:
             f=os.path.join(folder,mod+'.py')
+            if also and not os.path.exists(f) and os.path.exists(os.path.join(also,mod+'.py')):
+                f=os.path.join(also,mod+'.py')
+                if used is not None and mod not in used: used.append(mod)
             try: cache[mod]=top_names(ast.parse(open(f,encoding='utf-8').read()))
             except Exception: cache[mod]=None
         return cache[mod]
@@ -150,9 +156,13 @@ def must(folder):
 
 if __name__=='__main__':
     folder=sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.abspath(__file__))
-    if os.path.isfile(folder): files,bad=[folder],check_file(folder,{})      # one list by name: until November 28, 2026 this said "0 place lists read", which read as a pass
+    used=[]
+    if os.path.isfile(folder):      # one list by name: until November 28, 2026 this said "0 place lists read", which read as a pass
+        here=os.path.dirname(os.path.abspath(__file__))      # a draft kept outside tools/: the lists it imports from (data_b, data_ma) are read from tools/
+        files,bad=[folder],check_file(folder,{},also=here if os.path.dirname(os.path.abspath(folder))!=here else None,used=used)
     elif not os.path.isdir(folder): sys.exit('%s is neither a folder nor a file'%folder)
     else: files,bad=check_folder(folder)
     for b in bad: print(b)
     print('%d place list%s read, %s'%(len(files),'' if len(files)==1 else 's','all of them only data' if not bad else '%d problem(s)'%len(bad)))
+    if used: print('(%s read from the tools folder, since %s not beside this file. The build reads a list only from tools/, with the lists it imports from beside it.)'%(' and '.join(used),'they are' if len(used)>1 else 'it is'))
     sys.exit(1 if bad else 0)

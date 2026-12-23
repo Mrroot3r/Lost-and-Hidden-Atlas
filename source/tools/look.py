@@ -7,6 +7,7 @@ at half_m 350: take the trailhead from the managing body's page or tools/parking
 import sys,io,os,math,requests
 from PIL import Image,ImageDraw
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from sheettext import say      # a label with a letter the sheet's letters lack (é) is written with the plain letter, not as an empty box
 from ortho import closest      # ortho(), and a step or two back where the close view has no picture
 PX=560
 def merc(la,lo): return lo*20037508.34/180, math.log(math.tan((90+la)*math.pi/360))*20037508.34/math.pi
@@ -32,7 +33,7 @@ for a in sys.argv[2:]:
     for k in range(1,6):
         col='#ff2d95' if k==3 else '#ffffff'
         d.line([k*step,0,k*step,PX],fill=col,width=1); d.line([0,k*step,PX,k*step],fill=col,width=1)
-    d.rectangle([0,0,PX,16],fill='#000'); d.text((4,2),f'{lab} {la},{lo} grid {h/3:.0f} m · {src}'[:92],fill='#fff')
+    d.rectangle([0,0,PX,16],fill='#000'); d.text((4,2),say(f'{lab} {la},{lo} grid {h/3:.0f} m · {src}'[:92]),fill='#fff')
     tiles.append(im)
 cols=min(3,len(tiles)); rows=math.ceil(len(tiles)/cols); sh=Image.new('RGB',(cols*PX,rows*PX),'#222')
 for k,im in enumerate(tiles): sh.paste(im,((k%cols)*PX,(k//cols)*PX))

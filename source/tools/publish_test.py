@@ -156,6 +156,29 @@ def run(clone, T):
     staged = git(r, 'diff --cached --name-only origin/main').split()
     check('the branch carries the session\'s own file and nothing else', staged == ['source/tools/zz_own.py'], staged)
 
+    # --- a branch name origin already has (the rocks and caves pass, December 23, 2026) ---
+    git(r, 'commit -q -m "t2"')
+    # 1. A name whose branch holds commits that are not in main: an earlier pull request's branch. Publishing to it used to go
+    #    all the way and end in a push refused as non-fast-forward. It stops at once, before the clone is moved off its branch.
+    git(up, 'checkout -q -b used main'); add(os.path.join(up, 'used.txt'), 'x'); git(up, 'add -A'); git(up, 'commit -q -m "an earlier pull request"'); git(up, 'checkout -q main')
+    c, o = sh('bash "%s/tools/publish.sh" "%s" used' % (ws, r), env=E)
+    check('a branch name origin already has, with commits of its own, stops the publish', c != 0 and 'STOP' in o and 'already has a branch named used' in o, o)
+    check('and it says to take a new name and never to force', 'new name' in o and 'force' in o.lower(), o)
+    check('nothing was moved: the clone is still on the branch it was on', git(r, 'rev-parse --abbrev-ref HEAD') == 't2')
+    # 2. A name made ahead of time, at a commit main has since left more than fifty commits behind, published from a shallow
+    #    clone. Fifty commits of history do not reach the old tip, so git could not see that it is behind the new one and
+    #    refused the push as "non-fast-forward". Publish now fetches the history between the two first.
+    git(up, 'branch early main')
+    for k in range(60): git(up, 'commit -q --allow-empty -m "main moves on %d"' % k)
+    git(T, 'clone -q --depth=1 "file://%s" r2' % up); r2 = os.path.join(T, 'r2')
+    c, o = sh('bash "%s/tools/publish.sh" "%s" early' % (ws, r2), env=E)
+    check('a name made ahead of time, which main has since left behind, does not stop the publish', c == 0 and 'STOP' not in o, o)
+    check('and the publish says the name was there already', 'already has a branch named early' in o, o)
+    git(r2, 'commit -q -m "early"')
+    c, o2 = sh('git push origin early', cwd=r2)
+    check('the push then goes through without force, from a shallow clone', c == 0, o2)
+    check('and origin\'s branch is the session\'s commit', git(up, 'rev-parse early') == git(r2, 'rev-parse HEAD'))
+
 
 if __name__ == '__main__':
     main()

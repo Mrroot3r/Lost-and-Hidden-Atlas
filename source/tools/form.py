@@ -26,7 +26,7 @@ old form says so. Look at the pin on the aerial (tools/pincheck.py) and search t
 And a listing that turns out gone, or to have nothing readable, is recorded so no session looks it up again:
    python3 tools/choose.py --skip <clone> <state> <number> gone|nosource|notwanted|onatlas "<why, or the Atlas id>"
 The web fetch tool will not open web.archive.org, so an archived copy is not a road: do not spend time on it."""
-import sys,os,re,json,html,subprocess,unicodedata
+import sys,os,re,json,html,subprocess,unicodedata,time
 HERE=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(HERE)
 UA={'User-Agent':'lost-hidden-atlas-research/1.0'}
 LABELS=['Title','National Register Information System ID','Applicable Criteria','Architectural Styles','Architects','Areas Of Significance','Periods Of Significance','Significant Years','Significant Names','Cultural Affiliations','Resource Type','Keywords','Note','Related Collections','Resource Format','File Size (bytes)','Date Published','Parks','Locations','Rating','Categories','Asset ID','Related Portals']
@@ -46,6 +46,11 @@ def parse_record(h):
     out['assets']=list(dict.fromkeys(re.findall(r'GetAsset/([0-9a-f]{8}-[0-9a-f-]{27})',h or '')))
     return out
 
+def restricted(rec):
+    """does the record say "Address Restricted"? The Park Service keeps back the forms of such listings (archaeological sites,
+    caves, rock art: places whose position it does not give out), and no state hands them out either. Five of them each sent a
+    session round every address for a form on December 23, 2026 (Lovelock Cave, Council Rocks, Burro Schmidt's Tunnel ...)."""
+    return bool(re.search(r'address\s+restricted',' '.join(str((rec or {}).get(k) or '') for k in ('Locations','Note')),re.I))
 def placeholder(t):
     """the one-page stand-in for a form that was never scanned, or nothing at all"""
     t=(t or '').strip(); return len(t)<400 or ('not yet been digitized' in t and len(t)<1500)
@@ -202,6 +207,7 @@ def ladder(u,why=''):
     return L
 
 # ---------------------------------------------------------------- the network half
+_pause=time.sleep
 def _get(u,timeout=90):
     import requests
     for k in range(2):
@@ -266,10 +272,62 @@ def living_places(st,name,loc,ref):
             if t: return t,u
     return None,'it has no page for this listing under %s (it covers historic districts far more than single buildings)'%U[0].rsplit('/',1)[0]
 
+# ---- Illinois (December 23, 2026). The Park Service has scanned few Illinois forms; the state keeps its own, and lists them in the
+# map service behind its historic-resources viewer ("Enter HARGIS" at dnrhistoric.illinois.gov/preserve/hargis.html): layer 0 is
+# the properties (the state's own number REFNUM, the name, the Register's number NRCertNo where it was typed in, which is for two
+# in three), layer 1 an index of files by the state's number. The service's name carries a version and the state plans a new map
+# for 2027: when it moves, the new address is in that viewer's settings, and goes in IL here (or in ATLAS_IL_URL for one run).
+IL=os.environ.get('ATLAS_IL_URL') or 'https://services.arcgis.com/b9DHj1BjfdLLFv11/arcgis/rest/services/Properties_EDIT_v13_NR-View/FeatureServer'
+def il_pick(rows,ref,name):
+    """Illinois's row for a listing: the one that carries the Register's number; failing that, among the rows with no number, the
+    one of that name (the same words, or four fifths of them: a shared surname is not enough)"""
+    for r in rows:
+        if str(r.get('NRCertNo') or '').strip()==str(ref): return r
+    e=find_in_index([{'name':str(r.get('SignificantName') or ''),'row':r} for r in rows if not str(r.get('NRCertNo') or '').strip()],name or '')
+    return e['row'] if e else None
+def il_file(u):
+    """the address of a file in Illinois's own store, taken out of the viewer the state wraps some in; None for anything else, which is not fetched"""
+    u=str(u or '').strip()
+    if 'docs.google.com/viewer?url=' in u: u=u.split('viewer?url=',1)[1]
+    return u if re.fullmatch(r'https://idnr\.maps\.arcgis\.com/sharing/rest/content/items/[0-9a-f]{32}/data',u) else None
+def _il_q(layer,where,fields):
+    import urllib.parse
+    r=_get(IL+'/%d/query?'%layer+urllib.parse.urlencode({'where':where,'outFields':fields,'returnGeometry':'false','f':'json'}))
+    try: j=json.loads(r.text or '')
+    except Exception: j=None
+    return r,([f.get('attributes') or {} for f in j['features']] if isinstance(j,dict) and isinstance(j.get('features'),list) else None)
+def il_copy(name,ref,out):
+    """Illinois's own file for a listing: (text, how, address) or (None, why, None)"""
+    F='REFNUM,SignificantName,NRCertNo,RESTRICTED'
+    r,rows=_il_q(0,"NRCertNo LIKE '%s%%'"%re.sub(r'\D','',str(ref)),F)
+    if rows is None:
+        if shut(r): return None,'this machine is not let through to Illinois\'s map service (services.arcgis.com refused it; that is the session\'s network, not the form, and trying again will not help). With a person present, open "Enter HARGIS" at https://dnrhistoric.illinois.gov/preserve/hargis.html and find the property there',None
+        return None,'Illinois\'s map service did not answer as expected (HTTP %s). If it has moved (the state plans a new map for 2027), its new address is behind "Enter HARGIS" at https://dnrhistoric.illinois.gov/preserve/hargis.html and goes in IL in tools/form.py'%r.status_code,None
+    if not il_pick(rows,ref,name):      # the state left the Register's number blank for a third of its listings: ask by the name's longest telling word
+        w=sorted((x for x in re.findall(r'[A-Za-z]{3,}',name or '') if x.lower() not in _COMMON),key=len,reverse=True)
+        if w: rows=rows+(_il_q(0,"upper(SignificantName) LIKE '%%%s%%'"%w[0].upper(),F)[1] or [])
+    row=il_pick(rows,ref,name)
+    if not row: return None,'Illinois\'s own list of Register properties does not have it by number or by name (the list is behind "Enter HARGIS" at https://dnrhistoric.illinois.gov/preserve/hargis.html)',None
+    num=str(row.get('REFNUM') or '').strip()
+    if str(row.get('RESTRICTED') or '0').strip() not in ('0',''): return None,'Illinois marks this property restricted (its number there is %s): its form is not given out'%num,None
+    urls=[u for u in (il_file(f.get('url')) for f in (_il_q(1,"refnum='%s'"%re.sub(r'[^0-9A-Za-z]','',num),'refnum,url')[1] or [])) if u][:4]
+    if not urls: return None,'Illinois lists it (its number there is %s) but has no file for it in its index'%num,None
+    files=[]
+    for u in urls:      # up to four files a property: the nomination, and sometimes its photographs or a later amendment
+        p=_get(u,timeout=240)
+        if p.status_code==200 and p.content[:5]==b'%PDF-':
+            t,how=_pdf_text(p.content,os.path.join(out,'%s_state_%d.pdf'%(ref,len(files)))); files.append((u,t,how))
+            b=best_file(files)
+            if b and b[3]: break
+    b=best_file(files)
+    if not b: return None,'Illinois\'s file for it did not download, or holds no text (its number there is %s)'%num,urls[0]
+    return b[1],b[2]+'; Illinois\'s own file (the state\'s number for the property is %s)'%num+('' if b[3] else '; it does not read as the nomination and may be its photographs'),b[0]
+
 def state_copy(st,name,ref,out,loc=''):
     """the state's own copy of the form: (text, how, address) or (None, why, None)"""
     if st=='ny': return ny_copy(name,loc,ref,out)
-    if st!='mo': return None,'no road to this state\'s own copies is written yet (Missouri and New York only); add one to state_copy() in tools/form.py when you find where a state keeps them',None
+    if st=='il': return il_copy(name,ref,out)
+    if st!='mo': return None,'no road to this state\'s own copies is written yet (Missouri, New York and Illinois only); add one to state_copy() in tools/form.py when you find where a state keeps them',None
     ix=mo_index()
     if not ix and getattr(mo_index,'shut',False): return None,'this machine is not let through to Missouri\'s index (mostateparks.com refused it; that is the session\'s network, not the page, and trying again will not help). Open https://mostateparks.com/page/missouri-national-register-listings with the web fetch tool, find the county page and the listing, and read its PDF with the web fetch tool (with a person present; a scheduled run records the place as later)',None
     if not ix: return None,'Missouri\'s index did not answer (mostateparks.com/page/missouri-national-register-listings); try again in a few minutes',None
@@ -285,7 +343,11 @@ def state_copy(st,name,ref,out,loc=''):
 def look(ref,st=None,name=None):
     out=os.path.join(W,'research','forms'); os.makedirs(out,exist_ok=True); got=[]
     print('='*100); print('LISTING %s'%ref)
-    r=_get('https://npgallery.nps.gov/AssetDetail/NRIS/'+ref); rec=parse_record(r.text) if r.status_code==200 else {}
+    for k in range(3):      # the record page answers 504 now and then, and opens on a second asking (three numbers in one pass, December 23, 2026)
+        r=_get('https://npgallery.nps.gov/AssetDetail/NRIS/'+ref)
+        if r.status_code not in (502,503,504) or k==2: break
+        _pause(4*(k+1))
+    rec=parse_record(r.text) if r.status_code==200 else {}
     if rec.get('Title'):
         print('1. PARK SERVICE RECORD  https://npgallery.nps.gov/AssetDetail/NRIS/'+ref+'   (a source: cite it as the National Register record)')
         for l in ('Title','Note','Locations','Architects','Architectural Styles','Significant Years','Periods Of Significance','Areas Of Significance','Significant Names','Resource Type','Date Published'):
@@ -306,11 +368,12 @@ def look(ref,st=None,name=None):
                 from states import STATES; st=next((s['k'] for s in STATES if s['name'].lower()==m.group(1).strip().lower()),None)
             except Exception: pass
     elif r.status_code==200: print('1. PARK SERVICE RECORD: it has no record page for this number (listings of the last ten years or so often have none, and so do some older ones: 85003101 and 98000586 had none on December 8, 2026). The state\'s copy is the road for these.')
-    else: print('1. PARK SERVICE RECORD: did not answer (HTTP %s). Try again; it is seldom down for long.'%r.status_code)
+    else: print('1. PARK SERVICE RECORD: did not answer (HTTP %s%s). Try again in a few minutes; it is seldom down for long.'%(r.status_code,', asked three times' if r.status_code in (502,503,504) else ''))
     txt=None; files=[]; best=None
     # the files the record lists (the nomination, and often the sheet of photographs), then four other addresses the same form may be at; one call
     # at a time, and no further once something reads as a nomination
-    for n,u in enumerate(known_files(ref)+['https://npgallery.nps.gov/GetAsset/'+a for a in rec.get('assets',[])[:4]]+other_addresses(ref)):
+    held=restricted(rec)      # "Address Restricted": the form is kept back, so the record's own files are tried (now and then a blacked-out copy is there) and nothing further
+    for n,u in enumerate(known_files(ref)+['https://npgallery.nps.gov/GetAsset/'+a for a in rec.get('assets',[])[:4]]+([] if held else other_addresses(ref))):
         try: p=_get(u,timeout=240)
         except Exception: continue
         if p.status_code==200 and p.content[:5]==b'%PDF-':
@@ -323,15 +386,19 @@ def look(ref,st=None,name=None):
         print('2. PARK SERVICE FILE: read (%s), %d characters, but it does NOT read as the nomination: it looks like the sheet of photographs filed with it, captions only.   %s'%(txt[1],len(txt[0]),txt[2]))
         print('   Captions say what a picture shows, which is worth having, but they are not the form: do not report the form as read. The state\'s copy is tried next.')
         got.append('the captions of the photographs (not the nomination)'); txt=None
+    elif held:
+        print('2. PARK SERVICE FORM: kept back. The record says "Address Restricted": the Park Service does not give out the forms of listings whose position it withholds (archaeological sites, caves, rock art), and neither does any state, so no other address was tried.')
+        print('   That is about the FORM, and says nothing about visiting: many such places are parks with a trail and a sign. Write from the page of whoever manages the place, and take the position from there, never from a guess. If it is a Native American site, GUIDE.md section 8 decides whether it is written up at all.')
     else: print('2. PARK SERVICE FORM: only the placeholder ("not yet digitized"), or no file, at the record\'s own files and at four other addresses. That is common and is not the end.')
     if wrong_text(ref): print('   !! CHECK WHAT CAME BACK AGAINST THE NAME: '+wrong_text(ref)+'.')
-    if not txt and st and name:
+    if not txt and held: pass
+    elif not txt and st and name:
         t,how,u=state_copy(st,name,ref,out,rec.get('Locations',''))
         if re.search(r'demolish|delist|razed|destroyed',how or '',re.I): print('   >>> THE STATE\'S INDEX SAYS IT IS GONE OR DELISTED: '+how.split('index line: ')[-1]+'   Do not write it up as standing. Set it aside:  python3 tools/choose.py --skip <clone> %s %s gone "<that line>"'%(st,ref))
         if t and not placeholder(t): txt=(t,how,u); print('3. STATE\'S COPY: read (%s), %d characters   %s'%(how,len(t),u)); got.append('the form (state copy)')
         else: print('3. STATE\'S COPY: %s%s'%(how,'   '+u if u else ''))
     elif not txt: print('3. STATE\'S COPY: not tried (the state or the name is not known; give them:  form.py <state> "<name>")')
-    if not txt and st and name:
+    if not txt and st and name and not held:
         t,u=living_places(st,name,rec.get('Locations',''),ref)
         if t: txt=(t,'Living Places\' adaptation of the nomination, not the form itself: cite it as that',u); print('4. LIVING PLACES: read, %d characters   %s'%(len(t),u)); got.append('the nomination\'s text as Living Places prints it')
         else: print('4. LIVING PLACES: '+u)

@@ -46,6 +46,30 @@ ts=[threading.Thread(target=lambda: got.append(steady.key(kf2))) for _ in range(
 [t.start() for t in ts]; [t.join() for t in ts]
 ok('two dozen asking at once for a new key all get the same letters',len(set(got))==1 and len(got)==24,set(got))
 
+# 3a. one workspace, one set of letters (the rocks and caves pass, December 23, 2026: facts.py kept its letters in .factskey in the
+#     workspace's root and built.py in tools/.built_key; a session that set one by hand found the other tool writing a file with
+#     other letters). A tool with no key file of its own now takes the workspace's letters; one that has its own keeps them.
+W2=tempfile.mkdtemp(); os.makedirs(os.path.join(W2,'tools'))
+f1=os.path.join(W2,'.factskey'); f2=os.path.join(W2,'tools','.built_key'); f3=os.path.join(W2,'tools','.archs_key')
+with _cl.redirect_stderr(_io.StringIO()): k1=steady.key(f1); k2=steady.key(f2); k3=steady.key(f3)
+ok('the second and third tool to ask in a workspace get the letters the first one drew',k1==k2==k3 and len(k1)==4,[k1,k2,k3])
+ok('the workspace\'s letters are kept in .atlaskey in its root, where a fresh setup of tools/ does not clear them',os.path.exists(os.path.join(W2,'.atlaskey')) and open(os.path.join(W2,'.atlaskey')).read().strip()==k1)
+os.remove(f2); os.remove(f3)      # what setup.sh does to tools/
+with _cl.redirect_stderr(_io.StringIO()): ok('after tools/ is wiped a tool asks again and gets the same letters, not new ones',steady.key(f2)==k1)
+W3=tempfile.mkdtemp(); os.makedirs(os.path.join(W3,'tools')); open(os.path.join(W3,'.factskey'),'w').write('rkil')
+with _cl.redirect_stderr(_io.StringIO()): k4=steady.key(os.path.join(W3,'tools','.built_key')); k5=steady.key(os.path.join(W3,'.brickkey'))
+ok('letters set by hand in one key file are the letters every other tool in the workspace then uses',k4=='rkil' and k5=='rkil',[k4,k5])
+W4=tempfile.mkdtemp(); os.makedirs(os.path.join(W4,'tools')); open(os.path.join(W4,'.factskey'),'w').write('aaaa'); open(os.path.join(W4,'tools','.built_key'),'w').write('bbbb')
+with _cl.redirect_stderr(_io.StringIO()): ok('a tool that already has a key file of its own keeps its letters: no file changes its name in the middle of a session',steady.key(os.path.join(W4,'.factskey'))=='aaaa' and steady.key(os.path.join(W4,'tools','.built_key'))=='bbbb')
+W5=tempfile.mkdtemp(); os.makedirs(os.path.join(W5,'tools')); open(os.path.join(W5,'.factskey'),'w').write('not letters')
+with _cl.redirect_stderr(_io.StringIO()): k6=steady.key(os.path.join(W5,'tools','.built_key'))
+ok('a key file that does not hold four letters or digits is not taken for the workspace\'s letters',k6!='not letters' and bool(re.fullmatch(r'[a-z0-9]{4}',k6)),k6)
+os.environ['ATLAS_HELPER']='h7'
+try:
+    with _cl.redirect_stderr(_io.StringIO()): h1=steady.key(f1); h2=steady.key(f2)
+finally: os.environ.pop('ATLAS_HELPER',None)
+ok('a helper\'s tools share the helper\'s own letters, and not the workspace\'s',h1==h2 and h1!=k1,[h1,h2,k1])
+
 # 4. a file written whole or not at all: a reader never sees half of it
 p=os.path.join(T,'sites.json'); steady.dump([{'id':'first'}],p,indent=1)
 big=[{'id':'place-%d'%i,'story':'x'*400} for i in range(20000)]; seen=[]; stop=[]
@@ -83,6 +107,14 @@ W=os.path.dirname(HERE)
 for flag in ('-h','--help'):
     r=subprocess.run([sys.executable,os.path.join(HERE,'pincheck.py'),flag],cwd=W,capture_output=True,text=True,timeout=60)
     ok('pincheck.py %s prints its help and stops'%flag,r.returncode==0 and 'Contact sheets' in r.stdout and '--lidar' in r.stdout and 'unknown id' not in (r.stdout+r.stderr),(r.stdout+r.stderr)[:80])
+# 7a. the same for two more tools a session asks for help (December 23, 2026): unchecked.py --help went off to list every waiting
+#     pull request and ran past two minutes, and page.py --help was fetched as a web address
+for tool,word in (('unchecked.py','--sample'),('page.py','--all')):
+    for flag in ('-h','--help'):
+        try:
+            r=subprocess.run([sys.executable,os.path.join(HERE,tool),flag],cwd=W,capture_output=True,text=True,timeout=20,env=dict(os.environ,PATH='/nonexistent'))      # no gh, no network tool on the path: help needs neither
+            ok('%s %s prints its help and stops'%(tool,flag),r.returncode==0 and word in r.stdout and 'ERROR' not in r.stdout and 'gh could not' not in (r.stdout+r.stderr),(r.stdout+r.stderr)[:120])
+        except subprocess.TimeoutExpired: ok('%s %s prints its help and stops'%(tool,flag),False,'still running after 20 seconds')
 # 8. pincheck.py takes ids with commas as well as spaces, and two sets of ids never write the same sheet (the iron furnace
 #    passes, December 2026: "a comma list gives unknown id"; "parallel sessions write the same sheet name and overwrite each other")
 import json as _json

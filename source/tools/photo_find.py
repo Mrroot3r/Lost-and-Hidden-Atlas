@@ -58,6 +58,9 @@ day chosen, how it was found)} or ('', day, why, which search) for "none fits"),
 data/photos.json. A "none" recorded under an earlier, narrower search is asked again (SEARCH). A picture from a place's own
 Wikipedia article still wins. Nothing is copied but an address and a credit. Test: tools/photo_find_test.py."""
 import sys,os,re,json,math,time,html,random,datetime,glob,importlib,urllib.parse
+def _say(t):
+    """words for a sheet: a letter the sheet's letters lack (the é of Église) as its plain letter, not an empty box (tools/sheettext.py)"""
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from sheettext import say; return say(t)
 HERE=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(HERE)
 UA={'User-Agent':'lost-hidden-atlas-photos/1.0 (https://github.com/Mrroot3r/Lost-and-Hidden-Atlas)'}
 API='https://commons.wikimedia.org/w/api.php'
@@ -596,7 +599,7 @@ def look(s,record=None):
                 _w=min(60,int(ra)) if str(ra or '').isdigit() else 6*(k+1); _T['pr']+=1; _T['pw']+=_w; _T['gap']=min(4.0,_T.get('gap',1.0)*2); time.sleep(_w)      # a refusal is rare now that every preview is a small copy; after one, ask more slowly
         _T['ps']+=time.time()-_t0
         if im is None: im=Image.new('RGB',(330,220),(90,90,90)); c['grey']=True
-        im.thumbnail((330,250)); t=Image.new('RGB',(340,286),(255,255,255)); t.paste(im,((340-im.width)//2,30+(250-im.height)//2)); d=ImageDraw.Draw(t); d.text((6,4),'%d   %s'%(n,label(c)),fill=(0,0,0) if c['how'] in('pin','pin+name') else (170,0,0) if c['how'] in UNSURE else (0,110,40)); d.text((6,17),c['title'][5:60],fill=(0,70,160)); tiles.append(t)
+        im.thumbnail((330,250)); t=Image.new('RGB',(340,286),(255,255,255)); t.paste(im,((340-im.width)//2,30+(250-im.height)//2)); d=ImageDraw.Draw(t); d.text((6,4),_say('%d   %s'%(n,label(c))),fill=(0,0,0) if c['how'] in('pin','pin+name') else (170,0,0) if c['how'] in UNSURE else (0,110,40)); d.text((6,17),_say(c['title'][5:60]),fill=(0,70,160)); tiles.append(t)
         print('  %2d  %s  |  %s  |  %s  |  %s, %s%s'%(n,label(c),c['title'][5:95],c['desc'][:110] or '(no description)',credit(c['artist']),c['lic'],', '+c['when'][:4] if c['when'] else ''))
         time.sleep(_T.get('gap',1.0))          # a second between previews
     cols=4; rows=(len(tiles)+cols-1)//cols; sheet=Image.new('RGB',(cols*340,rows*286),(255,255,255))
@@ -704,7 +707,7 @@ def main(a):
             try: r=requests.get(thumb330(v[0]),headers=UA,timeout=60); r.raise_for_status(); im=Image.open(io.BytesIO(r.content)).convert('RGB')
             except Exception: im=Image.new('RGB',(330,220),(90,90,90))
             im.thumbnail((330,230)); t=Image.new('RGB',(340,296),(255,255,255)); t.paste(im,((340-im.width)//2,62+(230-im.height)//2)); d=ImageDraw.Draw(t); s=BY.get(k,{})
-            d.text((6,6),(s.get('name') or k)[:52],fill=(0,0,0)); d.text((6,22),('%s  %s'%(s.get('town',''),s.get('years','')))[:54],fill=(60,60,60)); d.text((6,38),os.path.basename(v[5])[5:57],fill=(0,70,160)); d.text((6,50),'look twice: '+v[7] if len(v)>7 and v[7] in UNSURE else '',fill=(170,0,0)); tiles.append(t); time.sleep(0.4)
+            d.text((6,6),_say((s.get('name') or k)[:52]),fill=(0,0,0)); d.text((6,22),_say(('%s  %s'%(s.get('town',''),s.get('years','')))[:54]),fill=(60,60,60)); d.text((6,38),_say(os.path.basename(v[5])[5:57]),fill=(0,70,160)); d.text((6,50),'look twice: '+v[7] if len(v)>7 and v[7] in UNSURE else '',fill=(170,0,0)); tiles.append(t); time.sleep(0.4)
         os.makedirs('research',exist_ok=True); n=0
         for i in range(0,len(tiles),12):
             part=tiles[i:i+12]; sheet=Image.new('RGB',(4*340,((len(part)+3)//4)*296),(255,255,255))
