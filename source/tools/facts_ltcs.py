@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'blue-ridge-lookout-tulare-fairgrounds':{'cost':('$1,800', 'Newspaper reports, 1931: the steel tower cost $1,800'), 'material':('steel', 'Newspaper reports, 1931: a steel tower')},
+ 'chalone-peak-lookout-pinnacles':{'fire':('1951 replaced', 'National Park Service: fire destroyed the original in 1951; replaced in 1952'), 'trail_look':('Later: Pinnacles National Park page for the Chalone Peak Trail', 'no page of the land manager was read for its trail')},
+ 'cone-peak-lookout-big-sur':{'trail_look':('Later: Los Padres National Forest page for the Cone Peak Trail', 'no page of the land manager was read for its trail')},
+ 'delilah-lookout-dunlap':{'height':('65 ft', 'Forest Lookouts: a 65-foot tower'), 'material':('steel', 'Forest Lookouts: a 65-foot steel tower of Army surplus')},
+ 'dickson-lookout-barnabe-mountain':{'trail_look':('Later: page of the park round Barnabe Mountain', 'no page of the land manager was read for its trail')},
+ 'gardner-lookout-mount-tamalpais':{'material':('stone; wood; steel', 'California State Parks: native stone, wood and steel')},
+ 'goat-mountain-lookout-bass-lake':{'material':('steel', 'Fire-Lookouts.org: a 20-foot steel tower'), 'trail_look':('Later: Sierra National Forest page for Goat Mountain', 'no page of the land manager was read for its trail')},
+ 'henness-ridge-lookout-yosemite-west':{'floors':('3', 'Wikipedia: a three-story structure')},
+ 'johnstone-peak-lookout-fairplex-pomona':{'material':('steel; wood', 'Angeles Adventures: a galvanized steel tower with a wood cab')},
+ 'junipero-serra-peak-lookout-jolon':{'trail_look':('Later: Los Padres National Forest page for the Santa Lucia Trail', 'no page of the land manager was read for its trail')},
+ 'la-cumbre-peak-lookout-santa-barbara':{'cost':('$6,500', 'Wikipedia: the lookout of 1946 cost $6,500')},
+ 'miami-mountain-lookout-ahwahnee':{'material':('wood; steel', 'Fire-Lookouts.org: a wood lookout house on a 20-foot steel tower'), 'trail_look':('Later: Sierra National Forest page for Miami Mountain', 'no page of the land manager was read for its trail')},
+ 'morton-peak-lookout-mentone':{'fire':('1959-07 rebuilt', 'Newspaper reports: the fire of July 1959 destroyed the cab; a new one was set on the tower in 1960'), 'material':('steel', 'Newspaper reports, 1960: a new steel cab on the old steel tower')},
+ 'mount-diablo-summit-building':{'material':('sandstone', 'Mount Diablo Interpretive Association: sandstone quarried at Fossil Ridge')},
+ 'nordhoff-peak-lookout-tower-ojai':{'fire':('1948 replaced', 'Songs of the Wilderness: the original building burned in the 1948 Wheeler Fire and was replaced'), 'material':('steel', 'Songs of the Wilderness: a metal tower and base remain'), 'trail_look':('Later: Los Padres National Forest page for the Pratt Trail', 'no page of the land manager was read for its trail')},
+ 'oak-flat-lookout-greenhorn-mountains':{'material':('steel', 'Bakersfield newspaper, September 1934: a new steel lookout tower')},
+ 'shuteye-peak-lookout-bass-lake':{'material':('steel; concrete block', 'Wikipedia: a steel cab on a concrete block base'), 'trail_look':('Later: Sierra National Forest page for Shuteye Peak', 'no page of the land manager was read for its trail')},
+ 'signal-peak-lookout-mariposa':{'material':('wood; concrete block', 'Fire-Lookouts.org: a wood cab on a concrete block base'), 'trail_look':('Later: Sierra National Forest page for Signal Peak', 'no page of the land manager was read for its trail')},
+ 'strawberry-peak-lookout-twin-peaks':{'height':('30 ft', 'PBS SoCal: a 30-foot tower')},
+ 'tahquitz-peak-lookout-idyllwild':{'trail_look':("Later: San Bernardino National Forest page for the South Ridge or Devil's Slide Trail", 'no page of the land manager was read for its trail')},
+ 'thorn-point-lookout-lockwood-valley':{'material':('wood', 'A hiker, May 2025: the original wooden structure'), 'trail_look':('Later: Los Padres National Forest page for the Thorn Point Trail', 'no page of the land manager was read for its trail')},
+ 'tobias-peak-lookout-greenhorn-mountains':{'material':('wood', 'Fire-Lookouts.org: wood frame on a rock base')},
+ 'topanga-lookout-calabasas':{'material':('concrete', 'PBS SoCal: the concrete remains')},
+}

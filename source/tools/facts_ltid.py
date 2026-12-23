@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'arid-peak-lookout-avery':{'trail':('Trail 175 and Trail 173', 'Recreation.gov page of the Idaho Panhandle National Forests, read 2026'), 'trail_len':('3 mi', 'Recreation.gov page of the Idaho Panhandle National Forests, read 2026: 1.5 miles on each trail'), 'trail_way':('one way', 'Recreation.gov page of the Idaho Panhandle National Forests, read 2026')},
+ 'bear-mountain-lookout-powell':{'material':('wood', "Rex's fire lookout pages, Bear Mountain: a treated timber tower"), 'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'big-baldy-lookout-yellow-pine':{'material':('wood', "Rex's fire lookout pages, Big Baldy: a treated timber tower"), 'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'bishop-mountain-lookout-island-park':{'material':('steel', 'National Register nomination, 1986: a steel Aermotor tower with a steel cab; the cabin is log')},
+ 'butts-creek-point-lookout-shoup':{'material':('wood', 'National Register nomination, 2018: a wooden cab on a storeroom of peeled logs'), 'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'chicken-peak-lookout-big-creek':{'material':('log', "Rex's fire lookout pages, Chicken Peak: a log cab 14 feet square"), 'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'coolwater-lookout-lowell':{'material':('wood', "Rex's fire lookout pages, Coolwater: a treated timber tower")},
+ 'gardiner-peak-lookout-selway':{'material':('wood', 'National Register nomination: a wooden cab on a timber tower'), 'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'gisborne-mountain-lookout-priest-river':{'material':('wood', "Rex's fire lookout pages, Gisborne: a treated timber tower")},
+ 'grave-peak-lookout-powell':{'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'hemlock-butte-lookout-pierce':{'material':('wood', "Rex's fire lookout pages, Hemlock Butte: a treated timber tower")},
+ 'horton-peak-lookout-stanley':{'trail_look':('Later: Sawtooth National Forest page for the Horton Peak trail', 'no page of the land manager was read for its trail')},
+ 'indian-mountain-lookout-council':{'material':('wood', 'National Register nomination: a two-story wooden lookout')},
+ 'lookout-mountain-lookout-white-clouds':{'trail_look':('Later: Sawtooth National Forest page for the Lookout Mountain trail', 'no page of the land manager was read for its trail')},
+ 'mallard-peak-lookout-avery':{'material':('wood', 'National Register nomination, 1984: a wooden cabin with a cedar shake roof on concrete piers'), 'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'ruffneck-peak-lookout-stanley':{'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'sagebrush-lookout-shoup':{'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'salmon-mountain-lookout-magruder':{'material':('wood', 'National Register nomination: a wooden cab on a base of mortared stone'), 'trail_look':('Later: Bitterroot National Forest page for Trail 709', 'no page of the land manager was read for its trail')},
+ 'scurvy-mountain-lookout-pierce':{'material':('wood', 'Recreation.gov page of the forest: a wooden cab on a cinder block ground floor'), 'trail':('Trail 524', 'Recreation.gov page of the Nez Perce-Clearwater National Forests, read 2026'), 'trail_len':('4 mi', 'Recreation.gov page of the Nez Perce-Clearwater National Forests, read 2026: more than 4 miles from the trailhead'), 'trail_way':('one way', 'Recreation.gov page of the Nez Perce-Clearwater National Forests, read 2026')},
+ 'sleeping-deer-mountain-lookout-challis':{'trail_look':('Later: the national forest page for the trail to this lookout', 'no page of the land manager was read for its trail')},
+ 'sloans-point-lookout-mccall':{'material':('steel', 'the sign at the museum, as given on Waymarking: a prefabricated Aermotor tower')},
+ 'weitas-butte-lookout-pierce':{'material':('wood', "Rex's fire lookout pages, Weitas Butte: a treated timber tower")},
+}
