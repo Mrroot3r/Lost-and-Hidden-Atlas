@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'allstadt-house-harpers-ferry':{'material':('stucco; stone', 'The National Register form says the house is stuccoed brick nogging and the building beside it coursed rubble stone')},
+ 'bryarlys-mill-darkesville':{'material':('brick', 'The National Register form says the mill is of brick in five-row common bond')},
+ 'byrnsides-fort-union':{'material':('log; wood', 'The National Register form says the log fort is inside a board-and-batten house')},
+ 'cold-spring-shepherdstown':{'material':('stone', 'The National Register form says the house is of coursed stone')},
+ 'elmwood-shepherdstown':{'material':('brick', 'The National Register form says the house is of Flemish-bond brick with glazed black headers')},
+ 'fort-pleasant-old-fields':{'material':('brick', 'The National Register form says the house and the older stronghold are of brick')},
+ 'hedges-lemen-house-hedgesville':{'material':('limestone', 'The National Register form says the house is of limestone')},
+ 'hermitage-cottage-charles-town':{'material':('limestone', 'The National Register form says the cottage is of limestone')},
+ 'homestead-burlington':{'material':('brick', 'The National Register form says the Homestead is of brick in Flemish bond')},
+ 'john-mathias-house-mathias':{'material':('log; wood', 'The National Register form says the two houses are of hewn logs under weatherboards')},
+ 'john-vanmetre-house-kearneysville':{'material':('brick; log', 'The National Register form says the main house is Flemish-bond brick with a log ell')},
+ 'levi-shinn-house-shinnston':{'material':('log', 'The National Register form says the house is built of squared logs')},
+ 'lick-run-plantation-bedington':{'material':('stone', 'The National Register form says the main house is of stone')},
+ 'maidstone-on-the-potomac-falling-waters':{'fire':('2009-03-07 damaged', 'Wikipedia says the house was damaged by a suspicious fire on March 7, 2009'), 'material':('log; brick', 'The National Register form says the first part is a log house and the 1845 part is brick')},
+ 'nicholas-switzer-house-wardensville':{'material':('fieldstone', 'The National Register form says the house is of uncoursed fieldstone')},
+ 'peter-burr-house-shenandoah-junction':{'material':('wood', 'The National Register form says the house is a timber frame covered in riven clapboards')},
+ 'prato-rio-leetown':{'material':('stone; log', 'The National Register form says the house is part stone and part log')},
+ 'reeds-mill-second-creek':{'material':('wood', 'The National Register form says the mill is a pegged timber frame on a cut stone basement')},
+ 'rees-house-bunker-hill':{'material':('log; stone; brick', 'The National Register form says the three parts are of log, coursed rubble stone and brick')},
+ 'sloan-parker-house-junction':{'material':('fieldstone; wood', 'The National Register form says the house is of fieldstone with a frame wing of about 1900')},
+ 'white-bush-falling-waters':{'material':('brick', 'The National Register form says the house is of brick with a Flemish-bond front')},
+ 'william-grubb-farm-charles-town':{'material':('stone; log', 'The National Register form says the house is a stone-ender with hand-hewn square log framing')},
+}
