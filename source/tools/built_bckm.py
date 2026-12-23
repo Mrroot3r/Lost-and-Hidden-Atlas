@@ -1,0 +1,27 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'bogert-covered-bridge-allentown':('', '', '', '', 'Looked: Read Wikipedia: only the 1841 completion year; no start or finish day.', ''),
+ 'bon-homme-county-courthouse-tyndall':('', '', '', '', 'Looked: Read Wikipedia (completed in 1914 category line only); no start or finish dates.', ''),
+ 'bryant-octagon-house-stoneham':('', '', '', '', 'Looked: Read Wikipedia: built in 1850 by Worcester Bros; year only.', ''),
+ 'cogan-house-covered-bridge-cogan-house':('', '', '', '', 'Looked: Read Wikipedia: built in 1877 by Valentine Meyers; no start or finish day.', ''),
+ 'cool-spring-farm-gerrardstown':('', '', '', '', 'Looked: Read the Register form (20 pages): no cornerstone, groundbreaking or finish date found by its words.', ''),
+ 'davis-covered-bridge-catawissa':('', '', '', '', 'Looked: Read Wikipedia: built 1850 by D. Kostenbauder; year only.', ''),
+ 'deuel-cabin-salt-lake-city-ut':('', '', '', '', 'Looked: Read the Church of Jesus Christ page: no construction start or finish date found.', ''),
+ 'droeschers-mill-cranford':('', '', '', '', 'Looked: Read the Register form (7 pages): no construction start or finish date given in its words.', ''),
+ 'edward-rutledge-house-charleston':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the NHL form was read and gave no construction dates.', ''),
+ 'fobes-octagon-barn-lanesboro':('', '', '', '', 'Looked: Read the 2-page Register form: no building start or finish dates stated.', ''),
+ 'fort-hoskins-commanders-house':('', '', '', '', "Looked: Read Wikipedia and the Benton County page: 'finished in 1857' is said of the fort as a whole, not the commander's house; no date for the house itself.", ''),
+ 'gaylord-house-corvallis-or':('', '', '', '', "Looked: Read Wikipedia (only a 'completed in 1857' category line) and the Visit Corvallis page (says built for Charles Gaylord, no dates); no start or finish day given.", ''),
+ 'government-cable-office-seward':('', '', '', '', 'Looked: Read Wikipedia: constructed in 1905 by the Signal Corps; submarine cable reached Seward summer 1905; no start or finish day for the building.', ''),
+ 'james-holes-house-fargo-nd':('', '', '', '', 'Looked: Read Wikipedia (completed in 1879 category line) and the Fargo History page: no start or finish day.', ''),
+ 'john-edwards-house-charleston':('', '', '', '', 'Looked: Read Wikipedia: built in 1770 by John Edwards; year only.', ''),
+ 'lincoln-county-courthouse-kemmerer':('', '', '', '', "Looked: Read Wikipedia and Courthouses.co: built 1925 (Courthouses.co's range 1925-1932 is not clearly a construction period); no start or finish day.", ''),
+ 'mccune-mansion-salt-lake-city':('', '', '', '', 'Looked: Read Wikipedia (Alfred McCune Home): house built in 1900, completed in 1901; no start or finish day.', ''),
+ 'monhegan-island-light':('', '', '', '', 'Looked: Read Wikipedia (first lit 1850) and Lighthousefriends: a $6,000 contract in 1850 to replace the old tower; construction start/finish and lighting dates for this 1850 tower are not given (the spring 1824 start and July 2, 1824 lighting are of the earlier tower).', ''),
+ 'o-e-rolvaag-house-northfield':('', '', '', '', 'Later: Wikipedia answered HTTP 429; the Register record was not read.', ''),
+ 'oddfellows-hall-auburn':('', '', '', '', 'Looked: Read the Register form: constructed 1894 by builder Henry T. Holmes; the form gives no start or finish day, only the year.', ''),
+ 'rankin-round-barn-bryant':('', '', '', '', 'Looked: Read the Register form (constructed in 1908, dedicated, no day or start/finish) and Wikipedia (built 1908); only a bare year.', ''),
+ 'roundhouse-franklin-county-fairgrounds-greenfield':('', '', '', '', "Looked: Read Wikipedia (Franklin County Fairgrounds): fairgrounds established 1865; nothing on the Roundhouse's own start or finish.", ''),
+ 'toddsbury-gloucester':('', '', '', '', 'Looked: Read Wikipedia (Toddsbury) and the Virginia DHR register page: both say only that the original part was erected for Christopher Todd before his death in 1743; no start or finish date.', ''),
+}
