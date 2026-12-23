@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'algoma-central-engine-house-sault':{'material':('brick', 'Directory of Federal Heritage Designations: brick walls with regularly spaced pilasters, concrete foundations')},
+ 'belle-vue-amherstburg':{'material':('brick', 'Canadian Register: two-storey, white painted, brick house'), 'style':('Palladian', 'Canadian Register: Palladian style')},
+ 'city-hall-st-thomas-on':{'material':('brick; sandstone; terracotta', 'Canadian Register: brick walls, sandstone foundation, stone and terra cotta detailing'), 'style':('Richardsonian Romanesque', 'Canadian Register: Richardsonian Romanesque')},
+ 'first-baptist-church-amherstburg':{'material':('wood', 'Wikipedia: timber frame construction with wood siding, now covered with vinyl')},
+ 'francois-baby-house-windsor':{'material':('brick', 'Wikipedia: two-storey, Georgian style, red brick house'), 'now':('museum', 'City of Windsor: part of Museum Windsor'), 'style':('Georgian', 'Wikipedia: Georgian style')},
+ 'homer-watson-house-kitchener':{'material':('brick', 'Directory of Federal Heritage Designations: typical 19th-century brick farmhouse')},
+ 'hoodless-homestead-st-george-on':{'material':('wood', 'Canadian Register: wood frame with shingle'), 'now':('museum', 'Canadian Register: leisure and museum')},
+ 'lynnwood-simcoe-on':{'material':('brick', 'Canadian Register: red brick with rusticated stone foundation and trim')},
+ 'mccrae-house-guelph':{'material':('limestone', 'Guelph Museums: the small limestone cottage was built in 1858'), 'now':('museum', 'Guelph Museums runs it')},
+ 'middlesex-county-court-house-london-on':{'material':('brick; stucco', 'Canadian Register: solid brick with a smooth stucco finish'), 'style':('Gothic Revival', 'Wikipedia: designed in the Gothic Revival style')},
+ 'old-city-hall-guelph':{'material':('limestone', 'Canadian Register: smoothly dressed ashlar of Guelph limestone'), 'now':('provincial offences court', 'Wikipedia: now used as the Provincial Offences Courthouse'), 'style':('Renaissance Revival', 'Wikipedia: Renaissance Revival style')},
+ 'old-post-office-galt-cambridge':{'material':('limestone', 'Canadian Register: walls of Guelph limestone with quoining'), 'now':('public library branch', 'Cambridge Public Library: Old Post Office location at 12 Water Street South')},
+ 'old-town-hall-paris-on':{'material':('brick; stone', 'Parks Canada: brick with stone inserts'), 'style':('Gothic Revival', 'Parks Canada: Gothic Revival windows and trusses')},
+ 'park-house-amherstburg':{'material':('log; wood', 'Wikipedia: piece sur piece frame with grooved posts, side logs of tulipwood, horizontal weatherboards'), 'now':('museum', 'Wikipedia: Park House Museum since 1973')},
+ 'royal-flying-corps-hangars-borden':{'material':('wood', 'Directory of Federal Heritage Designations: single-storey timber-framed structures with wood lattice-bow trusses')},
+ 'sandwich-first-baptist-church-windsor':{'material':('brick', 'Wikipedia: distinguished by its use of brick as a building material')},
+ 'shingwauk-hall-sault':{'material':('brick; limestone', 'Directory of Federal Heritage Designations: Shingwauk Hall is red brick with Tyndall limestone trim'), 'now':('Algoma University', 'Wikipedia: Shingwauk Hall forms the central building of Algoma University')},
+ 'st-judes-church-brantford':{'material':('brick', 'CBC News: a historic brick building'), 'style':('High Victorian Gothic Revival', 'Directory of Federal Heritage Designations: modest rendition of the High Victorian Gothic Revival style')},
+ 'st-marys-junction-station':{'material':('limestone', 'Directory of Federal Heritage Designations: solid limestone from the St. Marys area'), 'now':('brewery', 'Wikipedia: since December 2020 home to Broken Rail Brewing'), 'style':('Italianate', 'Directory of Federal Heritage Designations: Italianate plan')},
+ 'stratford-city-hall-on':{'fire':('1897-11-24 replaced', 'Wikipedia: the first town hall was destroyed by a fire found early on 24 November 1897'), 'material':('brick; terracotta', 'Wikipedia: exterior brickwork is a dark red; terracotta seals flank the entrance')},
+ 'wolseley-hall-london-on':{'material':('brick; sandstone', 'Canadian Register: buff-coloured brick on a stone foundation with red sandstone trim'), 'now':('regimental museum', 'Wikipedia: the Royal Canadian Regiment Museum is in Wolseley Hall')},
+}

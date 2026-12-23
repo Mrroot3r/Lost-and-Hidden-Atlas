@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'annesley-hall-toronto':{'material':('brick', 'Canadian Register of Historic Places: describes a red brick exterior with stone trim'), 'style':('Queen Anne Revival', 'Canadian Register of Historic Places: and Wikipedia name the style')},
+ 'balmoral-fire-hall-toronto':{'material':('brick', 'Canadian Register of Historic Places: describes red brick with pale stone trim'), 'style':('Queen Anne Revival', 'Canadian Register of Historic Places: names the style and calls the hall a good example of it')},
+ 'bank-of-upper-canada-toronto':{'fire':('1978 damaged', 'Wikipedia: "In 1978, a fire destroyed much of the roof"'), 'material':('limestone', 'Wikipedia: "The limestone-clad building was completed in 1827"'), 'style':('Neoclassical', 'Canadian Register of Historic Places: calls it a Neoclassical stone building')},
+ 'birkbeck-building-toronto':{'style':('Edwardian Baroque', 'Wikipedia names the style in its box')},
+ 'chapel-of-st-james-the-less-toronto':{'material':('sandstone', 'Canadian Register of Historic Places: describes grey Georgetown sandstone with Ohio stone trim'), 'style':('High Victorian Gothic Revival', 'Canadian Register of Historic Places: names the style')},
+ 'early-exhibition-buildings-toronto':{'fire':('1987 rebuilt', 'Wikipedia: in 1987 the Music Building "was gutted by fire. The 1907 exterior was restored and a new interior was built"'), 'material':('brick', 'Parks Canada, directory of designations: describes brick exteriors with artificial stone trim'), 'style':('Beaux-Arts', 'Parks Canada, directory of designations: names the Beaux-Arts Baroque style')},
+ 'eatons-seventh-floor-carlu-toronto':{'style':('Art Moderne', 'Wikipedia: "one of Toronto\'s best examples of Art Moderne architecture"')},
+ 'elgin-winter-garden-theatres-toronto':{'material':('terracotta', 'Canadian Register of Historic Places: describes a Yonge Street front of masonry and terracotta')},
+ 'first-toronto-post-office':{'material':('brick', 'Canadian Register of Historic Places: describes solid brick construction')},
+ 'george-brown-house-toronto':{'material':('brick', 'Wikipedia: "It is a red brick house"'), 'style':('Second Empire', 'Wikipedia: designed "in the Second Empire style with Italianate detailing"')},
+ 'heliconian-hall-toronto':{'built_as':('a Congregational church', 'Canadian Register: the former Olivet Congregational Church'), 'material':('wood', 'Canadian Register of Historic Places: describes board and batten on a wooden frame'), 'style':('Carpenter Gothic', 'Wikipedia: "its architecture is Carpenter Gothic"')},
+ 'john-street-roundhouse-toronto':{'material':('concrete; brick', 'Parks Canada, directory of designations: describes exposed concrete and brick')},
+ 'mcmaster-hall-royal-conservatory-toronto':{'material':('brick; sandstone; granite', 'Wikipedia: "decorative red brick, Medina sandstone, and polished granite"')},
+ 'old-city-hall-toronto':{'material':('sandstone', 'Wikipedia: "Made primarily of sandstone"'), 'style':('Richardsonian Romanesque', 'Wikipedia: "a variation of Romanesque Revival architecture known as Richardsonian Romanesque"')},
+ 'royal-alexandra-theatre-toronto':{'style':('Beaux-Arts', 'Wikipedia: "beaux-arts style, proscenium-stage theatre"')},
+ 'st-annes-anglican-church-toronto':{'fire':('2024-06-09 ruin', 'Wikipedia: "very largely destroyed by fire on Sunday, June 9, 2024"'), 'material':('concrete; brick', 'Wikipedia: "constructed of concrete and brick"'), 'style':('Byzantine Revival', 'Wikipedia: "built in the Byzantine Revival style"')},
+ 'the-grange-toronto':{'material':('brick', 'Wikipedia: "the oldest remaining brick house"'), 'style':('Georgian', 'Wikipedia: "a historic Georgian manor"')},
+ 'toronto-island-airport-terminal':{'material':('wood', 'Parks Canada, directory of designations: describes a wooden terminal of two storeys clad in clapboard')},
+ 'toronto-street-post-office':{'style':('Greek Revival', 'Wikipedia: designed "in the Greek Revival style"')},
+ 'union-station-toronto':{'material':('limestone', 'Wikipedia: the front is of "smooth beige Indiana and Queenston limestone"'), 'style':('Beaux-Arts', 'Wikipedia: designed "in the Beaux-Arts style"')},
+ 'university-college-toronto':{'fire':('1890-02-14 rebuilt', 'Wikipedia: "a fire that gutted the entire eastern wing and the college library on 14 February 1890"'), 'material':('brick; stone', 'Wikipedia: "Only about one third of the exterior is stone, with the rest being a very pale yellow brick"')},
+}
