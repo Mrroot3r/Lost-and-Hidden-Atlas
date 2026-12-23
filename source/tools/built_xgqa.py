@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'acheson-house-monongahela':('', '', '', '', 'Later: washcolandmarks.com could not be reached; Wikipedia and the Register form give no date (probably 1870s).', ''),
+ 'benjamin-james-house-hampton':('', '', '', '', 'Looked: Read Wikipedia and the James House rediscovery page; no cornerstone, start or finish date.', ''),
+ 'butler-chapel-ame-zion-tuskegee':('', '', '', '', 'Looked: Read Wikipedia and the Register form; the church is given only as built c. 1957 with no start or finish date.', ''),
+ 'dooly-county-courthouse-vienna-ga':('', '', '', '', "Looked: Read Wikipedia (category only), courthouses.co ('constructed in 1890 and 1892 at a cost of $25,000') and the Register form's 3 pages; no start or finish date, only years that disagree.", ''),
+ 'dyce-head-light-castine':('', '', '1828', 'completed', "Wikipedia, Dyce Head Light: 'Construction of the lighthouse was completed by late 1828' (it says the tower is local rubble stone; the lighthouse was first lit in 1829). Opened in this session.", "Wikipedia's infobox and category give 1829 as the year it was constructed/first lit."),
+ 'eisenhower-house-newport':('', '', '', '', 'Later: Wikipedia answered 429, fortadams.org 404; the Register record only says built in the winter of 1872-73.', ''),
+ 'foxboro-grange-hall':('', '', '', '', 'Looked: Read Wikipedia (13,000 characters); no cornerstone, start or finish date matched.', ''),
+ 'huron-county-courthouse-norwalk':('', '', '', '', "Looked: Read Wikipedia and courthouses.co ('constructed in 1882 to 1883 and rebuilt in 1913 to 1914'); only years, no cornerstone, start or finish date.", ''),
+ 'ladbury-church-dazey':('', '', '', '', 'Looked: Read Wikipedia and the Register form (via form.py): built 1899-1900 as first church in Kensal; no start or finish date.', ''),
+ 'lone-tree-saloon-brownville-ne':('', '', '', '', 'Later: Nebraska Passport page answered 403; the Register district form was read and gives no date for this building.', ''),
+ 'machias-seal-island-light':('', '', '', '', 'Looked: Read Wikipedia (first light 1832) and Lighthousefriends (concrete tower erected the year after the 1913 events, no date given in the passage); no start or finish date for the 1914-1916 tower.', ''),
+ 'marion-county-courthouse-columbia':('', '', '1905', 'completed', "National Register nomination form: 'the year the building was completed' is 1905 (period of significance begins 1905); designed by Patrick Henry Weathers and built by G.T. Hallas & Company. No start date given.", ''),
+ 'masonic-lodge-circleville':('', '', '', '', "Looked: Read Wikipedia's Circleville Historic District article; no date for the lodge's start or finish.", ''),
+ 'millikens-department-store-traverse-city':('', '', '', '', 'Looked: Read The Ticker article; no cornerstone, start or finish date matched.', ''),
+ 'old-baker-county-courthouse-macclenny':('', '', '', '', 'Looked: Read Wikipedia and the Register form (via form.py); no start or finish date, only 1908 as completed-year category.', ''),
+ 'oxford-on-rideau-township-hall':('', '', '', '', 'Looked: Read Canadian Register of Historic Places: constructed in 1875; no start or finish date.', ''),
+ 'pomham-beacon-east-providence':('', '', '', '', "Looked: Read the Lighthouse Directory's Rhode Island page; nothing on a start or finish date for the 1828 beacon.", ''),
+ 'porter-parsonsfield-covered-bridge-porter':('', '', '', '', "Looked: Read Wikipedia: only 'Bridges completed in 1876' category; no start or finish date.", ''),
+ 'robert-millikan-house-chicago':('', '', '', '', "Looked: Read Wikipedia and the Register form: 'built in approximately 1906 or 1907'; no start or finish date.", ''),
+ 'william-cullen-bryant-homestead-cummington':('', '', '', '', "Looked: Read Wikipedia article on the homestead (only 'Houses completed in 1783' category); gives no cornerstone, groundbreaking or finish date. The Trustees page and the landmark form were not read.", ''),
+ 'wing-fort-house-east-sandwich':('', '', '', '', 'Later: Wikipedia answered 429; the Register form and Wing Family page give no start or finish date.', ''),
+}
