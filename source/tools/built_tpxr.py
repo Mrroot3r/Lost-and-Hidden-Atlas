@@ -1,0 +1,11 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'blount-library-franklinville':('', '', '1915-05-10', 'dedicated', "The Cattaraugus County NYGenWeb page on the Blount Library, read in a browser: 'On May 10, 1915 the new Library was dedicated.' It gives no date for a start.", ''),
+ 'hamilton-house-south-berwick':('', '', '', '', "Looked: Wikipedia's article Hamilton House (South Berwick, Maine), read in a browser. It says the house was built between 1787 and 1788 on land Jonathan Hamilton bought in 1783, and gives no day or month for a start or a finish.", ''),
+ 'marcy-avenue-armory-brooklyn':('', '', '', '', "Later: The State Military Museum's armory survey sheet (Brooklyn_MarcyAve.pdf) opened in a browser as a PDF but gave no text to read. Brownstoner's Walkabout article, read in a browser, calls it the 1884 building, built for $125,000, with a drill shed of 1899; no start or finish date.", ''),
+ 'overlook-castle-asheville':('', '', '', '', "Looked: Wikipedia's article Overlook Castle and the National Register record 80002804, both read in a browser. Wikipedia says only that it was built from 1912 to 1914 for Fred Loring Seely; the record gives the significant year 1914. No cornerstone, groundbreaking or finish with a date.", ''),
+ 'ripley-union-township-library-carnegie':('', '', '', '', "Looked: the Union Township Public Library's own history page, read in a browser. It says the library opened its doors in 1915 and gives no date for a start, a cornerstone or the opening day.", ''),
+ 'santa-barbara-carnegie-library-ca':('', '', '', '', "Later: Wikipedia's List of Carnegie libraries in California, read in a browser, gives only the grant (May 8, 1914, $50,000) and no building date. The National Register cover document on npgallery.nps.gov is a PDF the browser gives no text for; not read.", ''),
+ 'sheldon-jackson-museum-sitka':('', '', '1897', 'occupied', "Alaska State Museums' history page for the Sheldon Jackson Museum, read in a browser: construction began in 1895 and the building has been occupied since 1897; it calls it the first concrete building in the state.", '', '1895'),
+}

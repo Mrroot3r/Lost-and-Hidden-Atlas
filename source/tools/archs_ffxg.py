@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'blount-library-franklinville':('', '', "Looked: the Cattaraugus County NYGenWeb page on the Blount Library, read in a browser. It tells of Henry F. Blount's $5,000, the Carnegie Foundation's $2,200 and the dedication on May 10, 1915, and names no architect or builder."),
+ 'carnegie-hall-library-alabama-am':('', '', "Later: Rocket City Now article, opened in a browser: again only a 'Powered and protected by' robot-check page, left alone. Wikipedia's List of Carnegie libraries in Alabama, read in a browser, gives the grant (March 10, 1904, $16,540) and names nobody. The National Register nomination on npgallery.nps.gov is a PDF the browser gives no text for; not read."),
+ 'dividend-pond-mill-ruins':('', '', "Later: The Rocky Hill Historical Society's historic-places page, opened in a browser, gave no text to read. The HMdb markers, read before, name no builder or millwright."),
+ 'frontier-homestead-iron-mission-museum-cedar-city-ut':('', '', "Looked: the Utah History Encyclopedia address for the Iron Mission, opened in a browser, is the site's own Page Not Found: the page is gone. The Utah State Parks page and Wikipedia's article, read before, name nobody."),
+ 'montana-state-hospital-mt':('', '', "Looked: the Montana Historical Society address for the report on state-owned heritage properties (DPHHS2022.pdf), opened in a browser, is the Society's own '404 Error - Page Not Found': the report is gone from there. Wikipedia and Waymarking, read before, name nobody."),
+ 'parker-woodland-ruins':('', '', "Later: The Providence Journal article on PressReader, opened in a browser, again gave no text to read. The Audubon Society of Rhode Island's Parker Woodland page, read in a browser, speaks of Revolutionary War-era carriage roads and historic cairns and names no builder."),
+}
