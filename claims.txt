@@ -1600,3 +1600,4 @@ skip ny:96000177 20261222T213208 0cb0 notwanted three_blocks_of_one_residential_
 released 20261222T212100 0cb0
 berk 20261223T034028 23f5
 vt 20261223T034028 23f5
+skip ny:99000057 20261223T041806 23f5 gone St._Mary's_of_the_Mountain,_Hunter:_razed_April_12,_2017_(Wikipedia)
