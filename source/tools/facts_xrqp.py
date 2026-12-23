@@ -1,0 +1,6 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'east-navidad-river-bridge-schulenburg':{'built_as':('road bridge', 'National Register form 14000497: a highway bridge on the Old Spanish Trail, State Highway 3 and U.S. 90'), 'cost':('nearly $30,000 to the contractor', "National Register form 14000497: 'The East Navidad River Bridge was completed in late November, 1922'; the contract for it was let on January 31, 1922 (not a start of work)."), 'material':('concrete', "National Register form 14000497: 'The East Navidad River Bridge was completed in late November, 1922'; the contract for it was let on January 31, 1922 (not a start of work)."), 'now':('road bridge on FM 1579', 'National Register form 14000497: still carries light traffic on FM 1579')},
+ 'powell-library-ucla':{'built_as':('library', 'Wikipedia, Powell Library: built as the College Library'), 'material':('brick', "Wikimedia Commons photograph '2019 UCLA Powell Library 2.jpg' (Beyond My Ken): red brick walls with light stone bands"), 'now':('library', 'UCLA Library page: the main undergraduate library'), 'style':('Romanesque Revival', 'Wikipedia, Powell Library: Romanesque Revival design')},
+}
