@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'academia-pomeroy-covered-bridge-port-royal':('', '', '', '', 'Looked: Read HMdb marker 167610: built by James M. Groninger in 1902; year only, no start or finish date.', ''),
+ 'bh-harrison-masonic-temple-prairie-grove':('', '', '', '', 'Looked: Read National Register nomination 100002566: built 1903; a cornerstone reads 1903; no start or finish date given.', ''),
+ 'bois-blanc-light':('', '', '1867', 'completed', "Lighthousefriends.com (Bois Blanc Light page): 'Work on the third Bois Blanc Lighthouse, the one that remains standing today, began on July 1, 1867 and wrapped up later that year'.", '', '1867-07-01'),
+ 'brown-octagon-house-fond-du-lac':('', '', '', '', "Looked: Read National Register form 72000051: built 'about 1856'; no start or finish date.", ''),
+ 'coopers-cave-south-glens-falls':('', '', '', '', 'Looked: Read HMdb and village page: a natural cave, no construction dates', ''),
+ 'crawford-hill-mansion-denver':('', '', '', '', 'Looked: Read National Register form 90001417 and Wikipedia: constructed 1906 (Wikipedia category says completed 1905); year only, no start or finish date.', ''),
+ 'cunningham-round-barn-viroqua':('', '', '', '', 'Looked: Read National Register form 14000503: built in 1915; year only, no start or finish date.', ''),
+ 'goat-mountain-lookout-bass-lake':('', '', '', '', 'Looked: Read fire-lookouts.org page: no cornerstone, start or finish dates given.', ''),
+ 'hale-county-courthouse-greensboro-al':('', '', '', '', 'Looked: Read National Register district form 76000328: courthouse dates from 1908; year only, no start or finish date.', ''),
+ 'jefferson-davis-county-courthouse-prentiss':('', '', '', '', "Looked: Read Wikipedia: category 'completed in 1907' only; no start or finish date", ''),
+ 'jesse-hunt-house-lawrenceburg':('', '', '', '', 'Later: HMdb timeline read gives only 1818 purchase; sceindy.com page gave no text; Register form not opened.', ''),
+ 'knollwood-dublin':('', '', '', '', "Looked: Read National Register form 83004039: 'Built in 1899-1900' by Franklin MacVeagh; years only, no cornerstone, start or finish date.", ''),
+ 'kukuihaele-light':('', '', '', '', 'Looked: Read Lighthousefriends.com page: says only the present concrete tower was built in 1937; no cornerstone, start or finish date.', ''),
+ 'masonic-temple-niles-oh':('', '', '', '', 'Looked: Read Wikipedia and The Vindicator (2024): completed in 1923; year only, no start date.', ''),
+ 'point-montara-light':('', '', '', '', 'Later: Wikipedia answered HTTP 429; Lighthousefriends page read gives no start/finish for the 1928 tower (only the 1874 station).', ''),
+ 'port-perry-town-hall':('', '', '', '', 'Looked: Read Canadian Register of Historic Places page: built in 1873; year only, no start or finish date.', ''),
+ 'shinn-curtis-log-house-mount-holly':('', '', '', '', 'Looked: Read HMdb marker text: no construction start or finish date given.', ''),
+ 'singing-towers-clinton-ia':('', '', '', '', 'Looked: Read Lighthouse Digest entry: established and present tower built 1935; year only.', ''),
+ 'sombrero-key-light':('', '', '', '', 'Later: Wikipedia answered HTTP 429; ibiblio Lighthouse Directory page read gives no construction dates for the 1858 tower.', ''),
+ 'third-county-courthouse-richmondtown':('', '', '', '', "Looked: Read Historic Richmond Town page and Wikipedia: land conveyed April 1837 on condition of building; 'completed in 1837', year only, no start or finish day.", ''),
+ 'watkins-glen-gorge':('', '', '', '', 'Looked: Read HMdb marker: the gorge was opened as a private attraction July 4, 1863; that is not a construction date', ''),
+}
