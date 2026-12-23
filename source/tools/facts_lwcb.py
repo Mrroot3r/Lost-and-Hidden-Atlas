@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'adobe-lodge-santa-clara-ca':{'material':('adobe', 'Santa Clara University calls it the only remaining adobe building of the mission'), 'now':('university faculty dining', 'Santa Clara University facilities page says the Adobe Lodge is used for faculty dining')},
+ 'avila-adobe-los-angeles-ca':{'material':('adobe', 'The Register form says three-foot adobe walls')},
+ 'buena-vista-winery-sonoma-ca':{'built_as':('winery press house and cellars', 'The Register form describes the Press House and the Main Winery'), 'material':('stone', 'The Register form says coarse-cut rhyolitic tuff in double walls with rubble fill')},
+ 'camilo-ynitia-adobe-olompali-ca':{'fire':('1969 ruin', 'Wikipedia: by February 1969 the Burdell Mansion had been destroyed by an electrical fire; a state paper says the fire exposed the adobe'), 'material':('adobe', 'Wikipedia and a state landmark paper both describe an adobe house')},
+ 'casa-de-carrillo-san-diego-ca':{'material':('adobe', 'Wikipedia: the adobe house built by Francisco Maria Ruiz')},
+ 'cosmopolitan-hotel-san-diego-ca':{'material':('adobe; wood', 'State parks page: a one-story adobe home with a wood-frame second story added in 1869'), 'now':('hotel and restaurant', 'State parks page: reopened in 2010 as a ten-room hotel and restaurant')},
+ 'covarrubias-adobe-santa-barbara-ca':{'material':('adobe', 'Montecito Journal: Domingo Carrillo built the adobe in 1817')},
+ 'de-la-osa-adobe-encino-ca':{'material':('adobe', 'The Register form says a one-story adobe residence about 20 by 150 feet')},
+ 'diego-sepulveda-adobe-costa-mesa-ca':{'material':('adobe', 'Costa Mesa Historical Society describes large mission adobe bricks in the east and south walls')},
+ 'el-adobe-de-capistrano-ca':{'material':('adobe', 'Wikipedia: composed of two historic adobes'), 'now':('restaurant', 'Wikipedia: a restaurant has been run in it since 1948')},
+ 'governor-alvarado-house-monterey-ca':{'material':('adobe; wood', 'Wikipedia: an adobe with a framed second story added in 1874')},
+ 'house-of-the-four-winds-monterey-ca':{'material':('adobe', 'Wikipedia: a white plastered adobe with a hipped roof'), 'now':("women's club house", "Wikipedia: the Women's Civic Club bought it in 1914")},
+ 'los-feliz-adobe-griffith-park-ca':{'material':('adobe', 'The marker page for the Feliz Adobe calls it an adobe of the 1830s')},
+ 'mission-dolores-san-francisco-ca':{'bricks':('36000', 'Wikipedia says 36,000 adobe bricks were made for it'), 'material':('adobe', 'The Register form says walls of sun-dried adobe brick four feet thick')},
+ 'mission-san-buenaventura-ventura-ca':{'material':('brick', 'The Register form says a 40 by 140 foot mission-brick structure')},
+ 'mission-san-gabriel-ca':{'fire':('2020-07-11 rebuilt', 'Wikipedia: fire completely destroyed the roof on July 11, 2020; the church reopened in July 2023'), 'material':('stone', 'Los Angeles Conservancy says thick stone-and-mortar walls; the Register form says adobe, concrete and brick')},
+ 'mission-san-juan-capistrano-ca':{'material':('adobe; stone', 'The Register form says all buildings were adobe except the stone church')},
+ 'mission-soledad-ca':{'material':('adobe', 'Wikipedia: in 1954 only piles of adobe dirt and a few wall sections remained')},
+ 'national-exchange-hotel-nevada-city-ca':{'floors':('3', 'The Register form says three stories tall'), 'material':('brick', 'Wikipedia: exterior English-bond brick walls 18 inches thick; the Register form says heavy brick pilasters')},
+ 'ortega-vigare-adobe-san-gabriel-ca':{'material':('adobe', 'Wikipedia: an adobe with walls 24 inches thick')},
+ 'penasquitos-ranch-house-san-diego-ca':{'material':('adobe', 'Wikipedia: a historic 1823 adobe ranch home')},
+ 'pope-street-bridge-st-helena-ca':{'material':('stone', 'The Register form says a triple-arch stone masonry structure of stone from the Wing Quarry')},
+ 'santa-margarita-asistencia-ca':{'material':('stone', "The ranch's history page says rock and mortar walls stand inside the barn")},
+}
