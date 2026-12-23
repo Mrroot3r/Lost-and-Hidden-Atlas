@@ -34,7 +34,6 @@ Places read about while doing this batch and not added.
 | Kress store; Jefferson Davis Hotel; federal courthouse | Montgomery, AL | 1929; 1927 to 1929; 1933 (Frank Lockwood) | A write-up each |
 | Lower Commerce Street and Cottage Hill districts | Montgomery, AL | Register districts, a warehouse row and an old neighborhood | One town entry at most |
 | Chantilly | Montgomery County, AL | Plantation house of about 1835, private | A second source, a pin |
-| Lowndesboro | Lowndes County, AL | Old main street with a church of about 1830 that carries the dome of the first state capitol at Cahaba; Encyclopedia of Alabama, exploresouthernhistory.com and Register form 73000356 read | A town entry and one for the church |
 
 ## Tips
 - exploringmontgomery.com has a page with a photograph on almost every old building in the city, and `tools/page.py` reads it. abandonedalabama.com says what state a building is in today; that is how the Sayre Street School fire was found, which the state's own list of November 2024 is too old to show.
