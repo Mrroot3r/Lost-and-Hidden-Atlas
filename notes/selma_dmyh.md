@@ -13,22 +13,11 @@ Read with `form.py` (Register forms), `page.py` (the owners' own pages, HMDB mar
 Not checked: nothing was seen on the ground. No page read gave present hours for Kenan's Mill or the St. James Hotel. Red brick was left open at Kenan's Mill, Carlowville, Summerfield, First Baptist and Old Town. The tornado of January 12, 2023 went through Selma; the aerial (July 2025) shows every building here still standing, but not the state of the walls. The Edistone Hotel lost part of an outer wall in August 2026 and may change again. Temple Mishkan Israel is seen inside by arrangement only, and nobody was asked.
 
 ## Leads
-Places you read about and could not finish. The first twelve have been read about and located, and need only a write-up and a fresh look at the pin.
+Places you read about and could not finish. The first, the Skinner House, has been read about and located. (Eleven more that stood here were added in the batch `perdal_wzqh`.)
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Marshall's Grove | Selma, AL (32.46634, -87.00685) | Register 82002010; little-altered plantation house of 1840 to 1842, taken over by a Union general in the Battle of Selma; partly seen from the highway | A write-up |
-| J. Bruce Hain House | Sardis, AL (32.28836, -86.98691) | Register 01001295; columned cotton planter's house of 1913, seen from the state highway | A write-up |
-| Plantersville | Plantersville, AL (32.6595, -86.9238) | Register 86003661 and its neighbours: a pillared house of 1850, a wooden church and parsonage of 1898, a Gothic cottage, close together | A write-up as one town entry; the doctor's office and store may be gone |
-| Orrville | Orrville, AL (32.3068, -87.2449) | An 1850 boys' academy, an 1895 George F. Barber house, a pillared house of about 1860 and a country church, each with a page on ruralswalabama.org; roofs whole on the June 2025 aerial | A write-up as one town entry |
-| Beloit Industrial Institute | Beloit, AL (32.3545, -87.1534) | Red brick school of 1929 on the site of the 1888 institute; state register and a marker; roof whole in June 2023 | A write-up |
-| Selma Federal Building and Courthouse | Selma, AL (32.40698, -87.02112) | Register 76000322; 1909, terra cotta and cream brick, with a memorial arch on the sidewalk | A write-up |
-| Burwell-Dinkins-Anderson House | Selma, AL (32.4183, -87.02886) | Register 100007801; house and office of a Black doctor, remodelled 1910 to plans by Wallace A. Rayfield | The form; a present-day picture |
-| John Tyler Morgan House | Selma, AL (32.41371, -87.02774) | Register 72000159; columned house of 1859, first home of a whites-only school in 1965; the aerial shows its roof in a bad way. Commons has a survey photograph of 1935 | A write-up |
 | Marcus Meyer Skinner House | Selma, AL (32.43815, -87.03259) | Register 87001418; Tudor house of 1929 built with brick saved from a fire in Montgomery; behind trees | A write-up; how much shows from the road |
-| Grace Hall | Selma, AL (32.41261, -87.0235) | Italianate house of 1857, came through the Battle of Selma, long an inn, private again | A write-up |
-| White-Force Cottage | Selma, AL (32.41382, -87.02907) | Home of Abraham Lincoln's Confederate sister-in-law, on the grounds of Sturdivant Hall | A write-up |
-| Old Carnegie Library | Selma, AL (32.40822, -87.02183) | The first public library building, now the Chamber of Commerce and visitor office. This settles the address `carnegie_al_xnrg` could not | A write-up |
 | Weaver House | 625 Lauderdale Street, Selma, AL (32.41371, -87.02511) | Gothic house of about 1868 like a small castle, brick fired on the site; R. M. Upjohn is credited in the Old Town form (03001137) | Its state after the 2023 tornado |
 | Gillman House | 431 Union Street, Selma, AL (32.40967, -87.02846) | Italianate house of 1860 with an iron-columned porch; the Chamber's page says it opens Thursday to Saturday | The owner's own page saying it still opens |
 | Commercial Bank of Selma, later the Rosemond Hotel | 132 Broad Street, Selma, AL | Three-story Italianate brick bank of 1858 by Edward Tuckerman Potter, older than the 1865 fire (form 03001137, number 118) | Whether it stands after the tornado |

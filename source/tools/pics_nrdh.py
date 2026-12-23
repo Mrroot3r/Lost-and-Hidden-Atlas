@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'beloit-industrial-institute-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'burwell-dinkins-anderson-house-selma':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carnegie-library-selma':('', '2026-12-23', 'a traffic control box, the federal building a block away and mill photographs, not the library', 3),
+ 'coretta-scott-king-home-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-congregational-marion-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/First_Congregational_Church_at_Marion.jpg/960px-First_Congregational_Church_at_Marion.jpg', 900, 900, 'RuralSWAlabama', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Congregational_Church_at_Marion.jpg', '2026-12-23', 'pin+name'),
+ 'grace-hall-selma':('', '2026-12-23', 'pictures of a visit by members of Congress and other events, not the house', 3),
+ 'hain-house-sardis-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Hain_House.jpg/960px-Hain_House.jpg', 900, 567, 'Mthunter58', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hain_House.jpg', '2026-12-23', 'pin+name'),
+ 'harrys-grave-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lincoln-normal-school-marion-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Phillips_Memorial_Auditorium_02.jpg/960px-Phillips_Memorial_Auditorium_02.jpg', 900, 675, 'RuralSWAlabama', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Phillips_Memorial_Auditorium_02.jpg', '2026-12-23', 'pin+name'),
+ 'marion-al':('', '2026-12-23', 'all nine show Marion Square in Charleston, South Carolina', 3),
+ 'marion-military-institute-chapel-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/MMI_Chapel_and_Lovelace_Hall_02.jpg/960px-MMI_Chapel_and_Lovelace_Hall_02.jpg', 900, 643, 'User:Rammerjammer', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:MMI_Chapel_and_Lovelace_Hall_02.jpg', '2026-12-23', 'pin+name'),
+ 'marshalls-grove-selma':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Marshall%27s_Grove.jpg/960px-Marshall%27s_Grove.jpg', 900, 677, 'Mthunter58', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Marshall%27s_Grove.jpg', '2026-12-23', 'pin'),
+ 'moore-webb-holmes-plantation-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/The_Moore-Webb-Holmes_Plantation_and_out_buildings_%28circa_1819%29%2C_Folsom%2C_Alabama_LCCN2010641137.tif/lossy-page1-960px-The_Moore-Webb-Holmes_Plantation_and_out_buildings_%28circa_1819%29%2C_Folsom%2C_Alabama_LCCN2010641137.tif.jpg', 900, 600, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:The_Moore-Webb-Holmes_Plantation_and_out_buildings_(circa_1819),_Folsom,_Alabama_LCCN2010641137.tif', '2026-12-23', 'name'),
+ 'old-perry-county-jail-marion-al':('', '2026-12-23', 'the jails of Perry, Florida and of a building survey in another state, not this one', 3),
+ 'orrville-al':('https://upload.wikimedia.org/wikipedia/commons/2/28/Mill-Albritton_House_02.jpg', 900, 647, 'W. N. Manning', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Mill-Albritton_House_02.jpg', '2026-12-23', 'far'),
+ 'plantersville-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'selma-federal-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Federal_building%2C_Selma%2C_Alabama_LCCN2010639085.tif/lossy-page1-960px-Federal_building%2C_Selma%2C_Alabama_LCCN2010639085.tif.jpg', 900, 401, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Federal_building,_Selma,_Alabama_LCCN2010639085.tif', '2026-12-23', 'name'),
+ 'siloam-baptist-marion-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Siloam_Baptist_in_Marion_Alabama.jpg/960px-Siloam_Baptist_in_Marion_Alabama.jpg', 900, 1258, 'Altairisfar', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Siloam_Baptist_in_Marion_Alabama.jpg', '2026-12-23', 'name'),
+ 'sprott-store-post-office-al':('', '2026-12-23', 'post offices elsewhere: Clemson, Canada, England and Ireland', 3),
+ 'st-wilfrids-episcopal-marion-al':('', '2026-12-23', 'cemeteries in Massachusetts and Arlington, not this one', 3),
+ 'white-force-cottage-selma':('', '2026-12-23', 'Sturdivant Hall next door, its marker and another church, not the cottage', 3),
+ 'zion-united-methodist-marion-al':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
