@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'burch-cauble-house-peach-tree-village':{'material':('log', 'Texas Historical Commission marker: a hewn-log house')},
+ 'casa-cordova-tucson':{'material':('adobe', 'National Register form: walls of unfired adobe about two feet thick'), 'now':('museum', 'Tucson Museum of Art page: open during museum hours')},
+ 'duppa-montgomery-homestead-phoenix':{'material':('adobe', 'hmdb.org marker page: an adobe house')},
+ 'durst-taylor-house-nacogdoches':{'material':('wood', 'National Park Service page: a frame house'), 'now':('museum', 'Visitor bureau listing: city museum open Wednesday to Saturday')},
+ 'ezekiel-cullen-house-san-augustine':{'material':('wood', 'Texas Historical Commission marker: floors and walls of virgin pine'), 'style':('Greek Revival', 'Texas Historical Commission marker and SAH Archipedia both call it Greek Revival')},
+ 'fanthorp-inn-anderson':{'material':('log', 'Wikipedia: a clapboard-covered log house'), 'now':('museum', 'Texas Historical Commission: a state historic site open Friday to Sunday')},
+ 'hord-log-cabin-dallas':{'material':('log', 'Texas Historical Commission marker: a one-room cedar log cabin')},
+ 'james-walker-log-house-brenham':{'material':('log', 'Texas Historical Commission marker: cedar logs with half-dovetail notches')},
+ 'jardine-log-cabin-fernland-montgomery':{'material':('log', 'Texas Historical Commission marker: hand-hewn pine logs')},
+ 'jenkins-house-bastrop':{'material':('log', 'Texas Historical Commission marker: a one-room log cabin, later clapboarded')},
+ 'kellum-noble-house-houston':{'material':('brick', "Texas Historical Commission marker: bricks from Kellum's own yard on Buffalo Bayou")},
+ 'mission-espada-san-antonio':{'material':('stone', 'SAH Archipedia: a stone chapel with a horseshoe-arched door')},
+ 'mission-san-jose-san-antonio':{'material':('limestone', 'Wikipedia: the church was built of local limestone')},
+ 'mission-san-juan-capistrano-san-antonio':{'material':('stone', 'National Park Service page: the first stone church finished in 1756')},
+ 'presbyterian-manse-jefferson':{'now':('church parsonage', 'Texas Historical Commission marker: Presbyterian manse since 1903')},
+ 'pueblo-bonito-chaco-canyon':{'material':('sandstone', "Wikipedia: Chaco's builders quarried sandstone blocks")},
+ 'republic-rio-grande-capitol-laredo':{'now':('museum', 'Webb County Heritage Foundation page: Republic of the Rio Grande Museum')},
+ 'san-felipe-methodist-church':{'built_as':('town hall, school and church', 'Texas Historical Commission marker: put up by the town council to serve as town hall, school and church'), 'material':('wood', 'Texas Historical Commission marker: a cypress building')},
+ 'swedish-log-cabin-zilker-austin':{'material':('log', 'hmdb.org marker page: a log cabin of about 1838')},
+ 'sweeny-waddy-cabin-east-columbia':{'built_as':('slave cabin', "Texas Historical Commission marker: a slave cabin from John Sweeny's plantation"), 'material':('log', 'SAH Archipedia: a single-pen log cabin with V-notched corners')},
+ 'tonto-lower-cliff-dwelling-roosevelt':{'trail':('Lower Cliff Dwelling Trail', 'National Park Service hours page names the Lower Cliff Dwelling Trail'), 'trail_gain':('350 ft', 'National Park Service: the trail climbs 350 feet'), 'trail_len':('1 mi', 'National Park Service: 1 mile round trip'), 'trail_way':('round trip', 'National Park Service: 1 mile round trip')},
+ 'varner-hogg-plantation-west-columbia':{'material':('brick', 'SAH Archipedia: a two-story brick house')},
+ 'white-house-ruin-canyon-de-chelly':{'trail':('White House Trail', 'National Park Service basic information page names the White House Trail'), 'trail_gain':('600 ft', 'National Park Service: descends 600 feet into the canyon'), 'trail_len':('2.5 mi', 'National Park Service: 2.5 miles round trip'), 'trail_way':('round trip', 'National Park Service: 2.5 miles round trip')},
+}
