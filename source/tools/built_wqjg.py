@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'ayres-natural-bridge-douglas':('', '', '', '', 'Looked: Read WyoHistory article: a natural bridge, no construction dates.', ''),
+ 'bennett-covered-bridge-lincoln-plantation':('', '', '', '', 'Looked: Read the Wikipedia article: bridge completed 1901 by year only; no start or finish day.', ''),
+ 'cape-kumukahi-light-kapoho':('', '', '', '', 'Looked: Read Wikipedia and Lighthousefriends: first lit 1934 and 1933 dwellings/foundation completed, years only; no start/finish dates.', ''),
+ 'dyckman-farmhouse-manhattan':('', '', '', '', 'Later: Wikipedia Dyckman_House answered HTTP 429, no archive copy', ''),
+ 'edgefield-county-courthouse-edgefield':('', '', '', '', 'Looked: Read courthouses.co page: no start or finish dates (NR form not read).', ''),
+ 'grand-traverse-light':('', '', '', '', 'Looked: Read Lighthousefriends: present dwelling built 1858 (year only); the 1851 start belongs to the earlier tower.', ''),
+ 'john-mcmahon-house-courtland':('', '', '', '', 'Looked: Read the Wikipedia article: gives only a year (1828), no start or finish date.', ''),
+ 'john-rogers-studio-new-canaan':('', '', '', '', 'Looked: Read the Wikipedia article: only 1878 as year; no start/finish dates.', ''),
+ 'justinus-stoll-house-charleston':('', '', '', '', "Looked: Read the Wikipedia article: only 'by 1759'/18th-century, no start or finish date.", ''),
+ 'lightship-nantucket-lv-112-boston':('', '', '1936-05-09', 'completed', 'Wikipedia, United States lightship Nantucket (LV-112): the keel was laid 17 July 1935 by Pusey and Jones, Wilmington; launched 21 March 1936 and delivered 9 May 1936 (infobox: completed 9 May 1936, delivery)', 'Launched 21 March 1936, before delivery', '1935-07-17'),
+ 'long-a-coming-depot-berlin':('', '', '', '', "Looked: Read the Wikipedia article: only the line's opening 1853; no date for the depot's construction.", ''),
+ 'manhattan-range-lights-toledo':('', '', '', '', 'Looked: Read Lighthousefriends: only years (1897 rear beacon enclosed); no start/finish dates for this range.', ''),
+ 'manitou-island-light-lake-superior':('', '', '', '', 'Looked: Read Lighthousefriends: contracts 1860, tower erected 1861; years only, no start/finish dates.', ''),
+ 'odd-fellows-building-pikeville':('', '', '', '', 'Later: Wikipedia article answered HTTP 429, no archive copy', ''),
+ 'ormston-aldred-estate-lattingtown':('', '', '', '', 'Looked: Read the Wikipedia article: only 1916 as year; no start/finish dates.', ''),
+ 'shuteye-peak-lookout-bass-lake':('', '', '', '', 'Looked: Read the Wikipedia article on Shuteye Peak: no lookout construction dates.', ''),
+ 'skull-cave-mackinac-island':('', '', '', '', 'Looked: Read the Wikipedia article: a natural cave, no construction dates.', ''),
+ 'squirrel-point-light-arrowsic':('', '', '', '', 'Looked: Read Lighthousefriends: funded 1895, finished 1898; years only, no start date.', ''),
+ 'town-doctors-house-southold':('', '', '', '', "Later: Wikipedia Town Doctors' House and Site answered HTTP 429, no archive copy", ''),
+ 'west-engle-mill-covered-bridge-greene-county':('', '', '', '', 'Later: Dayton Daily News dedication article answered HTTP 429, no archive copy', ''),
+ 'westervelt-ackerson-house-ramsey':('', '', '', '', 'Looked: Read the Wikipedia article (no construction, cornerstone or completion date; only c. 1747 style dating).', ''),
+}
