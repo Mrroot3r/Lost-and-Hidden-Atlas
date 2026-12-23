@@ -1,0 +1,10 @@
+# Who designed or built a place, found out after it was written (tools/archs.py writes this file; tools/archrule.py holds
+# the rules). id: (architects separated by "; ", builder or '', how it is known)
+ARCH={
+ 'bessemer-carnegie-library-al':('', '', "Later: Bhamwiki's Bessemer Public Library page, in a browser, showed a robot check again ('Performing security verification') and was left alone. Alabama Living's article and Wikipedia's list of Carnegie libraries in Alabama, read in a browser, name nobody for Bessemer."),
+ 'empire-stove-works':('', '', "Later: Both Hoxsie pages (hoxsie.org/?p=299 and ?p=80), in a browser, showed a robot check ('Performing security verification') and were left alone."),
+ 'foundry-school-cold-spring-ny':('', '', "Later: The National Historic Landmark nomination is a PDF that Chrome's viewer gives no text for (the same happened with another PDF this run), so it was not opened again. The Hudson River Valley Institute's West Point Foundry page, read in a browser, names no architect or builder of the school."),
+ 'madison-carnegie-library-oh':('', '', "Looked: the Madison Historical Society's About page and its Capital Fund Drive page, read in a browser. They say the building was constructed as a Carnegie library in 1918 (the fund drive page says 1919), with a 1915 grant, and opened in April 1919; they name no architect and no builder."),
+ 'palmetto-carnegie-library-fl':('', '', "Later: The Manatee County Clerk's Palmetto Historical Park page, in a browser, showed a robot check ('Performing security verification') and was left alone. Wikipedia's articles on the park and the historic district and its list of Carnegie libraries in Florida, read in a browser, name nobody."),
+ 'west-tampa-carnegie-library':('', '', "Looked: Wikipedia's article on the West Tampa Free Public Library and its List of Carnegie libraries in Florida, read in a browser, name no architect and no builder (the article gives the style, the 17,500 dollar Carnegie grant and the opening in 1914). The library system's old page for the branch no longer exists: hcplc.org answers Not Found."),
+}
