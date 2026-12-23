@@ -27,7 +27,6 @@ What was not checked:
 | Cave Spring, Natchez Trace milepost 308.4 | Dennis, Mississippi | a collapsed cave with a spring at a parkway stop | the Park Service treats it as a sacred Native site and gives little story |
 | Horse Pens 40 | Steele, Alabama | a boulder field, private park and bluegrass festival ground | a source other than the park for the old stories |
 | Buck's Pocket | Grove Oak, Alabama | a gorge where beaten politicians are said to go to lick their wounds | a source for the origin of the saying |
-| Three Caves quarry | Huntsville, Alabama | an old limestone quarry, by name only | no page about it was opened; hours and access |
 | Venetian Pool | Coral Gables, Florida | a coral rock quarry made into a swimming pool in 1924; National Register 81000193; 25.7461, -80.2742 | a full write-up as a pool, not a rock |
 
 ## Tips
