@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'ann-baillie-building-kingston':{'built_as':("Nurses' residence", 'Wikipedia: designed to house 26 nursing students'), 'material':('limestone', 'Canadian Register of Historic Places: a two-storey limestone institutional building'), 'now':('Museum of Health Care', 'Canadian Register of Historic Places: now houses the Museum of Health Care'), 'style':('Beaux-Arts', 'Wikipedia: a 1904 Beaux-Arts style limestone structure')},
+ 'butlers-barracks-niagara-on-the-lake':{'material':('wood', 'Canadian Register of Historic Places: five wooden buildings, timber frame with clapboard')},
+ 'cnr-station-hamilton-on':{'material':('limestone; brick', 'Canadian Register of Historic Places: Queenston limestone front and sides, brown brick at the back'), 'now':('Banquet and event hall', 'Wikipedia: reopened in 2000 as LIUNA Station, an events centre'), 'style':('Beaux-Arts; Neoclassical', 'Canadian Register of Historic Places: Beaux-Arts composition, Neoclassical main facade')},
+ 'custom-house-hamilton':{'built_as':('Custom house', 'Canadian Register of Historic Places: former customs house'), 'material':('stone', 'Canadian Register of Historic Places: tooled stonework'), 'now':('Workers Arts and Heritage Centre', 'Canadian Register of Historic Places: it now houses the Workers Arts and Heritage Centre'), 'style':('Italianate', 'Canadian Register of Historic Places: a handsome two-storey Italianate-style building')},
+ 'custom-house-kingston-on':{'material':('limestone', 'Canadian Register of Historic Places: local Kingston limestone'), 'style':('Neoclassical', 'Canadian Register of Historic Places: a handsome two-storey neoclassical building')},
+ 'elizabeth-cottage-kingston':{'material':('stucco; brick', 'Canadian Register of Historic Places: smooth stucco laid over brick and scored to resemble stone'), 'style':('Gothic Revival', 'Canadian Register of Historic Places: Gothic Revival villa')},
+ 'erland-lee-home-stoney-creek':{'now':('Museum', 'Wikipedia: opened to the public as a museum in 1972'), 'style':('Carpenter Gothic', 'Wikipedia: the 1873 addition is in the Carpenter Gothic style')},
+ 'fort-frederick-kingston':{'material':('stone', 'Wikipedia: four stone Martello towers were built in 1846')},
+ 'hamilton-waterworks':{'height':('150 ft', 'Wikipedia: the 150 ft chimney is built of brick on a stone base'), 'material':('limestone; brick', 'Canadian Register of Historic Places: pumphouse of rusticated limestone; chimney with a red brick shaft'), 'style':('Italianate', 'Canadian Register of Historic Places: the Italianate architectural style of the 1859 pumphouse')},
+ 'john-foote-armoury-hamilton-on':{'material':('brick', 'Canadian Register of Historic Places: red brick with white stone trim')},
+ 'kingston-dry-dock':{'cost':('$344,276', 'Wikipedia: the 344,276 dollar project'), 'material':('limestone', 'Canadian Register of Historic Places: both the walls and bed of the dock are constructed of limestone')},
+ 'kingston-general-hospital':{'material':('limestone', 'Canadian Register of Historic Places: complex of limestone hospital buildings')},
+ 'nathaniel-dett-bme-church-niagara-falls-on':{'material':('wood', 'Canadian Register of Historic Places: wood-frame construction on a stone foundation')},
+ 'niagara-apothecary':{'material':('wood', 'Wikipedia: a clapboard-clad single-storey building'), 'now':('Pharmacy museum', 'Ontario Heritage Trust: run as a museum by the Ontario College of Pharmacists'), 'style':('Georgian', 'Wikipedia: a clapboard-clad structure in the Georgian style')},
+ 'niagara-district-court-house':{'material':('stone', 'Canadian Register of Historic Places: a handsome stone building in a classical style'), 'style':('Neoclassical', 'Canadian Register of Historic Places: the fashionable Neoclassical style')},
+ 'old-post-office-kingston-on':{'material':('limestone', 'HMdb, from the plaque: limestone building by Hopkins, Lawford and Nelson')},
+ 'queenston-chippawa-power-plant':{'material':('concrete; brick; tile', 'Canadian Register of Historic Places: powerhouse with concrete, brick and tile walls')},
+ 'salem-chapel-st-catharines':{'material':('stucco; wood', 'Canadian Register of Historic Places: stucco-clad building of wood construction')},
+ 'sandyford-place-hamilton':{'material':('stone', 'Canadian Register of Historic Places: a row of stone terrace houses')},
+ 'shickluna-service-station-port-colborne':{'material':('stucco', 'City of Port Colborne heritage register: smooth stucco over structural masonry'), 'style':('Spanish Colonial Revival', 'Wikipedia list of National Historic Sites: early Spanish Colonial Revival-style service station')},
+ 'st-pauls-presbyterian-church-hamilton-on':{'height':('180 ft', 'Wikipedia: the stone steeple rises to 180 feet'), 'material':('limestone', 'Wikipedia: the exterior is grey limestone, mostly from local Hamilton quarries'), 'style':('Gothic Revival', 'Wikipedia: designed in the style of English Gothic Revival')},
+ 'toronto-power-generating-station':{'material':('brick; limestone', 'Canadian Register of Historic Places: steel-frame construction clad in brick and Indiana limestone'), 'style':('Beaux-Arts', 'Canadian Register of Historic Places: classical Beaux-Arts style main west facade')},
+ 'victoria-hall-hamilton-on':{'style':('Italianate', 'Canadian Register of Historic Places: Italianate composition of the metal facade')},
+}
