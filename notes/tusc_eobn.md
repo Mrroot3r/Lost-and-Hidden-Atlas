@@ -39,17 +39,12 @@ The brick answer is still open for the Northport depot, Evergreen Cemetery, The 
 |---|---|---|---|
 | The House at Vance's Station | Vance | 1873; Alabama Register 2022 | Address, what it looks like |
 | Browne House | 2902 6th St, Tuscaloosa | Small Gothic cottage of the 1870s, moved from 903 Greensboro Ave; tavm.omeka.net/items/show/1025 | A recent look, a pin |
-| Glascock-Bealle-Foster House | 1109 21st Ave, Tuscaloosa | Cottage with Gothic windows, 1844 or begun 1825; tavm.omeka.net | A recent look, a pin |
 | Jones House | 1804 4th St, Tuscaloosa | Early 1830s, lost its second story to a fire; tavm.omeka.net | A recent look, a pin |
-| Hamner-Black House | 315 or 317 Main Ave, Northport | Queen Anne with a turret, about 1885 to 1888 | A recent look, a pin |
-| Denny Chimes | The Quad, 33.2099,-87.54632 | 1929 brick bell tower; hmdb.org 29610; sources read | Write-up |
-| B. B. Comer Hall | University campus, 33.21357,-87.54709 | Engineering school of 1908 to 1910; University building sheets; sources read | Write-up |
 | Kress Building | 2223 University Blvd, 33.21003,-87.56652 | 1937 or 1939; arrests at the bus stop outside in 1962; sources read | Write-up |
 | Merchants Bank and Trust tower | 2330 University Blvd, 33.21044,-87.56819 | Ten stories, 1925, D. O. Whilldin; now apartments | A source for its present use |
 | 4th Street warehouses | 2300 to 2330 4th St | Brick warehouse of about 1922 by the old L&N line; 1996 Register form | Present use, a dated picture |
 | Fire Station No. 1 and the Lime Cola works | 2516 and 2504 7th St | Both 1922; 1996 Register form | Whether both still stand |
 | Northport Baptist Church | 1004 Main Ave, 33.22265,-87.58049 | Brick, 1923; hmdb.org 217161 | Service times, how much is changed |
-| Gilgal Baptist Church | 33.12325,-87.50014 | Wooden church of 1856, kept as the fellowship hall beside a brick church of 1965; Alabama Register 2021 | A picture that shows which building is the old one |
 | El Bethel Buncomb Methodist Church | Mormon Rd, 33.52011,-87.73805 | Sign says 1850; repainted by new owners (Patch, December 23, 2026) | The age of the building |
 | Kellerman town site | 33.34488,-87.30058 | Mining town, closed 1962; steps, a curb and a foundation photographed from the roadside in 2015 | Whether they are still there, whose land it is |
 | Mobile & Ohio tunnels on Daniel Creek | Between the river and Kellerman, about 33.304,-87.383 | Five tunnels on a 1934 map | Owner and any lawful way to see them |

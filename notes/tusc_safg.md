@@ -21,19 +21,7 @@ Pictures: 9 chosen by eye from Wikimedia Commons and 8 more come from Wikipedia 
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Guild-Verner House | 1904 University Blvd, Tuscaloosa, 33.21186,-87.56206 | 1822, called the first brick house in town; offices; Register 73000374, form read | Write-up |
-| Collier-Overby House | 905 21st Ave, about 33.2070,-87.5622 | 1820s, home of Governor Collier; offices; Register 71000107, form read | Write-up |
-| Dr. James T. Searcy House | 2606 8th St, 33.2063,-87.5704 | Register 75000328; a law office | Write-up |
-| Wheeler House | 2703 7th St | 1890; Register 80000737, form read | Write-up |
-| Dearing-Swaim House | Tuscaloosa | 1835, 13 Ionic columns; private | Source for its present state |
-| Ormond-Little House | 325 Queen City Ave | 1836 | Write-up |
-| Caples House | 815 17th Ave | 1838 | Write-up |
-| Chabannes-Sealy House | 33.20222,-87.56528 | 1847 Creole cottage; hmdb.org 35323 | Write-up |
-| Kennedy-Foster House | 1842 25th Ave, 33.1959,-87.5632 | 1887; Register 100002717, form read | Write-up |
-| Wilson-Clements House | Northport, 33.22828,-87.57758 | About 1835; Register 85000737, form read; hmdb.org 217158 | Write-up |
 | Foster Home (Sylvan) | Fosters | 1820s plantation house; Register 85000451, form read; private, gated drive | A public view of it |
-| Fitch House, Carson Place | Tuscaloosa | Register 87001027 and 85000448 | Forms not read |
-| Tuscaloosa VA Hospital district | Tuscaloosa | Register 12000142 | Visitor rules |
 
 Greene County was not started: 16 listings left.
 
