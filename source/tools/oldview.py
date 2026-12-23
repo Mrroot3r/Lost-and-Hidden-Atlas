@@ -222,7 +222,7 @@ def main(a):
         for i in a[1:]:
             if i not in BY or BY[i].get('cat')!='town': print('\n== %s: not a town on the map (old views are for the green town dots)'%i); continue
             look(BY[i])
-        return
+        print('\n'+pf.time_note()); print(pf.login_note()); return      # the last line says which allowance at Wikimedia the run had: its own (logged in) or the one its network address shares
     if a[0]=='set':
         if len(a)<3 or a[1] not in BY: sys.exit('set <place id> <n> ["<what it shows>"]   or   set <place id> none "<why>"')
         f=pf._myfile()

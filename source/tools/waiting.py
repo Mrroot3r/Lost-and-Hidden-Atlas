@@ -38,6 +38,56 @@ def verdict(q, job):
                    'build or open a pull request: write this one line as your whole report and end the session.' % (n, WHAT[job], job, FLOOR[job]))
 
 
+ASKS_COMMONS = ('oldviews', 'pictures')      # the jobs whose every step is a question to Wikimedia Commons
+
+
+def _commons_ask():
+    """One small question to Commons, not logged in: ('ok', 0), or ('busy', the seconds it says to wait)."""
+    import photo_find as P
+    r = P.new_session().get(P.API, params=dict(action='query', meta='siteinfo', siprop='general', format='json', formatversion='2'), timeout=40)
+    if r.status_code == 200 and not P.refused(r.json()): return 'ok', 0
+    ra = str(r.headers.get('Retry-After') or '').strip()
+    return 'busy', int(ra) if ra.isdigit() else 0
+
+
+def commons(job, login=None, ask=None, sleep=None):
+    """(go, words) for a job that asks Wikimedia Commons; (True, '') for a job that does not.
+
+    Since 2026 Wikimedia gives each network address a small allowance of questions a minute, and a cloud session shares its
+    address with every other session on it. On December 22, 2026 fourteen of fourteen questions from such a session were
+    refused, and the old-views job had started three times a day for three days and stopped each time after "three refusals
+    in a row", its whole setup done. Logged in, the tool has an allowance of its own (tools/photo_find.py logs in by itself
+    when ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS are set, and waits when Wikimedia makes it), so with a login the job goes
+    and nothing is asked here. With none, one small question is asked, three times at most, waiting as long as each refusal
+    says (20 to 45 seconds): answered, the job goes; refused every time, it stops, and the line says why. A check that cannot ask (no network,
+    nothing installed yet) never stops a job."""
+    if job not in ASKS_COMMONS: return True, ''
+    if login is None: login = bool(os.environ.get('ATLAS_COMMONS_USER', '').strip() and os.environ.get('ATLAS_COMMONS_PASS', '').strip())
+    if login: return True, 'A Commons login is set in this environment, so the tool has its own allowance at Wikimedia.'
+    import time
+    ask = ask or _commons_ask; sleep = sleep or time.sleep; waited = 0; tries = 3
+    try:
+        for k in range(tries):
+            how, ra = ask()
+            if how == 'ok': return True, 'No Commons login is set in this environment; Wikimedia is answering this network for now.'
+            if k < tries - 1: w = min(45, max(20, ra + 1)); waited += w; sleep(w)      # as long as it says, 20 s at least so the three are not asked in one bad moment, 45 at most so the check ends inside two minutes
+    except Exception:
+        return True, ''
+    return False, ('STOP: Wikimedia answered "too many requests" to %d of %d small questions over about %d seconds, and no Commons login is set in this environment '
+                   '(ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS), so the %s job could look nothing up. A cloud session shares its address\'s allowance at Wikimedia with '
+                   'every other session on that address; logged in, the tool has its own. Do not set up, read further, build or open a pull request: write this one '
+                   'line as your whole report and end the session.' % (tries, tries, waited, job))
+
+
+def word(q, job, login=None, ask=None, sleep=None):
+    """The one line `check <job>` prints: the count's verdict, and for a job that asks Wikimedia, whether Wikimedia is answering."""
+    go, line = verdict(q, job)
+    if not go: return line
+    go2, more = commons(job, login=login, ask=ask, sleep=sleep)
+    if not go2: return more
+    return line + (' ' + more if more else '')
+
+
 def counts(W, repo=None):
     """{job: how many wait}, worked out in the workspace W from its build/sites.json. A job that cannot be counted is left out."""
     here = os.getcwd(); os.chdir(W); n = {}
@@ -112,7 +162,7 @@ def _published():
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['check'] and len(a) == 2:
-        print(verdict(_published(), a[1])[1]); sys.exit(0)
+        print(word(_published(), a[1])); sys.exit(0)
     if a: sys.exit(__doc__)
     n = counts(os.path.dirname(HERE))
     for job in FLOOR:

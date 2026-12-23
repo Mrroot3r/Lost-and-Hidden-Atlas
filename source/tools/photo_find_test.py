@@ -263,6 +263,59 @@ if callable(lg) and hasattr(pf,'new_session'):
         if hasattr(pf,'_T'): pf._T.update(dict(q=12,qs=30.0,qw=22.0,p=40,ps=310.0,pw=240.0,pr=5))
         ok('the tool also ends by saying where its time went: how many questions and how long, how many preview pictures and how long, and how many were refused','12 questions' in tn() and '40 preview pictures' in tn() and '5 refused' in tn() and '310' in tn(),tn()[:160])
     finally: pf.new_session=real_new; pf.time.sleep=slp; os.environ.clear(); os.environ.update(env); pf._S.clear()
+
+# ---- a login that Wikimedia refuses before it can be tried (December 22, 2026). The login's own two questions are asked before the
+#      tool is logged in, so they count against the allowance of the network's address, which a cloud session shares with every
+#      other session on it. That evening fourteen of fourteen questions from a cloud session were answered 429, and a login that
+#      gave up at the first refusal left the whole run on the allowance it was meant to get away from.
+class Busy:
+    def __init__(s,ra='7',code=429): s.status_code=code; s.headers={'Retry-After':ra} if ra else {}
+    def json(s): raise ValueError('You are making too many requests to the API')
+    def raise_for_status(s): raise RuntimeError(str(s.status_code))
+class SlowSess(FakeSess):
+    def __init__(s,busy_get=0,busy_post=0,ra='7',result='Success'): FakeSess.__init__(s,result); s.bg=busy_get; s.bp=busy_post; s.ra=ra
+    def get(s,url,params=None,**k):
+        if (params or {}).get('meta')=='tokens' and s.bg>0: s.bg-=1; s.calls.append(('get',dict(params or {}))); return Busy(s.ra)
+        return FakeSess.get(s,url,params,**k)
+    def post(s,url,data=None,**k):
+        if s.bp>0: s.bp-=1; s.calls.append(('post',dict(data or {}))); return Busy(s.ra)
+        return FakeSess.post(s,url,data,**k)
+if callable(lg):
+    slp2=pf.time.sleep; waits2=[]; pf.time.sleep=lambda x:waits2.append(x); SECRET2='s3cret-bot-pass-do-not-print'
+    try:
+        a1=SlowSess(busy_get=2); b1=io.StringIO()
+        with contextlib.redirect_stdout(b1), contextlib.redirect_stderr(b1): g1=lg(a1,'Someone@atlas-pictures',SECRET2)
+        ok('login: the token question refused twice with a wait named: the tool waits as long as it was told, asks again, and logs in',g1 is True and len(waits2)==2 and all(7<=w<=9 for w in waits2) and sum(1 for c in a1.calls if c[0]=='post')==1,'%s %s %s'%(g1,waits2,b1.getvalue()[:80]))
+        waits2.clear(); a2=SlowSess(busy_post=1); b2=io.StringIO()
+        with contextlib.redirect_stdout(b2), contextlib.redirect_stderr(b2): g2=lg(a2,'Someone@atlas-pictures',SECRET2)
+        posts2=[c[1] for c in a2.calls if c[0]=='post']
+        ok('login: the login itself refused once: it is sent again after the wait, and the tool is logged in',g2 is True and len(posts2)==2 and len(waits2)==1 and all(x.get('lgpassword')==SECRET2 for x in posts2),'%s %s'%(g2,waits2))
+        waits2.clear(); a3=SlowSess(busy_get=999); b3=io.StringIO()
+        with contextlib.redirect_stdout(b3), contextlib.redirect_stderr(b3): g3=lg(a3,'Someone@atlas-pictures',SECRET2)
+        n3=sum(1 for c in a3.calls if c[0]=='get')
+        ok('login: refused every time: the tool gives up after a few tries and a few minutes, not at the first and not for ever',g3 is False and 3<=n3<=8 and 20<=sum(waits2)<=600,'%s tries, %s s'%(n3,sum(waits2)))
+        ok('and says that Wikimedia would not let it ask, which is not the same as a password that was not accepted','too many' in b3.getvalue().lower() and 'did not accept' not in b3.getvalue().lower(),b3.getvalue()[:160])
+        waits2.clear(); a4=SlowSess(busy_get=999,ra=''); b4=io.StringIO()
+        with contextlib.redirect_stdout(b4), contextlib.redirect_stderr(b4): lg(a4,'Someone@atlas-pictures',SECRET2)
+        ok('a refusal that names no wait is waited out a little longer each time',len(waits2)>=3 and waits2==sorted(waits2) and waits2[0]>=5 and waits2[-1]>waits2[0],waits2)
+        waits2.clear(); a5=SlowSess(busy_get=1,ra='3600'); b5=io.StringIO()
+        with contextlib.redirect_stdout(b5), contextlib.redirect_stderr(b5): lg(a5,'Someone@atlas-pictures',SECRET2)
+        ok('and no single wait is longer than a minute and a half, whatever the refusal names',waits2 and max(waits2)<=90,waits2)
+        ok('nothing printed on the way holds the password or the account name',not any(SECRET2 in b.getvalue() or 'Someone' in b.getvalue() for b in (b1,b2,b3,b4,b5)))
+        envk=dict(os.environ); os.environ['ATLAS_COMMONS_USER']='Someone@atlas-pictures'; os.environ['ATLAS_COMMONS_PASS']=SECRET2
+        realn=pf.new_session
+        try:
+            a6=SlowSess(busy_get=999); pf.new_session=lambda:a6; pf._S.clear()
+            with contextlib.redirect_stdout(io.StringIO()): pf._sess()
+            n6=pf.login_note()
+            ok('the last line of such a run says the login is set and Wikimedia would not let it log in, in words of its own','set' in n6.lower() and 'too many' in n6.lower() and 'did not accept' not in n6.lower() and SECRET2 not in n6 and 'Someone' not in n6,n6[:200])
+            a7=FakeSess('Failed'); pf.new_session=lambda:a7; pf._S.clear()
+            with contextlib.redirect_stdout(io.StringIO()): pf._sess()
+            ok('and a password that was not accepted still says so','did not accept' in pf.login_note().lower(),pf.login_note()[:120])
+        finally:
+            pf.new_session=realn; pf._S.clear(); os.environ.clear(); os.environ.update(envk)
+    finally: pf.time.sleep=slp2
+
 # ---- a second look (November 23, 2026). Until then a candidate whose address was the file itself came out as a grey box on the sheet,
 #      so some places were given "none" by a session that never saw the one picture that fitted. Those are offered once more, and
 #      only those: a "none" given after a look, under the search before this one, at a place that has such a candidate.

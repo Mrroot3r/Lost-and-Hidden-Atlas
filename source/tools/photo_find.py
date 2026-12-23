@@ -395,11 +395,32 @@ PACE_IN=2.0; _S={}          # 1,800 questions an hour when logged in: well under
 def new_session():
     import requests
     x=requests.Session(); x.headers.update(UA); return x
+LOGIN_TRIES=6      # how often one question of the login is asked before the tool goes on without it
+def _patient(ask):
+    """One question of the login, asked again when Wikimedia refuses it, or None when it was refused every time. The login's own
+    two questions are asked BEFORE the tool is logged in, so they count against the allowance of the network's address, and a
+    cloud session shares that address with every other session on it. On December 22, 2026 fourteen of fourteen questions from
+    such a session were answered 429, each with the seconds left until the allowance is renewed; a login that gave up at the
+    first refusal left the whole run on the allowance it was meant to get away from. So: wait as long as the refusal says (a
+    minute and a half at most, a little longer each time when it names no wait) and ask again, LOGIN_TRIES times in all."""
+    for k in range(LOGIN_TRIES):
+        r=ask(); code=getattr(r,'status_code',200)
+        if code==429 or code>=500:
+            ra=str((getattr(r,'headers',None) or {}).get('Retry-After') or '').strip()
+            if k<LOGIN_TRIES-1: time.sleep(min(90,int(ra)+1) if ra.isdigit() else 10*(k+1))
+            continue
+        return r.json()
+    return None
 def login(sess,user,pw):
     """True when Commons accepts the bot password. Says nothing that holds the name or the password."""
+    _S.pop('why',None)
     try:
-        t=sess.get(API,params=dict(action='query',meta='tokens',type='login',format='json',formatversion='2'),timeout=60).json()['query']['tokens']['logintoken']
-        j=sess.post(API,data=dict(action='login',lgname=user,lgpassword=pw,lgtoken=t,format='json',formatversion='2'),timeout=60).json()
+        busy='Wikimedia would not let the tool log in to Commons: it answered "too many requests" %d times running (the allowance of this network\'s address, which other sessions share, was used up); carrying on without the login, at the slower pace.'%LOGIN_TRIES
+        j=_patient(lambda: sess.get(API,params=dict(action='query',meta='tokens',type='login',format='json',formatversion='2'),timeout=60))
+        if j is None: _S['why']='busy'; print(busy); return False
+        t=j['query']['tokens']['logintoken']
+        j=_patient(lambda: sess.post(API,data=dict(action='login',lgname=user,lgpassword=pw,lgtoken=t,format='json',formatversion='2'),timeout=60))
+        if j is None: _S['why']='busy'; print(busy); return False
         if (j.get('login') or {}).get('result')=='Success': return True
         print('Commons did not accept the login (%s); carrying on without it, at the slower pace.'%str((j.get('login') or {}).get('result') or 'no answer')[:30])
     except Exception as e:
@@ -422,7 +443,14 @@ def login_note():
     if not (os.environ.get('ATLAS_COMMONS_USER','').strip() and os.environ.get('ATLAS_COMMONS_PASS','').strip()):
         return 'Commons login: none set in this environment (ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS), so questions were asked at the slower pace.'
     if _S.get('in'): return 'Commons login: logged in, so questions were asked at the faster pace.'
+    if _S.get('why')=='busy': return 'Commons login: one is set, but Wikimedia answered "too many requests" to the login\'s own questions, so the tool could not log in and questions were asked at the slower pace, on the allowance this network\'s address shares with other sessions.'
     return 'Commons login: one is set, but Commons did not accept it, so questions were asked at the slower pace.'
+def allowance():
+    """One sentence for a run that was refused: whose allowance its questions were counted against. Never the name or the password."""
+    if _S.get('in'): return 'This run is logged in to Commons, so the refusals are of its own allowance.'
+    return ('This run is NOT logged in to Commons, so its questions count against the allowance of this network\'s address, which every other session on it shares: '
+            +('a login is set, but %s.'%('Wikimedia refused the login\'s own questions too' if _S.get('why')=='busy' else 'Commons did not accept it') if os.environ.get('ATLAS_COMMONS_USER','').strip() and os.environ.get('ATLAS_COMMONS_PASS','').strip()
+              else 'no login is set in this environment (ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS).'))
 def _get(params,tries=8):
     sess=_sess()
     t0=time.time(); _T['q']+=1
@@ -442,10 +470,10 @@ def _get1(sess,params,tries,nap):
         if refused(j):
             if _S.get('in') and isinstance(j['error'],dict) and j['error'].get('code')=='assertuserfailed':          # logged out part-way: log in again once, or go on without
                 u=os.environ.get('ATLAS_COMMONS_USER','').strip(); pw=os.environ.get('ATLAS_COMMONS_PASS','').strip(); _S['in']=(not _S.get('again')) and login(sess,u,pw); _S['again']=True; continue
-            if k>=3: raise SystemExit('Wikimedia Commons answered with an error: %s. Nothing was recorded; run the same command again later.'%str(j['error'].get('code') if isinstance(j['error'],dict) else j['error'])[:80])
+            if k>=3: raise SystemExit('Wikimedia Commons answered with an error: %s. Nothing was recorded; run the same command again later. %s'%(str(j['error'].get('code') if isinstance(j['error'],dict) else j['error'])[:80],allowance()))
             nap(8*(k+1)); continue        # an error inside a 200 reply (too busy, too many requests): never read it as "nothing here"
         return j
-    raise SystemExit('Wikimedia Commons keeps refusing (too many requests). Wait a few minutes and run the same command again.')
+    raise SystemExit('Wikimedia Commons keeps refusing (too many requests). Wait a few minutes and run the same command again. '+allowance())
 def _hav(a,b,c,d):
     p=math.pi/180; h=math.sin((c-a)*p/2)**2+math.cos(a*p)*math.cos(c*p)*math.sin((d-b)*p/2)**2
     return 2*6371000*math.asin(math.sqrt(h))

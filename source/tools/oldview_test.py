@@ -112,4 +112,18 @@ ok('one name is as before',O.by('Irish, George S.')=='George S. Irish' and O.by(
 # 6. which places wait: towns only, and not one already looked at
 SS=[S,dict(S,id='a-church',cat='worship'),dict(S,id='gone-town',name='Gone Town'),dict(S,id='new-town',name='New Town')]
 ok('the queue is the green town dots that nobody has looked at yet',[s['id'] for s in O.waiting(SS,A)]==['new-town'],[s['id'] for s in O.waiting(SS,A)])
+# 7. a look ends by saying which allowance at Wikimedia it had (December 22, 2026: the job stopped three days running after
+#    "three refusals in a row", and nothing in its report said that the run was not logged in to Commons)
+import io,contextlib
+if os.path.exists('build/sites.json'):
+    q0=pf._T['q']; buf=io.StringIO(); env0=dict(os.environ)
+    try:
+        for k in ('ATLAS_COMMONS_USER','ATLAS_COMMONS_PASS'): os.environ.pop(k,None)
+        pf._S.clear()
+        with contextlib.redirect_stdout(buf): O.main(['look','zzz-not-a-place-on-the-map'])
+    finally: os.environ.clear(); os.environ.update(env0)
+    last=[l for l in buf.getvalue().split('\n') if l.strip()][-1:]
+    ok('a look ends with one line saying whether it was logged in to Commons',bool(last) and last[0].startswith('Commons login:') and 'none set' in last[0],buf.getvalue()[-200:])
+    ok('and the line before it says where the time went',any(l.startswith('Time:') for l in buf.getvalue().split('\n')),buf.getvalue()[-300:])
+    ok('a look at an id that is no town asks Commons nothing',pf._T['q']==q0,pf._T['q']-q0)
 print('%d FAILED'%len(fails) if fails else 'old view test passed'); sys.exit(1 if fails else 0)
