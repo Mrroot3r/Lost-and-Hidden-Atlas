@@ -18,20 +18,27 @@ if len(sys.argv)==2 and len(sys.argv[1])==2:      # the key alone: the name come
     sys.argv=[sys.argv[0],_s['name'],_s['k']]
 if len(sys.argv)<3: sys.exit(__doc__)
 STATE,KEY=sys.argv[1].upper(),sys.argv[2]
-B='https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/'; UA={'User-Agent':'lost-hidden-atlas-research/1.0'}
+B=os.environ.get('ATLAS_NRHP_URL') or 'https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/'; UA={'User-Agent':'lost-hidden-atlas-research/1.0'}      # the test names a stand-in
+# All the asking has a time budget (ATLAS_NRHP_BUDGET seconds, 600 unless set, 0 for no limit), and a page that is REFUSED (HTTP 401,
+# 403, 404) is not asked for again: waiting does not cure a refusal. Until December 22, 2026 every page was allowed five tries of
+# three minutes each, so a service that refused or crawled held the caller for a quarter of an hour a page, and form.py's search
+# by name, which sends for the list, "hung" (tools/netsteps_test.py).
+BUDGET=float(os.environ.get('ATLAS_NRHP_BUDGET','600') or 0); T0=time.time(); left=lambda: (BUDGET-(time.time()-T0)) if BUDGET>0 else 1e9
 F='NRIS_Refnum,RESNAME,ResType,City,County,NumCBldg,Is_NHL,CertDate'
 def pull(layer):
     out=[]; off=0
     while True:
         q=urllib.parse.urlencode({'where':f"State='{STATE}'",'outFields':F,'outSR':4326,'geometryPrecision':5,'orderByFields':'OBJECTID','resultOffset':off,'resultRecordCount':1000,'f':'json'})
         for k in range(5):
+            if left()<=0: sys.exit('The Park Service\'s list for %s did not come in the %d seconds allowed: nothing was written. Try again later, or work from reference numbers.'%(STATE,BUDGET))
             try:
-                j=json.loads(urllib.request.urlopen(urllib.request.Request(B+f'{layer}/query?'+q,headers=UA),timeout=180).read())
+                j=json.loads(urllib.request.urlopen(urllib.request.Request(B+f'{layer}/query?'+q,headers=UA),timeout=max(1,min(180,left()))).read())
                 if 'error' in j: raise ValueError(str(j['error'])[:100])
                 break
             except Exception as e:
+                if getattr(e,'code',0) in (401,403,404): sys.exit('The Park Service\'s map service refused the list for %s (HTTP %s): nothing was written. Asking again does not cure a refusal; try later, or work from reference numbers.'%(STATE,e.code))
                 if k==4: raise
-                print('  retry',str(e)[:70],flush=True); time.sleep(8*(k+1))
+                print('  retry',str(e)[:70],flush=True); time.sleep(min(8*(k+1),max(0,left())))
         fs=j.get('features',[]); out+=fs; off+=len(fs); print('  layer',layer,off,flush=True)
         if len(fs)<1000: break
     return out

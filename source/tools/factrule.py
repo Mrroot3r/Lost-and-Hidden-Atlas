@@ -44,7 +44,7 @@ In tools/facts_*.py a row is  id: {key: (value, how it is known)} . The keys:
 The numbers are kept raw. No arithmetic is done on them here, and nothing on the map explains a build time with them."""
 import re
 MATERIALS=('brick','limestone','sandstone','brownstone','granite','marble','slate','fieldstone','cobblestone','stone','wood','log','canvas',
-           'adobe','tabby','earth','concrete','concrete block','cast iron','steel','metal','terracotta','stucco','tile','glass','bluestone')
+           'adobe','tabby','coquina','earth','concrete','concrete block','cast iron','iron','steel','metal','terracotta','stucco','tile','glass','bluestone')
 # another way of writing one of them (a research pass of December 22, 2026 found each of these refused): wood shingles are walls of wood
 SAME_MATERIAL={'terra cotta':'terracotta','terra-cotta':'terracotta','wood shingle':'wood','wood shingles':'wood','shingle':'wood','shingles':'wood','wood frame':'wood','sheet metal':'metal','pressed metal':'metal','blue stone':'bluestone'}
 FIRE=('rebuilt','damaged','replaced','ruin')

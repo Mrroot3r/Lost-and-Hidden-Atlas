@@ -105,9 +105,20 @@ def run(clone, T):
     binp, cnt = os.path.join(T, 'bin'), os.path.join(T, 'gitcount'); os.makedirs(binp)
     with open(os.path.join(binp, 'git'), 'w') as f: f.write('#!/bin/bash\necho x >> "$GITCOUNT"\nPATH="${PATH#*:}"\nexec git "$@"\n')
     os.chmod(os.path.join(binp, 'git'), 0o755)
+    # What this session's builds asked the land-status service and the routing server about its own new pins: kept in build/, which
+    # setup.sh refills from main. Until December 22, 2026 a resync threw the answers away and the next build asked again for every pin.
+    import json as _json
+    pj, dj = os.path.join(ws, 'build', 'padus.json'), os.path.join(ws, 'build', 'drive.json')
+    P0 = _json.load(open(pj)); P0['12.34567,-98.76543'] = ['Test Forest', 'State', 'OA']; P0['12.34568,-98.76544'] = None; _json.dump(P0, open(pj, 'w'))
+    D0 = _json.load(open(dj)); D0['t']['12.34567,-98.76543'] = [{'alb': [61, 50.0]}, 7]; _json.dump(D0, open(dj, 'w'), separators=(',', ':'))
     c, o = sh('bash "%s/tools/resync.sh" "%s"' % (ws, r), env=dict(E, PATH=binp + ':' + os.environ['PATH'], GITCOUNT=cnt))
     asked = len(open(cnt).read().split()) if os.path.exists(cnt) else 0
     check('resync runs', c == 0 and 'Caught up with main' in o, o)
+    P1, D1 = _json.load(open(pj)), _json.load(open(dj))
+    check('after resync the land status this session asked about its own pins is still on file, an answer of "no mapped land" too', P1.get('12.34567,-98.76543') == ['Test Forest', 'State', 'OA'] and '12.34568,-98.76544' in P1 and P1['12.34568,-98.76544'] is None, [k for k in P1 if k.startswith('12.3456')])
+    check('and so are its drive times', D1['t'].get('12.34567,-98.76543') == [{'alb': [61, 50.0]}, 7])
+    check('beside everything main has on file', len(P1) >= len(P0) and len(D1['t']) >= len(D0['t']), (len(P1), len(P0)))
+    check('and resync says so', 'land status' in o and 'drive times' in o, o[-400:])
     check('resync asks git a few dozen times, not once for every file and crop (%d crops here)' % crops, 0 < asked < 80, 'git was asked %d times' % asked)
     check('a crop the session made is still in the workspace after resync', os.path.exists(os.path.join(tp, 'zz_new_crop.webp')) and '1 old-map crop(s)' in o, o)
     check('and it is the only crop set aside as the session\'s own', os.listdir(os.path.join(ws, 'mine', 'topo')) == ['zz_new_crop.webp'], os.listdir(os.path.join(ws, 'mine', 'topo'))[:5])

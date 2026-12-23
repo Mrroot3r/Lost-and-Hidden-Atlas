@@ -28,14 +28,14 @@ Worked out here, never typed:
   "Seems impossible" (seems): fast, with two or more cold building months. It is a JUDGEMENT and always says "seems":
     the temperatures are today's 30-year normals (tools/normals.py), not a record of that winter, and the mark says so.
     The mark is about mortar in the cold, so it is NOT put on a building whose walls are on record (the fact 'material',
-    tools/facts_*.py) as wood, log or canvas and nothing else (light()): the owner, December 8, 2026, of a sanatorium of
+    tools/facts_*.py) as wood, log, canvas or metal (cast iron, iron, steel) and nothing else (light()): the owner, December 8, 2026, of a sanatorium of
     tent cottages put up from July to December: "that was only applying for stone and masonry constructions, not wood
     cabins and cottages". Any masonry among the materials, or no material on record, is judged as before. The build
     time, "fast" and the cold months are worked out and shown either way; only the mark is left off."""
 import re,datetime
 DONE=('opened','dedicated','completed','occupied','consecrated')
 COLD_F=40.0; FAST_MONTHS=12; COLD_NEEDED=2
-LIGHT=('wood','log','canvas')      # walls with no mortar in them
+LIGHT=('wood','log','canvas','cast iron','iron','steel','metal')      # walls with no mortar in them. Metal since December 22, 2026: iron lighthouses and a steel lightship were coming out "Seems impossible"
 MON=('January','February','March','April','May','June','July','August','September','October','November','December')
 _D=re.compile(r'^(1[5-9]\d\d|20[0-2]\d)(?:-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?)?$')
 def parse(d):
@@ -141,7 +141,7 @@ def cold(row,normals):
         k+=1
     return out
 def light(material):
-    """are the walls on record, and on record as nothing but wood, log or canvas? (material: the fact's value, several with '; ')"""
+    """are the walls on record, and on record as nothing but wood, log, canvas or metal? (material: the fact's value, several with '; ')"""
     m=[x.strip() for x in str(material or '').split(';') if x.strip()]
     return bool(m) and all(x in LIGHT for x in m)
 def seems(row,normals,material=None):

@@ -56,6 +56,12 @@ def is_form(t):
     photographs' captions were being reported as "the form, read" (many Vermont forms of the 1970s, and listings in a dozen states)."""
     t=t or ''
     if placeholder(t) or len(t)<1500: return False
+    # the headed parts every nomination has and no sheet of captions does. Three of them settle it, however long the list of its
+    # photographs: 96000525 (Renick Farm, West Virginia) has twenty-five form words and seventy photograph words, and was kept as
+    # "photographs, captions only" until December 22, 2026
+    parts=sum(1 for p in (r'statement of significance',r'(narrative|physical) description|description of (the )?present',r'bibliograph',r'verbal boundary|boundary (description|justification)',
+                          r'geographical data',r'form prepared by',r'areas? of significance') if re.search(p,t,re.I))
+    if parts>=3: return True
     form=len(re.findall(r'(?i)statement of significance|\bdescription\b|\bsignifican(t|ce)\b|nomination form|inventory|national register of historic places',t))
     photos=len(re.findall(r'(?i)\bphoto(graph)?s?\b|\bcamera facing\b|\bnegative\b',t))
     return form>=3 and photos<=form*2
@@ -76,7 +82,8 @@ def other_addresses(ref):
 KNOWN_FILE={'98000251':'e466484d-b699-4bb3-8ee1-4d63ce3a6fac','13000805':'8b2ca439-f6fd-459a-b32a-06986dcbb04c'}
 def known_files(ref): return ['https://npgallery.nps.gov/GetAsset/'+KNOWN_FILE[ref]] if ref in KNOWN_FILE else []
 # numbers for which the Park Service hands back the text of ANOTHER place (seen December 22, 2026): what comes back must be read against the name
-WRONG_TEXT={'68000035':'the text copy filed under this number is of Slabsides, not Riverby','72001173':'','78001882':'','07001440':'','11000940':''}
+WRONG_TEXT={'68000035':'the text copy filed under this number is of Slabsides, not Riverby','72001173':'','78001882':'','07001440':'','11000940':'',
+            '71000078':'','74000917':'','75000286':'','80001682':'','79000358':'','79000009':'this number opens a church in Milwaukee'}      # the second row from a later pass the same day: the RECORD itself is another listing's
 def wrong_text(ref):
     if ref not in WRONG_TEXT: return None
     return WRONG_TEXT[ref] or 'the Park Service has handed back the text of another place for this number'
@@ -333,12 +340,34 @@ def look(ref,st=None,name=None):
     if txt:
         f=os.path.join(out,ref+'.txt'); open(f,'w',encoding='utf-8').write('SOURCE: %s\nHOW: %s\n\n%s'%(txt[2],txt[1],txt[0]))
         print('   kept in research/forms/%s.txt  Search it:  grep -n -i -E "built|erected|architect|brick|stone|stor(y|ies)|altered|present" research/forms/%s.txt | head -40'%(ref,ref))
+        if typed_warning(st,txt[1]): print(typed_warning(st,txt[1]))
         t1=re.sub(r'\s+',' ',txt[0]); m=re.search(r'(Describe the present and original|Narrative Description|7\.\s*Description)',t1); i=m.start() if m else max(t1.lower().find('description'),0); print('   it begins: '+t1[i:i+500])
     print('READ: '+(', '.join(got) if got else 'nothing')+'.')
     if 'the record' in got and not txt: print('The record alone gives the name, address, architect and years: enough for a short entry once you have LOOKED at the building (pincheck). For more, try:')
     if not txt:
         for i,l in enumerate(ladder('https://npgallery.nps.gov/')[1:],1): print('   %d. %s'%(i,l))
     print('Does it still stand? Neither the record nor the form says. Look at the pin on the aerial and search the news for "%s demolished".'%(name or ref))
+
+def typed_warning(st,how):
+    """a line for a form whose text layer is known to drop what was typed onto the printed form, or ''. Iowa's forms (a research pass,
+    December 22, 2026): the printed headings are in the text and the typed dates and builder lines are not."""
+    if st=='ia' and 'text layer' in str(how or '').lower():
+        return '   !! IOWA: the text layer of Iowa\'s forms often leaves out what was TYPED onto the printed form (the dates, the architect, the builder). Before saying the form gives none, look at the page itself: the PDF is kept beside this text in research/forms/.'
+    return ''
+def state_list(st,run=None,limit=110):
+    """(the state's Register listings, None) or (None, why they could not be had). The list is kept in cache/nrhp/<st>.json; when it
+    is not there tools/gaps.py is sent for it, for `limit` seconds at most and with its words kept: until December 22, 2026 it ran
+    with no limit and its output thrown away, so the search by name "hung" when the Park Service's map service refused (403) or
+    crawled, and then said only that there was no list."""
+    f='cache/nrhp/%s.json'%st; said=''
+    if not os.path.exists(f):
+        try:
+            r=(run or subprocess.run)([sys.executable,os.path.join(HERE,'gaps.py'),st],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=limit)
+            said=re.sub(r'\s+',' ',str(getattr(r,'stdout','') or ''))[-200:]
+        except subprocess.TimeoutExpired:
+            return None,'The Register list for %s did not come in %d seconds (the Park Service\'s map service is slow or refusing). Give a reference number instead:  python3 tools/form.py <number>   (tools/gaps.py %s by itself shows what the service says).'%(st.upper(),limit,st)
+    if not os.path.exists(f): return None,'No Register list for "%s" here%s. Give a reference number instead:  python3 tools/form.py <number>'%(st,(': the download said "…%s"'%said) if said else '')
+    return json.load(open(f,encoding='utf-8')),None
 
 if __name__=='__main__':
     a=sys.argv[1:]
@@ -352,10 +381,10 @@ if __name__=='__main__':
     if re.fullmatch(r'\d{8,9}',a[0]):
         for ref in a: look(ref)
         sys.exit(0)
-    st=a[0].lower(); q=' '.join(a[1:]).lower(); f='cache/nrhp/%s.json'%st
-    if not os.path.exists(f): subprocess.run([sys.executable,'tools/gaps.py',st],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    if not os.path.exists(f): sys.exit('No Register list for "%s" here. Give a reference number instead.'%st)
-    rows=[r for r in json.load(open(f,encoding='utf-8')) if q in r['n'].lower()]
+    st=a[0].lower(); q=' '.join(a[1:]).lower()
+    rows,why=state_list(st)
+    if rows is None: sys.exit(why)
+    rows=[r for r in rows if q in r['n'].lower()]
     if not rows: sys.exit('No listing in %s has "%s" in its name. The Register writes a person\'s name surname first ("Long, R. A., House").'%(st.upper(),q))
     if len(rows)>4:
         print('%d listings match; give more of the name, or the number:'%len(rows))

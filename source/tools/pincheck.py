@@ -32,16 +32,17 @@ if DRY:      # which places and which sheet, and nothing fetched
     sys.exit(1 if bad else 0)
 PX=420; HALF=150
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import landunit
 from ortho import ortho            # each state's own leaf-off aerial where it publishes one, Esri satellite elsewhere (tools/ortho.py has the list)
 def merc(la,lo): return lo*20037508.34/180, math.log(math.tan((90+la)*math.pi/360))*20037508.34/math.pi
 PADQ='https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0/query'
 def land(s):
-    """The public-land unit under a pin, from the place itself if the build looked it up, else asked for now."""
-    if s.get('pl'): return '%s (%s)'%(s['pl'][0],s['pl'][2])
+    """The public-land unit under a pin, from the place itself if the build looked it up, else asked for now (tools/landunit.py
+    says how the answer is read: a reply that is not the service's own is "lookup failed", never "no public land", and a unit
+    with no public access is not named)."""
+    if s.get('pl'): return landunit.words(s['pl'])
     try:
-        fs=requests.get(PADQ,params={'geometry':'%s,%s'%(s['lon'],s['lat']),'geometryType':'esriGeometryPoint','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'Unit_Nm,Pub_Access','returnGeometry':'false','f':'json'},timeout=40).json().get('features',[])
-        fs=sorted(fs,key=lambda f:f['attributes'].get('Pub_Access') not in ('OA','RA'))
-        return '%s (%s)'%(fs[0]['attributes']['Unit_Nm'],fs[0]['attributes']['Pub_Access']) if fs else None
+        return landunit.read(requests.get(PADQ,params={'geometry':'%s,%s'%(s['lon'],s['lat']),'geometryType':'esriGeometryPoint','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'Unit_Nm,Pub_Access,MngNm_Desc','returnGeometry':'false','f':'json'},timeout=40).json())
     except Exception: return 'land lookup failed'
 WARN=[]
 tiles=[]; ltiles=[]
@@ -85,12 +86,12 @@ for i,s in todo:
     if im is None: im=Image.new('RGB',(PX,PX),'#7a1010'); src='DOWNLOAD FAILED: not a picture of the ground'; FAILED.append(i)
     ld=land(s)
     if s.get('_th'):
-        if not ld or ld.endswith('(XA)'): WARN.append('%s (%s) is not on mapped public land: look at its tile and make sure it is a lot or a road shoulder, not a house or a yard'%(i,s['_th']))
-    elif s.get('acc')=='public' and (not ld or ld.endswith('(XA)')): WARN.append('%s is marked public, but the pin is %s'%(i,('on land the public-land map calls closed: '+ld) if ld else 'not on mapped public land: say in the access note who owns it and how you know, or change the access type'))
+        if not ld or landunit.closed(ld): WARN.append('%s (%s) is not on mapped public land: look at its tile and make sure it is a lot or a road shoulder, not a house or a yard'%(i,s['_th']))
+    elif s.get('acc')=='public' and (not ld or landunit.closed(ld)): WARN.append('%s is marked public, but the pin is %s'%(i,('on land the public-land map calls closed: '+ld) if ld else 'not on mapped public land: say in the access note who owns it and how you know, or change the access type'))
     d=ImageDraw.Draw(im); c=PX//2; r=30/(2*HALF)*PX
     d.ellipse([c-r,c-r,c+r,c+r],outline='#ff2d95',width=3); d.line([c-8,c,c+8,c],fill='#ff2d95',width=2); d.line([c,c-8,c,c+8],fill='#ff2d95',width=2)
     d.rectangle([0,0,PX,34],fill='#000000'); d.text((5,3),f"{i}  [{s['prec']}/{s['st']}]" if not s.get('_th') else f"{i}: {s['_th']}"[:66],fill='#ffffff' if not s.get('_th') else '#8fd3ff'); d.text((5,18),f"{s['lat']},{s['lon']}  {src}",fill='#bbbbbb')
-    d.rectangle([0,PX-16,PX,PX],fill='#000000'); d.text((5,PX-14),('land at the pin: '+ld) if ld else 'land at the pin: not on mapped public land',fill='#7CFC98' if ld and not ld.endswith('(XA)') else '#ffb347')
+    d.rectangle([0,PX-16,PX,PX],fill='#000000'); d.text((5,PX-14),('land at the pin: '+ld) if ld else 'land at the pin: not on mapped public land',fill='#7CFC98' if ld and not landunit.closed(ld) else '#ffb347')
     tiles.append(im); print(i,'|',src,'| land at the pin:',ld or 'not on mapped public land')
     if LIDAR:
         lim,note=lidar_tile(s,i); ltiles.append(lim); print(' ',note)

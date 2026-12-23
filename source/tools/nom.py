@@ -35,6 +35,20 @@ def search(params,sleep=time.sleep,waits=(5,15,30,0)):
         except urllib.error.HTTPError as e:
             if e.code not in REFUSED or not wait: raise
             sleep(wait)
+def asked_state(q):
+    """the full name of the state or province a question ends with ("…, Buxton, North Carolina" or "…, NC"), or None"""
+    last=q.split(',')[-1].strip().lower() if ',' in q else ''
+    if not last: return None
+    try:
+        sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from states import STATES
+    except Exception: return None
+    return next((s['name'] for s in STATES if last in (s['name'].lower(),s['k'].lower())),None)
+def in_order(j,state):
+    """the answers, those in the state asked for first; each as (answer, True when it is in ANOTHER state). The service ranks by
+    name alone: "Cape Hatteras Lighthouse, Buxton, North Carolina" came back first as its copy at Lake Havasu, Arizona."""
+    if not state: return [(x,False) for x in j]
+    off=lambda x: state.lower() not in str(x.get('display_name') or '').lower()
+    return sorted(((x,off(x)) for x in j),key=lambda p:p[1])
 def main(names,sleep=time.sleep):
     # When the service refuses a name through all its waits, the names after it are asked once each and not waited for: five
     # names used to mean five rounds of waiting, past the two minutes a session's command is allowed, and the tool was killed
@@ -44,7 +58,8 @@ def main(names,sleep=time.sleep):
     for q in names:
         try:
             j=patient(q,sleep,(0,) if shut else (5,15,30,0)); shut=False
-            print(q,'->',' | '.join(f"{round(float(x['lat']),5)},{round(float(x['lon']),5)} [{x.get('category')}/{x.get('type')}] {x['display_name'][:70]}" for x in j) or 'nothing',flush=True)
+            st=asked_state(q)
+            print(q,'->',' | '.join(f"{round(float(x['lat']),5)},{round(float(x['lon']),5)} [{x.get('category')}/{x.get('type')}] {x['display_name'][:70]}"+(f"  !! NOT IN {st}: another place of the same name" if off else '') for x,off in in_order(j,st)) or 'nothing',flush=True)
         except Exception as e:
             ref=bool(re.search('429|629|503',str(e)))
             print(q,'-> ERROR',str(e)[:80]+((HINT+(' (not waited for: the name before it was refused through every wait)' if shut else '')) if ref else ''),flush=True)

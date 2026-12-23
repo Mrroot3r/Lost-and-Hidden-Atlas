@@ -63,6 +63,10 @@ ok('and not with no station to go by',not R.seems(row(c='1892-06',f='1893-02'),N
 _W=row(c='1892-06',f='1893-02')
 ok('walls on record as wood, log or canvas and nothing else are light',all(R.light(m) for m in ('wood','log','log; wood','wood; canvas','canvas')))
 ok('any masonry among them, or nothing on record, is not',not any(R.light(m) for m in ('stone; wood','brick','wood; brick','concrete block','',None)))
+# metal walls have no mortar in them either (a research pass, December 22, 2026: iron lighthouses and even a steel lightship came out "Seems impossible")
+ok('walls on record as iron, cast iron, steel or metal and nothing else are light too',all(R.light(m) for m in ('cast iron','iron','steel','metal','steel; wood','cast iron; iron')),[m for m in ('cast iron','iron','steel','metal','steel; wood','cast iron; iron') if not R.light(m)])
+ok('metal with any masonry beside it is judged as before: a brick-lined iron tower, a steel frame with stone walls',not any(R.light(m) for m in ('cast iron; brick','steel; stone','metal; concrete','iron; granite')))
+ok('coquina is laid in mortar: it is masonry',not R.light('coquina'))
 ok('no mark for a fast winter build that is all wood',not R.seems(_W,ALB,'wood') and not R.seems(_W,ALB,'wood; canvas'))
 ok('the mark stays where the walls have stone or brick in them',R.seems(_W,ALB,'stone; wood') and R.seems(_W,ALB,'brick'))
 ok('and stays where no material is on record',R.seems(_W,ALB,'') and R.seems(_W,ALB))
@@ -71,6 +75,7 @@ ok('a wooden building still shows its build time, that it was fast, and the cold
 ok('the same dates on a brick building carry the mark',_bb.get('i')==1)
 import factrule as _FR
 ok('canvas can be recorded as a wall material, and tent is not a word for it',_FR.clean('material','wood; canvas')=='wood; canvas' and _FR.clean('material','tent') is None and R.light(_FR.clean('material','canvas; wood')))
+ok('iron and coquina can be recorded as wall materials (St. Augustine is built of coquina; a wrought-iron light is not cast iron)',_FR.clean('material','iron')=='iron' and _FR.clean('material','coquina')=='coquina' and _FR.clean('material','Coquina; wood')=='coquina; wood',(_FR.clean('material','iron'),_FR.clean('material','coquina')))
 # ---- what the site carries
 b=R.site(row('1892-04','1892-06-14','1893-02',note='A marker gives 1894.'),ALB,'Albany Ap, NY')
 ok('the site record has the dates, the finish word, how it is known and the note',b['g']=='1892-04' and b['c']=='1892-06-14' and b['f']=='1893-02' and b['k']=='dedicated' and b['w']==HOW and b['n']=='A marker gives 1894.',b)

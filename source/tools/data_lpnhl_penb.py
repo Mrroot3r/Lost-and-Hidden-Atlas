@@ -182,7 +182,7 @@ N('old-west-dickinson-college-carlisle','Old West, Dickinson College','Carlisle'
   conf=None, th=None, thn=None, brick='no', hours='',
   arch='Benjamin Henry Latrobe', archw='National Historic Landmark form; Wikipedia: "designed by Benjamin Henry Latrobe in 1803"'),
 
-N('grey-towers-milford-pa','Grey Towers (Gifford Pinchot House)','Milford','pane','mansion','standing',41.32746,-74.82090,'exact','open','walk','','1884–1886',
+N('grey-towers-milford-pa','Grey Towers (Gifford Pinchot House)','Milford','pane','mansion','standing',41.32809,-74.81902,'exact','open','walk','','1884–1886',
   "James Pinchot made his money in wallpaper and had his friend Richard Morris Hunt draw him a French chateau above the Delaware, modelled on Lafayette's; it was finished in 1886. His son Gifford became the first head of the US Forest Service and twice governor of Pennsylvania, and with his wife Cornelia remade the rooms and gardens. The family gave it to the Forest Service in 1963, the only National Historic Site that agency runs.",
   look="A three-storey house of local fieldstone with round towers under cone roofs at three of its corners, and a moat added later. In the garden is the Finger Bowl of the early 1930s, an outdoor dining table that is a raised pool with a ledge round it: guests sat at the edge and floated the dishes across. Trails lead through the grounds.",
   hook="A dining table made of water, where dinner floated to you.",
@@ -213,5 +213,5 @@ PIN_NOTES={
 'merion-cricket-club-haverford':"Wikipedia's coordinate falls on the lawn; moved 62 m north-west onto the long many-gabled clubhouse roof on the edge of it, seen on the aerial.",
 'mill-grove-audubon-pa':'OpenStreetMap outline (named there as the home of John James Audubon), moved 14 m onto the roof; the aerial shows the house above the creek and the new museum to the south-east.',
 'old-west-dickinson-college-carlisle':'OpenStreetMap outline (named Old West), moved 9 m to the middle of a long roof with wings behind, facing the college green, on the aerial.',
-'grey-towers-milford-pa':"Wikipedia's coordinate, moved 7 m onto the roof of the L-shaped house with round corner towers seen on the aerial; the visitor lot to the east is plain to see.",
+'grey-towers-milford-pa':"On the roof of the L-shaped house with round corner towers, seen on Pennsylvania's leaf-off aerial; the visitor lot is plain to see about 200 m to the east. Moved there on December 23, 2026: the pin had been about 170 m to the south-west, on a small building in the trees.",
 }
