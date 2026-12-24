@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bellamy-company-town-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'brewersville-methodist-church-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'clark-chapel-gainesville-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'coatopa-presbyterian-church-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Gothic_Revival_church_in_Sumter_County_Alabama.jpg/960px-Gothic_Revival_church_in_Sumter_County_Alabama.jpg', 900, 1350, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Gothic_Revival_church_in_Sumter_County_Alabama.jpg', '2026-12-24', 'name'),
+ 'fort-tombecbe-epes-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gainesville-methodist-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'gainesville-park-bandstand-al':('', '2026-12-24', 'the only picture near it is a road sign in the fog, 56 m away', 3),
+ 'gainesville-presbyterian-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gainesville_Presbyterian_Church_Alabama_01.JPG/960px-Gainesville_Presbyterian_Church_Alabama_01.JPG', 900, 670, 'Altairisfar', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Gainesville_Presbyterian_Church_Alabama_01.JPG', '2026-12-24', 'name'),
+ 'geiger-school-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'grant-store-ward-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'inge-moon-house-livingston-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lakewood-livingston-al':('https://upload.wikimedia.org/wikipedia/commons/7/72/Lakewood_in_Livingston%2C_Alabama.jpg', 900, 630, 'Alex Bush', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lakewood_in_Livingston,_Alabama.jpg', '2026-12-24', 'name'),
+ 'livingston-courthouse-square-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'livingston-depot-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'livingston-united-methodist-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'mount-gilead-baptist-cuba-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'old-gainesville-cemetery-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Confederate_soldiers_cemetery_at_Gainesville.jpg/960px-Confederate_soldiers_cemetery_at_Gainesville.jpg', 900, 600, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Confederate_soldiers_cemetery_at_Gainesville.jpg', '2026-12-24', 'name'),
+ 'old-probate-office-livingston-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-albans-gainesville-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'st-james-episcopal-livingston-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+ 'sumter-county-high-school-york-al':('', '2026-12-24', 'only pictures of other places with the same name turned up on Commons', 3),
+}
