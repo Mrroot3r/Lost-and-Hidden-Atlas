@@ -10,7 +10,6 @@ Forty-one old courthouse buildings in Alabama: thirty-four county courthouses in
 |---|---|---|---|
 | Etowah County Courthouse | Gadsden, AL | Four stories of gray limestone, 1949-50, by Paul W. Hofferbert, 801 Forrest Avenue (Courthouses.co) | A look at a picture to say whether it counts as modernist |
 | Choctaw County log courthouse | Gilbertown, AL | Log, 1842, brought from Barrytown to a museum at Gilbertown (Courthouses.co) | A pin, hours |
-| Old Bullock County Jail | Union Springs, AL | Three-story brick, 1897, behind the courthouse (Courthouses.co) | Its own source, whether it opens |
 | Marengo County Courthouse of 1901-02 | Linden, AL | Romanesque, by Frank Lockwood; gone, burned in 1965 (Courthouses.co) | The exact spot |
 | Dallas County Courthouse of 1901 | Selma, AL | By Walter Chamberlin; refaced in 1958-60 as a modern building, so not added (Courthouses.co) | Whether any of the old front shows |
 | Madison County Courthouse of the 1910s | Huntsville, AL | The third courthouse; gone, 1960s, for the present one (Courthouses.co) | Exact year it came down |
