@@ -126,4 +126,37 @@ if os.path.exists('build/sites.json'):
     ok('a look ends with one line saying whether it was logged in to Commons',bool(last) and last[0].startswith('Commons login:') and 'none set' in last[0],buf.getvalue()[-200:])
     ok('and the line before it says where the time went',any(l.startswith('Time:') for l in buf.getvalue().split('\n')),buf.getvalue()[-300:])
     ok('a look at an id that is no town asks Commons nothing',pf._T['q']==q0,pf._T['q']-q0)
+# 8. the sheet a session LOOKS at: one tile for every candidate (December 23, 2026: "look" stopped with "cannot write empty image"
+#    as soon as it found a picture. The call that keeps a finished tile had slid into the comment at the end of its line, so no
+#    tile was kept and the sheet had no size)
+from PIL import Image
+class _Shot:
+    def __init__(self,colour): b=io.BytesIO(); Image.new('RGB',(600,400),colour).save(b,'JPEG'); self.content=b.getvalue()
+    def raise_for_status(self): pass
+class _Sess:
+    def __init__(self): self.asked=[]
+    def get(self,u,**k):
+        self.asked.append(u)
+        if 'Refused' in u: raise OSError('429: refused')
+        return _Shot((200,30,30))
+_keep=(O.gather,pf._sess,O.time.sleep,os.getcwd()); _se=_Sess(); _tmp=tempfile.mkdtemp(prefix='atlas-oldview-')
+try:
+    os.chdir(_tmp); O.gather=lambda s:[dict(cand(),when='1890'),dict(cand(title='File:Main Street, Deadwood.jpg',src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Main.jpg/900px-Main.jpg'),when='about 1905'),
+                                       dict(cand(title='File:Refused.jpg',src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Refused.jpg/900px-Refused.jpg'),when='1899')]
+    pf._sess=lambda: _se; O.time.sleep=lambda n: None; buf=io.StringIO(); err=''; n=None
+    try:
+        with contextlib.redirect_stdout(buf): n=O.look(S)
+    except Exception as e: err='%s: %s'%(type(e).__name__,e)
+    out=os.path.join(_tmp,'research','oldview_deadwood-sd.jpg')
+    ok('a look that found three pictures ends without an error',err=='' and n==3,err or n)
+    ok('and writes the sheet to look at',os.path.exists(out),os.listdir(_tmp))
+    if os.path.exists(out):
+        sh=Image.open(out).convert('RGB'); red=lambda x,y: (lambda p: p[0]>150 and p[1]<90 and p[2]<90)(sh.getpixel((x,y)))
+        ok('the sheet is one row of four tiles wide',sh.size==(4*340,286),sh.size)
+        ok('the first two tiles hold their pictures',red(170,150) and red(340+170,150),(sh.getpixel((170,150)),sh.getpixel((510,150))))
+        ok('a preview that was refused is a grey tile, not a missing one',(lambda p: abs(p[0]-90)<25 and abs(p[1]-90)<25 and abs(p[2]-90)<25)(sh.getpixel((680+170,150))),sh.getpixel((850,150)))
+        ok('each tile has its number and date written over it',any(sum(sh.getpixel((x,y)))<200 for x in range(4,120) for y in range(3,16)),'no dark writing found at the head of the first tile')
+    ok('the last line says how to record the choice',buf.getvalue().strip().split('\n')[-1].strip().startswith('LOOK at research/oldview_deadwood-sd.jpg'),buf.getvalue()[-200:])
+finally:
+    O.gather,pf._sess,O.time.sleep=_keep[:3]; os.chdir(_keep[3])
 print('%d FAILED'%len(fails) if fails else 'old view test passed'); sys.exit(1 if fails else 0)
