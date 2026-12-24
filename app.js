@@ -15,7 +15,7 @@ function topoWarm(list){ if(!HOSTED) return; list.forEach(x=>{ if(AT){ topoSrc(x
 
 /* The kinds of place. This line is the one list: tools/check.py and tools/export.py read the codes, names and colours from it.
    What belongs in each kind is set out for research sessions in GUIDE.md section 4. */
-const CAT={amuse:['Amusement & trolley parks','#d6338a'],hotel:['Hotels & resorts','#c8322b'],canal:['Canal works','#2f8fd0'],rail:['Railroads & trolleys','#4b4f54'],industry:['Mills, iron, brick & ice','#b4691f'],worship:['Places of worship','#9b1b45'],burial:['Burial grounds','#6b4fa0'],town:['Ghost, drowned & historic towns','#2e9e4a'],civic:['Civic & downtown buildings','#5c6bc0'],library:['Libraries','#84b4fc'],gov:['Courthouses & town halls','#0c7884'],post:['Post offices','#012ecc'],school:['Schools & colleges','#9c78fc'],theatre:['Theatres & opera houses','#fc6c84'],lodge:['Lodges & fraternal halls','#6c0078'],bank:['Banks','#54e4d8'],shop:['Shops & commercial buildings','#763b09'],fort:['Forts & depots','#7a6a1e'],water:['Water works & buried creeks','#19a3b3'],inst:['Hospitals & institutions','#1f4e79'],park:['Parks & gardens','#0c6018'],light:['Lighthouses','#f08a24'],landmark:['Other houses & landmarks','#f2b705'],house:['Houses','#fcb4a8'],mansion:['Mansions & estates','#b484a8'],bridge:['Bridges','#f0a8fc'],rock:['Rocks, caves & waterfalls','#8c8a70'],curio:['Curiosities & relics','#8db600'],lidar:['LiDAR finds, unverified','#00a88f']};
+const CAT={amuse:['Amusement & trolley parks','#d6338a'],hotel:['Hotels & resorts','#c8322b'],tavern:['Taverns, inns & stage stops','#c6a212'],canal:['Canal works','#2f8fd0'],rail:['Railroads & trolleys','#4b4f54'],industry:['Mills, iron, brick & ice','#b4691f'],furnace:['Iron furnaces & forges','#ea4e18'],worship:['Places of worship','#9b1b45'],burial:['Burial grounds','#6b4fa0'],town:['Ghost, drowned & historic towns','#2e9e4a'],civic:['Civic & downtown buildings','#5c6bc0'],library:['Libraries','#84b4fc'],gov:['Courthouses & town halls','#0c7884'],jail:['Jails & lockups','#727890'],post:['Post offices','#012ecc'],school:['Schools & colleges','#9c78fc'],theatre:['Theatres & opera houses','#fc6c84'],lodge:['Lodges & fraternal halls','#6c0078'],bank:['Banks','#54e4d8'],shop:['Shops & commercial buildings','#763b09'],fort:['Forts & depots','#7a6a1e'],water:['Water works & buried creeks','#19a3b3'],inst:['Hospitals & institutions','#1f4e79'],park:['Parks & gardens','#0c6018'],light:['Lighthouses','#f08a24'],landmark:['Other houses & landmarks','#f2b705'],house:['Houses','#fcb4a8'],mansion:['Mansions & estates','#b484a8'],bridge:['Bridges','#f0a8fc'],barn:['Barns','#964e3c'],tower:['Fire towers & lookouts','#90d83c'],rock:['Rocks, caves & waterfalls','#8c8a70'],curio:['Curiosities & relics','#8db600'],lidar:['LiDAR finds, unverified','#00a88f']};
 const ST={ruins:'Ruins you can see',traces:'Traces: grades, piers, earthworks',standing:'Still standing',marker:'Marker only',gone:'Nothing visible',water:'Under water'};
 const STS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker only',gone:'Nothing visible',water:'Under water'};
 const STRANK={standing:0,ruins:1,traces:2,marker:3,gone:4,water:5};      /* "Most to see": a building still standing has the most left (the owner, November 28, 2026; ruins came first until then) */
@@ -80,7 +80,7 @@ const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[]
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -136,7 +136,21 @@ function nearPub(m,sent,made){ const k=Math.cos(m.lat*Math.PI/180), odd=m.cat===
     if(d<bd&&((b.tip&&d<=80&&tipOld(b,made))||(sent&&d<=40))){ bd=d; best=b; } }
   return best; }
 const twinsOf=id=>{ const out=[]; twins().forEach((b,m)=>{ if(b===id) out.push(m); }); return out.map(m=>(U.custom||[]).find(x=>x.id===m)).filter(Boolean); };
-const sites=()=>{ const T=twins(); return T.size?BASE.concat(U.custom.filter(x=>!T.has(x.id))):BASE.concat(U.custom); };
+/* Places outside the Atlas's rule (the owner, December 23, 2026: a standing building has to have been put up by 1945, and "I don't want to
+   clutter the map with stuff people aren't interested in"; then: "maybe there could be a toggle for unfitting places ... still on the atlas, but
+   they don't show up by default ... Make it a hard rule, but also make a toggle ... I would like to see ... what got filtered"). The places
+   taken off (tools/off.py) are not in D.sites: they travel in a second file, data/off/<stamp>.json, which D.off names, as the Native American
+   sites among the leads do. The Atlas asks for it only when a reader has switched "offPlaces" on under the gear; each of its places carries
+   off, the reason (OFFWHY). Switched off, which is how it starts, none of them is fetched, drawn, listed or found by a search. */
+const OFFWHY={late:'Put up after 1945, and none of the later kinds the Atlas keeps (fire towers, covered bridges, late buildings in an old style, abandoned places)',modern:'A modern building: the Atlas leaves modernist and brutalist buildings out',notwanted:'Not what the Atlas is for'};
+let OFFS=null, BASEOFF=null;
+const base=()=>pref('offPlaces')&&OFFS?(BASEOFF||(BASEOFF=BASE.concat(OFFS))):BASE;
+function offMore(){ const x=D.off; if(!x||!pref('offPlaces')||OFFS||offMore.wait||Date.now()-(offMore.fail||0)<30000) return;
+  const p='data/off/'+x.h+'.json';
+  offMore.wait=(AT?AT.fetch(p):fetch(p+'?v='+x.h)).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(j=>{ const have=new Set(BASE.map(s=>s.id)); OFFS=(j.sites||[]).filter(s=>s&&s.id&&OFFWHY[s.off]&&!have.has(s.id)); BASEOFF=null; offMore.wait=null; if(typeof refresh==='function'&&map) refresh(); })
+    .catch(()=>{ offMore.wait=null; offMore.fail=Date.now(); if(!offMore.said){ offMore.said=true; banner('The places outside the rule could not load. Check your signal.',true,6000); } }); }
+const sites=()=>{ const T=twins(), B=base(); return T.size?B.concat(U.custom.filter(x=>!T.has(x.id))):B.concat(U.custom); };
 /* Ids that gave way to a fuller entry for the same place: {old id: new id} (was= in a place list). What a reader had saved
    against the old id (status, notes, a moved pin, visit reports, a trip stop, a field-log note's place) moves to the new one. */
 const ALIAS=D.alias||{};
@@ -232,7 +246,7 @@ async function fetchDT(){
    map is, and is never hidden as "nothing to see". Filters has "My favourites" to list them. */
 const isFav=id=>Array.isArray(U.fav)&&U.fav.indexOf(id)>=0;
 function favToggle(s){ if(!Array.isArray(U.fav)) U.fav=[]; const i=U.fav.indexOf(s.id); if(i>=0) U.fav.splice(i,1); else U.fav.push(s.id); save(); refresh(); return i<0; }
-const F={mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,bt:'',tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
+const F={off:false,mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,bt:'',tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
 /* Searching. Each place's words are gathered once, lower-cased and with accents removed: its names, its town, and the
    rest (years, kind, what is left, region, the texts, the access note, series tags). Every word typed must be found
    somewhere. In the list, places with all the words in their name come first, then name or town, then the rest. */
@@ -294,6 +308,7 @@ function match0(s){
   if(F.arch&&!((s.ar||[]).includes(F.arch)||(s.bb||[]).includes(F.arch))) return false;
   if(F.says&&s.sk!==F.says) return false;      /* the kind of words cut on the building */
   if(F.stone&&!s.sx&&!(U.stone&&U.stone[s.id])) return false;      /* one architect's or builder's places */
+  if(F.off&&!s.off) return false;      /* only the places outside the Atlas's rule (there are any only while the reader has them switched on) */
   if(F.q){ const h=hay(s); if(!qWords().every(w=>h.n.indexOf(w)>=0||h.t.indexOf(w)>=0||h.x.indexOf(w)>=0)) return false; }
   if(F.cat.size&&!F.cat.has(s.cat)) return false;
   if(F.st.size&&!F.st.has(s.st)) return false;
@@ -334,9 +349,9 @@ function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.y
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }
   YEAR.set(s.id,y); return y; }
-function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+catCount()+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0); }
+function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+catCount()+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0)+(F.off?1:0); }
 function syncFcount(){ const n=activeCount()-(F.q?1:0), b=$('#filt-btn'); { const fc=$('#fclear'), ct=$('#f-clear-top'); if(fc) fc.hidden=!activeCount(); if(ct) ct.hidden=!activeCount(); } $('#fcount').textContent=n?String(n):''; b.classList.toggle('on',n>0); b.setAttribute('aria-expanded',String($('#filters').open)); b.setAttribute('aria-label',n?'Filters, '+n+' on':'Filters'); }
-function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.bt='';F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false; }
+function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.bt='';F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false;F.off=false; }
 /* batches of places, oldest first; each data file names its own, so a new state needs no change here */
 /* "Legos" (the owner's word, November 27, 2026): the flat blocks studded with pegs under the eaves of a building in the Doric order,
    properly mutules with their guttae, and the grooved blocks in the frieze below them, triglyphs. lg: p pegs, h holes where the pegs
@@ -403,7 +418,7 @@ const BATCHES=D.batches||[];
    CAT, ACC, STS and EFF stay the one list of each: the place page, the data and the research rules use their words, and a button's hint
    (title) gives the full one. A key missing here falls back to the full word. "Institutions" for estates, institutions and parks: of its
    564 places about 210 are hospitals and asylums, 150 schools and 60 estates, so the owner took the word that fits most of them. */
-const CATS={amuse:'Amusement parks',hotel:'Hotels',canal:'Canals',rail:'Railroads',industry:'Industry',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',library:'Libraries',gov:'Government',post:'Post offices',school:'Schools',theatre:'Theatres',lodge:'Lodges',bank:'Banks',shop:'Shops',fort:'Forts',water:'Water works',inst:'Institutions',park:'Parks',light:'Lighthouses',landmark:'Houses & bridges',house:'Houses',mansion:'Mansions',bridge:'Bridges',rock:'Rocks & caves',curio:'Curiosities',lidar:'LiDAR finds'};
+const CATS={amuse:'Amusement parks',hotel:'Hotels',tavern:'Taverns',canal:'Canals',rail:'Railroads',industry:'Industry',furnace:'Iron furnaces',worship:'Churches',burial:'Cemeteries',town:'Towns',civic:'Civic',library:'Libraries',gov:'Government',jail:'Jails',post:'Post offices',school:'Schools',theatre:'Theatres',lodge:'Lodges',bank:'Banks',shop:'Shops',fort:'Forts',water:'Water works',inst:'Institutions',park:'Parks',light:'Lighthouses',landmark:'Houses & bridges',house:'Houses',mansion:'Mansions',bridge:'Bridges',barn:'Barns',tower:'Fire towers',rock:'Rocks & caves',curio:'Curiosities',lidar:'LiDAR finds'};
 const ACCS={public:'Public',open:'Visitors',view:'From street',ask:'Ask first',permit:'Permit',boat:'Water'};
 const STSS={ruins:'Ruins',traces:'Traces',standing:'Standing',marker:'Marker',gone:'Gone',water:'Underwater'};
 const EFFS={drive:'Drive-up',walk:'Short walk',hike:'Hike',boat:'Boat'};
@@ -417,9 +432,13 @@ const EFFS={drive:'Drive-up',walk:'Short walk',hike:'Hike',boat:'Boat'};
    Two of the new kinds were split again on December 23, 2026 (the owner, with the icons on his phone: post offices "have like the
    government building sign, which I think isn't the right fit ... you could just have a piece of mail"; banks "could have the same
    symbol, but with like a $ sign"): post offices came out of the government buildings, and shops, markets and other commercial
-   buildings out of "Banks & shops", which is banks alone now. */
-const FAMILY={civic:['library','gov','post','school','theatre','lodge','bank','shop'],landmark:['house','mansion','bridge']};
-const FAMNAME={civic:'Civic & downtown buildings of every kind: libraries, courthouses, post offices, schools, theatres, lodges, banks, shops and the rest',landmark:'Houses, mansions, bridges and other landmarks'};
+   buildings out of "Banks & shops", which is banks alone now.
+   Five more came out later the same day (the owner, of the five put to him: "Yeah, I think those splits are good"): fire towers and
+   barns out of the landmarks, jails out of the courthouses and town halls, and, as two new families of two, taverns out of the
+   hotels and iron furnaces out of the mills. A family may be an ordinary kind and one thing split from it: its chip still stands
+   for both, so Filters is no longer than it was. */
+const FAMILY={civic:['library','gov','jail','post','school','theatre','lodge','bank','shop'],landmark:['house','mansion','bridge','barn','tower'],hotel:['tavern'],industry:['furnace']};
+const FAMNAME={civic:'Civic & downtown buildings of every kind: libraries, courthouses, jails, post offices, schools, theatres, lodges, banks, shops and the rest',landmark:'Houses, mansions, bridges, barns, fire towers and other landmarks',hotel:'Hotels and resorts, with the taverns, old inns and stage stops',industry:'Mills, iron, brick and ice, with the iron furnaces and forges'};
 const SUBKIND={}; Object.keys(FAMILY).forEach(f=>FAMILY[f].forEach(k=>{ SUBKIND[k]=f; }));
 const famOf=k=>[k].concat(FAMILY[k]||[]);
 function catCount(){ let n=0; Object.keys(CAT).forEach(k=>{ if(SUBKIND[k]) return; const m=famOf(k), c=m.filter(x=>F.cat.has(x)).length; n+=c===m.length?1:c; }); return n; }      /* a whole family chosen is one filter, not seven */
@@ -510,9 +529,9 @@ function buildFilters(){
   let bs=null; if(BATCHES.length){ bs=el('select',{id:'f-batch','aria-label':'Added in',onchange:e=>{F.fresh=e.target.value;refresh();}},el('option',{value:'',text:'Added any time'}),BATCHES.slice().reverse().map(b=>el('option',{value:b.key,text:b.label+' ('+b.n+')'}))); bs.value=F.fresh; }
   const bt=el('select',{id:'f-bt','aria-label':'Build time on record',onchange:e=>{F.bt=e.target.value;refresh();}},el('option',{value:'',text:'Any build time'}),el('option',{value:'12',text:'Built in a year or less'}),el('option',{value:'24',text:'Built in up to 2 years'}),el('option',{value:'36',text:'Built in up to 3 years'}),el('option',{value:'any',text:'Any build time on record'}));
   bt.value=F.bt;
-  const moreOn=!!(F.bt||F.stone||F.tip||F.mv||F.pub||F.hideDone||F.my!=='any'||(F.fresh&&!(last&&F.fresh===last.key)));
+  const moreOn=!!(F.off||F.bt||F.stone||F.tip||F.mv||F.pub||F.hideDone||F.my!=='any'||(F.fresh&&!(last&&F.fresh===last.key)));
   const more=el('details',{class:'fmore',id:'f-more'},el('summary',{text:'More filters'}),
-    el('div',{class:'chips'},tog('Words on the building','stone'),tog('From readers','tip','Sent in by readers'),tog('Pins to move','mv'),tog('Public land','pub','On open public land'),tog('Hide filmed & skipped','hideDone')),
+    el('div',{class:'chips'},tog('Words on the building','stone'),tog('From readers','tip','Sent in by readers'),tog('Pins to move','mv'),tog('Public land','pub','On open public land'),tog('Hide filmed & skipped','hideDone'),pref('offPlaces')&&OFFS&&OFFS.length?tog('Outside the rule','off','Only the places outside the Atlas\u2019s rule, which you switched on in Settings'):null),
     el('div',{class:'frow'},my,bs),el('div',{class:'frow'},bt));
   more.open=moreOn||moreOpen; more.querySelector('summary').addEventListener('click',()=>setTimeout(()=>{ moreOpen=more.open; },0));
   fb.append(more);
@@ -1087,7 +1106,8 @@ function drawScale(){ if(!map) return; if(drawScale.c) map.removeControl(drawSca
 /* send the recorder's settings to the phone; it reads them when a recording starts and when a mark is dropped */
 function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz'),blend:!!pref('blend')}).catch(()=>{}); }
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; dlog('set',k+'='+JSON.stringify(v)); saveNow(); applyTheme(); drawScale(); pushPrefs();
-  if(k==='cluster'||k==='heat'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize') syncMarkers();
+  if(k==='cluster'||k==='heat'||k==='heatFrom'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize') syncMarkers();
+  if(k==='offPlaces'){ if(v) offMore(); else F.off=false; refresh(); }
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
   if(k==='hideGone'||k==='quietGone'||k==='buzzVanished'){ NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(k==='hideGone') refresh(); if(view==='near') nmDraw(true); }
   if(k==='rawTrack'){ const sl=shownLog&&logById(shownLog); if(sl) showLog(sl,false); if(view==='log') renderLog(); }
@@ -1121,10 +1141,14 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     pick('pinLook','Pins look like',[['icon','Icons'],['star','Stars and dots']],'Icons: a small picture of the kind of place. Stars and dots: as before, a star for a place still standing.'),
     pick('iconFrom','Icons change to dots at',[[0,'Never']].concat(far(KM()?[[12,'2 km'],[11,'5 km'],[10,'10 km'],[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km']]:[[12,'1 mi'],[11,'3 mi'],[10,'5 mi'],[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi']])),'Seen from far out, icons pile into a blot, so they become plain dots. The distance is what the scale bar in the corner of the map reads. Never: icons at every distance.'),
     pick('iconSize','Icons are',[[18,'Small'],[22,'Medium'],[26,'Large']]),
-    pick('dotsFrom','Bubbles start at',[[0,'Never']].concat(far(KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']])),'Where the numbered bubbles (or the heat) take over from the pins. Never: pins at every distance. Needs "Zoomed out, stand in for the pins" switched on.'),
+    pick('dotsFrom','Bubbles start at',[[0,'Never']].concat(far(KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']])),'Where the numbered bubbles take over from the pins. Never: pins at every distance. Needs "Zoomed out, stand in for the pins" switched on. The heat map has a distance of its own, beside its switch.'),
     pick('clusPx','A bubble gathers places',[[40,'Close together'],[58,'A middling way apart'],[80,'Far apart']],'Close together: more, smaller bubbles. Far apart: fewer, bigger ones.'),
     pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'));
   dotsTog.querySelector('input').addEventListener('change',e=>{ dotsMore.hidden=!e.target.checked; });
+  /* the heat map and where it starts: the distance is shown only while the switch is on, so Settings is no longer with it off */
+  const heatTog=tog('heat','Zoomed out, show a heat map','Colour shows where places are thick, blue for a few, red for many, in place of the pins and the numbered discs; tap it for a count, double-tap to zoom in.');
+  const heatFrom=pick('heatFrom','Heat map starts at',far(KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']]),'Closer in than this the pins are shown. The distance is what the scale bar in the corner of the map reads.');
+  heatFrom.hidden=!pref('heat'); heatTog.querySelector('input').addEventListener('change',e=>{ heatFrom.hidden=!e.target.checked; });
   const add=(...a)=>a.forEach(x=>{ if(x) lb.append(x); });      /* Element.append(null) would print the word "null" */
   add(H('Look and units'),
     pick('theme','Colours',[['auto','Follow the phone'],['light','Always light'],['dark','Always dark']]),
@@ -1137,12 +1161,13 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     el('div',{class:'field setrow'},el('span',{text:'Track colour'}),sw),
     H('Map'),
     pick('open','The map opens showing',[['last','Whatever was last showing']].concat(['streets','leaf','lidar','sat','topo'].filter(k=>LD[k]).map(k=>[k,LD[k].n]))),
-    tog('cluster','Zoomed out, stand in for the pins','The heat map below, or numbered discs, in place of hundreds of pins. Off: every pin at every zoom, which is slow where places are thick.'),
-    tog('heat','Zoomed out, show a heat map','Off: numbered discs, each standing for the pins under it; tap one to open it up. On: colour shows where places are thick, blue for a few, red for many; tap it for a count, double-tap to zoom in.'),
+    tog('cluster','Zoomed out, stand in for the pins','Numbered discs in place of hundreds of pins, each standing for the pins under it; tap one to open it up. Off: every pin at every zoom, which is slow where places are thick.'),
+    heatTog, heatFrom,
     tog('pinchStand','Smooth pinching','While two fingers are down the pins are shown as one picture that stretches with the map, and they come back when you let go. Off: every pin is moved on its own, which is slow where places are thick.'),
     dotsTog, dotsMore,
     pick('dbl','A double tap on the map zooms in',[[1,'One step'],[2,'Two steps'],[3,'Three steps'],[4,'Four steps']],'A double tap on a pin goes straight to street level.'),
     tog('hideGone','Hide places with nothing to see','Takes places marked "Nothing visible" or "Marker only" off the map, the Places list and the Near tab. Choosing either one in Filters still shows them. Drowned places stay: something can show at low water.'),
+    D.off&&D.off.n?tog('offPlaces','Show places outside the Atlas\u2019s rule','The Atlas is for old buildings: a standing one has to have been put up by 1945, and modern ones are left out. '+D.off.n+' places that are not are kept off the map. On: they are on the map and in the list, each marked "Outside the rule", and Filters gains a switch that shows only them.'):null,
     tog('nativeLeads','Show Native American sites among the leads','Mounds, pueblos, rock art, heiau and other sites mapped on OpenStreetMap, and old sites on reservation land: turquoise dots when Unchecked leads is on, and rows in the Near tab. Off unless you switch it on here. Many are sacred, protected by law or closed: go only where whoever looks after the place invites visitors.'),
     tog('follow','Keep the map on me as I move','When your dot walks off the edge of the map, the map moves with it.'),
     pick('start','The map opens at',[['last','Where I left it'],['home','My start place']]),
@@ -2696,6 +2721,11 @@ const GLYPH={
   inst:    {f:'M8.700 2.500h6.600v6.200h6.200v6.600h-6.200v6.200H8.700v-6.200H2.500V8.700h6.200z'},
   light:   {f:'M9.800 1.500h4.400v2.800h1.600v2.400h-1.300l2.300 14.800H7.200L9.500 6.700H8.200V4.300h1.600zM10.300 12.500l-.500 3.300h4.400l-.500-3.300zM1.500 3.800l5 1.200v1.300l-5 1.300zM22.500 3.800l-5 1.200v1.300l5 1.300z'},
   landmark:{f:'M12 1.200 14.600 4.800 16 18.500h2.700V22H5.300v-3.500H8L9.400 4.800z'},
+  tower:   {f:'M6.6 5.6 6.6 10.6 7.1 10.6 3.8 22.1 5.4 22.5 6.2 20 17.8 20 18.6 22.5 20.2 22.1 16.9 10.6 17.4 10.6 17.4 5.6 19.2 5.6 12 1.3 4.8 5.6zM11.2 7 11.2 9.2 8.4 9.2 8.4 7zM12.8 7 15.6 7 15.6 9.2 12.8 9.2zM15.9 13.3 12 14.8 8.1 13.3 8.5 11.8 15.5 11.8zM17.8 20 6.2 20 6.8 17.9 12 16 17.2 17.9zM16.9 16.6 13.6 15.4 16.2 14.4zM7.8 14.4 10.4 15.4 7.1 16.6z'},      /* a fire tower: a cab on four braced legs */
+  barn:    {f:'M2.4 21.6 9 21.6 12 18 15 21.6 21.6 21.6 21.6 10.2 18.8 4.8 12 2 5.2 4.8 2.4 10.2zM8.2 13.5 11.2 17.1 8.2 20.7zM15 12.6 12 16.2 9 12.6zM15.8 20.7 12.8 17.1 15.8 13.5zM10.5 9.3 10.5 6.3 13.5 6.3 13.5 9.3z'},      /* a gambrel barn, its door crossed */
+  furnace: {f:'M11.3 3.5 10.1 3.9 10.6 5.4 13.4 5.4 13.9 3.6 12 1.2zM15.8 6.5 8.2 6.5 4.4 21.8 9.6 21.8 9.6 17 9.7 16.3 10 15.7 10.5 15.1 11.1 14.8 11.5 14.6 12 14.6 12.5 14.6 12.9 14.8 13.5 15.1 14 15.7 14.3 16.3 14.4 17 14.4 21.8 19.6 21.8z'},      /* a furnace stack with its arch and a flame at the top */
+  tavern:  {f:'M11.8 3.8 11.4 3.4 10.8 3.1 10 3 9.5 3 9 3.2 8.6 3.4 8.2 3.8 7.8 4.2 7.3 4 6.8 3.9 6.4 3.9 5.7 4.1 5.3 4.3 4.9 4.6 4.6 5 4.4 5.4 4.2 5.8 4.2 6.3 4.3 7 4.6 7.6 4.6 21.4 15.4 21.4 15.4 17.9 16.2 17.8 16.6 17.7 17 17.6 17.8 17.2 18.4 16.6 18.7 16.3 19 16 19.4 15.2 19.5 14.8 19.7 14 19.7 13.2 19.5 12.4 19.4 12 19 11.2 18.7 10.9 18.1 10.3 17.4 9.8 16.6 9.5 16.2 9.4 15.4 9.3 15.4 7.6 15.7 7 15.8 6.3 15.7 5.6 15.4 5 14.9 4.4 14.5 4.2 14.1 4 13.6 3.9 13.2 3.9 12.7 4 12.2 4.2zM16.1 11.4 16.7 11.7 17 12 17.3 12.3 17.5 12.7 17.7 13.2 17.7 13.8 17.6 14.3 17.4 14.7 17.2 15.1 16.9 15.4 16.5 15.6 16.1 15.8 15.4 15.9 15.4 11.3zM8.5 11 8.5 19 7.2 19 7.2 11zM9.4 11 10.7 11 10.7 19 9.4 19zM11.6 11 12.9 11 12.9 19 11.6 19z'},      /* a tankard */
+  jail:    {f:'M21.6 4 21.6 2 2.4 2 2.4 4 3.6 4 3.6 20 2.4 20 2.4 22 21.6 22 21.6 20 20.4 20 20.4 4zM5.6 19 5.6 5 8.2 5 8.2 19zM13.3 19 10.7 19 10.7 5 13.3 5zM18.4 19 15.8 19 15.8 5 18.4 5z'},      /* a barred window */
   park:    {f:'M12 1.500a7.300 7.300 0 0 1 1.500 14.440V19.500h3.700V22H6.800v-2.500h3.700v-3.560A7.300 7.300 0 0 1 12 1.500z'},      /* a tree */
   rock:    {f:'M2 21.500 3.800 13 8 8 11 11.500 14 3.500 19.500 8.500 22 21.500zM7.500 21.500c0-4.500 1.800-6.500 4.500-6.500s4.500 2 4.500 6.500z'},      /* a crag with a cave mouth at its foot */
   curio:   {s:'M8.300 8.300a3.800 3.800 0 1 1 6 3.100c-1.500 1-2.300 1.800-2.300 3.400M12 19v.2', w:2.700},
@@ -2741,10 +2771,15 @@ const clusSize=n=>{ const st=n<10?0:n<30?1:n<100?2:n<300?3:4; return [st,[30,36,
 /* When a search or a filter leaves few places, every one is its own pin however far out the map is: the discs and the heat stand in
    for a crowd, and FEWPINS pins is no crowd for a phone (the owner, November 24, 2026). With nothing narrowed the rule does not apply. */
 const FEWPINS=400;
-function clusterPlan(show){ const dots=pref('dots'), top=dots?(pref('dotsFrom')===undefined?DOTZ:+pref('dotsFrom')||0):pref('heat')?HEATZ:CLUSZ, CLUSPX=dots?Math.max(24,+pref('clusPx')||58):58;      /* with pins as one picture, where the stand-ins start (0: never) and how far a disc reaches are settings */
-  if(!pref('cluster')||!top||map.getZoom()>top) return null;
-  if(activeCount()>0&&visible.length<=FEWPINS) return null;      /* the heat and the discs give way to pins at the same step, zoom 10 */
-  if(pref('heat')) return heatPlan(show);
+/* Where the heat map starts: a setting of its own (heatFrom), 100 miles to begin with. Until December 23, 2026 the heat borrowed the bubbles' distance
+   and their switch, so with "Bubbles start at" set to Never, or the stand-ins switched off, the heat's own switch did nothing (the owner: "the heat map
+   is broken ... It doesn't work after I changed the distance settings"). The old way, a separate element for every pin, still needs it from the 10-mile
+   view out, or a pinch crawls. */
+const heatTop=()=>pref('dots')?(+pref('heatFrom')||DOTZ):HEATZ;
+function clusterPlan(show){ const dots=pref('dots'), heat=pref('heat'), top=heat?heatTop():dots?(pref('dotsFrom')===undefined?DOTZ:+pref('dotsFrom')||0):CLUSZ, CLUSPX=dots?Math.max(24,+pref('clusPx')||58):58;      /* with pins as one picture, where the stand-ins start (0: never) and how far a disc reaches are settings */
+  if((!heat&&!pref('cluster'))||!top||map.getZoom()>top) return null;      /* the heat's switch is enough for the heat: it does not wait on the bubbles' */
+  if(activeCount()>0&&visible.length<=FEWPINS) return null;      /* a search or a filter that leaves few places: every one is a pin */
+  if(heat) return heatPlan(show);
   const z=map.getZoom(), cells=new Map();
   sites().forEach(s=>{ if(!show.has(s.id)||(sel&&sel.id===s.id)||isFav(s.id)) return; const p=pos(s), q=map.project([p.lat,p.lon],z), k=Math.floor(q.x/CLUSPX)+','+Math.floor(q.y/CLUSPX);
     let c=cells.get(k); if(!c){ c={ids:[],la:0,lo:0,a:90,b:-90,c:180,d:-180}; cells.set(k,c); }
@@ -3079,7 +3114,7 @@ function onMapClick(e){
   if(asking){ setAsking(false); whoPopup({lat:e.latlng.lat,lon:e.latlng.lng}); return; }
   if(pickingHome){ pickingHome=false; stage.classList.remove('adding'); $('#addbar').hidden=true; setSpot(e.latlng.lat,e.latlng.lng); return; }
   if(adding){ placeAt(e.latlng.lat,e.latlng.lng); return; }
-  if(pref('heat')&&pref('cluster')&&map.getZoom()<=HEATZ) heatTap(e.latlng);
+  if(pref('heat')&&map.getZoom()<=heatTop()) heatTap(e.latlng);
 }
 function scoutLinks(p,town){
   const c=p.lat.toFixed(5)+','+p.lon.toFixed(5);
@@ -3143,7 +3178,7 @@ function showView(v){ if(v!==view) dlog('view',v); view=v; { const mb=$('#mapbac
   $('#tab-list').setAttribute('aria-selected',String(v==='list'||v==='detail')); $('#tab-trip').setAttribute('aria-selected',String(v==='trip')); $('#tab-guide').setAttribute('aria-selected',String(v==='guide')); $('#tab-log').setAttribute('aria-selected',String(v==='log')); $('#tab-near').setAttribute('aria-selected',String(v==='near'));
   nmCompass(v==='near'); if(v==='near'){ nmEnsure(true); renderNear(); if(NM.org==='me'&&geo.id===null&&U.last&&map) locate(); }
   if(v==='trip') renderTrip(); if(v==='guide') renderGuide(); if(v==='log') renderLog(); }
-function refresh(){ buildFilters(); renderList(); spotCard(); syncMarkers(); $('#trip-n').textContent=U.trip.length; if(view==='trip') renderTrip(); }
+function refresh(){ buildFilters(); renderList(); spotCard(); syncMarkers(); $('#trip-n').textContent=tripStops().length; if(view==='trip') renderTrip(); }      /* the count is of the stops the tab lists: a stop at a place that has left the map is kept, and not counted */
 function select(s,fly){ if(s&&(!sel||sel.id!==s.id)){ dlog('open',s.id); closeMedia(); }   /* another place was opened: the picture card would sit on top of its page */
   if(view!=='detail') cameFrom=view;      /* Back goes back there (backFromPlace) */
   dropFormPin(); sel=s; renderDetail(s); showView('detail'); syncMarkers(); drawSel(); showHist();
@@ -3418,7 +3453,8 @@ function renderDetail(s){
     s.conf==='lead'?el('span',{class:'tag lead',text:'Lead: confirm first',title:'From published local history but not re-checked against a source.'}):null,
     s.conf==='mixed'?el('span',{class:'tag lead',text:'Partly verified',title:'The outline is checked; some details are still leads.'}):null,
     s.now?el('span',{class:'tag now',text:'Changing now'}):null,
-    s.tip?el('span',{class:'tag tipd',text:'Sent in by a reader',title:'A reader told the Atlas about this place'+tipDay(s)+'. Whatever could be checked against sources is in the text.'}):null);
+    s.tip?el('span',{class:'tag tipd',text:'Sent in by a reader',title:'A reader told the Atlas about this place'+tipDay(s)+'. Whatever could be checked against sources is in the text.'}):null,
+    s.off?el('span',{class:'tag lead offd',text:'Outside the rule',title:(OFFWHY[s.off]||OFFWHY.notwanted)+'. It is shown because "Show places outside the Atlas\u2019s rule" is switched on in Settings.'}):null);
   /* The head that stays put while the page scrolls (the owner, November 28, 2026, with a drawing): no row of buttons. The name, a little
      smaller, with the "..." menu and the favourite heart at its right; Add to trip beside the line under the name; Back floats on the
      map above the scale (#mapback); Zoom in is gone, since a double tap on the map does the same. */
@@ -4004,6 +4040,7 @@ function renderTrip(){
    the device (U.tried) and travel in the debug report, so a test on the phone leaves a record. The maintainer adds a line here with each
    change the owner should try, and takes it out once a report shows it marked (MAINTAINING.md). app:1 is a thing only the Android app has. */
 const TRY=[
+  {id:'kinds-five',since:'0.1.343',what:'Five more kinds with icons of their own, a switch for places outside the rule, and the heat map fixed',how:'Icons: a fire tower is a cab on four legs (the Adirondack and Catskill summits), a barn a red-brown barn (the round barns of Iowa and Indiana), an iron furnace a stack with a flame (Hopewell, Cornwall, Copake), a tavern a tankard (Buckman Tavern, Fraunces Tavern) and a jail a barred window. In Filters, "Houses & bridges" now narrows to Barns and Fire towers, "Hotels" to Taverns, "Industry" to Iron furnaces and "Civic" to Jails. The rule: a standing building has to have been put up by 1945, and 55 places that were not are off the map. Settings, under Map, "Show places outside the Atlas\u2019s rule": switch it on and they are back, each page marked "Outside the rule", and Filters, "More filters", gains a switch that shows only them. Heat map: switch on "Zoomed out, show a heat map" and set "Heat map starts at" beside it; it should show from that distance out whatever "Bubbles start at" says, even Never.'},
   {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
   {id:'sign2',since:'0.1.282',what:'Sign what you send, and your name',how:'Settings, "Signing what you send": keep the switch on and type a name to credit. Send any spot as usual, filling in the form however you like: the signature no longer minds.'},
@@ -4361,7 +4398,7 @@ $('#sheet-x').addEventListener('click',closeSheet); $('#sheet-set').addEventList
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('#sheet').hidden){ closeSheet(); } else if(adding||spotting||pickingHome||asking){ $('#add-cancel').click(); } else if($('#d-menu')&&!$('#d-menu').hidden){ menuShut(); } else if(view==='detail'&&sel&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))) backFromPlace(); } });
 if(window.matchMedia('(min-width:821px)').matches) $('#filters').open=false;
 
-buildHome(); buildFilters(); renderList(); $('#trip-n').textContent=U.trip.length;
+buildHome(); buildFilters(); renderList(); $('#trip-n').textContent=tripStops().length; offMore();
 if(pref('open')!=='last'&&LD[pref('open')]) U.ui.base=pref('open');
 if(window.L){ initMap(); buildBar(); resumeLog(); pushPrefs(); }
 else { $('#map').append(el('div',{class:'pad',style:'padding-block:40px;max-width:46ch;margin:auto',text:'The map library could not load, most likely because this device is offline. The list, place pages and links still work. Reload when you are back online.'})); $('#lbar').hidden=true; }
