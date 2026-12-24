@@ -204,7 +204,7 @@ def look(s):
                 ra=getattr(getattr(e,'response',None),'headers',{}).get('Retry-After') if getattr(e,'response',None) is not None else None
                 time.sleep(min(60,int(ra)) if str(ra or '').isdigit() else 8*(k+1))
         if im is None: im=Image.new('RGB',(330,220),(90,90,90)); c['grey']=True
-        im.thumbnail((330,250)); t=Image.new('RGB',(340,286),(255,255,255)); t.paste(im,((340-im.width)//2,30+(250-im.height)//2)); ImageDraw.Draw(t).text((6,4),pf._say('%d   %s%s'%(n,c['when'],'   PREVIEW REFUSED' if c.get('grey') else '')),fill=(0,0,0))      # through tools/sheettext.py: a letter the sheet's letters lack never stops the sheet; tiles.append(t)
+        im.thumbnail((330,250)); t=Image.new('RGB',(340,286),(255,255,255)); t.paste(im,((340-im.width)//2,30+(250-im.height)//2)); ImageDraw.Draw(t).text((6,4),pf._say('%d   %s%s'%(n,c['when'],'   PREVIEW REFUSED' if c.get('grey') else '')),fill=(0,0,0)); tiles.append(t)      # the words go through tools/sheettext.py: a letter the sheet's letters lack never stops the sheet
         print('  %2d  %s%s  |  %s  |  %s  |  %s, %s'%(n,c['when'],'  A DRAWING' if drawn(c) else '',c['title'][5:95],c['desc'][:120] or '(no description)',by(c['artist']),c['lic']),flush=True); time.sleep(1.2)
     cols=4; rows=(len(tiles)+cols-1)//cols; sheet=Image.new('RGB',(cols*340,rows*286),(255,255,255))
     for i,t in enumerate(tiles): sheet.paste(t,((i%cols)*340,(i//cols)*286))
