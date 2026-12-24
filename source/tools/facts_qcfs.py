@@ -1,0 +1,8 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'blackfoot-railway-depot-idaho-potato-museum':{'built_as':('railroad passenger depot', 'Register form 74000731 (1974): the new depot was begun in October 1912 but not completed for use until August 15, 1913'), 'cost':('$27,000', 'Register form 74000731 (1974): the new depot was begun in October 1912 but not completed for use until August 15, 1913'), 'material':('stone; brick', 'Register form 74000731 (1974): the new depot was begun in October 1912 but not completed for use until August 15, 1913'), 'now':('museum', 'Register form 74000731 (1974): the new depot was begun in October 1912 but not completed for use until August 15, 1913')},
+ 'j-and-c-wipf-mills-iola':{'built_as':('flour and saw mill', 'Register form 87002108'), 'material':('wood; stone', 'Register form 87002108: mill walls clapboard on uncoursed stone; engine house coursed rubblestone')},
+ 'primitive-baptist-church-cades-cove':{'built_as':('church', 'National Park Service: Primitive Baptist Church'), 'material':('wood', 'Register form 77000111: one storey frame structure on a stone foundation')},
+ 'thompson-wohlschlegel-round-barn-harper':{'cost':('$16,000', 'Register form 85000315 (1985): concrete blocks formed from 1910; actual construction began in 1912 and was completed the following year'), 'height':('75 ft', 'Register form 85000315 (1985): concrete blocks formed from 1910; actual construction began in 1912 and was completed the following year'), 'material':('concrete; wood', 'Register form 85000315 (1985): concrete blocks formed from 1910; actual construction began in 1912 and was completed the following year')},
+}
