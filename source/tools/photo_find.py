@@ -366,6 +366,17 @@ def id_ok(i,ids):
     """may a pics file answer for this id: a place in a place list, or a landmark pin (lm-...), which build_sites.py makes and no list holds"""
     return i in ids or bool(re.fullmatch(r'lm-[a-z0-9-]+',str(i)))
 # ---------------------------------------------------------------- the commands
+def in_lists(i,folder=None):
+    """is this id written in one of the place lists (tools/data_*.py)? A plain reading of the files: a tenth of a second for them all"""
+    q=("'%s'"%i,'"%s"'%i)
+    for f in glob.glob(os.path.join(folder or HERE,'data_*.py')):
+        try: t=open(f,encoding='utf-8').read()
+        except Exception: continue
+        if q[0] in t or q[1] in t: return True
+    return False
+def rebuild():
+    """build the place data again from the place lists, as "new" has always done before it reads it"""
+    os.chdir(W); os.system(sys.executable+' tools/build_sites.py > /dev/null')
 def _sites():
     os.chdir(W)
     if not os.path.exists('build/sites.json'): os.system(sys.executable+' tools/build_sites.py > /dev/null')
@@ -632,7 +643,7 @@ def main(a):
         nm=os.path.basename(a[1]).replace('.py','')
         try: P=importlib.import_module(nm).PLACES
         except Exception as e: sys.exit('Cannot read tools/%s.py (%s)'%(nm,str(e)[:80]))
-        os.system(sys.executable+' tools/build_sites.py > /dev/null'); BY={s['id']:s for s in _sites()}
+        rebuild(); BY={s['id']:s for s in _sites()}
         # a place with an article shows the article's picture by itself, if it has one the Atlas may show. Ask which do not (the same
         # question tools/photos.py asks, for this batch only, writing nothing): those are looked for on Commons like the ones with no article.
         import photos
@@ -646,8 +657,14 @@ def main(a):
         if L: print('\nNext, five at a time:  python3 tools/photo_find.py look '+' '.join(p['id'] for p in L[:5])+(' ...' if len(L)>5 else '')+'\nthen  set <id> <n>  or  set <id> none "<what they showed>"  for each. The pics file goes in the same pull request.')
         return
     if a[0]=='look':
+        # After tools/resync.sh the build is main's, and a session's own new places are in its list but not in build/sites.json until the
+        # data is built again. "look" then answered "is not a place id" for each of them (December 23, 2026); it builds the data first now.
+        stale=[i for i in a[1:] if i not in BY and in_lists(i)]
+        if stale:
+            print('%d of these %s in a place list but not in the built place data: build/sites.json is older than the lists, as it is after tools/resync.sh. Building it again from the lists (about half a minute) ...'%(len(stale),'is' if len(stale)==1 else 'are'),flush=True)
+            rebuild(); BY={s['id']:s for s in _sites()}
         for i in a[1:]:
-            if i not in BY: print(i,'is not a place id'); continue
+            if i not in BY: print(i,'is in a place list, but building the place data again did not bring it in. Run  bash tools/all.sh  and read what it says, then look again.' if i in stale else 'is not a place id'); continue
             try: look(BY[i],_myfile())
             except Exception as e: print('%s: the look failed (%s); the others go on. Run  look %s  again by itself.'%(i,str(e)[:100],i))      # one place's error used to stop the whole batch
         return
