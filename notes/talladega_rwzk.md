@@ -26,14 +26,12 @@ Pictures: nine places have a picture chosen by looking at what Wikimedia Commons
 Private houses: the names of present owners are left out on purpose. The Alabama Register's scanned files carry owners' addresses and private telephone numbers, so the pages link only to the state's map records, never to those files.
 
 ## Leads
-Places read about while doing this batch and not added. Forty-six more were researched in full and are ready for a second batch (the first four rows are the best of them).
+Places read about while doing this batch and not added. Forty-six more were researched in full; 23 of them were added in the second batch (notes/talladega_olhz.md).
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Talladega County High School; Old Sylacauga City Hall; Foster Hall at Talladega College; Boxwood | Lincoln; Sylacauga; Talladega | Standing, on the National or the state register. | Little: present use |
-| Butler-Harris-Rainwater House; Goodwin-Hamilton House; Fort Williams Cemetery; Sylacauga Cemetery | Childersburg; Fayetteville; Sylacauga | A house of the 1890s owned by the town, a house of about 1850 at a resort, a burying ground of the Creek War with a boulder of 1933, a town cemetery of the 1830s on. | Opening days; the age of the stones at Fort Williams |
-| Isbell Bank; First Methodist; St. Peter's; the old post office; Oak Hill Cemetery; Bemiston mill village; the Community House; Thornhill; Wren Manor; Orange Vale; Alpine; Alpine Baptist; Idlewild; The Cedars; The Oaks; Watson House | Talladega, Alpine, Munford, Lincoln | Standing by their sources. | Wall colours; what shows from the road |
-| Gantts Quarry Post Office; Sylacauga's commercial district; Marble City Cemetery; the Mignon mill village; Strozier Building; Beaunit mill power plant; Talladega Springs | South of the county | Standing or in ruins by their sources. | Talladega Springs: where each remnant is |
+| Isbell Bank; St. Peter's; Oak Hill Cemetery; Thornhill; Wren Manor; Alpine | Talladega, Alpine | Standing by their sources. | Wall colours; what shows from the road |
+| Marble City Cemetery; the Mignon mill village; Strozier Building | South of the county | Standing by their sources. | Little: present use |
 | The Old Brick Store (Fife) | Eastaboga Road north of Choccolocco Creek, perhaps 33.56802, -86.01530 | A brick store of about 1840 and a stage stop. | Whether the red-roofed building there is it |
 | Eastaboga covered bridge piers | About 33.5521, -86.0059 | The bridge fell in November 1945. It stood on two big piers of cut stone. | A look from the ground |
 | Jenifer Furnace; Ironaton furnaces | About 33.548, -85.934; about 33.4268, -85.9711 | A stone furnace begun in 1862 or 1863 and burned by Union troops; two charcoal furnaces of 1884 and 1885 with a company town. | Whether any stonework is left; private ground |
