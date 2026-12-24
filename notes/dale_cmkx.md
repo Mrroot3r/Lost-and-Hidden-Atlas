@@ -43,7 +43,6 @@ Thirty-eight more places are researched and ready for a further batch. The best:
 | Railroad bridge at Waterford | 31.3512, -85.5978 | Working railroad over the Choctawhatchee | A date |
 | Marley Mill dam | 31.4936, -85.6946 | Mill place name and millpond on the government map | Whether any mill work is left |
 | Bill Sketoe's grave | Mount Carmel church, east of Newton | An early marker says he was buried there | The grave's position |
-| Bowden and Pryor mills and the Old Mill Store | 31.61996, -85.76938, over the line in Pike County | State survey records 114086 to 114088 | A session in Pike County |
 
 ## Tips
 - `gaps.py al Dale`: the three listings it named are in this batch.
