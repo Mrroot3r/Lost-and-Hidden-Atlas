@@ -10,6 +10,11 @@
    python3 tools/choose.py --claim <clone> --state mo,ks --near 39.10,-94.58
                                                           for a task tied to a city: after the draw it names the counties
                                                           NEAREST that point that still have enough left, so the task works outward
+   python3 tools/choose.py --claim <clone> --region al    no draw: claim the region you name by its code (refused while another
+                                                          session holds it)
+   python3 tools/choose.py --claim <clone> --region al --county "Barbour"
+                                                          no draw: claim ONE county of it by name, beside whoever else works in
+                                                          the state. For a coordinator that hands each of its threads a county.
    python3 tools/choose.py --dry <clone> mo "<County>" "<why>"   the county you were sent to has nothing you can use: mark it
                                                           dry for thirty days (no session is sent there again) and be given
                                                           the next counties. Twice in one session at most.
@@ -59,18 +64,10 @@ def write_claims(clone,lines,par,msg):
     com=git(clone,'-c','user.name=atlas-session','-c','user.email=noreply@anthropic.com','commit-tree',tree,*(['-p',par] if par else []),'-m',msg).stdout.strip()
     return git(clone,'push','origin','%s:refs/heads/%s'%(com,BR))
 def live(lines):
-    """claims made in the last 8 hours and not released: region -> [tag]"""
-    now=datetime.datetime.now(datetime.timezone.utc); out={}; gone=set()
-    for l in lines:
-        p=l.split()
-        if len(p)>=3 and p[0]=='released': gone.add(p[2])
-    for l in lines:
-        p=l.split()
-        if len(p)<3 or p[0]=='released' or p[2] in gone: continue
-        try: t=datetime.datetime.strptime(p[1],'%Y%m%dT%H%M%S').replace(tzinfo=datetime.timezone.utc)
-        except ValueError: continue
-        if (now-t).total_seconds()<8*3600: out.setdefault(p[0],[]).append('claimed '+p[1]+' ('+p[2]+')')
-    return out
+    """claims made in the last 8 hours and not released: ground -> [who]. Ground is a region's code or, for a claim made by name
+    on one county, '<state key>:<county>' (tools/dry.py live_claims, test tools/claim_test.py)"""
+    import dry
+    return dry.live_claims(lines)
 def open_prs():
     r=subprocess.run(['gh','api','repos/%s/pulls?state=open&per_page=50'%REPO],capture_output=True,text=True) if subprocess.run(['which','gh'],capture_output=True).returncode==0 else None
     if r is not None and r.returncode==0: return json.loads(r.stdout)
@@ -146,7 +143,12 @@ def counties(st,lines):
         g,name=gaps.left(st,lines)
         if g is None: return ['What is left could not be counted for this ground ('+name+') Judge it from start.py and the sources you can open in the first ten minutes.'],None
         pf=os.path.join(W,'.passed'); passed=open(pf).read().split() if os.path.exists(pf) else []
-        return gaps.table_lines(st,g,dry.dry_regions(lines),NEAR,passed=passed)
+        held={k:v for k,v in dry.live_claims(lines).items() if k.startswith(st+':')}      # counties another session claimed by name: not offered
+        ls,nx=gaps.table_lines(st,g,dry.dry_regions(lines),NEAR,passed=passed+sorted(held))
+        if held:
+            names={dry.key(st,c):c for c in dry.county_table(g)}
+            ls.append('Held by name just now by another session (do not go there): '+'; '.join('%s (%s)'%(names.get(k,k.split(':',1)[1]),', '.join(v)) for k,v in sorted(held.items())))
+        return ls,nx
     except Exception as e: return ['(What is left could not be counted: %s.)'%str(e)[:80]],None
 def state_of(reg): return next(k for c,l,sn,k in REG if c==reg)
 if a[:1]==['--wet']:
@@ -201,6 +203,15 @@ if a[:1]==['--dry']:
     sys.exit(0)
 THIN='--thinnest' in a
 if THIN: a.remove('--thinnest')
+REGION=COUNTY=None      # ground named by the session, not drawn: --region <code> [--county "<County>"]
+for _o in ('--region','--county'):
+    if _o in a:
+        i=a.index(_o)
+        if i+1>=len(a): sys.exit('%s wants a name after it:  --region al   --county "Barbour"'%_o)
+        if _o=='--region': REGION=a[i+1].lower()
+        else: COUNTY=a[i+1]
+        del a[i:i+2]
+if COUNTY and not REGION: sys.exit('Say which region the county is in:  python3 tools/choose.py --claim <clone> --region <code> --county "%s"   (the code is the state\'s two letters where the state is one region)'%COUNTY)
 if '--state' in a:
     i=a.index('--state'); ONLY=a[i+1].lower(); del a[i:i+2]
     for _k in ONLY.split(','):
@@ -214,6 +225,48 @@ if a[:1]==['--release']:
         if write_claims(clone,lines+['released %s %s'%(stamp,tag)],par,'release '+reg).returncode==0: os.remove(f); print('Released the claim on '+reg+'.'); sys.exit(0)
         time.sleep(1+k)
     print('The release could not be pushed; the claim lapses by itself eight hours after it was made.'); sys.exit(0)
+if a[:1]==['--claim'] and REGION:
+    # Ground claimed by name (December 23, 2026): no draw. A coordinator that hands each of its threads a county had no way to
+    # have them say so: the draw gave other ground, and a state of one region could be held by one session at a time.
+    clone=a[1]
+    if os.path.exists(os.path.join(W,'.claim')): sys.exit('This workspace already holds a claim: '+open(os.path.join(W,'.claim')).read().strip()+'. Work on that, or --release it first.')
+    REGS={c:(l,sn,k) for c,l,sn,k in REG}; known=None; g=None
+    if REGION in REGS:
+        try:
+            import gaps
+            g,_nm=gaps.left(REGS[REGION][2],read_claims(clone)[0]); known=None if g is None else sorted(k for k in dry.county_table(g) if k!='?')
+        except Exception: g=None; known=None
+    pushed=False; said=''
+    for attempt in range(8):
+        lines,par=read_claims(clone); ground,why=dry.claim_by_name(REGS,taken(clone),REGION,COUNTY,known if COUNTY else None)
+        if not ground: sys.exit(why)
+        stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S'); tag='%04x'%random.SystemRandom().randrange(65536)
+        r=write_claims(clone,lines+['%s %s %s'%(ground,stamp,tag)],par,'claim '+ground)
+        if r.returncode==0: pushed=True; break
+        said=(r.stderr.strip().split('\n') or [''])[-1][:90]
+        if not ('fetch first' in r.stderr or 'non-fast-forward' in r.stderr or '[rejected]' in r.stderr): break      # refused outright ("[remote rejected]"), not beaten to it by another session: asking again changes nothing
+        time.sleep(random.SystemRandom().uniform(0.5,2.5))      # another session wrote first: read again, and the ground may now be theirs
+    l,sn,k=REGS[REGION]
+    open(os.path.join(W,'.claim'),'w').write('%s %s %s'%(REGION,stamp,tag))      # kept even when the push was refused, so --dry and --release know the ground
+    if os.path.exists(os.path.join(W,'.near')): os.remove(os.path.join(W,'.near'))
+    cname=None if ':' not in ground else next((c for c in (known or []) if dry.key(k,c)==ground),re.sub(r'(?i)\s+county$','',COUNTY.strip()))
+    nleft=None if (g is None or cname is None) else sum(1 for x in g if (x.get('county') or '')==cname)
+    print('CLAIMED BY NAME: region %s = %s, %s (%d places so far)%s.'%(REGION,l,sn,cnt.get(REGION,0),'' if cname is None else ', %s County'%cname+('' if nleft is None else ' (%d National Register listing(s) the Atlas does not have)'%nleft)))
+    if pushed: print('Claimed on the "claims" branch. Run  python3 tools/choose.py --release %s  once your pull request is open.'%clone)
+    else: print('The claim could not be recorded on the "claims" branch from this session (%s), so no other session can see it: whoever gave you this ground is the only one who knows you have it. Work it all the same.'%(said or 'no reason given'))
+    if cname is None:
+        ls,nx=counties(k,read_claims(clone)[0])
+        print('WHAT IS LEFT in %s (National Register listings the Atlas does not have; tools/gaps.py):'%sn)
+        for x in ls: print('  '+x)
+        if nx: print('  Work in ONE of those counties. See its listings:  python3 tools/gaps.py %s "<County>"   If after the first ten minutes fewer than %d of them have a source you can read, give it up:  python3 tools/choose.py --dry %s %s "<County>" "<why>"'%(k,dry.LIMIT,clone,k))
+    else:
+        if g is None: print('  What is left there could not be counted (no National Register list for %s in this workspace): judge the county from start.py and the sources you can open in the first ten minutes.'%sn)
+        print('  See its listings:  python3 tools/gaps.py %s "%s"   If after the first ten minutes fewer than %d of them have a source you can read, tell whoever gave you the county, or give it up:  python3 tools/choose.py --dry %s %s "%s" "<why>"'%(k,cname,dry.LIMIT,clone,k,cname))
+    print('  Read about a listing by every road at once:  python3 tools/form.py <number> ...   One that is gone, unreadable, not wanted or already on the Atlas:  python3 tools/choose.py --skip %s %s <number> gone|nosource|notwanted|onatlas "<why>"'%(clone,k))
+    print('Wanted: interesting old buildings and what is left of them, of any kind and any age (the 1700s and earlier are welcome), standing as much as ruined. Take what is most worth a visit there, not one kind of thing.')
+    print('Before researching run  python3 tools/start.py "<Town, %s>"  for a town in it: a place takes the region code its neighbours already carry, which start.py prints.'%sn)
+    print('Use a file name and batch key that start with the region code and end in four random letters, such as data_%s_%s.py with key %s_xxxx.'%(REGION,''.join(random.SystemRandom().choice('abcdefghjkmnpqrstvwxyz') for _ in range(4)),REGION))
+    sys.exit(0)
 if a[:1]==['--claim']:
     clone=a[1]
     if os.path.exists(os.path.join(W,'.claim')): sys.exit('This workspace already holds a claim: '+open(os.path.join(W,'.claim')).read().strip()+'. Work on that, or --release it first.')
@@ -250,4 +303,4 @@ try:
     if _d: print('Counties marked dry (passed over for %d days): '%dry.DAYS+'; '.join('%s (%s)'%(k,v) for k,v in sorted(_d.items())))
 except Exception: pass
 if tk: print('Taken now: '+'; '.join('%s (%s)'%(c,', '.join(v)[:50]) for c,v in tk.items()))
-print('To choose and claim one at random:  python3 tools/choose.py --claim <path to the clone>')
+print('To choose and claim one at random:  python3 tools/choose.py --claim <path to the clone>   To claim ground you were given by name:  --claim <clone> --region <code> [--county "<County>"]')
