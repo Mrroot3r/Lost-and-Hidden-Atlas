@@ -65,7 +65,11 @@ OLDABBR={'Alabama':'Ala','Arizona':'Ariz','Arkansas':'Ark','California':'Cal|Cal
  'Kentucky':'Ky','Louisiana':'La','Maryland':'Md','Massachusetts':'Mass','Michigan':'Mich','Minnesota':'Minn','Mississippi':'Miss','Missouri':'Mo','Montana':'Mont','Nebraska':'Neb|Nebr','Nevada':'Nev','New Hampshire':'N\\.? ?H',
  'New Jersey':'N\\.? ?J','New Mexico':'N\\.? ?M|N\\.? ?Mex','New York':'N\\.? ?Y','North Carolina':'N\\.? ?C','North Dakota':'N\\.? ?D|N\\.? ?Dak','Oklahoma':'Okla','Oregon':'Ore|Oreg','Pennsylvania':'Pa|Penn|Penna','Rhode Island':'R\\.? ?I',
  'South Carolina':'S\\.? ?C','South Dakota':'S\\.? ?D|S\\.? ?Dak','Tennessee':'Tenn','Texas':'Tex','Vermont':'Vt','Virginia':'Va','Washington':'Wash','West Virginia':'W\\.? ?Va','Wisconsin':'Wis|Wisc','Wyoming':'Wyo',
- 'Ontario':'Ont','Quebec':'Que|P\\.? ?Q','Nova Scotia':'N\\.? ?S','New Brunswick':'N\\.? ?B','British Columbia':'B\\.? ?C','Prince Edward Island':'P\\.? ?E\\.? ?I','Manitoba':'Man','Saskatchewan':'Sask','Alberta':'Alta','Newfoundland and Labrador':'Nfld'}
+ 'District of Columbia':'D\\.? ?C','Ontario':'Ont','Quebec':'Que|P\\.? ?Q','Nova Scotia':'N\\.? ?S','New Brunswick':'N\\.? ?B','British Columbia':'B\\.? ?C','Prince Edward Island':'P\\.? ?E\\.? ?I','Manitoba':'Man','Saskatchewan':'Sask','Alberta':'Alta','Newfoundland and Labrador':'Nfld'}
+def short_forms(state):
+    """how an old card prints a state after a town's name ("Keene, N.H.", "Northampton, Mass.", "Washington, D.C."): the first two
+    forms OLDABBR knows for it, written out with their stops; none for a state with no such form"""
+    return [re.sub(r'\\\.\? \?','.',x)+'.' for x in (OLDABBR.get(state) or '').split('|')[:2] if x]
 _CODE=[None]
 def code_of(state):
     if _CODE[0] is None:
@@ -153,7 +157,10 @@ def asks(s):
     """what Commons is asked for one town, in order; gather() stops once it has a dozen candidates"""
     town=town_of(s); state=pf.state_of(s) or ''; own=own_name(s); code=code_of(state); q=[]
     if own and pf.fold(own)!=pf.fold(town): q.append('"%s" %s%s'%(own,state,pf.NOBOOKS))      # a district inside a city is asked for by its own name first ("Gaslamp Quarter", "Quality Hill"): the city's name finds the city
-    if state: q.append('"%s, %s"%s%s'%(town,state,' OR "%s, %s"'%(town,code) if len(code)==2 else '',pf.NOBOOKS))      # the town and state as one phrase: word by word, Antwerp in New York brought back Antwerp in Belgium
+    # the town and state as one phrase: word by word, Antwerp in New York brought back Antwerp in Belgium. The state in full, by its
+    # two letters, and as the stereograph and postcard publishers printed it ("Keene, N.H.", "Washington, D.C."): Commons reads
+    # "N.H." as two words and "NH" as one, so the cards were recognised when met and never asked for (December 23, 2026)
+    if state: q.append('"%s, %s"%s%s%s'%(town,state,' OR "%s, %s"'%(town,code) if len(code)==2 else '',''.join(' OR "%s, %s"'%(town,x) for x in short_forms(state)),pf.NOBOOKS))
     q+=['"%s" %s (1880 OR 1890 OR 1900 OR 1905 OR 1910 OR 1920 OR circa OR postcard OR stereograph OR panorama OR LCCN)%s'%(town,state,pf.NOBOOKS),
         'incategory:"History of %s, %s"%s'%(town,state,pf.NOBOOKS),'"%s" %s street%s'%(town,state,pf.NOBOOKS)]
     return list(dict.fromkeys(q))
