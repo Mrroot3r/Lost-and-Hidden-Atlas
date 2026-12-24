@@ -42,7 +42,7 @@ Sixty-three more places are researched with sources and pins but not written up;
 | Pell City Drug; hardware store; Avondale mill village; the abandoned Avondale cemetery | Pell City | 1903, 1904, 1902 to 1920, and graves in the woods to 1935 | A write-up |
 | Riverside railroad swing bridge; Coleman House | Riverside | Swing span of 1927, house of 1848 | How much shows from public ground |
 | Jacob Green House | North of Ragland | Ruin of a house of about 1828, burned between 1980 and 2001 | Whether the chimneys still stand: not to be made out from above |
-| Newton log house | West of Ashville | Log house of about 1817. Its roof was whole in November 2023, which answers the row "Rev. Thomas Newton House" in LEADS.md | It is private and cannot be seen from the road |
+| Newton log house | West of Ashville | Log house of about 1817. Its roof was whole in November 2023, which answers the row "Rev. Thomas Newton House" in notes/lpold_ala.md | It is private and cannot be seen from the road |
 | Pan-Am Palace | US 11, Steele | Roofless hotel and filling station of 1947 | Whether the owner of the Atlas wants it |
 | Goodwin's Mill dam; Abernathy (Gilchrist) Mill dam; Yarbrough Mill | Big Canoe Creek; Beaver Creek; near Ragland | Stone mill dams of the 1800s | Whether any can be seen without crossing private land |
 | Ragland bank, depot and old hotel; Harkey's Chapel; Paint Rock cemetery | Ragland and the river | 1903 to 1910 | Brick colors, the depot's year, use today |
