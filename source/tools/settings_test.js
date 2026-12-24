@@ -68,8 +68,14 @@ const { chromium, devices } = require('playwright');
   let names=await type('joliet'); ok('a place is found by its name',names.length>0&&/joliet/i.test(names[0]),names.slice(0,2).join(' | '));
   names=await type('JOLIÉT iron'); ok('capitals and accents do not matter',names.length>0&&/joliet iron/i.test(names[0]),names.slice(0,2).join(' | '));
   names=await type('mill'); if(await shown('#list-more')){ await p.click('#list-more'); await p.waitForTimeout(250); names=await p.evaluate(()=>[...document.querySelectorAll('#list .item b')].map(n=>n.textContent)); }
-  const firstText=names.findIndex(n=>!/mill/i.test(n)), lastName=names.map(n=>/mill/i.test(n)).lastIndexOf(true);
+  // A hit in a place's OTHER name is a hit in its name: the app ranks it so (hay() joins the two), and a row prints only the first.
+  // On December 24, 2026 a new place, "Old Snow Hill Cemetery and the sunken road", other name "Clyde Miller Road", took its
+  // rightful row among the mills, and this check, which read the printed name alone, failed every full run from then on.
+  const inName=await p.evaluate(()=>{ const B=new Map(JSON.parse(document.getElementById('d-sites').textContent).sites.map(s=>[s.id,s]));
+    return [...document.querySelectorAll('#list .item')].map(n=>{ const s=B.get(n.dataset.id)||{}; return /mill/i.test((n.querySelector('b')||{}).textContent||'')||/mill/i.test(s.name2||''); }); });
+  const firstText=inName.indexOf(false), lastName=inName.lastIndexOf(true), byOther=inName.findIndex((v,i)=>v&&!/mill/i.test(names[i]));
   ok('places with the word in their name come before those that only mention it',names.length>20&&firstText>0&&lastName<firstText,names.length+' found; first without it in the name is row '+(firstText+1)+', last with it is row '+(lastName+1));
+  ok('a place that has the word in its other name stands with them, though its row prints only the first',inName.length===names.length&&(byOther<0||byOther<firstText),byOther<0?'none in this data':'row '+(byOther+1)+': '+names[byOther]);
   names=await type('walled yard schoharie'); ok('words can match across the name, the town, the region and the text',names.length>=1&&names.length<12,names.slice(0,3).join(' | '));
   await type('');
   // ---- pins that crowd together are grouped when zoomed out (Settings > Map). As the app comes, the pins and the numbered bubbles are painted on one
