@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bailey-sides-cabin-jasper-al':{'material':('log', "The state's survey form, October 2001: log cabin")},
+ 'brasher-store-and-hotel-carbon-hill-al':{'built_as':('department store and hotel', 'Alabama Historical Commission, 2023'), 'floors':('2', 'Alabama Historical Commission, 2023'), 'material':('brick', 'Alabama Historical Commission, 2023: two-story brick commercial building')},
+ 'camak-bridge-jasper-al':{'material':('metal', 'HistoricBridges.org: metal pin-connected Pratt through truss'), 'style':('Pratt through truss', 'HistoricBridges.org')},
+ 'captain-long-house-cordova-al':{'material':('wood', '78 Magazine, January 2019: yellow heart pine used in the construction'), 'style':('Greek Revival', 'Marker, City of Cordova: early Greek Revival style')},
+ 'carl-elliott-house-jasper-al':{'now':('museum', 'Bevill State Community College page')},
+ 'cordova-lost-main-street-al':{'lost':('2011-04 storm', 'National Weather Service: tornadoes of April 27, 2011; cleared in May 2013')},
+ 'dora-rock-gymnasium-mining-museum-al':{'built_as':('high school gymnasium', 'Birmingham Historical Society inventory, 1993'), 'material':('sandstone', 'Birmingham Historical Society inventory, 1993: sandstone structure with wooden truss roof'), 'now':('coal mining museum', 'City of Dora page')},
+ 'first-united-methodist-church-jasper-al':{'cost':('$300,000', 'National Register form for downtown Jasper, 2004: costing over $300,000'), 'material':('marble; brick', 'National Register form, 1984: faced with white Georgia marble; the downtown form of 2004: marble and buff brick'), 'style':('Beaux Arts', 'National Register form for downtown Jasper, 2004: Beaux Arts-style')},
+ 'harbin-hotel-nauvoo-al':{'floors':('2', 'Alabama Register record'), 'material':('brick', 'Alabama Register record: Commercial Brick')},
+ 'indian-head-mill-ruins-cordova-al':{'built_as':('cotton mill', 'Marker, City of Cordova: textile factory'), 'now':('city park', 'Harvest Fest page, 2026: Indian Head Mill Park'), 'workers':('1000', '78 Magazine, August 2018: at its peak 800 to 1,000 people')},
+ 'kings-mill-road-bridge-oakman-al':{'material':('steel', 'Federal bridge record')},
+ 'minkin-footprint-site-union-chapel-mine-al':{'built_as':('surface coal mine', 'University of Alabama page on the site')},
+ 'old-dora-ghost-downtown-al':{'material':('brick', 'Birmingham Historical Society inventory, 1993: turn of the century brick commercial buildings')},
+ 'old-masonic-temple-jasper-al':{'built_as':('Masonic temple', 'National Register form for downtown Jasper, 2004'), 'cost':('$50,000', 'National Register form for downtown Jasper, 2004'), 'material':('brick; limestone', 'National Register form for downtown Jasper, 2004: brick and limestone'), 'now':('offices', 'Tour Downtown Jasper, online map'), 'style':('Classical Revival', 'National Register form for downtown Jasper, 2004')},
+ 'old-oakman-parrish-road-bridge-al':{'material':('steel', 'Federal bridge record')},
+ 'old-post-office-jasper-al':{'built_as':('post office', 'City of Jasper history page'), 'cost':('$91,328', 'City of Jasper history page'), 'material':('brick; terracotta', 'National Register form for downtown Jasper, 2004: brown brick, original terra cotta coping'), 'now':('municipal court', 'City of Jasper history page'), 'style':('Craftsman', 'National Register form for downtown Jasper, 2004')},
+ 'sunset-john-h-bankhead-house-jasper-al':{'material':('wood', 'National Register form, 1973: two-story frame structure'), 'style':('Neoclassical Revival', 'National Register form, 1973: influenced by the Neo-classical Revival style')},
+ 'temple-emanu-el-jasper-al':{'built_as':('synagogue', 'Institute of Southern Jewish Life: Jasper'), 'cost':('$10,000', 'Institute of Southern Jewish Life: Jasper'), 'material':('brick', "The state's survey form, October 2001: brick, yellow")},
+ 'thorogood-house-eldridge-al':{'material':('sandstone', "Free Will Baptist Children's Home, 2018"), 'style':('Richardsonian Romanesque', 'Birmingham Historical Society inventory, 1993')},
+ 'town-creek-rock-bridge-jasper-al':{'material':('stone', "The state's survey form, October 2001: arched and quarried rock bridge")},
+ 'william-b-bankhead-house-jasper-al':{'material':('brick', 'Troy University: brick Colonial Revival home'), 'now':('museum', 'Bankhead House and Heritage Center'), 'style':('Colonial Revival', '78 Magazine, February 2018, and the Alabama Register record')},
+ 'wpa-auditorium-city-hall-jasper-al':{'built_as':('municipal auditorium', 'City of Jasper history page'), 'material':('stone', 'City of Jasper history page: restoring the original stone exterior'), 'now':('city hall', 'City of Jasper history page')},
+ 'wyatt-school-dora-al':{'built_as':('one-teacher Rosenwald school', 'Rosenwald Fund card, 1926-27'), 'cost':('$1,800', 'Rosenwald Fund card, 1926-27'), 'material':('wood', 'Birmingham Historical Society inventory, 1993: white wood frame structure')},
+}

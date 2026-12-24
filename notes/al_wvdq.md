@@ -12,7 +12,6 @@ Eleven National Register listings in six Alabama counties (Marshall, Walker, Hal
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Millwood (river hotel and plantation house) | Greensboro, Hale County (about 32.659, -87.750) | Register no. 89000314: a house of 1830 on the east bank of the Black Warrior River, also a river hotel in the later 1800s (Wikipedia) | Both the Wikipedia and the Register points fall in the river on the aerial; the house itself was not found. Needs the form (not opened) or a map to place the house |
-| Boshell's Mill neighbours | Walker County | Gilchrist House (72000188, 1812 farmhouse) burned in the 1990s; Bankhead House (73000375) and William B. Bankhead House (100007850) in Jasper | Gilchrist is gone with nothing to see; the Bankhead houses were not read |
 | Guntersville Hydroelectric Project, Guntersville City School, Downtown Guntersville district | Guntersville, Marshall County | Register nos. 16000432, 03001135 (architect Gus Alred, 1926), 12001022 | Not read beyond the Park Service record |
 
 ## Tips
