@@ -9,7 +9,7 @@ No page showed a robot check, a sign-in or a request to pay. No page told the re
 ## What would not be read, and why
 
 - **Every PDF opened in Chrome but gave no text.** The browser shows a PDF in its viewer, and the text reader finds nothing there ("No text content found"), whether the PDF is a scan or not. That covers the Park Service's forms (`npgallery.nps.gov/pdfhost/...pdf`, `/GetAsset/...`, `/NRHP/GetAsset/NRHP/..._text`), the Spindle City brochure and the Birmingham walking-tour PDF. A place whose only unread source is a PDF cannot be settled by this job as it stands.
-- **The Park Service's record pages (`npgallery.nps.gov/AssetDetail/NRIS/...`) timed out** (504 Gateway Time-out) on each of three tries some minutes apart; its PDF addresses answered at the same time.
+- **The Park Service's record pages (`npgallery.nps.gov/AssetDetail/NRIS/...`) timed out** (504 Gateway Time-out) on both tries, some minutes apart, and one nomination address did not load; its other PDF addresses answered at the same time.
 - **Wikipedia opened every time** (it had answered 429 to the shell). Eleven pages; none gave a start or a finish date.
 
 ## Each page
