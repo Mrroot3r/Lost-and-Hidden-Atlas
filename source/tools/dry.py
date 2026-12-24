@@ -52,7 +52,7 @@ def live_claims(lines,now=None):
         if len(p)<3 or p[0] in ('released','dry','wet','skip') or p[2] in gone: continue
         t=_t(p[1])
         if t is None: continue
-        if 0<=(now-t).total_seconds()<CLAIM_HOURS*3600: out.setdefault(p[0],[]).append('claimed '+p[1]+' ('+p[2]+')')
+        if (now-t).total_seconds()<CLAIM_HOURS*3600: out.setdefault(p[0],[]).append('claimed '+p[1]+' ('+p[2]+')')      # no lower bound: a claim stamped a few seconds ahead of this machine's clock is live
     return out
 def claim_by_name(regions,taken,region,county,known):
     """What a claim made by name may take: (ground, None), or (None, why not).

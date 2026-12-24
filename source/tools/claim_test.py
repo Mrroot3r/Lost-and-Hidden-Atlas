@@ -23,8 +23,9 @@ if callable(lc):
     ok('a claim on a region and a claim on one county of a state are both live',set(L)=={'mo','al:barbour'},sorted(L))
     ok('a claim given up, one older than eight hours, and the lines that are no claims at all are not',not any(k in L for k in ('ks','al:mobile','dry','skip','wet','released','mo:cass')),sorted(L))
     ok('each says when it was made and by which session','20261224T020000' in L['al:barbour'][0] and 'bb22' in L['al:barbour'][0],L.get('al:barbour'))
+    ok('a claim stamped a little ahead of this machine\'s clock is live: two sessions\' clocks are never quite the same',set(lc(['al 20261224T030020 ee55'],NOW))=={'al'},lc(['al 20261224T030020 ee55'],NOW))
 else:
-    for x in ('a claim on a region and a claim on one county of a state are both live','a claim given up, one older than eight hours, and the lines that are no claims at all are not','each says when it was made and by which session'): ok(x,False)
+    for x in ('a claim on a region and a claim on one county of a state are both live','a claim given up, one older than eight hours, and the lines that are no claims at all are not','each says when it was made and by which session','a claim stamped a little ahead of this machine\'s clock is live: two sessions\' clocks are never quite the same'): ok(x,False)
 # 2. what a claim made by name may take
 cn=G('claim_by_name'); ok('the rules can weigh a claim made by name',callable(cn))
 REGS={'al':('Alabama','Alabama','al'),'mo':('Missouri','Missouri','mo'),'alb':('Albany and the Capital District','New York','ny'),'adk':('Adirondacks','New York','ny')}
