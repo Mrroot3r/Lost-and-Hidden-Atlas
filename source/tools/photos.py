@@ -50,13 +50,14 @@ def by(h):
         if 'User:' in m.group(1) and nomail(x): return nomail(x)[:70]
     if not t or re.search(r'(?i)<(table|img|figure)\b',h): return ''
     return re.sub(r'\s+\S*$','',t[:68])+'…'
-def ask(params,tries=40):
-    """one question to Wikipedia, patiently: it answers 429 to machines that hurry"""
-    p=dict(action='query',format='json',formatversion='2',**params); out=[]
+def ask(params,tries=40,sess=None):
+    """one question to Wikipedia, patiently: it answers 429 to machines that hurry. Through `sess` when one is given
+    (tools/photo_find.py hands its own, logged in when a login is set); else a bare request, as before."""
+    p=dict(action='query',format='json',formatversion='2',**params); out=[]; get=sess.get if sess is not None else requests.get
     while True:
         for go in range(tries):
             try:
-                r=requests.get(API,params=p,headers=UA,timeout=60)
+                r=get(API,params=p,headers=UA,timeout=60)
                 if r.status_code==200: break
                 wait=int(r.headers.get('retry-after') or 0)        # it says how long to stay away; stay a little longer
             except Exception as ex: r=None; wait=0
@@ -65,13 +66,14 @@ def ask(params,tries=40):
         j=r.json(); out.append(j); time.sleep(3)
         if 'continue' not in j: return out
         p.update(j['continue'])
-def lookup(todo,P,done=None,tries=40):
+def _with(sess): return {'sess':sess} if sess is not None else {}      # said only when there is one
+def lookup(todo,P,done=None,tries=40,sess=None):
     """ask Wikipedia about (place, article title) pairs, fifty to a request, and put each answer in P: the picture's row, or 0 when the
     article has no picture the Atlas may show. It writes no file. done(n) is called after each fifty. tools/photo_find.py asks it
     about one batch's new places; main() below asks it about every place not yet known."""
     for i in range(0,len(todo),50):
         part=todo[i:i+50]; titles=sorted({t for s,t in part}); pages={}; alias={}
-        for j in ask(tries=tries,params=dict(redirects='1',prop='pageimages|coordinates',piprop='thumbnail|name',pithumbsize='900',pilicense='free',pilimit='50',colimit='max',titles='|'.join(titles))):
+        for j in ask(tries=tries,**_with(sess),params=dict(redirects='1',prop='pageimages|coordinates',piprop='thumbnail|name',pithumbsize='900',pilicense='free',pilimit='50',colimit='max',titles='|'.join(titles))):
             q=j.get('query') or {}
             for x in (q.get('normalized') or [])+(q.get('redirects') or []): alias[x['from']]=x['to']
             for pg in q.get('pages') or []:
@@ -89,7 +91,7 @@ def lookup(todo,P,done=None,tries=40):
             else: want[s['id']]=(tt,pg,img)
         files=sorted({'File:'+v[2] for v in want.values()}); info={}; fal={}
         for k in range(0,len(files),50):
-            for j in ask(tries=tries,params=dict(prop='imageinfo',iiprop='extmetadata|url',iiextmetadatafilter='Artist|LicenseShortName',titles='|'.join(files[k:k+50]))):
+            for j in ask(tries=tries,**_with(sess),params=dict(prop='imageinfo',iiprop='extmetadata|url',iiextmetadatafilter='Artist|LicenseShortName',titles='|'.join(files[k:k+50]))):
                 q=j.get('query') or {}
                 for x in q.get('normalized') or []: fal[x['from']]=x['to']
                 for pg in q.get('pages') or []:

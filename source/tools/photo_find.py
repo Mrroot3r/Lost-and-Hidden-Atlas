@@ -425,27 +425,52 @@ def _patient(ask):
             continue
         return r.json()
     return None
-def login(sess,user,pw):
-    """True when Commons accepts the bot password. Says nothing that holds the name or the password."""
-    _S.pop('why',None)
+WIKIS={'commons.wikimedia.org':'Commons','en.wikipedia.org':'Wikipedia'}      # the only places the login is ever sent
+def login(sess,user,pw,api=None):
+    """True when the wiki at `api` (Commons when none is given) accepts the bot password. Says nothing that holds the name or the password."""
+    api=api or API; site=WIKIS.get(urllib.parse.urlparse(api).netloc.lower(),'Commons')
+    if api==API: _S.pop('why',None)
     try:
-        busy='Wikimedia would not let the tool log in to Commons: it answered "too many requests" %d times running (the allowance of this network\'s address, which other sessions share, was used up); carrying on without the login, at the slower pace.'%LOGIN_TRIES
-        j=_patient(lambda: sess.get(API,params=dict(action='query',meta='tokens',type='login',format='json',formatversion='2'),timeout=60))
-        if j is None: _S['why']='busy'; print(busy); return False
+        busy='Wikimedia would not let the tool log in to %s: it answered "too many requests" %d times running (the allowance of this network\'s address, which other sessions share, was used up); carrying on without the login, at the slower pace.'%(site,LOGIN_TRIES)
+        j=_patient(lambda: sess.get(api,params=dict(action='query',meta='tokens',type='login',format='json',formatversion='2'),timeout=60))
+        if j is None:
+            if api==API: _S['why']='busy'
+            print(busy); return False
         t=j['query']['tokens']['logintoken']
-        j=_patient(lambda: sess.post(API,data=dict(action='login',lgname=user,lgpassword=pw,lgtoken=t,format='json',formatversion='2'),timeout=60))
-        if j is None: _S['why']='busy'; print(busy); return False
+        j=_patient(lambda: sess.post(api,data=dict(action='login',lgname=user,lgpassword=pw,lgtoken=t,format='json',formatversion='2'),timeout=60))
+        if j is None:
+            if api==API: _S['why']='busy'
+            print(busy); return False
         if (j.get('login') or {}).get('result')=='Success': return True
-        print('Commons did not accept the login (%s); carrying on without it, at the slower pace.'%str((j.get('login') or {}).get('result') or 'no answer')[:30])
+        print('%s did not accept the login (%s); carrying on without it, at the slower pace.'%(site,str((j.get('login') or {}).get('result') or 'no answer')[:30]))
     except Exception as e:
-        print('Commons could not be logged in to (%s); carrying on without it, at the slower pace.'%type(e).__name__)
+        print('%s could not be logged in to (%s); carrying on without it, at the slower pace.'%(site,type(e).__name__))
     return False
-def _sess():
+def _sess(host=None):
+    """The one session every question and every picture goes through, for this tool and for the others that ask Wikimedia
+    (photos.lookup for "new", brick.py through fetch() below). With a login set it logs in to Commons the first time it is asked
+    for. Asked for with 'en.wikipedia.org' it logs in there as well, once: the bot password is good on every Wikimedia wiki, but
+    each wiki keeps its own session. The login goes to the wikis in WIKIS and nowhere else, whatever host is named.
+    Until December 23, 2026 only "look" came this way; "new" and brick.py asked with bare requests of their own and were
+    refused where "look", beside them, was not."""
+    u=os.environ.get('ATLAS_COMMONS_USER','').strip(); pw=os.environ.get('ATLAS_COMMONS_PASS','').strip()
     if 's' not in _S:
-        _S['s']=new_session(); u=os.environ.get('ATLAS_COMMONS_USER','').strip(); pw=os.environ.get('ATLAS_COMMONS_PASS','').strip()
+        _S['s']=new_session()
         _S['in']=bool(u and pw) and login(_S['s'],u,pw)
         if _S['in']: print('Logged in to Commons: questions go faster.')
+    if host and host!='commons.wikimedia.org' and host in WIKIS and host not in _S.setdefault('also',{}):
+        _S['also'][host]=bool(_S.get('in')) and bool(u and pw) and login(_S['s'],u,pw,api='https://%s/w/api.php'%host)
+        if _S['also'][host]: print('Logged in to %s as well.'%WIKIS[host])
     return _S['s']
+class NotOK(Exception):
+    """an answer that was not the thing asked for, with .code and .headers as urllib's own error carries them"""
+    def __init__(s,code,headers=None): Exception.__init__(s,'HTTP %s'%code); s.code=code; s.headers=headers or {}
+def fetch(u,timeout=60):
+    """the bytes at a Wikimedia address, through the one session; anything but a plain answer is raised as NotOK, so a caller
+    that obeys a refusal (tools/brickrule.py fetch()) can read its number and the wait it names"""
+    r=_sess(urllib.parse.urlparse(u).netloc.lower()).get(u,headers=UA,timeout=timeout)
+    if getattr(r,'status_code',200)!=200: raise NotOK(r.status_code,getattr(r,'headers',None))
+    return r.content
 def pace(): return PACE_IN if _S.get('in') else PACE
 _T=dict(q=0,qs=0.0,qw=0.0,p=0,ps=0.0,pw=0.0,pr=0)      # where a run's time went: questions to Commons, and the preview pictures for the sheets
 def time_note():
@@ -648,7 +673,7 @@ def main(a):
         # question tools/photos.py asks, for this batch only, writing nothing): those are looked for on Commons like the ones with no article.
         import photos
         linked=[(BY[p['id']],photos.title_of(BY[p['id']])) for p in P if p['id'] in BY and photos.title_of(BY[p['id']])]
-        try: R=photos.lookup(linked,{},tries=6) if linked else {}
+        try: R=photos.lookup(linked,{},tries=6,sess=_sess('en.wikipedia.org')) if linked else {}      # through the one session, logged in at Wikipedia when a login is set
         except SystemExit: R=None
         nopic={k for k,v in (R or {}).items() if not v}; L=new_places(P,all_pics(),nopic)
         print('%d places in %s. %d have a Wikipedia article with a picture: the page shows it by itself. %d wait for a look: %d with no article, %d whose article has no picture the Atlas may show.'%(len(P),nm,sum(1 for v in (R or {}).values() if v),len(L),sum(1 for p in L if no_article(p)),sum(1 for p in L if not no_article(p))))

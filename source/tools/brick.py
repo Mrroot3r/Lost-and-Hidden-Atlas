@@ -87,6 +87,11 @@ def put(pid,row):
     return f,len(cur)
 # ---- pictures from Wikimedia ----
 def _open(u):
+    # Wikimedia's own addresses go through the picture tool's one session, which is logged in when a login is set. Until
+    # December 23, 2026 this tool asked with a bare request of its own and was refused where photo_find.py look, beside it, was not.
+    if re.match(r'https://[a-z0-9.-]+\.(wikimedia|wikipedia)\.org/',u):
+        import photo_find as pf
+        return pf.fetch(u)
     return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
 def _nap(x):
     print('  (Wikimedia is busy: waiting %d seconds, then asking once more)'%x,flush=True); time.sleep(x)
