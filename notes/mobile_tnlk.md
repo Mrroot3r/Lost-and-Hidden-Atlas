@@ -21,20 +21,15 @@ Places you read about and could not finish. One row each.
 |---|---|---|---|
 | Convent of Mercy | Mobile, AL (30.68889, -88.05278) | Register 91000845; Baroque Revival, 1908, now converted (Wikipedia list row) | A write-up; present use |
 | Bishop Portier House | Mobile, AL (30.6899, -88.0450) | Register 70000109; Creole cottage of 1833; SAH Archipedia has a page | A write-up |
-| Brisk & Jacobson Store | Mobile, AL (30.69222, -88.03972) | Register 73000361; four-story Italianate iron-front store of 1866 | A write-up |
 | Raphael Semmes House; Marshall-Eslava-Hixon House | Mobile, AL | Brick townhouse of 1858 (Register 70000110); the second has SAH Archipedia node 7792 | A write-up each |
 | South Lafayette Street Creole Cottages | Mobile, AL (30.68554, -88.07129) | Register 76000346; three cottages of 1852; the form has text | Whether all three stand |
 | Aimwell Baptist; Mount Olive Missionary Baptist No. 1; Big Zion A.M.E. Zion | Mobile, AL | Register 08000458 and 08000459 (forms have text); Big Zion at 112 South Bayou Street, begun 1867 (HMdb 86573) | A write-up each |
-| Creole Fire Station No. 1 | 13 North Dearborn Street, Mobile, AL | Built 1869 to 1872 for a company of free Creoles of color (SAH Archipedia); said to be a house now | A page that opens on its present state |
-| Phoenix Fire Museum | Mobile, AL | Firehouse of 1859, taken down and rebuilt in the 1960s; city-owned (SAH Archipedia) | Whether it opens, and its hours |
-| Catholic Cemetery (Stone Street Cemetery) | Toulminville, Mobile, AL (30.70963, -88.07413) | Register 91000843; 1848, laid out as a circle round the Daughters of Charity plot | Access and a recent source |
 | Batre Buildings; Hannah Houses; Bush-Sands and Cluis houses | De Tonti Square, Mobile, AL | Brick rows and houses of the 1830s to 1868 (district form of 1985) | A recent source that each stands |
 | Wilmer Hall | Old Shell Road, Spring Hill, Mobile, AL | Register 100012074; orphanage buildings from 1916 by John A. Wetzel (HMdb 310779) | The form; access |
 | Citronelle Central Core and Barr's Subdivision districts; Clark and Thompson houses | Citronelle, AL | Register 89002424, 89002452, 89002454, 89002453 | A write-up; one town entry could cover them |
 | Grand Bay Historic District | Grand Bay, AL (30.47611, -88.34222) | Register 90000918; 1907 to 1913; the form has text | What still stands |
 | Davis-Oak Grove District | Mauvilla, AL (30.8616, -88.18701) | Register 88000445; farm buildings of about 1890 to 1900; the form has text | What still stands; access |
 | Indian Mound Park | Dauphin Island, AL (30.2567, -88.1069) | Register 73000360; shell mounds; a state-run park | The managing body's own page inviting visitors (Native American sites rule) |
-| Peter Lee's chimney; Lewis Quarters | Africatown, Mobile, AL | The chimney still stood in May 2019; Lewis Quarters was bought in 1870 | The exact spot, whose land, and what is left |
 | Mount Vernon museum and train depot | Mount Vernon, AL | Named in HMdb's nearby list only | Any source |
 
 ## Tips
