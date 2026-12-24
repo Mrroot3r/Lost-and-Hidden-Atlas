@@ -104,6 +104,16 @@ def own_name(s):
     t=re.sub(r'\s+',' ',DROP.sub(' ',re.split(r'[:,]',str(s.get('name') or ''))[0])).strip(' ,:-')
     t=re.sub(r'(?i)\b(commercial|residential|rural|village|district|historic|and its .*)$','',t).strip(' ,:-')
     return t if len(t)>=6 and ' ' in t else ''
+NOTANAME=re.compile(r'(?i)(north|south|east|west|upper|lower|old|new|central|middle|uptown|midtown|downtown|main|first|second|third|village|town|city|hamlet|borough|township)')
+def own_word(s):
+    """a place's own name when it is ONE word and not its town's: a district (Georgetown, Pullman, Gastown) or a vanished hamlet in
+    another town's ground (Dyea, Jayville). own_name() wants two words, so until December 23, 2026 such a place was asked for only
+    by its town's name, and a photograph that named only the place ("Georgetown, D.C.") was turned away. '' for a direction or a
+    plain word left over from a longer name ("West" of West Main Street), and for a name the town's own name holds."""
+    t=re.sub(r'\s+',' ',DROP.sub(' ',re.split(r'[:,]',str(s.get('name') or ''))[0])).strip(' ,:-')
+    t=re.sub(r'(?i)\b(commercial|residential|rural|village|district|historic|and its .*)$','',t).strip(' ,:-')
+    if not t or ' ' in t or len(t)<4 or NOTANAME.fullmatch(t): return ''
+    return '' if pf.fold(t) in pf.fold(town_of(s)).split() else t
 def unfit(c,s,state):
     """'' when a candidate may be offered as an old view of town s, else why not. c: a photo_find candidate with 'date', the whole date record"""
     why=pf.usable(c)
@@ -111,7 +121,7 @@ def unfit(c,s,state):
     if when(c.get('date')) is None: return 'its own record does not date it %d to %d'%(FIRST,LAST)
     text=' '.join(str(c.get(k) or '') for k in ('title','desc','cats'))
     if PORTRAIT.search(re.sub(r'[_\-.]',' ',text)): return 'its words call it a portrait'
-    town=town_of(s); own=own_name(s); t2=re.sub(r'_',' ',text)
+    town=town_of(s); own=own_name(s) or own_word(s); t2=re.sub(r'_',' ',text)
     if not any(n and re.search(r'(?i)(?<![a-z])'+re.escape(n)+r'(?![a-z])',t2) for n in (town,own)): return 'its words do not name the town'
     if NOTAPHOTO.search(re.sub(r'[_\-.]',' ',str(c.get('title') or ''))): return 'its own name says it is not a photograph'
     if not state_named(text,state): return 'its words do not name the state'
@@ -155,7 +165,9 @@ def waiting(S,A): return [s for s in S if s.get('cat')=='town' and s['id'] not i
 
 def asks(s):
     """what Commons is asked for one town, in order; gather() stops once it has a dozen candidates"""
-    town=town_of(s); state=pf.state_of(s) or ''; own=own_name(s); code=code_of(state); q=[]
+    town=town_of(s); state=pf.state_of(s) or ''; own=own_name(s); code=code_of(state); q=[]; word=own_word(s)
+    # a name of one word is asked for as a phrase with its state or its town ("Georgetown, D.C.", "Dyea, Alaska", "Pullman, Chicago"): alone, "Thomas" or "Liberty" finds everything
+    if word: q.append(' OR '.join('"%s, %s"'%(word,x) for x in [state]+([code] if len(code)==2 else [])+short_forms(state)+[town] if x)+pf.NOBOOKS)
     if own and pf.fold(own)!=pf.fold(town): q.append('"%s" %s%s'%(own,state,pf.NOBOOKS))      # a district inside a city is asked for by its own name first ("Gaslamp Quarter", "Quality Hill"): the city's name finds the city
     # the town and state as one phrase: word by word, Antwerp in New York brought back Antwerp in Belgium. The state in full, by its
     # two letters, and as the stereograph and postcard publishers printed it ("Keene, N.H.", "Washington, D.C."): Commons reads
@@ -180,7 +192,7 @@ def gather(s):
     """candidates for one town, best first: files found under the town's name with words that steer towards old photographs, and files in a Commons category about its past"""
     town=town_of(s); state=pf.state_of(s) or ''; C={}
     if not town: return []
-    own=own_name(s)
+    own=own_name(s) or own_word(s)
     for q in asks(s):
         for pg in pf._pages(dict(action='query',generator='search',gsrsearch=q+' filetype:bitmap',gsrnamespace=6,gsrlimit=50,**pf.PROPS)):
             if stem(pg.get('title')) in C and not (str(pg.get('title')).lower().endswith(('.jpg','.jpeg')) and not C[stem(pg.get('title'))]['title'].lower().endswith(('.jpg','.jpeg'))): continue      # the same picture kept as .jpg, .png and .tif is one candidate, the .jpg for choice

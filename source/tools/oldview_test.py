@@ -57,6 +57,18 @@ ok('New Hampshire and New Jersey are asked for as the old cards print them',O.as
 ok('and so is every state with an old short form: "Northampton, Mass."',O.asks(NO)[0].startswith('"Northampton, Massachusetts" OR "Northampton, MA" OR "Northampton, Mass."'),O.asks(NO)[0][:80])
 ok('a state with no old short form is asked for as before',O.asks(OH)[0].startswith('"Marietta, Ohio" OR "Marietta, OH" -'),O.asks(OH)[0][:60])
 ok('no ask is longer than Commons takes (300 letters), and none is made twice',all(len(q)<=300 for s in (GT,KE,SA,NO,OH,AN) for q in O.asks(s)) and all(len(set(O.asks(s)))==len(O.asks(s)) for s in (GT,KE)),max(len(q) for s in (GT,KE,SA,NO,OH,AN) for q in O.asks(s)))
+# ---- a place asked for by a name of one word (December 23, 2026)
+# (b) a district of one word (Georgetown, Pullman, Gastown) or a vanished hamlet (Dyea, Jayville) was never asked for by its own name,
+#     and a photograph that named only it ("Georgetown, D.C.") was turned away for not naming the town
+ok('a one-word district is asked for by its own name first, as a phrase with its state or its town',QG[0].startswith('"Georgetown, District of Columbia" OR "Georgetown, DC" OR "Georgetown, D.C." OR "Georgetown, Washington"'),QG[0][:120])
+DY=dict(id='dyea-townsite',name='Dyea townsite',town='Skagway, AK',lat=59.5,lon=-135.36,reg=_R['ak'],cat='town',st='trace')
+ok('so is a vanished hamlet in another town\'s ground',O.asks(DY)[0].startswith('"Dyea, Alaska" OR "Dyea, AK" OR "Dyea, Skagway"'),O.asks(DY)[0][:90])
+_gc=dict(title='File:Georgetown, D.C., from the Aqueduct Bridge.jpg',mime='image/jpeg',width=3000,height=2000,lic='Public domain',artist='George N. Barnard',desc='View of Georgetown, D.C.',cats='1860s photographs',date='1865',src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Georgetown.jpg/900px-Georgetown.jpg',page='https://commons.wikimedia.org/wiki/File:Georgetown.jpg',tw=900,th=600)
+ok('a photograph that names the district and the state, and not the city, may be offered',O.unfit(_gc,GT,'District of Columbia')=='',O.unfit(_gc,GT,'District of Columbia'))
+ok('but one that names neither the district nor the city is still turned away',O.unfit(dict(_gc,title='File:Aqueduct Bridge, D.C.jpg',desc='The Aqueduct Bridge, D.C.'),GT,'District of Columbia')!='')
+ok('a place that is the town itself, a direction and a plain word are no name to ask by',all(len(O.asks(dict(AN,name=n,town=tn)))==len(O.asks(dict(AN,name='Antwerp'))) for n,tn in (('Antwerp Historic District','Antwerp, NY'),('West Main Street Historic District','Antwerp, NY'),('Downtown Historic District','Antwerp, NY'))),[O.asks(dict(AN,name=n,town=tn))[0][:50] for n,tn in (('West Main Street Historic District','Antwerp, NY'),('Downtown Historic District','Antwerp, NY'))])
+ok('a name of two words is asked for as before',O.asks(dict(AN,name='Gaslamp Quarter Historic District',town='San Diego, CA',reg=_R['ca']))[0].startswith('"Gaslamp Quarter" California'),O.asks(dict(AN,name='Gaslamp Quarter Historic District',town='San Diego, CA',reg=_R['ca']))[0][:60])
+ok('with a name of one word the asks are still short enough for Commons, and none is made twice',all(len(q)<=300 for s in (GT,DY) for q in O.asks(s)) and all(len(set(O.asks(s)))==len(O.asks(s)) for s in (GT,DY)),max(len(q) for s in (GT,DY) for q in O.asks(s)))
 # a district inside a larger town may take a view of that town's main street (the owner, December 12, 2026: "maybe we're being too
 # strict on it" ... "I definitely think you could make it less strict"); the words must then say which street, so nobody takes it for the district
 OWL=dict(AN,id='old-west-lawrence',name='Old West Lawrence Historic District',town='Lawrence, KS',reg='ks')
