@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'barneys-upper-place-putnam-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Barney_Upper_Place.jpg/960px-Barney_Upper_Place.jpg', 900, 600, 'Altairisfar', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Barney_Upper_Place.jpg', '2026-12-24', 'name'),
+ 'bethel-baptist-mckinley-al':('', '2026-12-24', 'only other churches of the same name', 3),
+ 'bethel-hill-baptist-mckinley-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'boddie-law-office-dayton-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Boddie_Law_Office_01.jpg/960px-Boddie_Law_Office_01.jpg', 900, 675, 'Altairisfar', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Boddie_Law_Office_01.jpg', '2026-12-24', 'name'),
+ 'bucks-livery-stable-thomaston-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'culpepper-warehouse-demopolis-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dayton-cemetery-al':('', '2026-12-24', 'only a ceremony at Arlington', 3),
+ 'depot-thomaston-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dixons-mills-methodist-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Dixons_Mills_Methodist_Church.JPG/960px-Dixons_Mills_Methodist_Church.JPG', 900, 581, 'Altairisfar', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Dixons_Mills_Methodist_Church.JPG', '2026-12-24', 'name'),
+ 'faunsdale-presbyterian-church-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-presbyterian-demopolis-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/First_Presbyterian_Church_Demopolis_02.JPG/960px-First_Presbyterian_Church_Demopolis_02.JPG', 900, 675, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_Demopolis_02.JPG', '2026-12-24', 'pin+name'),
+ 'first-united-methodist-demopolis-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/First_United_Methodist_Church_Demopolis_02.JPG/960px-First_United_Methodist_Church_Demopolis_02.JPG', 900, 675, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_United_Methodist_Church_Demopolis_02.JPG', '2026-12-24', 'pin+name'),
+ 'golden-house-thomaston-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/C.S._Golden_House_03.JPG/960px-C.S._Golden_House_03.JPG', 900, 655, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:C.S._Golden_House_03.JPG', '2026-12-24', 'name'),
+ 'jefferson-baptist-church-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Jefferson_Baptist_Church_%281860%29.jpg/960px-Jefferson_Baptist_Church_%281860%29.jpg', 900, 600, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Jefferson_Baptist_Church_(1860).jpg', '2026-12-24', 'name'),
+ 'joel-jones-office-dixons-mills-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-c-webb-house-demopolis-al':('', '2026-12-24', 'only photographs of President Kennedy', 3),
+ 'kimbrough-hospital-linden-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'laird-cottage-demopolis-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Laird_Cottage_in_Demopolis.JPG/960px-Laird_Cottage_in_Demopolis.JPG', 900, 600, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Laird_Cottage_in_Demopolis.JPG', '2026-12-24', 'pin+name'),
+ 'morning-star-baptist-demopolis-al':('', '2026-12-24', 'only churches of the same name in New Orleans and Valdosta', 3),
+ 'nanafalia-school-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'paulling-place-cemetery-dayton-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-leos-church-demopolis-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/St._Leo%27s_Catholic_Church_Demopolis_02.JPG/960px-St._Leo%27s_Catholic_Church_Demopolis_02.JPG', 900, 1200, 'Altairisfar (Jeffrey Reed)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:St._Leo%27s_Catholic_Church_Demopolis_02.JPG', '2026-12-24', 'pin+name'),
+ 'sweet-water-cotton-gin-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Sweet_Water_Gin_Company_in_Downtown_Sweet_Water_Marengo_County_Alabama.JPG/960px-Sweet_Water_Gin_Company_in_Downtown_Sweet_Water_Marengo_County_Alabama.JPG', 900, 600, 'Altairisfar/Jeffrey Reed', 'CC BY 3.0 us', 'https://commons.wikimedia.org/wiki/File:Sweet_Water_Gin_Company_in_Downtown_Sweet_Water_Marengo_County_Alabama.JPG', '2026-12-24', 'name'),
+ 'vineland-baptist-church-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Vineland_Baptist_Church.jpg/960px-Vineland_Baptist_Church.jpg', 900, 605, 'Altairisfar', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Vineland_Baptist_Church.jpg', '2026-12-24', 'name'),
+}
