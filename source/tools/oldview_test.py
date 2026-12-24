@@ -42,6 +42,21 @@ ok('a district is asked for by its own name first',Q[0].startswith('"Village of 
 ok('then the town and the state as one phrase, in full or by its letters',Q[1].startswith('"Antwerp, New York" OR "Antwerp, NY"'),Q[1][:70])
 ok('a place with no name of its own begins with that phrase',O.asks(dict(AN,name='Antwerp'))[0].startswith('"Antwerp, New York" OR "Antwerp, NY"'),O.asks(dict(AN,name='Antwerp'))[0][:60])
 ok('no ask is made twice',len(set(Q))==len(Q) and len(Q)<=5,len(Q))
+# ---- how a state is spelled on an old card (December 23, 2026, from research threads looking for old views in Washington, New Hampshire and New Jersey)
+from states import STATES as _ST
+_R={st['k']:[c for c,l in st['regions']][0] for st in _ST}
+# (a) "Washington, D.C." is how nearly every photograph names the District, and it was neither asked for nor taken as naming the state
+GT=dict(id='georgetown-historic-district-dc',name='Georgetown Historic District',town='Washington',lat=38.905,lon=-77.063,reg=_R['dc'],cat='town',st='standing')
+ok('"D.C." after a comma names the District of Columbia, with or without a space or the last stop',all(O.state_named(x,'District of Columbia') for x in ('Georgetown, Washington, D.C., about 1900','Pennsylvania Avenue, Washington, D. C.','View of Washington, D.C','Georgetown, DC')),[x for x in ('Georgetown, Washington, D.C., about 1900','Pennsylvania Avenue, Washington, D. C.','View of Washington, D.C','Georgetown, DC') if not O.state_named(x,'District of Columbia')])
+ok('and a file that names no state still does not',not O.state_named('Washington Street, looking north','District of Columbia') and not O.state_named('Washington, Dc Comics','District of Columbia'))
+QG=O.asks(GT)
+ok('the town-and-state ask includes "Washington, D.C."',any('"Washington, D.C."' in q and '"Washington, District of Columbia"' in q for q in QG),QG[:2])
+# (c) the stereograph and postcard publishers printed "Keene, N.H." and "Salem, N.J."; those spellings were recognised on a file and never asked for
+KE=dict(AN,id='keene-nh',name='Keene',town='Keene, NH',reg=_R['nh']); SA=dict(AN,id='salem-nj',name='Salem',town='Salem, NJ',reg=_R['nj']); NO=dict(AN,id='northampton-ma',name='Northampton',town='Northampton, MA',reg=_R['ma']); OH=dict(AN,id='marietta-oh',name='Marietta',town='Marietta, OH',reg=_R['oh'])
+ok('New Hampshire and New Jersey are asked for as the old cards print them',O.asks(KE)[0].startswith('"Keene, New Hampshire" OR "Keene, NH" OR "Keene, N.H."') and O.asks(SA)[0].startswith('"Salem, New Jersey" OR "Salem, NJ" OR "Salem, N.J."'),(O.asks(KE)[0][:70],O.asks(SA)[0][:70]))
+ok('and so is every state with an old short form: "Northampton, Mass."',O.asks(NO)[0].startswith('"Northampton, Massachusetts" OR "Northampton, MA" OR "Northampton, Mass."'),O.asks(NO)[0][:80])
+ok('a state with no old short form is asked for as before',O.asks(OH)[0].startswith('"Marietta, Ohio" OR "Marietta, OH" -'),O.asks(OH)[0][:60])
+ok('no ask is longer than Commons takes (300 letters), and none is made twice',all(len(q)<=300 for s in (GT,KE,SA,NO,OH,AN) for q in O.asks(s)) and all(len(set(O.asks(s)))==len(O.asks(s)) for s in (GT,KE)),max(len(q) for s in (GT,KE,SA,NO,OH,AN) for q in O.asks(s)))
 # a district inside a larger town may take a view of that town's main street (the owner, December 12, 2026: "maybe we're being too
 # strict on it" ... "I definitely think you could make it less strict"); the words must then say which street, so nobody takes it for the district
 OWL=dict(AN,id='old-west-lawrence',name='Old West Lawrence Historic District',town='Lawrence, KS',reg='ks')
