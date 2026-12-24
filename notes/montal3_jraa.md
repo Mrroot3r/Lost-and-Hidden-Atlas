@@ -36,6 +36,8 @@ What is left in the county is in the notes montal_mgvw and montal2_zsjp. Three a
 | 353 South Jackson Street and 850 High Street | Centennial Hill, Montgomery, AL | A white wooden corner store and a long red brick row beside the Ben Moore Hotel, photographed August 2024 (Commons); the Centennial Hill district, Register 100010461 | What each was; the district's form, which the Park Service did not have open |
 
 ## Tips
+- Seven sites name Claude in their robots.txt file and ask it to stay out: waymarking.com (coord.info leads there), encyclopediaofalabama.org, sah-archipedia.org, theclio.com, interment.net, yahoo.com and wsfa.com. The saved write-ups had used them and this thread's readers opened some of them too. Ten entries were then reworded from other sources, and nothing in the batch cites those sites now. Look at a site's robots.txt before the first fetch. hmdb.org says yes to AI reading.
+- For Lincoln Cemetery, Alabama Public Radio's story of July 2012 and Tim Lennox's blog of December 10, 2021 cover what the newspaper had.
 - npgallery.nps.gov answered 504 for several Register forms on the evening of December 23, 2026. That is the site being down, not a refusal: try again another day.
 - Wikimedia lets the picture tool log in for one place and refuses it for the next when several sessions run at once. Give it one place at a time and leave it running.
 - John Figh and John P. Figh, a builder on four entries in Montgomery, are one man; the names are not joined yet.
