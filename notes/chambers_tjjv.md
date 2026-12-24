@@ -44,7 +44,6 @@ Thirty-seven more places are fully researched and ready for a second batch. Thes
 | Cusseta Baptist Church | 32.78669, -85.30721 | Church of 1901 | What has been changed |
 | Jones (Stephens) Mill | Near Waverly, 32.75038, -85.55909 | Mill of the late 1800s | Whether it stands and shows from a road |
 | Rock Springs and Ebenezer cemeteries | 32.95401, -85.45717 and 33.01596, -85.54884 | 13 and 14 stones by Rock Jackson (Auburn study, 2010) | Pictures and access |
-| McCosh Grist Mill ruins | Randolph County, just over the line, 33.10819, -85.23504 | Stone walls with halves of millstones as arches; burned 1985, walls left; Corps of Engineers land | Not this county: for a Randolph County batch. Whether visitors may walk to it |
 
 ## Tips
 - `gaps.py al "Chambers"` once hid the LaFayette Courthouse Square district because the courthouse has a page of its own (the tool has since been changed). Still open there: the Riverview and Fairfax districts (researched), and Vines Funeral Home (too late).
