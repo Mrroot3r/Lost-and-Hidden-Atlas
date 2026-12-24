@@ -11,7 +11,6 @@ Seven fire lookouts in Alabama: Flagg Mountain, Bunker Tower, Smith Mountain, Op
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Horn Mountain lookout | Talladega National Forest, AL | steel stands about 33.2979, -86.0747, at a radio site; the Forest Service approved a new radio mast there in 2014 | whether what stands is the lookout, and a source |
 | Chimney Peak lookout | near Jacksonville, AL | mapped at 33.83677, -85.73330 | a source, and whether it stands |
 | Perry Mountain, Tedd Joy, Blackjack and Beaver Mountain towers, and about 40 more | Alabama | the Forestry Commission's own tower map gives position and present use: Perry Mountain 32.75924, -86.95596; Tedd Joy 33.33458, -87.05538, not used; Blackjack 33.17730, -85.68824, in use; Beaver Mountain 33.80277, -86.20277, in use | dates and histories |
 | The second Conecuh National Forest tower | Covington or Escambia County, AL | Wikipedia says that the forest has two | its name and place |
