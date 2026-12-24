@@ -1,0 +1,23 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'comer-library-museum-sylacauga-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/B.B._Comer_Memorial_Library_Sylacauga_AL.JPG/960px-B.B._Comer_Memorial_Library_Sylacauga_AL.JPG', 900, 597, 'Rivers Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:B.B._Comer_Memorial_Library_Sylacauga_AL.JPG', '2026-12-24', 'pin+name'),
+ 'deforest-chapel-talladega-college-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-presbyterian-church-talladega-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/First_Presbyterian_Church_Talladega_Alabama.JPG/960px-First_Presbyterian_Church_Talladega_Alabama.JPG', 900, 1204, 'SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_Talladega_Alabama.JPG', '2026-12-24', 'pin+name'),
+ 'gantts-quarry-sylacauga-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gantt%27s_Quarry_Alabama_2.JPG/960px-Gantt%27s_Quarry_Alabama_2.JPG', 900, 674, 'Rivers Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Gantt%27s_Quarry_Alabama_2.JPG', '2026-12-24', 'category'),
+ 'hightower-livery-stable-sylacauga-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Hightower_Brothers_Livery_Stable_Sylacauga_AL.JPG/960px-Hightower_Brothers_Livery_Stable_Sylacauga_AL.JPG', 900, 674, 'Rivers Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hightower_Brothers_Livery_Stable_Sylacauga_AL.JPG', '2026-12-24', 'name'),
+ 'horn-mountain-fire-tower-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'jemison-house-eastaboga-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Jemison_House_Complex_Eastaboga_Alabama.JPG/960px-Jemison_House_Complex_Eastaboga_Alabama.JPG', 900, 648, 'Rivers Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Jemison_House_Complex_Eastaboga_Alabama.JPG', '2026-12-24', 'pin+name'),
+ 'ln-depot-talladega-al':('', '2026-12-24', "candidates are other towns' depots", 3),
+ 'manning-hall-talladega-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'munford-rosenwald-school-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-munford-high-school-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-town-lincoln-al':('', '2026-12-24', 'candidates are Lincoln cars and other towns', 3),
+ 'riddles-mill-waldo-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'ritz-theatre-talladega-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Martin_Theater%2C_Talladega%2C_Alabama_LCCN2017708095.tif/lossy-page1-960px-Martin_Theater%2C_Talladega%2C_Alabama_LCCN2017708095.tif.jpg', 900, 625, 'John Margolies', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Martin_Theater,_Talladega,_Alabama_LCCN2017708095.tif', '2026-12-24', 'name'),
+ 'savery-library-talladega-college-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Talladega_College_Savery_Library.JPG/960px-Talladega_College_Savery_Library.JPG', 900, 675, 'Rivers Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Talladega_College_Savery_Library.JPG', '2026-12-24', 'name'),
+ 'silk-stocking-district-talladega-al':('https://upload.wikimedia.org/wikipedia/commons/6/6f/Jemison-Purefoy_House%2C_c.1895%2C_pic2.jpg', 900, 676, 'Cougar6', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Jemison-Purefoy_House,_c.1895,_pic2.jpg', '2026-12-24', 'name'),
+ 'talladega-cotton-factory-al':('', '2026-12-24', "one candidate, Lewis Hine's boys at a Talladega cotton mill; the caption does not say which mill, and people are the subject", 3),
+ 'winterboro-high-school-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'winterboro-stagecoach-inn-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Winterboro_Stagecoach_Inn.JPG/960px-Winterboro_Stagecoach_Inn.JPG', 900, 691, 'Rivers Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Winterboro_Stagecoach_Inn.JPG', '2026-12-24', 'pin+name'),
+}
