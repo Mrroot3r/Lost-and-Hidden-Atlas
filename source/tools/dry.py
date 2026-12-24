@@ -38,6 +38,50 @@ def _t(s):
     try: return datetime.datetime.strptime(s,'%Y%m%dT%H%M%S').replace(tzinfo=datetime.timezone.utc)
     except ValueError: return None
 
+CLAIM_HOURS=8    # a claim lapses by itself after this long
+def live_claims(lines,now=None):
+    """claims made in the last CLAIM_HOURS hours and not given up: ground -> ['claimed <time> (<tag>)']. Ground is a region's code
+    ('al', 'alb') or, for a claim made by name on one county, '<state key>:<county>' as key() writes it ('al:barbour'). A line is
+    '<ground> <UTC time> <tag>'; 'released <UTC time> <tag>' gives a claim up; dry, wet and skip lines are not claims."""
+    now=now or datetime.datetime.now(datetime.timezone.utc); out={}; gone=set()
+    for l in lines:
+        p=l.split()
+        if len(p)>=3 and p[0]=='released': gone.add(p[2])
+    for l in lines:
+        p=l.split()
+        if len(p)<3 or p[0] in ('released','dry','wet','skip') or p[2] in gone: continue
+        t=_t(p[1])
+        if t is None: continue
+        if (now-t).total_seconds()<CLAIM_HOURS*3600: out.setdefault(p[0],[]).append('claimed '+p[1]+' ('+p[2]+')')      # no lower bound: a claim stamped a few seconds ahead of this machine's clock is live
+    return out
+def claim_by_name(regions,taken,region,county,known):
+    """What a claim made by name may take: (ground, None), or (None, why not).
+    regions: {code: (label, state name, state key)}. taken: ground -> [why], from the live claims and the open pull requests.
+    county: None for the whole region, else one county of the region's state. known: the counties the Register has listings in
+    there, or None when its list cannot be had (the county is then taken on the session's word).
+    A county may be claimed in a state whose region another session holds: that is what naming a county is for. A region or a
+    county that somebody holds is refused, with who holds it."""
+    code=str(region or '').lower()
+    if code not in regions:
+        of=sorted(c for c,v in regions.items() if v[2]==code)
+        if of: return None,'"%s" is a state with %d regions, not a region. Name one of them: %s.'%(code,len(of),', '.join(of))
+        return None,'No region has the code "%s". Run  python3 tools/choose.py  with nothing after it to see the regions and their codes.'%code
+    label,sname,st=regions[code]
+    if not county:
+        if code in taken: return None,'Region %s (%s, %s) is taken: %s. To work beside whoever has it, name a county of it:  --region %s --county "<County>"'%(code,label,sname,'; '.join(taken[code]),code)
+        return code,None
+    c=re.sub(r'(?i)\s+county$','',str(county).strip())
+    if known is not None:
+        byfold={re.sub(r'\s+','',k.lower()):k for k in known}
+        if re.sub(r'\s+','',c.lower()) not in byfold:
+            import difflib
+            near=difflib.get_close_matches(c,sorted(known),n=4,cutoff=0.6)
+            return None,'The National Register has no listings in a "%s" County of %s. %s'%(c,sname,('Did you mean: '+', '.join(near)+'?') if near else 'The counties it has there: '+', '.join(sorted(known))[:300])
+        c=byfold[re.sub(r'\s+','',c.lower())]
+    k=key(st,c)
+    if k in taken: return None,'%s County, %s is taken: %s. Take another county.'%(c,sname,'; '.join(taken[k]))
+    return k,None
+
 def dry_regions(lines,now=None):
     """region -> why, for marks made in the last DAYS days and not taken back by a later 'wet' line"""
     now=now or datetime.datetime.now(datetime.timezone.utc); out={}; when={}
