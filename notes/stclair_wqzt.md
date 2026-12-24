@@ -32,25 +32,14 @@ Pictures: none. Wikimedia Commons answered "too many requests" at the first look
 People: present owners' names are left out on purpose, and the state's survey forms are not linked, because they print owners' names and telephone numbers.
 
 ## Leads
-Sixty-three more places are researched with sources and pins but not written up; the best are in the first rows. They are enough for two more batches.
+The second batch (`notes/stclair_vepg.md`) took the best of the saved list, and its note holds what is left. These rows are still open.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Colgate coal washer | Near Acmar, on the old Margaret Branch railroad | A concrete coal washer of 1911 with "H. F. DeBardeleben" cast in it | Where it stands, whether it is still there, whose land it is. The best lead here |
-| Laster Sundries; Woodall Building; Springville Presbyterian | Springville | Soda fountain of about 1930, buggy shop of about 1882, church of 1873 | A write-up of each |
-| Ashville's old square; Bothwell, Box and Robinson houses; the Upping Rock; the cemetery | Ashville | County seat since 1822, houses of 1835 to 1896, a stone for climbing onto horses | A write-up |
-| Pell City Drug; hardware store; Avondale mill village; the abandoned Avondale cemetery | Pell City | 1903, 1904, 1902 to 1920, and graves in the woods to 1935 | A write-up |
-| Riverside railroad swing bridge; Coleman House | Riverside | Swing span of 1927, house of 1848 | How much shows from public ground |
 | Jacob Green House | North of Ragland | Ruin of a house of about 1828, burned between 1980 and 2001 | Whether the chimneys still stand: not to be made out from above |
 | Newton log house | West of Ashville | Log house of about 1817. Its roof was whole in November 2023, which answers the row "Rev. Thomas Newton House" in notes/lpold_ala.md | It is private and cannot be seen from the road |
 | Pan-Am Palace | US 11, Steele | Roofless hotel and filling station of 1947 | Whether the owner of the Atlas wants it |
 | Goodwin's Mill dam; Abernathy (Gilchrist) Mill dam; Yarbrough Mill | Big Canoe Creek; Beaver Creek; near Ragland | Stone mill dams of the 1800s | Whether any can be seen without crossing private land |
-| Ragland bank, depot and old hotel; Harkey's Chapel; Paint Rock cemetery | Ragland and the river | 1903 to 1910 | Brick colors, the depot's year, use today |
-| Ruined Beulah Baptist church and school; Acmar hall; commissaries at Acmar and Markeeta | The coal camps by Margaret | Company buildings of about 1900 to 1925 | Recent look from the road; positions of the commissaries |
-| Friendship School; Low Gap church; Pine Forest church; Argo Presbyterian; the Rock House on the Hill | Round Odenville and Ashville | Field-stone buildings of 1925 to 1930 | A write-up |
-| Easonville; Cropwell's rock store; Merry Oakes Inn | Cropwell and the lake | A town under the lake, and what stands beside it | What shows at low water |
-| Red Hill Church box tombs; Gibson's lone grave of 1827; Truss-Bradford Cemetery | US 11 near Springville | Graves of 1827 to 1838 | Positions checked by eye |
-| Coal City hotel, city hall and jail; coke ovens | Wattsville | Said in 2012 to be standing | Where, and whether they still are |
 
 ## Tips
 - The state survey's forms for this county have a text layer, so they can be read as text and searched. The country points north of latitude 33.62 have forms; most for Pell City, Ashville town and the south have none.
