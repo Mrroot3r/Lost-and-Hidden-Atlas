@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bangor-cave-night-club-al':{'built_as':('night club and gambling room in a cave', '95.3 The Bear, 2014'), 'cost':('$70,000', 'Vacations Alabama: construction cost for the club was roughly $70,000'), 'fire':('1939 ruin', '95.3 The Bear, 2014: closed in January 1939 when a fire caused extensive damage')},
+ 'barclift-inn-blountsville-al':{'built_as':('inn, Hendricks Tavern', 'Alabama Historical Commission, state register record (commerce, hotel) and Wikipedia'), 'floors':('2', "Alabama Historical Commission's survey of Blountsville, 2007: 2 stories"), 'material':('wood', "Alabama Historical Commission's survey of Blountsville, 2007: frame, wood weatherboard siding"), 'now':('private house', "Alabama Historical Commission's survey of Blountsville, 2007; the town says new owners are restoring it")},
+ 'berry-mountain-school-al':{'built_as':('one-room school', 'state register nomination, 1998'), 'material':('wood', 'state register nomination, 1998')},
+ 'blount-springs-resort-al':{'built_as':('sulphur spring resort with hotels', 'state marker, 1953: Famous Health Resort'), 'fire':('1866 rebuilt; 1915-06 ruin', 'Alabama Pioneers, quoting a 1936 article: the hotel burned in 1866 and another was built; in 1915 a fire destroyed two main hotels, homes and cottages, only stone footings remain. Wikipedia gives June 1915')},
+ 'blountsville-court-square-al':{'fire':('1895-01-05 burned; 1947 burned', 'Lost Colleges: the Blount College building burned January 5, 1895; time line marker: a business block burned in 1947')},
+ 'blountsville-historical-park-al':{'material':('brick; log; wood', "society's brochure, 2015 and Alabama Historical Commission's survey of Blountsville, 2007"), 'now':('museum and park of old buildings', "Alabama Historical Commission's survey of Blountsville, 2007: the building is now used as a museum")},
+ 'blountsville-methodist-church-al':{'material':('wood', "Alabama Historical Commission's survey of Blountsville, 2007: frame, vinyl siding applied later"), 'style':('Gothic Revival', 'Alabama Historical Commission, state register record')},
+ 'champion-mines-oneonta-al':{'built_as':('open-pit iron ore mines', 'state marker, 1989')},
+ 'downtown-oneonta-first-avenue-al':{'fire':('1955-03-21 damaged', 'City of Oneonta, quoting the Southern Democrat of March 24, 1955: upstairs of the Citizens Bank Building')},
+ 'dumas-bridge-oneonta-al':{'material':('steel', 'federal bridge list: steel truss, timber deck')},
+ 'frank-burns-monument-blountsville-al':{'material':('stone', "Alabama Historical Commission's survey of Blountsville, 2007: single stone obelisk on stone base")},
+ 'griffith-house-summit-al':{'floors':('2', 'National Register form, 2000: two-story'), 'material':('wood', 'National Register form, 2000: weatherboard')},
+ 'inland-dam-al':{'built_as':('industrial water supply for Birmingham', 'US Geological Survey Circular 254, 1953')},
+ 'little-brick-church-oneonta-al':{'material':('brick', 'photograph of July 2020, Southern Outings'), 'now':('hall the city rents out', 'City of Oneonta')},
+ 'masonic-hall-blountsville-al':{'floors':('2', "Alabama Historical Commission's survey of Blountsville, 2007, photograph"), 'material':('brick', "Alabama Historical Commission's survey of Blountsville, 2007, with a photograph")},
+ 'murphree-cabin-palisades-park-al':{'material':('log', 'Alabama Historical Commission, state register record: Murphree Log Cabin'), 'now':('museum piece in a county park', 'Alabama Historical Commission, state register record: relocated to Palisades Park')},
+ 'old-highway-31-bridge-garden-city-al':{'material':('steel; stone', 'photographs of May 2022: steel spans on a cut-stone pier')},
+ 'old-post-office-oneonta-al':{'built_as':('post office', 'Alabama Historical Commission, state register record: Oneonta Federal Building, Oneonta Post Office'), 'style':('Colonial Revival', 'Alabama Historical Commission, state register record for the Oneonta Federal Building')},
+ 'old-stracener-bridge-snead-al':{'material':('steel', 'Alabama Historical Commission, state register record: one span steel truss')},
+ 'oneonta-depot-al':{'built_as':('railroad depot', 'City of Oneonta'), 'now':('hall the city rents out', 'City of Oneonta')},
+ 'sterling-school-dallas-al':{'built_as':('grade school', 'Dallas marker, 2021'), 'material':('wood', 'photograph of July 29, 2026 on the marker page: white horizontal siding')},
+}
