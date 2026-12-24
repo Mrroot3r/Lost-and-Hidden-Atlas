@@ -46,18 +46,19 @@ def land(s):
     return landunit.ask(lambda: requests.get(PADQ,params={'geometry':'%s,%s'%(s['lon'],s['lat']),'geometryType':'esriGeometryPoint','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'Unit_Nm,Pub_Access,MngNm_Desc','returnGeometry':'false','f':'json'},timeout=25).json())
 WARN=[]
 tiles=[]; ltiles=[]
-def lidar_tile(s,i):
-    """The same 300 m square as shaded bare ground, from the elevation service lidar_dem picks for the spot."""
-    from lidar_dem import dem,shade,coarse,empty
+def lidar_tile(s,i,asked):
+    """The same 300 m square as shaded bare ground, from the elevation service lidar_dem picks for the spot. `asked` is the
+    waiting answer for this place: every tile of the run was asked for at the start, four at a time (lidar_dem.start)."""
+    from lidar_dem import shade,coarse,empty
     import numpy as np
     note='LiDAR bare ground'
     try:
-        g,sc=dem(s['lat'],s['lon'],HALF,PX)
+        g,sc=asked.result()
         if empty(g): raise ValueError('no elevation here')
         if coarse(g,sc): note='NO 1 m LiDAR HERE: coarse model, shows nothing small'
         g=np.where(np.isfinite(g)&(g>-1000),g,np.nan); g=np.nan_to_num(g,nan=float(np.nanmin(g)))
         im=Image.fromarray(shade(g,sc)).convert('RGB')
-    except Exception as e: im=Image.new('RGB',(PX,PX),'#444'); note='no LiDAR picture: '+str(e)[:40]
+    except Exception as e: im=Image.new('RGB',(PX,PX),'#444'); note='no LiDAR picture: '+str(e)[:60]; LFAIL.append(i)
     d=ImageDraw.Draw(im); c=PX//2; r=30/(2*HALF)*PX
     d.ellipse([c-r,c-r,c+r,c+r],outline='#ff2d95',width=2); d.line([c-8,c,c+8,c],fill='#ff2d95',width=2); d.line([c,c-8,c,c+8],fill='#ff2d95',width=2)
     d.rectangle([0,0,PX,34],fill='#000000'); d.text((5,3),say(f"{i}  [{s['prec']}/{s['st']}]"),fill='#ffffff'); d.text((5,18),say(note),fill='#ffb347' if note.startswith('NO') else '#bbbbbb')
@@ -73,8 +74,11 @@ for i in ids:
     todo.append((i,s))
     if s.get('th'):                                        # the parking or trailhead point gets its own tile: it can land on a house too
         t=dict(s); t['lat'],t['lon']=s['th'][0],s['th'][1]; t['_th']=s.get('thn') or 'trailhead'; todo.append((i+' TRAILHEAD',t))
-FAILED=[]; NOLAND=[]
-for i,s in todo:
+FAILED=[]; NOLAND=[]; LFAIL=[]
+if LIDAR:      # asked for now, four at a time, while the aerials below are fetched: the LiDAR sheet used to wait for each tile in turn
+    import time,lidar_dem
+    _lt=time.time(); LASK=lidar_dem.start([(s['lat'],s['lon']) for i,s in todo],HALF,PX)
+for _n,(i,s) in enumerate(todo):
     im=None; src=''
     for k in range(2):                                     # the state's aerial, then Esri, are both tried inside ortho(); a second go after a pause is for a dead moment on the network
         try: im,src=ortho(s['lat'],s['lon'],HALF,PX)
@@ -95,13 +99,14 @@ for i,s in todo:
     d.rectangle([0,PX-16,PX,PX],fill='#000000'); d.text((5,PX-14),say(('land at the pin: '+ld) if ld else 'land at the pin: not on mapped public land'),fill='#7CFC98' if ld and not landunit.closed(ld) and not landunit.failed(ld) else '#ffb347')
     tiles.append(im); print(i,'|',src,'| land at the pin:',ld or 'not on mapped public land')
     if LIDAR:
-        lim,note=lidar_tile(s,i); ltiles.append(lim); print(' ',note)
+        lim,note=lidar_tile(s,i,LASK[_n]); ltiles.append(lim); print(' ',note)
 os.makedirs('research',exist_ok=True); PER=12
 for T,suf in ((tiles,''),(ltiles,'_lidar')):
     for n in range(0,len(T),PER):
         part=T[n:n+PER]; cols=4; rows=math.ceil(len(part)/cols); sh=Image.new('RGB',(cols*PX,rows*PX),'#222')
         for k,im in enumerate(part): sh.paste(im,((k%cols)*PX,(k//cols)*PX))
         p=f'research/pincheck_{tag}{suf}_{n//PER+1}.jpg'; sh.save(p,quality=82); print('wrote',p)
+if LIDAR: print('LiDAR: %d tile(s), asked for %d at a time while the aerials were fetched; the whole run took %d s.%s'%(len(ltiles),lidar_dem.AT_ONCE,time.time()-_lt,(' NO LiDAR PICTURE for '+', '.join(LFAIL)+': a grey tile is a failed download, not flat ground. Run the pin check again for these.') if LFAIL else ''))
 for w in WARN: print('CHECK ACCESS:',w)
 if NOLAND: print('LAND NOT CHECKED for',', '.join(NOLAND)+': the public-land service did not answer in three tries. That says nothing about the land. Run the pin check again for these before calling a place public.')
 for f in FAILED: print('WARNING: no aerial came back for',f,'(red tile). That is a failed download, NOT empty ground: run the pin check again for it.')
