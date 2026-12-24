@@ -31,7 +31,7 @@ ok('the families a filter chip stands for are the same in the app and the rules'
 ok('every new kind has a place it is split from, and a name',all(any(k in v for v in K.FROM.values()) for k in K.NEW) and set(K.LABEL)==set(K.NEW))
 
 # ---- sorting by name ----
-for name,cat,want in (('Dubuque County Courthouse','civic','gov'),('Clearmont Jail','civic','gov'),('Old Town Hall','civic','gov'),
+for name,cat,want in (('Dubuque County Courthouse','civic','gov'),('Clearmont Jail','civic','jail'),('Old Town Hall','civic','gov'),
                       ('Napoleon Carnegie Library','civic','library'),('Fulton Opera House','civic','theatre'),('State Theatre','civic','theatre'),('Capitol Theatre, Port Hope','civic','theatre'),
                       ('Masonic Temple','civic','lodge'),('Odd Fellows Hall','civic','lodge'),('Gilman State Bank','civic','bank'),('Buck Creek School','civic','school'),('Octagonal Schoolhouse','civic','school'),
                       ('Rush Rhees Library, University of Rochester','civic','library'),('Recitation Hall, Wittenberg University','inst','school'),
@@ -39,7 +39,7 @@ for name,cat,want in (('Dubuque County Courthouse','civic','gov'),('Clearmont Ja
                       ('Bunker Hill Covered Bridge','landmark','bridge'),('1890 House Museum (Wickwire mansion)','landmark','mansion'),('Edgewood (Thomas House)','landmark','house'),('Idaho State Capitol','civic','gov')):
     k,why=S(name,cat); ok('%s, among %s, is sorted as %s'%(name,cat,want),k==want,(k,why))
 ok('a place from a list of Carnegie libraries is a library whatever it is called now',S('Livermore History Center','civic','carnegie_cab_qmzt')==('library','it came in a list of Carnegie libraries'))
-for name,cat,part in (('Town Hall and Library','civic','more than one'),('Grange ronde de Mansonville','landmark','does not say'),('Wyoming State Training School','inst','needs a look'),
+for name,cat,part in (('Town Hall and Library','civic','more than one'),('Wyoming State Training School','inst','needs a look'),
                       ('National Realty Building (Key Bank Center)','civic','brackets'),('Seward House Museum','civic','not often'),('Old Brick Store','landmark','not often'),
                       ('Alabama Power Building','civic','does not say'),('Francis Hebert Machine Shop','civic','does not say'),('St. Vincent Villa (orphanage)','inst','needs a look'),('The Magnolias','landmark','does not say'),('Carrie Tower, Brown University','landmark','not often')):
     k,why=S(name,cat); ok('%s is left where it is (%s)'%(name,part),k is None and part in why,(k,why))
@@ -63,6 +63,44 @@ ok('post offices and shops are kinds with a name, split from the government buil
 ok('the catch-alls, whose places wait for a look, are still the three they were: a courthouse is not waiting to be sorted',tuple(getattr(K,'CATCHALL',()))==('civic','landmark','inst'))
 ok('the fact "kind" takes the two new kinds',R.clean('kind','post')=='post' and R.clean('kind','shop')=='shop')
 
+# ---- fire towers, barns, iron furnaces, taverns and jails (December 23, 2026) ----
+# The owner, the same day, on the icons: "if there's anything else we need to split up, we can do that, because I think the icons make
+# it so much clearer ... it doesn't matter if there's more types, because you can immediately tell what it is by looking at it"; and of
+# the five put to him, "Yeah, I think those splits are good." Fire towers and barns come out of the landmarks, iron furnaces out of
+# the mills, taverns out of the hotels, and jails out of the courthouses and town halls.
+for name,cat,want in (('Bramley Mountain fire tower','landmark','tower'),('Hunter Mountain Fire Tower','landmark','tower'),('Carey Dome Fire Lookout, near Burgdorf','landmark','tower'),
+                      ('Weed Lookout Tower','landmark','tower'),('Monte Vista Lookout Cabin','landmark','tower'),("Mount Adams Fire Tower and observer's cabin",'landmark','tower'),('First Thought fire lookout cab','landmark','tower'),
+                      ('De Turk Round Barn','landmark','barn'),('The Wemp Barn','landmark','barn'),('Grange ronde de Mansonville','landmark','barn'),('Thomas Reburn Polygonal Barn','landmark','barn'),
+                      ('Cornwall Furnace','industry','furnace'),('Colburn blast furnace ruins','industry','furnace'),('Sloss Furnaces','industry','furnace'),('Poole Forge','industry','furnace'),
+                      ('Tannehill Ironworks','industry','furnace'),('Maramec Iron Works','industry','furnace'),('Clintonville bloomery forge site (Peru Steel and Iron Company)','industry','furnace'),
+                      ('Black Horse Tavern','hotel','tavern'),('Old Talbott Tavern','hotel','tavern'),('Virginia Dale Stage Station','hotel','tavern'),('Kimball Stage Stop (Kimball Hotel)','hotel','tavern'),
+                      ("Walloomsac Inn (Dewey's Tavern)",'hotel','tavern'),("Michie's Ordinary",'hotel','tavern'),('Halfway House, Wilderness Road','hotel','tavern'),
+                      ('Newton County Jail','gov','jail'),('Old Greene County Gaol','gov','jail'),('Squirrel Cage Jail (Pottawattamie County Jail)','gov','jail'),("Lake County Sheriff's House and Jail",'gov','jail'),
+                      ("Jackson County 1859 Jail and Marshal's Home",'gov','jail'),('Tombstone Calaboose','civic','jail'),('Village Lockup','gov','jail'),
+                      # a tavern filed among the landmarks or the civic buildings, a county jail among the institutions, a barn with its hog house
+                      ('Dragoon Springs Stage Station','landmark','tavern'),('Cady Tavern','civic','tavern'),('Huron Historic Gaol','inst','jail'),('Anderson Octagon Barn and Hog House','landmark','barn'),
+                      ('Fire Barn No. 5','civic','gov'),
+                      # a tavern that was filed as a house is known by its name: Fraunces Tavern is a tavern
+                      ('Fraunces Tavern','house','tavern'),('Jug Tavern (Davids-Garrison House)','house','tavern')):
+    k,why=S(name,cat); ok('%s, among %s, is sorted as %s'%(name,cat,want),k==want,(k,why))
+for name,cat,part in (('Aztec Peak Lookout','landmark','does not say'),('Old Pali Road below the Nu\u02bbuanu Pali Lookout','landmark','does not say'),('Carrie Tower, Brown University','landmark','not often'),
+                      ('Heublein Tower','landmark','does not say'),('Round Barn Theatre','landmark','more than one'),
+                      ('Park County Courthouse and Jail','gov','more than one'),('Magazine City Hall and Jail','gov','more than one'),('Stone Jail Building and Row House','gov','more than one'),
+                      ('Grove Park Inn','hotel','does not say'),('Old Faithful Inn','hotel','does not say'),('Glover House and Tavern','hotel','more than one'),('Lookout Mountain Hotel','hotel','does not say'),
+                      ('Lime City kilns','industry','does not say'),('Hibernia iron works and mansion','industry','more than one'),('Furnace Creek Borax Works','industry','does not say'),
+('Strang Line car barn, Olathe (now a house)','industry','brackets'),('Ayers-Allen House (Allen House Tavern)','house','the kind it has'),('Captain William Kennedy House','house','the kind it has'),('O. D. Gunn Trade and Sale Barn','civic','not often'),
+                      ('Valley Forge Rolling Mill','industry','does not say'),('Stafford Flint Furnace','industry','does not say'),('Halfway House hotel site, Mount Monadnock','hotel','does not say'),('Old Forge Hardware','industry','does not say'),('Eastern State Penitentiary','inst','does not say')):
+    k,why=S(name,cat); ok('%s, among %s, is left where it is (%s)'%(name,cat,part),k is None and part in why,(k,why))
+ok('a place from a list of fire lookouts is a fire lookout whatever it is called, as a Carnegie library is a library',S('Aztec Peak Lookout','landmark','lookout_az_ltaz')==('tower','it came in a list of fire lookouts') and S('Look See Tree','landmark','lookout_ar_ltar')[0]=='tower' and S('Aztec Peak Lookout','landmark','az_xxxx')[0] is None,[S('Aztec Peak Lookout','landmark','lookout_az_ltaz'),S('Aztec Peak Lookout','landmark','az_xxxx')])
+ok('the five are kinds with a name',[K.LABEL.get(k) for k in ('tower','barn','furnace','tavern','jail')]==['Fire towers & lookouts','Barns','Iron furnaces & forges','Taverns, inns & stage stops','Jails & lockups'],[K.LABEL.get(k) for k in ('tower','barn','furnace','tavern','jail')])
+ok('each is split from the kind it was in',all(k in K.FROM.get(c,()) for k,c in (('tower','landmark'),('barn','landmark'),('furnace','industry'),('tavern','hotel'),('jail','gov'),('jail','civic'))),{c:K.FROM.get(c) for c in ('landmark','industry','hotel','gov','civic')})
+ok('and belongs to that kind\'s family, so one filter chip still stands for both',[K.family(k) for k in ('tower','barn','furnace','tavern','jail')]==['landmark','landmark','industry','hotel','civic'],[K.family(k) for k in ('tower','barn','furnace','tavern','jail')])
+ok('a hotel and a mill that have not been split from anything are still kinds of their own',K.family('hotel')=='hotel' and K.family('industry')=='industry')
+ok('the catch-alls are still the three they were: a hotel or a mill is not waiting to be sorted',tuple(K.CATCHALL)==('civic','landmark','inst'))
+ok('the fact "kind" takes the five',all(R.clean('kind',k)==k for k in ('tower','barn','furnace','tavern','jail')))
+ok('a jail is no longer read as a courthouse or town hall, and a courthouse still is',K.says('Newton County Jail')==['jail'] and K.says('Newton County Courthouse')==['gov'],[K.says('Newton County Jail'),K.says('Newton County Courthouse')])
+ok('a house, a bank and a bridge are sorted as before',S('Captain William Kennedy House','landmark')[0]=='house' and S('Gilman State Bank','civic')[0]=='bank' and S('Roseman Covered Bridge','landmark')[0]=='bridge')
+
 # ---- kept as a fact ----
 ok('the fact "kind" takes a kind on the list and nothing else',R.clean('kind','library')=='library' and R.clean('kind','civic')=='civic' and R.clean('kind','Library')=='library' and R.clean('kind','castle') is None,sorted(R.KEYS))
 
@@ -84,7 +122,7 @@ ok('among the institutions only a mansion or an estate is taken for one: a manor
 ok('a castle that is a hill, a fort or the end of a road is not a mansion',_s('Castle Hill National Historic Site','landmark') is None and _s('Whiteface Veterans Memorial Highway and the Castle','landmark') is None and _s('Castle Clinton','landmark') is None and _s('Singer Castle, Dark Island','landmark')=='mansion' and _s('Ha Ha Tonka castle ruins','landmark')=='mansion',
    [_s('Castle Hill National Historic Site','landmark'),_s('Whiteface Veterans Memorial Highway and the Castle','landmark'),_s('Castle Clinton','landmark'),_s('Singer Castle, Dark Island','landmark'),_s('Ha Ha Tonka castle ruins','landmark')])
 ok('trails on an old estate are not the mansion, and Trail End is one',_s('Sage Estate Trails (the Fern Brook estate woods)','inst') is None and _s('Trail End (Kendrick Mansion)','landmark')=='mansion',[_s('Trail End (Kendrick Mansion)','landmark')])
-ok('a funeral home, a fire tower with its cabin, a memorial building and a park\'s lake house are not houses',all(_s(x,'landmark') is None for x in ('H. W. Gates Funeral Home',"Mount Adams Fire Tower and observer's cabin",'Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)')) and _s('J. Stuart Wells House (Parsons Funeral Home)','landmark')=='house' and _s('Elvis Presley Birthplace','landmark')=='house' and _s("Grey Owl's Cabin, Ajawaan Lake",'landmark')=='house',
+ok('a funeral home, a memorial building and a park\'s lake house are not houses (a fire tower with its cabin is a fire tower: below)',all(_s(x,'landmark') is None for x in ('H. W. Gates Funeral Home','Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)')) and _s('J. Stuart Wells House (Parsons Funeral Home)','landmark')=='house' and _s('Elvis Presley Birthplace','landmark')=='house' and _s("Grey Owl's Cabin, Ajawaan Lake",'landmark')=='house',
    [(x,_s(x,'landmark')) for x in ('H. W. Gates Funeral Home',"Mount Adams Fire Tower and observer's cabin",'Lincoln Birthplace Memorial Building','Washington Park Lake House','Henry Draper Observatory (Draper Cottage)','J. Stuart Wells House (Parsons Funeral Home)','Elvis Presley Birthplace',"Grey Owl's Cabin, Ajawaan Lake")])
 ok('a fire department\'s shops are not shops',_s('Rochester Fire Department Headquarters and Shops','civic') not in ('bank','shop') and _s('Sackville Harness Shop','civic')=='shop',_s('Rochester Fire Department Headquarters and Shops','civic'))
 ok('a battle site or a farm named for a bridge is not a bridge',_s("Quinton's Bridge battle site",'landmark') is None and _s('Hopkins Covered Bridge Farm, near Lewes','landmark') is None and _s('Roseman Covered Bridge','landmark')=='bridge' and _s('Old North Bridge and Battle Monument','landmark')=='bridge',

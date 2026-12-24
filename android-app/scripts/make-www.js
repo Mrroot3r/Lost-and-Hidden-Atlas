@@ -22,6 +22,8 @@ const XL_BUILT_IN = ['ny', 'ma', 'vt', 'ct', 'nh', 'nj', 'pa', 'ri', 'me'];
 for (const d of ['vanished', 'mines']) { const src = path.join(site, 'data', d);
   if (fs.existsSync(src)) { fs.mkdirSync(path.join(out, 'data', d), { recursive: true });
     for (const f of fs.readdirSync(src)) if (f === 'index.json' || XL_BUILT_IN.indexOf(f.split('-')[0]) >= 0) fs.copyFileSync(path.join(src, f), path.join(out, 'data', d, f)); } }
+// places outside the Atlas's rule (data/off/<stamp>.json, which the page asks for only when a reader switches them on): small, and built in, so the switch works with no signal
+{ const src = path.join(site, 'data', 'off'); if (fs.existsSync(src)) { fs.mkdirSync(path.join(out, 'data', 'off'), { recursive: true }); for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(out, 'data', 'off', f)); } }
 // the historic pockets: the index, and for the nine states in XL_BUILT_IN their discs (<state>-k-<stamp>.json) and their detail (<state>.json); any other state is fetched by boot.js when the map looks at it, and kept
 const pock = path.join(site, 'data', 'pock');
 if (fs.existsSync(pock)) { fs.mkdirSync(path.join(out, 'data', 'pock'), { recursive: true }); for (const f of fs.readdirSync(pock)) if (f === 'index.json' || (f.endsWith('.json') && XL_BUILT_IN.indexOf(f.slice(0, 2)) >= 0)) fs.copyFileSync(path.join(pock, f), path.join(out, 'data', 'pock', f)); }

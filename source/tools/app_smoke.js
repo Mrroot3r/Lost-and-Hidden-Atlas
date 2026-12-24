@@ -252,6 +252,13 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
   await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#sheet-set'); await page.waitForTimeout(400);
   ok('in the app, "Things to try" lists what only the app has', await page.evaluate(() => { const ids = [...document.querySelectorAll('#try-sec .tryrow')].map(r => r.dataset.id); return ids.includes('photo-place') && ids.includes('blend-off'); }));
   await page.click('#sheet-x');
+  // Places outside the Atlas's rule (December 23, 2026): their file is built into the app, so the switch works with no signal
+  { const asked = []; page.on('request', r => { if (/data\/off\//.test(r.url())) asked.push(r.url()); });
+    const n = await page.evaluate(() => (JSON.parse(document.getElementById('d-sites').textContent).off || {}).n || 0);
+    await page.evaluate(() => window.__atlasSet('offPlaces', true)); await page.waitForFunction(() => window.__atlasNM.sites().some(x => x.off), null, { timeout: 8000 }).catch(() => {});
+    const got = await page.evaluate(() => window.__atlasNM.sites().filter(x => x.off).length);
+    ok('in the app, the places outside the rule come from a file built into it', n > 0 && got === n && asked.length >= 1 && asked.every(u => u.split('/data/off/')[0] + '/' === URL0.replace(/index\.html$/, '')), got + ' of ' + n + '; asked ' + asked.join(' '));
+    await page.evaluate(() => window.__atlasSet('offPlaces', false)); await page.waitForTimeout(300); }
   ok('no script errors', errs.length === 0, errs.join(' | ').slice(0, 300));
   await browser.close(); console.log(fails.length ? fails.length + ' FAILED' : 'app smoke test passed'); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

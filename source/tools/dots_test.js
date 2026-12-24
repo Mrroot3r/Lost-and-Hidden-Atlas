@@ -173,7 +173,7 @@ const { chromium } = require('playwright');
   else ok('(a pin stood apart to tap in the town view)',false);
   // the legend shows the icons
   const leg=await p.evaluate(async()=>{ const t=document.querySelector('#tab-guide,[data-tab="guide"]'); if(t) t.click(); await new Promise(r=>setTimeout(r,400)); const L=document.querySelector('.guide-legend'); return L?{icons:L.querySelector('.legend').querySelectorAll('svg.gl').length,kinds:window.__atlasKinds().all.length,text:L.textContent.slice(0,60),said:/Solid[^.]*standing/.test(L.textContent)&&/Half[^.]*ruins/.test(L.textContent)&&/outline[^.]*nothing left/i.test(L.textContent)&&/dot[^.]*farther out/i.test(L.textContent)}:null; });
-  ok('the legend shows each kind beside its icon, and says what solid, half filled, outline and a dot mean',!!leg&&leg.icons===leg.kinds&&leg.kinds===29&&leg.said,JSON.stringify(leg));
+  ok('the legend shows each kind beside its icon, and says what solid, half filled, outline and a dot mean',!!leg&&leg.icons===leg.kinds&&leg.kinds===34&&leg.said,JSON.stringify(leg));
   await p.evaluate(()=>{ const t=document.querySelector('#tab-map,[data-tab="map"],#tab-list,[data-tab="list"]'); if(t) t.click(); }); await p.waitForTimeout(300);
 
   // ---- a filter: only what passes is painted
@@ -272,6 +272,30 @@ const { chromium } = require('playwright');
     // the heat, when it is chosen, stands in over the same distances as the bubbles would
     await pref(q,'heat',true); await view(q,6,[42.7,-73.8]); await q.waitForTimeout(900); const h6=await over(); await view(q,7,[42.7,-73.8]); await settle(q); const h7=await over();
     ok('heat chosen: at the 100-mile view it is the heat, with no bubbles and no crowd of pins; at the 50-mile view the pins are painted and the heat is gone',h6.heat===1&&h6.n===0&&h6.lone<=5&&h7.heat===0&&h7.lone>500,JSON.stringify({at100:h6,at50:{heat:h7.heat,lone:h7.lone}}));
+    // The heat has a distance of its own (December 23, 2026). The owner, after changing where the bubbles start: "the heat map is broken ... It doesn't work after I
+    // changed the distance settings". It was tied to "Bubbles start at": with that at Never the heat never showed, with it at the 200-mile view only there, and with
+    // the bubbles switched off altogether not at all, though the heat's own switch was on.
+    await pref(q,'dotsFrom',0); await view(q,6,[42.7,-73.8]); await q.waitForTimeout(900); const hn=await over();
+    ok('heat chosen, bubbles at Never: the heat still shows at the 100-mile view',hn.heat===1&&hn.n===0,JSON.stringify(hn));
+    await pref(q,'dotsFrom',5); await view(q,6,[42.7,-73.8]); await q.waitForTimeout(900); const h5=await over();
+    ok('heat chosen, bubbles from the 200-mile view: the heat still shows at the 100-mile view',h5.heat===1,JSON.stringify(h5));
+    await pref(q,'dotsFrom',6);
+    await pref(q,'heatFrom',8); await view(q,8,[42.7,-73.8]); await q.waitForTimeout(900); const h8=await over(); await view(q,9,[42.7,-73.8]); await settle(q); const h9=await over();
+    ok('the heat starts where its own setting says: set to the 20-mile view it is there at 20 miles and gone at 10',h8.heat===1&&h9.heat===0&&h9.lone>100,JSON.stringify({at20:h8.heat,at10:h9.heat,lone:h9.lone}));
+    const tapped=await q.evaluate(async()=>{ window.__atlasMap.setView([42.7,-73.8],8,{animate:false}); await new Promise(r=>setTimeout(r,900)); const h=window.__atlasHeat(); if(!h||!h.hot) return 'no heat';
+      window.__atlasMap.fire('click',{latlng:L.latLng(h.hot[0],h.hot[1])}); await new Promise(r=>setTimeout(r,300)); return document.body.innerText.match(/(One place|\d+ places) around here/)?'said':'silent'; });
+    ok('a tap on the heat says how many places are there, at the heat\'s own distance',tapped==='said',tapped);
+    await pref(q,'heatFrom',6);
+    await pref(q,'cluster',false); await view(q,6,[42.7,-73.8]); await q.waitForTimeout(900); const hc=await over();
+    ok('heat chosen with the bubbles switched off altogether: the heat still shows',hc.heat===1,JSON.stringify(hc));
+    await pref(q,'cluster',true); await view(q,7,[42.7,-73.8]); await settle(q);
+    // Settings: the distance is offered beside the heat's switch, and only while the switch is on
+    await q.click('#lb-opt'); await q.click('#sheet-set'); await q.waitForTimeout(400);
+    const hrow=()=>q.evaluate(()=>{ const e=document.querySelector('#set-heatFrom'); return e?{shown:!!e.offsetParent,val:e.value,opts:[...e.options].map(o=>o.textContent).join('|')}:null; });
+    const r1=await hrow(); ok('Settings: with the heat on, "Heat map starts at" is offered, at the 100-mile view to begin with',!!r1&&r1.shown&&r1.val==='6'&&/100 mi/.test(r1.opts)&&/10 mi/.test(r1.opts),JSON.stringify(r1));
+    await q.evaluate(()=>document.querySelector('#set-heat').click()); await q.waitForTimeout(400); const r2=await hrow();
+    ok('Settings: with the heat off the row is not shown',!r2||!r2.shown,JSON.stringify(r2));
+    await q.evaluate(()=>{ const x=document.querySelector('#sheet-x'); if(x) x.click(); }); await q.waitForTimeout(300);
     await pref(q,'heat',false);
     // a place of the reader's own is a diamond whatever the pins look like
     const mine=await q.evaluate(()=>{ const D=window.__atlasGo.pinDraw, mk=(s,look)=>{ const c=document.createElement('canvas'); c.width=c.height=48; const g=c.getContext('2d'); D(g,s,24,24,false,'#fff','#00f',look,22); return c.toDataURL(); }, own={id:'no-such-place',mine:true,cat:'landmark',st:'standing'};
