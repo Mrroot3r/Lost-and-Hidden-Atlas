@@ -161,11 +161,24 @@ if a[:1]==['--skip']:
     clone,st,ref,kind,why=a[1],a[2].lower(),a[3],a[4],a[5]; sf=os.path.join(W,'.skips'); done=int(open(sf).read().strip() or 0) if os.path.exists(sf) else 0
     if not dry.may_skip(done): sys.exit('This session has set %d listings aside, which is the most one session may. Leave the rest for the next.'%done)
     now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S'); tag=(open(os.path.join(W,'.claim')).read().split()[2] if os.path.exists(os.path.join(W,'.claim')) else 'none')
+    # First into this session's own tools/skip_<four letters>.py, which goes out with its pull request: a session that may not
+    # push to the claims branch (a thread of a project) used to lose the record here. Then to the claims branch as before, where
+    # the session may push there, so that others see it at once.
+    import steady
+    mine=os.path.join(W,'tools','skip_%s.py'%steady.key(os.path.join(W,'.skipkey')))
+    dry.write_skip(mine,'%s:%s'%(st,ref),(kind,now,re.sub(r'\s+',' ',why).strip()[:200])); open(sf,'w').write(str(done+1))
+    print('Set aside for a year: %s %s (%s). It no longer counts as left.'%(st.upper(),ref,kind))
+    print('Recorded in tools/%s, which goes out with your pull request (publish.sh takes it) and counts for every session once that merges.'%os.path.basename(mine))
+    pushed=False; said=''
     for i in range(5):
         lines,par=read_claims(clone)
-        if write_claims(clone,lines+['skip %s:%s %s %s %s %s'%(st,ref,now,tag,kind,re.sub(r'\s+','_',why)[:140])],par,'skip %s:%s'%(st,ref)).returncode==0: open(sf,'w').write(str(done+1)); print('Set aside for a year: %s %s (%s). It no longer counts as left.'%(st.upper(),ref,kind)); sys.exit(0)
+        r=write_claims(clone,lines+['skip %s:%s %s %s %s %s'%(st,ref,now,tag,kind,re.sub(r'\s+','_',why)[:140])],par,'skip %s:%s'%(st,ref))
+        if r.returncode==0: pushed=True; break
+        said=(r.stderr.strip().split('\n') or [''])[-1][:90]
+        if not ('fetch first' in r.stderr or 'non-fast-forward' in r.stderr or '[rejected]' in r.stderr): break      # refused outright ("[remote rejected]"), not beaten to it by another session: asking again changes nothing
         time.sleep(1+i)
-    sys.exit('The record could not be pushed. Say it in your note instead.')
+    print('Also recorded on the "claims" branch, so other sessions see it at once.' if pushed else 'The "claims" branch could not be pushed from this session (%s), so other sessions see the skip when your pull request merges and not before. There is nothing more to do.'%(said or 'no reason given'))
+    sys.exit(0)
 if a[:1]==['--dry']:
     LEAVE='--leave' in a
     if LEAVE: a.remove('--leave')
