@@ -1,0 +1,28 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'airmount-grave-shelter-al':{'built_as':('family grave shelter', 'National Register form'), 'material':('brick; wood', 'National Register form: brick walls, wooden barrel vault roof'), 'style':('Greek Revival', 'the historical marker calls it a Greek Revival style brick structure')},
+ 'alston-cobb-house-grove-hill-al':{'material':('wood', 'National Register form: clapboard'), 'now':('county museum', 'Clarke County Historical Society')},
+ 'buxton-cme-church-morvin-al':{'material':('wood', 'state survey form, about 1990')},
+ 'champion-house-thomasville-al':{'material':('brick; wood', 'National Register form, Thomasville Historic District: brick first story, clapboard second')},
+ 'coffeeville-masonic-lodge-al':{'built_as':('church below, Masonic lodge above', 'state survey form, about 1990 and the National Register study of the county'), 'material':('wood', 'state survey form, about 1990: boards covered with aluminum siding')},
+ 'coleman-bros-store-whatley-al':{'built_as':('general store', 'National Register form, Whatley Historic District'), 'material':('wood', 'National Register form, Whatley Historic District: wood frame')},
+ 'dickinson-house-grove-hill-al':{'material':('wood', 'National Register form'), 'style':('Italianate', 'National Register form')},
+ 'fort-sinquefield-whatley-al':{'built_as':("settlers' log fort", 'National Register form')},
+ 'gainestown-methodist-church-al':{'material':('wood', 'state survey form, about 1990 and a photograph')},
+ 'gainestown-schoolhouse-al':{'built_as':('school', 'National Register form'), 'material':('wood', 'National Register form')},
+ 'hearin-house-gosport-al':{'material':('wood', 'state survey form, about 1990')},
+ 'highway-5-gas-station-thomasville-al':{'built_as':('gas station', 'National Register form, Thomasville Historic District'), 'material':('brick', 'National Register form, Thomasville Historic District')},
+ 'jesse-pickens-pugh-farmstead-al':{'material':('wood', 'National Register form: hand-hewn frame on stone piers')},
+ 'mathews-cabin-turner-corncrib-al':{'material':('log', 'the historical marker and photographs'), 'now':('museum exhibits', 'Clarke County Historical Society')},
+ 'nettles-death-mask-graves-carlton-al':{'built_as':('gravestones', 'National Register form'), 'material':('concrete', 'National Register form: death masks cast in concrete')},
+ 'old-city-jail-jackson-al':{'built_as':('police station and city jail', 'National Register form, Jackson Historic District, and the marker'), 'material':('brick', 'National Register form, Jackson Historic District, no. 56')},
+ 'old-lock-one-salitpa-al':{'built_as':('river lock', 'RuralSWAlabama page and the marker in the park'), 'now':('public park', 'Recreation.gov and the Clarke County Historical Society')},
+ 'pleasant-hill-methodist-church-al':{'material':('wood', 'state register nomination, quoted by RuralSWAlabama')},
+ 'red-shed-blacksmith-thomasville-al':{'built_as':('blacksmith shop', 'National Register form, Thomasville Historic District'), 'material':('wood', 'National Register form, Thomasville Historic District: board and batten')},
+ 'salitpa-methodist-church-al':{'material':('wood', 'state survey form, about 1990 and the state register'), 'style':('Gothic Revival', 'state register of landmarks: Late Victorian: Gothic Revival')},
+ 'suggsville-al':{'fire':('1879 damaged', 'National Register study of Clarke County: a fire in early 1879 destroyed several buildings')},
+ 'whatley-hotel-al':{'built_as':('hotel', 'National Register form, Whatley Historic District'), 'material':('wood', 'National Register form, Whatley Historic District')},
+ 'williams-temple-cme-thomasville-al':{'built_as':('college church', 'the historical marker: erected on the campus in 1909'), 'material':('wood', 'National Register form, Thomasville Historic District')},
+ 'wilson-finlay-house-gainestown-al':{'material':('wood; limestone', 'National Register form: frame house with limestone columns'), 'style':('Greek Revival', 'RuralSWAlabama page calls the house Greek Revival style')},
+}
