@@ -34,25 +34,11 @@ Pictures: thirteen places have one, chosen by looking at what Wikimedia Commons 
 People: present owners' names are left out on purpose, and the state register's scanned files are not linked.
 
 ## Leads
-Thirty-seven more places are researched with sources and pins but not written up; the best are the first rows below. They are enough for a second batch.
+Most of the places left over from this batch are on the map now, and the others are in the table of `notes/etowah_zsun.md`. These rows are still open.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| White Palace Cafe | 504 Broad Street, Gadsden (34.01343, -86.00511) | Building of about 1885 with a black and green enamel front of 1938; now a restaurant | Its hours, and a write-up |
-| Etowah Memorial Bridge | Broad Street over the Coosa, Gadsden (34.01027, -85.99793) | Open concrete arches, 1925 to 1927, a memorial to the county's First World War dead | The engineer, and a write-up |
-| Coats-Thornton House | Coats Bend, east of Gadsden (34.04642, -85.86043) | Two-story house of about 1840 built for Gideon Coats; private, seen from the road | A picture, to say whether its columns stand; the date (1835 to 1844) |
-| Hood House (Woman's Club) | 862 Chestnut Street, Gadsden (34.01382, -86.01429) | National Register house of 1902 to 1904, red brick with tall columns | A write-up |
-| Eleventh Street School | Gadsden (34.01375, -86.01809) | National Register school of 1907 | Its use today, and a write-up |
-| Coca-Cola Bottling Plant | Gadsden (34.0112, -86.0096) | National Register plant of 1929 | The Register form, which is not online |
-| Wall Street district, old city hall, Ritz Theatre and fire station | Alabama City (34.0205, -86.0455) | A mill town's main street of about 1910 to the 1940s; National Register | Brick colors, and a write-up |
-| Printup Hotel, Reich Hotel, St. James Catholic, First Baptist and its bell of 1860 | Downtown Gadsden | Standing buildings of 1887 to 1930, researched with pins | A write-up |
-| Attalla Post Office, Bank of Attalla, First Methodist | Attalla | Standing buildings of 1903 to 1931 within or beside the downtown entry | A write-up |
-| Old Harmony, Garner and Southern Hill cemeteries | Southside and Gadsden | Graveyards of the 1820s to 1840s | What the old stones look like |
-| Stone railroad culverts and grade | Altoona (34.02794, -86.32225 and 34.03611, -86.30297) | Cut stone of about 1900 to 1904 on the Birmingham Mineral line | Whether they can be seen from public ground |
-| Walnut Grove jail; Campbell Gap Road bridge; Turkey Town well; Keener voting house | West and north of the county | Small old places with pins and sources | Dates or a picture for each |
 | Shinbone Ridge ore diggings | Gadsden (34.02766, -85.99782) | Iron ore trenches, 1850 to the early 1900s, plain on the laser survey | Who owns the ridge |
-| Wesson's mill and William Lay's first power plant | Big Wills Creek near Attalla | Mill foundation and dam remains photographed in 2011, dam of 1902 to 1903 | The exact spot and any public view; it is on private land |
-| Seven Cedars | Fourth Street NW, Attalla | Two-story house of 1870 on the state register | Which building it is: two map points disagree |
 | Tuberculosis hospital of 1926 | 3001 Scenic Highway, Gadsden | Already a lead in `notes/sanat_south3_tkzd.md` | See there |
 | Black churches of the 1870s to 1890s (Sweet Home, Friendship, St. John, Grant's Chapel) | Gadsden | Old congregations named in a booklet of 1938 | The age of every present building |
 
