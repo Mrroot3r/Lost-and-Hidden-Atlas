@@ -1,0 +1,5 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'andover-carnegie-library-ny':{'cost':('$4,750', "Allegany County Historical Society's transcription of the Andover News of May 23, 1913, read in a browser: the public reception for the opening of the library's new home was held on the Tuesday evening before, people entering the completed building for the first time. It gives no day the work began."), 'floors':('1', "Allegany County Historical Society's transcription of the Andover News of May 23, 1913, read in a browser: the public reception for the opening of the library's new home was held on the Tuesday evening before, people entering the completed building for the first time. It gives no day the work began."), 'material':('brick', "Allegany County Historical Society's transcription of the Andover News of May 23, 1913, read in a browser: the public reception for the opening of the library's new home was held on the Tuesday evening before, people entering the completed building for the first time. It gives no day the work began.")},
+}
