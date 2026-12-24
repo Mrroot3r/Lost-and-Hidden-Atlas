@@ -33,16 +33,16 @@ Pictures: eighteen places have a picture chosen by looking at what Wikimedia Com
 Private houses: the names of present owners are left out on purpose. The Alabama Register's scanned files give owners' names and telephone numbers, so they are not linked.
 
 ## Leads
-Places read about while doing this batch and not added. The first eight rows, 74 places, were researched in full, with quotes, links and pins, and are being kept for the next batches in this county.
+Places read about while doing this batch and not added. The first eight rows were researched in full, with quotes, links and pins, and are being kept for the next batches in this county: 74 places at first, 52 after the second batch (`calhn_rmvd`) took 22.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Caldwell, Wikle Drug, Security Bank, Kress, Bank of Anniston, Bagley-Cater, Montgomery Ward and Masonic Hall buildings; Trailways station of the Freedom Riders; Dr. Thomas Drug Store; Poland Soap Works; Lyric Theatre; Nonnenmacher Bakery and House; West Fifteenth Street | Downtown Anniston | Stores, banks and a theatre of 1883 to 1930, each with a Register form or a marker | Little; downtown is on the map as one entry already |
-| Southern Railway Station; L&N Freight House; Glen Addie fire hall of 1885; Saint Paul's Methodist Episcopal; Mount Zion Baptist; Noble Monument; Doughboy | Anniston | Station of 1925, still in use; freight house of the 1880s; first firehouse in town; two stone churches; monuments of 1895 and 1922 | Whether the fire hall is still empty |
-| McKleroy House (Hotel Finial), Noble Cottage, Noble-McCaa-Butler, Hamilton, Kilby, Huger, William Noble, Lansing T. Smith and Glover houses; Tyler Hill; Glenwood Terrace; East Anniston | Anniston | Mansions and house streets of 1882 to 1936 | Little |
-| Remington Hall (murals by prisoners of war), Fire Station Building 69, Silver Chapel, recreation center, warehouses and coal trestle, Monteith Amphitheater, magazines, post cemetery | Fort McClellan | 1917 to 1941, most from the 2006 forms | Whether the murals survive; who has the fire station |
-| St. Luke's Episcopal, the public square, Old Tavern, train depot of 1868, city cemetery, the Magnolias, Woods-Crook-Tredaway, Snow-Felgar, Old Jail House, Angle Hall, old post office, Old City Hall, Eastwood School | Jacksonville | 1832 to 1940 | Little |
-| Railway depot of 1884, downtown, Dodson Memorial Presbyterian, First United Methodist, Cooper, Gunnels-Wingo and Clardy houses, old stadium, city cemetery | Oxford | 1849 to 1934 | The depot's Register form (100011947) is not online yet |
+| Wikle Drug, Security Bank, Kress, Bank of Anniston, Bagley-Cater, Montgomery Ward and Masonic Hall buildings; Poland Soap Works; Lyric Theatre; Nonnenmacher House; West Fifteenth Street | Downtown Anniston | Stores, banks and a theatre of 1883 to 1930, each with a Register form or a marker | Little; downtown is on the map as one entry already |
+| Mount Zion Baptist; Noble Monument; Doughboy | Anniston | Church of 1890 to 1894; monuments of 1895 and 1922 | Little |
+| Hamilton, Kilby, Huger, William Noble, Lansing T. Smith and Glover houses; Glenwood Terrace; East Anniston | Anniston | Mansions and house streets of 1882 to 1936 | Little |
+| Silver Chapel, recreation center, warehouses and coal trestle, Monteith Amphitheater, magazines, post cemetery | Fort McClellan | 1917 to 1941, most from the 2006 forms | Little |
+| The Magnolias, Woods-Crook-Tredaway, Snow-Felgar, Old Jail House, Angle Hall, old post office, Old City Hall, Eastwood School | Jacksonville | 1832 to 1940 | Little |
+| First United Methodist, Cooper, Gunnels-Wingo and Clardy houses, old stadium, city cemetery | Oxford | 1849 to 1934 | Little |
 | Downtown Piedmont, Dailey-McCollister-Roberts Home, First United Methodist, First Presbyterian; Calhoun County Training School at Hobson City | Piedmont, Hobson City | 1851 to 1943 | Little |
 | Borders-Blackmon House, Dogwood at White Plains, Union Grove Cemetery, Pelham-Bush Cemetery, Crook Cemetery | Out in the county | The two houses are credited to the enslaved builders Lev and Griff Borders | Little |
 | Fire Station No. 4 | Anniston, 33.66352, -85.83866 | Rough stone, 1935, with its tablet | The back seems to have lost its roof: a look from the street |
