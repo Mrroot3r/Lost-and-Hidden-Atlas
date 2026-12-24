@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'autauga-place-autaugaville':('', '2026-12-24', 'All the pictures show the Lassiter House, another house', 3),
+ 'billy-johnson-place-pine-flat':('', '2026-12-24', "The one picture is a person's", 3),
+ 'coe-fay-house-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cook-frazier-house-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'david-hall-house-prattville':('', '2026-12-24', 'The one picture near is of the Methodist church', 3),
+ 'fay-grouby-house-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-methodist-church-prattville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/First_Methodist_Prattville_March_2010.jpg/960px-First_Methodist_Prattville_March_2010.jpg', 900, 675, 'Chris Pruitt', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Methodist_Prattville_March_2010.jpg', '2026-12-24', 'pin+name'),
+ 'first-presbyterian-church-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hunts-alley-shotgun-houses-prattville':('', '2026-12-24', 'The courthouse, the old courthouse, the gin factory and the Miles-Ellis-Barnes House, not the row', 3),
+ 'johnson-rawlinson-house-pine-flat':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'jones-school-autauga':('', '2026-12-24', 'Schools of the name Jones in other places, and people', 3),
+ 'miles-ellis-barnes-house-prattville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Court_St._Prattville_Match_2010.jpg/960px-Court_St._Prattville_Match_2010.jpg', 900, 675, 'Chris Pruitt', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Court_St._Prattville_Match_2010.jpg', '2026-12-24', 'pin'),
+ 'moncrief-store-prattville':('', '2026-12-24', 'The nearest pictures show the old courthouse, the gin factory and West Main Street, not this corner', 3),
+ 'montgomery-dominick-house-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'myrick-chapel-marbury':('', '2026-12-24', 'All the pictures show the cemetery of the Confederate Memorial Park', 3),
+ 'old-harmony-cemetery-winslow':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-kingston-cemetery-autauga':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'robinson-dejarnette-cemetery-booth':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'smith-pratt-cooper-house-prattville':('', '2026-12-24', 'The one picture is another house, Mulbry Grove, 280 m away', 3),
+ 'spigener-house-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'taylor-family-cemetery-autaugaville':('', '2026-12-24', 'Taylor graves in Kentucky, Virginia, London and Bangkok, not this one', 3),
+ 'ward-chapel-ame-church-prattville':('', '2026-12-24', 'The near pictures show the Methodist church and the courthouse; the others are churches of like name in other towns', 3),
+ 'wilkinson-avant-house-prattville':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'ww-carter-home-billingsley':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
