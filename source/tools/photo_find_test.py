@@ -355,4 +355,31 @@ ok('every source has a name a reader is shown',pf.source_of(loc)=='Library of Co
 m3=pf.merge({'a-place':[row[0],900,600,'Pat','CC BY 4.0',row[5],'Some article'],'c-place':[row[0],900,600,'Pat','CC BY 4.0',row[5],'']},{'a-place':own,'b-place':loc,'c-place':loc},{'a-place','b-place','c-place'})
 ok('the owner\'s own photograph is shown in place of an article\'s picture',m3['a-place'][0]==own[0] and m3['a-place'][3]=='mrrooterBOTG',m3.get('a-place'))
 ok('a Library of Congress picture fills a place that has none, and does not push out one that has',m3['b-place'][0]==loc[0] and m3['c-place'][0]==row[0],[m3.get('b-place'),m3.get('c-place')])
+# ---- a look at a place the built place data does not have yet (December 23, 2026). After tools/resync.sh the workspace's build is main's,
+#      and a session's own new places are in its list but not in build/sites.json until the data is built again. "look" answered
+#      "<id> is not a place id" for each of them and found nothing; "new" had always built the data first.
+il=getattr(pf,'in_lists',None); d5=tempfile.mkdtemp()
+open(os.path.join(d5,'data_zz_abcd.py'),'w').write("BATCH={'key':'zz_abcd'}\nPLACES=[N('old-mill-somewhere','Old Mill'),dict(was='lm-old-mill')]\n")
+ok('a place list that holds an id can be asked for it',callable(il) and il('old-mill-somewhere',d5) is True)
+ok('an id no list holds, and one that is only the start of another, are not found',callable(il) and il('zzz-not-a-place',d5) is False and il('old-mill',d5) is False)
+built=[]; looked=[]; keep=(pf._sites,getattr(pf,'rebuild',None),pf.look,il,pf._myfile)
+NEWP=dict(LYN,id='old-mill-somewhere')
+try:
+    pf._sites=lambda: ([NEWP] if built else [])+[LYN]; pf.rebuild=lambda: built.append(1); pf.look=lambda s,record=None: looked.append(s['id']); pf._myfile=lambda: None
+    pf.in_lists=lambda i,folder=None: i=='old-mill-somewhere'
+    buf=io.StringIO()
+    with contextlib.redirect_stdout(buf): pf.main(['look','old-mill-somewhere','lynde'])
+    out5=buf.getvalue()
+    ok('a look at a place that is in a list but not in the built data builds the data again, once, and then looks',built==[1] and looked==['old-mill-somewhere','lynde'],(built,looked,out5[-200:]))
+    ok('and says why, so the half minute is not a mystery','build/sites.json' in out5 and 'resync' in out5 and 'is not a place id' not in out5,out5[-300:])
+    built.clear(); looked.clear(); buf=io.StringIO()
+    with contextlib.redirect_stdout(buf): pf.main(['look','zzz-not-a-place','lynde'])
+    ok('an id that no list holds builds nothing: it is not a place id, and the others go on',built==[] and looked==['lynde'] and 'zzz-not-a-place is not a place id' in buf.getvalue(),(built,looked,buf.getvalue()[-200:]))
+    pf._sites=lambda: [LYN]; built.clear(); looked.clear(); buf=io.StringIO()
+    with contextlib.redirect_stdout(buf): pf.main(['look','old-mill-somewhere'])
+    ok('a place the build still does not bring in is named, with what to run',built==[1] and looked==[] and 'old-mill-somewhere' in buf.getvalue() and 'all.sh' in buf.getvalue(),buf.getvalue()[-300:])
+finally:
+    pf._sites,pf.look,pf._myfile=keep[0],keep[2],keep[4]
+    if keep[1] is not None: pf.rebuild=keep[1]
+    if keep[3] is not None: pf.in_lists=keep[3]
 print(f'{len(fails)} FAILED' if fails else 'photo_find test: all checks passed'); sys.exit(1 if fails else 0)
