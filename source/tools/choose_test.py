@@ -71,6 +71,25 @@ ok('an apostrophe written two ways still matches',"O'Bannon Homestead" not in na
 g2=dry.gaps([{'ref':'8','n':'Hyde Park','k':'district','town':'E','county':'X','lat':39.0,'lon':-93.0}],AT+[{'id':'hp','name':'Hyde Park','name2':'','reg':'r1','lat':39.0,'lon':-93.2}],'r1')
 ok('the same name 17 km away is another place: still a gap',len(g2)==1,g2)
 ok('a listing that belongs to another region is left to that region','Depot' not in names,names)
+# ---- nearness alone is not having it (December 23, 2026). Any Atlas place within 300 m used to hide a listing, whatever either was
+# called. In a downtown that hid most of what was left: in Mobile the firehouse, the city hospital and the Conde-Charlotte House
+# were all "on the Atlas" because a church or a hotel stood a block away; in Missouri it hid 348 buildings, the Fox Theater among them.
+# A place near a listing is that listing when it stands on its very point, when the names agree, or when it cites its number.
+def L(n,dm=0.0,k='building',town='Mobile',ref='90000001'): return {'ref':ref,'n':n,'k':k,'town':town,'county':'Mobile','lat':30.69+dm/111200.0,'lon':-88.04}
+def P(name,name2='',cat='civic',town='Mobile',links=()): return {'id':'p','name':name,'name2':name2,'reg':'al','cat':cat,'town':town,'lat':30.69,'lon':-88.04,'links':[list(x) for x in links]}
+def left(l,*places): return [x['n'] for x in dry.gaps([l],list(places),None)]
+ok('another building a block from an Atlas place is a gap',left(L('Pincus Building',100),P('Van Antwerp Building'))==['Pincus Building'],left(L('Pincus Building',100),P('Van Antwerp Building')))
+ok('and so is one next door',left(L('Dahm House',33),P('Scottish Rite Temple, Mobile'))==['Dahm House'])
+ok('a listing whose point is the Atlas place\'s own spot is that place, whatever it is called',left(L('Mobile City Hall',12),P('Old City Hall and Southern Market','History Museum of Mobile'))==[])
+ok('near by, a name that says the same thing in other words is the same place',left(L('Bragg-Mitchell House',120),P('Bragg–Mitchell Mansion'))==[] and left(L('U.S. Marine Hospital',28),P('United States Marine Hospital'))==[] and left(L('Scottish Rites Temple',26),P('Scottish Rite Temple, Mobile'))==[])
+ok('a name the Atlas keeps in brackets counts',left(L('Magee, Jacob, House',50,town='Kushla'),P('Magee Farm (Jacob Magee House)',town='Kushla'))==[] and left(L('Wills, William B., House',22,town='Eutaw'),P('Sipsey (William B. Wills House)',town='Eutaw'))==[])
+ok('two telling words in common are enough when each name has more',left(L('Williamson, James Spullock, House',86,town='Sandy Ridge'),P('Merry Oaks, the James S. Williamson House',town='Sandy Ridge'))==[])
+ok('the town\'s own name and the words every building shares are not agreement',left(L("Mobile Seamen's Club Building",200),P('Mobile City Hall'))!=[] and left(L('First National Bank',49),P('First Baptist Church'))!=[] and left(L('Guntersville Post Office Building',167,town='Guntersville'),P('Marshall County Courthouse, Guntersville',town='Guntersville'))!=[])
+ok('one shared word among others is not agreement a block away',left(L('Jones, William C., House',178,town='Eutaw'),P('Shadowlawn (William Peter Webb House)',town='Eutaw'))!=[] and left(L('Collins-Robinson House',243),P('Collins-Marston House'))!=[] and left(L('Hundley Rental Houses',64,town='Huntsville'),P('Oscar Hundley House',town='Huntsville'))!=[])
+ok('but it is next door, where the two are the same building',left(L('Jude, George, House',17,town='Huntsville'),P('Jude-Crutcher House',town='Huntsville'))==[] and left(L('Twin Beach AME Church',21,town='Fairhope'),P('Twin Beech A.M.E. Zion Church',town='Fairhope'))==[])
+ok('a place that cites the listing\'s own number has it, pin and name aside',left(L('Urguhart House',800,ref='82002041'),P('Clemens Place',links=[('The nomination','https://npgallery.nps.gov/GetAsset/82002041_text')]))==[] and left(L('Urguhart House',800,ref='82002041'),P('Clemens Place',links=[('Another form','https://npgallery.nps.gov/GetAsset/82002099_text')]))!=[])
+ok('a town\'s district is had when the Atlas has the town there, under any name',left(L('Church Street East Historic District',210,k='district'),P("Lower Dauphin Street (Mobile's old main street)",cat='town'))==[])
+ok('and not because one of its buildings is on the map, even one that cites the district\'s form',left(L('Downtown Anniston Historic District',53,k='district',town='Anniston',ref='91000662'),P('Calhoun County Courthouse',cat='gov',town='Anniston',links=[('The district','https://npgallery.nps.gov/GetAsset/91000662_text')]))!=[])
 ok('few gaps means dry: the limit is eight',dry.is_dry(7) and not dry.is_dry(8))
 # ---- by county: a region is too big a piece to call dry (Kansas City's own county had 79 listings left while the counties
 # round it had none), so what is left is counted county by county, and a session is sent to the nearest county with enough
@@ -98,4 +117,4 @@ g=dry.gaps(NR,AT,None,skip={'3'})
 ok('a listing set aside leaves the count',sorted(x['n'] for x in g)==['Depot','First Church'],[x['n'] for x in g])
 ok('a session may set aside forty listings and no more',dry.may_skip(39) and not dry.may_skip(40))
 ok('the four reasons',dry.KINDS==('gone','nosource','notwanted','onatlas'))
-print(f'{len(fails)} FAILED' if fails else 'choose test: 38 checks passed'); sys.exit(1 if fails else 0)
+print(f'{len(fails)} FAILED' if fails else 'choose test: 50 checks passed'); sys.exit(1 if fails else 0)

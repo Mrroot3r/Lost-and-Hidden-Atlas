@@ -6,7 +6,11 @@
    python3 tools/gaps.py mo --districts 12        the historic districts left in the state, a town's own centre first (the towns job)
 Run it BEFORE researching, right after the claim (tools/choose.py prints the same table for the state it drew). It takes
 under a minute and stands in for the comparison several sessions wrote for themselves; one spent an hour on it.
-A listing counts as left when no Atlas place is within 300 m of its point and none of the same name is within 3 km.
+A listing counts as left unless the Atlas has it: a place of the same name within 3 km; a place on the listing's own point
+(15 m); a place within 300 m whose name agrees with it once the words every building shares and the town's name are taken
+out (all of one name's words among the other's, or two in common; one is enough within 50 m); for a district, the town's own
+entry within 300 m; or a place within 3 km that cites the listing's reference number. Being near another place is not having
+it (until December 23, 2026 it was, and in a downtown that hid most of what was left). The rule is has() in tools/dry.py.
 Archaeological sites are left out. Fewer than eight left in a county: do not start there. Counties marked DRY were given
 up by a session in the last thirty days (tools/choose.py --dry) and are passed over.
 The Register is not the only source (a town's walking tour, Clio, a county survey, the old town centres start.py

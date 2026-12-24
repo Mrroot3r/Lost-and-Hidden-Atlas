@@ -18,8 +18,21 @@ import re, math, datetime, unicodedata
 LIMIT=8          # fewer Register listings left than this, and the region is dry
 DAYS=30          # a dry mark lapses after this many days: places get listed, sources come back, a session may know better
 REDRAWS=2        # how many times one session may give ground up and draw again
-NEAR_M=300       # an Atlas place this close to a listing's point is taken to be that listing
+NEAR_M=300       # an Atlas place this close to a listing's point is that listing WHEN ITS NAME AGREES (agree() below). Nearness alone
+                 # counted until December 23, 2026, and in a downtown it hid most of what was left: 320 listings in Alabama, 532 in Missouri
 NAME_M=3000      # and so is one of the same name within this distance (Register points are often a few hundred metres off)
+SPOT_M=15        # an Atlas place on the listing's own point is that listing whatever it is called: check.py refuses a second entry this close
+CLOSE_M=50       # next door, where the two are one building: a single telling word in common is enough
+# The words a building's name shares with every other building's. What is left of a name when these and the town's own name are
+# taken out is what tells it from its neighbours: "Marine" in "U.S. Marine Hospital", nothing at all in "First National Bank".
+PLAIN=frozenset('''house home homestead residence cottage cabin church chapel cathedral meetinghouse meeting building block row school schoolhouse hall hotel inn tavern bank store shop market
+station depot mill farm farmstead barn bridge cemetery historic district site company co inc corporation street st avenue ave road rd lane place no number first second third fourth saint
+mount mt north south east west end new city county town township village state united states us national american public library office post court courthouse jail lodge temple masonic memorial park
+square commercial comercial residential downtown main boundary increase decrease methodist baptist presbyterian episcopal catholic lutheran christian congregational reformed ame zion african union trinity
+hospital theatre theater opera club factory warehouse plant work apartment flat complex museum center centre college university academy institute campus high elementary grade fire firehouse
+engine railroad railway passenger freight terminal federal government municipal community brother son mansion estate plantation ranch garage service gas filling exchange armory auditorium
+dormitory gymnasium stadium tower water light lighthouse dam canal lock fort camp mission parish rectory parsonage manse convent monastery seminary synagogue congregation society association
+room jr sr dr mr mrs gov governor general colonel col captain capt judge rev the and of at on in by for old former ruin remain'''.split())
 
 def _t(s):
     try: return datetime.datetime.strptime(s,'%Y%m%dT%H%M%S').replace(tzinfo=datetime.timezone.utc)
@@ -54,6 +67,34 @@ def _words(name):
 
 def _m(a,b,c,d): return math.hypot((a-c)*111200,(b-d)*111200*math.cos(math.radians(a)))
 
+def _telling(name,*towns):
+    """what tells a name from its neighbours: its words (brackets and all, a plural as its singular, initials dropped) without the
+    plain words and without the words of the towns given"""
+    def tok(x):
+        s=''.join(' ' if unicodedata.category(c)[0] in 'PZ' else c for c in re.sub('[\'\u2018\u2019]','',x or ''))      # a dash of any kind parts two words
+        s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
+        return frozenset(w[:-1] if len(w)>3 and w.endswith('s') and not w.endswith('ss') else w for w in re.findall(r'[a-z0-9]+',s) if len(w)>1 or w.isdigit())
+    t=tok(name)-PLAIN
+    for tn in towns: t=t-tok((tn or '').split(',')[0])
+    return t
+def agree(a,b):
+    """two sets of telling words that name one place: all of one among the other's, or two in common"""
+    return bool(a) and bool(b) and (a<=b or b<=a or len(a&b)>=2)
+def has(r,near):
+    """why the Atlas has listing r, given the Atlas places within NAME_M of it as (metres, place) pairs, or '' when it does not.
+    Nearness alone is not having it: a place near a listing is that listing when it stands on its point, when its name agrees,
+    when it is the town a district belongs to, or when it cites the listing's own reference number."""
+    ref=str(r.get('ref','')); district=r.get('k')=='district'
+    for d,s in sorted(near,key=lambda x:x[0]):
+        if d<=SPOT_M: return 'on its point: '+str(s.get('name',''))
+        if d<=NEAR_M:
+            a=_telling(r.get('n',''),r.get('town'),s.get('town')); b=_telling('%s %s'%(s.get('name',''),s.get('name2','')),r.get('town'),s.get('town'))
+            if agree(a,b) or (d<=CLOSE_M and a&b): return 'the name agrees: '+str(s.get('name',''))
+            if district and s.get('cat')=='town': return 'the town is on the Atlas: '+str(s.get('name',''))
+        # a building inside a district cites the district's form, so a cited number says nothing about a district
+        if not district and len(ref)>=6 and any(re.search(r'(?<!\d)'+re.escape(ref)+r'(?!\d)',str(u)) for x in (s.get('links') or []) for u in x[1:2]): return 'cites its number: '+str(s.get('name',''))
+    return ''
+
 def gaps(register,atlas,region,skip=()):
     """Register listings (dicts with n, k, lat, lon, town, county) that fall in `region` and that the Atlas does not have.
     A listing falls in the region of the nearest Atlas place; with no Atlas place within 150 km it is in none."""
@@ -65,11 +106,11 @@ def gaps(register,atlas,region,skip=()):
             if abs(s['lat']-r['lat'])>1.4: continue
             d=_m(r['lat'],r['lon'],s['lat'],s['lon'])
             if d<bd: bd=d; best=s
-            if d<=NAME_M: near.append(s)
+            if d<=NAME_M: near.append((d,s))
         if region is not None and (best is None or bd>150000 or best['reg']!=region): continue
-        if bd<=NEAR_M: continue
-        w=_words(r['n']); names=[n for n in [_words(s.get('name','')) for s in near]+[_words(s.get('name2','')) for s in near] if n]
+        w=_words(r['n']); names=[n for n in [_words(s.get('name','')) for d,s in near]+[_words(s.get('name2','')) for d,s in near] if n]
         if w and any(w<=n or (len(n)>=2 and n<=w) for n in names): continue      # the same name within NAME_M: the Atlas has it, its pin is elsewhere
+        if has(r,near): continue
         out.append(dict(r,far=int(min(bd,9e8))))
     return out
 
