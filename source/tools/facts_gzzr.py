@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'allred-house-troy-al':{'floors':('2', 'the marker of 2012: two story I house'), 'material':('wood', 'the marker of 2012: hand-hewn post and beam construction'), 'style':('Greek Revival', 'the marker of 2012')},
+ 'brundidge-old-city-hall-al':{'built_as':('city hall, police station and jail', 'the marker of 2025'), 'fire':('1990 damaged', 'the marker of 2025 says the interior was destroyed by fire in 1990'), 'floors':('2', 'photographs of 2025 show two stories'), 'material':('brick', 'the state survey form of 2001 (brick with cast stone bases and capitals) and photographs of 2025'), 'now':('theater', 'the marker of 2025')},
+ 'china-grove-general-store-al':{'built_as':('general store and filling station', 'the fire insurance map of April 1949'), 'material':('wood', 'the photograph of December 17, 2021 on the marker page')},
+ 'clay-hill-church-pronto-al':{'material':('wood', 'photographs of 2019 in the state register file')},
+ 'college-street-historic-district-troy-al':{'material':('wood; stucco; brick', 'the National Register form of 1976'), 'style':('Queen Anne; Second Empire; Classical Revival; Mission; Gothic Revival', 'the National Register form of 1976')},
+ 'concord-primitive-baptist-china-grove-al':{'material':('wood', 'the state register file of 2024')},
+ 'johnston-peanut-butter-mill-brundidge-al':{'built_as':('peanut oil company office', 'the state survey says it was the offices for the Johnston Oil Co.'), 'floors':('2', 'the photographs in the state register file show two stories'), 'material':('wood', 'the state register file and its photographs: white weatherboard'), 'now':('museum', 'the state register file of 2011')},
+ 'little-oak-methodist-church-al':{'material':('wood', 'the state register file: wood frame on brick piers'), 'style':('Gothic Revival', 'the state register')},
+ 'old-pioneer-village-troy-al':{'fire':('2023-04-07 ruin', 'Abandoned Alabama: nine log cabins burned to the ground on April 7, 2023'), 'material':('log', 'Abandoned Alabama calls them authentic log cabins')},
+ 'orion-baptist-church-al':{'cost':('$1,200', 'the church history form of 1908: Present Building in 1857 $1200')},
+ 'pea-river-rosenwald-school-brundidge-al':{'built_as':('school for Black children', "the state's list of historic African American schools"), 'cost':('$2,800', "the state's list of historic African American schools")},
+ 'pioneer-museum-of-alabama-troy-al':{'material':('log; wood', "the museum's page on its grounds"), 'now':('museum', "the museum's own page")},
+ 'rock-building-troy-al':{'built_as':('community activities building', "the city's survey of 2012: originally designated the Pike Activities Building"), 'fire':('? damaged', "the city's survey of 2012: the eastern half of the second floor was damaged by a fire set by an employee, no date given"), 'floors':('2', "the city's survey of 2012"), 'material':('stone', "the city's survey of 2012: native ironstone")},
+ 'rodgers-school-goshen-al':{'material':('wood', 'a photograph of 2010 on the marker page shows white weatherboard'), 'now':('community center', 'the marker of 1995')},
+ 'solomon-siler-house-orion-al':{'floors':('2', 'the same photographs'), 'material':('wood', 'photographs of 1935 and about 2011 in the state register file of the Allred House')},
+ 'tennille-mill-ruins-old-mill-store-al':{'built_as':('grist mill', 'the state survey'), 'material':('concrete; wood', 'the state survey names cement and wooden remains of the dam and mill house')},
+ 'troy-masonic-temple-al':{'built_as':('Masonic lodge over a post office', "the city's survey file: post office on the first floor until 1912"), 'floors':('3', "the city's survey of 2012: three stories and an attic"), 'masonic':('lodge', 'built as the Masonic Temple, with the square and compass in the gable (city survey of 2012)'), 'material':('brick', "the city's survey of 2012: two types of pressed, red brick"), 'style':('Richardsonian Romanesque', "the city's survey of 2012")},
+ 'troy-water-tower-1895-al':{'material':('steel', "the city's brochure of 2019: riveted, steel-plated tower")},
+ 'tuskegee-airmen-hangar-troy-al':{'built_as':('army airfield hangar', 'the marker of 2018'), 'material':('metal', "the city's application of 2017 says aluminum and steel"), 'now':('airport hangar', "the city's application of 2017")},
+ 'union-springs-primitive-baptist-brundidge-al':{'material':('wood', 'the state register file of 1997 and a photograph of 2019')},
+ 'williams-chapel-church-within-a-church-al':{'material':('brick; wood', 'the marker of 2021: a solid brick enclosure over the 1860 wooden building')},
+ 'youngblood-mill-pond-al':{'built_as':('grist mill and sawmill', 'the state survey'), 'height':('15 ft', "the National Inventory of Dams gives the dam's height as 15 feet"), 'material':('concrete; earth; wood', 'the state survey: concrete spillway, wooden mill house; the federal dam list: earth dam')},
+}
