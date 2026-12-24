@@ -1,0 +1,50 @@
+from data_b import N
+from data_ma import W
+BATCH={'key':'leads_tfyz','label':'Leads settled: a Wisconsin octagon barn, a Texas jail, Fresno warehouses and a recut stone in Troy','added':'2026-12-24 09:54'}
+FM='https://npgallery.nps.gov/NRHP/GetAsset/NRHP/'
+PLACES=[
+N('elmo-holt-octagonal-barn-hollandale','Elmo Holt Octagonal Barn','Hollandale','wi','barn','standing',42.89017,-89.95445,'exact','view','drive','',
+ '1876–',
+ 'The state\'s own study of round and many-sided barns calls this the oldest dated one still standing in Wisconsin: it was built in 1876, decades before the round barn craze of the 1900s and 1910s. Octagon barns were then a new idea, spread by farm writers in the 1870s.',
+ 'An eight-sided barn about 42 feet across, with white metal siding, a roof in eight sections rising to a louvered cupola. A survey of 2017 found it fixed up, in good order and in use. Interior not checked.',
+ 'The oldest dated many-sided barn in Wisconsin.',
+ '7234 State Highway 191, on the north side of the road about a mile north-west of Hollandale. A private farm: look from the road and do not go up the drive.',
+ [['National Register: Wisconsin Centric Barns (statewide study)',FM+'64501218_text'],
+  ["Dale J. Travis: round and polygonal barns of Wisconsin",'https://www.dalejtravis.com/rblist/rbwi.htm']],
+ brick='no',bcol='none'),
+N('sutton-county-jail-sonora-tx','Old Sutton County Jail','Sonora','tx','jail','standing',30.57283,-100.64417,'area','view','drive','',
+ '1891–',
+ 'Sutton County was organized in 1890, and one of the first things the commissioners did was order a jail. The Pauley Jail Building and Manufacturing Company of St. Louis put it up between February and September 1891, under the eye of Judge J. L. Dunagan. The jailer lived in the building with his prisoners. The first man locked up was John Denson, a gambler and gunman and a cousin of the outlaw John Wesley Hardin. It is a Recorded Texas Historic Landmark (1975).',
+ 'A two-story jail of local stone, a short walk from the 1891 courthouse. What it is used for now, and whether it ever opens, was not found. Interior not checked.',
+ 'A cousin of John Wesley Hardin was its first prisoner.',
+ 'On East Oak Street west of North Prospect Avenue, at or near 300 East Oak, where the state marker stands. Look from the street.',
+ [['Historical Marker Database: Sutton County Jail','https://www.hmdb.org/m.asp?m=117986']],
+ brick='some',bcol='red',builder='Pauley Jail Building and Manufacturing Co.',archw='State marker: the commissioners hired the Pauley Jail Building and Manufacturing Co. of St. Louis to put it up'),
+N('warehouse-row-fresno','Warehouse Row','Fresno','ca','industry','standing',36.73622,-119.78153,'area','view','walk','',
+ '1903–1910',
+ 'Three brick buildings went up beside the Santa Fe tracks in the first decade of the 1900s, as Fresno grew into a farm capital. The Wormser furniture warehouse was built for the Wormser Furniture Company, founded in 1903 (the warehouse is dated 1903 to 1904 by one page of Historic Fresno and 1909 by another). The Western Meat Company packing plant of 1910 passed to Swift and Company in 1932, turned to turkeys in 1945 and was the hub of the valley\'s turkey trade until Swift left in 1960. The third, the Consumers Ice Company of 1903, was once called the largest ice plant on the Pacific coast; its brick parts were declared unsafe and pulled down in August 2008, and only its concrete section of 1928 is left.',
+ 'Two long brick warehouses with arched windows trimmed in brick, on P Street. The Wormser building has stepped parapets on its gable ends and inside, by its description, a trussed ceiling spanning fifty feet, skylights and a freight elevator. The city\'s report of 2019 says both stand, as offices and businesses.',
+ 'Brick warehouses of the furniture, meat and ice trades.',
+ 'At 744 to 764 P Street, between Inyo and Mono streets in downtown Fresno. The buildings are offices: look from the street.',
+ [['Historic Fresno: Warehouse Row Buildings','https://historicfresno.org/nrhp/warehous.htm'],
+  ['Historic Fresno: Consumers Ice Company','https://www.historicfresno.org/lrhr/003a.htm'],
+  ['Historic Fresno: Western Meat Company','https://www.historicfresno.org/lrhr/003b.htm'],
+  ['City of Fresno, Historic Preservation Commission item 19-1165 (2019)','https://agendas.fresno.gov/en/legislation/id19-1165-9227']],
+ brick='yes',bcol='red',conf='mixed'),
+N('pink-parker-booth-stone-troy','Pink Parker\'s gravestone, once a monument to John Wilkes Booth','Troy','al','curio','standing',31.82038,-85.96852,'area','public','walk','',
+ '1906; recut 1921–',
+ 'Joseph Pinkney "Pink" Parker, a Confederate veteran of Troy, hated Abraham Lincoln all his life. On April 15, 1906 he put up a stone shaft about three feet tall that read "Erected by Pink Parker in honor of John Wilks Booth for killing Old Abe Lincoln." The county would not have it at the courthouse, so it stood in his own front yard facing Madison Street. Around 1920 the national papers found it and called it the only monument to an assassin on American soil, and letters poured in demanding it come down. Parker died in December 1921. His sons had the stone taken to a monument works, where the words about Booth were ground away, and it became his own headstone.',
+ 'An ordinary-looking old headstone in the Parker family plot. Nothing on it now says what it once was.',
+ 'A tribute to Lincoln\'s killer, recut as a headstone.',
+ 'Oakwood Cemetery, North Knox Street, Troy. Going north on Knox, enter at the second gate, drive as far toward the far side as the lanes allow, then walk down the slope to the graves by the fence. The pin is the cemetery, not the stone. These directions are the ones Explore Southern History gives for visitors; who runs the cemetery and its hours were not found. Be respectful: it is a working cemetery.',
+ [['Explore Southern History: Former Booth Monument','https://exploresouthernhistory.com/boothmonument.html'],
+  ['Lincoln Conspirators: the story of Pink Parker and his Booth memorial','https://lincolnconspirators.com/2012/10/02/the-story-of-pink-parker-and-his-booth-memorial/']],
+ brick='no',bcol='none'),
+]
+
+PIN_NOTES={
+'elmo-holt-octagonal-barn-hollandale':"On a dark round, many-sided roof about 13 m across at the south end of a long white-roofed barn, beside the highway, on the satellite picture. It is the position a barn survey of 2017 gives, within a few yards.",
+'sutton-county-jail-sonora-tx':"The position the marker database gives for the state marker. Trees cover the block on the satellite picture and the jail itself was not picked out, so the pin marks the spot, not the building.",
+'warehouse-row-fresno':"The address point for 764 P Street, at the north end of the row next to the tracks. Newer buildings stand among the old ones and the two warehouses were not told apart from above, so the pin marks the row.",
+'pink-parker-booth-stone-troy':"The middle of Oakwood Cemetery as OpenStreetMap maps it. The stone is by the fence at the foot of the slope; its exact spot was not found.",
+}
