@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'blue-springs-state-park-al':{'now':('state park', 'Alabama State Parks')},
+ 'bowden-lampley-building-eufaula-al':{'material':('brick', '1973 district form: three and one half story brick building'), 'style':('Second Empire', '1986 district inventory')},
+ 'cato-house-eufaula-al':{'material':('wood', 'National Register form: one-story frame house on piers')},
+ 'copeland-reeves-house-eufaula-al':{'material':('wood', '1986 district inventory: plain weatherboard siding'), 'style':('Queen Anne', '1986 district inventory')},
+ 'couric-smith-house-eufaula-al':{'material':('wood', '1973 district form: two story white frame'), 'style':('Greek Revival', '1973 district form and 1986 inventory')},
+ 'dean-page-hall-eufaula-al':{'material':('wood', '1986 district inventory: plain weatherboard siding; the 1973 form says wood and brick'), 'style':('Italianate', '1986 district inventory: Italianate, with a Gothic style cupola')},
+ 'drewry-mitchell-moorer-house-eufaula-al':{'fire':('1914 damaged', 'National Register form: the cupola burned in 1914 and was not replaced'), 'material':('wood', 'National Register form: white frame house on brick foundations'), 'style':('Italianate', '1986 district inventory')},
+ 'first-baptist-eufaula-al':{'fire':('1907-08-12 rebuilt', 'Marker (HMdb 162277): destroyed by fire caused by lightning, rebuilt using the same exterior walls without the steeple'), 'style':('Neoclassical', '1986 district inventory')},
+ 'first-united-methodist-eufaula-al':{'built_as':('Methodist church', 'Marker (HMdb 75188)'), 'material':('brick', 'Photograph of 2011 on its Wikipedia article: tan brick'), 'style':('Gothic Revival', '1986 district inventory')},
+ 'governor-sparks-house-eufaula-al':{'material':('wood', '1973 district form: one story white frame'), 'style':('Greek Revival', '1973 district form: one story white frame of Greek Revival architecture')},
+ 'grace-episcopal-clayton-al':{'material':('wood', 'National Register form: frame, weatherboard, on brick piers'), 'style':('Gothic Revival', 'National Register form')},
+ 'hart-house-eufaula-al':{'material':('wood', '1986 district inventory: plain weatherboard siding'), 'now':("architects' office", "GMC, the firm's own page on its Eufaula office"), 'style':('Greek Revival', '1986 district inventory')},
+ 'holleman-foy-house-eufaula-al':{'material':('wood; stucco', '1986 district inventory: stucco with pebbles over wood'), 'style':('Neoclassical', '1986 district inventory')},
+ 'holy-redeemer-catholic-eufaula-al':{'style':('Spanish Mission', '1986 district inventory')},
+ 'jones-chapel-ame-clayton-al':{'built_as':('A.M.E. church', 'Clayton visitor site')},
+ 'kiels-mcnab-house-eufaula-al':{'material':('brick; wood', 'National Register form: brick ground floor, white pine boards above')},
+ 'mcgee-reeder-house-baker-hill-al':{'built_as':('house', 'Marker (HMdb 197411)')},
+ 'old-eufaula-high-school-al':{'built_as':('high school', '1986 district inventory'), 'material':('brick', 'State archives photographs 20706 and 20707 (black and white) show brick walls'), 'style':('Neoclassical', '1986 district inventory')},
+ 'old-post-office-eufaula-al':{'built_as':('post office', '1973 and 1986 district forms'), 'material':('brick', '1973 district form: one story brick building'), 'style':('Colonial Revival', '1986 district inventory')},
+ 'reeves-peanut-warehouse-eufaula-al':{'built_as':('warehouse', '1986 district inventory: warehouse construction'), 'material':('brick', '1973 district form: brick building made in three sections')},
+ 'sheppard-cottage-eufaula-al':{'material':('wood', 'National Register form: clapboard with wooden pegs, over a raised brick basement'), 'style':('vernacular raised cottage', '1986 district inventory')},
+ 'woodlane-plantation-eufaula-al':{'material':('wood', 'National Register form: weatherboard on brick piers')},
+}
