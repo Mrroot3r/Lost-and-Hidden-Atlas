@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bryce-house-tuscaloosa':('', '2026-12-23', 'One picture is of the old hospital, the other of a parking lot; neither shows this house', 3),
+ 'caples-house-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carson-place-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Carson_Place.jpg/960px-Carson_Place.jpg', 900, 707, 'Frances Benjamin Johnston', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Carson_Place.jpg', '2026-12-23', 'name'),
+ 'chabannes-sealy-house-tuscaloosa':('', '2026-12-23', 'The one picture is of the Jemison mansion across the street', 3),
+ 'collier-overby-house-tuscaloosa':('https://upload.wikimedia.org/wikipedia/commons/9/9b/Collier-Overby_House.jpg', 900, 629, 'Alex Bush', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Collier-Overby_House.jpg', '2026-12-23', 'pin+name'),
+ 'comer-hall-tuscaloosa':('', '2026-12-23', "The five pictures show the student center, a gate, a snowman and Marr's Spring, not this building", 3),
+ 'dearing-swaim-house-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'denny-chimes-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Denny_Chimes%2C_UA%2C_Tuscaloosa%2C_South_view_20160714_2.jpg/960px-Denny_Chimes%2C_UA%2C_Tuscaloosa%2C_South_view_20160714_2.jpg', 900, 1470, 'DXR', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Denny_Chimes,_UA,_Tuscaloosa,_South_view_20160714_2.jpg', '2026-12-23', 'pin+name'),
+ 'fitch-house-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Fitch_House.jpg/960px-Fitch_House.jpg', 900, 600, 'Quentin Melson', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Fitch_House.jpg', '2026-12-23', 'name'),
+ 'gilgal-baptist-old-church-duncanville':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'glascock-house-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'guild-verner-house-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Guild-Verner_House.jpg/960px-Guild-Verner_House.jpg', 900, 604, 'Gregr', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Guild-Verner_House.jpg', '2026-12-23', 'pin+name'),
+ 'hamner-black-house-northport':('', '2026-12-23', 'The one picture looks down Main Avenue from the shops; the house cannot be made out', 3),
+ 'jemison-servants-house-tuscaloosa':('', '2026-12-23', "The one picture is of the mansion in front, not of the servants' house", 3),
+ 'kennedy-foster-house-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kennedy-Foster_House.jpg/960px-Kennedy-Foster_House.jpg', 900, 600, 'M2burnett', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kennedy-Foster_House.jpg', '2026-12-23', 'name'),
+ 'ormond-little-house-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'searcy-house-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'snedecor-hall-stillman-college':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'stillman-house-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'veterans-hospital-tuscaloosa':('', '2026-12-23', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wheeler-house-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Wheeler_House.jpg/960px-Wheeler_House.jpg', 900, 600, 'M2burnett', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Wheeler_House.jpg', '2026-12-23', 'name'),
+ 'wilson-clements-house-northport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Wilson-Clements_House.jpg/960px-Wilson-Clements_House.jpg', 900, 583, 'Mthunter58', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Wilson-Clements_House.jpg', '2026-12-23', 'pin+name'),
+}

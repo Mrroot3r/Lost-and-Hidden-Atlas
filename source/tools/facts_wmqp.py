@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bryce-house-tuscaloosa':{'built_as':('House of the hospital superintendent', 'University of Alabama building sheet: a residence to be occupied by the hospital superintendent and his family'), 'fire':('1911-02-26 rebuilt', 'University of Alabama building sheet: February 26, 1911, a fire severely damaged the residence; it was rebuilt on the foundations of the original home'), 'floors':('3', 'University of Alabama building sheet: floors 3'), 'material':('brick', 'Picture on the University of Alabama building sheet: red brick walls')},
+ 'caples-house-tuscaloosa':{'material':('wood; stucco', 'Tuscaloosa Area Virtual Museum: the side and backs are weatherboard; the front is plastered'), 'style':('Greek Revival', 'Druid City Historic District form (2015): wood frame Greek Revival')},
+ 'chabannes-sealy-house-tuscaloosa':{'style':('Creole cottage', 'Marker by the Alabama Historical Association calls it a Creole cottage')},
+ 'collier-overby-house-tuscaloosa':{'material':('wood; stucco', 'National Register form (1971): a two-story wooden building with a stuccoed facade'), 'style':('Federal; Greek Revival', 'National Register form (1971): basically Federal with some early Greek Revival influences')},
+ 'comer-hall-tuscaloosa':{'material':('brick', 'Pictures on the Historical Marker Database page show yellow-tan brick')},
+ 'dearing-swaim-house-tuscaloosa':{'material':('brick; stucco', 'Druid City Historic District form (2015): two story brick Greek Revival; the walls are plastered in pictures of 2014'), 'style':('Greek Revival', 'Druid City Historic District form (2015): two story, brick Greek Revival')},
+ 'denny-chimes-tuscaloosa':{'cost':('$40,000', 'Wikipedia, Denny Chimes: final cost of $40,000; the student paper says nearly $40,000'), 'material':('brick; limestone', 'Wikipedia, Denny Chimes: red brick shaft on a limestone base')},
+ 'fitch-house-tuscaloosa':{'material':('wood', 'National Register form (1987): wooden clapboard house on brick piers')},
+ 'gilgal-baptist-old-church-duncanville':{'material':('wood', 'Marker by the Alabama Historical Association: larger wood structure 1856'), 'now':('Fellowship hall of the church', 'Marker of 1978: serves as fellowship hall today')},
+ 'glascock-house-tuscaloosa':{'material':('wood', 'Druid City Historic District form (2015): one story, wood frame, weatherboard siding'), 'style':('Gothic Revival', 'Druid City Historic District form (2015): U shaped, Gothic Revival residence')},
+ 'guild-verner-house-tuscaloosa':{'fire':('? damaged', 'Tuscaloosa Area Virtual Museum: the house suffered through many owners, a fire, and vandalism'), 'material':('brick; stucco', 'National Register form (1973): red brick in common bond, arches now stuccoed over')},
+ 'hamner-black-house-northport':{'material':('wood', 'National Register form (2004): weatherboard, with fish scale and diamond shaped shingles'), 'style':('Queen Anne', 'National Register form (2004): c. 1888; Queen Anne')},
+ 'jemison-servants-house-tuscaloosa':{'built_as':("Servants' quarters", "National Register form (1990): constructed for use as the servants' quarters for the Senator Robert Jemison House"), 'material':('brick; stucco', 'National Register form (1990): executed in brick and covered with a stucco veneer scored to simulate ashlar'), 'style':('Italianate', 'National Register form (1990): modified Italianate')},
+ 'kennedy-foster-house-tuscaloosa':{'material':('wood', 'National Register form (2018): exterior materials, weatherboard siding'), 'style':('Queen Anne', 'National Register form (2018): Late Victorian; Queen Anne')},
+ 'ormond-little-house-tuscaloosa':{'material':('brick', 'Tuscaloosa Area Virtual Museum: Federal style home with its red brick exterior')},
+ 'searcy-house-tuscaloosa':{'material':('wood', 'National Register form (1975): a two-story frame structure')},
+ 'snedecor-hall-stillman-college':{'built_as':("Hospital and nurses' training school", 'Stillman College history: the building was erected for the Nurses Training School and the Hospital'), 'cost':('$42,500', 'Tuscaloosa Area Virtual Museum: built in 1929 using a $42,500 grant'), 'material':('brick', 'Picture of the building: red brick wall behind white columns'), 'now':('College offices', 'Stillman College catalog lists the administrative offices in it')},
+ 'stillman-house-tuscaloosa':{'material':('wood', 'Picture of November 10, 2009 on the Tuscaloosa Area Virtual Museum page: white board walls')},
+ 'veterans-hospital-tuscaloosa':{'floors':('4', 'National Register form (2012): the four-story administration (main) building, on a raised basement'), 'material':('brick', 'National Register form (2012): red brick buildings')},
+ 'wheeler-house-tuscaloosa':{'material':('wood', 'National Register form (1980): a two story, wood frame structure')},
+ 'wilson-clements-house-northport':{'material':('brick', 'National Register form (1985): brick cottage')},
+}
