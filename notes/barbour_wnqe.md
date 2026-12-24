@@ -36,7 +36,6 @@ Places read about while doing this batch and not added. The first six rows were 
 | Rebecca Comer Vocational High School | 32.07567, -85.32312 | Built 1937 or 1939, closed 2005, on the Alabama Register. | Condition |
 | Ross Carriage Factory | East Broad Street, Eufaula, 31.89266, -85.1431 | Four-story front, about 1866 to 1875. | Which of the forms' dates is right |
 | Chewalla Mill remains; old trestle on the Yoholo Micco Trail; railroad bridge to Georgetown | Eufaula | A cotton mill of 1890 to 1893; a trestle and river spans not dated. | What is old at each |
-| Veterans Memorial Bridge | Near Ariton, on the Dale and Pike county line, about 31.59546, -85.78330 | Concrete bridge of 1921 standing unused beside US 231; a marker and Atlas Obscura describe it. Outside this county and very good. | A session in Dale or Pike County |
 | Old Louisville School; Louisville's Main Street and cemetery | Louisville | Stores after 1888, a fire bell of 1889, graves from 1826. | The school's date |
 | "Old Church", 330 South Eufaula Avenue | Perhaps 31.88937, -85.14606 | Plain wooden church of about 1895 to 1900 in the 1986 inventory. | Whether it stands |
 | Nero Baptist Church | T13N R26E section 12 | Built with Ramah's help for 171 Black members who left in 1869. | The age of the present building |
