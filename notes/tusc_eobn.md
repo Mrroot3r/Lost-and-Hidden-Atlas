@@ -38,22 +38,14 @@ The brick answer is still open for the Northport depot, Evergreen Cemetery, The 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | The House at Vance's Station | Vance | 1873; Alabama Register 2022 | Address, what it looks like |
-| Browne House | 2902 6th St, Tuscaloosa | Small Gothic cottage of the 1870s, moved from 903 Greensboro Ave; tavm.omeka.net/items/show/1025 | A recent look, a pin |
-| Jones House | 1804 4th St, Tuscaloosa | Early 1830s, lost its second story to a fire; tavm.omeka.net | A recent look, a pin |
-| Kress Building | 2223 University Blvd, 33.21003,-87.56652 | 1937 or 1939; arrests at the bus stop outside in 1962; sources read | Write-up |
-| Merchants Bank and Trust tower | 2330 University Blvd, 33.21044,-87.56819 | Ten stories, 1925, D. O. Whilldin; now apartments | A source for its present use |
-| 4th Street warehouses | 2300 to 2330 4th St | Brick warehouse of about 1922 by the old L&N line; 1996 Register form | Present use, a dated picture |
-| Fire Station No. 1 and the Lime Cola works | 2516 and 2504 7th St | Both 1922; 1996 Register form | Whether both still stand |
-| Northport Baptist Church | 1004 Main Ave, 33.22265,-87.58049 | Brick, 1923; hmdb.org 217161 | Service times, how much is changed |
 | El Bethel Buncomb Methodist Church | Mormon Rd, 33.52011,-87.73805 | Sign says 1850; repainted by new owners (Patch, December 23, 2026) | The age of the building |
 | Kellerman town site | 33.34488,-87.30058 | Mining town, closed 1962; steps, a curb and a foundation photographed from the roadside in 2015 | Whether they are still there, whose land it is |
 | Mobile & Ohio tunnels on Daniel Creek | Between the river and Kellerman, about 33.304,-87.383 | Five tunnels on a 1934 map | Owner and any lawful way to see them |
 | Bankhead Lock and Dam (old Lock 17) | Black Warrior River | Part of the 1915 dam and its two-chamber lock stand beside the modern lock | A lawful public view of it |
-| Hughes House and barn | 13995 Shelley Hughes Rd, Buhl | Alabama Register, 2007 | Date, and whether it shows from the road |
 | Bucksville Cemetery | Bucksville, McCalla | Alabama Register, about 1832 | Position, access |
 | Umbria Schoolhouse | Northport Community Center Park | 1830 schoolhouse moved here in 2006 | Hours, a pin, how much is original |
 
-The houses still waiting in the first batch's note stay there (notes/tusc_safg.md). With Browne House, Glascock-Bealle-Foster House, Jones House and Hamner-Black House above they make a third batch, "old houses of Tuscaloosa".
+The old houses and downtown buildings once listed here are on the map now (third and fourth batches).
 
 ## Tips
 

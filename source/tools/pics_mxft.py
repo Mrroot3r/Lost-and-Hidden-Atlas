@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'allen-jemison-warehouse-row-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'browne-house-tuscaloosa':('', '2026-12-24', 'the old capitol and the old jail nearby; none shows this house', 3),
+ 'druid-city-hospital-nurses-home-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/2024-10-22_-_Tuscaloosa%2C_AL%2C_USA_-_Child_and_Family_Research_Clinic.jpg/960px-2024-10-22_-_Tuscaloosa%2C_AL%2C_USA_-_Child_and_Family_Research_Clinic.jpg', 900, 600, 'Kai NeSmith', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:2024-10-22_-_Tuscaloosa,_AL,_USA_-_Child_and_Family_Research_Clinic.jpg', '2026-12-24', 'pin'),
+ 'first-baptist-church-northport':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'foster-cummings-house-tuscaloosa':('https://upload.wikimedia.org/wikipedia/commons/b/bb/Foster-Shirley_House.jpg', 900, 647, 'W.N. Manning', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Foster-Shirley_House.jpg', '2026-12-24', 'name'),
+ 'jones-house-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kaulton-lumber-town-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kress-building-tuscaloosa':('', '2026-12-24', 'another bank, two postcards and room fittings; none shows the Kress building', 3),
+ 'lime-cola-bottling-works-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'little-hall-university-of-alabama':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/2024-10-22_-_Tuscaloosa%2C_AL%2C_USA_-_Little_Hall.jpg/960px-2024-10-22_-_Tuscaloosa%2C_AL%2C_USA_-_Little_Hall.jpg', 900, 600, 'Kai NeSmith', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:2024-10-22_-_Tuscaloosa,_AL,_USA_-_Little_Hall.jpg', '2026-12-24', 'pin+name'),
+ 'marmaduke-williams-house-tuscaloosa':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Marmaduke_Williams.jpg/960px-Marmaduke_Williams.jpg', 900, 600, 'Robbyroberts', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Marmaduke_Williams.jpg', '2026-12-24', 'name'),
+ 'mccalla-wyman-building-tuscaloosa':('', '2026-12-24', 'two postcards, a bank and an electric box; none shows this store', 3),
+ 'merchants-bank-building-tuscaloosa':('', '2026-12-24', 'other buildings, a beetle, bank papers from Allentown, Pennsylvania; none shows the tower', 3),
+ 'miller-harrison-laseter-house-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'moody-warner-house-tuscaloosa':('https://upload.wikimedia.org/wikipedia/commons/3/33/Scott-Moody_House.jpg', 900, 654, 'W.N. Manning', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Scott-Moody_House.jpg', '2026-12-24', 'name'),
+ 'northport-baptist-church-old-sanctuary':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'northport-heritage-museum-house':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'owen-free-house-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'somerville-hale-house-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'temerson-square-warehouses-tuscaloosa':('', '2026-12-24', 'a newspaper plant, a truck and the old railroad station; none shows the warehouses', 3),
+ 'turner-mcalpin-fellows-house-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'woodlawn-jemison-house-tuscaloosa':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}

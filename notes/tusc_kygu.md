@@ -34,24 +34,14 @@ The brick answer is still open for the Wheeler, Fitch and Hamner-Black houses an
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Josh Palmer House | 1991 Park St, Northport, 33.2232,-87.57727 | House of 1907, the city's visitor center and museum since April 2025; tuscaloosathread.com/northport-heritage-museum-opening/ | Opening hours, write-up |
-| McCalla-Wyman Building | 2218 University Blvd, Tuscaloosa, 33.21077,-87.56647 | Arched store of about 1900 to 1910; tavm.omeka.net 890 and 1165, 1996 Register form | Write-up |
-| Allen and Jemison Warehouse Row | 2501 to 2519 7th St, Tuscaloosa, 33.20714,-87.56927 | Nine red brick bays of 1921: feed store, hatchery, bottling works; 1996 Register form | Present use, write-up |
-| Druid City Hospital nurses' home | 603 Hackberry Lane, Tuscaloosa, 33.2099,-87.54281 | Red brick, 1923; hmdb.org 29608; now a university clinic | Write-up |
-| Marmaduke Williams House (Ivy Towers) | 907 17th Ave, Tuscaloosa | About 1835, built by enslaved people; burned by arsonists in 1996 as its restoration was ending, then restored again; tavm.omeka.net 407 | A pin, a recent look |
-| Little Hall | 670 Judy Bonner Dr, Tuscaloosa | Gymnasium of 1914 or 1915, Frank Lockwood; university building sheets; a free picture on Commons | A pin, write-up |
-| Maxwell-Richardson-Hellums House | 2703 6th St, Tuscaloosa, 33.20742,-87.5721 | 1906 to 1907, one of the first big houses after the hard years; tavm.omeka.net 288 | Plain; write-up |
-| Kaulton lumber town | Kaulton Park, Elm St, Tuscaloosa, 33.18576,-87.5737 | Planned mill town of 1912; the museum says part of the commissary and the office still stand; tavm.omeka.net 664 | Which buildings those are |
 | Old Tuscaloosa High School | 1210 21st Ave, Tuscaloosa, 33.20371,-87.562 | Stands, used by the school board | Its year |
 | Fitts-Baker House | 1506 University Blvd, Tuscaloosa, 33.21188,-87.55762 | Stands; Alabama Register | A story, a picture |
-| Harrison-Laseter House | 1601 Alaca Place, Tuscaloosa | 1856 or 1857, built in the shape of a Maltese cross | A pin, whether it stands |
-| Somerville-Hale House | 709 Queen City Ave, Tuscaloosa | 1840 or 1842, home of Julia Tutwiler for a time; tavm.omeka.net 535 and 2445 | A pin, whether it stands |
 | 1901 Northport School in three houses | 2303 and 2305 9th St and 803 24th Ave, Northport | One wooden school cut into three houses; 1980 Register form, nos. 92, 93, 106 | Whether all three still stand |
 | Glenn School | Glenn, near Samantha, about 33.42373,-87.55973 | One-room wooden schoolhouse, empty in a field; tavm.omeka.net 2569 | Date of the picture, whether it stands, whose land |
 | Maxwell-Peters House | 302 Main Ave, Northport | Cottage of about 1868; Alabama Register | A recent look, a pin |
 | Echola post office and store | Echola | Closed, but the building still stood when the museum wrote; tavm.omeka.net 2105 | Year, picture, pin |
 
-News on leads kept in `notes/tusc_eobn.md`, all read at the source and ready to write: Kress Building (1939 in the Register form, 1937 in the museum; the bus arrests of May 5, 1962 and the sit-in of June 3, 1964 are on civilrightstuscaloosa.org, stops 5 and 7), Merchants Bank tower (33.21027,-87.56812; the bank failed in 1930; apartments now), the 4th Street warehouses (Temerson Square; about 1922, bays of 1947, corner of 1945), the Lime Cola works (2504 7th St, 33.20762,-87.56948, painted dark gray), Northport Baptist Church (33.22267,-87.58021, yellow brick, J. E. Greene, 1923 or 1927), Browne House (33.2071,-87.57491, now part of a private school) and Jones House (33.21338,-87.56077). Together with the first rows above they make a fourth batch.
+The places called ready to write here and in `notes/tusc_eobn.md` were added in the fourth batch, `notes/tusc_rbmd.md`.
 
 Gone or not wanted: Fire Station No. 1 on 7th Street is an open lot; the North River Hunt Club's buildings were moved away; the Umbria Schoolhouse has left the Northport park (its bare spot shows on the aerial of December 2025) and its new place was not found. The House at Vance's Station (10565 Vance Blocton Rd, 33.17318,-87.23286) and Bucksville Cemetery (33.27745,-87.08557) have a position but no story.
 
