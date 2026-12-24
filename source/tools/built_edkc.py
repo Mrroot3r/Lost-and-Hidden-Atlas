@@ -1,0 +1,25 @@
+# When a building was begun and finished (tools/built.py writes this file; tools/builtrule.py holds the rules).
+# id: (ground broken, cornerstone laid, finished, which finish, how the dates are known, where sources disagree[, work began])
+BUILT={
+ 'appomattox-manor-city-point':('', '', '', '', 'Looked: Read Wikipedia (Appomattox Manor): house of 1751 history, no construction start or finish date given.', ''),
+ 'aunty-green-hotel-bonaparte-ia':('', '', '', '', 'Looked: Read the National Register form: built 1844, first brick building in Bonaparte; no start or finish date.', ''),
+ 'boyle-county-courthouse-danville':('', '', '', '', 'Looked: Read Wikipedia and the Register photo form: built 1862 to replace the courthouse lost in the 1860 fire; no start or finish date.', ''),
+ 'cameron-county-courthouse-emporium':('', '', '1890', 'completed', "Wikipedia's Cameron County Courthouse (Pennsylvania) infobox gives 'Construction started 1890' and 'Completed 1890' (years only; the text says built in 1890, cost paid by public subscription).", '', '1890'),
+ 'carlsbad-cavern-guano-bucket':('', '', '', '', 'Looked: Read the NPS caverns chronology: gives 1898 only for first entry by Jim White; no date for building the bucket way down.', ''),
+ 'casey-county-courthouse-liberty':('', '', '1889-02-21', 'completed', 'National Register form (npgallery GetAsset 1bee8fd6-95d0-486d-8870-c08c1123c22f): the February 21, 1889 order book records that a representative of the architects McDonald Brothers examined the building and found all completed according to contract with a few exceptions. Source gives no cornerstone, groundbreaking or start date.', ''),
+ 'coheelee-creek-covered-bridge-hilton':('', '', '', '', 'Looked: Read Wikipedia (Coheelee Creek Covered Bridge): built in 1891, no start or finish date.', ''),
+ 'ezra-carll-homestead-south-huntington':('', '', '', '', 'Looked: Read Wikipedia (Ezra Carll Homestead): built about 1700, no dates.', ''),
+ 'hen-and-chickens-shoal-light':('', '', '', '', 'Later: Not reached this run: Wikipedia unmanned reef lights page not opened.', ''),
+ 'irwin-county-courthouse-ocilla':('', '', '', '', 'Looked: Read the Georgia courthouse survey form (date of construction UNKNOWN, cost given) and Wikipedia: no start or finish date.', ''),
+ 'manning-manse-billerica':('', '', '', '', 'Later: Wikipedia (Manning Manse) answered HTTP 429; National Register pdf not opened.', ''),
+ 'mount-wam-lookout-eureka':('', '', '', '', 'Looked: Read Fire Lookouts of the Northwest: 1931-vintage cab, last used 1950s; no start or finish date.', ''),
+ 'old-harbor-light-savannah-emmet-park':('', '', '', '', 'Looked: Read Lighthousefriends and Wikipedia: Congress appropriated funds 1856, built 1857-58 only by appropriation years; no start or finish date.', ''),
+ 'old-jackson-county-courthouse-jefferson-ga':('', '', '', '', 'Looked: Read the Georgia courthouse survey form: date of construction 1879, cost $11,122, contractor named; no start or finish date.', ''),
+ 'old-wilkes-county-courthouse-wilkesboro':('', '', '', '', 'Looked: Read Wikipedia (Wilkes County Courthouse NC): built 1903, no start or finish date.', ''),
+ 'otter-township-octagon-barn-milo':('', '', '', '', 'Looked: Read the Iowa site inventory form: date of construction 1900 only.', ''),
+ 'rotunda-city-park-hermann':('', '', '', '', 'Looked: Read Wikipedia (The Rotunda, Hermann): built about 1864, no start, cornerstone or finish date.', ''),
+ 'salisbury-turnpike-bridge-rhinebeck':('', '', '', '', 'Looked: Read Wikipedia (Salisbury Turnpike Bridge): built 1858, no start or finish date.', ''),
+ 'salmon-odd-fellows-hall-1907':('', '', '', '', 'Looked: Read Wikipedia (Salmon Odd Fellows Hall): built in 1907, no day or start/finish given.', ''),
+ 'warnke-covered-bridge-lewisburg':('', '', '', '', "Looked: Read Wikipedia (Warnke Covered Bridge): 'built from 1895 to 1896' only, no start or finish dates stated as such.", ''),
+ 'woodlawn-city-hall-birmingham':('', '', '', '', 'Looked: Read the National Register form and Wikipedia: built in 1908 (date on the building), no cornerstone, start or finish date.', ''),
+}
