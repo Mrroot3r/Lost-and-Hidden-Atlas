@@ -25,7 +25,7 @@ Every pin was looked at on the aerial and falls on its building or its graves. P
 - gate hours at Oakwood and opening times at the Kress building
 
 ## Leads
-Places read about while doing this batch and not finished. Twenty more are fully written up and only need an aerial look: Hills Chapel School with Red's (Grady), the Abner McGehee burying ground (Hope Hull), The Oaks, the Pike Road School, Brewer Memorial Church (Cecil), Old Elam Cemetery, the churches of the Ascension, the Good Shepherd and Holt Street Baptist, Lincoln Cemetery, the Fitzgerald, Teague, Lomax, Stay, Dowe and Gerald-Dowdell houses, Knox Hall, the Ben Moore Hotel, Sidney Lanier High School and the Jefferson Davis Hotel.
+Places read about while doing this batch and not finished.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|

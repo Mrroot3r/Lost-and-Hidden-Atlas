@@ -19,13 +19,10 @@ Places read about while doing this batch and not added.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Knox Hall | South Perry Street, Montgomery, AL | Columned mansion of the 1840s, Stephen D. Button; page on exploringmontgomery.com | A second source, a pin |
 | Smith-Joseph-Stratton House | 302 Alabama Street, Montgomery, AL | Register 85000736; about 1855 | A write-up, a pin |
-| Gerald-Dowdell House | 405 South Hull Street, Montgomery, AL | About 1854 | A write-up, a pin |
 | Governor Shorter House | 305 South Lawrence Street, Montgomery, AL | About 1855; page on exploringmontgomery.com | A second source, a pin |
-| Teague House | 468 South Perry Street, Montgomery, AL | In the Perry Street Historic District; photographs of it on Commons | A write-up |
 | Yancey Law Office | Montgomery, AL | Register 73000371; 1846, much altered, its landmark status was withdrawn in 1986 | Whether enough old fabric is left |
-| Jefferson Davis Hotel; federal courthouse | Montgomery, AL | 1927 to 1929; 1933 (Frank Lockwood) | A write-up each |
+| Federal courthouse | Montgomery, AL | 1933 (Frank Lockwood) | A write-up |
 | Cottage Hill district | Montgomery, AL | Register district, an old neighborhood | One town entry at most |
 | Chantilly | Montgomery County, AL | Plantation house of about 1835, private | A second source, a pin |
 
