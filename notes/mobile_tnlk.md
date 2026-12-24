@@ -19,18 +19,13 @@ Places you read about and could not finish. One row each.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Convent of Mercy | Mobile, AL (30.68889, -88.05278) | Register 91000845; Baroque Revival, 1908, now converted (Wikipedia list row) | A write-up; present use |
 | Bishop Portier House | Mobile, AL (30.6899, -88.0450) | Register 70000109; Creole cottage of 1833; SAH Archipedia has a page | A write-up |
 | Raphael Semmes House; Marshall-Eslava-Hixon House | Mobile, AL | Brick townhouse of 1858 (Register 70000110); the second has SAH Archipedia node 7792 | A write-up each |
 | South Lafayette Street Creole Cottages | Mobile, AL (30.68554, -88.07129) | Register 76000346; three cottages of 1852; the form has text | Whether all three stand |
-| Aimwell Baptist; Mount Olive Missionary Baptist No. 1; Big Zion A.M.E. Zion | Mobile, AL | Register 08000458 and 08000459 (forms have text); Big Zion at 112 South Bayou Street, begun 1867 (HMdb 86573) | A write-up each |
+| Aimwell Baptist; Mount Olive Missionary Baptist No. 1 | Mobile, AL | Register 08000458 and 08000459 (forms have text) | A write-up each |
 | Batre Buildings; Hannah Houses; Bush-Sands and Cluis houses | De Tonti Square, Mobile, AL | Brick rows and houses of the 1830s to 1868 (district form of 1985) | A recent source that each stands |
 | Wilmer Hall | Old Shell Road, Spring Hill, Mobile, AL | Register 100012074; orphanage buildings from 1916 by John A. Wetzel (HMdb 310779) | The form; access |
-| Citronelle Central Core and Barr's Subdivision districts; Clark and Thompson houses | Citronelle, AL | Register 89002424, 89002452, 89002454, 89002453 | A write-up; one town entry could cover them |
-| Grand Bay Historic District | Grand Bay, AL (30.47611, -88.34222) | Register 90000918; 1907 to 1913; the form has text | What still stands |
 | Davis-Oak Grove District | Mauvilla, AL (30.8616, -88.18701) | Register 88000445; farm buildings of about 1890 to 1900; the form has text | What still stands; access |
-| Indian Mound Park | Dauphin Island, AL (30.2567, -88.1069) | Register 73000360; shell mounds; a state-run park | The managing body's own page inviting visitors (Native American sites rule) |
-| Mount Vernon museum and train depot | Mount Vernon, AL | Named in HMdb's nearby list only | Any source |
 
 ## Tips
 - **Is it still there?** The Alabama Historical Commission's list of every Register place in the state (November 25, 2024) marks the lost ones "NO LONGER EXTANT", "DEMOLISHED" or "MOVED", county by county: `python3 tools/page.py --all -n 400000 "https://ahc.alabama.gov/nationalregisterPDFs/National_Register_Properties_in_Alabama%2011_25_24.pdf"`. In Mobile County it marks the Miller-O'Donnell, Tschiener and Leatherbury houses as gone.
