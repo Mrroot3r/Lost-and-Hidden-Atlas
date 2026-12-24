@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bradleys-chapel-belgreen':{'built_as':('church and school', 'State survey form (1970s)'), 'material':('wood', 'State survey form (1970s): wood frame, weatherboards covered with white shingles')},
+ 'broad-street-stores-phil-campbell':{'material':('brick', "Photograph on the town's website of the store with the painted train")},
+ 'city-hotel-russellville-alabama':{'built_as':('stores with a hotel above', 'National Register form, 2018'), 'floors':('2', 'National Register form, 2018'), 'material':('brick', 'National Register form, 2018, and its picture')},
+ 'daily-post-office-frankfort':{'built_as':('kitchen of a log house', 'State survey form (1970s)'), 'fire':('c1890 burned', 'State survey form (1970s): the log living quarters burned around 1890; the kitchen survived'), 'material':('log; wood', 'State survey form (1970s): a log room and a plank room')},
+ 'devaney-mcintosh-house-russellville':{'material':('wood', 'Photograph and description in the Alabama Register file, 1992')},
+ 'downtown-russellville-alabama':{'fire':('1908 rebuilt; 1915 rebuilt; c1921 rebuilt', 'National Register form, 2018: fires in 1908, 1915 and 1921 or 1922 took parts of the 100 block of N. Jackson Avenue')},
+ 'gober-cotton-gin-red-bay':{'built_as':('cotton gin', 'The Red Bay News, September 9, 2026'), 'cost':('$90,000', 'The Red Bay News, September 9, 2026: erected in 1949 at a cost of approximately $90,000'), 'material':('metal', 'The Red Bay News, September 9, 2026: photographs of the building show corrugated metal walls and roof'), 'now':('closed, machinery left inside', 'The Red Bay News, September 9, 2026')},
+ 'hill-hotel-russellville-alabama':{'built_as':('hotel over two shops', 'National Register form, 2018'), 'floors':('2', 'National Register form, 2018'), 'material':('brick', 'National Register form, 2018')},
+ 'hotel-red-bay-alabama':{'built_as':('hotel', 'Marker: Red Bay Depot and Hotel'), 'floors':('2', "Photograph on the hotel's own site"), 'material':('brick', 'Marker: Red Bay Depot and Hotel: walls 3 bricks thick'), 'now':('hotel', "The hotel's own site, read December 2026")},
+ 'jordans-mill-halltown':{'built_as':('grist mill, sawmill and cotton gin', 'The Red Bay News, March 10, 1982'), 'fire':('1962 rebuilt', 'The Red Bay News, December 5, 1990: the original building burned in 1962 and only the grist mill was saved'), 'material':('stone; concrete', 'The Red Bay News, March 10, 1982: the dam is layers of big rocks covered with concrete'), 'workers':('8', 'The Red Bay News, March 10, 1982: six or eight hands worked on the dam')},
+ 'major-dorman-grave-hodges':{'trail_look':("Looked: the state cemetery record and the TVA's page for the creek name no trail to the grave; a 1936 map shows a footpath", 'Alabama Historic Cemetery Register file, 2017; government map of 1936')},
+ 'major-william-russell-grave-newburg':{'material':('limestone', 'Alabama Register file, 1992: covered with rough limestones put together in a vaulted shape')},
+ 'mount-pleasant-church-newburg':{'fire':('? rebuilt', 'State survey form of 1978: after a recent fire the back portion was rebuilt; no year given'), 'material':('wood', 'State survey card (1970s): wood drop siding')},
+ 'newburg-masonic-lodge-alabama':{'built_as':('Masonic lodge with a community room below', 'Alabama Register file, 1995'), 'floors':('2', 'Alabama Register file, 1995'), 'masonic':('lodge', 'Alabama Register file, 1995: built for Newburg Lodge No. 388'), 'material':('wood', 'Alabama Register file, 1995: frame, five-inch lap siding, limestone pillars')},
+ 'old-clarks-department-store-russellville':{'built_as':('stores with offices above', 'Alabama Register file, 2008'), 'floors':('2', 'National Register form, 2018'), 'material':('brick', 'National Register form, 2018')},
+ 'old-nauvoo-cemetery-belgreen':{'material':('stone', 'Photographs in the state cemetery register file, 2012, show box tombs of cut stone')},
+ 'overton-farm-hodges':{'material':('log', 'National Register form, 1973: constructed of logs'), 'style':('dogtrot', 'National Register form, 1973: two rooms connected by a breezeway or dog-trot')},
+ 'rockwood-quarry-mill-russellville':{'built_as':('limestone quarry and stone mill', '1895 advertisement on quarriesandbeyond.org: Quarries and Mills at Rockwood, Ala.'), 'now':('working limestone quarry and stone mill', 'vetterstone.com, Alabama Stone page')},
+ 'russellville-post-office-alabama':{'built_as':('post office', 'National Register form, 2018'), 'material':('brick', 'National Register form, 2018'), 'style':('Colonial Revival', 'National Register form, 2018')},
+ 'sadler-cemetery-russellville':{'material':('limestone', 'Photographs in the state cemetery register file')},
+ 'williams-grave-house-russellville':{'material':('brick', 'Photographs of 2012 in the state cemetery register file')},
+ 'winchester-cemetery-pleasant-site':{'material':('stone', 'Photographs in the state cemetery register file show box tombs of cut stone')},
+}
