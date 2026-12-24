@@ -9,7 +9,6 @@ Forty-one old courthouse buildings in Alabama: thirty-four county courthouses in
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
 | Etowah County Courthouse | Gadsden, AL | Four stories of gray limestone, 1949-50, by Paul W. Hofferbert, 801 Forrest Avenue (Courthouses.co) | A look at a picture to say whether it counts as modernist |
-| John T. Banks Building | Decatur, AL | A drug store of 1887-88 that served as the Morgan County courthouse 1891-94, 402 Oak Street (Courthouses.co) | Its own source, whether it still stands |
 | Choctaw County log courthouse | Gilbertown, AL | Log, 1842, brought from Barrytown to a museum at Gilbertown (Courthouses.co) | A pin, hours |
 | Old Bullock County Jail | Union Springs, AL | Three-story brick, 1897, behind the courthouse (Courthouses.co) | Its own source, whether it opens |
 | Marengo County Courthouse of 1901-02 | Linden, AL | Romanesque, by Frank Lockwood; gone, burned in 1965 (Courthouses.co) | The exact spot |
