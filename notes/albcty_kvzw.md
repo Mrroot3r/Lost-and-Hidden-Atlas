@@ -14,7 +14,7 @@ Cohoes, Maplewood and Colonie: the Cohoes Company gate house and dam, Enlarged E
 
 Ranking, best first. S: none. A: Cohoes gate house, Loudon Cottage, Fort Frederick Apartments, the bung factory, the barge, Hinckel Brewery, Normansville bridge, Normans Kill railroad bridge, Slingerland vault, Guy Park lions, Albany Industrial Building, Lock 4, Hilton Barn, old St. Paul's, Day Line office, Wilborn Temple, Public School No. 1, Colvin vault. B: Potter Hollow meeting house, Karner power station.
 
-Two corrections to places already on the map: the French's Hollow pin stood on a road bend about 400 yards south of the falls and is now on the old road bridge over them, beside the dam and the railroad trestles; and the Methodist church in the Knox hamlet entry, called "said to be abandoned", fell in under snow on February 27, 2010, says the Helderberg Hilltowns page on Knox.
+One correction to a place already on the map: the Methodist church in the Knox hamlet entry, called "said to be abandoned", fell in under snow on February 27, 2010, says the Helderberg Hilltowns page on Knox. One more is needed and is not made here (first tip below).
 
 Every pin was looked at on the state's leaf-off aerial. Two rest on a judgment: the barge is a long timber outline on the bank just north of the boat ramp, and the lions are two small pale objects either side of the old estate drive.
 
@@ -66,6 +66,7 @@ Places read about while doing this batch and not added. The first ten rows were 
 | Medusa hamlet; Coeymans Landing as a town; Huyck estate | Rensselaerville; Coeymans | A mill hamlet settled in 1783; a river landing with a 364-page Register form; an estate that is a conference center now. | A position and an outline for each |
 
 ## Tips
+- To correct: the pin of `frenchs-hollow` (in `data_a.py`, now 42.70823, -73.9574) stands on a road bend about 400 yards south of the falls. The crossing is at 42.71168, -73.95817, on the closed road bridge, with the 1915 dam and the two railroad trestles just upstream (HMdb 65413; seen on the state's leaf-off aerial). A change to `data_a.py` waits for the owner, so it was left out of this batch.
 - The state's inventory of old buildings (the CRIS point layer) is the best new source for New York: names, positions and Register status for every surveyed building, but no dates and no pictures. Use it to find names and to settle pins.
 - Good for this county: Bethlehem's town historian (bethlehemnyhistory.blogspot.com), albanyhilltowns.com, albanyale.bungfactory.com for breweries, the city's Warehouse District survey of 2022, the South End walking tour of the Writers Institute, the Colonie history booklet of 2017, hmdb.org, and the 364-page Coeymans Landing form.
 - Gone, so not to be looked up again: Abrams Building; Trinity Church, Trinity Place; Knickerbocker and Arnink Garages; Silliman Memorial Church in Cohoes; the Green Island railroad shops; Erie Locks 3 and 5 to 7; the Rockefeller Road bridge; the Normanskill Viaduct of 1929; Amsdell Brewery (whether a wall is left is not proven); Hendrick Van Wie house; Sharp Farmhouse, Van Patten farm (one barn row may be left) and the Dr. Frederick Crounse House in Guilderland; Helderberg Reformed Church in Altamont; White Sulphur Springs House in Berne; Cooksburg House and its grist mill. Several are still on the Register or in the lists.
