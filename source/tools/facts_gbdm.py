@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'autauga-place-autaugaville':{'material':('wood', "Photographs on the venue's listing, eventective.com: painted boards"), 'now':('event venue', "The venue's listing, eventective.com")},
+ 'billy-johnson-place-pine-flat':{'floors':('2', 'State register record, Alabama Historical Commission: stories 2'), 'style':('Queen Anne', 'State register record, Alabama Historical Commission: Late Victorian: Queen Anne')},
+ 'coe-fay-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame; the Alabama Catalog (1987): frame with clapboarding'), 'style':('Greek Revival', 'National Register form, Daniel Pratt Historic District: originally Greek Revival-style pedimented central portico')},
+ 'cook-frazier-house-prattville':{'floors':('2', 'National Register form, Daniel Pratt Historic District: two stories'), 'material':('wood', 'National Register form, Daniel Pratt Historic District: frame')},
+ 'david-hall-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame')},
+ 'fay-grouby-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame, shiplap at front; the servant house board and batten')},
+ 'first-methodist-church-prattville':{'material':('brick; stone', 'Photographs on hmdb.org 70813: red brick walls with pale stone trim'), 'style':('neo-Tudor', 'National Register form, Daniel Pratt Historic District: stylized neo-Tudor design')},
+ 'first-presbyterian-church-prattville':{'fire':('1941-01 replaced', 'Marker, hmdb.org 81479: the 1895 church on this site burned January 1941'), 'material':('brick; stone', 'National Register form, Daniel Pratt Historic District: brick with stone trim'), 'style':('modified Gothic', 'National Register form, Daniel Pratt Historic District and the marker, hmdb.org 81479')},
+ 'hunts-alley-shotgun-houses-prattville':{'built_as':('rental houses', 'National Register form, Daniel Pratt Historic District: built as rental property'), 'material':('wood', 'National Register form, Daniel Pratt Historic District: frame (shiplap) on brick piers')},
+ 'johnson-rawlinson-house-pine-flat':{'floors':('1', 'State register record, Alabama Historical Commission: stories 1'), 'material':('wood', 'State archives photographs 20328 to 20330, about 1995: white boards')},
+ 'jones-school-autauga':{'built_as':('school', 'State register record, Alabama Historical Commission'), 'floors':('1', 'State register record, Alabama Historical Commission: stories 1')},
+ 'miles-ellis-barnes-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame, flush boarding at front')},
+ 'moncrief-store-prattville':{'built_as':('general merchandise store', 'National Register form, Daniel Pratt Historic District'), 'floors':('2', 'National Register form, Daniel Pratt Historic District: the two larger units have two floors, the third one'), 'material':('brick', 'National Register form, Daniel Pratt Historic District: three brick units')},
+ 'montgomery-dominick-house-prattville':{'material':('wood', 'State archives photographs 20277 and 20278, 1985: weatherboarded walls with brick chimneys')},
+ 'myrick-chapel-marbury':{'material':('wood', 'Photographs of September 25, 2022 on hmdb.org 206686: painted boards on brick piers')},
+ 'old-harmony-cemetery-winslow':{'fire':('1925-04-03 burned', 'Marker, hmdb.org 267938: a fire destroyed the church structure on April 3, 1925')},
+ 'robinson-dejarnette-cemetery-booth':{'material':('stone', 'Marker, hmdb.org 294231: a rock wall that encloses it on all four sides; photographs of February 25, 2026')},
+ 'smith-pratt-cooper-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame, aluminum siding'), 'style':('Greek Revival', 'National Register form, Daniel Pratt Historic District: door in Greek Revival patternbook facing; possibly first a domestic temple front')},
+ 'spigener-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame')},
+ 'taylor-family-cemetery-autaugaville':{'material':('brick', 'Marker, hmdb.org 306057: bricks hand-made in Autauga County with Alabama red clay')},
+ 'ward-chapel-ame-church-prattville':{'material':('wood; brick', 'National Register form, Daniel Pratt Historic District: frame, covered with brick veneer in 1953 except the front pediment')},
+ 'wilkinson-avant-house-prattville':{'material':('wood', 'National Register form, Daniel Pratt Historic District: frame, shiplap siding')},
+ 'ww-carter-home-billingsley':{'floors':('1', 'State register record, Alabama Historical Commission: stories 1')},
+}
