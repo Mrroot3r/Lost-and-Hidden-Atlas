@@ -264,6 +264,69 @@ if callable(lg) and hasattr(pf,'new_session'):
         ok('the tool also ends by saying where its time went: how many questions and how long, how many preview pictures and how long, and how many were refused','12 questions' in tn() and '40 preview pictures' in tn() and '5 refused' in tn() and '310' in tn(),tn()[:160])
     finally: pf.new_session=real_new; pf.time.sleep=slp; os.environ.clear(); os.environ.update(env); pf._S.clear()
 
+# ---- one way in for every tool that asks Wikimedia (December 23, 2026). "look" asked its questions and fetched its previews through one
+#      session, logged in when a login is set. "new" asked Wikipedia about articles with a bare request, and brick.py fetched its
+#      pictures with another; when Wikimedia refused the network's address those two failed while "look" beside them worked.
+class UrlSess:
+    """a session that records where each request went"""
+    def __init__(s,result='Success',code=200,body=b'x'*3000): s.calls=[]; s.result=result; s.headers={}; s.code=code; s.body=body
+    def get(s,url,params=None,**k):
+        s.calls.append(('get',url,dict(params or {})))
+        if (params or {}).get('meta')=='tokens': return FakeResp({'query':{'tokens':{'logintoken':'tok+\\'}}})
+        r=FakeResp({'query':{'pages':[]}},s.code); r.content=s.body; r.headers={'Retry-After':'7'} if s.code==429 else {}; return r
+    def post(s,url,data=None,**k): s.calls.append(('post',url,dict(data or {}))); return FakeResp({'login':{'result':s.result,'reason':'nope'}})
+WIKI='https://en.wikipedia.org/w/api.php'; COMMONS='https://commons.wikimedia.org/w/api.php'; SECRET5='s3cret-bot-pass-do-not-print'
+import inspect as _insp
+ok('a login can be made at Wikipedia as well as at Commons','api' in _insp.signature(pf.login).parameters,list(_insp.signature(pf.login).parameters))
+real_new5=pf.new_session; slp5=pf.time.sleep; pf.time.sleep=lambda x: None; env5=dict(os.environ)
+try:
+    if 'api' in _insp.signature(pf.login).parameters:
+        u1=UrlSess(); b5=io.StringIO()
+        with contextlib.redirect_stdout(b5): g5=pf.login(u1,'Someone@atlas-pictures',SECRET5,api=WIKI)
+        ok('both questions of that login go to the wiki named, and nowhere else',g5 is True and [c[1] for c in u1.calls]==[WIKI,WIKI] and u1.calls[1][0]=='post',[c[:2] for c in u1.calls])
+    else: ok('both questions of that login go to the wiki named, and nowhere else',False)
+    try: takes_host=len(_insp.signature(pf._sess).parameters)>=1
+    except Exception: takes_host=False
+    ok('the session can be asked for with the wiki it is wanted for',takes_host)
+    if takes_host:
+        os.environ['ATLAS_COMMONS_USER']='Someone@atlas-pictures'; os.environ['ATLAS_COMMONS_PASS']=SECRET5
+        u2=UrlSess(); pf.new_session=lambda: u2; pf._S.clear(); b5=io.StringIO()
+        with contextlib.redirect_stdout(b5): s1=pf._sess('en.wikipedia.org'); s2=pf._sess('en.wikipedia.org'); s3=pf._sess()
+        posts=[c[1] for c in u2.calls if c[0]=='post']
+        ok('wanted for Wikipedia with a login set, it logs in at Commons and at Wikipedia, once each, and is one session',posts==[COMMONS,WIKI] and s1 is u2 and s2 is u2 and s3 is u2,posts)
+        ok('and says so without the name or the password','Wikipedia' in b5.getvalue() and SECRET5 not in b5.getvalue() and 'Someone' not in b5.getvalue(),b5.getvalue()[:160])
+        u3=UrlSess(); pf.new_session=lambda: u3; pf._S.clear()
+        with contextlib.redirect_stdout(io.StringIO()): pf._sess('files.example.org'); pf._sess('upload.wikimedia.org')
+        ok('the password goes to Commons and Wikipedia only, whatever address is asked for',[c[1] for c in u3.calls if c[0]=='post']==[COMMONS],[c[1] for c in u3.calls if c[0]=='post'])
+        for k in ('ATLAS_COMMONS_USER','ATLAS_COMMONS_PASS'): os.environ.pop(k,None)
+        u4=UrlSess(); pf.new_session=lambda: u4; pf._S.clear(); pf._sess('en.wikipedia.org')
+        ok('with no login set nothing is logged in to anywhere',not any(c[0]=='post' for c in u4.calls) and not any(c[2].get('meta')=='tokens' for c in u4.calls),[c[:2] for c in u4.calls])
+    else:
+        for x in ('wanted for Wikipedia with a login set, it logs in at Commons and at Wikipedia, once each, and is one session','and says so without the name or the password','the password goes to Commons and Wikipedia only, whatever address is asked for','with no login set nothing is logged in to anywhere'): ok(x,False)
+    # a picture or an answer fetched for another tool (brick.py) goes through the same session, and a refusal comes back as one that tool can obey
+    ft=getattr(pf,'fetch',None); ok('the picture tool fetches an address for another tool',callable(ft))
+    if callable(ft):
+        u5=UrlSess(body=b'JPEGDATA'*500); pf.new_session=lambda: u5; pf._S.clear(); d5=ft('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Old_mill.jpg/330px-Old_mill.jpg')
+        ok('it comes through the one session, as bytes',d5==b'JPEGDATA'*500 and [c[1] for c in u5.calls if c[0]=='get'][-1].startswith('https://upload.wikimedia.org/'),[c[:2] for c in u5.calls])
+        u6=UrlSess(code=429); pf.new_session=lambda: u6; pf._S.clear(); e6=None
+        try: ft('https://commons.wikimedia.org/w/api.php?action=query')
+        except Exception as e: e6=e
+        ok('a refusal is raised with its number and the wait it names, so the caller can obey it',e6 is not None and getattr(e6,'code',None)==429 and str((getattr(e6,'headers',None) or {}).get('Retry-After'))=='7',repr(e6))
+    else:
+        for x in ('it comes through the one session, as bytes','a refusal is raised with its number and the wait it names, so the caller can obey it'): ok(x,False)
+    # Wikipedia's answer about articles' pictures ("new") is asked through the session it is given
+    import photos as _ph
+    if 'sess' in _insp.signature(_ph.ask).parameters and 'sess' in _insp.signature(_ph.lookup).parameters:
+        u7=UrlSess(); slp7=_ph.time.sleep; _ph.time.sleep=lambda x: None
+        try: _ph.ask({'titles':'Old Mill'},tries=1,sess=u7)
+        finally: _ph.time.sleep=slp7
+        ok('the question about articles\' pictures is asked through the session it is given',len(u7.calls)==1 and u7.calls[0][1]==WIKI,[c[:2] for c in u7.calls])
+    else: ok('the question about articles\' pictures is asked through the session it is given',False,'photos.ask and photos.lookup take no session')
+    src5=open(os.path.join(HERE,'photo_find.py'),encoding='utf-8').read(); bsrc=open(os.path.join(HERE,'brick.py'),encoding='utf-8').read()
+    ok('"new" hands that question the session, logged in at Wikipedia',"photos.lookup(linked,{},tries=6,sess=_sess('en.wikipedia.org'))" in src5)
+    ok('brick.py opens Wikimedia\'s addresses through the picture tool, not by itself',"pf.fetch(u)" in bsrc and 'import photo_find as pf' in bsrc)
+finally: pf.new_session=real_new5; pf.time.sleep=slp5; os.environ.clear(); os.environ.update(env5); pf._S.clear()
+
 # ---- a login that Wikimedia refuses before it can be tried (December 22, 2026). The login's own two questions are asked before the
 #      tool is logged in, so they count against the allowance of the network's address, which a cloud session shares with every
 #      other session on it. That evening fourteen of fourteen questions from a cloud session were answered 429, and a login that
