@@ -12,7 +12,6 @@ Eleven National Register listings in six Alabama counties (Marshall, Walker, Hal
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Millwood (river hotel and plantation house) | Greensboro, Hale County (about 32.659, -87.750) | Register no. 89000314: a house of 1830 on the east bank of the Black Warrior River, also a river hotel in the later 1800s (Wikipedia) | Both the Wikipedia and the Register points fall in the river on the aerial; the house itself was not found. Needs the form (not opened) or a map to place the house |
-| Guntersville Hydroelectric Project, Guntersville City School, Downtown Guntersville district | Guntersville, Marshall County | Register nos. 16000432, 03001135 (architect Gus Alred, 1926), 12001022 | Not read beyond the Park Service record |
 
 ## Tips
 - tools/choose.py --thinnest took Alabama (115 places before, 126 after) but the state still has 1,060 Register listings that are not on the Atlas; Jefferson, Mobile, Madison, Baldwin and Calhoun counties each have 50 or more.
