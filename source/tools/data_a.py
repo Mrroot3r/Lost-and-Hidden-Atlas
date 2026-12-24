@@ -103,7 +103,7 @@ A=[
 (105,'grossingers','Grossinger\'s site','Liberty','cat','hotel','gone',41.7960,-74.7250,'area','view','drive','hotels',{'years':'1910s–1986; razed 2018'}),
 (106,'dibbles-quarry','Dibble\'s Quarry','Elka Park','cat','industry','ruins',42.1433,-74.1300,'area','public','hike','',{'years':'1800s','accn':'State land. About 1 mile each way on the Pecoy Notch Trail from the Roaring Kill Road trailhead.','th':[42.15109,-74.13111],'thn':'Roaring Kill trailhead'}),
 (108,'gilboa','Gilboa, under the Schoharie Reservoir','Gilboa','cat','town','water',42.3906,-74.4473,'site','view','drive','drowned,burned,cemeteries',{'years':'burned and flooded 1920s','accn':'NYC DEP land; reservoir shore needs a free DEP Access Permit. The Gilboa Museum (122 Stryker Rd) and roadside markers are open. Schoharie precinct: (607) 588-6231.'}),
-(111,'frenchs-hollow','French\'s Hollow','Guilderland','albco','town','traces',42.70823,-73.9574,'site','view','drive','drowned',{'years':'1795–1917'}),
+(111,'frenchs-hollow','French\'s Hollow','Guilderland','albco','town','traces',42.71168,-73.95817,'site','view','drive','drowned',{'years':'1795–1917'}),
 (114,'grand-union-hotel','Grand Union Hotel site','Saratoga Springs','sar','hotel','gone',43.0797,-73.7868,'site','public','drive','hotels',{'years':'1802–1953'}),
 (115,'united-states-hotel','United States Hotel site','Saratoga Springs','sar','hotel','gone',43.08101,-73.78602,'exact','public','drive','hotels',{'years':'1824–1946'}),
 (116,'congress-hall','Congress Hall site','Saratoga Springs','sar','hotel','gone',43.0793,-73.7851,'site','public','walk','hotels',{'years':'1812–1913'}),
