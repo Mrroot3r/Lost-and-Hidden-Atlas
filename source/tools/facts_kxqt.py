@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'coytown-school-russell-county-al':{'built_as':('two-room school', 'State survey sheet of 1990: one of the few remaining two-room schoolhouses'), 'material':('wood', 'State survey sheet of 1990: the 1990 photograph shows wooden clapboards')},
+ 'crawford-methodist-church-al':{'material':('brick', 'Marker page photograph of December 28, 2009 shows brick walls')},
+ 'crowell-whitaker-log-cabin-fort-mitchell-al':{'material':('log', 'State survey sheet of 1990: split-log and hewn-log walls')},
+ 'father-judge-cabin-chapel-holy-trinity-al':{'material':('wood', "The sisters' photograph of the cabin: upright whitewashed boards")},
+ 'floyd-newsome-house-phenix-city-al':{'material':('wood', 'National Register form: wood frame, weatherboard siding'), 'style':('Victorian; neoclassical', 'National Register form: Victorian cottage remodeled 1908 as neoclassical')},
+ 'good-hope-baptist-church-uchee-al':{'material':('wood', 'State survey sheet of 1990: plain weatherboard'), 'style':('Greek Revival', 'State survey sheet of 1990')},
+ 'hirsch-house-seale-al':{'material':('wood', 'State survey sheet of 1990: plain weatherboard under vinyl siding')},
+ 'hurtsboro-elementary-school-ruin-al':{'built_as':('elementary school', 'National Register form, Hurtsboro Historic District'), 'material':('brick', 'National Register form, Hurtsboro Historic District: red brick'), 'now':('abandoned', 'National Register form, Hurtsboro Historic District: still standing but now abandoned')},
+ 'hurtsboro-old-downtown-al':{'material':('brick', 'National Register form, Hurtsboro Historic District: the dominant building material is brick')},
+ 'hurtsboro-seaboard-depot-al':{'built_as':('freight depot', 'National Register form, Hurtsboro Historic District: Seaboard Air Line Freight Depot'), 'material':('wood', 'Railroad signals page and Register form: frame depot with composition siding')},
+ 'joel-hurt-house-hurtsboro-al':{'material':('wood', 'National Register form: heart pine weatherboard'), 'style':('Greek Revival', 'National Register form: a one-storey Greek Revival house')},
+ 'lakeside-dudley-seale-al':{'built_as':('hunting and fishing lodge', 'State survey sheet of 1990: original use, hunting and fishing lodge'), 'material':('wood', 'State survey sheet of 1990: plain weatherboard'), 'style':('Victorian Cottage', 'State survey sheet of 1990')},
+ 'mitchell-ferrell-house-seale-al':{'material':('wood', 'State survey sheet of 1990: weatherboard on a frame'), 'style':('Greek Revival', 'State survey sheet of 1990: a true Greek Revival cottage')},
+ 'morgan-curtis-house-phenix-city-al':{'material':('wood', 'National Register form: weatherboard frame construction'), 'now':('vacant', 'Places in Peril 2023: the house is currently vacant'), 'style':('Neo-Classical', 'National Register form')},
+ 'pitts-barn-pittsview-al':{'built_as':('barn', 'State survey sheet of 1990'), 'material':('wood', 'State survey sheet of 1990: weatherboard')},
+ 'pittsview-bank-al':{'built_as':('bank', 'State survey sheet of 1990'), 'material':('brick', 'State survey sheet of 1990: foot-thick brick walls'), 'style':('Commercial Style', 'State survey sheet of 1990')},
+ 'sankey-house-hatchechubbee-al':{'material':('wood', 'State survey sheet of 1990: weatherboard')},
+ 'st-stephens-chapel-glennville-al':{'built_as':('Episcopal church', 'National Register form, Glennville Historic District'), 'material':('wood', 'State survey sheet of 1990: weatherboard stained to resemble redwood'), 'style':('Gothic Revival', 'State survey sheet of 1990: Gothic Revival elements')},
+ 'stage-coach-house-crawford-al':{'built_as':('stage relay station', 'State survey sheet of 1990: served as a relay station on the stage line'), 'material':('wood', 'State survey sheet of 1990: board and batten, heart pine'), 'style':('Gothic Revival', 'State survey sheet of 1990: Gothic Revival elements')},
+ 'stripling-grave-shelter-crawford-al':{'built_as':('grave shelter', 'State survey sheet of 1990'), 'material':('wood', 'State survey sheet of 1990: eight 4 x 4 posts with sawnwork brackets')},
+ 'thomas-nelson-grave-shelter-cottonton-al':{'built_as':('grave shelter', 'State survey sheet of 1990'), 'material':('wood', 'State survey sheet of 1990: roofed and fenced grave shelter, light picket fence')},
+ 'villula-tea-gardens-seale-al':{'material':('wood', 'State survey sheet of 1990: frame, weatherboard')},
+}
