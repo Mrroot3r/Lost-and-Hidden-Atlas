@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'auburn-university-chapel-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Auburn_University_Chapel.JPG/960px-Auburn_University_Chapel.JPG', 900, 1200, 'Rivers A. Langley; SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Auburn_University_Chapel.JPG', '2026-12-24', 'pin+name'),
+ 'barnard-log-house-loachapoka-al':('', '2026-12-24', 'only the modern post office', 3),
+ 'beans-mill-opelika-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'chewacla-ccc-dam-cabins-auburn-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'confederate-lathe-auburn-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Old_Metal_Lathe_-_Tour_of_Auburn_University_campus_for_NETC_2010.jpg/960px-Old_Metal_Lathe_-_Tour_of_Auburn_University_campus_for_NETC_2010.jpg', 900, 600, 'Russell Feldhausen from Manhattan, Kansas', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Old_Metal_Lathe_-_Tour_of_Auburn_University_campus_for_NETC_2010.jpg', '2026-12-24', 'pin+name'),
+ 'ebenezer-missionary-baptist-church-auburn-al':('', '2026-12-24', 'a church of the same name in Tennessee', 3),
+ 'emmanuel-episcopal-church-opelika-al':('', '2026-12-24', 'churches of the same name in Pittsburgh and Boston, and other Opelika views', 3),
+ 'first-presbyterian-church-opelika-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gingerbread-house-opelika-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lake-harding-railway-bridge-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mcculloh-depot-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'meadows-mill-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'noble-hall-auburn-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-russell-county-courthouse-jail-salem-al':('', '2026-12-24', 'courthouses and jails in Indiana, Massachusetts and Virginia', 3),
+ 'old-trade-center-loachapoka-al':('', '2026-12-24', 'the post office and the town hall nearby, not this building', 3),
+ 'opelika-depot-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pepperell-mill-smokestack-opelika-al':('', '2026-12-24', 'water towers elsewhere', 3),
+ 'railroad-avenue-opelika-al':('https://upload.wikimedia.org/wikipedia/commons/c/c1/Opelika%2C_Alabama_-_downtown.jpg', 900, 733, 'Lissoy at English Wikipedia', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Opelika,_Alabama_-_downtown.jpg', '2026-12-24', 'pin+name'),
+ 'rock-house-yarbrough-store-beulah-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Franklin_Yarbrough_Jr_Store_Beulah_Alabama.JPG/960px-Franklin_Yarbrough_Jr_Store_Beulah_Alabama.JPG', 900, 1200, 'SaveRivers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Franklin_Yarbrough_Jr_Store_Beulah_Alabama.JPG', '2026-12-24', 'pin+name'),
+ 'samford-hall-auburn-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/William_J._Samford_Hall_is_a_structure_on_the_campus_of_Auburn_University_in_Auburn%2C_Alabama_LCCN2010639190.tif/lossy-page1-960px-William_J._Samford_Hall_is_a_structure_on_the_campus_of_Auburn_University_in_Auburn%2C_Alabama_LCCN2010639190.tif.jpg', 900, 815, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_J._Samford_Hall_is_a_structure_on_the_campus_of_Auburn_University_in_Auburn,_Alabama_LCCN2010639190.tif', '2026-12-24', 'name'),
+ 'spring-villa-opelika-al':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Spring_Villa_in_Opelika_Alabama.JPG/960px-Spring_Villa_in_Opelika_Alabama.JPG', 900, 647, 'Rivers Langley, http://www.facebook.com/saverivers', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Spring_Villa_in_Opelika_Alabama.JPG', '2026-12-24', 'pin+name'),
+ 'tandy-key-grave-salem-al':('', '2026-12-24', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
