@@ -122,6 +122,19 @@ data['dtx']={}
 for h,t in sorted(_dth.items()):
     txt=json.dumps(t,separators=(',',':'),sort_keys=True); x=hashlib.md5(txt.encode()).hexdigest()[:8]
     open(WEB+f'data/dt/{h}-{x}.json','w',encoding='utf-8').write(txt); data['dtx'][h]=x
+# Places outside the Atlas's rule (tools/off.py; build/off.json, which build_sites.py writes). They are not among the places: they
+# go out as one more file, data/off/<stamp>.json, which the app fetches only for a reader who has switched "Show places outside
+# the Atlas's rule" on under the gear (the owner, December 23, 2026: "still on the atlas, but they don't show up by default ...
+# Make it a hard rule, but also make a toggle"). Each carries off, the reason (late, modern, notwanted); who asked and why stays
+# in the repository. They get no old-map crop and no drive times. The page says how many there are and the stamp (off).
+_OFF=json.load(open(R+'build/off.json',encoding='utf-8')) if os.path.exists(R+'build/off.json') else []
+if _OFF:
+    for s in _OFF:
+        s.pop('snap',None); s.pop('dt',None); s['off']=s['off'][0]
+        for k in ('name2','look','hook','accn','years','now','links','tags'):
+            if not s.get(k): s.pop(k,None)
+    _ob=json.dumps({'sites':_OFF},ensure_ascii=False,separators=(',',':'),sort_keys=True).encode('utf-8'); _oh=hashlib.md5(_ob).hexdigest()[:8]
+    os.makedirs(WEB+'data/off'); open(WEB+'data/off/%s.json'%_oh,'wb').write(_ob); data['off']={'n':len(_OFF),'h':_oh}
 open(WEB+'data/lines.json','w').write(open(R+'build/lines.json').read())      # every line in one file: what the Android app reads, and what the next build starts from
 os.makedirs(WEB+'data/lines')
 for k,txt in LSTATE.items(): open(WEB+f'data/lines/{k}.json','w',encoding='utf-8').write(txt)
@@ -157,7 +170,7 @@ if os.path.exists(R+'build/pockets.json'):       # historic pockets (tools/pocke
 if os.path.exists(R+'build/walls.json'):         # stone walls found on LiDAR (tools/walls.py); the index when the layer is switched on, a cell when zoomed in there
     shutil.copyfile(R+'build/walls.json',WEB+'data/walls.json'); shutil.copytree(R+'build/walls',WEB+'data/walls')
 if os.path.exists(R+'src/photos.json'):          # photo details gathered ahead of time (tools/photos.py): only for places that still exist
-    _ph=json.load(open(R+'src/photos.json',encoding='utf-8')); _ids={s['id'] for s in S}
+    _ph=json.load(open(R+'src/photos.json',encoding='utf-8')); _ids={s['id'] for s in S}|{s['id'] for s in _OFF}      # a place outside the rule keeps its pictures for the reader who switches it on
     import photo_find      # pictures found on Wikimedia Commons near a pin (tools/pics_*.py) fill the places whose own article gave none
     open(WEB+'data/photos.json','w',encoding='utf-8').write(json.dumps({'asof':_ph.get('asof',''),'p':photo_find.merge(_ph['p'],photo_find.all_pics(R+'tools'),_ids),'x':photo_find.merge_more(photo_find.all_more(R+'tools'),_ids,__import__('oldview').all_old(R+'tools'))},separators=(',',':'),ensure_ascii=False))      # x: a place's further photographs, its gallery (tools/ownphoto.py add --more)
 # The optional lead layers (tools/vanished.py, tools/mines.py), fetched only when switched on. Each goes out in pieces:
