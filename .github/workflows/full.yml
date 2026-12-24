@@ -24,6 +24,7 @@ on:
       - '!source/tools/built_*.py'
       - '!source/tools/lead_*.py'
       - '!source/tools/facts_*.py'
+      - '!source/tools/skip_*.py'
       - '!source/tools/hours_*.py'
       - '!source/tools/pics_*.py'
       - '!source/tools/checked_ok.json'

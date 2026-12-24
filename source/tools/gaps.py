@@ -39,6 +39,11 @@ def state_says_gone(st,reg):
         for r in reg: by.setdefault(form._words(r['n']),[]).append(str(r.get('ref','')))
         return {x for e in ix for x in by.get(form._words(e['name']),[])}
     except Exception: return set()
+def set_aside(st,lines,folder=None,now=None):
+    """the reference numbers of this state's listings that a session set aside within the year (choose.py --skip): those on the
+    claims branch (lines) and those in the sessions' own tools/skip_*.py, which reach every session when a pull request merges"""
+    both=dict(dry.skipped(lines,now)); both.update(dry.skipped_files(folder or HERE,now))
+    return {k.split(':',1)[1] for k in both if k.startswith(st+':')}
 def atlas():
     """the places the Atlas has for this count: those on the map, and those taken off it (tools/off.py; build/off.json),
     so that a listing the owner did not want is not handed out as missing and researched a second time"""
@@ -58,7 +63,7 @@ def left(st,lines=None):
     if not os.path.exists(f): return None,'There is no National Register list for %s here: a Canadian province, or the Park Service\'s map service did not answer from this workspace%s. The count by county cannot be made this session; work from tools/start.py and the open leads, and say so in your note.'%(S['name'],' ('+_why+')' if _why else '')
     if not os.path.exists('build/sites.json'): subprocess.run([sys.executable,'tools/build_sites.py'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     reg=json.load(open(f,encoding='utf-8')); lines=claim_lines() if lines is None else lines
-    skip={k.split(':',1)[1] for k in dry.skipped(lines) if k.startswith(st+':')}|state_says_gone(st,reg)
+    skip=set_aside(st,lines)|state_says_gone(st,reg)
     return dry.gaps(reg,atlas(),None,skip=skip),S['name']
 def table_lines(st,g,dry_now,near=None,n=3,passed=()):
     """the lines choose.py and this tool print: where to go, and where not to"""

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A place list is data, and this proves it before anything runs it.
    python3 tools/safe_data.py <one list>    reads that list alone, wherever it is kept (a draft outside tools/ too)
-   python3 tools/safe_data.py [folder]      reads every data_*.py, bricks_*.py, hours_*.py, legos_*.py, archs_*.py, stones_*.py, built_*.py, lead_*.py, facts_*.py and pics_*.py in the folder (default: this one)
+   python3 tools/safe_data.py [folder]      reads every data_*.py, bricks_*.py, hours_*.py, legos_*.py, archs_*.py, stones_*.py, built_*.py, lead_*.py, facts_*.py, skip_*.py and pics_*.py in the folder (default: this one)
 
 Why it exists. Research sessions write these files with nobody watching, their pull requests merge by themselves, and
 the build then runs each file as Python, on GitHub, with the right to publish the site. A session reads pages from all
@@ -136,7 +136,7 @@ def check_file(path,cache=None,also=None,used=None):
     return bad
 
 def check_folder(folder):
-    cache={}; bad=[]; files=sorted(glob.glob(os.path.join(folder,'data_*.py'))+glob.glob(os.path.join(folder,'bricks_*.py'))+glob.glob(os.path.join(folder,'hours_*.py'))+glob.glob(os.path.join(folder,'legos_*.py'))+glob.glob(os.path.join(folder,'archs_*.py'))+glob.glob(os.path.join(folder,'stones_*.py'))+glob.glob(os.path.join(folder,'built_*.py'))+glob.glob(os.path.join(folder,'lead_*.py'))+glob.glob(os.path.join(folder,'facts_*.py'))+glob.glob(os.path.join(folder,'pics_*.py')))
+    cache={}; bad=[]; files=sorted(glob.glob(os.path.join(folder,'data_*.py'))+glob.glob(os.path.join(folder,'bricks_*.py'))+glob.glob(os.path.join(folder,'hours_*.py'))+glob.glob(os.path.join(folder,'legos_*.py'))+glob.glob(os.path.join(folder,'archs_*.py'))+glob.glob(os.path.join(folder,'stones_*.py'))+glob.glob(os.path.join(folder,'built_*.py'))+glob.glob(os.path.join(folder,'lead_*.py'))+glob.glob(os.path.join(folder,'facts_*.py'))+glob.glob(os.path.join(folder,'skip_*.py'))+glob.glob(os.path.join(folder,'pics_*.py')))
     # A list that was there when the folder was listed and is gone when it is read (several sessions can share one workspace, and another has just
     # moved or renamed it) is no longer a list: it is passed over, here and by the tools that then load the lists, where it used to end the run
     # in a bare FileNotFoundError (tools/safe_data_test.py).

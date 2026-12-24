@@ -7,14 +7,14 @@ worked out. One spent 25 minutes and added two places. Nothing recorded that a r
 measured it afresh with a script of its own.
 
 Two things here, both plain functions with no network:
-  gaps(register, atlas, region)   National Register listings in a region that have no Atlas place within 300 m and none
-                                  of the same name within 3 km. Archaeological sites are left out (most are address-restricted).
+  gaps(register, atlas, region)   National Register listings in a region that the Atlas does not have (has() says when it
+                                  has one). Archaeological sites are left out (most are address-restricted).
   dry_regions(lines, now)         regions marked dry on the "claims" branch in the last 30 days and not taken back.
 A region is dry when fewer than LIMIT listings are left (is_dry). A dry mark is one line in claims.txt:
   dry <region> <UTC time> <tag> <listings left>          and the owner or the maintainer takes one back with
   wet <region> <UTC time> <who>
 An older copy of choose.py reads neither as a claim: it looks for a time in the second word and finds a region code."""
-import re, math, datetime, unicodedata
+import os, re, math, datetime, unicodedata
 LIMIT=8          # fewer Register listings left than this, and the region is dry
 DAYS=30          # a dry mark lapses after this many days: places get listed, sources come back, a session may know better
 REDRAWS=2        # how many times one session may give ground up and draw again
@@ -146,6 +146,50 @@ SKIP_DAYS=365
 SKIPS=40         # how many listings one session may set aside
 
 def may_skip(done): return done<SKIPS
+
+# A listing set aside is kept in two places since December 23, 2026: on the "claims" branch, as before, and in the session's own
+# tools/skip_<four letters>.py, a data-only list that goes out with its pull request:
+#   SKIP={'<state key>:<reference number>': (reason, 'YYYYMMDDTHHMMSS' in UTC, why)}
+# Some sessions may not push to the claims branch (a thread of a project pushes to its own branch and no other); until then
+# such a session lost the record, and the next one read about the same demolished building again.
+def skip_problem(k,v):
+    """'' when one row of a skip file is well made, else what is wrong with it (tools/check.py asks)"""
+    if not re.fullmatch(r'[a-z]{2}:\d{8,9}',str(k)): return "the key must be '<two-letter state key>:<reference number>', such as 'al:84000682'"
+    if not isinstance(v,(tuple,list)) or len(v)!=3 or not all(isinstance(x,str) for x in v): return 'is not (reason, time, why)'
+    if v[0] not in KINDS: return 'the reason must be one of '+', '.join(KINDS)
+    if _t(v[1]) is None: return 'the time must be UTC, written YYYYMMDDTHHMMSS'
+    if len(v[2].strip())<4 or len(v[2])>200 or '\n' in v[2]: return 'the why must say something, on one line, in 200 letters at most'
+    return ''
+def _skip_file(path):
+    """the SKIP of one file, read as data and never run; {} when there is none to read"""
+    import ast
+    try:
+        tree=ast.parse(open(path,encoding='utf-8').read())
+        d=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and len(n.targets)==1 and getattr(n.targets[0],'id','')=='SKIP')
+    except Exception: return {}
+    return d if isinstance(d,dict) else {}
+def read_skips(folder):
+    """{key: (reason, time, why)} from every skip_*.py in the folder; of two rows for one listing the later stands. A file that
+    cannot be read and a row that is wrong are passed over here: check.py is where they are refused."""
+    import glob
+    out={}
+    for f in sorted(glob.glob(os.path.join(folder,'skip_*.py'))):
+        for k,v in _skip_file(f).items():
+            if skip_problem(k,v): continue
+            if k not in out or str(v[1])>=str(out[k][1]): out[k]=tuple(v)
+    return out
+def skipped_files(folder,now=None):
+    """'<state>:<reference number>' -> 'reason why', for listings set aside in a skip file in the last SKIP_DAYS days"""
+    now=now or datetime.datetime.now(datetime.timezone.utc)
+    return {k:v[0]+' '+v[2] for k,v in read_skips(folder).items() if (now-_t(v[1])).total_seconds()<SKIP_DAYS*86400}
+def write_skip(path,key,row):
+    """add or replace one listing in a session's own skip file, keeping the rest of it; written whole, then moved into place"""
+    cur={k:tuple(v) for k,v in _skip_file(path).items() if not skip_problem(k,v)}; cur[key]=tuple(row)
+    if skip_problem(key,cur[key]): raise ValueError('%s: %s'%(key,skip_problem(key,cur[key])))
+    text=("# Register listings set aside (tools/choose.py --skip writes this file; the rules are in tools/dry.py).\n"
+          "# '<state key>:<reference number>': (gone|nosource|notwanted|onatlas, when in UTC, why). Good for a year.\n"
+          "SKIP={\n"+''.join(' %r:%r,\n'%(k,cur[k]) for k in sorted(cur))+"}\n")
+    tmp=path+'.part'; open(tmp,'w',encoding='utf-8').write(text); os.replace(tmp,path)
 
 def skipped(lines,now=None):
     """'<state>:<reference number>' -> 'kind why', for listings set aside in the last SKIP_DAYS days. A line is

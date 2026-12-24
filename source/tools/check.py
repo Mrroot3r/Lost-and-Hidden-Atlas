@@ -325,6 +325,15 @@ for f in sorted(glob.glob(os.path.join(T,'lead_*.py'))):
     for i,v in LD.items():
         if leadrule.row_problem(v): err.append(f"{nm}: {i}: {leadrule.row_problem(v)}")
         elif v[0] in leadrule.NEEDS_PLACE and v[1] not in ids: err.append(f"{nm}: {i}: {v[1]} is not a place id")
+# ---- Register listings set aside (tools/skip_*.py, written by tools/choose.py --skip; the rules are in tools/dry.py) ----
+import dry as _dry
+for f in sorted(glob.glob(os.path.join(T,'skip_*.py'))):
+    nm=os.path.basename(f)[:-3]
+    try: SK=importlib.import_module(nm).SKIP
+    except Exception as ex: err.append(f'{nm}: cannot be read ({str(ex)[:60]})'); continue
+    if not isinstance(SK,dict): err.append(f'{nm}: SKIP is not a list of listings'); continue
+    for i,v in SK.items():
+        if _dry.skip_problem(i,v): err.append(f"{nm}: {i}: {_dry.skip_problem(i,v)}")
 # ---- facts a source gives, kept whether or not anything shows them (tools/facts_*.py, written by tools/facts.py) ----
 for f in sorted(glob.glob(os.path.join(T,'facts_*.py'))):
     nm=os.path.basename(f)[:-3]
