@@ -250,7 +250,7 @@ const URL0 = process.argv[2] || 'http://localhost:8772/';
   // "Things to try" in Settings: in the app the list holds what only the app can do
   await page.evaluate(() => { const x = document.querySelector('#sheet-x'); if (x && !document.querySelector('#sheet').hidden) x.click(); }); await page.waitForTimeout(200);
   await page.click('#lb-opt'); await page.waitForTimeout(300); await page.click('#sheet-set'); await page.waitForTimeout(400);
-  ok('in the app, "Things to try" lists what only the app has', await page.evaluate(() => { const ids = [...document.querySelectorAll('#try-sec .tryrow')].map(r => r.dataset.id); return ids.includes('photo-place') && ids.includes('blend-off'); }));
+  ok('in the app, "Things to try" lists what only the app has', await page.evaluate(() => { const ids = [...document.querySelectorAll('#try-sec .tryrow')].map(r => r.dataset.id); return ids.includes('photo-place') && ids.includes('kept-photos'); }));      /* two that only the app has and that are still to be tried again ('blend-off' came out of the list once the owner had marked it as working, December 26, 2026) */
   await page.click('#sheet-x');
   // Places outside the Atlas's rule (December 23, 2026): their file is built into the app, so the switch works with no signal
   { const asked = []; page.on('request', r => { if (/data\/off\//.test(r.url())) asked.push(r.url()); });
