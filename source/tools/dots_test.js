@@ -202,7 +202,7 @@ const { chromium } = require('playwright');
   const near=f=>!!f&&f.dx<=1.5&&f.dy<=1.5&&f.dw<=1.5, most=(i,share)=>!!i&&i.n>50&&i.hit>=i.n*share;
   ok('(before the pinch every place in view has paint under it)',pin.before.cv===1&&most(pin.before.ink,0.98),JSON.stringify(pin.before));
   ok('pinch: the one picture stretches with the map, and no second picture is made to stand in',pin.inn.cv===1&&pin.inn.stand===0&&near(pin.inn.fit)&&pin.inn.fit.stretch>1.1&&most(pin.inn.ink,0.98),JSON.stringify(pin.inn));
-  ok('pinch: stretched far it is made again, sharp, with the pins as large as they had grown',pin.deep.cv===1&&near(pin.deep.fit)&&pin.deep.fit.stretch<=1.45&&pin.deep.fit.mag>1.5&&most(pin.deep.ink,0.98),JSON.stringify(pin.deep));
+  ok('pinch: stretched far it is made again, sharp, with the pins as large as they had grown (up to twice their size: flight_test.js)',pin.deep.cv===1&&near(pin.deep.fit)&&pin.deep.fit.stretch<=1.45&&pin.deep.fit.mag>1.5&&most(pin.deep.ink,0.98),JSON.stringify(pin.deep));
   ok('pinch: pinched out a long way it still covers the map and has a pin for each place in view',pin.out.cv===1&&near(pin.out.fit)&&pin.out.fit.covers===true&&most(pin.out.ink,0.97),JSON.stringify(pin.out));
   ok('pinch: when the fingers lift it is made again at the size it began',pin.end.cv===1&&pin.end.fit.mag===1&&pin.end.fit.stretch===1&&most(pin.end.ink,0.98),JSON.stringify(pin.end));
   // ---- the map flies to a place (a tap in the list, "locate me"): the picture goes with it all the way, not only at the end
