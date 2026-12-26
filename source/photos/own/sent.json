@@ -95,6 +95,22 @@
   "terms": "p1",
   "when": "2026-12-25T21:25:14Z"
  },
+ "ida-hill-burying-ground-troy-wkzn": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 26,
+  "sha": "0942df2a047ee10d8f3d67b4516fff6c43bd8a8e2461af60e237feb6438a8cfb",
+  "terms": "p1",
+  "when": "2026-12-26T20:00:18Z"
+ },
+ "ida-hill-burying-ground-troy-wkzn--df88855cd4f9": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 28,
+  "sha": "df88855cd4f9df87188b6fb6b3793b494369c0e67f0a602612cef07a58f6d60c",
+  "terms": "p1",
+  "when": "2026-12-26T20:00:34Z"
+ },
  "st-pauls-episcopal-troy--f120ec967274": {
   "by": "MrRooterBOTG",
   "key": "d35472d4",
