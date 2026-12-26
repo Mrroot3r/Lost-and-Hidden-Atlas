@@ -1623,3 +1623,4 @@ ny:schoharie 20261226T051851 f086
 released 20261226T051851 f086
 ny:rensselaer 20261226T150841 63dc
 ny:columbia 20261226T151141 f5ad
+skip ny:72000827 20261226T153523 none gone LEADS.md_row,_from_Wikipedia:_the_Little_Brown_Church_at_Stockport_was_demolished_in_2019
