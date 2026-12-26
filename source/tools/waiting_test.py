@@ -9,6 +9,7 @@ and both went on starting every hour, doing their whole setup and finding nothin
 import os, sys, json, re, subprocess, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.dont_write_bytecode = True; os.chdir(W)
+os.environ.pop('ATLAS_COMMONS_TOKEN',None)      # the tests make up their own settings; a real access key in this environment is not used
 ok = fail = 0
 
 
@@ -61,6 +62,9 @@ if callable(getattr(Q, 'commons', None)):
     check('a job that asks Wikimedia nothing is not held up, and no question is asked for it', go is True and line == '' and not calls, (go, line, calls))
     del calls[:]; go, line = Q.commons('oldviews', login=True, ask=asker([('busy', 5)] * 9), sleep=naps.append)
     check('with a Commons login set the job goes without a question: the tool logs in by itself and has its own allowance', go is True and not calls and 'login' in line.lower(), (go, line, calls))
+    kept = {k: os.environ.pop(k) for k in ('ATLAS_COMMONS_USER', 'ATLAS_COMMONS_PASS') if k in os.environ}
+    del calls[:]; os.environ['ATLAS_COMMONS_TOKEN'] = 'made-up'; go, line = Q.commons('pictures', ask=asker([('busy', 5)] * 9), sleep=naps.append); os.environ.pop('ATLAS_COMMONS_TOKEN'); os.environ.update(kept)
+    check('an access key alone counts as a login: the job goes without a question', go is True and not calls and 'login' in line.lower(), (go, line, calls))
     del calls[:]; del naps[:]; go, line = Q.commons('oldviews', login=False, ask=asker([('ok', 0)]), sleep=naps.append)
     check('no login, and Wikimedia answers: go, and the line says no login is set', go is True and calls == ['ask'] and not naps and 'no commons login' in line.lower(), (go, line))
     del calls[:]; del naps[:]; go, line = Q.commons('oldviews', login=False, ask=asker([('busy', 12), ('busy', 40), ('busy', 3600)]), sleep=naps.append)
