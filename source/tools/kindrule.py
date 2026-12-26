@@ -18,10 +18,13 @@ Test: tools/kind_test.py, which also holds KINDS to the app's own list (CAT in s
 import re
 
 # every kind, in the order the app lists them (CAT in src/app.js: the test keeps the two the same)
-KINDS=('amuse','hotel','tavern','canal','rail','industry','furnace','worship','burial','town','civic','library','gov','jail','post','school','theatre','lodge','bank','shop','fort','water','inst','park','light','landmark','house','mansion','bridge','barn','tower','rock','curio','lidar')
-NEW=('library','gov','jail','post','school','theatre','lodge','bank','shop','house','mansion','bridge','barn','tower','furnace','tavern')
+KINDS=('amuse','hotel','tavern','canal','rail','industry','furnace','mill','mine','brewery','worship','synagogue','burial','town','civic','library','gov','fire','jail','post','school','theatre','lodge','bank','shop','fort','water','inst','park','light','landmark','house','mansion','bridge','cbridge','barn','farm','tower','rock','curio','lidar')
+NEW=('library','gov','jail','post','school','theatre','lodge','bank','shop','house','mansion','bridge','barn','tower','furnace','tavern','farm','cbridge','mill','mine','brewery','fire','synagogue')
+# the kinds of the last split (December 26, 2026). tools/kinds.py again --into moves a place somebody had settled by hand only into one of these:
+# whoever settled it could not have chosen a kind that was not there yet
+LATEST=('farm','cbridge','mill','mine','brewery','fire','synagogue')
 # a family: the kind a filter chip stands for, and the kinds that were split out of it (the app's FAMILY is the same list)
-FAMILY={'civic':('library','gov','jail','post','school','theatre','lodge','bank','shop'),'landmark':('house','mansion','bridge','barn','tower'),'hotel':('tavern',),'industry':('furnace',)}
+FAMILY={'civic':('library','gov','fire','jail','post','school','theatre','lodge','bank','shop'),'landmark':('house','mansion','bridge','cbridge','barn','farm','tower'),'hotel':('tavern',),'industry':('furnace','mill','mine','brewery'),'worship':('synagogue',)}
 def family(kind):
     """The old kind a split kind came out of ('house' -> 'landmark'), and any other kind itself. Code that treated one of
     the catch-alls in a way of its own (the old-map step skips landmarks) asks this, so the split changes nothing there."""
@@ -40,23 +43,32 @@ def family(kind):
 # mills are kinds in their own right, as the courthouses are: nothing in them waits for a look. A prison or a penitentiary is an
 # institution and stays one. "Inn" alone does not make a tavern: the Grove Park Inn and the Old Faithful Inn are hotels.
 # A tavern is one wherever it was filed (a stage station among the landmarks), and so is a county jail among the institutions.
-FROM={'civic':('library','gov','jail','post','school','theatre','lodge','bank','shop','tavern'),
-      'landmark':('house','mansion','bridge','barn','tower','tavern'),
+# Seven more on December 26, 2026 (the owner, of farmsteads drawn with the landmarks' obelisk: "a good placeholder", and "another pass
+# ... to give those some new icons"; told "you can go ahead and work on the new kinds icons"): farms and ranches ('farm') out of the
+# landmarks; covered bridges ('cbridge') out of the bridges, 805 of 1,152; mills ('mill'), mines and quarries ('mine') and breweries,
+# distilleries and wineries ('brewery') out of the works; fire stations ('fire') out of the courthouses and town halls, where the name
+# rule had put them; and synagogues ('synagogue') out of the places of worship, which are drawn with a cross.
+# A rolling mill or a steel mill is heavy industry and stays with the works. A "Mill Street" or a "Mine Hill" names a street or a hill.
+# A homestead or a plantation is a house or a mansion, as before; a poor farm or a prison farm is an institution.
+FROM={'civic':('library','gov','fire','jail','post','school','theatre','lodge','bank','shop','tavern'),
+      'landmark':('house','mansion','bridge','cbridge','barn','farm','tower','tavern'),
       'inst':('school','mansion','jail'),
-      'gov':('post','jail'),
+      'gov':('post','jail','fire'),
       'bank':('shop',),
       'hotel':('tavern',),
       'house':('tavern',),
-      'industry':('furnace',)}
+      'bridge':('cbridge',),
+      'worship':('synagogue',),
+      'industry':('furnace','mill','mine','brewery')}
 # the kinds that hold what nobody has sorted yet: tools/kinds.py next hands out their places. 'gov' and 'bank' are kinds in their own
 # right: a courthouse is not waiting for a look.
 CATCHALL=('civic','landmark','inst')
 
 # Words that hold "house" or "hall" and are not a dwelling or say which hall it is: taken out of the name before "house" is looked for.
-_NOT_HOUSE=r"(half-?way|stage|jail|hog|opera|court|custom|customs|meeting|school|town|state|engine|fire|hose|toll|station|club|carriage|coach|ice|power|pump|round|light|public|counting|market|gate|boat|bath|spring|smoke|packing|ware|block|guard|pilot|play|store|work|poor|alms|field|chapter|summer|spite|tea|glass|green|hot|malt|oast|slaughter|wheel|well|weigh|lake|watch|treasure|cook|bake|brew|still|sugar)[ -]?house"
+_NOT_HOUSE=r"(half-?way|hoist|stage|jail|hog|opera|court|custom|customs|meeting|school|town|state|engine|fire|hose|toll|station|club|carriage|coach|ice|power|pump|round|light|public|counting|market|gate|boat|bath|spring|smoke|packing|ware|block|guard|pilot|play|store|work|poor|alms|field|chapter|summer|spite|tea|glass|green|hot|malt|oast|slaughter|wheel|well|weigh|lake|watch|treasure|cook|bake|brew|still|sugar)[ -]?house"
 _P={
  'library':r"\blibrar(y|ies)\b|\bathen(a|ae|æ)um\b",
- 'gov':r"\bcourt ?house\b|\b(city|town|village|borough|township|municipal|county|federal|state office) (hall|building|offices?)\b|\bcustoms? ?(house|building|office)\b|\barmou?ry\b|\bfire ?(house|station|hall|barn)\b|\bfire (department|headquarters)\b|\bengine (house|company)\b|\bhose (house|company)\b|\bpolice\b|\bstate ?house\b|\bcapitol\b(?! (avenue |street |hill |city )?(theat|cinema|records|avenue|street|hill|reef|peak|city|dome|rock))|\bcity-county\b|\bhall of records\b|\bland office\b|\bregistry of deeds\b|\bcounty clerk\b|\bsurrogate\b",
+ 'gov':r"\bcourt ?house\b|\b(city|town|village|borough|township|municipal|county|federal|state office) (hall|building|offices?)\b|\bcustoms? ?(house|building|office)\b|\barmou?ry\b|\bpolice\b|\bstate ?house\b|\bcapitol\b(?! (avenue |street |hill |city )?(theat|cinema|records|avenue|street|hill|reef|peak|city|dome|rock))|\bcity-county\b|\bhall of records\b|\bland office\b|\bregistry of deeds\b|\bcounty clerk\b|\bsurrogate\b",
  'jail':r"\b(jail|jailhouse|gaol|lock-?up|calaboose)s?\b",
  'post':r"\bpost ?offices?\b|\bbureau de poste\b",
  'school':r"\bschool(house)?s?\b|\bacadem(y|ies)\b|\bcollege\b|\buniversity\b|\bseminary\b|\bkindergarten\b",
@@ -70,6 +82,13 @@ _P={
  'barn':r"(?<!fire )(?<!car )(?<!trolley )\bbarns?\b|\bgrange ronde\b",      # a fire barn is a fire house and a car barn a trolley depot
  'tower':r"\bfire ?towers?\b|\bfire lookout\b|\blookout (tower|cab|cabin|house)\b",
  'furnace':r"(?<!flint )(?<!glass )(?<!lime )\bfurnaces?\b(?! (creek|brook|road|street|run|hill|mountain|branch|town|village)\b)|(?<!valley )(?<!old )(?<!pigeon )(?<!clifton )\bforges?\b(?! (road|street|river|pond|hill|village)\b)|\bbloomer(y|ies)\b|\biron ?works\b",
+ 'farm':r"\bfarm(s|stead|steads)?\b|\branch(o|es)?\b|\bdair(y|ies)\b|\borchards?\b|\bvineyards?\b",
+ 'cbridge':r"\bcovered\b|\bponts? couverts?\b|\bkissing bridge\b",
+ 'mill':r"(?<!rolling )(?<!steel )(?<!slitting )(?<!iron )\bmills?\b(?! (street|road|avenue|lane|creek|brook|river|run|pond|hill|village|district|town|city|valley|neck|point|island)\b)|\bgrist ?mill\b|\bsaw ?mill\b|\bwind ?mill\b|\bmoulins?\b",
+ 'mine':r"\bmines?\b(?! (road|street|hill|brook|creek|run|mountain|lane|ridge|falls)\b)|\bquarr(y|ies)\b|\bcollier(y|ies)\b|\bcoal breaker\b|\bbreaker\b|\bmining\b|\badit\b|\bgold dredge\b",
+ 'brewery':r"\bbrewer(y|ies)\b|\bbrewing\b|\bdistiller(y|ies)\b|\bdistilling\b|\bmalt ?house\b|\bwiner(y|ies)\b|\bwine (cellars?|company|co\.?)\b",
+ 'fire':r"\bfire ?(house|station|hall|barn)s?\b|\bfire (department|headquarters|company|co\.?|engine)\b|\bengine (house|company|co\.?)\b|\bhose (house|company|co\.?)\b|\bhook (and|&) ladder\b|\bcaserne de pompiers\b",
+ 'synagogue':r"\bsynagogues?\b|\bshul\b|\btemple (beth|b[’']?nai|emanu|israel|sinai|shalom|sholom|ohabei|adath|mishkan|rodef|rodeph|tifereth|anshe|ahavath|ohev|judea|zion|concord|de hirsch)\b|\b(congregation|kehilath|khal|chevra|agudath?|ahavath?|anshe|anshei|shearith|sherith|shaare[iy]?|kneseth|mikveh|ohab|ohav|ohev|tifereth|tiferet|adath|b[’']?nai|bnai|beth (israel|el|jacob|joseph|shalom|sholom|david|abraham|hamedrash|hamidrash|zion|tephilah|tefilah|elohim|emeth|am|ahabah|or|torah|judah|sholem))\b",
  'tavern':r"\btaverns?\b|\bordinary\s*($|[(,])|\bstage ?coach (inn|stop|station|house|tavern)\b|\bstage (stop|station|house)\b|\bpublic house\b|\bhalf-?way house\b(?! hotel)|\bcoach(ing)? inn\b|\bdrovers? inn\b",
 }
 _P={k:re.compile(v,re.I) for k,v in _P.items()}
@@ -79,7 +98,10 @@ _SCHOOL_NOT=re.compile(r"\b(reform|training|industrial|correction|asylum|hospita
 # school of the Indian service as a place of teaching: there the name has to say more
 _SCHOOL_SURE=re.compile(r"\b(college|university|academ(y|ies)|seminary|normal school|high school|schoolhouse)\b",re.I)
 # words that say the place is something else, whatever kind its name also speaks for
-_NOT={'mansion':re.compile(r"\b(highway|parkway|turnpike|trails|hospital|asylum|sanator\w*)\b",re.I),
+_NOT={'farm':re.compile(r"\b(poor|county|prison|state|town|city|work|penal|convict|funny) ?farm\b|\bfarm (road|street|lane|bridge|creek|brook)\b|\bfarmers?[’']? (market|bank|exchange|union|and |& )|\branch(o)? (road|house|style)\b|\bmuseum\b|\bchurch\b|\bschool\b",re.I),
+      'synagogue':re.compile(r"\b(church|chapel|baptist|methodist|lutheran|presbyterian|episcopal|catholic|cathedral|mission|meeting ?house|cemetery|community cent(er|re)|hospital|school|home for)\b",re.I),
+      'mill':re.compile(r"\b(village|housing|workers|tenements?|district|covered bridge|store)\b",re.I),
+      'mansion':re.compile(r"\b(highway|parkway|turnpike|trails|hospital|asylum|sanator\w*)\b",re.I),
       'bridge':re.compile(r"\bbattle ?(site|field|ground)\b|\bfarm\b",re.I),
       'house':re.compile(r"\bfuneral home\b|\bfire ?tower\b|\blookout\b|\bmemorial building\b|\bobservatory\b",re.I)}
 # brackets make a house a mansion only when they end in the word: "(Gist mansion)", not "(Philipsburg Manor tenant farmhouse)"
@@ -100,6 +122,10 @@ def says(name):
     for k in NEW:
         if _P[k].search(bare if k=='house' else n): out.append(k)
     if 'mansion' in out and 'house' in out: out.remove('house')      # "the Smith House (mansion)", "Castle House": the larger word wins
+    if 'cbridge' in out and 'bridge' in out: out.remove('bridge')      # a covered bridge is a bridge: the narrower word wins
+    if 'fire' in out and 'house' in out and not _P['house'].search(_P['fire'].sub(' ',bare)): out.remove('house')      # a fire house, an engine house, a hose house
+    if 'brewery' in out and 'house' in out and re.search(r"\bmalt ?house\b",n,re.I) and not _P['house'].search(re.sub(r"\bmalt ?house\b",' ',bare,flags=re.I)): out.remove('house')
+    if 'mill' in out and 'brewery' in out and re.search(r"\bcider mill\b",n,re.I): out.remove('brewery')
     if 'tower' in out and 'house' in out: out.remove('house')      # a fire tower "and observer's cabin", a "Lookout Cabin": the cabin goes with the tower
     if 'jail' in out and 'house' in out and re.search(r"\b(sheriff|jailer|jailor|marshal|keeper)\b",n,re.I): out.remove('house')      # the sheriff's house was built on to the jail
     if 'school' in out and _SCHOOL_NOT.search(n): out.remove('school'); out.append('?')
@@ -126,6 +152,7 @@ def sort(s):
         if ws and not _WAS.search(side) and not (cat in ('landmark','hotel') and len(ws)==1 and ws[0] in FROM[cat]): return (None,'only the words in brackets say what it is ('+', '.join(ws)+'): needs a look')
         w=ws
     if w==['house'] and 'mansion' in ws: w=['mansion']      # "1890 House Museum (Wickwire mansion)": the larger word wins here too
+    if cat=='bridge' and 'cbridge' in w: return ('cbridge','its name says what it was built as')      # "Horton Mill Covered Bridge", "Forge Covered Bridge": among the bridges the mill or the forge is only whose bridge it was
     if cat=='inst' and w==['mansion'] and not re.search(r"\b(mansions?|estate)\b",name,re.I): return (None,'a manor, a castle or a villa among the institutions may be a home for the aged or a college: needs a look')
     if cat=='inst' and w==['school'] and not _SCHOOL_SURE.search(main): return (None,'a "school" among the institutions may be a state institution: needs a look')
     if len(w)==1 and w[0] in _NOT and _NOT[w[0]].search(main): return (None,'its name also says it is something else: needs a look')
@@ -136,4 +163,4 @@ def sort(s):
     if len(w)==1: return (None,'its name says '+w[0]+', which is not often found among these: needs a look')
     return (None,'its name does not say')
 
-LABEL={'tower':'Fire towers & lookouts','barn':'Barns','furnace':'Iron furnaces & forges','tavern':'Taverns, inns & stage stops','jail':'Jails & lockups','library':'Libraries','gov':'Courthouses & town halls','post':'Post offices','school':'Schools & colleges','theatre':'Theatres & opera houses','lodge':'Lodges & fraternal halls','bank':'Banks','shop':'Shops & commercial buildings','house':'Houses','mansion':'Mansions & estates','bridge':'Bridges'}
+LABEL={'farm':'Farms & ranches','cbridge':'Covered bridges','mill':'Mills','mine':'Mines & quarries','brewery':'Breweries & distilleries','fire':'Fire stations','synagogue':'Synagogues','tower':'Fire towers & lookouts','barn':'Barns','furnace':'Iron furnaces & forges','tavern':'Taverns, inns & stage stops','jail':'Jails & lockups','library':'Libraries','gov':'Courthouses & town halls','post':'Post offices','school':'Schools & colleges','theatre':'Theatres & opera houses','lodge':'Lodges & fraternal halls','bank':'Banks','shop':'Shops & commercial buildings','house':'Houses','mansion':'Mansions & estates','bridge':'Bridges'}

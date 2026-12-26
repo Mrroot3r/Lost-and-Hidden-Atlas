@@ -44,6 +44,7 @@ def stays(p):
     """'fire tower' or 'covered bridge' for a place that is one by its kind, its name or its own words; '' otherwise"""
     name=str(p.get('name') or '')
     if (p.get('cat') or '')=='tower' or _TOWER.search(name.strip()): return 'fire tower'
+    if (p.get('cat') or '')=='cbridge': return 'covered bridge'      # a kind of its own since December 26, 2026
     if (p.get('cat') or '')=='bridge':
         tags=p.get('tags') or ''
         words=' '.join([name,str(p.get('look') or ''),str(p.get('story') or ''),' '.join(tags) if isinstance(tags,(list,tuple)) else str(tags)])

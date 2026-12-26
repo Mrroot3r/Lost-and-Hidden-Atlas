@@ -22,7 +22,7 @@ BIG=re.compile(r'\b(castle|cathedral|basilica|abbey|monastery|fortress|penitenti
 SMALL=re.compile(r'\b(marker|plaque|tablet|milestone|boundary stone|monument|memorial|statue|site of)\b')
 RARE=re.compile(r'\b(largest|tallest|oldest (surviving|standing|known)|only (surviving|remaining|known)|one of the (finest|largest|best|few|last)|last (surviving|remaining))\b')
 WILD=re.compile(r'\b(island|cliff|gorge|waterfall|summit|canyon|underground)\b')
-MORE=('mansion','town','furnace','tower','rail','canal','mine','military','fort','inst','industry','theatre','hotel','light','rock','park')
+MORE=('mansion','town','furnace','tower','rail','canal','mine','mill','brewery','military','fort','inst','industry','theatre','hotel','light','rock','park')      # mills and breweries were 'industry' until December 26, 2026: their first guess stays what it was
 def first(s):
     """the first-pass rating of a place from what is on file: 1 to 4, never 5"""
     name=('%s %s'%(s.get('name',''),s.get('name2',''))).lower()

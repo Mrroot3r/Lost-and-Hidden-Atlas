@@ -161,7 +161,7 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
             else: WAS[_o]=w
         # the kind of place: a church filed as a civic building, or a road bridge as one, is the commonest slip (GUIDE.md section 4 says what each kind holds)
         if p['cat'] in('civic','landmark','inst') and re.search(r'\b(church|meeting ?house|synagogue|cathedral|basilica|chapel)\b',p['name'],re.I) and not re.search(r'\b(park|street|centre|center|grange|academy|courthouse|museum of|hall, )\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: the name reads as a place of worship but cat='{p['cat']}'. A church, meeting house, synagogue or chapel is cat='worship', standing or not; keep '{p['cat']}' only if the entry is really about something else")
-        if p['cat']=='civic' and re.search(r'\bbridge\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: a road or covered bridge is cat='bridge' (a railway bridge is 'rail'), not 'civic'")
+        if p['cat']=='civic' and re.search(r'\bbridge\b',p['name'],re.I) and _ad[:10]>='2026-11-19': warn.append(f"{w}: a road bridge is cat='bridge' and a covered bridge cat='cbridge' (a railway bridge is 'rail'), not 'civic'")
         # Civic and "Houses, bridges & landmarks" were split on December 21, 2026 (tools/kindrule.py): a place written after that whose
         # name plainly says one of the new kinds is written with it, not left for the sorting tool
         if _ad[:10]>='2026-12-23' and p['cat'] in kindrule.FROM and p['id'] not in _sorted():      # a place the sorting tool has since given its kind (the fact "kind") has been answered
