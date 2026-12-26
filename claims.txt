@@ -1619,3 +1619,4 @@ released 20261224T082209 292f
 skip al:80000687 20261226T012132 none gone Headland's_railroad_depot_of_1893:_the_state's_register_list_of_2026_says_no_longer_extant,_its_map_record_says_demolished,_and_there_is_bar
 al:choctaw 20261226T022121 8cc2
 released 20261226T022121 8cc2
+ny:schoharie 20261226T051851 f086
