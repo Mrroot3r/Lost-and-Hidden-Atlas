@@ -342,9 +342,16 @@ function match0(s){
 const YEAR=new Map();
 /* The year a place dates from: the first year in its dates. 0: none known. A NEGATIVE number: the dates begin "before 1900" or "by
    1800", so no year is known, only the latest it can be (-1899, -1800). Such a place answers "up to a year" and never a range with a
-   first year, and is in no bar of the chart: a LiDAR find dated "before 1900–after 1946" was being listed under 1900 to 1915. */
+   first year, and is in no bar of the chart: a LiDAR find dated "before 1900–after 1946" was being listed under 1900 to 1915.
+   A month, "about" or a decade may stand between the word and the year ("before May 1906", "by about 1877", "before the 1920s":
+   a store dated "before May 1906" was listed under 1900 to 1915, December 25, 2026): the latest year is 1906, 1877 and 1919.
+   Dates that open that way with no year to follow ("before the Revolution; restored after 1928") give no year at all: a later
+   year in the text is not when the place dates from. */
 function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.years||''); let y=0;
-  { const b=/^\s*(before|by|pre-?)\s*(1[5-9]\d\d|20[0-2]\d)/i.exec(t); if(b){ y=-(+b[2]-(/^by$/i.test(b[1])?0:1)); YEAR.set(s.id,y); return y; } }
+  { const b=/^\s*(before|by|pre-?)\s*((?:(?:about|around|circa|ca?\.?|the|early|mid|late|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+\d{1,2},?)?)\s+)*)(1[5-9]\d\d|20[0-2]\d)(s?)/i.exec(t);
+    if(b){ const by=/^by$/i.test(b[1]), month=/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(b[2]);
+      y=-(+b[3]+(b[4]?(by?9:-1):(by||month?0:-1))); YEAR.set(s.id,y); return y; }
+    if(/^\s*(before|by)\b/i.test(t)){ YEAR.set(s.id,0); return 0; } }
   if(!/^\s*(razed|burned|flooded|filled|piped|closed|demolished|drowned|lost|gone|removed)/i.test(t)){
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }

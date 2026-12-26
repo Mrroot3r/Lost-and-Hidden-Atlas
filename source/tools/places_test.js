@@ -500,6 +500,15 @@ const { chromium } = require('playwright');
     const bef=()=>p.evaluate(()=>{ const D=JSON.parse(document.getElementById('d-sites').textContent), by={}; D.sites.forEach(x=>{ by[x.id]=x; }); const v=window.__atlasNM.visible().filter(x=>by[x.id]).map(x=>String(by[x.id].years||'')); return {n:v.length,before:v.filter(t=>/^\s*(before|by)\b/i.test(t)).length,b1900:v.filter(t=>/^\s*before 1900/i.test(t)).length}; });
     await setF('#f-y0','1900','input'); await setF('#f-y1','1915','input'); await p.waitForTimeout(600); let bf=await bef();
     ok('before: 1900 to 1915 lists no place dated "before ..." or "by ..."',bf.n>100&&bf.before===0,JSON.stringify(bf));
+    /* A month, "about" or a decade between the word and the year is the same kind of date ("before May 1906", "by about 1877",
+       "before the 1920s", "by March 1935"), and one with no year after the word at all ("before the Revolution; restored after
+       1928") gives no first year either: the full test run of December 25, 2026 found a store dated "before May 1906" listed
+       under 1900 to 1915. So no range with a first year, whichever it is, lists a place whose date opens that way. */
+    { const got=[]; for(const [a,z] of [[1850,1860],[1870,1880],[1900,1910],[1920,1929],[1930,1940]]){ await setF('#f-y0',String(a),'input'); await setF('#f-y1',String(z),'input'); await p.waitForTimeout(500); const r=await bef(); got.push(a+'-'+z+': '+r.before+' of '+r.n); }
+      ok('before: no range with a first year lists a place whose date opens "before" or "by", whatever comes between the word and the year',got.every(t=>/: 0 of [1-9]\d\d/.test(t)),got.join('; '));
+      await setF('#f-y0','','input'); await setF('#f-y1','1906','input'); await p.waitForTimeout(500);
+      const m=await p.evaluate(()=>{ const D=JSON.parse(document.getElementById('d-sites').textContent), by={}; D.sites.forEach(x=>{ by[x.id]=x; }); const want=D.sites.filter(x=>/^\s*(before|by)\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(1[5-9]\d\d)/i.test(String(x.years||''))&&+/(1[5-9]\d\d)/.exec(x.years)[1]<=1906).map(x=>x.id); const vis=new Set(window.__atlasNM.visible().map(x=>x.id)); return {want:want.length,shown:want.filter(i=>vis.has(i)).length}; });
+      ok('before: "up to 1906" does list a place dated "before May 1906"',m.want>0&&m.shown===m.want,JSON.stringify(m)); }
     await setF('#f-y0','','input'); await setF('#f-y1','1900','input'); await p.waitForTimeout(600); bf=await bef();
     ok('before: "up to 1900" does list the places dated "before 1900"',bf.b1900>0,JSON.stringify(bf));
     await setF('#f-y1','1850','input'); await p.waitForTimeout(600); bf=await bef();
