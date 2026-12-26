@@ -3452,8 +3452,8 @@ const tipDay=s=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s.tip||''); return m?' 
 function sendRow(s){ const day=(U.sent||{})[s.id], wrap=el('div',{class:'sendrow'}), pub=day?nearPub(s,true,pinMade(s.id)):null;
   /* where it stands, in a line of its own (the owner, December 7, 2026: "it's not super clear if you've already sent a place ... and it
      hasn't been accepted yet"): sent and waiting, or on the public Atlas (a copy kept showing with "Show my copy") */
-  { const inId=((((U.sentPh||{})[s.id]||{}).h)||[]).map(h=>PHD[h]).find(v=>typeof v==='string'), inP=inId&&BASE.find(q=>q.id===inId);      /* a photo sent from this pin was taken for a place: an odd find, inside the landmark beside it */
-    if(inP&&!(pub&&pub.id===inP.id)) wrap.append(el('p',{id:'sent-in',class:'sstat on'},'Its photo is on the public Atlas, inside: '+inP.name),el('div',{class:'row',style:'margin-bottom:6px'},el('button',{class:'btn sm',type:'button',id:'sent-in-open',onclick:()=>select(inP,null)},'Open it'))); }
+  { const inId=((((U.sentPh||{})[s.id]||{}).h)||[]).map(h=>PHD[h]).find(v=>typeof v==='string'), inP=inId&&BASE.find(q=>q.id===inId);      /* a photo sent from this pin was taken for a place: an odd find, inside the landmark beside it, or a photo of the place the reader named (phNear) */
+    if(inP&&!(pub&&pub.id===inP.id)) wrap.append(el('p',{id:'sent-in',class:'sstat on'},'Its photo is on the public Atlas, '+(s.cat==='curio'?'inside: ':'at: ')+inP.name),el('div',{class:'row',style:'margin-bottom:6px'},el('button',{class:'btn sm',type:'button',id:'sent-in-open',onclick:()=>select(inP,null)},'Open it'))); }
   if(day) wrap.append(el('p',{id:'sent-stat',class:'sstat '+(pub?'on':'wait')},pub?'On the public Atlas: '+pub.name:'Sent '+sentDay(day)+' \u00b7 waiting to be researched'));
   if(pub){ wrap.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'sent-open',onclick:()=>select(pub,null)},'Open it')),
       el('small',{class:'snote',style:'display:block;margin-top:4px',text:'The public Atlas has this place now; this is your own copy of it.'})); return wrap; }
@@ -3882,6 +3882,18 @@ async function phBox(s,files){ const host=$('#sendph-at'); if(!host) return; hos
 function phFor(s){ if(!s.mine||s.cat!=='curio') return null; const k=Math.cos(s.lat*Math.PI/180); let best=null, bd=60;
   for(const b of BASE){ const dy=(b.lat-s.lat)*111320; if(dy>60||dy<-60) continue; const dx=(b.lon-s.lon)*111320*k; if(dx>60||dx<-60) continue; const d=Math.hypot(dx,dy); if(d<=bd){ bd=d; best=b; } }
   return best; }
+/* A photo sent from a pin of the reader's own that is no odd find (the owner, December 26, 2026: "I was adding them from pins that
+   weren't like attached to buildings ... I took them right in front of the building and they were on a walk ... there might just need to
+   be a button that's like, click this, attach it to an existing pin. Because you're not always submitting ones for a building that
+   doesn't exist yet"). The box asks which place the photo shows: the public places within PHNEAR.far metres of the pin, the nearest
+   first and PHNEAR.most at most, and "A place that is not on the Atlas yet". The nearest is chosen to begin with when it is within
+   PHNEAR.sure metres; farther off the reader chooses, since a photo is taken from across the street and the nearest pin is often
+   the wrong building. Sent for a place, the photo carries that place's id with the pin's own name and position, so whoever looks
+   at it sees both, and nothing is shown before that look. An odd find's pin keeps its own offer (phFor). */
+const PHNEAR={far:150,sure:60,most:3};
+function phNear(s){ if(!s.mine||s.cat==='curio') return []; const k=Math.cos(s.lat*Math.PI/180), R=PHNEAR.far, out=[];
+  for(const b of BASE){ const dy=(b.lat-s.lat)*111320; if(dy>R||dy<-R) continue; const dx=(b.lon-s.lon)*111320*k; if(dx>R||dx<-R) continue; const d=Math.hypot(dx,dy); if(d<=R) out.push([b,d]); }
+  return out.sort((a,b)=>a[1]-b[1]).slice(0,PHNEAR.most); }
 function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===1, shut=()=>{ list.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
   /* A mark on one picture of several (the owner, December 7, 2026: a "sign or plaque" mark, "make sure it works for multiple send ...
      to only mark the one"; and for an odd find at a place, "click the place, add a photo to the place ... and mark it as an odd find.
@@ -3905,9 +3917,14 @@ function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===
   box.append(cred||el('p',{class:'snote',style:'display:block;margin-bottom:6px',text:'Credited to '+name+'.'}));
   const near=phFor(s), forK=near?el('input',{type:'checkbox',id:'ph-for',checked:!o.own}):null;
   if(forK){ forK.addEventListener('change',()=>{ o.own=!forK.checked; }); box.append(el('label',{class:'ph-okl',for:'ph-for'},forK,el('span',null,'Put '+(one?'it':'them')+' inside \u201c'+cut(near.name,48)+'\u201d, the place beside this odd find. Untick to send '+(one?'it':'them')+' as a place of its own.'))); }
+  const N=near?[]:phNear(s);
+  if(N.length){ if(o.of===undefined||(o.of&&!N.some(x=>x[0].id===o.of))) o.of=N[0][1]<=PHNEAR.sure?N[0][0].id:'';      /* kept through a redraw of the box (a mark set on a picture) */
+    const fs=el('fieldset',{id:'ph-of',class:'ph-of'},el('legend',{text:'Which place '+(one?'does this photo':'do these photos')+' show?'}));
+    const opt=(v,label)=>{ const r=el('input',{type:'radio',name:'ph-of',value:v,checked:o.of===v}); r.addEventListener('change',()=>{ if(r.checked) o.of=v; }); return el('label',{class:'ph-okl'},r,el('span',{text:label})); };
+    N.forEach(x=>fs.append(opt(x[0].id,cut(x[0].name,48)+' \u00b7 '+nmDist(x[1]/1609.344)))); fs.append(opt('','A place that is not on the Atlas yet')); box.append(fs); }
   box.append(el('div',{class:'row'},send,el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Cancel')),
     el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Location and camera details are removed before '+(one?'it leaves':'they leave')+' this device. '+(one?'It shows':'They show')+' on the public Atlas once '+(one?'it has':'they have')+' been looked at.'+(need?'':' Shared under CC BY 4.0, as you agreed before.')}));
-  send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); phGo(s,box,list,forK&&forK.checked?near:null); }); }
+  send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); const of=N.length&&o.of?N.find(x=>x[0].id===o.of):null; phGo(s,box,list,forK&&forK.checked?near:of?of[0]:null); }); }
 async function phGo(s,box,list,into){ box.textContent=''; const say=el('p',{id:'ph-say',class:'snote ph-wait',style:'display:block'}); box.append(say);
   let done=0, why='', blind=0; const left=[], hs=[], mids=[];
   for(let i=0;i<list.length;i++){ say.textContent='Sending '+(list.length>1?(i+1)+' of '+list.length:'the photo')+'…';
@@ -3927,7 +3944,7 @@ async function phGo(s,box,list,into){ box.textContent=''; const say=el('p',{id:'
   else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
   if(done) phStatDraw(s); }
 async function phPost(s,ph,into){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
-  const odd=ph.mark==='odd'||(into&&ph.mark!=='sign'), at=odd&&!s.mine&&ph.la!=null&&ph.lo!=null?[ph.la,ph.lo]:[s.lat,s.lon];      /* an odd find from a walk goes with where it was taken */
+  const odd=ph.mark==='odd'||(into&&s.cat==='curio'&&ph.mark!=='sign'), at=odd&&!s.mine&&ph.la!=null&&ph.lo!=null?[ph.la,ph.lo]:[s.lat,s.lon];      /* an odd find from a walk goes with where it was taken */
   const o={v:1,place:into?into.id:(s.mine?'':s.id),name:cut((ph.mark==='sign'?'Sign: ':odd?'Odd find: ':'')+(s.name||''),120),lat:+(+at[0]).toFixed(6),lon:+(+at[1]).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
   let sha=''; try{ sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}      /* kept by its first twelve letters, to say later what came of it */
   const h12=sha.slice(0,12);
@@ -4141,6 +4158,7 @@ const TRY=[
   {id:'far-flight',since:'0.1.360',what:'A tap in the list from far out no longer freezes the app',how:'Zoom out until you see a whole region (the 20-mile view or wider). Open the list and tap a place a long way off, such as the New York State Capitol. The map should fly there and settle, with the place\u2019s page open. On the way the pins may look up to twice their size, and no larger. Do it two or three times from different distances.'},
   {id:'try-tidy',since:'0.1.358',what:'This list tidies itself',how:'Mark something here "Works": it leaves the list for "Worked" at the foot of it, one line each, with Undo. What you have not tried, or what does not work, stays in sight. "Save debug report" is at the foot of the list too, so you need not go looking for it. The things you had already marked as working are gone from the list for good.'},
   {id:'list-icons',since:'0.1.354',what:'The list shows each place\u2019s icon',how:'Open the list of places: in front of each name is the icon of its kind, the same one its pin has on the map, solid for a place still standing, half filled for ruins, in outline when nothing is left. It was a star, a circle or a ring. The badges at the top of a place page and the list "Close by" have it too. Your own places stay diamonds.'},
+  {id:'photo-of',since:'0.1.362',what:'A photo from one of your own pins: say which place it shows',how:'Open a pin of your own that stands near a place the Atlas has (a photo spot from a walk will do) and send a photo from it: "Send a photo" on its page, or "Send to the Atlas" on a walk photo\u2019s card. The box now asks which place the photo shows: the places within about 500 feet, nearest first, and "A place that is not on the Atlas yet". The nearest is already chosen when it is very near. Check that it offers the right buildings, pick one and send.'},
   {id:'star-pins',since:'0.1.354',what:'The best places stand out from far off',how:'Zoom out until the scale bar reads 50 mi: the pins are dots, but a place with four or five stars is still drawn as the icon of its kind, a five larger. Zoom out once more, to the numbered bubbles: a five keeps its icon on the edge of a bubble (Bannerman\u2019s Castle, on the Hudson above New York), and a tap on it opens it. Every other place is still there, as a dot or in a bubble. Settings, "Pins and bubbles: sizes and distances", has how large they are drawn, and whether places with four stars leave the bubbles too.'},
   {id:'bug-report',since:'0.1.355',what:'Report a bug',how:'Settings (More under the map, then the gear), "Report a bug": type a sentence about something that went wrong. A line under the box shows what goes with it: the version, the device, the screen and the settings you changed, and never where you are. "Send it" opens the form with it filled in; nothing is sent until you press Submit there.'},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
