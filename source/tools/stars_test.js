@@ -107,12 +107,10 @@ const { chromium } = require('playwright');
   const mine=await p.evaluate(()=>({h:(document.querySelector('#v-detail h2')||{}).textContent||'',st:!!document.querySelector('#v-detail #d-stars')}));
   ok('own place: its page shows no stars',/my own spot/.test(mine.h)&&!mine.st,JSON.stringify(mine));
 
-  // ---- 7. the Guide's legend and the list of things to try say what the stars are ----
+  // ---- 7. the Guide's legend says what the stars are (their line in "Things to try" came out once the owner had marked it as working) ----
   await p.evaluate(()=>{ location.hash=''; document.querySelector('#tab-guide').click(); }); await p.waitForTimeout(600);
   const leg=await p.evaluate(()=>{ const g=document.querySelector('#v-guide .guide-legend'); const x=g&&[...g.querySelectorAll('span')].find(n=>/^\u2605+/.test(n.textContent)&&/exciting/.test(n.textContent)); return {line:x?x.textContent:'',words:document.querySelector('#v-guide').textContent.trim().split(/\s+/).length}; });
   ok('Guide: the legend has a line for the stars, and the Guide is still short',/\u2605.*exciting/.test(leg.line)&&leg.words<=700,JSON.stringify(leg));
-  const tryit=await p.evaluate(()=>{ const T=window.__atlasTry?window.__atlasTry():null; return T?T.filter(t=>t.id==='stars').map(t=>t.how.length)[0]||0:-1; });
-  ok('Things to try: the stars are on the list, with what to tap',tryit>60,tryit);
 
   // ---- 8. the list opens best first (the owner, December 25, 2026: "Change it to most stars ... that'll show cool stuff") ----
   const fresh=async(seed,act)=>{ const c2=await b.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true}), q=await c2.newPage();

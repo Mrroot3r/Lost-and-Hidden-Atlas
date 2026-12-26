@@ -577,6 +577,9 @@ details>.phs{margin:8px 0 0}
 .trymark{font-weight:600;font-size:13px;align-self:center}
 .trymark.bad{color:#b91c1c}
 .tryrow .try-note{margin-top:6px;width:100%}
+.trydone{border-top:1px solid var(--line);padding-top:8px} .trydone>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--mute)}      /* the things marked "Works", folded away at the foot of "Things to try" */
+.tryrow.done{display:flex;align-items:center;gap:8px;padding:6px 0} .tryrow.done b{flex:1;min-width:0;font-weight:400;font-size:13px} .tryrow.done .trymark{flex:none}
+.trydbg{padding:9px 0;border-top:1px solid var(--line)} .trydbg p{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}      /* the debug report's button at the foot of "Things to try" */
 /* the photo picker in the sheet: four across on a phone */
 .pickp{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--mute)}
 .phs.pickgrid{margin:0;gap:6px}
