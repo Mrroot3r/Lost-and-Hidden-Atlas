@@ -1122,7 +1122,7 @@ function cmpTap(){ const other=m=>m==='swipe'?'fade':'swipe', now=Date.now();
   else { cmp.on=false; cmp.lap=0; if(now-(cmp.since||0)<1500&&cmp.home) cmp.mode=cmp.home; }
   setCmp(); cmpSave();
   if(cmp.on&&cmp.mode==='swipe'&&!cmp.lap) banner('Swipe: drag the divider. Tap again to lay '+LD[cmp.key].n+' over the map instead.',false,4500); else banner(''); }      /* nothing is said over Overlay: its slider sits where the words would */
-function setAsking(on){ asking=on; adding=false; spotting=false; pickingHome=false; addBar(); $('#add-here').hidden=true; stage.classList.toggle('adding',on); $('#addbar').hidden=!on; if(on) $('#addbar span').textContent='Tap the map to see whose land it is.'; syncBar(); }
+function setAsking(on){ tapStop(); asking=on; adding=false; spotting=false; pickingHome=false; addBar(); $('#add-here').hidden=true; stage.classList.toggle('adding',on); $('#addbar').hidden=!on; if(on) $('#addbar span').textContent='Tap the map to see whose land it is.'; syncBar(); }
 function buildBar(){
   const sc=$('#lscroll'), fx=$('#lfix'); sc.textContent=''; fx.textContent='';
   BAR.forEach((b,i)=>{ if(schematic&&(LD[b[0]]||b[0]==='cmp'||b[0]==='lots'||b[0]==='land'||b[0]==='who')) return;
@@ -3133,7 +3133,7 @@ function syncMarkers(){
     const ic=pinIcon(s,far,dx,dy), sig=ic.options.html+(dx||dy?'|'+dx+','+dy:''); let m=pinPool.get(s.id);
     if(!m){ m=L.marker([p.lat,p.lon],{icon:ic,keyboard:false,riseOnHover:true}); m._sig=sig;
       const tip=el('span',{text:s.name}); m.bindTooltip(tip,{direction:'top',offset:[0,-9]});
-      m.on('click',()=>{ if(adding||pickingHome) return; select(byId(s.id)||s,false); });
+      m.on('click',()=>{ if(pickingHome&&pickingHome.id===s.id){ onMapClick({latlng:m.getLatLng()}); return; } if(adding||pickingHome) return; select(byId(s.id)||s,false); });      /* a tap on the pin itself: it is where it should be */
       m.on('dblclick',()=>{ if(adding||pickingHome) return; dblPin(m.getLatLng()); });
       m.on('dragend',()=>{ const q=m.getLatLng(); movePin(s,q.lat,q.lng,'by dragging it'); save(); m.dragging.disable(); banner('Pin moved. It is saved in this browser.',false,3500); refresh(); });
       pinPool.set(s.id,m); }
@@ -3206,6 +3206,7 @@ function showHist(){
 function onMapClick(e){
   if(spotting){ if(finePointer()) spotDrop(e.latlng.lat,e.latlng.lng); return; }      /* on a phone only the Drop button drops: a slip of the thumb is not a spot */
   if(asking){ setAsking(false); whoPopup({lat:e.latlng.lat,lon:e.latlng.lng}); return; }
+  if(typeof pickingHome==='function'){ const f=pickingHome; tapStop(); f(e.latlng.lat,e.latlng.lng); return; }      /* "Tap the building" (phTap) */
   if(pickingHome){ pickingHome=false; stage.classList.remove('adding'); $('#addbar').hidden=true; setSpot(e.latlng.lat,e.latlng.lng); return; }
   if(adding){ placeAt(e.latlng.lat,e.latlng.lng); return; }
   if(pref('heat')&&map.getZoom()<=heatTop()) heatTap(e.latlng);
@@ -3267,7 +3268,7 @@ function onContext(e){
 
 /* ---------- views ---------- */
 let view='list', cameFrom='list';
-function showView(v){ if(v!==view) dlog('view',v); view=v; { const mb=$('#mapback'); if(mb) mb.hidden=v!=='detail'; } if(v!=='detail') dropFormPin(); if(v==='list'&&listFrom!==nearFrom()){ if(F.max) refresh(); else renderList(); }      /* the position changed while another tab was open */
+function showView(v){ if(v!==view) dlog('view',v); view=v; { const mb=$('#mapback'); if(mb) mb.hidden=v!=='detail'; } if(v!=='detail'){ dropFormPin(); tapStop(); } if(v==='list'&&listFrom!==nearFrom()){ if(F.max) refresh(); else renderList(); }      /* the position changed while another tab was open */
   ['list','detail','trip','log','guide','near'].forEach(k=>{ $('#v-'+k).hidden=(k!==v); });
   $('#tab-list').setAttribute('aria-selected',String(v==='list'||v==='detail')); $('#tab-trip').setAttribute('aria-selected',String(v==='trip')); $('#tab-guide').setAttribute('aria-selected',String(v==='guide')); $('#tab-log').setAttribute('aria-selected',String(v==='log')); $('#tab-near').setAttribute('aria-selected',String(v==='near'));
   nmCompass(v==='near'); if(v==='near'){ nmEnsure(true); renderNear(); if(NM.org==='me'&&geo.id===null&&U.last&&map) locate(); }
@@ -3275,6 +3276,7 @@ function showView(v){ if(v!==view) dlog('view',v); view=v; { const mb=$('#mapbac
 function refresh(){ buildFilters(); renderList(); spotCard(); syncMarkers(); $('#trip-n').textContent=tripStops().length; if(view==='trip') renderTrip(); }      /* the count is of the stops the tab lists: a stop at a place that has left the map is kept, and not counted */
 function select(s,fly){ if(s&&(!sel||sel.id!==s.id)){ dlog('open',s.id); closeMedia(); }   /* another place was opened: the picture card would sit on top of its page */
   if(view!=='detail') cameFrom=view;      /* Back goes back there (backFromPlace) */
+  if(pickingHome&&pickingHome.id&&pickingHome.id!==s.id) tapStop();
   dropFormPin(); sel=s; renderDetail(s); showView('detail'); syncMarkers(); drawSel(); showHist();
   document.querySelectorAll('#list .item.cur').forEach(n=>n.classList.remove('cur'));
   if(map&&fly!==null){ const p=pos(s), z=Math.max(map.getZoom(),s.prec==='area'?14:15); if(fly) map.flyTo([p.lat,p.lon],z,{duration:0.8}); else map.panTo([p.lat,p.lon]); }
@@ -3470,7 +3472,7 @@ function sendRow(s){ const day=(U.sent||{})[s.id], wrap=el('div',{class:'sendrow
       el('small',{class:'snote',style:'display:block;margin-top:4px',text:'The public Atlas has this place now; this is your own copy of it.'})); return wrap; }
   const b=el('button',{class:'btn sm'+(day?'':' pri'),type:'button',id:'lead-send','aria-expanded':'false'},day?'Send again':'Send to the public Atlas');
   b.addEventListener('click',()=>{ const old=wrap.querySelector('.sharebox'); if(old){ old.remove(); b.setAttribute('aria-expanded','false'); return; }
-    const box=shareBox('lead',{place:s.name,where:[s.town,s.lat.toFixed(5)+', '+s.lon.toFixed(5)].filter(Boolean).join(' \u00b7 '),text:[s.story,s.years?'Years: '+s.years:'',(STS[s.st]||'')+', '+((CAT[s.cat]||[''])[0])].filter(Boolean).join('. '),source:(s.links&&s.links[0]&&s.links[0][1])||'',access:(ACC[s.acc]||'')});
+    const at=pos(s), box=shareBox('lead',{place:s.name,where:[s.town,at.lat.toFixed(5)+', '+at.lon.toFixed(5)].filter(Boolean).join(' \u00b7 '),text:[s.story,s.years?'Years: '+s.years:'',(STS[s.st]||'')+', '+((CAT[s.cat]||[''])[0])].filter(Boolean).join('. '),source:(s.links&&s.links[0]&&s.links[0][1])||'',access:(ACC[s.acc]||'')});
     box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ if(!U.sent) U.sent={}; U.sent[s.id]=new Date().toISOString().slice(0,10); save(); }));
     wrap.append(box); b.setAttribute('aria-expanded','true'); });
   wrap.append(b); if(day) wrap.append(el('small',{class:'snote',style:'display:block;margin-top:4px',text:'It shows on the public Atlas once it has been researched; this copy then steps aside.'}));
@@ -3687,7 +3689,7 @@ function quickAdd(seed){
     more?kinds:null, more?el('div',{class:'row',style:'margin-top:8px'},year,name):null,
     el('p',{class:'qa-q',text:'What is it? One tap saves it.'}),what)); }
 function dropFormPin(){ if(formPin){ formPin.remove(); formPin=null; } }
-function spotStart(){ if(!map) return; asking=false; pickingHome=false; adding=false; spotting=true; stage.classList.add('adding'); $('#addbar').hidden=false; addBar(); }
+function spotStart(){ if(!map) return; tapStop(); asking=false; pickingHome=false; adding=false; spotting=true; stage.classList.add('adding'); $('#addbar').hidden=false; addBar(); }
 function spotDrop(lat,lon){ if(!Array.isArray(U.spots)) U.spots=[]; U.spots.push({lat:+(+lat).toFixed(6),lon:+(+lon).toFixed(6),t:Date.now()}); saveNow(); drawSpots(); addBar(); }
 function drawSpots(){ if(spotLayer){ spotLayer.remove(); spotLayer=null; } const S=U.spots||[];
   if(map&&S.length) spotLayer=L.layerGroup(S.map((x,i)=>{ const m=L.marker([x.lat,x.lon],{keyboard:false,zIndexOffset:300,icon:L.divIcon({className:'spotpin',html:String(i+1),iconSize:[22,22],iconAnchor:[11,11]})}); m.on('click',()=>spotOpen(i)); return m; })).addTo(map);
@@ -3890,8 +3892,8 @@ async function phBox(s,files){ const host=$('#sendph-at'); if(!host) return; hos
    something?"). The place offered: the nearest public place within 60 m of a pin whose kind is "Odd find". Sent for it, the photo
    carries that place's id, the words "Odd find: <the pin's name>" and the pin's own position, and is put in that place's gallery when
    somebody has looked (tools/photo_inbox.py take --more --odd --at row). */
-function phFor(s){ if(!s.mine||s.cat!=='curio') return null; const k=Math.cos(s.lat*Math.PI/180); let best=null, bd=60;
-  for(const b of BASE){ const dy=(b.lat-s.lat)*111320; if(dy>60||dy<-60) continue; const dx=(b.lon-s.lon)*111320*k; if(dx>60||dx<-60) continue; const d=Math.hypot(dx,dy); if(d<=bd){ bd=d; best=b; } }
+function phFor(s){ if(!s.mine||s.cat!=='curio') return null; const p=pos(s), k=Math.cos(p.lat*Math.PI/180); let best=null, bd=60;
+  for(const b of BASE){ const dy=(b.lat-p.lat)*111320; if(dy>60||dy<-60) continue; const dx=(b.lon-p.lon)*111320*k; if(dx>60||dx<-60) continue; const d=Math.hypot(dx,dy); if(d<=bd){ bd=d; best=b; } }
   return best; }
 /* A photo sent from a pin of the reader's own that is no odd find (the owner, December 26, 2026: "I was adding them from pins that
    weren't like attached to buildings ... I took them right in front of the building and they were on a walk ... there might just need to
@@ -3902,9 +3904,22 @@ function phFor(s){ if(!s.mine||s.cat!=='curio') return null; const k=Math.cos(s.
    the wrong building. Sent for a place, the photo carries that place's id with the pin's own name and position, so whoever looks
    at it sees both, and nothing is shown before that look. An odd find's pin keeps its own offer (phFor). */
 const PHNEAR={far:150,sure:60,most:3};
-function phNear(s){ if(!s.mine||s.cat==='curio') return []; const k=Math.cos(s.lat*Math.PI/180), R=PHNEAR.far, out=[];
-  for(const b of BASE){ const dy=(b.lat-s.lat)*111320; if(dy>R||dy<-R) continue; const dx=(b.lon-s.lon)*111320*k; if(dx>R||dx<-R) continue; const d=Math.hypot(dx,dy); if(d<=R) out.push([b,d]); }
+function phNear(s){ if(!s.mine||s.cat==='curio') return []; const p=pos(s), k=Math.cos(p.lat*Math.PI/180), R=PHNEAR.far, out=[];
+  for(const b of BASE){ const dy=(b.lat-p.lat)*111320; if(dy>R||dy<-R) continue; const dx=(b.lon-p.lon)*111320*k; if(dx>R||dx<-R) continue; const d=Math.hypot(dx,dy); if(d<=R) out.push([b,d]); }
   return out.sort((a,b)=>a[1]-b[1]).slice(0,PHNEAR.most); }
+/* "Tap the building" (the owner, December 26, 2026: he drops a pin and sends, and whoever looked was left with bare coordinates among
+   several houses; offered on a card he chose this over a list of buildings from an outside map service). For a photo of a place the
+   Atlas does not have, sent from a pin of the reader's own: one press shows the satellite view close up, and one tap puts the pin on
+   the building, to be sent from there. Nothing is looked up and nothing is sent by the tap. Leaving it out keeps the pin, which is
+   the thing to do for a ruin or a wood. The wait for the tap is pickingHome as a function, so every layer on the map that already
+   stands aside while a start place is picked stands aside for this too; it carries the pin's id and the way back to the layer. */
+function phTap(s,done){ if(!map) return; tapStop(); setAsking(false);
+  const was=U.ui.base, air=was==='sat'||was==='leaf', layer=k=>{ setBase(k); if(cmp.on) setCmp(); };      /* an aerial already showing is left as it is */
+  if(!air) layer('sat');
+  const q=pos(s); map.setView([q.lat,q.lon],19,{animate:false});
+  const f=(la,lo)=>done(+(+la).toFixed(6),+(+lo).toFixed(6)); f.id=s.id; f.back=()=>{ if(!air&&U.ui.base==='sat') layer(was); };
+  pickingHome=f; stage.classList.add('adding'); $('#addbar').hidden=false; $('#addbar span').textContent='Tap the building.'; }
+function tapStop(){ const f=pickingHome; if(typeof f!=='function') return; pickingHome=false; stage.classList.remove('adding'); $('#addbar').hidden=true; f.back(); }
 function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===1, shut=()=>{ list.forEach(ph=>URL.revokeObjectURL(ph.url)); box.remove(); };
   /* A mark on one picture of several (the owner, December 7, 2026: a "sign or plaque" mark, "make sure it works for multiple send ...
      to only mark the one"; and for an odd find at a place, "click the place, add a photo to the place ... and mark it as an odd find.
@@ -3929,10 +3944,18 @@ function phDraw(s,box,list,o){ box.textContent=''; const n=list.length, one=n===
   const near=phFor(s), forK=near?el('input',{type:'checkbox',id:'ph-for',checked:!o.own}):null;
   if(forK){ forK.addEventListener('change',()=>{ o.own=!forK.checked; }); box.append(el('label',{class:'ph-okl',for:'ph-for'},forK,el('span',null,'Put '+(one?'it':'them')+' inside \u201c'+cut(near.name,48)+'\u201d, the place beside this odd find. Untick to send '+(one?'it':'them')+' as a place of its own.'))); }
   const N=near?[]:phNear(s);
-  if(N.length){ if(o.of===undefined||(o.of&&!N.some(x=>x[0].id===o.of))) o.of=N[0][1]<=PHNEAR.sure?N[0][0].id:'';      /* kept through a redraw of the box (a mark set on a picture) */
+  if(N.length&&(o.of===undefined||(o.of&&!N.some(x=>x[0].id===o.of)))) o.of=N[0][1]<=PHNEAR.sure?N[0][0].id:'';      /* kept through a redraw of the box (a mark set on a picture) */
+  const tap=map&&s.mine&&s.cat!=='curio'?el('div',{id:'ph-tap',hidden:!!(N.length&&o.of)},
+    o.tapped?el('p',{class:'snote',style:'display:block;margin:0 0 4px',text:'Your pin is on the building you tapped.'}):null,
+    el('button',{class:'btn sm',type:'button',id:'ph-tap-go',onclick:()=>phTap(s,(la,lo)=>{ movePin(s,la,lo,'by tapping the building, before sending a photo'); saveNow(); o.tapped=true; refresh(); drawSel();
+      const was=$('#phpin .phmove'); if(was) was.remove();      /* "this pin is where you stood" no longer holds */
+      if(box.isConnected){ phDraw(s,box,list,o); box.scrollIntoView({block:'nearest'}); } })},o.tapped?'Tap it again':'Tap the building'),
+    o.tapped?null:el('small',{class:'snote',style:'display:block;margin-top:4px',text:'Optional. It tells your building from the ones beside it. For a ruin or woods, just send.'})):null;
+  if(N.length){
     const fs=el('fieldset',{id:'ph-of',class:'ph-of'},el('legend',{text:'Which place '+(one?'does this photo':'do these photos')+' show?'}));
-    const opt=(v,label)=>{ const r=el('input',{type:'radio',name:'ph-of',value:v,checked:o.of===v}); r.addEventListener('change',()=>{ if(r.checked) o.of=v; }); return el('label',{class:'ph-okl'},r,el('span',{text:label})); };
+    const opt=(v,label)=>{ const r=el('input',{type:'radio',name:'ph-of',value:v,checked:o.of===v}); r.addEventListener('change',()=>{ if(r.checked){ o.of=v; if(tap) tap.hidden=!!v; } }); return el('label',{class:'ph-okl'},r,el('span',{text:label})); };
     N.forEach(x=>fs.append(opt(x[0].id,cut(x[0].name,48)+' \u00b7 '+nmDist(x[1]/1609.344)))); fs.append(opt('','A place that is not on the Atlas yet')); box.append(fs); }
+  if(tap) box.append(tap);
   box.append(el('div',{class:'row'},send,el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Cancel')),
     el('p',{class:'snote',style:'display:block;margin-top:6px',text:'Location and camera details are removed before '+(one?'it leaves':'they leave')+' this device. '+(one?'It shows':'They show')+' on the public Atlas once '+(one?'it has':'they have')+' been looked at.'+(need?'':' Shared under CC BY 4.0, as you agreed before.')}));
   send.addEventListener('click',()=>{ if(need) setPref('photoOk',PH.terms); if(cred&&cred.value.trim()) setPref('creditName',cred.value.replace(/\s+/g,' ').trim().slice(0,60)); const of=N.length&&o.of?N.find(x=>x[0].id===o.of):null; phGo(s,box,list,forK&&forK.checked?near:of?of[0]:null); }); }
@@ -3955,7 +3978,7 @@ async function phGo(s,box,list,into){ box.textContent=''; const say=el('p',{id:'
   else box.append(el('div',{class:'row'},el('button',{class:'btn sm',type:'button',id:'ph-cancel',onclick:shut},'Close')));
   if(done) phStatDraw(s); }
 async function phPost(s,ph,into){ const buf=await ph.blob.arrayBuffer(), b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('The photo could not be read.')); r.readAsDataURL(ph.blob); });
-  const odd=ph.mark==='odd'||(into&&s.cat==='curio'&&ph.mark!=='sign'), at=odd&&!s.mine&&ph.la!=null&&ph.lo!=null?[ph.la,ph.lo]:[s.lat,s.lon];      /* an odd find from a walk goes with where it was taken */
+  const odd=ph.mark==='odd'||(into&&s.cat==='curio'&&ph.mark!=='sign'), p=s.mine?pos(s):s, at=odd&&!s.mine&&ph.la!=null&&ph.lo!=null?[ph.la,ph.lo]:[p.lat,p.lon];      /* an odd find from a walk goes with where it was taken; a pin of the reader's own with where it is now, moved or not */
   const o={v:1,place:into?into.id:(s.mine?'':s.id),name:cut((ph.mark==='sign'?'Sign: ':odd?'Odd find: ':'')+(s.name||''),120),lat:+(+at[0]).toFixed(6),lon:+(+at[1]).toFixed(6),credit:String(pref('creditName')||'').trim(),terms:PH.terms,app:(NATIVE?'android ':'web ')+(D.v||''),img:b64};
   let sha=''; try{ sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){}      /* kept by its first twelve letters, to say later what came of it */
   const h12=sha.slice(0,12);
@@ -4520,12 +4543,12 @@ $('#add-here').addEventListener('click',()=>{ if(!geo.ll) return; if(spotting) s
 $('#add-centre').addEventListener('click',()=>{ if(!map) return; const c=map.getCenter(); if(spotting) spotDrop(c.lat,c.lng); else if(adding) placeAt(c.lat,c.lng); });
 $('#add-many').addEventListener('click',spotStart);
 $('#spot-undo').addEventListener('click',()=>{ if(U.spots&&U.spots.length){ U.spots.pop(); saveNow(); drawSpots(); addBar(); } });
-$('#add-place').addEventListener('click',()=>{ if(!map) return; asking=false; spotting=false; adding=true; stage.classList.add('adding'); $('#addbar').hidden=false; addBar(); });
+$('#add-place').addEventListener('click',()=>{ if(!map) return; tapStop(); asking=false; spotting=false; adding=true; stage.classList.add('adding'); $('#addbar').hidden=false; addBar(); });
 $('#rec-next').addEventListener('click',()=>{ if(!rec) return; (rec.cuts=rec.cuts||[]).push(Math.round(Date.now()/1000)); saveNow(); banner('Next place: pictures from now on get a pin of their own.',false,3500); });
 $('#rec-note').addEventListener('click',()=>{ const f=$('#rec-form'); f.hidden=!f.hidden; if(!f.hidden){ $('#rec-text').value=''; try{ $('#rec-text').focus(); }catch(e){} } });
 $('#rec-form').addEventListener('submit',e=>{ e.preventDefault(); addNote($('#rec-text').value); $('#rec-form').hidden=true; });
 { const b=$('#rec-stop'); let armed=false; b.addEventListener('click',()=>{ if(!armed){ armed=true; b.textContent='Tap again to stop'; setTimeout(()=>{ armed=false; b.textContent='Stop'; },3500); return; } armed=false; b.textContent='Stop'; stopLog(); }); }
-$('#add-cancel').addEventListener('click',()=>{ adding=false; spotting=false; pickingHome=false; asking=false; stage.classList.remove('adding'); $('#addbar').hidden=true; addBar(); syncBar(); });
+$('#add-cancel').addEventListener('click',()=>{ tapStop(); adding=false; spotting=false; pickingHome=false; asking=false; stage.classList.remove('adding'); $('#addbar').hidden=true; addBar(); syncBar(); });
 $('#sheet-x').addEventListener('click',closeSheet); $('#sheet-set').addEventListener('click',()=>showSettings(sheetMode==='map'));      /* from Settings or the photo picker it is the way back */ $('#scrim').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('#sheet').hidden){ closeSheet(); } else if(adding||spotting||pickingHome||asking){ $('#add-cancel').click(); } else if($('#d-menu')&&!$('#d-menu').hidden){ menuShut(); } else if(view==='detail'&&sel&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))) backFromPlace(); } });
 if(window.matchMedia('(min-width:821px)').matches) $('#filters').open=false;
