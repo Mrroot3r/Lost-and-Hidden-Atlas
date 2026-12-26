@@ -15,6 +15,22 @@
   "terms": "p1",
   "when": "2026-12-08T03:57:20Z"
  },
+ "8-thurlow-terrace-albany": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 19,
+  "sha": "102394438ddd09d0ac1dbae51ab768f258ed41af6552fbbbd4b2261692cfc864",
+  "terms": "p1",
+  "when": "2026-12-25T21:25:35Z"
+ },
+ "8-thurlow-terrace-albany--3a446199ef47": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 20,
+  "sha": "3a446199ef474602f2fe74149b949ff252050d9019723c78c2a36fb231e93efe",
+  "terms": "p1",
+  "when": "2026-12-25T21:25:39Z"
+ },
  "benjamin-walworth-arnold-house-albany": {
   "by": "MrRooterBOTG",
   "key": "d35472d4",
@@ -54,6 +70,30 @@
   "sha": "ee8cf6d726822fdec4997373c997b9a2145e1fa100e739d0c4b878c22c2db889",
   "terms": "p1",
   "when": "2026-12-07T16:13:16Z"
+ },
+ "charles-ladow-house-albany": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 16,
+  "sha": "0d94fcddadcfa01decb60a630db9ba2497207afdb55c882b519f55f182bafe16",
+  "terms": "p1",
+  "when": "2026-12-25T21:25:08Z"
+ },
+ "charles-ladow-house-albany--0f7442672329": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 18,
+  "sha": "0f74426723296ce3ce23b6efb53664f465382c8d3bf6925ebf98e5948f0a1d6f",
+  "terms": "p1",
+  "when": "2026-12-25T21:25:19Z"
+ },
+ "charles-ladow-house-albany--dfc84b92ddc9": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 17,
+  "sha": "dfc84b92ddc99e23cae15a37b0e60b35a0f11d7c1779f21f0181aa2d240ad921",
+  "terms": "p1",
+  "when": "2026-12-25T21:25:14Z"
  },
  "st-pauls-episcopal-troy--f120ec967274": {
   "by": "MrRooterBOTG",
