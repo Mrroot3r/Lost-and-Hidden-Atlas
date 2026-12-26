@@ -6,7 +6,7 @@ places: 19
 file: data_wny_kfdz.py
 
 ## What this batch is
-The first research batch for Wyoming County, New York (claimed by county). Stars: three 4s, twelve 3s, four 2s. The map had 6 places in the
+The first research batch for Wyoming County, New York (claimed by county). Stars: three 4s, eleven 3s, five 2s. The map had 6 places in the
 county before. Sources: the Park Service record (`tools/form.py`; only 3 Register rows of the county had a form), the state's inventory
 of old buildings for positions, the Historical Marker Database, the county historian's cobblestone articles and the Cobblestone Museum
 catalog, the Warsaw Historical Society, gowyomingcountyny.com and the pages of the people who run the places. Every pin was looked at on
