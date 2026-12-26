@@ -119,7 +119,7 @@ const { chromium } = require('playwright');
   // ---- close by: three, and the rest behind a button
   { const n=await p.evaluate(()=>{ const d=document.querySelector('#d-near'); const li=[...d.querySelectorAll('li')], m=d.querySelector('#d-near-more'); return {all:li.length,seen:li.filter(x=>x.offsetParent!==null).length,more:m?m.textContent:null}; });
     ok('Close by shows three places and a button for the rest',n.all>3&&n.seen===3&&/more/.test(n.more||''),JSON.stringify(n));
-    ok('each has its dot or star in front, as on the map',await p.evaluate(()=>[...document.querySelectorAll('#d-near li')].filter(x=>x.offsetParent!==null).every(li=>{ const d=li.querySelector('.dot'); if(!d) return false; const r=d.getBoundingClientRect(); return r.width>=9&&r.height>=9; })));
+    ok('each has its mark in front, as on the map (the icon of its kind since December 25, 2026: tools/listmark_test.js)',await p.evaluate(()=>[...document.querySelectorAll('#d-near li')].filter(x=>x.offsetParent!==null).every(li=>{ const d=li.querySelector('.gdot svg, .dot'); if(!d) return false; const r=d.getBoundingClientRect(); return r.width>=9&&r.height>=9; })));
     await p.click('#d-near-more'); await p.waitForTimeout(200);
     const a=await p.evaluate(()=>{ const d=document.querySelector('#d-near'); const li=[...d.querySelectorAll('li')], m=d.querySelector('#d-near-more'); return {all:li.length,seen:li.filter(x=>x.offsetParent!==null).length,more:!!m&&m.offsetParent!==null}; });
     ok('the button shows them all and goes away',a.seen===a.all&&!a.more,JSON.stringify(a)); }

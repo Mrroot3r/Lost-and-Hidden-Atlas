@@ -589,7 +589,18 @@ function startCard(must){ const pick=()=>{ openSettings(); setTimeout(()=>{ cons
       el('button',{class:'btn sm',type:'button',id:'sc-pick',onclick:pick},'Choose a place'),
       must?null:el('button',{class:'later',type:'button',id:'sc-no',onclick:()=>{ U.ui.noStart=1; save(); renderList(); }},'Not now'))); }
 /* the little shape beside a name, the same as the pin: a star for standing, a ring for nothing left, a diamond for a place of the reader's own */
-function dot(s){ return el('span',{class:'dot'+(HOLLOW[s.st]?' hollow':'')+(s.mine?' mine':s.st==='standing'?' star':''),style:'--c:'+((CAT[s.cat]||CAT.landmark)[1])}); }
+/* The icon of a kind of place as an element, px wide, in the kind's colour: solid; st 'ruin' half filled; st 'gone' in outline. As
+   pinIcon() draws the pin on the map. Used by the Guide's legend and by dot(). */
+function glyphEl(k,px,st){ const G=glyphOf(k), c=inkOf((CAT[k]||CAT.landmark)[1]), x=el('span',{style:'flex:none;display:inline-flex'}), fr=G.nz?'':' fill-rule="evenodd"',
+      full=G.f?'<path d="'+G.f+'" fill="'+c+'"'+fr+'/>':'<path d="'+G.s+'" fill="none" stroke="'+c+'" stroke-width="'+G.w+'" stroke-linecap="round" stroke-linejoin="round"/>', line=G.f?'<path d="'+G.f+'" fill="#fff" stroke="'+c+'" stroke-width="1.5" stroke-linejoin="round"'+fr+'/>':'<path d="'+G.s+'" fill="none" stroke="'+c+'" stroke-width="'+G.w+'" stroke-linecap="round" stroke-linejoin="round"'+(st==='ruin'?' opacity=".4"':' stroke-dasharray="3 2.6"')+'/>';      /* a kind drawn in line: ruins faint above and whole below, nothing left in dashes, as pinDraw() paints them */
+    x.innerHTML='<svg class="gl" viewBox="0 0 24 24" width="'+px+'" height="'+px+'" aria-hidden="true" style="overflow:visible">'+(st?line+(st==='ruin'?'<svg x="-3" y="12.6" width="30" height="14.4" viewBox="-3 12.6 30 14.4">'+full+'</svg>':''):full)+'</svg>'; return x; }
+/* The mark before a place's name in a list (the list of places, "Close by" and the badges on a place page): the icon of its kind, as its
+   pin is on the map, solid for a place still standing, half filled for ruins and traces, in outline when nothing is left (the owner,
+   December 25, 2026: the list "still uses the stars and stuff for locations ... it would be good if it showed like the icon it
+   actually used"). full: solid whatever is left, for the badge that names the kind. With the old look chosen in Settings ("Stars
+   and dots"), or "Pins as one picture" off, it is the star, circle or ring it was; a place of the reader's own stays a diamond, as its pin does. */
+function dot(s,full){ if(pref('dots')&&pref('pinLook')!=='star'&&!s.mine){ const x=glyphEl(CAT[s.cat]?s.cat:'landmark',16,full||s.st==='standing'?'':HOLLOW[s.st]?'gone':'ruin'); x.className='gdot'; return x; }
+  return el('span',{class:'dot'+(HOLLOW[s.st]?' hollow':'')+(s.mine?' mine':s.st==='standing'?' star':''),style:'--c:'+((CAT[s.cat]||CAT.landmark)[1])}); }
 function renderList(){
   listFrom=nearFrom();
   { const o=$('#sort').options[0], n=homeObj().name||'your start'; o.textContent=nearAt?'Nearest to you':!homePicked()?'Nearest first':'Nearest to '+(n.length>20?n.slice(0,19)+'…':n); }
@@ -1133,6 +1144,7 @@ function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:S
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; dlog('set',k+'='+JSON.stringify(v)); saveNow(); applyTheme(); drawScale(); pushPrefs();
   if(k==='cluster'||k==='heat'||k==='heatFrom'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize') syncMarkers();
   if(k==='offPlaces'){ if(v) offMore(); else F.off=false; refresh(); }
+  if(k==='pinLook'||k==='dots'){ if(view==='list') renderList(); else if(view==='detail'&&sel) renderDetail(sel); }      /* the marks in the lists follow the look of the pins (dot()) */
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
   if(k==='hideGone'||k==='quietGone'||k==='buzzVanished'){ NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(k==='hideGone') refresh(); if(view==='near') nmDraw(true); }
   if(k==='rawTrack'){ const sl=shownLog&&logById(shownLog); if(sl) showLog(sl,false); if(view==='log') renderLog(); }
@@ -3471,7 +3483,7 @@ function renderDetail(s){
      words for the other two are with the outside links. A tap on the access badge opens Getting there. */
   const accTag=ACC[s.acc]?el('button',{class:'tag acc a-'+s.acc,type:'button',title:ACC[s.acc]+'. Tap for parking, the walk and the rest.',onclick:()=>{ const b=$('#t-there'), f=$('#d-there'); if(!b||!f) return; if(b.getAttribute('aria-expanded')!=='true') b.click(); f.scrollIntoView({block:'start',behavior:'smooth'}); }},ACC[s.acc].split(',')[0]):null;
   const tags=el('div',{class:'dmeta'},
-    el('span',{class:'chip'},dot(s),s.mine?'My place · '+cat[0]:cat[0]),
+    el('span',{class:'chip'},dot(s,true),s.mine?'My place · '+cat[0]:cat[0]),
     el('span',{class:'tag stag',title:ST[s.st]},dot(s),STS[s.st]),
     accTag,
     s.prec==='area'?el('span',{class:'tag p-'+s.prec,text:pr[0],title:pr[1]}):null,
@@ -4065,6 +4077,7 @@ function renderTrip(){
    the device (U.tried) and travel in the debug report, so a test on the phone leaves a record. The maintainer adds a line here with each
    change the owner should try, and takes it out once a report shows it marked (MAINTAINING.md). app:1 is a thing only the Android app has. */
 const TRY=[
+  {id:'list-icons',since:'0.1.349',what:'The list shows each place\u2019s icon',how:'Open the list of places: in front of each name is the icon of its kind, the same one its pin has on the map, solid for a place still standing, half filled for ruins, in outline when nothing is left. It was a star, a circle or a ring. The badges at the top of a place page and the list "Close by" have it too. Your own places stay diamonds.'},
   {id:'stars',since:'0.1.347',what:'Stars: how exciting a place is to find',how:'Every place has one to five stars. Open Bannerman\u2019s Castle: five stars stand before the line under its name, and a tap on them says what five stars mean. In Filters the row "Stars" keeps only the places with three, four or five. The list now opens with the most stars first: Sort, at the top of Filters, has "Nearest first" if you want that back. In the list a four or a five carries its stars after its name. Most stars so far are a rough first guess worked out by rule: tell me the ones that are wrong.'},
   {id:'kinds-five',since:'0.1.343',what:'Five more kinds with icons of their own, a switch for places outside the rule, and the heat map fixed',how:'Icons: a fire tower is a cab on four legs (the Adirondack and Catskill summits), a barn a red-brown barn (the round barns of Iowa and Indiana), an iron furnace a stack with a flame (Hopewell, Cornwall, Copake), a tavern a tankard (Buckman Tavern, Fraunces Tavern) and a jail a barred window. In Filters, "Houses & bridges" now narrows to Barns and Fire towers, "Hotels" to Taverns, "Industry" to Iron furnaces and "Civic" to Jails. The rule: a standing building has to have been put up by 1945, and 55 places that were not are off the map. Settings, under Map, "Show places outside the Atlas\u2019s rule": switch it on and they are back, each page marked "Outside the rule", and Filters, "More filters", gains a switch that shows only them. Heat map: switch on "Zoomed out, show a heat map" and set "Heat map starts at" beside it; it should show from that distance out whatever "Bubbles start at" says, even Never.'},
   {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
@@ -4222,9 +4235,7 @@ function renderGuide(){
   const go=pg=>{ guidePage=pg; renderGuide(); };
   if(guidePage==='book'){ guideBook(v,sec,P,UL,links,go); return; }
   /* the legend, first and in view */
-  const icons=!!pref('dots')&&pref('pinLook')!=='star', glyphEl=(k,px,st)=>{ const G=glyphOf(k), c=inkOf((CAT[k]||CAT.landmark)[1]), x=el('span',{style:'flex:none;display:inline-flex'}), fr=G.nz?'':' fill-rule="evenodd"',
-      full=G.f?'<path d="'+G.f+'" fill="'+c+'"'+fr+'/>':'<path d="'+G.s+'" fill="none" stroke="'+c+'" stroke-width="'+G.w+'" stroke-linecap="round" stroke-linejoin="round"/>', line=G.f?'<path d="'+G.f+'" fill="#fff" stroke="'+c+'" stroke-width="1.5" stroke-linejoin="round"'+fr+'/>':full;
-    x.innerHTML='<svg class="gl" viewBox="0 0 24 24" width="'+px+'" height="'+px+'" aria-hidden="true" style="overflow:visible">'+(st?line+(st==='ruin'?'<svg x="-3" y="12.6" width="30" height="14.4" viewBox="-3 12.6 30 14.4">'+full+'</svg>':''):full)+'</svg>'; return x; };
+  const icons=!!pref('dots')&&pref('pinLook')!=='star';
   const cats=el('div',{class:'legend'}); Object.keys(CAT).forEach(k=>cats.append(el('span',null,icons?glyphEl(k,16):el('span',{class:'dot',style:'--c:'+CAT[k][1]}),CAT[k][0])));
   const ring=c=>el('span',{style:'flex:none;display:inline-block;width:11px;height:11px;border:2px dashed '+c+';border-radius:50%'});
   const shapes=el('div',{class:'legend',style:'margin-top:8px'},

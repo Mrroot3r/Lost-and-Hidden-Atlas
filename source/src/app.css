@@ -207,7 +207,8 @@ details.filters>.sortwrap{display:none}      /* until buildFilters() has moved i
 #list li{border-bottom:1px solid var(--line)}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;padding-block:9px}
 .item:hover,.item.cur{background:var(--bg)}
-.item .dot{margin-top:5px}
+.item .dot{margin-top:5px} .item .gdot{margin-top:2px}      /* the icon of the place's kind, 16 pixels (dot() in app.js) */
+.gdot{flex:none;display:inline-flex;vertical-align:-3px} .near button .gdot{margin-right:1px}
 .item b{display:block;font-weight:600;line-height:1.25}
 .item small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
 .item b[data-stars]::after{content:"\00a0" attr(data-stars);color:var(--brown);font-weight:400;font-size:12px;letter-spacing:1px;white-space:nowrap}      /* the stars of a 4 or a 5, after the name (starWords) */
