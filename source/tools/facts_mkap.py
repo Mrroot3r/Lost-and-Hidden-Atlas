@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'butteville-store':{'kind':('shop', 'A country store at the old river landing of Butteville')},
+ 'coburn-hall-lowell':{'kind':('school', 'The Classical Revival building of the Lowell Normal School')},
+ 'coulter-cottage-saranac-lake':{'kind':('house', 'built this Shingle Style house on Helen Hill for himself')},
+ 'ellendale-opera-house-block':{'kind':('theatre', 'A theater with a seating floor was on the main level')},
+ 'epping-forest-duval-fl':{'kind':('mansion', 'had this 25-room, 15,000-square-foot mansion built on the St. Johns River')},
+ 'glazier-building-ann-arbor':{'kind':('bank', 'The First National Bank used it until 1929')},
+ 'hudson-hall-opera-house':{'kind':('gov', "this was Hudson's first city hall")},
+ 'jc-penney-district-kemmerer':{'kind':('shop', 'moved in 1904 into a stone building on South Main Street ... the mother store')},
+ 'lafayette-loan-trust-building':{'kind':('bank', 'An eight-storey steel-framed bank and office building of 1914')},
+ 'larom-welles-cottage-saranac-lake':{'kind':('house', 'Built in 1905 for the Reverend Walter Larom and his wife Caroline')},
+ 'masonic-temple-temple-theater-tacoma':{'kind':('lodge', 'A Masonic meeting hall with a theatre in it, built in 1927')},
+ 'noyes-house-museum':{'kind':('house', 'John Safford built the house in 1797 above the Lamoille River')},
+ 'old-stone-house-brownington':{'kind':('school', 'When his trustees would not build a dormitory he built one himself ... Athenian Hall ... housed boarding pupils')},
+ 'pebble-hill-plantation':{'kind':('mansion', 'Kate made it a hunting estate')},
+ 'powers-home-lansingburgh':{'kind':('house', 'A temple-front Greek Revival house at 819 Third Avenue')},
+ 'red-bank-plantation-house-jacksonville':{'kind':('house', 'built this two-storey house of red clay bricks')},
+ 'ross-thomson-house-shelburne':{'kind':('shop', 'Brothers George and Robert Ross ... built the house and store in 1785 to 1786 and traded overseas from it')},
+ 'smyrna-opera-house-old-town-hall':{'kind':('gov', "Smyrna's town commissioners approved a town hall in the spring of 1869")},
+ 'thatcher-building-pueblo':{'kind':('bank', "A seven-story headquarters built in 1914 for the Thatcher family's First National Bank")},
+ 'union-chapel-school-springfield':{'kind':('school', 'A rural school for Black children south of Springfield')},
+ 'watkins-museum-old-city-hall-lawrence-ks':{'kind':('bank', 'A Romanesque bank building at 11th and Massachusetts, built for Watkins National Bank')},
+}
