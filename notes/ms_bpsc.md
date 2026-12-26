@@ -6,7 +6,7 @@ places: 13
 file: data_ms_bpsc.py
 
 ## What this batch is
-Thirteen places in Louisville and at Betheden (three rated 3, ten rated 2). The Atlas had three in the county before:
+Thirteen places in Louisville and at Betheden (four rated 3, nine rated 2). The Atlas had three in the county before:
 the Old Masonic Hall, the McCool lookout tower and Sardis church (from an earlier themed batch), which also gets a
 picture here. Sources: the state inventory (inventoryno LIKE '159-%', 345 records, few dates or photos outside
 Louisville and Betheden), the Downtown Louisville, Legion State Park and Foster-Fair Register forms, HMdb markers,
