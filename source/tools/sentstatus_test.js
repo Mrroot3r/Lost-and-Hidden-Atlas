@@ -103,7 +103,8 @@ pic('one.jpg', 1200, 900, (90, 110, 150)); pic('two.jpg', 800, 1000, (150, 100, 
     // ---- an odd find's photo goes inside the landmark beside it (December 7, 2026: "Maybe they could be inside the pin or something?").
     //      Sending a photo from an odd-find pin that stands within 60 m of a public place offers that place, ticked: the photo then
     //      goes with the place's id, the words "Odd find: <the pin's name>" and the pin's own position, to sit in that place's gallery
-    //      with a dot of its own. Unticked, it goes as the pin's own, as before. An ordinary pin gets no such offer.
+    //      with a dot of its own. Unticked, it goes as the pin's own, as before. An ordinary pin gets no such tick: it is asked which
+    //      place its photo shows (sendphoto_test.js).
     const forBox = () => p.evaluate(() => { const k = document.querySelector('#sendph #ph-for'), l = k && k.closest('label'); return k ? { on: k.checked, says: l ? l.textContent.replace(/\s+/g, ' ').trim() : '' } : null; });
     const oddPin = await p.evaluate(() => window.__atlasNM.custom().find(q => q.id === 'my-oddj'));
     await pick(['three.jpg']); let F = await forBox();

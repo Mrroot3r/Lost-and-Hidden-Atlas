@@ -794,6 +794,7 @@ details>.phs{margin:8px 0 0}
 .sendph-t{position:relative;display:inline-block} .sendph-t img{width:72px;height:72px;object-fit:cover;border-radius:6px;display:block}
 .sendph-x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;padding:0}
 .ph-okl{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;margin:0 0 8px;cursor:pointer} .ph-okl input{margin:1px 0 0;width:20px;height:20px;flex:none}
+.ph-of{border:0;padding:0;margin:0 0 4px;min-width:0} .ph-of legend{padding:0;margin:0 0 6px;font-size:13px;font-weight:600}      /* which place a photo from one of the reader's own pins shows (phNear) */
 #ph-credit{width:100%;box-sizing:border-box;margin:0 0 8px} .ph-done{margin:0 0 8px;font-weight:600;font-size:14px}
 /* what was sent and where it stands (tools/sentstatus_test.js): waiting in the warning colour, on the Atlas in the good one */
 .sstat{margin:4px 0 6px;font-size:13px;line-height:1.35;color:var(--mute)} .sstat.wait{color:var(--warn);font-weight:600} .sstat.on{color:var(--ok);font-weight:600}
