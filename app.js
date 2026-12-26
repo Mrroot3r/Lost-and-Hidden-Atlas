@@ -86,7 +86,7 @@ try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Obj
 function sortMove(){ if(!U.ui.sortStars&&(!U.ui.sort||U.ui.sort==='time')) U.ui.sort='stars'; U.ui.sortStars=1; }
 sortMove();
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,pinGrow:2,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -1182,7 +1182,8 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     pick('clusPx','A bubble gathers places',[[40,'Close together'],[58,'A middling way apart'],[80,'Far apart']],'Close together: more, smaller bubbles. Far apart: fewer, bigger ones.'),
     pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'),
     pick('starOut','Places with 4 and 5 stars, seen from far out',[[0,'Not at all larger'],[80,'Small icons'],[100,'Icons'],[130,'Large icons']],'Where the pins have become dots, a place with 4 or 5 stars is still drawn as the icon of its kind, a 5 larger than a 4, so the best places stand out. Every other place is still shown.'),
-    pick('starFar','Out of the bubbles come',[[0,'Places with 5 stars']].concat((KM()?[[6,'100 km'],[5,'300 km']]:[[6,'100 mi'],[5,'200 mi']]).map(c=>[c[0],'4 stars too, as far out as '+c[1]]),[[3,'4 stars too, at every distance']]),'A place with 5 stars keeps a pin of its own beside the numbered bubbles. Places with 4 stars can too: there are many of them, so from far out they crowd the map.'));
+    pick('starFar','Out of the bubbles come',[[0,'Places with 5 stars']].concat((KM()?[[6,'100 km'],[5,'300 km']]:[[6,'100 mi'],[5,'200 mi']]).map(c=>[c[0],'4 stars too, as far out as '+c[1]]),[[3,'4 stars too, at every distance']]),'A place with 5 stars keeps a pin of its own beside the numbered bubbles. Places with 4 stars can too: there are many of them, so from far out they crowd the map.'),
+    pick('pinGrow','While the map zooms in, pins grow',[[1,'Not at all'],[1.5,'By half'],[2,'To twice their size'],[3,'To three times their size']],'Under two fingers, or while the map flies to a place, the pins grow with the map and are their own size again when it rests. This is where they stop growing.'));
   dotsTog.querySelector('input').addEventListener('change',e=>{ dotsMore.hidden=!e.target.checked; });
   /* the heat map and where it starts: the distance is shown only while the switch is on, so Settings is no longer with it off */
   const heatTog=tog('heat','Zoomed out, show a heat map','Colour shows where places are thick, blue for a few, red for many, in place of the pins and the numbered discs; tap it for a count, double-tap to zoom in.');
@@ -2960,7 +2961,18 @@ function pinDraw(g,s,x,y,far,ring,accent,look,size){
    6,000 pins drawn stroke by stroke took 114 ms on a slowed-down phone, and stamped they take a few. A faded pin (one marked
    filmed or skipped) is the whole stamp laid down faint: drawn faint part by part, its ring showed through its middle. */
 let stampSig='', stamps=new Map();
-function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0=performance.now(); tiny=tiny||1; look=look||'star';
+/* How much larger than at rest the pins of a picture may be drawn. While the map changes zoom the picture is made again every half
+   step with its pins as much larger as the map has grown since it rested (mag), so they grow evenly under the fingers. That had no
+   end, and a stamp is as large as its pin: a flight from the 20-mile view to street level (a tap in the list) drew the pins 32 times
+   their size from stamps 3,072 pixels a side, 1.4 GB of them in under a second, and from the 50-mile view 256 times. The owner,
+   December 26, 2026: "it was filled the screen with icons, froze. I tried to zoom back out, and then it crashed." Now the pins,
+   the bubbles and their numbers stop growing at twice their size; where they are put still follows the map all the way. Twice
+   keeps a stamp under 200 pixels a side on a phone, a set of them under 20 MB, and once the pins have stopped growing the same
+   stamps serve every picture until the map rests. How far is a choice in Settings (pinGrow, in the fold of pins and bubbles: 1
+   for not at all, up to 3); anything else that is stored, by a backup or by hand, is read as twice, so no setting can make the
+   stamps large again. Test: tools/flight_test.js. */
+const pinGrow=()=>{ const g=+pref('pinGrow'); return g>=1&&g<=3?g:2; };
+function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0=performance.now(), asked=mag; mag=Math.min(mag,pinGrow()); tiny=tiny||1; look=look||'star';      /* asked: how far the map has grown; mag, from here on: how much larger the pins are drawn */
   const css=getComputedStyle(map.getContainer()), ring=(css.getPropertyValue('--pinring')||'').trim()||'#fff', accent=(css.getPropertyValue('--accent')||'').trim()||'#2563eb', far=map.getContainer().classList.contains('zfar');
   const vb=map.getBounds().pad(pad), nwLL=vb.getNorthWest(), nw=map.latLngToLayerPoint(nwLL), se=map.latLngToLayerPoint(vb.getSouthEast()), w=Math.round(se.x-nw.x), h=Math.round(se.y-nw.y), k=Math.min(pad>0.4?2:2.5,window.devicePixelRatio||1,Math.sqrt(12e6/(w*h))), edge=20*mag;      /* never more than 12 million pixels: on a large sharp screen the picture is a little soft sooner than 200 MB */
   /* the picture that is always there is painted over itself when it can be: a new canvas at every rest of the map was 24 MB asked for and thrown away each time */
@@ -3003,7 +3015,7 @@ function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0
     a[2]+=dx; a[3]+=dy; lay(a); }
   let pn=map.getPane(pane); if(!pn){ pn=map.createPane(pane); pn.style.zIndex=pane==='pindots'?590:600; pn.style.pointerEvents='none'; }      /* the picture that is always there lies just under the pins that are elements: the chosen place, a favourite, a disc */
   if(!reuse) pn.appendChild(cv); L.DomUtil.setTransform(cv,nw,1);
-  return {cv:cv,nwLL:nwLL,seLL:vb.getSouthEast(),nw:nw,z0:map.getZoom(),w:w,h:h,mag:mag,k:k,far:far,tiny:tiny,look:look,pts:pts,discs:dd,at:Date.now(),ms:[t1-t0,t2-t1,t3-t2,performance.now()-t3].map(x=>Math.round(x))};      /* ms: setting up, finding the places, ordering them, stamping them */
+  return {cv:cv,nwLL:nwLL,seLL:vb.getSouthEast(),nw:nw,z0:map.getZoom(),w:w,h:h,mag:asked,grow:mag,k:k,far:far,tiny:tiny,look:look,pts:pts,discs:dd,at:Date.now(),ms:[t1-t0,t2-t1,t3-t2,performance.now()-t3].map(x=>Math.round(x))};      /* ms: setting up, finding the places, ordering them, stamping them */
 }
 /* the stand-in for the length of a pinch: the pins that are on the map as elements, which are hidden meanwhile */
 function pinchPaint(mag){
@@ -3067,7 +3079,7 @@ function dotsListen(){ const box=map.getContainer(), at=ev=>{ const r=box.getBou
     requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), up=dotSt.discs.length?liftAt(pt):null, dc=up?null:discAt(pt); dotHover(up||(dc?null:dotAt(pt)),dc); }); });
   box.addEventListener('mouseleave',()=>dotHover(null)); }
 try{ window.__atlasDotsTest={shut:()=>deselect(),pref:pref,time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y,q[3]||0]; };
-  return {n:d.pts.length,tiny:d.tiny,look:d.look,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length,r:q.r}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
+  return {n:d.pts.length,tiny:d.tiny,look:d.look,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length,r:q.r}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,grow:d.grow,growMax:pinGrow(),w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
     alphaAt:(x,y)=>{ const lp=map.containerPointToLayerPoint([x,y]); return d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x)*d.k),Math.round((lp.y-d.nw.y)*d.k),1,1).data[3]; },
     /* how much is painted within r pixels of a point of the map's box: [width, height, painted pixels], in screen pixels */
     inkBox:(x,y,r)=>{ const lp=map.containerPointToLayerPoint([x,y]), n=Math.round(2*r*d.k), im=d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x-r)*d.k),Math.round((lp.y-d.nw.y-r)*d.k),n,n).data; let x0=n,x1=-1,y0=n,y1=-1,c=0;
@@ -4126,6 +4138,7 @@ function renderTrip(){
    the device (U.tried) and travel in the debug report, so a test on the phone leaves a record. The maintainer adds a line here with each
    change the owner should try, and takes it out once a report shows it marked (MAINTAINING.md). app:1 is a thing only the Android app has. */
 const TRY=[
+  {id:'far-flight',since:'0.1.360',what:'A tap in the list from far out no longer freezes the app',how:'Zoom out until you see a whole region (the 20-mile view or wider). Open the list and tap a place a long way off, such as the New York State Capitol. The map should fly there and settle, with the place\u2019s page open. On the way the pins may look up to twice their size, and no larger. Do it two or three times from different distances.'},
   {id:'try-tidy',since:'0.1.358',what:'This list tidies itself',how:'Mark something here "Works": it leaves the list for "Worked" at the foot of it, one line each, with Undo. What you have not tried, or what does not work, stays in sight. "Save debug report" is at the foot of the list too, so you need not go looking for it. The things you had already marked as working are gone from the list for good.'},
   {id:'list-icons',since:'0.1.354',what:'The list shows each place\u2019s icon',how:'Open the list of places: in front of each name is the icon of its kind, the same one its pin has on the map, solid for a place still standing, half filled for ruins, in outline when nothing is left. It was a star, a circle or a ring. The badges at the top of a place page and the list "Close by" have it too. Your own places stay diamonds.'},
   {id:'star-pins',since:'0.1.354',what:'The best places stand out from far off',how:'Zoom out until the scale bar reads 50 mi: the pins are dots, but a place with four or five stars is still drawn as the icon of its kind, a five larger. Zoom out once more, to the numbered bubbles: a five keeps its icon on the edge of a bubble (Bannerman\u2019s Castle, on the Hudson above New York), and a tap on it opens it. Every other place is still there, as a dot or in a bubble. Settings, "Pins and bubbles: sizes and distances", has how large they are drawn, and whether places with four stars leave the bubbles too.'},
