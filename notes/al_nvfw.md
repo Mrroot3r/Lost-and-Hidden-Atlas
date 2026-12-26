@@ -17,11 +17,10 @@ on the ground, parking, whether private houses can be seen well from the road, t
 ## Star ratings (Mason's 1 to 5 rules)
 The place form on main did not take stars when this was written (the change is pull request 2949). After it merges,
 record them with tools/facts.py set <id> stars <n> "<why>".
-- 3 (11): mount-sterling-methodist-church-al, pushmataha-al, pushmataha-methodist-church-al,
+- 3 (12): mount-sterling-methodist-church-al, pushmataha-al, pushmataha-methodist-church-al,
   riderwood-union-church-al, bladon-springs-methodist-church-al, turner-sessions-kopf-house-al,
   elliott-hotel-butler-al, foster-house-butler-al, wilsons-grist-mill-needham-al, mosley-cabin-toxey-al,
-  little-place-cemetery-al
-- 3, continued (1): ezells-fish-camp-al
+  little-place-cemetery-al, ezells-fish-camp-al
 - 2 (10): roach-house-mount-sterling-al, bladon-springs-state-park-al, bladon-springs-cemetery-al,
   pelham-methodist-church-al, bethlehem-cemetery-edna-al, allen-plantation-house-lisman-al,
   log-cabin-school-house-toxey-al, zack-rogers-house-butler-al, hendricks-green-house-butler-al,
@@ -35,7 +34,7 @@ Places read about and not added.
 |---|---|---|---|
 | Sims Cemetery (graves of the 1891 Sims War) | Barrytown Road area, AL (31.8717, -88.3057) | State cemetery register: private | Behind a private residence; no legal way to see it |
 | Allen cotton gin | About 1 mile north of the Allen house, on Yantley Creek | Named in the Allen Plantation register file | Not found from the air |
-| Hopewell Baptist Church | Lavaca, AL (32.146, -88.1059) | Auditorium of 1885 (register file of another church not read) | The building looks remodeled; a photograph |
+| Hopewell Baptist Church | Lavaca, AL (32.146, -88.1059) | An auditorium of 1885 | The building looks remodeled; a photograph |
 | Old stores on Highway 114 | Lavaca, AL | Wilcox store 1900, Norwood grocery rebuilt 1936, Ezell grocery 1911 | Whether they stand |
 | Trice home | Gilbertown, AL | Hand-made bricks (ruralswalabama.org) | A date |
 | Seventh-Day Adventist church | Gilbertown, AL | About 1923 (ruralswalabama.org) | Whether it stands; a pin |
