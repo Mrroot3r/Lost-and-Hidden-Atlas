@@ -46,6 +46,7 @@ js overlay_test.js 3; js lines_test.js 3; js theme_test.js 3; js nothing_test.js
 sec near_check.sh 3 bash "$REPO/source/tools/near_check.sh"
 sec fix_check.sh 3 bash "$T/fix_check.sh" "$REPO"
 sec exif_check.sh 3 bash "$T/exif_check.sh" "$REPO"
+js bug_test.js 3
 kill $S1 $S3 2>/dev/null
 echo "=== the end"
 if [ -n "$FAILS" ]; then echo "FULL RUN: $N sections, FAILED:$FAILS"; exit 1; fi

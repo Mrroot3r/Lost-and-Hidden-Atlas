@@ -22,6 +22,17 @@ def day(text):
     return None
 
 
+BUG_PLACE = 'The Atlas app (not a place)'      # what the app writes in the place box of a bug report (shareLinks() in app.js)
+
+
+def is_bug(place, text):
+    """a report of a bug in the app, not about a place ("Report a bug" in the app's Settings, December 25, 2026). It comes in the
+    way a problem with a place does, because the form and the issue template know that kind; it is told apart by the place box,
+    or by its first words, "App bug:" (after the "Problem:" the form's row may open with)."""
+    p = str(place or '').strip().lower(); t = re.sub(r'^problem:\s*', '', str(text or '').strip(), flags=re.I).lower()
+    return p.startswith('the atlas app') or t.startswith('app bug:')
+
+
 def verdict(whens, today, unread=()):
     """(go, the one line to print). whens: the day each waiting submission was sent, as text; unread: the doors that could not be read."""
     n = len(whens); shut = ' (could not be read this time: %s)' % '; '.join(unread) if unread else ''
