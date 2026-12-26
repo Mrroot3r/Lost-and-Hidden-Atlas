@@ -86,7 +86,7 @@ try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Obj
 function sortMove(){ if(!U.ui.sortStars&&(!U.ui.sort||U.ui.sort==='time')) U.ui.sort='stars'; U.ui.sortStars=1; }
 sortMove();
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -1131,7 +1131,7 @@ function drawScale(){ if(!map) return; if(drawScale.c) map.removeControl(drawSca
 /* send the recorder's settings to the phone; it reads them when a recording starts and when a mark is dropped */
 function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz'),blend:!!pref('blend')}).catch(()=>{}); }
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; dlog('set',k+'='+JSON.stringify(v)); saveNow(); applyTheme(); drawScale(); pushPrefs();
-  if(k==='cluster'||k==='heat'||k==='heatFrom'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize') syncMarkers();
+  if(k==='cluster'||k==='heat'||k==='heatFrom'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize'||k==='starOut'||k==='starFar') syncMarkers();
   if(k==='offPlaces'){ if(v) offMore(); else F.off=false; refresh(); }
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
   if(k==='hideGone'||k==='quietGone'||k==='buzzVanished'){ NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(k==='hideGone') refresh(); if(view==='near') nmDraw(true); }
@@ -1168,7 +1168,9 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     pick('iconSize','Icons are',[[18,'Small'],[22,'Medium'],[26,'Large']]),
     pick('dotsFrom','Bubbles start at',[[0,'Never']].concat(far(KM()?[[9,'20 km'],[8,'30 km'],[7,'50 km'],[6,'100 km'],[5,'300 km']]:[[9,'10 mi'],[8,'20 mi'],[7,'50 mi'],[6,'100 mi'],[5,'200 mi']])),'Where the numbered bubbles take over from the pins. Never: pins at every distance. Needs "Zoomed out, stand in for the pins" switched on. The heat map has a distance of its own, beside its switch.'),
     pick('clusPx','A bubble gathers places',[[40,'Close together'],[58,'A middling way apart'],[80,'Far apart']],'Close together: more, smaller bubbles. Far apart: fewer, bigger ones.'),
-    pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'));
+    pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'),
+    pick('starOut','Places with 4 and 5 stars, seen from far out',[[0,'Not at all larger'],[80,'Small icons'],[100,'Icons'],[130,'Large icons']],'Where the pins have become dots, a place with 4 or 5 stars is still drawn as the icon of its kind, a 5 larger than a 4, so the best places stand out. Every other place is still shown.'),
+    pick('starFar','Out of the bubbles come',[[0,'Places with 5 stars']].concat((KM()?[[6,'100 km'],[5,'300 km']]:[[6,'100 mi'],[5,'200 mi']]).map(c=>[c[0],'4 stars too, as far out as '+c[1]]),[[3,'4 stars too, at every distance']]),'A place with 5 stars keeps a pin of its own beside the numbered bubbles. Places with 4 stars can too: there are many of them, so from far out they crowd the map.'));
   dotsTog.querySelector('input').addEventListener('change',e=>{ dotsMore.hidden=!e.target.checked; });
   /* the heat map and where it starts: the distance is shown only while the switch is on, so Settings is no longer with it off */
   const heatTog=tog('heat','Zoomed out, show a heat map','Colour shows where places are thick, blue for a few, red for many, in place of the pins and the numbered discs; tap it for a count, double-tap to zoom in.');
@@ -2767,6 +2769,18 @@ const INK={}; function inkOf(col){ if(INK[col]) return INK[col]; const n=parseIn
    most of the stuff has been pretty viewable. Even Troy in Albany looks okay": so it is zoom 7, and the list of choices goes two steps farther out. */
 function pinLook(){ if(!pref('dots')||pref('pinLook')==='star') return 'star'; const from=pref('iconFrom')===undefined?7:+pref('iconFrom')||0; return map&&map.getZoom()<=from?'dot':'icon'; }
 const iconSize=()=>Math.max(14,Math.min(30,+pref('iconSize')||22));
+/* The best places stand out from far off (the owner, December 25, 2026: "we could have the 5 and 4 stars be bigger when zoomed out, but
+   still show everything. Because I want to show off how impressive the atlas is by having lots of icons"). In the picture of pins
+   (pinsPicture), where the pins have become dots or the numbered bubbles have taken over, a place with 4 or 5 stars is still drawn as
+   the icon of its kind, larger than a dot and over the dots, a 5 larger than a 4; every other place is drawn as before. A 5 also keeps
+   a pin of its own beside the bubbles (clusterPlan), and a 4 does from the zoom Settings names (starFar, none to begin with: at the
+   100-mile view some 280 of them are in sight on a phone). How large is a setting too (starOut, percent; 0: not at all).
+   starLift(): 4 or 5 for a place that is lifted, else 0. STARPX: its width on the screen at 100 percent. Not for the reader's own
+   places, which have no rating, nor with the old look ("Stars and dots"), which has no icons. */
+const STARPX={4:15,5:21};
+function starLift(s){ return (+pref('starOut')||0)>0&&pref('dots')&&pref('pinLook')!=='star'&&!s.mine&&starN(s)>=4?starN(s):0; }
+const starPx=n=>Math.round(STARPX[n]*(+pref('starOut')||100)/100);
+const starAlone=(s,z)=>{ const n=starLift(s); return n===5||(n===4&&(+pref('starFar')||0)>0&&z>=+pref('starFar')); };
 /* markers */
 const STARD='M12.00,1.60 L14.76,8.80 L22.46,9.20 L16.47,14.05 L18.47,21.50 L12.00,17.30 L5.53,21.50 L7.53,14.05 L1.54,9.20 L9.24,8.80Z';
 /* The ring round the chosen place (the owner, December 23, 2026: among a crowd of one icon, LiDAR finds seen from far out, he could not tell
@@ -2806,7 +2820,8 @@ function clusterPlan(show){ const dots=pref('dots'), heat=pref('heat'), top=heat
   if(activeCount()>0&&visible.length<=FEWPINS) return null;      /* a search or a filter that leaves few places: every one is a pin */
   if(heat) return heatPlan(show);
   const z=map.getZoom(), cells=new Map();
-  sites().forEach(s=>{ if(!show.has(s.id)||(sel&&sel.id===s.id)||isFav(s.id)) return; const p=pos(s), q=map.project([p.lat,p.lon],z), k=Math.floor(q.x/CLUSPX)+','+Math.floor(q.y/CLUSPX);
+  const alone=new Set();      /* the best places, which keep a pin of their own beside the bubbles (starAlone) */
+  sites().forEach(s=>{ if(!show.has(s.id)||(sel&&sel.id===s.id)||isFav(s.id)) return; if(starAlone(s,z)){ alone.add(s.id); return; } const p=pos(s), q=map.project([p.lat,p.lon],z), k=Math.floor(q.x/CLUSPX)+','+Math.floor(q.y/CLUSPX);
     let c=cells.get(k); if(!c){ c={ids:[],la:0,lo:0,a:90,b:-90,c:180,d:-180}; cells.set(k,c); }
     c.ids.push(s.id); c.la+=p.lat; c.lo+=p.lon; if(p.lat<c.a)c.a=p.lat; if(p.lat>c.b)c.b=p.lat; if(p.lon<c.c)c.c=p.lon; if(p.lon>c.d)c.d=p.lon; });
   const single=new Set(); let groups=[]; cells.forEach(c=>{ if(c.ids.length<CLUSMIN) c.ids.forEach(i=>single.add(i)); else groups.push(c); });
@@ -2821,6 +2836,7 @@ function clusterPlan(show){ const dots=pref('dots'), heat=pref('heat'), top=heat
         a.ids=a.ids.concat(b.ids); a.la+=b.la; a.lo+=b.lo; if(b.a<a.a)a.a=b.a; if(b.b>a.b)a.b=b.b; if(b.c<a.c)a.c=b.c; if(b.d>a.d)a.d=b.d; where(a); groups[j]=null; joined=true; } }
     groups=groups.filter(Boolean); if(!joined) break; }
   if(sel) single.add(sel.id); (U.fav||[]).forEach(i=>{ if(show.has(i)) single.add(i); });      /* a favourite stands alone at every zoom */
+  alone.forEach(i=>single.add(i));
   return {single:single,groups:groups}; }
 /* The heat map, a trial (the owner, November 22, 2026: the discs make it "a little harder to find the clusters of pins", and he asked for
    "a smooth thing by colour"). Zoomed out, the places are counted in squares of HEATPX screen pixels, as the discs count them in
@@ -2942,17 +2958,25 @@ function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0
   /* where each place falls on the picture: the map's own sum (latLngToLayerPoint), written out, because asking the map 5,000 times made 5,000 points to throw away */
   const zz=map.getZoom(), sc=256*Math.pow(2,zz), po=map.getPixelOrigin(), ox=po.x+nw.x, oy=po.y+nw.y, D=Math.PI/180;
   const t1=performance.now(), vq=vb.pad(0.06), bS=vq.getSouth(), bN=vq.getNorth(), bW=vq.getWest(), bE=vq.getEast(), MV=U.moved;      /* most places are nowhere near: they are left out by their degrees, before any sum */
+  const lifting=look==='dot'||(look==='icon'&&!!(discs&&discs.length));      /* zoomed out: the pins are dots, or the bubbles are showing (starLift) */
   for(let i=0;i<list.length;i++){ const t=list[i], m=MV[t.id], la=m?m[0]:t.lat, lo=m?m[1]:t.lon; if(la<bS||la>bN||lo<bW||lo>bE) continue; const sn=Math.sin(Math.max(-85.0511287798,Math.min(85.0511287798,la))*D);
     const x=Math.round(sc*(lo/360+0.5))-ox, y=Math.round(sc*(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI)))-oy; if(x<-edge||y<-edge||x>w+edge||y>h+edge) continue;
-    rows.push([(sel&&sel.id===t.id?2e6:isFav(t.id)?1e6:(SUBKIND[t.cat]||t.cat)==='landmark'?-1e6:0)+y,t,x,y]); }      /* the order the pins are stacked in: down the screen, favourites and the chosen place on top */
-  const ms=mag*tiny, sig=[ring,accent,far,ms,k,look,size].join(); if(sig!==stampSig){ stampSig=sig; stamps=new Map(); }
+    const lf=lifting?starLift(t):0;
+    rows.push([(sel&&sel.id===t.id?2e6:isFav(t.id)?1e6:lf?4e5+lf*1e5:(SUBKIND[t.cat]||t.cat)==='landmark'?-1e6:0)+y,t,x,y,lf]); }      /* the order the pins are stacked in: down the screen, the best places over the rest (a 5 over a 4), favourites and the chosen place on top */
+  const ms=mag*tiny, sig=[ring,accent,far,ms,k,look,size,mag,pref('starOut')].join(); if(sig!==stampSig){ stampSig=sig; stamps=new Map(); }
   /* a stamp is no larger than its pin: 6,000 stamps of 96 by 96, mostly air, were 55 million pixels to lay down and took 200 ms on a slowed-down phone */
   const favs=new Set(U.fav||[]), selId=sel?sel.id:'';
-  const stamp=t=>{ const my=U.status[t.id]||'', fv=favs.has(t.id), ch=t.id===selId, key=(CAT[t.cat]||CAT.landmark)[1]+(t.st==='standing'&&!t.mine?'s':HOLLOW[t.st]?'h':'d')+(t.mine?'m':'')+(t.now?'n':'')+(fv?'f':'')+(ch?'c':'')+(t.eff==='hike'?'k':'')+my;
-    let s=stamps.get(key); if(!s){ const T=Math.ceil((ch?64:!far||fv||look==='icon'?48:look==='star'&&t.st==='standing'&&!t.mine?26:(my==='ok'||my==='asked'||t.now||t.mine)?22:16)*ms*k); s=document.createElement('canvas'); s.width=s.height=T; const sg=s.getContext('2d'); sg.setTransform(k*ms,0,0,k*ms,T/2,T/2); pinDraw(sg,t,0,0,far,ring,accent,look,size); stamps.set(key,s); } return s; };
+  /* a lifted place: the icon of its kind (the key carries the kind, since two kinds of one colour have different icons), px wide on the
+     screen whatever "tiny" and "far" make of the other pins, so pinDraw() is asked for the size that comes out as px */
+  const stamp=(t,lf)=>{ const my=U.status[t.id]||'', fv=favs.has(t.id), ch=t.id===selId, px=lf?starPx(lf):0, key=(CAT[t.cat]||CAT.landmark)[1]+(t.st==='standing'&&!t.mine?'s':HOLLOW[t.st]?'h':'d')+(t.mine?'m':'')+(t.now?'n':'')+(fv?'f':'')+(ch?'c':'')+(t.eff==='hike'?'k':'')+my+(lf?'L'+lf+(SUBKIND[t.cat]||t.cat):'');
+    let s=stamps.get(key); if(!s){ const T=Math.ceil(lf?(px*(fv?1.2:1)+(ch?34:18))*mag*k:(ch?64:!far||fv||look==='icon'?48:look==='star'&&t.st==='standing'&&!t.mine?26:(my==='ok'||my==='asked'||t.now||t.mine)?22:16)*ms*k); s=document.createElement('canvas'); s.width=s.height=T; const sg=s.getContext('2d');
+      if(lf){ sg.setTransform(k*mag,0,0,k*mag,T/2,T/2); pinDraw(sg,t,0,0,true,ring,accent,'icon',px/0.72); } else { sg.setTransform(k*ms,0,0,k*ms,T/2,T/2); pinDraw(sg,t,0,0,far,ring,accent,look,size); }
+      stamps.set(key,s); } return s; };
   const t2=performance.now(); rows.sort((a,b)=>a[0]-b[0]); const t3=performance.now();
-  for(let i=0;i<rows.length;i++){ const a=rows[i], my=U.status[a[1].id], faint=my==='filmed'||my==='skip', s=stamp(a[1]), half=s.width/2; if(faint) g.globalAlpha=0.45;
-    g.drawImage(s,Math.round(a[2]*k-half),Math.round(a[3]*k-half)); if(faint) g.globalAlpha=1; pts.push([a[1].id,a[2],a[3]]); }
+  const lay=a=>{ const my=U.status[a[1].id], faint=my==='filmed'||my==='skip', s=stamp(a[1],a[4]), half=s.width/2; if(faint) g.globalAlpha=0.45;
+    g.drawImage(s,Math.round(a[2]*k-half),Math.round(a[3]*k-half)); if(faint) g.globalAlpha=1; pts.push([a[1].id,a[2],a[3],a[4]?starPx(a[4]):0]); };      /* the fourth number: how wide a lifted place was drawn, 0 for the rest */
+  const held=[], withDiscs=!!(discs&&discs.length);      /* with bubbles showing, the lifted places are laid after them, each moved to the rim of a bubble it would lie under */
+  for(let i=0;i<rows.length;i++){ if(withDiscs&&rows[i][4]) held.push(rows[i]); else lay(rows[i]); }
   /* the numbered discs, painted as app.css draws them (.clus, .c0 to .c4): over the pins, a white edge, the count in the middle */
   const dd=[]; if(discs&&discs.length){ const fm=(css.getPropertyValue('--fm')||'').trim()||'ui-monospace,monospace'; g.textAlign='center'; g.textBaseline='middle';
     for(let i=0;i<discs.length;i++){ const c=discs[i], n=c.ids.length, la=c.la/n, lo=c.lo/n; if(la<bS||la>bN||lo<bW||lo>bE) continue; const sn=Math.sin(la*D), cs=clusSize(n), r=cs[1]/2*mag;
@@ -2960,6 +2984,11 @@ function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0
       g.beginPath(); g.arc(x*k,(y+1)*k,(r+1.5)*k,0,6.2832); g.fillStyle='rgba(0,0,0,.22)'; g.fill();
       g.beginPath(); g.arc(x*k,y*k,(r-1*mag)*k,0,6.2832); g.fillStyle=DISCCOL[cs[0]]; g.fill(); g.lineWidth=2*mag*k; g.strokeStyle='#fff'; g.stroke();
       g.fillStyle='#fff'; g.font='600 '+Math.round((cs[0]===4?15:cs[0]===3?14:13)*mag*k)+'px '+fm; g.fillText(String(n),x*k,(y+0.5)*k); dd.push({x:x,y:y,r:r,c:c}); } }
+  /* A lifted place that would lie under a bubble goes to its rim, on the side its place is on, like a favourite's pin (put() in
+     syncMarkers): in the middle it hid the number. Its middle goes just outside the rim. */
+  for(let i=0;i<held.length;i++){ const a=held[i]; let dx=0, dy=0;
+    for(let j=0;j<dd.length;j++){ const q=dd[j], ex=a[2]+dx-q.x, ey=a[3]+dy-q.y, d=Math.hypot(ex,ey), need=q.r+3*mag; if(d<need){ const ux=d<1?0.7071:ex/d, uy=d<1?-0.7071:ey/d; dx+=Math.round(ux*(need-d)); dy+=Math.round(uy*(need-d)); } }
+    a[2]+=dx; a[3]+=dy; lay(a); }
   let pn=map.getPane(pane); if(!pn){ pn=map.createPane(pane); pn.style.zIndex=pane==='pindots'?590:600; pn.style.pointerEvents='none'; }      /* the picture that is always there lies just under the pins that are elements: the chosen place, a favourite, a disc */
   if(!reuse) pn.appendChild(cv); L.DomUtil.setTransform(cv,nw,1);
   return {cv:cv,nwLL:nwLL,seLL:vb.getSouthEast(),nw:nw,z0:map.getZoom(),w:w,h:h,mag:mag,k:k,far:far,tiny:tiny,look:look,pts:pts,discs:dd,at:Date.now(),ms:[t1-t0,t2-t1,t3-t2,performance.now()-t3].map(x=>Math.round(x))};      /* ms: setting up, finding the places, ordering them, stamping them */
@@ -2995,6 +3024,11 @@ function dotAt(cp){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()) retur
   const lp=map.containerPointToLayerPoint(cp), x=lp.x-d.nw.x, y=lp.y-d.nw.y, R=finePointer()?(d.far?8:11):(d.far?16:20); let best=null, bd=R*R+1;
   for(let i=0;i<d.pts.length;i++){ const q=d.pts[i], e=(q[1]-x)*(q[1]-x)+(q[2]-y)*(q[2]-y); if(e<=bd){ bd=e; best=q; } }
   return best?(byId(best[0])||null):null; }
+/* the lifted place (starLift) under a point, or null: it is painted over the bubbles, on the rim of one it would lie under, so it is
+   asked before them, within its own width and a little more; a tap on a bubble's number is farther from it than that */
+function liftAt(cp){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()) return null; const lp=map.containerPointToLayerPoint(cp), x=lp.x-d.nw.x, y=lp.y-d.nw.y; let best=null, bd=1e9;
+  for(let i=0;i<d.pts.length;i++){ const q=d.pts[i]; if(!q[3]) continue; const R=Math.max(12,q[3]/2+5), e=(q[1]-x)*(q[1]-x)+(q[2]-y)*(q[2]-y); if(e<=R*R&&e<=bd){ bd=e; best=q; } }
+  return best?(byId(best[0])||null):null; }
 /* the painted disc under a point, or null (a disc lies over the pins, so it is asked first) */
 function discAt(cp){ const d=dotSt; if(!d||!d.discs.length||d.mag!==1||d.z0!==map.getZoom()) return null; const lp=map.containerPointToLayerPoint(cp), x=lp.x-d.nw.x, y=lp.y-d.nw.y;
   for(let i=d.discs.length-1;i>=0;i--){ const q=d.discs[i]; if((q.x-x)*(q.x-x)+(q.y-y)*(q.y-y)<=(q.r+3)*(q.r+3)) return q; } return null; }
@@ -3012,15 +3046,15 @@ function dotHover(s,disc){ const id=s?s.id:disc?'disc '+disc.x+','+disc.y:''; if
 let dotTap={id:'',t:0};
 function dotsListen(){ const box=map.getContainer(), at=ev=>{ const r=box.getBoundingClientRect(); return L.point(ev.clientX-r.left,ev.clientY-r.top); };
   const mine=ev=>!!dotSt&&!(ev.target&&ev.target.closest&&ev.target.closest('.leaflet-marker-icon,.leaflet-control,.leaflet-popup,.leaflet-tooltip'))&&!(spotting||asking||pickingHome||adding);
-  box.addEventListener('click',ev=>{ if(!mine(ev)||(map.dragging&&map.dragging.moved&&map.dragging.moved())) return; const pt=at(ev), dc=discAt(pt), s=dc?null:dotAt(pt); if(!dc&&!s) return;
+  box.addEventListener('click',ev=>{ if(!mine(ev)||(map.dragging&&map.dragging.moved&&map.dragging.moved())) return; const pt=at(ev), up=dotSt&&dotSt.discs.length?liftAt(pt):null, dc=up?null:discAt(pt), s=up||(dc?null:dotAt(pt)); if(!dc&&!s) return;
     ev.stopPropagation(); const now=Date.now(), id=dc?'disc':s.id, twice=dotTap.id===id&&now-dotTap.t<350; dotTap={id:id,t:now}; map.closePopup();
     if(dc){ if(twice) dblGroup(L.latLngBounds([dc.c.a,dc.c.c],[dc.c.b,dc.c.d]),discLL(dc)); else discTap(dc.c,discLL(dc)); return; }
     if(twice){ const p=pos(s); dblPin(L.latLng(p.lat,p.lon)); } else select(s,false); },true);
   box.addEventListener('dblclick',ev=>{ if(mine(ev)&&(dotTap.id&&Date.now()-dotTap.t<500||discAt(at(ev))||dotAt(at(ev)))) ev.stopPropagation(); },true);      /* the second click above has done it */
   let wait=false; box.addEventListener('mousemove',ev=>{ if(!dotSt){ if(dotTipId) dotHover(null); return; } if(wait||!finePointer()) return; wait=true;
-    requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), dc=discAt(pt); dotHover(dc?null:dotAt(pt),dc); }); });
+    requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), up=dotSt.discs.length?liftAt(pt):null, dc=up?null:discAt(pt); dotHover(up||(dc?null:dotAt(pt)),dc); }); });
   box.addEventListener('mouseleave',()=>dotHover(null)); }
-try{ window.__atlasDotsTest={shut:()=>deselect(),pref:pref,time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y]; };
+try{ window.__atlasDotsTest={shut:()=>deselect(),pref:pref,time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y,q[3]||0]; };
   return {n:d.pts.length,tiny:d.tiny,look:d.look,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length,r:q.r}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
     alphaAt:(x,y)=>{ const lp=map.containerPointToLayerPoint([x,y]); return d.cv.getContext('2d').getImageData(Math.round((lp.x-d.nw.x)*d.k),Math.round((lp.y-d.nw.y)*d.k),1,1).data[3]; },
     /* how much is painted within r pixels of a point of the map's box: [width, height, painted pixels], in screen pixels */
@@ -4066,6 +4100,7 @@ function renderTrip(){
    change the owner should try, and takes it out once a report shows it marked (MAINTAINING.md). app:1 is a thing only the Android app has. */
 const TRY=[
   {id:'stars',since:'0.1.347',what:'Stars: how exciting a place is to find',how:'Every place has one to five stars. Open Bannerman\u2019s Castle: five stars stand before the line under its name, and a tap on them says what five stars mean. In Filters the row "Stars" keeps only the places with three, four or five. The list now opens with the most stars first: Sort, at the top of Filters, has "Nearest first" if you want that back. In the list a four or a five carries its stars after its name. Most stars so far are a rough first guess worked out by rule: tell me the ones that are wrong.'},
+  {id:'star-pins',since:'0.1.349',what:'The best places stand out from far off',how:'Zoom out until the scale bar reads 50 mi: the pins are dots, but a place with four or five stars is still drawn as the icon of its kind, a five larger. Zoom out once more, to the numbered bubbles: a five keeps its icon on the edge of a bubble (Bannerman\u2019s Castle, on the Hudson above New York), and a tap on it opens it. Every other place is still there, as a dot or in a bubble. Settings, "Pins and bubbles: sizes and distances", has how large they are drawn, and whether places with four stars leave the bubbles too.'},
   {id:'kinds-five',since:'0.1.343',what:'Five more kinds with icons of their own, a switch for places outside the rule, and the heat map fixed',how:'Icons: a fire tower is a cab on four legs (the Adirondack and Catskill summits), a barn a red-brown barn (the round barns of Iowa and Indiana), an iron furnace a stack with a flame (Hopewell, Cornwall, Copake), a tavern a tankard (Buckman Tavern, Fraunces Tavern) and a jail a barred window. In Filters, "Houses & bridges" now narrows to Barns and Fire towers, "Hotels" to Taverns, "Industry" to Iron furnaces and "Civic" to Jails. The rule: a standing building has to have been put up by 1945, and 55 places that were not are off the map. Settings, under Map, "Show places outside the Atlas\u2019s rule": switch it on and they are back, each page marked "Outside the rule", and Filters, "More filters", gains a switch that shows only them. Heat map: switch on "Zoomed out, show a heat map" and set "Heat map starts at" beside it; it should show from that distance out whatever "Bubbles start at" says, even Never.'},
   {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
