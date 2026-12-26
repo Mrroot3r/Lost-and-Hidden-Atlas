@@ -176,11 +176,13 @@ N(id, name, town, reg, cat, st, lat, lon, prec, acc, eff, tags, years,
 
 | `cat` | Shown as | What goes in it |
 |---|---|---|
-| `worship` | Places of worship | A church, meeting house, synagogue, chapel, mission church, shrine, temple or heiau, standing, ruined or gone. A church with its burying ground goes here when the building is the subject |
+| `worship` | Places of worship | A church, meeting house, chapel, mission church, shrine, temple or heiau, standing, ruined or gone. A church with its burying ground goes here when the building is the subject |
+| `synagogue` | Synagogues | A building put up as a synagogue or temple of a Jewish congregation, whatever it is used as now (since December 26, 2026; a six-pointed star: the places of worship are drawn with a cross). A church that began as one is a synagogue; a synagogue in what was built as a church is `worship` |
 | `burial` | Burial grounds | A cemetery, churchyard, family plot, tomb, or a burying ground that was moved or lost, when the graves are the subject |
 | `civic` | Civic & downtown buildings | What is left downtown when none of the eight kinds below fits: office buildings, memorial and community halls, club houses, exchanges, museums built as museums; and downtown buildings that were torn down |
 | `library` | Libraries | A building put up as a library, whatever it is now: a Carnegie library, an athenaeum, a college library that stands on its own |
-| `gov` | Courthouses & town halls | Courthouses, state houses and capitols, city, town and village halls, custom houses, fire houses, a town's armory; a courthouse with its jail under one name ("Park County Courthouse and Jail"); and a federal building put up as a post office AND a courthouse or a custom house |
+| `gov` | Courthouses & town halls | Courthouses, state houses and capitols, city, town and village halls, custom houses, a town's armory; a courthouse with its jail under one name ("Park County Courthouse and Jail"); and a federal building put up as a post office AND a courthouse or a custom house |
+| `fire` | Fire stations | A fire station, a firehouse, an engine house, a hose or hook and ladder company's house (since December 26, 2026; a hydrant). A city hall with the fire station under its roof is `gov` |
 | `jail` | Jails & lockups | A county or town jail, a lockup, a calaboose, a sheriff's house with the jail built on (a kind of its own since December 23, 2026; a barred window). A state prison or penitentiary is `inst` |
 | `post` | Post offices | A building put up as a post office and nothing else, whatever it is now (a kind of its own since December 23, 2026; its icon is an envelope) |
 | `school` | Schools & colleges | Schoolhouses, academies, high schools, college and university buildings, seminaries (a reform or training school is `inst`) |
@@ -188,16 +190,21 @@ N(id, name, town, reg, cat, st, lat, lon, prec, acc, eff, tags, years,
 | `lodge` | Lodges & fraternal halls | Masonic temples and halls, Odd Fellows, Grange, Elks, Pythian and other fraternal halls |
 | `bank` | Banks | Banks, savings banks, trust companies, building and loan associations: a building put up for one (its icon is the courthouse's front with a $ in the wall) |
 | `shop` | Shops & commercial buildings | Stores, commercial blocks, arcades, market houses, trading posts, warehouses of a trade, and office buildings put up to rent (split from the banks on December 23, 2026; the awning) |
-| `landmark` | Other houses & landmarks | Farmsteads, observation and memorial towers, memorial arches (a statue or a small monument is `curio`), anything worth the trip that fits no other kind; and the houses written before December 21, 2026 that nobody has sorted yet |
+| `landmark` | Other houses & landmarks | Observation and memorial towers, memorial arches (a statue or a small monument is `curio`), anything worth the trip that fits no other kind; and the houses written before December 21, 2026 that nobody has sorted yet |
 | `house` | Houses | A dwelling of ordinary size: a house, cottage, cabin, homestead, row of houses, a parsonage |
 | `mansion` | Mansions & estates | A big house and its grounds: a mansion, manor, castle, villa, plantation, a great estate |
-| `bridge` | Bridges | Road, covered, stone-arch and foot bridges (a railway bridge is `rail`, a canal aqueduct `canal`) |
+| `bridge` | Bridges | Road, stone-arch, iron and foot bridges (a railway bridge is `rail`, a canal aqueduct `canal`) |
+| `cbridge` | Covered bridges | A covered bridge, standing, rebuilt or gone (since December 26, 2026; a roofed span over an arch: 803 of the 1,154 bridges were covered ones) |
 | `barn` | Barns | A barn of any shape: round, polygonal, Dutch, bank, tobacco, a sale barn (since December 23, 2026). A fire barn is a fire house (`gov`), a car barn a trolley depot (`rail`) |
+| `farm` | Farms & ranches | A farm, a farmstead with its buildings, a ranch or its headquarters, an orchard or a dairy (since December 26, 2026; a barn and its silo). A farmhouse alone is `house`, a barn alone `barn`, a plantation house `mansion`, a poor farm or a prison farm `inst` |
 | `tower` | Fire towers & lookouts | A fire tower, a fire lookout or its cab, with the observer's cabin where the entry takes both in (since December 23, 2026; a cab on four legs). An observation tower nobody watched for fires from stays `landmark` |
 | `inst` | Hospitals & institutions | Hospitals, asylums, prisons, orphanages, sanatoria, homes for the aged, reform and training schools, camps (a great estate is `mansion`, a college `school` and a park `park`: the ones written before those kinds existed are being sorted). Until December 22, 2026 it was "Hospitals, institutions & parks" |
 | `park` | Parks & gardens | A public park, a garden, an arboretum, a common, green or square, a zoo, a conservatory, a public beach, and the buildings of one: a pavilion, a bathhouse, a park's lodge or headquarters, the Civilian Conservation Corps' work in a state park. A private estate's grounds go with the house (`mansion`); a pleasure resort with rides is `amuse` (added December 22, 2026) |
 | `town` | Ghost, drowned & historic towns | A whole settlement taken as one place: a ghost town, a drowned village, a company town, a Shaker village, a historic district or main street |
-| `industry` | Mills, iron, brick & ice | Mills, kilns, quarries, mines, factories, breweries, power houses, ice houses |
+| `industry` | Factories, works, brick & ice | Factories, kilns, rolling and steel mills, warehouses, power houses, grain elevators, tanneries, brick works, ice houses: the works that are none of the four kinds below |
+| `mill` | Mills | A grist, flour or saw mill, a textile, paper or powder mill, a windmill, a mill's ruins or its site (since December 26, 2026; a water wheel). A rolling mill or a steel mill is `industry` |
+| `mine` | Mines & quarries | A mine, its headframe, hoist house or breaker, a quarry, a mining camp's works (since December 26, 2026; a pick and a hammer crossed) |
+| `brewery` | Breweries & distilleries | A brewery, a distillery, a malt house, a winery or its cellars (since December 26, 2026; a barrel) |
 | `furnace` | Iron furnaces & forges | An iron furnace or its stack, a forge, a bloomery, an ironworks (since December 23, 2026; a stack with a flame). A lime kiln, a glass or flint furnace and a charcoal kiln on their own are `industry` |
 | `rail` | Railroads & trolleys | Railways and trolley lines and what served them: stations, depots, roundhouses, turntables, tunnels, railway bridges and viaducts |
 | `canal` | Canal works | Locks, aqueducts, basins, feeders, towpaths, canal buildings |

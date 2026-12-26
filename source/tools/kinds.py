@@ -88,5 +88,5 @@ def main():
     print('Sorted so far: '+(', '.join('%d %s'%(done[k],k) for k in K.KINDS if k in done) or 'none')+'.')
     print('Left in a catch-all with nothing on file: %d (the rule can sort %d of them: python3 tools/kinds.py sort; the rest need a look: python3 tools/kinds.py next).'%(len(waiting),sum(1 for s in waiting if K.sort(s)[0])))
     more=sum(1 for s in todo if s.get('cat') not in K.CATCHALL and K.sort(s)[0])
-    if more: print('And %d place(s) among the government buildings or the banks whose name says post office or shop: python3 tools/kinds.py sort moves them.'%more)
+    if more: print('And %d place(s) in a kind that was split later (the government buildings, the banks, the bridges, the works, the places of worship) whose name says the kind split out of it: python3 tools/kinds.py sort moves them.'%more)
 if __name__=='__main__': main()

@@ -39,14 +39,14 @@ def tried():
     return t
 SHUT=re.compile(r'derelict|vacant|closed\b(?! (?:mon|tue|wed|thu|fri|sat|sun|for the season|in winter|on))|not open|no longer (?:a church|used)|private (?:home|house|residence)|now (?:a|an) (?:house|home|residence|apartment)|apartments|deconsecrated',re.I)
 def wants(s):      # a church that is plainly shut or turned into a house is not asked
-    return s['st']=='standing' and not s.get('mine') and (s['acc']=='open' or (s['cat']=='worship' and s['acc'] in('view','public') and not SHUT.search(s.get('accn') or '')))
+    return s['st']=='standing' and not s.get('mine') and (s['acc']=='open' or (s['cat'] in('worship','synagogue') and s['acc'] in('view','public') and not SHUT.search(s.get('accn') or '')))
 def waiting(): T=tried(); return [s for s in S if wants(s) and not s.get('hrs') and s['id'] not in T and not s['id'].startswith('lm-')]      # a thin landmark pin has no place list of its own to take hours: check.py refuses one in an hours file
 a=[x for x in sys.argv[1:] if x!='--fresh']
 if not a:
     by={}; T=tried()
     for s in S:
         if not wants(s): continue
-        r=by.setdefault(REGST.get(s['reg'],'?'),[0,0,0,0]); w=s['cat']=='worship'
+        r=by.setdefault(REGST.get(s['reg'],'?'),[0,0,0,0]); w=s['cat'] in('worship','synagogue')
         r[(0 if s.get('hrs') else 1)+(0 if w else 2)]+=0 if (not s.get('hrs') and s['id'] in T) else 1
     print('Standing places that take visitors:  places of worship with hours / without   |   others with hours / without')
     for k in sorted(by,key=lambda k:-(by[k][1]+by[k][3])):
