@@ -3698,22 +3698,37 @@ const cut=(t,n)=>{ t=String(t||''); return t.length>n?t.slice(0,n-1)+'…':t; };
 /* f: {place, where, text, source, access} for a lead; for a visit also {id, when, found, spot} */
 function legoLine(f){ return 'Legos seen: '+({p:'pegs',h:'holes',n:'none'})[f.k]+(f.t?'; triglyphs too':'')+(f.k!=='n'&&legoN(f.n)?'; '+legoN(f.n):''); }
 function stoneSent(f){ return 'Building says: "'+String(f.x||'').replace(/"/g,"'")+'"'+(f.w?' ('+f.w+')':''); }
-function shareText(kind,f){ if(kind==='stone') return ['Words on a building on the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),stoneSent(f)].join('\n');
+function shareText(kind,f){ if(kind==='bug') return ['A bug in the Lost & Hidden Atlas app','What happened: '+(f.text||''),'With it: '+(f.about||'')].join('\n');
+  if(kind==='stone') return ['Words on a building on the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),stoneSent(f)].join('\n');
   if(kind==='lego') return ['Legos on a place on the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),legoLine(f),'More: '+(f.text||'')].join('\n');
   if(kind==='problem') return ['A problem with a place on the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),'Problem: '+(f.reason||''),'More: '+(f.text||'')].join('\n');
   return (kind==='visit'?['Visit report for the Lost & Hidden Atlas','Place: '+f.place+(f.id?' ('+f.id+')':''),'Visited: '+(f.when||''),'Found: '+(f.found||''),'What is there: '+(f.text||''),'Access as found: '+(f.access||''),'True spot: '+(f.spot||'the pin is right, or not known')]
     :['A place for the Lost & Hidden Atlas','Place: '+(f.place||''),'Where: '+(f.where||''),'What I know: '+(f.text||''),'Source or how I know: '+(f.source||''),'Can the public go there: '+(f.access||'')]).join('\n'); }
+/* "Report a bug" (the owner, December 25, 2026: "we have, like, sending stuff to the Atlas, but we don't have, like, bug reports"). In Settings,
+   above the debug report: a box for what went wrong. It is sent the way a report about a place is (the form, or a GitHub issue), as a
+   problem whose place is BUGPLACE and whose words begin "App bug:", which tools/inbox.py tells apart and keeps for the maintainer
+   (is_bug() in tools/inboxrule.py). With it go the things a fix needs and nothing about the reader: bugAbout() is that line, shown
+   before anything is sent. The Atlas and its build of places, the system and the browser, the size of the screen, and the settings
+   that differ from how they come. NEVER a position, a start place, the last view, a place of the reader's own, a walk, the diary, or
+   the name to credit: so only settings that are a number, a switch or one of a list's words, never one the reader typed. */
+const BUGPLACE='The Atlas app (not a place)', BUGTYPED={creditName:1,kitSign:1};
+function bugDevice(){ const u=navigator.userAgent||'', os=(/Android [\d.]+/.exec(u)||/(?:iPhone|CPU) OS [\d_]+/.exec(u)||/Windows NT [\d.]+/.exec(u)||/Mac OS X [\d_.]+/.exec(u)||/CrOS/.exec(u)||/Linux/.exec(u)||[''])[0].replace(/_/g,'.').replace(/^CPU OS/,'iPad OS'),
+  br=(/(Firefox|Edg|SamsungBrowser|Chrome|Version)\/\d+/.exec(u)||[''])[0].replace(/^Version/,'Safari').replace('/',' '); return [os,br].filter(Boolean).join(', ')||'device not known'; }
+function bugAbout(){ const set=U.set||{}, ch=Object.keys(SET0).filter(k=>!BUGTYPED[k]&&k in set&&set[k]!==SET0[k]&&typeof set[k]!=='object').map(k=>k+'='+String(set[k]).replace(/[^\w#.-]/g,'').slice(0,16));
+  return [NATIVE?'Atlas app '+(APPNEW.mine||'of a build not known'):'Atlas on the web','places '+(D.v||'?'),bugDevice(),'screen '+innerWidth+' x '+innerHeight+' x'+(+(window.devicePixelRatio||1).toFixed(1)),ch.length?'settings changed: '+ch.slice(0,16).join(' '):'settings as they come'].join(', '); }
+const bugText=x=>shareText('bug',{text:String(x||'').trim(),about:bugAbout()});
 function shareLinks(kind,f){ const q=o=>Object.keys(o).filter(k=>o[k]).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(cut(o[k],1500))).join('&');
   if(kind==='stone'){ f=Object.assign({},f,{found:stoneSent(f),text:'',when:'',access:'',spot:''}); kind='lego'; }      /* travels the same way as a Legos report */
+  if(kind==='bug'){ f={place:BUGPLACE,id:'',reason:'App bug',text:[f.text,f.about].filter(Boolean).join(' | '),bug:1}; kind='problem'; }      /* a problem, the kind the form and the issue template know: told apart by its place and its first words */
   if(kind==='lego') f=Object.assign({},f,{found:f.found||legoLine(f),when:f.when||'',access:'',spot:''});      /* it travels as a visit report, a kind the form and the issue template already know; tools/inbox.py reads the first words */
-  const gh=SHARE.gh+'?'+(kind==='problem'?q({template:'problem.yml',title:'Problem: '+cut(f.place,80),place:f.place+(f.id?' ('+f.id+')':''),problem:f.reason,more:f.text}):kind==='visit'||kind==='lego'
+  const gh=SHARE.gh+'?'+(kind==='problem'?q({template:'problem.yml',title:f.bug?'App bug: '+cut(f.text,70):'Problem: '+cut(f.place,80),place:f.place+(f.id?' ('+f.id+')':''),problem:f.reason,more:f.text}):kind==='visit'||kind==='lego'
     ?q({template:'visit.yml',title:(kind==='lego'?(/^Building says/.test(f.found||'')?'Stone: ':'Legos: '):'Visit: ')+cut(f.place,80),place:f.place+(f.id?' ('+f.id+')':''),when:f.when,found:f.found,there:f.text,access:f.access,spot:f.spot})
     :q({template:'lead.yml',title:'Lead: '+cut(f.place||'a place',80),place:f.place,where:f.where,know:f.text,source:f.source}));
   let form='', vals=null;
   if(SHARE.form&&SHARE.ent.place){ const e=SHARE.ent, o={}; vals={}; const put=(k,v)=>{ if(e[k]&&v){ o[e[k]]=v; vals[k]=cut(v,1500); } };
     put('kind',kind==='problem'?'A problem with a place':kind==='visit'||kind==='lego'?'A visit report':'A place I know about'); put('place',f.place+(kind!=='lead'&&f.id?' ('+f.id+')':''));
     put('where',kind==='problem'||kind==='lego'?'':kind==='visit'?[f.when?'Visited '+f.when:'',f.spot?'true spot '+f.spot:''].filter(Boolean).join('; '):f.where);
-    put('text',kind==='problem'?['Problem: '+(f.reason||''),f.text].filter(Boolean).join('. '):kind==='visit'||kind==='lego'?[f.found,f.text].filter(Boolean).join('. '):f.text); put('source',f.source); put('access',f.access); put('credit',String(pref('creditName')||'').trim());      /* the name saved in Settings, if any: the form's "Name to credit?" */
+    put('text',f.bug?'App bug: '+f.text:kind==='problem'?['Problem: '+(f.reason||''),f.text].filter(Boolean).join('. '):kind==='visit'||kind==='lego'?[f.found,f.text].filter(Boolean).join('. '):f.text); put('source',f.source); put('access',f.access); if(!f.bug) put('credit',String(pref('creditName')||'').trim());      /* the name saved in Settings, if any: the form's "Name to credit?" */
     form=SHARE.form+(SHARE.form.indexOf('?')<0?'?':'&')+'usp=pp_url&'+q(o); }
   return {gh:gh,form:form,vals:vals}; }
 /* ---- a signature on what this device sends (the owner, December 5, 2026: "is there some sort of way to have a this was sent from this
@@ -3878,7 +3893,7 @@ const WHICH=()=>el('p',{class:'which',text:'My places stay on this device. The p
 function spotLink(name,la,lo,text,label){ const L=shareLinks('lead',{place:name||'',where:(+la).toFixed(5)+', '+(+lo).toFixed(5),text:text||'',source:'I was there',access:''}); return signLink(ext(L.form||L.gh,label||'Send this spot to the public Atlas','btn sm spot-send'),L); }
 function shareBox(kind,f){ const L=shareLinks(kind,f), cp=el('button',{class:'btn sm',type:'button'},'Copy as text'); cp.addEventListener('click',()=>copy(shareText(kind,f),cp));
   return el('div',{class:'sharebox'},
-    el('p',{class:'snote',style:'display:block',text:(kind==='problem'||kind==='lego'||kind==='stone'?'Send this':kind==='visit'?'Send this report':'Send this place')+' so the map can be corrected for everyone. A page opens with it filled in; nothing is sent until you press Submit there. What you send is public, so leave out anything private. Reports are checked before the map changes.'}),
+    el('p',{class:'snote',style:'display:block',text:kind==='bug'?'Send this so the app can be fixed. A page opens with it filled in; nothing is sent until you press Submit there. What you send is public, so leave out anything private.':(kind==='problem'||kind==='lego'||kind==='stone'?'Send this':kind==='visit'?'Send this report':'Send this place')+' so the map can be corrected for everyone. A page opens with it filled in; nothing is sent until you press Submit there. What you send is public, so leave out anything private. Reports are checked before the map changes.'}),
     el('div',{class:'row'},
       L.form?signLink(ext(L.form,'Send it (no account needed)','btn pri share-form'),L):null,
       ext(L.gh,L.form?'Post it on GitHub':'Post it on GitHub (free account)','btn sm share-gh'),cp)); }
@@ -4067,6 +4082,7 @@ function renderTrip(){
 const TRY=[
   {id:'stars',since:'0.1.347',what:'Stars: how exciting a place is to find',how:'Every place has one to five stars. Open Bannerman\u2019s Castle: five stars stand before the line under its name, and a tap on them says what five stars mean. In Filters the row "Stars" keeps only the places with three, four or five. The list now opens with the most stars first: Sort, at the top of Filters, has "Nearest first" if you want that back. In the list a four or a five carries its stars after its name. Most stars so far are a rough first guess worked out by rule: tell me the ones that are wrong.'},
   {id:'kinds-five',since:'0.1.343',what:'Five more kinds with icons of their own, a switch for places outside the rule, and the heat map fixed',how:'Icons: a fire tower is a cab on four legs (the Adirondack and Catskill summits), a barn a red-brown barn (the round barns of Iowa and Indiana), an iron furnace a stack with a flame (Hopewell, Cornwall, Copake), a tavern a tankard (Buckman Tavern, Fraunces Tavern) and a jail a barred window. In Filters, "Houses & bridges" now narrows to Barns and Fire towers, "Hotels" to Taverns, "Industry" to Iron furnaces and "Civic" to Jails. The rule: a standing building has to have been put up by 1945, and 55 places that were not are off the map. Settings, under Map, "Show places outside the Atlas\u2019s rule": switch it on and they are back, each page marked "Outside the rule", and Filters, "More filters", gains a switch that shows only them. Heat map: switch on "Zoomed out, show a heat map" and set "Heat map starts at" beside it; it should show from that distance out whatever "Bubbles start at" says, even Never.'},
+  {id:'bug-report',since:'0.1.349',what:'Report a bug',how:'Settings (More under the map, then the gear), "Report a bug": type a sentence about something that went wrong. A line under the box shows what goes with it: the version, the device, the screen and the settings you changed, and never where you are. "Send it" opens the form with it filled in; nothing is sent until you press Submit there.'},
   {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
   {id:'sign2',since:'0.1.282',what:'Sign what you send, and your name',how:'Settings, "Signing what you send": keep the switch on and type a name to credit. Send any spot as usual, filling in the form however you like: the signature no longer minds.'},
@@ -4127,6 +4143,13 @@ function dataSections(v){
   const P=t=>el('p',{text:t});
   if(tryList().length) v.append(tryBox());
   { const sb=sentBox(); if(sb) v.append(sb); }
+  /* "Report a bug": what went wrong, in the reader's words, sent the way a report about a place is (bugAbout() above says what goes with it) */
+  { const x=el('textarea',{id:'bug-x',rows:'3',maxlength:'600',placeholder:'What did you do, and what happened?','aria-label':'What went wrong'}), about=el('p',{class:'mono',id:'bug-about',style:'font-size:12px'}), out=el('div',{id:'bug-out'});
+    const sync=()=>{ const t=x.value.trim(); out.replaceChildren(); about.textContent=bugAbout(); if(t.length>=12) out.append(shareBox('bug',{text:t,about:bugAbout()})); };
+    x.addEventListener('input',debounce(sync,200));
+    const bsec=sec('Report a bug',false,[P('Something in the app not working, or looking wrong? Say what you did and what happened, and send it to whoever keeps the Atlas. For a place that is wrong, use "Report a problem with this place" on its page.'),x,
+      P('Sent with it, so the fault can be found: the version of the app and of its places, the kind of device and browser, the size of the screen, and the settings you have changed. Never where you are, where you start, your own places or your walks.'),about,out]);
+    bsec.id='bug-sec'; bsec.addEventListener('toggle',sync); sync(); v.append(bsec); }
   /* the debug report: with the other things about the app itself (it was in the Guide tab until December 5, 2026; the owner: "the debug thing
      should be in settings ... rather than guide") */
   { const cnt=el('p',{class:'mono',style:'font-size:12px'}), say=()=>{ cnt.textContent='The diary holds '+dbg.length.toLocaleString()+' line'+(dbg.length===1?'':'s')+(dbg.length?', the oldest from '+new Date(dbg[0][0]*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'. It keeps the last 1,500.'; };
@@ -4373,7 +4396,7 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
 try{ window.__atlasKinds=()=>({all:Object.keys(CAT),cols:Object.keys(CAT).map(k=>CAT[k][1]),family:FAMILY}); }catch(e){}
-try{ window.__atlasTry=()=>TRY; window.__atlasGo={stars:starWords,starSay:starSay,kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,pinIcon:pinIcon,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+try{ window.__atlasTry=()=>TRY; window.__atlasGo={bugText:bugText,stars:starWords,starSay:starSay,kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,pinIcon:pinIcon,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
 /* The phone's record of every position fix for a walk (FixLine.java in the Android app): seconds,lat,lon,accuracy,speed,source,what[,keptLat,keptLon].
    fixSum() counts them: where they came from, what became of each, the accuracy the phone claimed, and jumps (15 m or more between two
    fixes at over 6 m a second: a person does not move like that). It cannot say where the reader really was; it says whether the phone's
