@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'abbeville-lookout-tower-al':{'material':('metal', 'Aerial pictures of 2011 to 2025 show an open metal frame')},
+ 'abbie-creek-bridge-haleburg-al':{'material':('iron', 'State register form of 1976: a single span iron bridge')},
+ 'bank-of-henry-abbeville-al':{'built_as':('bank', 'The marker beside it'), 'fire':('1908-03-30 rebuilt; 1929-02-14 damaged', 'The marker beside it: the 1908 fire gutted the inside; in 1929 the floor had to be replaced'), 'material':('brick', 'A photograph of June 2024 on the marker page shows dark red brick')},
+ 'bethune-kennedy-house-abbeville-al':{'material':('wood', 'National Register form of 1977'), 'style':('Creole Cottage', 'National Register form of 1977 and the marker')},
+ 'burdeshaw-mule-barn-headland-al':{'floors':('2', 'State register form of 2024: the barn has two stories'), 'material':('wood', 'Photographs of 2024 in the state register file show board walls')},
+ 'courthouse-square-abbeville-al':{'fire':('1906-05-20 rebuilt', 'The Bank of Henry marker: both sides of the first block of Kirkland Street')},
+ 'doughboy-headland-al':{'cost':('$4,000', 'The survey of doughboy statues: around $4,000'), 'material':('marble; granite', 'The survey of doughboy statues: marble figure, base of Georgia granite')},
+ 'edwin-community-clubhouse-edwin-al':{'built_as':('community clubhouse', 'State register file of 2000'), 'material':('log', 'State register file of 2000: hand-hewn log on native field stone'), 'style':('Craftsman', 'State register file of 2000: depicts the influence of the Craftsman Style')},
+ 'lawrenceville-baptist-church-lawrenceville-al':{'material':('wood', "The state's survey card of 1979: frame, weatherboard")},
+ 'liberty-church-grave-house-screamer-al':{'built_as':('grave shelter', "The state's survey card of 1979"), 'material':('wood', "The state's survey card of 1979: frame with a gabled roof and picket sides")},
+ 'methodist-church-abbeville-al':{'material':('brick', "Photographs of October 2012 on the marker page; the state's card of 1979 says brick"), 'style':('Gothic Revival', "The state's survey card of 1979")},
+ 'mount-zion-baptist-church-haleburg-al':{'material':('wood', 'State register form of 1984: wood frame, clapboard covered by aluminum siding'), 'style':('Late Victorian: Gothic', "The state register's table")},
+ 'oates-house-abbeville-al':{'material':('wood', 'National Register form of 1988'), 'style':('Classical Revival', 'National Register form of 1988')},
+ 'old-town-headland-al':{'fire':('1905 damaged; 1907-03 rebuilt', 'National Register form of 2024: fire of 1905, and the west side burned by an arsonist in March 1907')},
+ 'pelham-house-abbeville-al':{'material':('log', 'The marker and its photographs'), 'style':('single pen log house, later a dogtrot', 'The marker: built as a single pen log dwelling, later enlarged into a dogtrot house')},
+ 'railway-depot-abbeville-al':{'built_as':('railway depot', "The state's survey card of 1979"), 'material':('wood', "The state's survey card of 1979: frame, board and batten")},
+ 'rosa-parks-childhood-house-abbeville-al':{'material':('wood', 'The state travel page calls it a small rundown wooden house with a battered tin roof'), 'now':('empty', "Abandoned Alabama's page of April 2020 lists it as abandoned")},
+ 'rosenwald-school-ruin-newville-al':{'floors':('1', 'State archives photographs of October 7, 1968'), 'material':('brick', 'State archives photographs of October 7, 1968'), 'now':('ruin', 'Aerial picture of July 14, 2025')},
+ 'smith-bridge-haleburg-al':{'material':('metal', "The state's survey card of 1979: metal structure still stands")},
+ 'watt-espy-house-headland-al':{'material':('wood', 'Family photographs, and the fire insurance map of 1916')},
+ 'woolf-store-masonic-lodge-shorterville-al':{'built_as':('store with a lodge hall above', "The state's survey card of 1979"), 'floors':('2', "The state's survey photograph of 1979"), 'masonic':('lodge', "The state's survey card of 1979: Shorterville Lodge No. 429 met upstairs"), 'material':('wood', "The state's survey card of 1979: frame, weatherboard")},
+}
