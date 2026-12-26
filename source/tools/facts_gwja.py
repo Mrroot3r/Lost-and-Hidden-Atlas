@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'adler-hotel-sharon-springs':{'cost':('$250,000', 'Wikipedia, Adler Hotel'), 'floors':('5', 'Wikipedia, Adler Hotel'), 'style':('Spanish Colonial Revival', 'Wikipedia, Adler Hotel')},
+ 'anonymous-arts-museum-charlotteville':{'material':('wood', 'Malay Mail, May 6, 2017: an all-wood building')},
+ 'bridge-school-museum-blenheim':{'now':('town museum', 'Gilboa Historical Society newsletter GHS13-4')},
+ 'camp-summit-prison-fulton':{'built_as':('Summit Youth Camp, a state prison camp', 'andyarthur.org/p/216708')},
+ 'carlisle-grove-seminary-site':{'cost':('$24,500', 'Historical marker page, HMdb 89319'), 'floors':('4', 'Historical marker page, HMdb 89319')},
+ 'carriage-house-suny-cobleskill':{'built_as':('carriage house', 'arts.cobleskill.edu/carriagehouse'), 'now':('cafe and general store', 'arts.cobleskill.edu/carriagehouse')},
+ 'charlotteville-seminary-site':{'fire':('1856 ruin; 1867 ruin', "state markers hmdb.org m=149533 (burned 1856) and m=156506 (People's College burned 1867); the town history on theoldstonefort.org says 1854 for the first")},
+ 'cobleskill-dh-station':{'now':('sports bar', 'Upstate Weekly News, February 27, 2026: Locomotions, 136 Railroad Avenue')},
+ 'gilboa-dam':{'cost':('$7.8 million', 'plaques on the dam, hmdb.org m=37550')},
+ 'grapevine-farms-cobleskill':{'built_as':('farmhouse', 'hauntedhistorytrail.com'), 'now':('gift shop, bistro and wine cellar', 'hauntedhistorytrail.com')},
+ 'klinkhart-hall-sharon-springs':{'built_as':('store with opera house above', 'AllOtsego 2014; Cinema Treasures 57159'), 'fire':('1911 damaged', 'AllOtsego, December 2014: a fire in 1911 destroyed the store and killed Mrs. Klinkhart'), 'now':('arts center, being restored', 'klinkhart-hall-arts-center event page: "the transformation of Klinkhart Hall is underway"')},
+ 'magnesia-temple-sharon-springs':{'material':('cast iron', 'Historical marker page, HMdb 131040'), 'style':('Renaissance Revival', 'Historical marker page, HMdb 131040')},
+ 'mann-tory-tavern-schoharie':{'built_as':('house and tavern', "HMdb 73249, from the restaurant's menu"), 'material':('brick', '1932 state marker: The Brick House at the Forks of the Road')},
+ 'middleburgh-cliff-lemon-squeeze':{'trail':('Long Path, section 32', 'New York-New Jersey Trail Conference page')},
+ 'middleburgh-reformed-church':{'material':('brick', 'Village of Middleburgh history; Roscoe 1882')},
+ 'miers-house-schoharie-library':{'now':('public library since 1963', 'National Register form 15000857'), 'style':('Second Empire', 'National Register form 15000857')},
+ 'park-theatre-cobleskill':{'style':('Art Deco', 'Cinema Treasures 8324')},
+ 'parrott-house-schoharie':{'floors':('3', 'National Register form, Schoharie Village Historic District'), 'material':('brick', 'National Register form, Schoharie Village Historic District'), 'style':('Italianate', 'National Register form, Schoharie Village Historic District')},
+ 'peter-hilton-house-beekman-corners':{'material':('brick', 'Town of Sharon historic resource survey (Appendix F): "a brick mansion and store"'), 'style':('Federal', 'Wikipedia, Peter A. Hilton House')},
+ 'schoharie-octagon-house':{'floors':('2', 'National Register form, Schoharie Village Historic District'), 'material':('brick', 'National Register form, Schoharie Village Historic District')},
+ 'shandaken-tunnel-gatehouse-gilboa':{'now':('working intake of the Shandaken Tunnel', 'Gilboa Historical Society newsletter GHS13-4')},
+ 'valley-theater-middleburgh':{'cost':('$22,000', 'Cinema Treasures, from the plaque'), 'now':('shops (May 2024)', 'Cinema Treasures')},
+}
