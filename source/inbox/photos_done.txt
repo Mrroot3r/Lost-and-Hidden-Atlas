@@ -29,3 +29,7 @@ dfc84b92ddc9 held 2026-12-26 A stone house with a round tower: which number of i
 d4a0a9cda4bb held 2026-12-26 A close view of terra cotta ornament: which building it is on is not settled yet
 9414d7781fb2 held 2026-12-26 A close view of terra cotta ornament: which building it is on is not settled yet
 359d8ffc540b held 2026-12-26 A close view of terra cotta ornament: which building it is on is not settled yet
+d4a0a9cda4bb taken 2026-12-26 state-education-building-albany
+9414d7781fb2 taken 2026-12-26 state-education-building-albany
+359d8ffc540b taken 2026-12-26 state-education-building-albany
+f120ec967274 taken 2026-12-26 st-pauls-episcopal-troy
