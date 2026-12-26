@@ -76,9 +76,15 @@ window.addEventListener('error',e=>dlog('error',(e.message||'error')+' @ '+Strin
 window.addEventListener('unhandledrejection',e=>dlog('error','while waiting: '+String((e.reason&&e.reason.message)||e.reason).slice(0,240)));
 document.addEventListener('visibilitychange',()=>{ dlog('app',document.hidden?'put in the background':'brought back'); if(document.hidden) dbgSave(); });
 window.addEventListener('pagehide',dbgSave);
-const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[],fav:[],mute:[],visits:{},saved:{},dtc:null,me:{},logs:[],last:null,ui:{base:'streets',year:'Latest',light:'nw',hist:true,histOp:0.8,sort:'time',land:false,lots:false,leads:false,lines:{oldrail:false,canal:false,rail:false},split:0,yrs:false}});
+const U0=()=>({v:1,home:{id:'alb'},status:{},notes:{},moved:{},custom:[],trip:[],fav:[],mute:[],visits:{},saved:{},dtc:null,me:{},logs:[],last:null,ui:{base:'streets',year:'Latest',light:'nw',hist:true,histOp:0.8,sort:'stars',land:false,lots:false,leads:false,lines:{oldrail:false,canal:false,rail:false},split:0,yrs:false}});
 let U=U0(), storeOK=true;
 try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); U.ui.lines=Object.assign(U0().ui.lines,(j.ui||{}).lines||{}); if(U.ui.base==='lidar1') U.ui.base='lidar'; if(!U.me||typeof U.me!=='object') U.me={}; } }catch(e){ storeOK=false; }
+/* The list opens with the most stars first (the owner, December 25, 2026: "Change it to most stars ... that'll show cool stuff. And if
+   you're going to look for more obscure stuff, you can search"). Until then it opened nearest first, and every device has that word
+   stored whether or not its reader chose it, so it is moved over once (ui.sortStars says it has been); a reader who then picks
+   "Nearest first" keeps it, and so does one who had chosen any other order. Called again when a backup is restored. */
+function sortMove(){ if(!U.ui.sortStars&&(!U.ui.sort||U.ui.sort==='time')) U.ui.sort='stars'; U.ui.sortStars=1; }
+sortMove();
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
 const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
@@ -246,7 +252,7 @@ async function fetchDT(){
    map is, and is never hidden as "nothing to see". Filters has "My favourites" to list them. */
 const isFav=id=>Array.isArray(U.fav)&&U.fav.indexOf(id)>=0;
 function favToggle(s){ if(!Array.isArray(U.fav)) U.fav=[]; const i=U.fav.indexOf(s.id); if(i>=0) U.fav.splice(i,1); else U.fav.push(s.id); save(); refresh(); return i<0; }
-const F={off:false,mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,bt:'',tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
+const F={stars:0,off:false,mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,bt:'',tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
 /* Searching. Each place's words are gathered once, lower-cased and with accents removed: its names, its town, and the
    rest (years, kind, what is left, region, the texts, the access note, series tags). Every word typed must be found
    somewhere. In the list, places with all the words in their name come first, then name or town, then the rest. */
@@ -264,6 +270,13 @@ function fireWords(s){ const f=(Array.isArray(s.fi)?s.fi:[]).concat((typeof s.fu
   return out.length?'\u{1F525} '+out.map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t).join('; '):''; }
 /* the line under a place's name: its second name, town, years, brick, Legos, and a fire */
 function subBits(s){ return [s.name2,s.town,s.years,hikeWords(s),brickWords(s),legoWords(s),fireWords(s)].filter(Boolean).join(' \u00b7 '); }
+/* Stars: how exciting a place is to find, 1 to 5 (sr, which the build puts on every place: tools/starrule.py; the owner, December 25,
+   2026: "here's a castle on an island that I've never heard of ... that's a 5 out of 5"). Filled stars only, as many as the rating:
+   a rank, as in a guidebook, and not a score out of five with empty stars beside a war memorial. A place the reader added has none. */
+const STARSAY={5:'you would drive two hours for this alone',4:'the best thing in its town, worth a detour',3:'worth a stop if you are near',2:'a good old building of a common kind',1:'little to see: a marker, a trace, or a place that is gone'};
+function starN(s){ const n=+(s&&s.sr); return n>=1&&n<=5?n:0; }
+function starWords(s){ return '\u2605'.repeat(starN(s)); }
+function starSay(s){ const n=starN(s); return n?n+(n===1?' star: ':' stars: ')+STARSAY[n]+'.':''; }
 /* Effort seen at a glance, and nothing new to search with (the owner, December 20, 2026: hikes with ruins are what he likes best, but
    "I just don't see myself ever really using that function to search for places ... I'm going to click on a place I see that's
    interesting ... a quick way to see the effort, but not like have it be like a way to search"). A hike says so in the line under its
@@ -329,6 +342,7 @@ function match0(s){
      building): '12', '24' or '36' months at most by the dates on record (bd.hi, the longest the dates allow), or 'any' on record */
   if(F.bt&&!(s.bd&&s.bd.hi!=null&&(F.bt==='any'||s.bd.hi<=+F.bt))) return false;
   if(F.lego&&!hasLego(s)) return false;       /* "Legos": the peg blocks under the eaves, or the grooved blocks that go with them */
+  if(F.stars&&starN(s)<F.stars) return false;      /* at least so many stars; a place with no rating (the reader's own) is left out */
   if(F.brick&&s.bk!=='y'&&s.bk!=='s') return false;      /* red brick: bk is y (mostly), s (some), n (none); absent when nobody has looked */
   if(F.pub&&!(s.pl&&s.pl[2]==='OA')) return false;
   if(F.fresh&&s.new!==F.fresh) return false;
@@ -356,9 +370,9 @@ function yearOf(s){ if(YEAR.has(s.id)) return YEAR.get(s.id); const t=String(s.y
     (t.match(/(1[5-9]\d\d|20[0-2]\d)(?!\d)/g)||[]).forEach(m=>{ if(!y||+m<y) y=+m; });
     const c=/(\d\d)(st|nd|rd|th) century/i.exec(t); if(c){ const v=(+c[1]-1)*100; if(!y||v<y) y=v; } }
   YEAR.set(s.id,y); return y; }
-function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+catCount()+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0)+(F.off?1:0); }
+function activeCount(){ return (F.line?1:0)+(F.arch?1:0)+(F.says?1:0)+(F.stone?1:0)+(F.q?1:0)+catCount()+F.st.size+(F.reg?1:0)+F.acc.size+F.eff.size+(F.max?1:0)+(F.now?1:0)+(F.lead?1:0)+(F.oldmap?1:0)+(F.pub?1:0)+(F.brick?1:0)+(F.stars?1:0)+(F.bt?1:0)+(F.lego?1:0)+(F.fast?1:0)+(F.imp?1:0)+(F.tip?1:0)+(F.mv?1:0)+(F.fav?1:0)+(F.y0||F.y1?1:0)+(F.fresh?1:0)+(F.my!=='any'?1:0)+(F.hideDone?1:0)+(F.off?1:0); }
 function syncFcount(){ const n=activeCount()-(F.q?1:0), b=$('#filt-btn'); { const fc=$('#fclear'), ct=$('#f-clear-top'); if(fc) fc.hidden=!activeCount(); if(ct) ct.hidden=!activeCount(); } $('#fcount').textContent=n?String(n):''; b.classList.toggle('on',n>0); b.setAttribute('aria-expanded',String($('#filters').open)); b.setAttribute('aria-label',n?'Filters, '+n+' on':'Filters'); }
-function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.bt='';F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false;F.off=false; }
+function clearF(){ setLine(null,true); F.arch=''; F.says=''; F.stone=false; F.q='';F.cat.clear();F.st.clear();F.reg='';F.acc.clear();F.eff.clear();F.max=0;F.now=false;F.lead=false;F.oldmap=false;F.pub=false;F.brick=false;F.stars=0;F.bt='';F.lego=false;F.fast=false;F.imp=false;F.tip=false;F.mv=false;F.fav=false;F.y0=0;F.y1=0;F.fresh='';F.my='any';F.hideDone=false;F.off=false; }
 /* batches of places, oldest first; each data file names its own, so a new state needs no change here */
 /* "Legos" (the owner's word, November 27, 2026): the flat blocks studded with pegs under the eaves of a building in the Doric order,
    properly mutules with their guttae, and the grooved blocks in the frieze below them, triglyphs. lg: p pegs, h holes where the pegs
@@ -509,6 +523,9 @@ function buildFilters(){
   const last=BATCHES.length?BATCHES[BATCHES.length-1]:null;
   const newest=last?el('button',{class:'chip newest',type:'button',title:'Only the newest places: '+last.label,'aria-pressed':F.fresh===last.key?'true':'false',onclick:()=>{ F.fresh=F.fresh===last.key?'':last.key; refresh(); }},el('span',{class:'cut',text:'Newest: '+last.label})):null;
   fb.append(el('div',{class:'fgrp',id:'fg-quick'},el('div',{class:'chips',id:'presets'},newest,tog('Favourites','fav','My favourites'),el('button',{class:'chip',type:'button',id:'f-inside',title:'Places you can go inside: open to visitors, check the hours','aria-pressed':F.acc.has('open')?'true':'false',onclick:()=>{ F.acc.has('open')?F.acc.delete('open'):F.acc.add('open'); refresh(); }},'Go inside'),tog('Red brick','brick','Red brick to see'),tog('Legos','lego','Legos to see'),tog('Built fast','fast','Built in a year or less, by the dates on record'),tog('Seems impossible','imp','Built in a year or less through months that average under 40\u00b0F there'),tog('Changing now','now','Changing right now'),tog('Pins to confirm','lead','Leads and rough pins'),tog('Old map','oldmap','Has an old map to lay over'))));
+  /* how exciting a place is to find: at least so many stars (starN()). One row, one choice at a time: a tap on the one that is on
+     takes it off. "+" is "and up" (the label read out says so): with the words the third chip wrapped at phone size. Chips and not a fourth select: one tap, and the row of selects below has no room for another on a phone. */
+  fb.append(el('div',{class:'fgrp',id:'fg-stars'},el('div',{class:'chips'},el('span',{class:'lbl',text:'Stars'}),[3,4,5].map(n=>el('button',{class:'chip fstar',type:'button','data-n':String(n),title:n===5?'5 stars':n+' stars and up','aria-label':n===5?'5 stars':n+' stars and up','aria-pressed':F.stars===n?'true':'false',onclick:()=>{ F.stars=F.stars===n?0:n; refresh(); }},el('span',{class:'fst',text:'\u2605'.repeat(n)}),n===5?null:'+')))));
   fb.append(kindGroup());
   fb.append(chipGroup('fg-st','Left',STS,F.st,false,STSS,['standing','ruins','traces','marker','gone','water']));
   fb.append(chipGroup('fg-acc','Access',ACC,F.acc,false,ACCS));
@@ -550,13 +567,14 @@ function buildFilters(){
 /* ---------- list ---------- */
 let visible=[], listAll=false, listKey=''; const LISTCAP=120;
 function sortSites(a){
-  const ok=fromOK(), k=!ok&&U.ui.sort==='time'?'reg':U.ui.sort;      /* nowhere to count from yet: by region, then name */
+  const ok=fromOK(), k=!ok&&U.ui.sort==='time'?'reg':U.ui.sort;      /* 'stars' needs no start place: it falls back to the name inside one rating */      /* nowhere to count from yet: by region, then name */
   const t=new Map(a.map(s=>[s.id,ok?dtl(s).min:0]));
   if(F.line){ a.sort((x,y)=>F.line.ord.get(x.id)-F.line.ord.get(y.id)); return a; }
   if(k==='name') a.sort((x,y)=>x.name.localeCompare(y.name));
   else if(k==='reg') a.sort((x,y)=>(REG[x.reg]||'').localeCompare(REG[y.reg]||'')||x.name.localeCompare(y.name));
   else if(k==='bt'){ const h=s=>s.bd&&s.bd.hi!=null?s.bd.hi:1e9; a.sort((x,y)=>h(x)-h(y)||((x.bd&&x.bd.lo)||0)-((y.bd&&y.bd.lo)||0)||x.name.localeCompare(y.name)); }      /* build time, shortest first; places with none on record come last */
   else if(k==='left') a.sort((x,y)=>STRANK[x.st]-STRANK[y.st]||t.get(x.id)-t.get(y.id)||x.name.localeCompare(y.name));
+  else if(k==='stars') a.sort((x,y)=>starN(y)-starN(x)||t.get(x.id)-t.get(y.id)||x.name.localeCompare(y.name));      /* most stars first; inside one rating the nearest, or by name with nowhere to count from */
   else a.sort((x,y)=>t.get(x.id)-t.get(y.id));
   if(F.q){ const tier=new Map(a.map(s=>[s.id,qTier(s)])); a.sort((x,y)=>tier.get(x.id)-tier.get(y.id)); }      /* the sort keeps the chosen order inside each tier */
   return a;
@@ -599,7 +617,7 @@ function renderList(){
     const d=dtl(s), my=U.status[s.id], far=fromOK();
     frag.append(el('li',null,el('button',{class:'item pad'+(sel&&sel.id===s.id?' cur':''),type:'button','data-id':s.id,onclick:()=>select(s,true)},
       dot(s),
-      el('span',null,el('b',{text:s.name}),el('small',{text:rowBits(s,btOn&&s.bd&&s.bd.hi!=null?String(s.bd.t).split(':')[0]:'')}),
+      el('span',null,el('b',{text:s.name,'data-stars':starN(s)>=4?starWords(s):null}),el('small',{text:rowBits(s,btOn&&s.bd&&s.bd.hi!=null?String(s.bd.t).split(':')[0]:'')}),
         el('small',null,STS[s.st],s.now?' · changing now':'',s.prec==='area'?' · rough pin':'',s.tip?' · from a reader':'',isFav(s.id)?' · \u2665 favourite':'',my?' · '+MY[my]:'',U.trip.indexOf(s.id)>=0?' · in trip':'')),
       far?el('span',{class:'mins'},(d.est?'~':'')+fmtMin(d.min),el('i',{text:miTxt(d.mi)})):null)));
   });
@@ -3482,7 +3500,7 @@ function renderDetail(s){
   const dir=ext(gd,'Directions','btn pri'); dir.setAttribute('aria-label','Directions in Google Maps'); dir.title='Directions in Google Maps'+(s.th?', to the parking spot':'');
   const fl=s.from&&s.from.ph&&logById(s.from.log);
   v.append(el('div',{class:'dintro pad'},
-    el('div',{class:'subrow'},el('p',{class:'sub2'},el('span',{class:'subw',text:bits}),tEl?[' ',tEl]:null),
+    el('div',{class:'subrow'},el('p',{class:'sub2'},starN(s)?[el('button',{class:'dstars',id:'d-stars',type:'button','aria-label':starSay(s),title:starSay(s),onclick:()=>banner(starSay(s)+' The stars say how exciting a place is to find, 1 to 5.',false,7000)},starWords(s)),' ']:null,el('span',{class:'subw',text:bits}),tEl?[' ',tEl]:null),
       el('button',{class:'btn sm tripb'+(inTrip?' on':''),id:'d-trip',type:'button',onclick:()=>{ const i=U.trip.indexOf(s.id); if(i>=0) U.trip.splice(i,1); else U.trip.push(s.id); save(); $('#trip-n').textContent=U.trip.length; renderDetail(s); }},inTrip?'✓ In trip':'+ Add to trip')),
     s.mine?sendRow(s):null, twinNote(s), beenOffer(s),
     el('div',{class:'dphotow'},photoBox(s),
@@ -4047,6 +4065,7 @@ function renderTrip(){
    the device (U.tried) and travel in the debug report, so a test on the phone leaves a record. The maintainer adds a line here with each
    change the owner should try, and takes it out once a report shows it marked (MAINTAINING.md). app:1 is a thing only the Android app has. */
 const TRY=[
+  {id:'stars',since:'0.1.347',what:'Stars: how exciting a place is to find',how:'Every place has one to five stars. Open Bannerman\u2019s Castle: five stars stand before the line under its name, and a tap on them says what five stars mean. In Filters the row "Stars" keeps only the places with three, four or five. The list now opens with the most stars first: Sort, at the top of Filters, has "Nearest first" if you want that back. In the list a four or a five carries its stars after its name. Most stars so far are a rough first guess worked out by rule: tell me the ones that are wrong.'},
   {id:'kinds-five',since:'0.1.343',what:'Five more kinds with icons of their own, a switch for places outside the rule, and the heat map fixed',how:'Icons: a fire tower is a cab on four legs (the Adirondack and Catskill summits), a barn a red-brown barn (the round barns of Iowa and Indiana), an iron furnace a stack with a flame (Hopewell, Cornwall, Copake), a tavern a tankard (Buckman Tavern, Fraunces Tavern) and a jail a barred window. In Filters, "Houses & bridges" now narrows to Barns and Fire towers, "Hotels" to Taverns, "Industry" to Iron furnaces and "Civic" to Jails. The rule: a standing building has to have been put up by 1945, and 55 places that were not are off the map. Settings, under Map, "Show places outside the Atlas\u2019s rule": switch it on and they are back, each page marked "Outside the rule", and Filters, "More filters", gains a switch that shows only them. Heat map: switch on "Zoomed out, show a heat map" and set "Heat map starts at" beside it; it should show from that distance out whatever "Bubbles start at" says, even Never.'},
   {id:'blend-off',since:'0.1.258',what:'A walk with the blended position off',how:'Settings, Field log: switch "Record with the phone\u2019s blended position" off. Record a walk of its own on a route you know, then send a debug report from Settings.',app:1},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
@@ -4135,7 +4154,7 @@ function dataSections(v){
   const b3=el('button',{class:'btn sm',type:'button'},'Copy my additions for Claude'); b3.addEventListener('click',()=>{ const t=JSON.stringify({added:U.custom,movedPins:U.moved,notes:U.notes,progress:U.status,visits:visitExport(),spots:spotExport(),legos:legoExport(),stones:stoneExport()},null,1); out.value=t; copy(t,b3); });
   const inp=el('textarea',{id:'bk-in',placeholder:'Paste a backup here',style:'min-height:60px;font-family:var(--fm);font-size:11.5px'});
   const msg=el('span',{class:'note-saved'});
-  const load=txt=>{ try{ const j=JSON.parse(txt); if(!j||typeof j!=='object'||!('status' in j)) throw 0; U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); if(!LD[U.ui.base]) U.ui.base='streets'; if(!U.me) U.me={}; aliasMigrate(); save(); applyTheme(); drawScale(); pushPrefs(); buildHome(); drawHome(); refresh(); msg.textContent='Restored.'; }catch(e){ msg.textContent='That does not look like an Atlas backup.'; } };
+  const load=txt=>{ try{ const j=JSON.parse(txt); if(!j||typeof j!=='object'||!('status' in j)) throw 0; U=Object.assign(U0(),j); U.ui=Object.assign(U0().ui,j.ui||{}); if(!LD[U.ui.base]) U.ui.base='streets'; if(!U.me) U.me={}; sortMove(); aliasMigrate(); save(); applyTheme(); drawScale(); pushPrefs(); buildHome(); drawHome(); refresh(); msg.textContent='Restored.'; }catch(e){ msg.textContent='That does not look like an Atlas backup.'; } };
   const file=el('input',{type:'file',id:'bk-file',accept:'.json,application/json',onchange:e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>load(String(r.result)); r.readAsText(f); }});
   const bkf=NATIVE?(()=>{ const m2=el('span',{class:'note-saved'}), b=el('button',{class:'btn sm',type:'button'},'Save a backup file now'); b.addEventListener('click',()=>{ m2.textContent=' Saving…'; backupFile().then(r=>{ m2.textContent=' Saved to '+r.where+'.'; },e=>{ m2.textContent=' '+((e&&e.message)||'Could not save.'); }); });
     return el('div',null,P('The app also saves a backup file by itself each time a field log ends: Download / Lost Hidden Atlas / atlas-backup.json on the phone. It stays there if the app is removed. To bring it back, use "Restore" below and pick that file.'),el('div',{class:'row'},b,m2)); })():null;
@@ -4218,6 +4237,7 @@ function renderGuide(){
     el('span',null,ring('#f59e0b'),'Amber ring: a walk passed it'),
     el('span',null,el('span',{style:'flex:none',text:'🔥'}),'Flame: it burned'),
     (()=>{ const x=el('span',null); x.innerHTML=HKSVG; x.append('Peak: a hike'); return x; })(),
+    el('span',null,el('span',{style:'flex:none;color:var(--brown);letter-spacing:1px',text:'\u2605\u2605\u2605\u2605\u2605'}),'Stars, one to five: how exciting a place is to find'),
     el('span',null,el('span',{style:'flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:'+CAT.curio[1]+';box-shadow:0 0 0 2px #fff,0 0 0 3px #999'}),'Small dot, zoomed right in: an odd find at a place'));
   v.append(el('div',{class:'pad guide-legend'},el('h3',{text:'Legend'}),cats,shapes,
     el('div',{class:'legend',style:'margin-top:8px'},Object.keys(LK).map(k=>el('span',null,el('span',{class:'sw'+(LK[k][2]?' dash':''),style:'--c:'+LK[k][1]}),LK[k][0])))));
@@ -4353,7 +4373,7 @@ function goSync(v,auto){ const g=$('#goto'); goSeq++; const c=readCoords(v);
   if(v.length<3){ g.hidden=true; g.replaceChildren(); return false; }
   g.hidden=false; g.replaceChildren(goRow('Find <b>'+esc(v)+'</b> on the map: street, town or address',()=>goLook(v))); return false; }
 try{ window.__atlasKinds=()=>({all:Object.keys(CAT),cols:Object.keys(CAT).map(k=>CAT[k][1]),family:FAMILY}); }catch(e){}
-try{ window.__atlasGo={kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,pinIcon:pinIcon,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
+try{ window.__atlasTry=()=>TRY; window.__atlasGo={stars:starWords,starSay:starSay,kinds:()=>window.__atlasKinds(),read:readCoords,brick:brickWords,fire:fireWords,sub:subBits,hike:hikeWords,effort:effortWords,rowBits:rowBits,sameTh:sameTh,pinDraw:pinDraw,pinIcon:pinIcon,lego:legoWords,stoneNote:stoneNote,nameParts:nameParts}; window.__atlasLegoExport=legoExport; window.__atlasStoneExport=stoneExport; }catch(e){}
 /* The phone's record of every position fix for a walk (FixLine.java in the Android app): seconds,lat,lon,accuracy,speed,source,what[,keptLat,keptLon].
    fixSum() counts them: where they came from, what became of each, the accuracy the phone claimed, and jumps (15 m or more between two
    fixes at over 6 m a second: a person does not move like that). It cannot say where the reader really was; it says whether the phone's
@@ -4389,7 +4409,7 @@ $('#yrs-btn').addEventListener('click',()=>{ U.ui.yrs=!U.ui.yrs; save(); yearsBa
 $('#fclear').addEventListener('click',()=>{ clearF(); $('#q').value=''; goSync(''); refresh(); });      /* beside the count: clear without opening the panel and scrolling to its foot */
 $('#filt-btn').addEventListener('click',()=>{ const d=$('#filters'); d.open=!d.open; syncFcount(); });
 $('#sort').addEventListener('change',e=>{ U.ui.sort=e.target.value; save(); renderList(); });
-$('#sort').value=U.ui.sort||'time';
+$('#sort').value=U.ui.sort||'stars';
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{ const v=b.getAttribute('data-view'); if(v==='list'&&sel&&view!=='detail'){ showView('detail'); } else if(v==='list'){ if(sel) deselect(); else showView('list'); } else showView(v); }));
 $('#add-here').addEventListener('click',()=>{ if(!geo.ll) return; if(spotting) spotDrop(geo.ll[0],geo.ll[1]); else placeAt(geo.ll[0],geo.ll[1]); });
 $('#add-centre').addEventListener('click',()=>{ if(!map) return; const c=map.getCenter(); if(spotting) spotDrop(c.lat,c.lng); else if(adding) placeAt(c.lat,c.lng); });
