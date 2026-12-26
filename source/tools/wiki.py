@@ -1,5 +1,5 @@
 import json,sys,urllib.request,urllib.parse,time,os
-UA={'User-Agent':'LostHiddenAtlas/1.0 (personal history mapping project; contact via claude.ai user)'}
+UA={'User-Agent':'lost-hidden-atlas-research/1.0 (https://github.com/Mrroot3r/Lost-and-Hidden-Atlas)'}
 def summ(t):
     u='https://en.wikipedia.org/api/rest_v1/page/summary/'+urllib.parse.quote(t.replace(' ','_'),safe='')
     for a in range(3):

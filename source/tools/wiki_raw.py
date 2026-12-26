@@ -11,7 +11,7 @@ A wrong title prints NO SUCH ARTICLE: titles must be exact, so find them by open
 Text is cached under research/wikiraw/ as raw wikitext (templates and references left in): read an article with -g
 rather than from the file."""
 import sys,os,re,time,urllib.parse,requests
-UA={'User-Agent':'lost-hidden-atlas-research/1.0 (personal research tool)'}
+UA={'User-Agent':'lost-hidden-atlas-research/1.0 (https://github.com/Mrroot3r/Lost-and-Hidden-Atlas)'}
 a=sys.argv[1:]; pat=None
 ROWS='--rows' in a
 if ROWS: a.remove('--rows')

@@ -426,6 +426,50 @@ def _patient(ask):
         return r.json()
     return None
 WIKIS={'commons.wikimedia.org':'Commons','en.wikipedia.org':'Wikipedia'}      # the only places the login is ever sent
+# Signing in with an access key (December 26, 2026). The bot password needs two questions asked before Wikimedia knows who is asking, on the
+# allowance of an address that every cloud session shares, and that sign-in was refused twice running. An access key (OAuth 2.0, "owner-only",
+# made by the owner at meta.wikimedia.org, kept in ATLAS_COMMONS_TOKEN) goes with every question from the first one: nothing to sign in to.
+def _key(): return os.environ.get('ATLAS_COMMONS_TOKEN','').strip()
+def _password():
+    u=os.environ.get('ATLAS_COMMONS_USER','').strip(); pw=os.environ.get('ATLAS_COMMONS_PASS','').strip()
+    return (u,pw) if u and pw else None
+def login_set():
+    """is there anything to sign in with in this environment?"""
+    return bool(_key() or _password())
+def _key_hand(key):
+    """puts the key on a request that is a question to Commons or Wikipedia, encrypted, and on nothing else: not a picture, not a page,
+    not another address. (requests takes it off again when an answer sends the question to another host.)"""
+    def add(r):
+        u=urllib.parse.urlsplit(r.url)
+        if u.scheme=='https' and u.netloc.lower() in WIKIS and u.path=='/w/api.php': r.headers['Authorization']='Bearer '+key
+        return r
+    return add
+def use_key(sess,key):
+    """True when Commons knows the access key. Says nothing that holds the key or the account's name."""
+    sess.auth=_key_hand(key)
+    try:
+        j=_patient(lambda: sess.get(API,params=dict(action='query',meta='userinfo',format='json',formatversion='2'),headers=UA,timeout=60))
+        if j is None:
+            _S['why']='busy'
+            print('Wikimedia would not let the tool check its access key: it answered "too many requests" %d times running; carrying on without it, at the slower pace.'%LOGIN_TRIES)
+        else:
+            who=((j.get('query') or {}).get('userinfo') or {}) if isinstance(j,dict) else {}
+            if who.get('id') and not who.get('anon'): return True
+            _S['badkey']=True
+            print('Commons did not accept the access key (ATLAS_COMMONS_TOKEN): it may be mistyped, withdrawn or out of date.')
+    except Exception as e:
+        _S['why']='down'; print('Commons could not be reached to check the access key (%s).'%type(e).__name__)
+    sess.auth=None
+    return False
+def _sign_in(sess):
+    """True when Commons knows who is asking: by the access key, else by the bot password. A key that could not be CHECKED (too busy,
+    no answer) is not followed by the password, which would ask two more questions of the same crowded address."""
+    _S['key']=False; _S.pop('why',None); _S.pop('badkey',None)
+    if _key():
+        if use_key(sess,_key()): _S['key']=True; return True
+        if not _S.get('badkey'): return False
+    p=_password()
+    return bool(p) and login(sess,*p)
 def login(sess,user,pw,api=None):
     """True when the wiki at `api` (Commons when none is given) accepts the bot password. Says nothing that holds the name or the password."""
     api=api or API; site=WIKIS.get(urllib.parse.urlparse(api).netloc.lower(),'Commons')
@@ -444,6 +488,7 @@ def login(sess,user,pw,api=None):
         if (j.get('login') or {}).get('result')=='Success': return True
         print('%s did not accept the login (%s); carrying on without it, at the slower pace.'%(site,str((j.get('login') or {}).get('result') or 'no answer')[:30]))
     except Exception as e:
+        if api==API: _S['why']='down'
         print('%s could not be logged in to (%s); carrying on without it, at the slower pace.'%(site,type(e).__name__))
     return False
 def _sess(host=None):
@@ -453,13 +498,13 @@ def _sess(host=None):
     each wiki keeps its own session. The login goes to the wikis in WIKIS and nowhere else, whatever host is named.
     Until December 23, 2026 only "look" came this way; "new" and brick.py asked with bare requests of their own and were
     refused where "look", beside them, was not."""
-    u=os.environ.get('ATLAS_COMMONS_USER','').strip(); pw=os.environ.get('ATLAS_COMMONS_PASS','').strip()
     if 's' not in _S:
         _S['s']=new_session()
-        _S['in']=bool(u and pw) and login(_S['s'],u,pw)
-        if _S['in']: print('Logged in to Commons: questions go faster.')
-    if host and host!='commons.wikimedia.org' and host in WIKIS and host not in _S.setdefault('also',{}):
-        _S['also'][host]=bool(_S.get('in')) and bool(u and pw) and login(_S['s'],u,pw,api='https://%s/w/api.php'%host)
+        _S['in']=_sign_in(_S['s'])
+        if _S['in']: print('Logged in to Commons%s: questions go faster.'%(' with the access key' if _S.get('key') else ''))
+    p=_password()
+    if host and host!='commons.wikimedia.org' and host in WIKIS and not _S.get('key') and host not in _S.setdefault('also',{}):      # the key is good on every wiki: nothing more to do
+        _S['also'][host]=bool(_S.get('in')) and bool(p) and login(_S['s'],*p,api='https://%s/w/api.php'%host)
         if _S['also'][host]: print('Logged in to %s as well.'%WIKIS[host])
     return _S['s']
 class NotOK(Exception):
@@ -478,18 +523,20 @@ def time_note():
     questions or the preview pictures, which Wikimedia limits separately, had cost the time."""
     return 'Time: %d questions took %d s (%d s of it waiting); %d preview pictures took %d s (%d s of it waiting, %d refused and tried again).'%(_T['q'],_T['qs'],_T['qw'],_T['p'],_T['ps'],_T['pw'],_T['pr'])
 def login_note():
-    """One line for the end of a run, so whoever reads the log can tell which allowance the run had. Names the two settings, never their values."""
-    if not (os.environ.get('ATLAS_COMMONS_USER','').strip() and os.environ.get('ATLAS_COMMONS_PASS','').strip()):
-        return 'Commons login: none set in this environment (ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS), so questions were asked at the slower pace.'
-    if _S.get('in'): return 'Commons login: logged in, so questions were asked at the faster pace.'
-    if _S.get('why')=='busy': return 'Commons login: one is set, but Wikimedia answered "too many requests" to the login\'s own questions, so the tool could not log in and questions were asked at the slower pace, on the allowance this network\'s address shares with other sessions.'
-    return 'Commons login: one is set, but Commons did not accept it, so questions were asked at the slower pace.'
+    """One line for the end of a run, so whoever reads the log can tell which allowance the run had. Names the settings, never their values."""
+    if not login_set():
+        return 'Commons login: none set in this environment (ATLAS_COMMONS_TOKEN, or ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS), so questions were asked at the slower pace.'
+    bad=' The access key that is set was not accepted.' if _S.get('badkey') else ''
+    if _S.get('in'): return 'Commons login: logged in%s, so questions were asked at the faster pace.%s'%(' with the access key' if _S.get('key') else '',bad)
+    if _S.get('why')=='busy': return 'Commons login: one is set, but Wikimedia answered "too many requests" to the login\'s own questions, so the tool could not log in and questions were asked at the slower pace, on the allowance this network\'s address shares with other sessions.'+bad
+    if _S.get('why')=='down': return 'Commons login: one is set, but Commons could not be reached to sign in, so questions were asked at the slower pace.'+bad
+    return 'Commons login: one is set, but Commons did not accept it, so questions were asked at the slower pace.'+bad
 def allowance():
-    """One sentence for a run that was refused: whose allowance its questions were counted against. Never the name or the password."""
+    """One sentence for a run that was refused: whose allowance its questions were counted against. Never the name, password or key."""
     if _S.get('in'): return 'This run is logged in to Commons, so the refusals are of its own allowance.'
+    why={'busy':'Wikimedia refused the login\'s own questions too','down':'Commons could not be reached to sign in'}.get(_S.get('why'),'Commons did not accept it')
     return ('This run is NOT logged in to Commons, so its questions count against the allowance of this network\'s address, which every other session on it shares: '
-            +('a login is set, but %s.'%('Wikimedia refused the login\'s own questions too' if _S.get('why')=='busy' else 'Commons did not accept it') if os.environ.get('ATLAS_COMMONS_USER','').strip() and os.environ.get('ATLAS_COMMONS_PASS','').strip()
-              else 'no login is set in this environment (ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS).'))
+            +('a login is set, but %s.'%why if login_set() else 'no login is set in this environment (ATLAS_COMMONS_TOKEN, or ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS).'))
 def _get(params,tries=8):
     sess=_sess()
     t0=time.time(); _T['q']+=1
@@ -508,7 +555,7 @@ def _get1(sess,params,tries,nap):
         r.raise_for_status(); j=r.json()
         if refused(j):
             if _S.get('in') and isinstance(j['error'],dict) and j['error'].get('code')=='assertuserfailed':          # logged out part-way: log in again once, or go on without
-                u=os.environ.get('ATLAS_COMMONS_USER','').strip(); pw=os.environ.get('ATLAS_COMMONS_PASS','').strip(); _S['in']=(not _S.get('again')) and login(sess,u,pw); _S['again']=True; continue
+                _S['in']=(not _S.get('again')) and _sign_in(sess); _S['again']=True; continue
             if k>=3: raise SystemExit('Wikimedia Commons answered with an error: %s. Nothing was recorded; run the same command again later. %s'%(str(j['error'].get('code') if isinstance(j['error'],dict) else j['error'])[:80],allowance()))
             nap(8*(k+1)); continue        # an error inside a 200 reply (too busy, too many requests): never read it as "nothing here"
         return j

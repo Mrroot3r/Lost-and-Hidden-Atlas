@@ -1,5 +1,5 @@
 import requests,json,time,sys,os,re
-UA={'User-Agent':'lost-hidden-atlas-research/1.0 (personal research tool)'}
+UA={'User-Agent':'lost-hidden-atlas-research/1.0 (https://github.com/Mrroot3r/Lost-and-Hidden-Atlas)'}
 P='research/wiki_ma.json'; C=json.load(open(P)) if os.path.exists(P) else {}
 T=[t.strip() for t in open(sys.argv[1]) if t.strip()]
 todo=[t for t in T if t not in C]

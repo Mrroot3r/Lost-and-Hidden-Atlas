@@ -5,8 +5,9 @@ photographer to credit is offered (never a map, a seal, a drawing file, a sliver
 picture); a credit carries no e-mail address; a choice is written to a pics_*.py file that tools/safe_data.py accepts;
 and when the site is built a picture from a place's own Wikipedia article wins over a found one, a found one fills a
 place that had none, and "looked, nothing fits" shows nothing."""
-import sys,os,json,tempfile,importlib
+import sys,os,re,json,tempfile,importlib
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
+os.environ.pop('ATLAS_COMMONS_TOKEN',None)      # the tests make up their own settings; a real access key in this environment is not used
 fails=[]
 def ok(name,cond,extra=''):
     print(('ok   ' if cond else 'FAIL ')+name+(('  ['+str(extra)[:150]+']') if extra!='' else ''))
@@ -445,4 +446,67 @@ finally:
     pf._sites,pf.look,pf._myfile=keep[0],keep[2],keep[4]
     if keep[1] is not None: pf.rebuild=keep[1]
     if keep[3] is not None: pf.in_lists=keep[3]
+# ---- signing in with an access key (December 26, 2026). The bot password needs two questions asked BEFORE the tool is known to Wikimedia, on
+#      the allowance of an address every cloud session shares, and that sign-in was refused twice running. An access key (OAuth 2, owner-only,
+#      ATLAS_COMMONS_TOKEN) goes with every question from the first, so there is no sign-in step to refuse.
+class Prep:
+    """as much of a prepared request as the key's hand is on"""
+    def __init__(s,url): s.url=url; s.headers={}
+class KeySess:
+    def __init__(s,who='ok',code=200): s.calls=[]; s.headers={}; s.auth=None; s.who=who; s.code=code
+    def get(s,url,params=None,**k):
+        p=dict(params or {}); s.calls.append(('get',url,p))
+        if s.who=='down': raise ConnectionError('no route')
+        if p.get('meta')=='tokens': return FakeResp({'query':{'tokens':{'logintoken':'tok+\\'}}})
+        if s.who=='busy': r=FakeResp({},429); r.headers={'Retry-After':'3'}; return r
+        if p.get('meta')=='userinfo':
+            if s.who=='bad': return FakeResp({'error':{'code':'mwoauth-invalid-authorization'}},401)
+            return FakeResp({'query':{'userinfo':{'id':12,'name':'Someone'}}})
+        return FakeResp({'query':{'pages':[]}},s.code)
+    def post(s,url,data=None,**k): s.calls.append(('post',url,dict(data or {}))); return FakeResp({'login':{'result':'Success'}})
+KEY='k3y-do-not-print'
+def sends(sess,url):
+    q=Prep(url)
+    if callable(sess.auth): sess.auth(q)
+    return q.headers.get('Authorization')
+real_new9=pf.new_session; slp9=pf.time.sleep; pf.time.sleep=lambda x: None; env9=dict(os.environ)
+def fresh(sess,key=KEY,pw=False):
+    for k in ('ATLAS_COMMONS_USER','ATLAS_COMMONS_PASS','ATLAS_COMMONS_TOKEN'): os.environ.pop(k,None)
+    if key: os.environ['ATLAS_COMMONS_TOKEN']=key
+    if pw: os.environ['ATLAS_COMMONS_USER']='Someone@atlas-pictures'; os.environ['ATLAS_COMMONS_PASS']=SECRET5
+    pf.new_session=lambda: sess; pf._S.clear(); pf._last[0]=0.0
+    b=io.StringIO()
+    with contextlib.redirect_stdout(b): pf._sess('en.wikipedia.org')
+    return b.getvalue()
+try:
+    k1=KeySess(); said=fresh(k1,pw=True)
+    ok('an access key: no password is sent, one question checks the key, and the run is logged in at the faster pace',not any(c[0]=='post' for c in k1.calls) and len(k1.calls)==1 and k1.calls[0][2].get('meta')=='userinfo' and pf.pace()==pf.PACE_IN,[c[:3] for c in k1.calls])
+    ok('the key goes with every question to Commons and to Wikipedia',sends(k1,'https://commons.wikimedia.org/w/api.php?action=query')=='Bearer '+KEY and sends(k1,'https://en.wikipedia.org/w/api.php')=='Bearer '+KEY,sends(k1,'https://commons.wikimedia.org/w/api.php'))
+    other=['https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/x.jpg/330px-x.jpg','https://en.wikipedia.org/w/index.php?title=Old&action=raw','http://commons.wikimedia.org/w/api.php','https://files.example.org/w/api.php','https://commons.wikimedia.org.example.org/w/api.php']
+    ok('and nowhere else: not to another address, not unencrypted, not with a picture or a page that is not a question',callable(k1.auth) and not any(sends(k1,u) for u in other),[u for u in other if sends(k1,u)])
+    notes=said+pf.login_note()+pf.allowance()
+    ok('nothing printed holds the key or the account name',KEY not in notes and 'Someone' not in notes and 'access key' in said.lower() and 'logged in' in pf.login_note().lower(),notes[:200])
+    k2=KeySess('bad'); said=fresh(k2)
+    ok('a key that is not accepted, and no password: the tool says so, drops the key and carries on at the old pace',k2.auth is None and pf.pace()==pf.PACE and 'did not accept the access key' in said and 'did not accept' in pf.login_note(),(said[:120],pf.login_note()[:120]))
+    k3=KeySess('bad'); said=fresh(k3,pw=True)
+    ok('a key that is not accepted, with a password set: the password is used, and the last line still says the key is no good',pf.pace()==pf.PACE_IN and any(c[0]=='post' for c in k3.calls) and k3.auth is None and 'access key' in pf.login_note(),pf.login_note())
+    k4=KeySess('busy'); said=fresh(k4,pw=True)
+    ok('Wikimedia too busy to check the key: said as that, never as a key or login not accepted, and no password is tried on the same crowded address',pf.pace()==pf.PACE and not any(c[0]=='post' for c in k4.calls) and 'too many requests' in pf.login_note() and 'did not accept' not in said+pf.login_note(),(said[:120],pf.login_note()[:160]))
+    k5=KeySess('down'); said=fresh(k5,key=None,pw=True)
+    ok('a sign-in that could not be asked at all is not reported as refused','did not accept' not in pf.login_note() and 'could not be reached' in pf.login_note(),pf.login_note())
+    fresh(KeySess(),key=None)
+    ok('with nothing set, the last line names the access key among the settings',"ATLAS_COMMONS_TOKEN" in pf.login_note() and 'none set' in pf.login_note(),pf.login_note())
+finally: pf.new_session=real_new9; pf.time.sleep=slp9; os.environ.clear(); os.environ.update(env9); pf._S.clear()
+# ---- Wikimedia asks every program to name itself with a way to reach whoever runs it; one that does not is "unidentified": ten questions a
+#      minute for the whole address
+import glob as _glob
+nameless=[]
+for f in sorted(_glob.glob(os.path.join(HERE,'*.py'))):
+    n=os.path.basename(f)
+    if n.endswith('_test.py') or re.match(r'(data|bricks|built|archs|pics|facts|lead|hours|legos|stones|skip|off|kinds)_',n): continue
+    t=open(f,encoding='utf-8').read()
+    if not re.search(r'(wikipedia|wikimedia)\.org/(w/|api/rest)',t) or 'User-Agent' not in t: continue
+    for line in t.split('\n'):
+        if line.startswith('UA=') and 'github.com/Mrroot3r/Lost-and-Hidden-Atlas' not in line: nameless.append(n)
+ok('every tool that asks Wikimedia names itself with the Atlas\'s address',not nameless,nameless)
 print(f'{len(fails)} FAILED' if fails else 'photo_find test: all checks passed'); sys.exit(1 if fails else 0)

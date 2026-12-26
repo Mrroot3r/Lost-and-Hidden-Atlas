@@ -1,5 +1,5 @@
 import requests,json,time,sys,os,re
-UA={'User-Agent':'lost-hidden-atlas-research/1.0 (personal research tool)'}
+UA={'User-Agent':'lost-hidden-atlas-research/1.0 (https://github.com/Mrroot3r/Lost-and-Hidden-Atlas)'}
 P='research/wt_ma.json'; C=json.load(open(P)) if os.path.exists(P) else {}
 spec=[l.rstrip('\n').split('|',1) for l in open(sys.argv[1]) if l.strip()]
 cap=int(sys.argv[2]) if len(sys.argv)>2 else 420
