@@ -200,6 +200,9 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
             if p[fld] not in ok: err.append(f"{w}: {fld}='{p[fld]}' is not one of {' '.join(ok)}")
         if p['reg'] not in REG: err.append(f"{w}: region '{p['reg']}' is not listed in tools/states.py")
         if (p.get('conf') or '').lower() not in CONF: err.append(f"{w}: conf='{p['conf']}' must be empty, 'mixed' or 'lead'")
+        # 'verified' is what an empty conf means (build_sites.py writes it), and the guide asks for empty: it was taken without a word
+        # until the Schoharie County pass of December 26, 2026 said so, by when fifty entries had it. Harmless, so a warning.
+        elif (p.get('conf') or '').lower()=='verified' and _ad[:10]>='2026-12-27': warn.append(f"{w}: conf='verified' says nothing: leave conf empty for an entry that is sourced (it then counts as verified), and write 'mixed' or 'lead' when it is not")
         for t in [x for x in p['tags'].split(',') if x]:
             if t not in TAGS: err.append(f"{w}: tag '{t}' is not a series tag ({' '.join(sorted(TAGS))})"+(" (a burial ground's series tag is cemeteries; burial is a category)" if t=='burial' else " (a railroad building's series tag is stations; a freight house or a line fits none: leave tags empty)" if t=='rail' else " ('"+t+"' is a category, cat=, not a tag)" if t in CAT else ''))
         if not(BOUNDS[0]<=p['lat']<=BOUNDS[2] and BOUNDS[1]<=p['lon']<=BOUNDS[3]): err.append(f"{w}: pin {p['lat']},{p['lon']} is outside the map bounds; widen maxBounds in app.js if this is a new area")

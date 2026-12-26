@@ -52,10 +52,15 @@ N('zz-wscheck-star-bad','Made-up Tannery','Nowhere','alb','industry','ruins',42.
   'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=7),
 N('zz-wscheck-star-five','Made-up Castle','Nowhere','alb','mansion','ruins',42.63,-73.83,'area','view','drive','','1890',
   'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=5),
+N('zz-wscheck-conf-word','Made-up Depot','Nowhere','alb','rail','standing',42.64,-73.84,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[],conf='verified'),
+N('zz-wscheck-conf-mixed','Made-up Freight House','Nowhere','alb','rail','standing',42.65,-73.85,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[],conf='mixed'),
 ]
 PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.',
  'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.',
- 'zz-wscheck-star-ok':'A made-up point.','zz-wscheck-star-bad':'A made-up point.','zz-wscheck-star-five':'A made-up point.'}
+ 'zz-wscheck-star-ok':'A made-up point.','zz-wscheck-star-bad':'A made-up point.','zz-wscheck-star-five':'A made-up point.',
+ 'zz-wscheck-conf-word':'A made-up point.','zz-wscheck-conf-mixed':'A made-up point.'}
 '''
 # one of the two made-up post offices has been sorted since it was written: the fact "kind" says so
 FACTS = "FACTS={\n 'zz-wscheck-po-sorted':{'kind':('post', 'its name says what it was built as')},\n 'zz-wscheck-off':{'off':('late', 'A test: a motel of 1952, after the year line')},\n}\n"
@@ -114,6 +119,12 @@ def main():
         check('and one that gives them is not', not any('zz-wscheck-star-ok:' in l or 'zz-wscheck-star-five:' in l for l in starw), starw)
         check('stars=7 is refused', any('zz-wscheck-star-bad:' in l and 'stars=' in l and '1 to 5' in l for l in o.split('\n')) and c != 0, [l for l in o.split('\n') if 'star-bad' in l])
         check('a 5 that does not say why is refused', any('zz-wscheck-star-five:' in l and 'starsw' in l for l in o.split('\n')), [l for l in o.split('\n') if 'star-five' in l])
+        # conf= says how far an entry is sourced: empty when it is, 'mixed' or 'lead' otherwise (GUIDE.md section 4). 'verified' is what
+        # empty means, and check.py took it without a word (the Schoharie County pass, December 26, 2026; fifty entries had it by
+        # then). It does no harm, so it is a warning and not a refusal: leave the field out.
+        confw = [l for l in o.split('\n') if "conf='verified'" in l]
+        check("a new place that writes conf='verified' is warned about, and the line says to leave it empty", any('zz-wscheck-conf-word:' in l and 'empty' in l for l in confw), confw[:2] or o[-600:])
+        check("and one that says 'mixed' is not", not any('zz-wscheck-conf-mixed:' in l and 'leave conf empty' in l for l in o.split('\n')) and any('leave conf empty' in l for l in confw), [l for l in o.split('\n') if 'conf-mixed' in l and 'leave conf' in l])
         check('a mistake in a list that is only in the workspace is found', c != 0 and 'zz-wscheck-test-mill' in o and 'zzwrongtag' in o, o)
         check('the folder of links it works in is cleared away afterwards', links() == before, links())
         check('nothing was written into the workspace beside the made-up list', sorted(os.listdir(ws)) == ['build', 'lidar', 'src', 'tools'] or sorted(os.listdir(ws)) == sorted(d for d in ('build', 'lidar', 'src', 'tools') if os.path.exists(os.path.join(ws, d))), os.listdir(ws))
