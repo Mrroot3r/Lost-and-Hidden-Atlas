@@ -46,9 +46,16 @@ N('zz-wscheck-again','Made-up Motel','Nowhere','alb','hotel','standing',42.58,-7
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-old-site','Made-up Light','Nowhere','alb','light','standing',42.57,-73.97,'area','view','drive','','1986 rebuild; station from 1784',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-star-ok','Made-up Grange Hall','Nowhere','alb','civic','standing',42.61,-73.81,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=3),
+N('zz-wscheck-star-bad','Made-up Tannery','Nowhere','alb','industry','ruins',42.62,-73.82,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=7),
+N('zz-wscheck-star-five','Made-up Castle','Nowhere','alb','mansion','ruins',42.63,-73.83,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=5),
 ]
 PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.',
- 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.'}
+ 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.',
+ 'zz-wscheck-star-ok':'A made-up point.','zz-wscheck-star-bad':'A made-up point.','zz-wscheck-star-five':'A made-up point.'}
 '''
 # one of the two made-up post offices has been sorted since it was written: the fact "kind" says so
 FACTS = "FACTS={\n 'zz-wscheck-po-sorted':{'kind':('post', 'its name says what it was built as')},\n 'zz-wscheck-off':{'off':('late', 'A test: a motel of 1952, after the year line')},\n}\n"
@@ -99,6 +106,14 @@ def main():
         c2, o2 = run(ws, '--workspace', CHECKED_OK=okf)
         late2 = [l for l in o2.split('\n') if 'after 1945' in l]
         check('and one recorded as a late building in an old style is not warned about again', not any('zz-wscheck-late-ok:' in l for l in late2) and any('zz-wscheck-late:' in l for l in late2), late2)
+        # Stars (December 25, 2026; tools/starrule.py): how exciting a place is to find, 1 to 5. A new place that gives none is
+        # warned about, because the session that read about it judges better than the build's first guess; one that is not 1 to 5
+        # is refused, and so is a 5 that does not say why.
+        starw = [l for l in o.split('\n') if 'no stars=' in l]
+        check('a new place that gives no stars= is warned about, and the line says the scale', any('zz-wscheck-late-tower:' in l and '1 to 5' in l for l in starw), starw[:2] or o[-900:])
+        check('and one that gives them is not', not any('zz-wscheck-star-ok:' in l or 'zz-wscheck-star-five:' in l for l in starw), starw)
+        check('stars=7 is refused', any('zz-wscheck-star-bad:' in l and 'stars=' in l and '1 to 5' in l for l in o.split('\n')) and c != 0, [l for l in o.split('\n') if 'star-bad' in l])
+        check('a 5 that does not say why is refused', any('zz-wscheck-star-five:' in l and 'starsw' in l for l in o.split('\n')), [l for l in o.split('\n') if 'star-five' in l])
         check('a mistake in a list that is only in the workspace is found', c != 0 and 'zz-wscheck-test-mill' in o and 'zzwrongtag' in o, o)
         check('the folder of links it works in is cleared away afterwards', links() == before, links())
         check('nothing was written into the workspace beside the made-up list', sorted(os.listdir(ws)) == ['build', 'lidar', 'src', 'tools'] or sorted(os.listdir(ws)) == sorted(d for d in ('build', 'lidar', 'src', 'tools') if os.path.exists(os.path.join(ws, d))), os.listdir(ws))

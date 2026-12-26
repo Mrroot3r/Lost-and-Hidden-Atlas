@@ -68,6 +68,7 @@ for b in B+C:
            tags=[t for t in b['tags'].split(',') if t],years=b['years'],conf=(b['conf'] or '').lower() or (conf_of(e['conf']) if e else 'verified'),
            story=b['story'],look=b['look'],hook=b['hook'],accn=b['accn'],links=(b['links'] or (e['links'] if e else [])),now='now' in b['tags'].split(','))
     if b.get('th'): s['th']=b['th']; s['thn']=b.get('thn','')
+    if b.get('stars') not in (None,''): s['sr']=b['stars']      # the entry's own rating; settled with the fact and the first guess at the end (tools/starrule.py)
     if b.get('brick') in ('yes','some','no'): s['bk']=b['brick'][0]      # red brick: y, s or n; left out when nobody has looked
     if brickrule.code(b.get('bcol')): s['bc']=brickrule.code(b['bcol'])   # the brick's colour: r, b(uff), d(ark), g(lazed), p(ainted), m(ixed), x (looked: no brick at all), u (may be brick: covered or a pale facing); left out when nobody could tell
     if legorule.code(b.get('lego')): s['lg']=legorule.code(b['lego'])        # "Legos" (mutules): p pegs, h holes, y yes of a kind not seen, n none; left out when nobody has looked (tools/legorule.py)
@@ -213,6 +214,10 @@ dup=sorted({i for i in ids if ids.count(i)>1})
 if dup: raise SystemExit('Duplicate place ids: '+', '.join(dup)+'. Ids are shared across every state, so add a town or state suffix to the NEW one (queens-fort-exeter). Never rename an id that is already published.')
 import plainwords      # workshop talk out of what a reader sees ("in this session", a tool's name in a pin note): wording only
 sites=[plainwords.site(x) for x in sites]
+# How exciting a place is to find, 1 to 5 (tools/starrule.py; the owner, December 25, 2026). Every place carries one as sr: the
+# rating recorded for it (the fact "stars"), else its entry's own stars=, else a first guess from what is on file, which never gives a 5.
+import starrule
+for s in sites: s['sr']=starrule.stars(s,(_FACTS.get(s['id'],{}).get('stars') or ('',))[0],s.get('sr'))
 # A place taken off the map (the fact "off": tools/off.py, tools/factrule.py; the owner, December 23, 2026: "Take them off, send
 # me the list", so that he can call any back). Its entry, its id and all that is recorded about it stay in the lists; it is left
 # out of the map here and written to build/off.json, which is not shipped: tools/start.py and tools/gaps.py read it, so that a

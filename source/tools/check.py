@@ -9,7 +9,7 @@ before publish.sh has copied anything into the clone and made a branch. The note
 there: publish.sh and GitHub do that.
 Exit code 1 on any error. Warnings are for a person to read."""
 import sys,os,re,json,glob,importlib,math
-import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule, factrule
+import brickrule, dupes, legorule, archrule, stonerule, builtrule, leadrule, factrule, starrule
 import kindrule
 import agerule
 SRC_ONLY='--sources' in sys.argv; _args=[a for a in sys.argv[1:] if not a.startswith('--')]
@@ -88,6 +88,14 @@ def _sorted():
         try: _SORTED[0]={i for f,d in lookrule.read(os.path.join(T,'facts_*.py'),'FACTS') for i,row in d.items() if isinstance(row,dict) and row.get('kind')}
         except Exception: _SORTED[0]=set()
     return _SORTED[0]
+_RATED=[None]
+def _rated():
+    """the ids a facts file gives stars (tools/starrule.py): read once, as text, like the kinds above"""
+    if _RATED[0] is None:
+        import lookrule
+        try: _RATED[0]={i for f,d in lookrule.read(os.path.join(T,'facts_*.py'),'FACTS') for i,row in d.items() if isinstance(row,dict) and row.get('stars')}
+        except Exception: _RATED[0]=set()
+    return _RATED[0]
 _OFFS=[None]
 def _offs():
     """{id: why} for the places a facts file says are off the map (tools/off.py): read once, as text, like the kinds above"""
@@ -179,6 +187,12 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
         if _ap2: err.append(f"{w}: {_ap2}")
         _lp2=legorule.place_problem(p)      # "Legos" and triglyphs, where given (tools/legorule.py)
         if _lp2: err.append(f"{w}: {_lp2}")
+        # Stars: how exciting the place is to find, 1 to 5 (tools/starrule.py; the owner, December 25, 2026). The session that
+        # read about a place judges it better than the build's first guess, so a new place that gives none is warned about.
+        _st2=starrule.place_problem(p)
+        if _st2: err.append(f"{w}: {_st2}")
+        if p.get('stars') in (None,'') and _ad[:10]>='2026-12-27' and p['id'] not in _rated() and p['id'] not in _offs():
+            warn.append(f"{w}: no stars=. Say how exciting it is to find, 1 to 5: {starrule.SCALE}. Most places are a 2 or a 3")
         _bp=brickrule.place_problem(p)      # the brick's colour and a fire-brick source, where given (tools/brickrule.py)
         if _bp: err.append(f"{w}: {_bp}")
         if not _bk and _ad[:10]>='2026-11-19': err.append(f"{w}: no brick=. Say whether red brick can be seen there: brick='yes' (mostly brick), 'some' (part brick), 'no', or '?' if no source or picture settles it")

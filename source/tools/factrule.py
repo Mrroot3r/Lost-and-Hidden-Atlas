@@ -66,6 +66,7 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'masonic':'|'.join(MASONIC),
       'kind':"the kind of place (cat), for a place sorted after it was written: one of the app's kinds, as tools/kindrule.py lists them ('library', 'gov', 'house' ...). The build lays it over the place's cat; a place that belongs where it is carries the kind it has. A new place is written with its kind and needs none",
       'lost':"'<1964 | c1960 | 1964-03> <%s>'"%'|'.join(LOST),
+      'stars':"how exciting the place is to find, 1 to 5, given by somebody who has read about it (tools/starrule.py has the scale; 5: you would drive two hours for this alone). It wins over the place's own stars= and over the first guess the build works out. Most places are a 2 or a 3; say in the reason who rates it and why",
       'off':'|'.join(OFF)+": the place is taken off the map and why (late: put up after the year line and none of the kinds that stay; modern: modernist or brutalist; notwanted: not what the Atlas is for). The how says who asked and why. Written and taken back by tools/off.py, never by hand: the build leaves the place out, and its entry and id stay in its list",
       'cost':"what it cost, as the source gives it, with its money ('$85,000')",
       'floors':'a whole number, 1 to 150',
@@ -105,6 +106,7 @@ def clean(key,value):
         import kindrule      # the one list of kinds; asked for here and not at the top, so the tools that carry this file alone still load it
         return v.lower() if v.lower() in kindrule.KINDS else None
     if key=='off': return v.lower() if v.lower() in OFF else None
+    if key=='stars': return v if v in ('1','2','3','4','5') else None
     if key=='fire':
         ev=[]
         for p in (x.strip().lower() for x in v.split(';') if x.strip()):
