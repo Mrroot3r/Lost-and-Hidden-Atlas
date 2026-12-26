@@ -153,6 +153,45 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   await p.click('#ph-cancel'); await pick(['two.jpg']);
   ok('on a pin of my own a picture can be marked a sign; "Odd find" is the pin\'s own kind, not a mark here', await p.evaluate(() => { const t = document.querySelector('#sendph .sendph-t'); return !!t.querySelector('.phm-sign') && !t.querySelector('.phm-odd'); }));
   await p.click('#ph-cancel');
+
+  // ---- a photo sent from a pin of my own, beside places the Atlas has: the box asks which place it shows (the owner, December 26,
+  //      2026: "I was adding them from pins that weren't like attached to buildings ... I took them right in front of the building and
+  //      they were on a walk ... there might just need to be a button that's like, click this, attach it to an existing pin. Because
+  //      you're not always submitting ones for a building that doesn't exist yet"). Up to three public places within 150 m, the
+  //      nearest first with how far each is, and "A place that is not on the Atlas yet". The nearest is chosen to begin with when
+  //      it is within 60 m; farther than that, the reader chooses. Sent for a place, the photo carries that place's id, the pin's
+  //      own name and the pin's own position, and is no odd find.
+  const J = await p.evaluate(() => { const j = window.__atlasNM.sites().find(q => q.id === 'joliet-iron-works'); return { lat: j.lat, lon: j.lon, name: j.name }; });
+  const mk = (id, name, dLat) => p.evaluate(([id, name, la, lo]) => { window.__atlasNM.addMine({ id: id, mine: true, auto: true, name: name, name2: '', town: '', years: '', reg: '', cat: 'landmark', st: 'standing', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: la, lon: lo, tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); }, [id, name, +(J.lat + dLat).toFixed(6), J.lon]);
+  // what the box should offer for a pin: the public places within 150 m, nearest first, three at most
+  const want = id => p.evaluate(i => { const m = window.__atlasNM.custom().find(q => q.id === i), k = Math.cos(m.lat * Math.PI / 180);
+    return window.__atlasNM.sites().filter(q => !q.mine).map(q => [q.id, Math.hypot((q.lat - m.lat) * 111320, (q.lon - m.lon) * 111320 * k)]).filter(x => x[1] <= 150).sort((a, b) => a[1] - b[1]).slice(0, 3).map(x => [x[0], Math.round(x[1])]); }, id);
+  const ofBox = () => p.evaluate(() => { const f = document.querySelector('#sendph #ph-of'); if (!f) return null; const R = [...f.querySelectorAll('input[type=radio]')];
+    return { asks: (f.querySelector('legend') || {}).textContent || '', vals: R.map(r => r.value), on: (R.find(r => r.checked) || {}).value, says: R.map(r => r.closest('label').textContent.replace(/\s+/g, ' ').trim()) }; });
+  const sendNow = async () => { const n0 = got.length; await p.click('#ph-send'); await p.waitForFunction(() => /Sent 1 photo/.test((document.querySelector('#sendph') || {}).textContent || ''), null, { timeout: 20000 }); const o = JSON.parse(got[got.length - 1].body || '{}'); return { n: got.length - n0, o: o }; };
+  await mk('my-shot', 'Photo spot \u00b7 1:35 PM', 0.00027); await on('my-shot');      // 30 m north of Joliet Iron Works
+  const shot = await p.evaluate(() => window.__atlasNM.custom().find(q => q.id === 'my-shot')), W1 = await want('my-shot');
+  await pick(['two.jpg']); let F = await ofBox();
+  ok('(the made-up pin stands 30 m from Joliet Iron Works, the nearest place)', W1.length >= 1 && W1[0][0] === 'joliet-iron-works' && W1[0][1] >= 25 && W1[0][1] <= 35, JSON.stringify(W1));
+  ok('sending a photo from a pin of my own beside places the Atlas has, the box asks which place it shows', !!F && /which place/i.test(F.asks), JSON.stringify(F));
+  ok('it lists the places within 150 m, nearest first, three at most, then "not on the Atlas yet"', !!F && JSON.stringify(F.vals) === JSON.stringify(W1.map(x => x[0]).concat([''])) && /Joliet Iron Works/.test(F.says[0]) && /\d+ ?(ft|m)\b/.test(F.says[0]) && /not on the Atlas yet/i.test(F.says[F.says.length - 1]), JSON.stringify(F));
+  ok('the nearest is chosen to begin with, being within 60 m', !!F && F.on === 'joliet-iron-works', F && F.on);
+  let r = await sendNow();
+  ok('sent, it goes for that place, with the pin\'s own name and position, and not as an odd find', r.n === 1 && r.o.place === 'joliet-iron-works' && r.o.name === 'Photo spot \u00b7 1:35 PM' && Math.abs(r.o.lat - shot.lat) < 1e-6 && Math.abs(r.o.lon - shot.lon) < 1e-6, JSON.stringify(Object.assign({}, r.o, { img: '...' })));
+  await p.click('#ph-cancel'); await pick(['three.jpg']); await p.check('#sendph #ph-of input[value=""]'); r = await sendNow();
+  ok('with "not on the Atlas yet" chosen it goes as the pin\'s own photo, as before', r.n === 1 && r.o.place === '' && r.o.name === 'Photo spot \u00b7 1:35 PM' && Math.abs(r.o.lat - shot.lat) < 1e-6, JSON.stringify(Object.assign({}, r.o, { img: '...' })));
+  await p.click('#ph-cancel'); await pick(['two.jpg', 'three.jpg']); await p.check('#sendph #ph-of input[value=""]'); await p.click('#sendph .sendph-t .phm-sign'); await p.waitForTimeout(200); F = await ofBox();
+  ok('the choice stays as it was set when a picture is marked', !!F && F.on === '', F && F.on); await p.click('#ph-cancel');
+  await mk('my-far', 'Photo spot \u00b7 1:40 PM', 0.0009); await on('my-far'); const W2 = await want('my-far');      // 100 m north
+  await pick(['two.jpg']); F = await ofBox();
+  ok('100 m from the nearest place the same places are offered, and none is chosen for the reader', W2.length >= 1 && W2[0][1] > 60 && !!F && JSON.stringify(F.vals) === JSON.stringify(W2.map(x => x[0]).concat([''])) && F.on === '', JSON.stringify([W2, F]));
+  await p.check('#sendph #ph-of input[value="' + W2[0][0] + '"]'); r = await sendNow();
+  ok('chosen by hand, the photo goes for that place', r.n === 1 && r.o.place === W2[0][0], r.o.place); await p.click('#ph-cancel');
+  await p.evaluate(() => { const c = window.__atlasMap.getCenter(); window.__atlasNM.addMine({ id: 'my-lone', mine: true, name: 'Photo spot \u00b7 2:00 PM', name2: '', town: '', years: '', reg: '', cat: 'landmark', st: 'standing', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: +(c.lat + 0.0131).toFixed(6), lon: +(c.lng + 0.0177).toFixed(6), tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); });
+  await on('my-lone'); const W3 = await want('my-lone'); await pick(['two.jpg']); F = await ofBox();
+  ok('a pin with no place within 150 m is asked nothing', W3.length === 0 && F === null, JSON.stringify([W3, F])); await p.click('#ph-cancel');
+  await on('my-tree'); await pick(['two.jpg']);
+  ok('an odd find\'s pin keeps its own offer and is not asked this', await ofBox() === null); await p.click('#ph-cancel');
   ok('no script errors', errs.length === 0, JSON.stringify(errs));
   await b.close(); fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails.length ? fails.length + ' FAILED' : 'send photo test passed'); process.exit(fails.length ? 1 : 0);
