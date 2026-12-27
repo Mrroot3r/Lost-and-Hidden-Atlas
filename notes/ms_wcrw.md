@@ -16,7 +16,7 @@ today. The Moses Jordan House photograph's own position is about 390 m from the 
 photograph shows (hip roof with a railed deck), so the photograph's position is taken to be off.
 
 ## Leads
-Places you read about and could not finish. One row each; delete the example row. Leave the table header.
+Places read about and not finished.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
