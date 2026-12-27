@@ -1939,3 +1939,4 @@ skip ar:92000106 20261227T214449 48da gone Grace_Episcopal_Church:_wrecked_by_th
 skip ar:93000964 20261227T214454 48da gone Deadrick_House:_Encyclopedia_of_Arkansas_says_it_had_collapsed_by_about_2013
 skip ar:92000623 20261227T214457 48da gone Missouri_Pacific_depot,_Wynne:_demolished_1993
 skip ar:66000200 20261227T214501 48da onatlas Parkin_mound_site_is_on_the_map_as_parkin-archeological-state-park
+ar:crittenden 20261227T214522 2a96
