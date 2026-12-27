@@ -1951,3 +1951,4 @@ skip ar:09001243 20261227T232044 2a96 notwanted Riverside_International_Speedway
 skip ar:100013483 20261227T232047 2a96 nosource Charles_and_Eula_Brown_House:_no_Register_form_or_record_with_details_could_be_read
 released 20261227T214522 2a96
 ar:lawrence 20261227T232606 b0df
+skip ar:79003432 20261227T232909 bf69 gone Jackson_County_Jail,_Newport:_demolished
