@@ -1953,3 +1953,4 @@ released 20261227T214522 2a96
 ar:lawrence 20261227T232606 b0df
 skip ar:79003432 20261227T232909 bf69 gone Jackson_County_Jail,_Newport:_demolished
 skip ar:00000605 20261227T232912 bf69 gone Phillips_66_station,_Swifton:_lost_to_fire
+skip ar:92000621 20261227T232915 bf69 gone Weldon_depot:_demolished
