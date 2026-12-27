@@ -195,6 +195,63 @@ form._get=lambda u,timeout=90: _R403
 _t,_how,_u=form.state_copy('il','Cave-In-Rock','98000984',form.W)
 ok('Illinois after a 403: says this machine is not let through, not "try again"',_t is None and 'not let through' in _how,_how)
 form._pdf_text=_pt
-ok('a state with no road yet is told which states have one, Illinois among them','Illinois' in form.state_copy('nv','Lovelock Cave','84002073',form.W)[1],form.state_copy('nv','Lovelock Cave','84002073',form.W)[1])
+# ---- notes from the first six unworked counties, December 26, 2026 ----
+# 1. A sheet of captions headed "Description (1 of 11): Front view ..." was taken for the nomination, because the word Description came
+#    eleven times, and the nomination filed after it was never opened (seven Georgia and other listings: 84001159, 84001156 ...).
+CAPS=''.join('Description (%d of 11): %s view; photo- grapher facing northeast. MADE-UP BAPTIST CHURCH AND CEMETERY Near Nowhere, Some County, Georgia Photographer: A. Person Negative filed: Georgia Department of Natural Resources Date: February, 1983 '%(i,('Front','Rear','Side')[i%3]) for i in range(1,12))
+ok('a sheet of captions headed "Description (1 of 11)" is not taken for the nomination',len(CAPS)>1500 and not form.is_form(CAPS))
+ok('so the nomination filed after it is the one kept',form.best_file([('u1',CAPS,'pdf'),('u2',FORM,'pdf')])[0]=='u2' and form.best_file([('u1',CAPS,'pdf'),('u2',FORM,'pdf')])[3] is True)
+ok('a real nomination is still one, whatever its list of photographs is headed',form.is_form(FORM+' '+CAPS) and form.is_form(LONGLOG))
+# 1b. The Georgia courthouses of 1980 were filed as one thematic nomination with a one-page "architectural survey form" for each building.
+#     That page is the whole of what was filed for its courthouse, and at 2,400 characters with none of a long form's headings it was
+#     called "captions only" (80001268 Worth County, 80001113 Macon County).
+SURVEY=('THEMATIC NATIONAL REGISTER NOMINATION - MADE-UP STATE COURTHOUSES ARCHITECTURAL SURVEY FORM Name of Structure: Made-up County Courthouse Location: Courthouse Square, Nowhere Cost: Unknown Date of Construction: 1894 Architect/builder: Unknown Contractor: Unknown DESCRIPTION: Style: Romanesque Facade Material: Brick Condition: Good '+'Sitting on its square, the two story courthouse has four corner pavilions and arched entries. '*20)
+ok('the one-page survey form of a thematic nomination is the form for its building, short as it is',len(SURVEY)<4000 and form.is_form(SURVEY),len(SURVEY))
+ok('a sheet of captions is not let in by that door, whatever it is headed',not form.is_form('THEMATIC NATIONAL REGISTER NOMINATION - MADE-UP STATE COURTHOUSES '+CAPS) and not form.is_form('ARCHITECTURAL SURVEY FORM '+PHOTOS))
+# 2. The record page that is another listing's. 11000237 opened with Port Chicago's title over a place, an architect and years that
+#    belong to a streetcar at Lakewood, Colorado. Asked by number alone, the tool had nothing to hold the page against. Where this
+#    workspace has the Register's own list for a state (cache/nrhp), the number is looked up there first.
+import tempfile as _tf,shutil as _sh
+_T=_tf.mkdtemp(); _here=os.getcwd(); os.chdir(_T)
+try:
+    os.makedirs('cache/nrhp'); _json.dump([{'ref':'11000237','n':'Port Chicago Naval Magazine National Memorial','town':'Concord','county':'Contra Costa'},{'ref':'100007817','n':'Made-up Drive-In','town':'Nowhere','county':'Some'}],open('cache/nrhp/ca.json','w'))
+    ok('a number is looked up in the Register lists this workspace holds',form.listed('11000237')==('ca','Port Chicago Naval Magazine National Memorial') and form.listed('99999999') is None,form.listed('11000237'))
+    RECM='<b>Title:</b> Port Chicago Naval Magazine National Memorial <b>National Register Information System ID:</b> 11000237 <b>Architects:</b> Woeber Car Company <b>Significant Years:</b> 1911 1950 <b>Resource Type:</b> DISTRICT <b>Date Published:</b> 5/2/2011 <b>Parks:</b> National Register of Historic Places <b>Locations:</b> State: Colorado County: Jefferson County Lakewood'
+    class _RecM: status_code=200; text=RECM; content=RECM.encode()
+    _asked=[]; _called=[]; _sc=form.state_copy; _lp=form.living_places
+    form._get=lambda u,timeout=90: (_asked.append(u) or (_RecM if 'AssetDetail' in u else _R404))
+    form.state_copy=lambda *a,**k: (_called.append(a) or (None,'x',None)); form.living_places=lambda *a,**k:(None,'not found')
+    _b=_io.StringIO()
+    with _cl.redirect_stdout(_b): form.look('11000237')
+    _o=_b.getvalue()
+    ok('a record page that is in another state than the Register\'s own list says is not used, and the tool says so',"NOT TO BE USED" in _o and 'California' in _o and 'Colorado' in _o,_o[:500])
+    ok('nothing from that page is printed as a fact about the place: not its architect, not its years','Woeber' not in _o and '1911' not in _o and 'READ: the record' not in _o,_o[:700])
+    ok('its files are left alone too, and the state\'s copy is asked for by the list\'s name',not any('GetAsset' in u or 'pdfhost' in u for u in _asked) and _called and _called[0][0]=='ca' and 'Port Chicago' in _called[0][1],(_asked[:4],_called[:1]))
+    del _asked[:]; del _called[:]; form._get=lambda u,timeout=90: (_asked.append(u) or _R404)
+    class _R200: status_code=200; text='<html>no record</html>'; content=b'x'
+    form._get=lambda u,timeout=90: (_asked.append(u) or (_R200 if 'AssetDetail' in u else _R404)); _b=_io.StringIO()
+    with _cl.redirect_stdout(_b): form.look('100007817')
+    _o=_b.getvalue()
+    ok('a number with no record page is still named from the list, and the state\'s copy is tried by that name','Made-up Drive-In' in _o and _called and _called[0][0]=='ca' and 'not tried (the state or the name is not known' not in _o,_o[:600])
+    os.remove('cache/nrhp/ca.json'); del _called[:]; form._get=lambda u,timeout=90: (_asked.append(u) or (_RecM if 'AssetDetail' in u else _R404)); _b=_io.StringIO()
+    with _cl.redirect_stdout(_b): form.look('11000237')
+    ok('with no list here the known bad number still carries its warning',"CHECK WHAT CAME BACK" in _b.getvalue() and 'Lakewood' in _b.getvalue(),_b.getvalue()[-600:])
+    form.state_copy=_sc; form.living_places=_lp
+finally: os.chdir(_here); _sh.rmtree(_T,ignore_errors=True)
+# 3. Texas keeps its own copies, by the Register's number (atlas.thc.texas.gov/NR/pdfs/<number>/<number>.pdf); the Park Service's copies of
+#    Texas forms met that day were blank stand-ins. From some sessions only the web fetch tool is let through to it.
+class _RPdf: status_code=200; content=b'%PDF-1.4 made up'; text=''
+_asked=[]; _pt2=form._pdf_text; form._pdf_text=lambda b,p:(FORM,'text layer')
+form._get=lambda u,timeout=90: (_asked.append(u) or _RPdf)
+_t,_how,_u=form.state_copy('tx','Old Maverick County Courthouse','80004138',_tf.gettempdir())
+ok('Texas: the state\'s copy is asked for at its own address, by the number alone',_u=='https://atlas.thc.texas.gov/NR/pdfs/80004138/80004138.pdf' and _t==FORM and _asked==[_u],(_u,_asked))
+form._get=lambda u,timeout=90: _R403
+_t,_how,_u=form.state_copy('tx','Old Maverick County Courthouse','80004138',_tf.gettempdir())
+ok('refused from this machine: it says so, names the web fetch tool and gives the address to open',_t is None and 'web fetch' in _how and 'not let through' in _how and str(_u).endswith('/80004138/80004138.pdf'),(_how,_u))
+form._get=lambda u,timeout=90: _R404
+_t,_how,_u=form.state_copy('tx','Old Maverick County Courthouse','80004138',_tf.gettempdir())
+ok('no file there for that number: it says so, and does not call it refused',_t is None and '404' in _how and 'web fetch' not in _how,_how)
+form._pdf_text=_pt2
+ok('a state with no road yet is told which states have one, Illinois and Texas among them','Illinois' in form.state_copy('nv','Lovelock Cave','84002073',form.W)[1] and 'Texas' in form.state_copy('nv','Lovelock Cave','84002073',form.W)[1],form.state_copy('nv','Lovelock Cave','84002073',form.W)[1])
 form._get=_real_get; form.W=_real_w
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)
