@@ -8,7 +8,7 @@
        addresses; each is kept inside the state named at its end, and an address with no state is searched in New York
 Give a house number and a ZIP where you have them; nom.py (OpenStreetMap) is the other route, and often has the
 building's own mapped name."""
-import json,urllib.request,urllib.parse,time,sys,os,re
+import json,urllib.request,urllib.parse,time,sys,os,re,math
 UA={'User-Agent':'lost-hidden-atlas-research/1.0'}
 NYBOX='-75.2,41.6,-73.2,44.3'
 def _state(q):
@@ -28,6 +28,19 @@ def box(q):
     except Exception: return None
     xs=[r[i] for r in rs for i in range(0,len(r),2)]; ys=[r[i] for r in rs for i in range(1,len(r),2)]
     return '%.3f,%.3f,%.3f,%.3f'%(min(xs)-0.05,min(ys)-0.05,max(xs)+0.05,max(ys)+0.05)
+REVERSE=os.environ.get('REVERSE_URL') or 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode'      # the variable: for a test's stand-in
+def reverse(lat,lon,metres=60,timeout=30):
+    """the street address nearest a point -> (address, metres off), or None where there is none within reach; raises when it cannot be
+    asked. Street addresses only: left to itself the service also names a business or a practice, which may be a person's name."""
+    p={'location':'%s,%s'%(lon,lat),'f':'json','distance':int(metres),'featureTypes':'PointAddress,StreetAddress'}
+    j=json.load(urllib.request.urlopen(urllib.request.Request(REVERSE+'?'+urllib.parse.urlencode(p),headers=UA),timeout=timeout))
+    if 'error' in j:
+        e=j['error']
+        if 'Unable to find address' in ' '.join(e.get('details') or []): return None
+        raise RuntimeError(e.get('message') or 'error')
+    a=(j.get('address') or {}).get('Match_addr'); at=j.get('location') or {}
+    if not a: return None
+    return a,math.hypot((at.get('y',lat)-lat)*111320,(at.get('x',lon)-lon)*111320*math.cos(math.radians(lat)))
 def arc(q,ext=NYBOX,n=1):
     p={'SingleLine':q,'f':'json','maxLocations':n,'outFields':'Addr_type,Match_addr'}
     if ext: p['searchExtent']=ext
