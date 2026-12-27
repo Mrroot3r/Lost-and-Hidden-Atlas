@@ -1915,3 +1915,4 @@ skip ar:72000206 20261227T203212 c021 onatlas the_Louisiana_Purchase_survey_mark
 skip ar:99001349 20261227T203216 c021 gone delisted_barn;_an_empty_field_on_the_aerial
 released 20261227T200722 c021
 ar:st.francis 20261227T204215 a19e
+skip ar:84000180 20261227T204520 a952 gone Anderson_Boarding_House:_no_building_left_at_the_listed_spot_on_the_August_2025_aerial_or_the_state_survey
