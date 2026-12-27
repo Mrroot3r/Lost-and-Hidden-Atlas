@@ -114,9 +114,9 @@ brick='no',stars='3'),
 
 N('tupelo-hardware','Tupelo Hardware Company','Tupelo','ms','shop','standing',34.25769,-88.70357,'exact','open','walk','','1941',
 'A three-story hardware store put up in 1941, the home since 1942 of a business George Booth founded in 1926. It is best known for '
-'selling a ten-year-old Elvis Presley his first guitar.',
+'selling a young Elvis Presley his first guitar: the state inventory says he was ten, and a plaque at the store dates it to 1946.',
 look='A tall red brick front with a stepped parapet and the company name across it, a little Art Moderne styling and projecting shop '
-'windows between two doorways.',
+'windows between two doorways. Pictures from 2011 show wooden floors, tall shelving and an upstairs railing inside.',
 accn='114 West Main Street. A working shop; go in during business hours.',
 links=[MD(18281),DIST(243,'Downtown Tupelo')],
 brick='yes',bcol='red',hours='?',stars='3'),
