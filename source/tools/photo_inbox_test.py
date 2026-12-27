@@ -170,10 +170,18 @@ ok('a file that is not the one its row means is refused, and nothing is saved', 
 PICS['f-near'] = jpeg((15, 80, 200)); ROWS.append(row(11, '2026-07-01T09:00:00Z', '', 'Photo spot', 42.65, -73.76, 'Example Walker', 'f-near')); ID['f-near'] = sha(PICS['f-near'])[:12]
 run('list'); LOOKED.clear(); r = run('fetch', ID['f-near']); out = r.stdout
 ok('fetching lists the buildings round the point it was sent from, by name and street address', r.returncode == 0 and 'Example Cottage' in out and '8 Example Street' in out and 'The Old Exchange' in out and 'within 60 m' in out, r.all)
-ok('nearest first, each with how far off it is', 0 < out.find('Example Watering Trough') < out.find('Example Cottage') < out.find('The Old Exchange') and '  20 m  ' in out, out)
+ok('nearest first, each with how far off it is', 0 < out.find('Example Watering Trough') < out.find('Example Cottage') < out.find('The Old Exchange') and '  20 m N ' in out, out)
+# A live trial, December 27, 2026 (the owner: "sometimes you're shooting from across the street"): from 35 m off two Albany houses, on each
+# of four sides, the building was in the list every time and first in it only half the time, and the nearest street address was a
+# neighbour's in four tries of eight. So each line says which way the thing lies from the point, and the address says whose it is.
+import re as _re
+ok('and which way it lies from the point: the cottage to the north, the trough to the south, number 10 to the east', bool(_re.search(r'20 m N +"Example Cottage"', out)) and bool(_re.search(r'10 m S +"Example Watering Trough"', out)) and bool(_re.search(r' m E +number 10', out)), out)
+ok('the address is called what it is, the one nearest where the sender stood, with which way it lies', 'nearest street address to where the sender stood: 8 Example St, Albany, New York, 12203' in out and bool(_re.search(r'\(20 m N\)', out)), out)
+ok('and it warns that from across a street that is often a neighbour\'s, and that the picture decides', 'across a street' in out and 'picture decides' in out, out)
+ok('the address lookup asks for street addresses only, so that no business or practice, which may be a person\'s name, comes back', any(q.get('featureTypes') == 'PointAddress,StreetAddress' for p, q, h in LOOKED if p == '/rev'), [q for p, q, h in LOOKED if p == '/rev'])
 ok('a house with a number and no name is listed by its number', any('number 10' in l for l in out.split('\n')), out)
 ok('what has neither a name nor an address is counted, not listed: a crossing is not a building', '1 more building with no name or address' in out and 'crossing' not in out and 'zebra' not in out, out)
-ok('and the nearest street address is given', 'nearest street address: 8 Example St, Albany, New York, 12203' in out, out)
+ok('and the nearest street address is given', '8 Example St, Albany, New York, 12203' in out, out)
 b = [q for p, q, h in LOOKED if 'Buildings' in p]; x0, y0, x1, y1 = [float(v) for v in b[0]['geometry'].split(',')] if b else (0, 0, 0, 0)
 ok('asked about the row\'s own position, 60 m round it', bool(b) and abs((y0 + y1) / 2 - 42.65) < 1e-6 and abs((x0 + x1) / 2 + 73.76) < 1e-6 and abs((y1 - y0) / 2 * 111320 - 60) < 0.5, b)
 ok('nothing about the sender or the review key goes to the lookup', bool(LOOKED) and not any(w in json.dumps(LOOKED) for w in (KEY, 'Example Walker', ID['f-near'], sha(PICS['f-near']))), LOOKED)
@@ -185,7 +193,7 @@ ok('a service that refuses is a failed lookup too, not an empty answer', r.retur
 MAPS.update(layers='refuse', rev='ok'); r = run('fetch', ID['f-near'])
 ok('the address still comes when only the map layers fail', r.returncode == 0 and r.stdout.count('lookup failed') == 1 and '8 Example St,' in r.stdout, r.all)
 MAPS.update(layers='ok', rev='none'); r = run('fetch', ID['f-near'])
-ok('where there is no street address it says so, and that is not a failure', r.returncode == 0 and 'no street address' in r.stdout and 'lookup failed' not in r.stdout and 'Example Cottage' in r.stdout, r.all)
+ok('where there is no street address it says so, and that is not a failure', r.returncode == 0 and 'no street address' in r.stdout and 'lookup failed' not in r.stdout and 'Example Cottage' in r.stdout and 'across a street' not in r.stdout, r.all)
 MAPS.update(layers='ok', rev='ok')
 PICS['f-nopos'] = jpeg((200, 80, 15)); ROWS.append(row(12, '2026-07-01T10:00:00Z', '', 'Photo spot', '', '', 'Example Walker', 'f-nopos')); ID['f-nopos'] = sha(PICS['f-nopos'])[:12]
 run('list'); LOOKED.clear(); r = run('fetch', ID['f-nopos'])

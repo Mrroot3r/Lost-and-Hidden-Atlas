@@ -30,7 +30,7 @@ def box(q):
     return '%.3f,%.3f,%.3f,%.3f'%(min(xs)-0.05,min(ys)-0.05,max(xs)+0.05,max(ys)+0.05)
 REVERSE=os.environ.get('REVERSE_URL') or 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode'      # the variable: for a test's stand-in
 def reverse(lat,lon,metres=60,timeout=30):
-    """the street address nearest a point -> (address, metres off), or None where there is none within reach; raises when it cannot be
+    """the street address nearest a point -> (address, metres off, (lat, lon) of the address), or None where there is none within reach; raises when it cannot be
     asked. Street addresses only: left to itself the service also names a business or a practice, which may be a person's name."""
     p={'location':'%s,%s'%(lon,lat),'f':'json','distance':int(metres),'featureTypes':'PointAddress,StreetAddress'}
     j=json.load(urllib.request.urlopen(urllib.request.Request(REVERSE+'?'+urllib.parse.urlencode(p),headers=UA),timeout=timeout))
@@ -40,7 +40,7 @@ def reverse(lat,lon,metres=60,timeout=30):
         raise RuntimeError(e.get('message') or 'error')
     a=(j.get('address') or {}).get('Match_addr'); at=j.get('location') or {}
     if not a: return None
-    return a,math.hypot((at.get('y',lat)-lat)*111320,(at.get('x',lon)-lon)*111320*math.cos(math.radians(lat)))
+    return a,math.hypot((at.get('y',lat)-lat)*111320,(at.get('x',lon)-lon)*111320*math.cos(math.radians(lat))),(at.get('y',lat),at.get('x',lon))
 def arc(q,ext=NYBOX,n=1):
     p={'SingleLine':q,'f':'json','maxLocations':n,'outFields':'Addr_type,Match_addr'}
     if ext: p['searchExtent']=ext

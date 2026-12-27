@@ -14,7 +14,7 @@
 list   the photos nobody has dealt with yet, the owner's own first (signed by his phone), then known contributors, then the rest.
 fetch  brings one picture to research/photos_in/<id>.jpg and says three things about it: that the file is the one its row means
        (its hash), whose signature it carries if any, and what picture the place has now. Then it lists what stands within 60 m of
-       the point it was sent from: the nearest street address (ArcGIS) and the buildings and named things OpenStreetMap has there,
+       the point it was sent from: the nearest street address (ArcGIS) and the buildings and named things OpenStreetMap has there, each with which way it lies,
        so that whoever looks is not left with bare coordinates (the owner had only dropped a pin and sent, December 26, 2026). A
        lookup that fails is said and does not stop the fetch. Only the position is sent to those two services, nothing of the
        sender's. Then LOOK at the picture with the Read tool.
@@ -127,6 +127,13 @@ def signed(r, K):
 AROUND = 60      # metres: how far round the sending point fetch looks
 AROUND_LAYERS = ('Buildings', 'POIs', 'Amenities', 'Tourism', 'Shops')
 
+def _way(lat, lon, la2, lo2, d):
+    """which way a thing lies from a point, in eight directions; 'at' when it stands on the point itself"""
+    import math
+    if d < 5: return 'at'
+    b = math.degrees(math.atan2((lo2 - lon) * math.cos(math.radians(lat)), la2 - lat)) % 360
+    return ('N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW')[int((b + 22.5) // 45) % 8]
+
 def around(r):
     """the lines that say what stands round the point a photo was sent from; none for a row with no position"""
     try: lat, lon = round(float(r['lat']), 6), round(float(r['lon']), 6)
@@ -136,7 +143,12 @@ def around(r):
     out = ['   sent from %s, %s. What stands within %d m of that point (the street address from ArcGIS; the rest from OpenStreetMap, measured to the middle of each):' % (lat, lon, AROUND)]
     try:
         a = geo.reverse(lat, lon, AROUND, timeout=20)
-        out.append('      nearest street address: %s  (%d m)' % (a[0], round(a[1])) if a else '      no street address within %d m' % AROUND)
+        # A live trial (December 27, 2026): from 35 m off two houses, on each of four sides, this address was a neighbour's in four tries
+        # of eight, and the house was in the list below every time but first in it only half the time. So the line says whose address it
+        # is, and every line says which way the thing lies from where the sender stood.
+        if a: out += ['      nearest street address to where the sender stood: %s  (%d m %s)' % (a[0], round(a[1]), _way(lat, lon, a[2][0], a[2][1], a[1])),
+                      '      From across a street that is often a neighbour\'s, not the building in the picture: the picture decides.']
+        else: out.append('      no street address within %d m' % AROUND)
     except Exception as e: out.append('      the address lookup failed (%s)' % str(e)[:80])
     seen = {}; bare = 0; failed = ''
     for ly in AROUND_LAYERS:
@@ -156,9 +168,9 @@ def around(r):
                 if t.get(k) and t[k] != 'yes': words.append('%s=%s' % (k, t[k]))
             if t.get('start_date'): words.append('built %s' % t['start_date'])
             key = (name or old or num + ' ' + street).lower()      # a church is often both a building and an amenity
-            if key not in seen or d < seen[key][0]: seen[key] = (d, '  '.join(words)[:200])
+            if key not in seen or d < seen[key][0]: seen[key] = (d, _way(lat, lon, at[0], at[1], d), '  '.join(words)[:200])
     found = sorted(seen.values())
-    out += ['      %4d m  %s' % (round(d), w) for d, w in found[:15]]
+    out += ['      %4d m %-2s  %s' % (round(d), way, w) for d, way, w in found[:15]]
     if len(found) > 15: out.append('      and %d more named or numbered, farther off' % (len(found) - 15))
     if bare: out.append('      and %d more building%s with no name or address' % (bare, '' if bare == 1 else 's'))
     if failed: out.append('      the map lookup failed (%s). The photo is fetched all the same; ask again with:  python3 tools/osmnear.py %s %s %d buildings' % (failed, lat, lon, AROUND))
