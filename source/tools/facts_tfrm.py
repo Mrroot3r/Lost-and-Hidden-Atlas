@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'airy-mount-barn-burnet':{'material':('stone', 'The state marker text calls it a stone barn')},
+ 'badger-building-burnet':{'material':('limestone', 'The state marker text'), 'now':('Winery tasting room', 'Wine Industry Advisor, September 16, 2019')},
+ 'bertram-depot':{'material':('wood', 'The Austin Steam Train Association: built entirely of wood')},
+ 'brandt-badger-house-marble-falls':{'material':('granite', 'The state marker text')},
+ 'briggs-state-bank':{'material':('limestone; brick', 'The state marker text')},
+ 'buchanan-dam-tx':{'cost':('$7,093,098', 'The Living New Deal page gives this as the estimated construction cost; the whole project 8,298,957 dollars'), 'workers':('1800', 'The state marker of 2023, on the Historical Marker Database: about 1,800 jobs')},
+ 'christian-matern-house-marble-falls':{'style':('Queen Anne', 'SAH Archipedia and the state marker text')},
+ 'crownover-chapel-fairland':{'material':('stone', 'The state marker text and Texas Escapes')},
+ 'early-oatmeal-school':{'material':('limestone', 'The state marker text'), 'now':('Church', 'The state marker text')},
+ 'fort-croghan-burnet':{'built_as':('Army post', 'The state marker text on the Historical Marker Database'), 'now':('Museum', "The museum's own page")},
+ 'globe-theatre-bertram':{'style':('Art Deco', 'Cinema Treasures')},
+ 'henry-thomas-lodge-smithwick':{'built_as':('Store', 'The state marker text: a store below, the lodge upstairs from 1876'), 'masonic':('lodge', 'The state marker text')},
+ 'highway-29-truss-bridge-inks-lake':{'cost':('$188,000', 'The Living New Deal page gives a total of about 188,000 dollars'), 'material':('steel', 'The Living New Deal page: four steel truss spans and eleven steel I-beam approach spans')},
+ 'marble-falls-1910-post-office':{'material':('concrete', 'The state marker text: poured concrete')},
+ 'marble-falls-calaboose':{'material':('concrete', 'Tiny Texas Jails: poured-in-place concrete')},
+ 'old-granite-school-marble-falls':{'built_as':('University', 'The state marker text: built for the Marble Falls Alliance University'), 'material':('granite', 'The state marker text'), 'now':('Museum', "The museum's own page")},
+ 'otto-ebeling-house-marble-falls':{'style':('Eastlake Victorian', 'The state marker text')},
+ 'rocky-rest-burnet':{'material':('stone; log', 'The state marker text: hand-hewn stone and logs')},
+ 'roper-hotel-marble-falls':{'material':('brick', 'The National Register form')},
+ 'russell-fork-truss-bridge-bertram':{'material':('iron', 'The state marker text')},
+ 'vandeveer-building-burnet':{'built_as':('Store with a Masonic hall above', 'The state marker text'), 'masonic':('lodge', 'The state marker text: Valley Lodge No. 175 met upstairs from 1855 to 1969'), 'material':('stone', 'The state marker text: native stone')},
+}
