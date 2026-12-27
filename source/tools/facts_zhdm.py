@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bank-of-osceola-ar':{'material':('brick; stone', 'Encyclopedia of Arkansas')},
+ 'burdette-school-gymnasium-ar':{'fire':('2015-09-20 burned', 'Encyclopedia of Arkansas and Arkansas Democrat-Gazette, 2015')},
+ 'faulkner-county-jail-conway-ar':{'cost':('$2,300', 'National Register form: the bid for completing the building'), 'material':('brick; stucco', 'National Register form and SAH Archipedia'), 'now':('museum', "Faulkner County's museum page: the museum is in the old jail")},
+ 'florida-brothers-building-osceola-ar':{'material':('limestone', 'Encyclopedia of Arkansas: Indiana limestone'), 'now':('law office', 'Encyclopedia of Arkansas'), 'style':('Art Deco', 'National Register form')},
+ 'greyhound-bus-station-blytheville-ar':{'material':('glass', 'National Register form: walls covered in Vitrolux structural glass'), 'style':('Art Moderne', 'National Register form and SAH Archipedia')},
+ 'herman-davis-memorial-manila-ar':{'height':('25 ft', 'National Register form'), 'material':('granite', 'National Register form')},
+ 'keiser-school-ar':{'material':('brick; concrete', 'National Register form'), 'style':('Collegiate Gothic', 'National Register form')},
+ 'kress-building-blytheville-ar':{'cost':('$100,000', 'National Register form: about 100,000 dollars'), 'material':('brick; terracotta', 'National Register form: cream brick and glazed terra cotta'), 'now':('museum', 'City of Blytheville page'), 'style':('Art Deco', 'National Register form')},
+ 'lake-city-lift-span-st-francis-river-ar':{'material':('steel; concrete', 'National Register form')},
+ 'leachville-depot-ar':{'material':('wood', 'National Register form: novelty siding')},
+ 'manila-depot-ar':{'material':('wood', 'National Register form: board and batten'), 'now':('museum', 'Encyclopedia of Arkansas')},
+ 'minaret-manor-osceola-ar':{'material':('brick; limestone', 'National Register form'), 'style':('Tudor Revival; Late Gothic Revival', 'National Register form')},
+ 'old-huntington-jail-ar':{'material':('stone', 'National Register form')},
+ 'old-scott-county-jail-waldron-ar':{'material':('stone; concrete', 'National Register form: native stone later covered in concrete')},
+ 'old-sebastian-county-jail-greenwood-ar':{'material':('stone', 'National Register form'), 'now':('museum', 'City of Greenwood page')},
+ 'old-sharp-county-courthouse-hardy-ar':{'fire':('1974 damaged', 'Democrat-Gazette postcard column, 2021, and Encyclopedia of Arkansas'), 'material':('stone', 'Encyclopedia of Arkansas: native stone')},
+ 'osceola-post-office-city-hall-ar':{'built_as':('post office', 'National Register form'), 'cost':('$55,000', 'National Register form'), 'now':('city hall', 'Wikipedia article on the building')},
+ 'planters-bank-osceola-ar':{'material':('brick', 'Encyclopedia of Arkansas')},
+ 'roy-wilson-house-delta-school-ar':{'built_as':('house', 'National Register form'), 'material':('brick', 'National Register form'), 'now':('school', 'National Register form'), 'style':('Tudor Revival', 'National Register form')},
+ 'us-61-arch-arkansas-missouri':{'height':('15 ft', 'National Register form: approximately fifteen feet'), 'material':('concrete', 'National Register form')},
+ 'wilson-community-house-ar':{'built_as':('school and church', 'National Register form'), 'material':('wood', 'National Register form: weatherboard'), 'style':('Colonial Revival', 'National Register form')},
+ 'wilson-tudor-company-town-ar':{'style':('Tudor Revival', 'National Register form')},
+}
