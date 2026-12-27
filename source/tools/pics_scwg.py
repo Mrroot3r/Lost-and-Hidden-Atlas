@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bankhead-street-old-house-new-albany':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bratton-tate-house-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'cleveland-street-arp-church-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'coca-cola-bottling-plant-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'cotton-row-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'downtown-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bankhead_Street_in_New_Albany%2C_Mississippi%27s_downtown_business_and_historic_district_05.jpg/960px-Bankhead_Street_in_New_Albany%2C_Mississippi%27s_downtown_business_and_historic_district_05.jpg', 900, 598, 'Timberwolf62', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bankhead_Street_in_New_Albany,_Mississippi%27s_downtown_business_and_historic_district_05.jpg', '2026-12-27', 'name'),
+ 'first-baptist-church-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'first-methodist-church-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'halls-chapel-cme-new-albany':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'henderson-building-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'masonic-temple-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'merchants-farmers-bank-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/New_Albany_City_Hall_-_panoramio.jpg/960px-New_Albany_City_Hall_-_panoramio.jpg', 900, 675, 'Matthew Nichols', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:New_Albany_City_Hall_-_panoramio.jpg', '2026-12-27', 'pin'),
+ 'new-albany-cemetery':('', '2026-12-27', "looked: a marker and other towns' cemeteries only", 3),
+ 'oak-grove-chapel-new-albany':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-city-hall-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'old-post-office-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'old-tallahatchie-river-bridge-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Abandoned_Old_Hwy_15_Bridge_-_panoramio.jpg/960px-Abandoned_Old_Hwy_15_Bridge_-_panoramio.jpg', 900, 675, 'Matthew Nichols', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Abandoned_Old_Hwy_15_Bridge_-_panoramio.jpg', '2026-12-27', 'pin'),
+ 'old-union-county-jail-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'railroad-boarding-house-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'schwabe-shirt-factory-new-albany':('', '2026-12-27', 'looked: the candidates are other buildings or other towns', 3),
+ 'wilbanks-house-new-albany':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
