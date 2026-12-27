@@ -86,7 +86,7 @@ try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Obj
 function sortMove(){ if(!U.ui.sortStars&&(!U.ui.sort||U.ui.sort==='time')) U.ui.sort='stars'; U.ui.sortStars=1; }
 sortMove();
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,pinGrow:2,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,starNear:8,starTap:14,pinGrow:2,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -1146,7 +1146,7 @@ function drawScale(){ if(!map) return; if(drawScale.c) map.removeControl(drawSca
 /* send the recorder's settings to the phone; it reads them when a recording starts and when a mark is dropped */
 function pushPrefs(){ if(NATIVE) AT.call('configure',{units:pref('units'),step:STEP(),every:({fine:1000,normal:2000,coarse:5000})[pref('detail')]||2000,buzz:!!pref('buzz'),blend:!!pref('blend')}).catch(()=>{}); }
 function setPref(k,v){ if(!U.set) U.set={}; U.set[k]=v; dlog('set',k+'='+JSON.stringify(v)); saveNow(); applyTheme(); drawScale(); pushPrefs();
-  if(k==='cluster'||k==='heat'||k==='heatFrom'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize'||k==='starOut'||k==='starFar') syncMarkers();
+  if(k==='cluster'||k==='heat'||k==='heatFrom'||k==='dots'||k==='dotsFrom'||k==='dotsTiny'||k==='clusPx'||k==='pinLook'||k==='iconFrom'||k==='iconSize'||k==='starOut'||k==='starFar'||k==='starNear'||k==='starTap') syncMarkers();
   if(k==='offPlaces'){ if(v) offMore(); else F.off=false; refresh(); }
   if(k==='pinLook'||k==='dots'){ if(view==='list') renderList(); else if(view==='detail'&&sel) renderDetail(sel); }      /* the marks in the lists follow the look of the pins (dot()) */
   if(k==='nativeLeads'){ if(v&&LEADS) leadsMore(); drawLeads(); NM.ver++; NM.cand=null; NM.in.clear(); nmPush(true); if(view==='near') nmDraw(true); }
@@ -1187,6 +1187,8 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     pick('dotsTiny','Pins seen from far out are',[[55,'Tiny'],[70,'Small'],[85,'Medium'],[100,'Full size']],'From the 20-mile view out. Closer in, pins are always their usual size.'),
     pick('starOut','Places with 4 and 5 stars, seen from far out',[[0,'Not at all larger'],[80,'Small icons'],[100,'Icons'],[130,'Large icons']],'Where the pins have become dots, a place with 4 or 5 stars is still drawn as the icon of its kind, a 5 larger than a 4, so the best places stand out. Every other place is still shown.'),
     pick('starFar','Out of the bubbles come',[[0,'Places with 5 stars']].concat((KM()?[[6,'100 km'],[5,'300 km']]:[[6,'100 mi'],[5,'200 mi']]).map(c=>[c[0],'4 stars too, as far out as '+c[1]]),[[3,'4 stars too, at every distance']]),'A place with 5 stars keeps a pin of its own beside the numbered bubbles. Places with 4 stars can too: there are many of them, so from far out they crowd the map.'),
+    pick('starNear','They stay larger as near as',[[0,'Only where the pins are dots']].concat((KM()?[[8,'30 km'],[9,'20 km']]:[[8,'20 mi'],[9,'10 mi']]).map(c=>[c[0],'The '+c[1]+' view'])),'Closer in than the dots every pin is an icon again. A place with 4 or 5 stars is still drawn larger there, as near as this. The distance is what the scale bar reads; by latitude it may read a little more.'),
+    pick('starTap','A finger may miss one of them by',[[8,'A little'],[14,'More'],[22,'A finger\u2019s width']],'A larger pin is a larger thing to tap. A tap on it opens it, though a dot lies nearer under the finger, and a tap this far outside its edge still opens it.'),
     pick('pinGrow','While the map zooms in, pins grow',[[1,'Not at all'],[1.5,'By half'],[2,'To twice their size'],[3,'To three times their size']],'Under two fingers, or while the map flies to a place, the pins grow with the map and are their own size again when it rests. This is where they stop growing.'));
   dotsTog.querySelector('input').addEventListener('change',e=>{ dotsMore.hidden=!e.target.checked; });
   /* the heat map and where it starts: the distance is shown only while the switch is on, so Settings is no longer with it off */
@@ -2798,7 +2800,10 @@ const iconSize=()=>Math.max(14,Math.min(30,+pref('iconSize')||22));
    (pinsPicture), where the pins have become dots or the numbered bubbles have taken over, a place with 4 or 5 stars is still drawn as
    the icon of its kind, larger than a dot and over the dots, a 5 larger than a 4; every other place is drawn as before. A 5 also keeps
    a pin of its own beside the bubbles (clusterPlan), and a 4 does from the zoom Settings names (starFar, none to begin with: at the
-   100-mile view some 280 of them are in sight on a phone). How large is a setting too (starOut, percent; 0: not at all).
+   100-mile view some 280 of them are in sight on a phone). How large is a setting too (starOut, percent; 0: not at all). One view
+   closer than the dots, where every pin is an icon again, they are still drawn larger (the owner, December 27, 2026: "they should
+   stay bigger down to like at least the 30-mile zoom"; starNear, the zoom they stay larger down to, 8 to begin with: the view the
+   scale bar reads 20 or 30 mi at, by latitude).
    starLift(): 4 or 5 for a place that is lifted, else 0. STARPX: its width on the screen at 100 percent. Not for the reader's own
    places, which have no rating, nor with the old look ("Stars and dots"), which has no icons. */
 const STARPX={4:15,5:21};
@@ -2993,7 +2998,7 @@ function pinsPicture(list,mag,pad,cls,pane,reuse,tiny,discs,look,size){ const t0
   /* where each place falls on the picture: the map's own sum (latLngToLayerPoint), written out, because asking the map 5,000 times made 5,000 points to throw away */
   const zz=map.getZoom(), sc=256*Math.pow(2,zz), po=map.getPixelOrigin(), ox=po.x+nw.x, oy=po.y+nw.y, D=Math.PI/180;
   const t1=performance.now(), vq=vb.pad(0.06), bS=vq.getSouth(), bN=vq.getNorth(), bW=vq.getWest(), bE=vq.getEast(), MV=U.moved;      /* most places are nowhere near: they are left out by their degrees, before any sum */
-  const lifting=look==='dot'||(look==='icon'&&!!(discs&&discs.length));      /* zoomed out: the pins are dots, or the bubbles are showing (starLift) */
+  const lifting=look==='dot'||(look==='icon'&&(!!(discs&&discs.length)||zz<=(+pref('starNear')||0)));      /* zoomed out: the pins are dots, or the bubbles are showing, or the view is no nearer than Settings says the best stay larger (starLift, starNear) */
   for(let i=0;i<list.length;i++){ const t=list[i], m=MV[t.id], la=m?m[0]:t.lat, lo=m?m[1]:t.lon; if(la<bS||la>bN||lo<bW||lo>bE) continue; const sn=Math.sin(Math.max(-85.0511287798,Math.min(85.0511287798,la))*D);
     const x=Math.round(sc*(lo/360+0.5))-ox, y=Math.round(sc*(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI)))-oy; if(x<-edge||y<-edge||x>w+edge||y>h+edge) continue;
     const lf=lifting?starLift(t):0;
@@ -3055,12 +3060,19 @@ function dotsOff(){ if(dotSt){ dotSt.cv.remove(); dotSt=null; } dotList=[]; dotD
 function dotsMove(){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()||Date.now()-d.at<250) return; if(!L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds())) dotsPaint(1); }
 /* the painted pin under a point of the map's box, or null: the nearest middle within a finger's reach (less for a mouse), and of two as
    near as each other the one painted on top. Only while the picture is true to the map: not half way through a zoom. */
+/* A larger pin is a larger thing to tap (the owner, December 27, 2026: "We have the higher rated icons bigger while they're zoomed
+   out. They are not easier to click though"). Every pin had one reach, measured to its middle, so a dot under the rim of a lifted
+   place took a tap on that place. A lifted place (the fourth number of its point: how wide it was drawn) now reaches to its own
+   edge and starTap pixels beyond it (Settings; 14 to begin with, 5 for a mouse), and each pin is judged by how far the tap is from
+   it as a share of its own reach: at the same distance the larger pin wins, and a tap right on a dot's middle is still the dot. */
+const liftReach=q=>q[3]/2+(finePointer()?5:Math.max(0,+pref('starTap')||0));
 function dotAt(cp){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()) return null;
-  const lp=map.containerPointToLayerPoint(cp), x=lp.x-d.nw.x, y=lp.y-d.nw.y, R=finePointer()?(d.far?8:11):(d.far?16:20); let best=null, bd=R*R+1;
-  for(let i=0;i<d.pts.length;i++){ const q=d.pts[i], e=(q[1]-x)*(q[1]-x)+(q[2]-y)*(q[2]-y); if(e<=bd){ bd=e; best=q; } }
+  const lp=map.containerPointToLayerPoint(cp), x=lp.x-d.nw.x, y=lp.y-d.nw.y, R=finePointer()?(d.far?8:11):(d.far?16:20); let best=null, bs=1.000001;
+  for(let i=0;i<d.pts.length;i++){ const q=d.pts[i], Rq=q[3]?Math.max(R,liftReach(q)):R, e=((q[1]-x)*(q[1]-x)+(q[2]-y)*(q[2]-y))/(Rq*Rq); if(e<=bs){ bs=e; best=q; } }
   return best?(byId(best[0])||null):null; }
-/* the lifted place (starLift) under a point, or null: it is painted over the bubbles, on the rim of one it would lie under, so it is
-   asked before them, within its own width and a little more; a tap on a bubble's number is farther from it than that */
+/* the lifted place (starLift) under a point, or null: it is painted over the bubbles, on the rim of one it would lie under, and over the
+   dots and the other icons, so it is asked before any of them, within its own width and a little more; a tap on a bubble's number
+   is farther from it than that. A tap farther off, outside every bubble, is weighed against the other pins by dotAt(). */
 function liftAt(cp){ const d=dotSt; if(!d||d.mag!==1||d.z0!==map.getZoom()) return null; const lp=map.containerPointToLayerPoint(cp), x=lp.x-d.nw.x, y=lp.y-d.nw.y; let best=null, bd=1e9;
   for(let i=0;i<d.pts.length;i++){ const q=d.pts[i]; if(!q[3]) continue; const R=Math.max(12,q[3]/2+5), e=(q[1]-x)*(q[1]-x)+(q[2]-y)*(q[2]-y); if(e<=R*R&&e<=bd){ bd=e; best=q; } }
   return best?(byId(best[0])||null):null; }
@@ -3081,13 +3093,13 @@ function dotHover(s,disc){ const id=s?s.id:disc?'disc '+disc.x+','+disc.y:''; if
 let dotTap={id:'',t:0};
 function dotsListen(){ const box=map.getContainer(), at=ev=>{ const r=box.getBoundingClientRect(); return L.point(ev.clientX-r.left,ev.clientY-r.top); };
   const mine=ev=>!!dotSt&&!(ev.target&&ev.target.closest&&ev.target.closest('.leaflet-marker-icon,.leaflet-control,.leaflet-popup,.leaflet-tooltip'))&&!(spotting||asking||pickingHome||adding);
-  box.addEventListener('click',ev=>{ if(!mine(ev)||(map.dragging&&map.dragging.moved&&map.dragging.moved())) return; const pt=at(ev), up=dotSt&&dotSt.discs.length?liftAt(pt):null, dc=up?null:discAt(pt), s=up||(dc?null:dotAt(pt)); if(!dc&&!s) return;
+  box.addEventListener('click',ev=>{ if(!mine(ev)||(map.dragging&&map.dragging.moved&&map.dragging.moved())) return; const pt=at(ev), up=dotSt?liftAt(pt):null, dc=up?null:discAt(pt), s=up||(dc?null:dotAt(pt)); if(!dc&&!s) return;
     ev.stopPropagation(); const now=Date.now(), id=dc?'disc':s.id, twice=dotTap.id===id&&now-dotTap.t<350; dotTap={id:id,t:now}; map.closePopup();
     if(dc){ if(twice) dblGroup(L.latLngBounds([dc.c.a,dc.c.c],[dc.c.b,dc.c.d]),discLL(dc)); else discTap(dc.c,discLL(dc)); return; }
     if(twice){ const p=pos(s); dblPin(L.latLng(p.lat,p.lon)); } else select(s,false); },true);
   box.addEventListener('dblclick',ev=>{ if(mine(ev)&&(dotTap.id&&Date.now()-dotTap.t<500||discAt(at(ev))||dotAt(at(ev)))) ev.stopPropagation(); },true);      /* the second click above has done it */
   let wait=false; box.addEventListener('mousemove',ev=>{ if(!dotSt){ if(dotTipId) dotHover(null); return; } if(wait||!finePointer()) return; wait=true;
-    requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), up=dotSt.discs.length?liftAt(pt):null, dc=up?null:discAt(pt); dotHover(up||(dc?null:dotAt(pt)),dc); }); });
+    requestAnimationFrame(()=>{ wait=false; if(!dotSt||dragging||!mine(ev)){ dotHover(null); return; } const pt=at(ev), up=liftAt(pt), dc=up?null:discAt(pt); dotHover(up||(dc?null:dotAt(pt)),dc); }); });
   box.addEventListener('mouseleave',()=>dotHover(null)); }
 try{ window.__atlasDotsTest={shut:()=>deselect(),pref:pref,time:()=>{ const a=performance.now(); syncMarkers(); const b=performance.now(); dotsPaint(1); return [Math.round(b-a),Math.round(performance.now()-b)]; }}; window.__atlasDots=()=>{ const d=dotSt; if(!d) return null; const c=q=>{ const lp=L.point(q[1]+d.nw.x,q[2]+d.nw.y), cp=map.layerPointToContainerPoint(lp); return [q[0],cp.x,cp.y,q[3]||0]; };
   return {n:d.pts.length,tiny:d.tiny,look:d.look,pts:d.pts.map(c),discs:d.discs.map(q=>{ const cp=map.layerPointToContainerPoint(L.point(q.x+d.nw.x,q.y+d.nw.y)); return {x:cp.x,y:cp.y,n:q.c.ids.length,r:q.r}; }),nw:[d.nwLL.lat,d.nwLL.lng],z0:d.z0,mag:d.mag,grow:d.grow,growMax:pinGrow(),w:d.w,covers:L.latLngBounds(d.nwLL,d.seLL).contains(map.getBounds()),stamps:stamps.size,ms:d.ms,
@@ -4172,6 +4184,7 @@ const TRY=[
   {id:'photo-of',since:'0.1.362',what:'A photo from one of your own pins: say which place it shows',how:'Open a pin of your own that stands near a place the Atlas has (a photo spot from a walk will do) and send a photo from it: "Send a photo" on its page, or "Send to the Atlas" on a walk photo\u2019s card. The box now asks which place the photo shows: the places within about 500 feet, nearest first, and "A place that is not on the Atlas yet". The nearest is already chosen when it is very near. Check that it offers the right buildings, pick one and send.'},
   {id:'star-pins',since:'0.1.354',what:'The best places stand out from far off',how:'Zoom out until the scale bar reads 50 mi: the pins are dots, but a place with four or five stars is still drawn as the icon of its kind, a five larger. Zoom out once more, to the numbered bubbles: a five keeps its icon on the edge of a bubble (Bannerman\u2019s Castle, on the Hudson above New York), and a tap on it opens it. Every other place is still there, as a dot or in a bubble. Settings, "Pins and bubbles: sizes and distances", has how large they are drawn, and whether places with four stars leave the bubbles too.'},
   {id:'bug-report',since:'0.1.355',what:'Report a bug',how:'Settings (More under the map, then the gear), "Report a bug": type a sentence about something that went wrong. A line under the box shows what goes with it: the version, the device, the screen and the settings you changed, and never where you are. "Send it" opens the form with it filled in; nothing is sent until you press Submit there.'},
+  {id:'star-tap',since:'0.1.369',what:'The bigger pins are easier to tap, and stay bigger one view closer',how:'Zoom out until the scale bar reads 50 mi and tap a larger pin a little off its middle, or on its edge beside a dot: it should open, not the dot. Then zoom in one step (20 or 30 mi on the scale bar): places with four or five stars should still be drawn larger than the icons round them. Both can be changed in Settings, under Map, in \u201cPins and bubbles: sizes and distances\u201d.'},
   {id:'kinds-seven',since:'0.1.364',what:'Seven more kinds with icons of their own',how:'Farms and ranches (a barn and silo), covered bridges (a roofed bridge), mills (a water wheel), mines and quarries (a pick and hammer), breweries and distilleries (a barrel), fire stations (a hydrant) and synagogues (a six-pointed star). Look at Lancaster County, Pennsylvania or Parke County, Indiana for covered bridges, and at any mill town. In Filters, "Houses & bridges", "Industry", "Civic" and "Churches" each open a row that narrows to them. Tell me which icons you would redraw.'},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
   {id:'kept-photos',since:'0.1.282',what:'A kept pin keeps its photos',how:'Record a short walk with a photo, name the photo\u2019s pin, then delete the walk. The pin should still show its photo.',app:1},
