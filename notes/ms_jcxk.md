@@ -12,7 +12,6 @@ Nine places on the Mississippi Gulf Coast in Jackson County (Mississippi had 104
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Pascagoula Central Fire Station No. 1 | Pascagoula, MS (30.36651, -88.55830) | 1924 Mission/Spanish Revival, architect Charles Owen (Park Service record) | The form is photos only; a description and use |
-| Saint John's Episcopal Church | Ocean Springs, MS (30.41146, -88.83131) | Register listing 87000588 | The form has no text layer; a source on its date and fabric |
 | St. Mary's By the River | Moss Point, MS (30.39667, -88.55279) | Tudor Revival and Mediterranean stuccoed country house, Register form 91000542 | Its date and whether anyone may visit |
 | Gautier School | Gautier, MS (30.38837, -88.63002) | 1940 school with 1962 classrooms, Register form 12000922 (noisy scan) | Clean description and who runs it |
 
