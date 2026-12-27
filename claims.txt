@@ -1929,3 +1929,4 @@ skip ar:84000196 20261227T204836 a952 gone New_South_Inn:_only_a_concrete_pad_an
 skip ar:84000188 20261227T204839 a952 gone Ewan_Building:_only_a_concrete_pad_and_a_metal_shed_at_124-128_Second_on_the_2013_and_2025_aerials
 released 20261227T201507 a952
 ar:woodruff 20261227T205707 be73
+released 20261227T204215 a19e
