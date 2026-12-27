@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'barnes-octagon-house-waukon':{'material':('stone', "Dale Travis's round barn list: stone octagon")},
+ 'black-hawk-bridge-lansing':{'lost':('2025-12 demolished', 'Wikipedia, Black Hawk Bridge: brought down with explosives in December 2025')},
+ 'effigy-mounds':{'trail':('Fire Point Loop', 'National Park Service, things to do page'), 'trail_gain':('350 ft', 'National Park Service: 350 ft gain'), 'trail_len':('2 mi', 'National Park Service: 2 miles, about 1 hour'), 'trail_way':('loop', 'National Park Service: Fire Point Loop')},
+ 'immaculate-conception-wexford':{'material':('limestone', 'IAGenWeb, quoting The Iowan of 1957: Niagara limestone')},
+ 'iron-post-new-albin':{'material':('cast iron', 'National Register form')},
+ 'kerndt-brothers-office-block-lansing':{'material':('brick', 'National Register form: painted brick')},
+ 'kerndt-elevator-lansing':{'material':('limestone; brick; metal', 'National Register form: native limestone, a street-level story of brick, metal-clad elevator'), 'now':('river museum', 'Travel Iowa listing for the Museum of River History')},
+ 'lansing-fisheries-building':{'material':('wood', 'National Register form: drop siding on a concrete base')},
+ 'lansing-main-street':{'fire':('1885 rebuilt', 'National Register form: eleven south-side fronts rebuilt in 1885 after a fire')},
+ 'lansing-stone-school':{'cost':('$5,000', 'IAGenWeb, quoting the Des Moines Register of July 8, 1973'), 'material':('limestone', 'National Register form: native limestone')},
+ 'old-east-paint-creek-lutheran-church':{'cost':('$5,350', 'National Register form'), 'material':('limestone', 'National Register form: limestone from a quarry a few hundred feet south')},
+ 'old-stone-church-watson':{'material':('stone', 'IAGenWeb page on the Old Stone Church')},
+ 'old-stone-house-stonebrook':{'lost':('1957-11 fire', 'IAGenWeb, quoting a clipping of November 1957')},
+ 'old-west-paint-creek-lutheran-church':{'fire':('1968-05 rebuilt', 'IAGenWeb page: a fire in May 1968 left only the stone walls; remodeled and in use again in March 1969'), 'material':('stone', 'IAGenWeb page on Old West Paint Creek')},
+ 'otto-hager-house-waukon':{'material':('brick; limestone', 'National Register form: red Monona brick with buff Postville limestone'), 'style':('Prairie School', 'National Register form')},
+ 'red-bridge-yellow-river-postville':{'cost':('$2,304.74', 'National Register form'), 'material':('wood', 'National Register form: timber Pratt through truss')},
+ 'st-marys-church-hanover':{'material':('limestone', 'Waukon Standard, 2023')},
+ 'st-patricks-church-waukon':{'material':('brick', 'Parish history on IAGenWeb: white pressed brick'), 'style':('Spanish mission', 'Parish history on IAGenWeb')},
+ 'turner-hall-postville':{'built_as':('Turner society hall', 'National Register form'), 'cost':('$15,000', 'National Register form'), 'material':('brick', 'National Register form: hollow brick made in Clermont, Iowa')},
+ 'waterloo-ridge-lutheran-church':{'cost':('$9,275', 'National Register form: contract with Gustav Melby'), 'material':('wood', 'National Register form: frame church, vinyl siding now')},
+ 'west-paint-creek-synod-church':{'material':('wood', 'National Register form: frame church'), 'style':('Carpenter Gothic', 'National Register form')},
+}
