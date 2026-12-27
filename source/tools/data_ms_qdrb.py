@@ -51,7 +51,7 @@ links=[NR('94000200'),W('Tate County Courthouse'),L('Tate County: courthouse his
 arch='James B. Cook',builder='J. H. Cocke',archw='Wikipedia and the Park Service record name James B. Cook as the architect and J. H. Cocke as the builder.',
 brick='?',hours='Monday to Friday 8 a.m. to 5 p.m. (county offices; some displays and the courtroom may be closed at times)'),
 
-N('ricks-memorial-library-yazoo-city','B. S. Ricks Memorial Library','Yazoo City','ms','civic','standing',32.8486,-90.41194,'exact','open','drive','','1900–1902',
+N('ricks-memorial-library-yazoo-city','B. S. Ricks Memorial Library','Yazoo City','ms','civic','standing',32.84929,-90.41213,'exact','open','drive','','1900–1902',
 'A Beaux-Arts library built in 1900 and 1901 with money from Fannie Ricks, named for her late husband, General B. S. Ricks, '
 'and dedicated on January 1, 1902. It stands for a library association founded in 1838 as a membership library, and the '
 'building is still a library.',
@@ -133,7 +133,7 @@ PIN_NOTES={
 'lee-county-courthouse-tupelo':'The Park Service point lies on the courthouse square.',
 'fish-hatchery-superintendent-house-tupelo':'The Park Service point at 111 Elizabeth Street.',
 'tate-county-courthouse-senatobia':'The Park Service and Wikipedia points agree on the courthouse square.',
-'ricks-memorial-library-yazoo-city':'The Wikipedia point at 310 North Main Street.',
+'ricks-memorial-library-yazoo-city':'State inventory position, on the library seen on a July 2025 aerial; the earlier pin was on the church across the street.',
 'afro-american-sons-daughters-hospital-yazoo-city':'The Park Service point at 8th Street and Webster Avenue.',
 'mobile-ohio-depot-aberdeen':'The Park Service point at Commerce and Matubba Streets.',
 'athens-jail-monroe-county':'The Park Service point; the jail stands alone in a pasture.',
