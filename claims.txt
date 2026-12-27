@@ -1947,3 +1947,4 @@ released 20261227T220025 f581
 ar:jackson 20261227T224818 bf69
 skip ar:07000962 20261227T232038 2a96 notwanted Old_Turrell_City_Hall_is_a_Quonset_hut_of_about_1955,_after_the_year_line
 skip ar:01000139 20261227T232041 2a96 notwanted Memphis_and_Arkansas_Bridge_opened_1949,_after_the_year_line
+skip ar:09001243 20261227T232044 2a96 notwanted Riverside_International_Speedway_is_of_the_1950s,_after_the_year_line
