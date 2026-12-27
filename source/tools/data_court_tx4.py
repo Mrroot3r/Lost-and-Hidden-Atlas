@@ -69,12 +69,12 @@ N('potter-county-courthouse-amarillo','Potter County Courthouse','Amarillo','tx'
   conf='mixed', brick='no', arch='Townes, Lightfoot and Funk', builder='C. S. Lambie and Company', archw='National Register record and Courthouses.co'),
 
 N('presidio-county-courthouse-marfa','Presidio County Courthouse','Marfa','tx','gov','standing',30.31349,-104.02202,'exact','view','drive','','1885–1886',
-  'You can see this pink courthouse from almost anywhere in Marfa. The county seat had just moved here from Fort Davis in 1885, and Alfred Giles of San Antonio beat eighteen others with a design that cost $60,000. The county opened it with a grand ball on January 1, 1887.',
+  'You can see this pink courthouse from almost anywhere in Marfa. The county seat had just moved here from Fort Davis in 1885, and Alfred Giles of San Antonio beat eighteen others with a design that cost $60,000. SAH Archipedia tells it another way: the builder, James H. Britton, was given the design as well as the contract, and Giles was given the jail beside it. The county opened it with a grand ball on January 1, 1887.',
   look='Three stories of brick and stone made at Marfa, covered in pink stucco, with a mansard-roofed tower at each corner and a big eight-sided dome carrying a figure of Justice. Inside, four entrances meet under the rotunda, with woodwork of pecan. It was restored in 2001. The jail of 1885 stands to the north.',
   hook='A pink courthouse that opened with a New Year\'s ball.',
   accn=ACC('320 North Highland Avenue'),
-  links=[W('Presidio County Courthouse'), CO('presidio-county'), TC('presidio-county'), NR('77001467')],
-  brick='no', arch='Alfred Giles', builder='James H. Britton', archw='National Register record for the architect; Courthouses.co for the builder'),
+  links=[W('Presidio County Courthouse'), CO('presidio-county'), ['SAH Archipedia: Presidio County Courthouse and Jail','https://sah-archipedia.org/buildings/TX-02-FV20'], TC('presidio-county'), NR('77001467')],
+  brick='no', arch='Alfred Giles', builder='James H. Britton', archw='The National Register record names Alfred Giles as architect and Courthouses.co names James H. Britton as contractor. SAH Archipedia credits the courthouse to Britton ("awarded the design as well as the construction contract") and to Giles only the jail of 1886 next to it.'),
 
 N('rains-county-courthouse-emory-tx','Rains County Courthouse','Emory','tx','gov','standing',32.87464,-95.76485,'exact','view','drive','','1908–1909',
   'Emory had burned out two courthouses, in 1879 and 1908, when it built this one for $35,000. A. J. Bryan of Atlanta drew it in the shape of a Maltese cross, with four wings around a dome, and the Falls City Construction Company of Louisville put it up.',
