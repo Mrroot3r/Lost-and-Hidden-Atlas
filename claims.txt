@@ -1940,3 +1940,4 @@ skip ar:93000964 20261227T214454 48da gone Deadrick_House:_Encyclopedia_of_Arkan
 skip ar:92000623 20261227T214457 48da gone Missouri_Pacific_depot,_Wynne:_demolished_1993
 skip ar:66000200 20261227T214501 48da onatlas Parkin_mound_site_is_on_the_map_as_parkin-archeological-state-park
 ar:crittenden 20261227T214522 2a96
+released 20261227T211858 48da
