@@ -1,5 +1,5 @@
 import json,sys,urllib.request,urllib.parse,time,os
-UA={'User-Agent':'LostHiddenAtlas/1.0 (personal history mapping project)'}
+UA={'User-Agent':'lost-hidden-atlas-research/1.0 (https://github.com/Mrroot3r/Lost-and-Hidden-Atlas)'}
 P='research/wiki2.json'
 out=json.load(open(P)) if os.path.exists(P) else {}
 titles=[t.strip() for t in open(sys.argv[1]).read().split('\n') if t.strip() and not t.startswith('#')]

@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'belmont-county-sheriffs-residence-st-clairsville':{'cost':('$11,000', 'Belmont County Heritage Museum: about 11,000 dollars for the residence'), 'material':('brick; sandstone', 'SAH Archipedia: brick residence with cut stone trim, stone jail; Courthouses.co: dark red brick and sandstone')},
+ 'casement-house-painesville':{'cost':('$75,000', 'News-Herald history blog, October 2015'), 'style':('Italianate', 'The marker at the house')},
+ 'college-hall-lake-erie-college':{'style':('Italian Villa', 'National Register record')},
+ 'coulby-mansion-wickliffe':{'built_as':("a shipping man's mansion", 'Clio and the National Register record'), 'cost':('$1,000,000', 'Clio: about 1 million dollars'), 'material':('terracotta', 'Clio: white glazed terra cotta'), 'now':('city hall', 'Clio: city hall since the city bought it in 1954')},
+ 'halle-estate-ruins-penitentiary-glen':{'fire':('? ruin', 'Lake Metroparks guide: the house burned before the parks bought the land in the mid-1970s; one hiking page says the 1960s')},
+ 'kirtland-temple-kirtland':{'material':('sandstone; stucco', 'SAH Archipedia: locally quarried sandstone, stuccoed and painted, with ground glassware mixed in'), 'style':('Gothic Revival', 'Historical marker (HMdb 262141): Gothic Revival and classical forms')},
+ 'lake-county-poor-house-painesville':{'built_as':('county poor house', 'News-Herald history blog'), 'now':('history museum', 'Lake County History Center')},
+ 'madison-seminary-madison':{'material':('brick', 'Lake County GenWeb: a brick building had been added by 1859; Wikipedia calls it red brick')},
+ 'mathews-house-painesville':{'material':('wood', 'SAH Archipedia: original horizontal tongue-and-groove siding'), 'style':('Greek Revival; Federal', 'SAH Archipedia: Greek Revival with traces of the Federal')},
+ 'mentor-village-hall':{'cost':('$5,000', 'National Register form: constructed for 5,000 dollars'), 'material':('brick; sandstone', 'National Register form'), 'now':('accounting offices', 'News-Herald, March 22, 2017'), 'style':('Queen Anne', 'National Register form')},
+ 'mooreland-mansion-kirtland':{'style':('Neoclassical', "Lakeland Community College's history of the house")},
+ 'old-david-anderson-high-school-lisbon':{'material':('brick; concrete', 'Courthouses.co: buff-colored brick and concrete'), 'now':('juvenile court', 'Courthouses.co')},
+ 'old-iron-bridge-hidden-valley-madison':{'material':('iron', 'My Lake County: iron bridge of 1893')},
+ 'old-wayne-county-jail-wooster':{'material':('brick', 'The Takeout: exposed brick walls'), 'now':('restaurant', 'Clio: the Olde Jaol steakhouse and tavern'), 'style':('Italianate', 'National Register record')},
+ 'painesville-depot-railroad-museum':{'material':('sandstone', 'The marker: sandstone walls and slate roof'), 'now':('railroad museum', 'Farm and Dairy, 2026'), 'style':('Richardsonian Romanesque', 'The marker: Richardson Romanesque')},
+ 'painesville-railroad-viaduct':{'height':('100 ft', 'Wikipedia: about 100 feet above the Grand River'), 'material':('concrete', 'Wikipedia and Structurae')},
+ 'pleasant-valley-road-bridge-willoughby-hills':{'material':('iron', 'The marker: mostly original wrought iron')},
+ 'rabbit-run-theater-madison':{'built_as':('horse barn', 'Historical marker (HMdb 122812): originally a horse barn'), 'now':('theater', 'Historical marker (HMdb 122812): theater since 1946')},
+ 'sandusky-county-jail-dungeon-fremont':{'cost':('$40,000', 'Wikipedia, citing the Hayes Presidential Center: approximately 40,000 dollars'), 'material':('sandstone', 'Wikipedia, citing the Ohio Historical Society: sandstone on a limestone foundation'), 'style':('Queen Anne; Romanesque Revival', 'National Register record')},
+ 'south-leroy-meetinghouse':{'material':('wood', 'LeRoy Heritage Association: mortise-and-tenon timber frame'), 'style':('Greek Revival', 'LeRoy Heritage Association')},
+ 'wildwood-estate-mentor':{'style':('Tudor Revival', "City of Mentor's history: English Tudor Revival")},
+}

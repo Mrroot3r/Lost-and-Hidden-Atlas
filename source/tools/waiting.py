@@ -57,12 +57,14 @@ def commons(job, login=None, ask=None, sleep=None):
     address with every other session on it. On December 22, 2026 fourteen of fourteen questions from such a session were
     refused, and the old-views job had started three times a day for three days and stopped each time after "three refusals
     in a row", its whole setup done. Logged in, the tool has an allowance of its own (tools/photo_find.py logs in by itself
-    when ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS are set, and waits when Wikimedia makes it), so with a login the job goes
+    when ATLAS_COMMONS_TOKEN, or ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS, is set, and waits when Wikimedia makes it), so with a login the job goes
     and nothing is asked here. With none, one small question is asked, three times at most, waiting as long as each refusal
     says (20 to 45 seconds): answered, the job goes; refused every time, it stops, and the line says why. A check that cannot ask (no network,
     nothing installed yet) never stops a job."""
     if job not in ASKS_COMMONS: return True, ''
-    if login is None: login = bool(os.environ.get('ATLAS_COMMONS_USER', '').strip() and os.environ.get('ATLAS_COMMONS_PASS', '').strip())
+    if login is None:      # read here, not through photo_find.login_set(): this check also runs from a bare copy, before setup
+        e = lambda k: os.environ.get(k, '').strip()
+        login = bool(e('ATLAS_COMMONS_TOKEN') or (e('ATLAS_COMMONS_USER') and e('ATLAS_COMMONS_PASS')))
     if login: return True, 'A Commons login is set in this environment, so the tool has its own allowance at Wikimedia.'
     import time
     ask = ask or _commons_ask; sleep = sleep or time.sleep; waited = 0; tries = 3
@@ -74,7 +76,7 @@ def commons(job, login=None, ask=None, sleep=None):
     except Exception:
         return True, ''
     return False, ('STOP: Wikimedia answered "too many requests" to %d of %d small questions over about %d seconds, and no Commons login is set in this environment '
-                   '(ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS), so the %s job could look nothing up. A cloud session shares its address\'s allowance at Wikimedia with '
+                   '(ATLAS_COMMONS_TOKEN, or ATLAS_COMMONS_USER and ATLAS_COMMONS_PASS), so the %s job could look nothing up. A cloud session shares its address\'s allowance at Wikimedia with '
                    'every other session on that address; logged in, the tool has its own. Do not set up, read further, build or open a pull request: write this one '
                    'line as your whole report and end the session.' % (tries, tries, waited, job))
 

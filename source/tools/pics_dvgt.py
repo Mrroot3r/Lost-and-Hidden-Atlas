@@ -1,0 +1,23 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alcorn-county-courthouse-corinth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Alcorn_County_Courthouse_located_in_Corinth%2C_Mississippi.jpg/960px-Alcorn_County_Courthouse_located_in_Corinth%2C_Mississippi.jpg', 900, 603, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Alcorn_County_Courthouse_located_in_Corinth,_Mississippi.jpg', '2026-12-27', 'name'),
+ 'battery-f-corinth':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'baxter-block-corinth':('', '2026-12-27', 'a Cruise Street row that does not show this block on Waldron Street', 3),
+ 'borroums-drug-store-corinth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Borroum%27s_Drug_Store.jpg/960px-Borroum%27s_Drug_Store.jpg', 900, 675, 'Kevin Magee 1', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Borroum%27s_Drug_Store.jpg', '2026-12-27', 'name'),
+ 'bynum-house-rienzi':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Dr._Joseph_M._Bynum_House-Rienzi_MS.jpg/960px-Dr._Joseph_M._Bynum_House-Rienzi_MS.jpg', 900, 598, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dr._Joseph_M._Bynum_House-Rienzi_MS.jpg', '2026-12-27', 'name'),
+ 'citizens-savings-bank-corinth':('', '2026-12-27', 'only a street row where the bank is barely in the edge of the view, or a bank in another state', 3),
+ 'corinth-clothing-company-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Corinth_Clothing_Manufacturing_Company_Building.JPG/960px-Corinth_Clothing_Manufacturing_Company_Building.JPG', 900, 420, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Corinth_Clothing_Manufacturing_Company_Building.JPG', '2026-12-27', 'name'),
+ 'corinth-depot-crossroads-museum':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Crossroads_Depot_Corinth_MS.JPG/960px-Crossroads_Depot_Corinth_MS.JPG', 900, 598, 'User: (WT-shared) Corinthms at wts wikivoyage', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Crossroads_Depot_Corinth_MS.JPG', '2026-12-27', 'name'),
+ 'corinth-high-school-1938':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'corinth-national-cemetery':('https://upload.wikimedia.org/wikipedia/commons/c/c7/Corinth_National_Cemetery.jpg', 900, 572, 'Credit: Courtesy of the Mississippi Department of Archives and History', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Corinth_National_Cemetery.jpg', '2026-12-27', 'pin+name'),
+ 'fillmore-street-chapel-corinth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Fillmore_Street_Chapel.jpg/960px-Fillmore_Street_Chapel.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Fillmore_Street_Chapel.jpg', '2026-12-27', 'pin+name'),
+ 'fish-pond-house-corinth':('', '2026-12-27', 'fish ponds and other places', 3),
+ 'harper-road-earthworks-corinth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Harper_Road_field_fortifications.jpg/960px-Harper_Road_field_fortifications.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Harper_Road_field_fortifications.jpg', '2026-12-27', 'far'),
+ 'jacinto-doctors-office':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Doctor%27s_Office_in_Old_Tishomingo_County_courthouse_square%2C_Jacinto%2C_Mississippi.jpg/960px-Doctor%27s_Office_in_Old_Tishomingo_County_courthouse_square%2C_Jacinto%2C_Mississippi.jpg', 900, 1205, 'Cohee', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Doctor%27s_Office_in_Old_Tishomingo_County_courthouse_square,_Jacinto,_Mississippi.jpg', '2026-12-27', 'name'),
+ 'liddon-castle-corinth':('', '2026-12-27', 'only a picture of Oak Home, another house', 3),
+ 'oak-home-corinth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Oak_Home_at_Corinth.jpg/960px-Oak_Home_at_Corinth.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Oak_Home_at_Corinth.jpg', '2026-12-27', 'pin+name'),
+ 'old-post-office-corinth':('', '2026-12-27', "other buildings and other towns' post offices", 3),
+ 'rienzi-commercial-district':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'waldron-street-christian-church-corinth':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}

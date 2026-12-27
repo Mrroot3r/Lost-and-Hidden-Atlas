@@ -5,6 +5,7 @@ here asks the network.
    python3 tools/oldview_test.py"""
 import sys,os,tempfile
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.dont_write_bytecode=True
+os.environ.pop('ATLAS_COMMONS_TOKEN',None)      # the tests make up their own settings; a real access key in this environment is not used
 import oldview as O, photo_find as pf
 fails=[]
 def ok(name,cond,detail=''):

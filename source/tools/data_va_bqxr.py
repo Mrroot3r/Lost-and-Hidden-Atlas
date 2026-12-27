@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+# Buckingham County, Virginia, and seven courthouse-town leads elsewhere in the state, batch va_bqxr, December 27, 2026. Sources:
+# the Virginia Department of Historic Resources' register pages and forms, SAH Archipedia, the Historical Marker Database, the
+# Slate River Ramblings local history site, Cooperative Living magazine, the Farmville Herald, the American Battlefield Trust, the
+# Goochland County and Powhatan County historical societies, NOVA History, Courthouses.co and Wikipedia. Every pin was looked at on
+# satellite pictures; Peter Francisco's house was found on the 1968 Geological Survey map first.
+from data_b import N
+from data_ma import W
+
+def L(t,u): return [t,u]
+def NR(n): return L('National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/'+n)
+def SAH(p,t='SAH Archipedia'): return L(t,'https://sah-archipedia.org/'+p)
+def SAV(p,t='SAH Archipedia'): return L(t,'https://archipediavm.upress.virginia.edu/buildings/'+p)
+def DH(p): return L('Virginia Department of Historic Resources','https://www.dhr.virginia.gov/historic-registers/'+p+'/')
+def HM(n,t='Historical marker'): return L(t,'https://www.hmdb.org/m.asp?m='+n)
+def CO(n): return L('Courthouses.co','https://courthouses.co/?p='+n)
+
+BATCH={'key':'va_bqxr','label':'Virginia: Buckingham County','added':'2026-12-27 08:48'}
+
+PLACES=[
+N('buckingham-court-house-village','Buckingham Court House village','Buckingham','va','town','standing',37.55055,-78.55620,'site','public','walk','','1818',
+'A county seat set up in 1818 as Maysville. Thomas Jefferson supplied the plan for its first courthouse, which burned in 1869 and was replaced in 1873. The builder Dabney Cosby came in 1822 and stayed until 1830, and several of the brick buildings are put down to him. After the surrender at Appomattox in April 1865 Robert E. Lee camped just east of the village.',
+look='A short main street of brick and frame buildings, many roofed with Buckingham slate from the county\'s own quarries. Look for the stepped and elbowed ends of the brick gables, the England House on its high brick basement with flat Doric pilasters, the lattice well house with a slate roof at Rose Terrace, the Dr. Tucker House with four former front doors, and the clerk\'s office of 1869. A brick high school of 1916 on the same road is the county\'s arts center.',
+hook='A slate-roofed courthouse village laid out as Maysville.',
+accn='The street is public: walk West James Anderson Highway (US 60). It carries through traffic. Most of the buildings are homes or offices.',
+links=[DH('014-0111'),L('National Register form (PDF)','https://www.dhr.virginia.gov/wp-content/uploads/2018/04/014-0111_Buckingham_Court_House_HD_1969_Final_Nomination-1.pdf'),SAH('essays/VA-02-0004-0003-0001'),SAH('buildings/VA-02-BU5','SAH Archipedia: Rose Terrace and the Tucker House'),NR('69000225')],
+brick='some',bcol='mixed',stars='3'),
+
+N('maysville-presbyterian-church-buckingham','Maysville Presbyterian Church','Buckingham','va','worship','standing',37.55016,-78.55836,'exact','view','walk','','c.1830',
+'A brick church in the shape of a small temple, put up about 1830 when the village was still called Maysville. The builder was probably Dabney Cosby. The frame building next door, Trenton, was the dormitory of a girls\' school in the 1800s.',
+look='Two stories of brick behind a Doric portico of three bays, the middle one wider to frame the front door. That door is now a window, and the two windows beside it are now the doors. A U-shaped balcony runs round the inside.',
+hook='The old front door became a window, and the windows became doors.',
+accn='12945 West James Anderson Highway. See the outside from the road. Service times were not checked.',
+links=[SAH('buildings/VA-02-BU7'),DH('014-0111')],
+brick='?',stars='3'),
+
+N('housewright-house-buckingham','Housewright House museum','Buckingham','va','house','standing',37.55005,-78.55684,'exact','open','walk','','1820s',
+'A brick village house of the 1820s with a later addition, kept as a museum by the local history society, Historic Buckingham. A magazine account of 2010 dates it about 1840 instead. The society\'s Adams annex stands behind it.',
+look='A stepped brick cornice, and end gables that rise above the roof in elbowed shapes. Inside are Federal mantels cut with fine reeding.',
+accn='13012 West James Anderson Highway. In 2019 it opened Wednesdays and Saturdays from 1 to 4 p.m., April through December. Check with Historic Buckingham before a special trip.',
+links=[SAH('buildings/VA-02-BU4'),L('Slate River Ramblings: Historic Buckingham','https://slateriverramblings.com/2019/10/28/historic-buckingham-inc/')],
+conf='mixed',brick='?',hours='?',stars='2'),
+
+N('buckingham-court-house-tavern','The Tavern, Buckingham Court House','Buckingham','va','tavern','standing',37.55012,-78.55657,'exact','view','walk','','c.1830',
+'One of the old brick taverns that served people coming to court and travelers on the stage road. It dates from about 1830 and was probably built by Dabney Cosby.',
+look='Two front doors under blind arches filled with stucco, wooden panels between the floors, a slate roof, and gable walls that end in elbowed parapets.',
+accn='13030 West James Anderson Highway, almost across from the courthouse. See it from the road.',
+links=[SAV('VA-02-BU3'),DH('014-0111')],
+brick='?',stars='2'),
+
+N('maysville-hotel-buckingham','Maysville Hotel (Maysville Manor)','Buckingham','va','hotel','standing',37.55051,-78.55720,'exact','view','walk','','c.1830',
+'The village hotel, later the Buckingham Inn and then Maysville Manor. It was first run by Thomas May, who gave the land for the courthouse. SAH Archipedia dates it about 1830; a magazine history says about 1815.',
+look='Two brick blocks joined by a brick link to make an H, with slate roofs and a cornice of stepped bricks set on edge like teeth. A lattice well house and an old brick kitchen stand with it.',
+accn='23 Courthouse Road, beside the courthouse. It has been a bed and breakfast; whether it takes guests now was not confirmed. See it from the road.',
+links=[SAH('node/1804'),DH('014-0111')],
+conf='mixed',brick='?',stars='2'),
+
+N('historic-village-lee-wayside','Historic Village at Lee Wayside','Buckingham','va','landmark','standing',37.54499,-78.52449,'site','open','drive','','c.1925 and earlier; moved here 2010',
+'Small country buildings saved from around the county and moved to the wayside where Robert E. Lee camped on his way home from Appomattox in April 1865. The list in 2010 was a post office, a slate quarry office, a tobacco barn, a corn crib, a smokehouse, a privy, a general store and a one-room school. The school is Union Grove, built about 1925 by Black families of the county and closed in 1964.',
+look='A cluster of little buildings in a clearing in the woods, the slate quarry office among them. The buildings are old; the village is not.',
+hook='A slate quarry\'s office and a one-room school, brought in from the country.',
+accn='Off US 60 at Route 690, east of the village. Reports give Saturday and Sunday afternoons, 1 to 4 p.m., April through December, with free entry except for some events. Check with Historic Buckingham first.',
+links=[L('Cooperative Living, May 2010 (PDF)','https://www.co-opliving.com/coopliving/issues/2010/May%202010/Images/May10DownHome.pdf'),L('Virginia\'s Crossroads: Buckingham','https://www.vacrossroads.com/regioncats/buckingham/'),HM('181212','Historical marker: Union Grove School')],
+brick='no',bcol='none',hours='?',stars='3'),
+
+N('old-buckingham-church','Old Buckingham Church','Dillwyn','va','worship','standing',37.61732,-78.37550,'exact','view','drive','','c.1758',
+'A wooden church from before the Revolution, built as a chapel of the Church of England\'s Tillotson Parish and later the home of a Baptist congregation organized in 1771. The state marker dates its southwest wing about 1758 and SAH Archipedia about 1760; the church\'s own marker says early 1700s, and an account of 1959 says 1772. It is said to have served as a tavern for a time.',
+look='A frame building on a foundation of English-bond brick, with a hipped roof and a cornice set with small blocks. A wing was added about 1833. Beside it stands a copy of it, built between 1965 and 1970 for the Sunday school.',
+hook='An Anglican chapel from about 1760, with a 1960s copy next to it.',
+accn='On US 15 near Gold Hill, north of Dillwyn. See the outside from the road. Service times were not checked.',
+links=[SAH('buildings/VA-02-BU10'),HM('21131'),HM('28527','The church\'s own marker'),L('Slate River Ramblings: Buckingham Baptist Church','https://slateriverramblings.com/2020/01/23/buckingham-baptist-church-part-i/')],
+conf='mixed',brick='no',bcol='none',stars='3'),
+
+N('trinity-presbyterian-church-new-canton','Trinity Presbyterian Church','New Canton','va','worship','standing',37.70534,-78.30389,'exact','view','drive','','1840',
+'A tall brick church of 1840 for a congregation founded in 1827. Enslaved people worshiped in its gallery.',
+look='Brick on a high basement, with four tall shuttered windows down each side set under blind arches, and a stucco gable. The side doors are bricked up. Inside, the chancel has stenciling and painted make-believe architecture from the early 1900s. Slate gravestones stand in the yard.',
+accn='3870 C. G. Woodson Road. See the outside and the yard from the road. Service times were not checked.',
+links=[SAH('buildings/VA-02-BU14'),L('Slate River Ramblings: Trinity Presbyterian','https://slateriverramblings.com/2013/01/15/buckingham-churches-trinity-presbyterian-church/')],
+brick='?',stars='3'),
+
+N('new-canton-railroad-bridge','New Canton railroad bridge','New Canton','va','rail','standing',37.71070,-78.30190,'exact','view','drive','','mid-1880s crossing',
+'Trains first crossed the James River here in the mid-1880s, on a bridge joining New Canton to Bremo Bluff. Planks were laid on it so that wagons and people on foot could use it too, and local people called it the Combination Bridge. Cars used it as well until a separate highway bridge opened in 1934. Whether the spans there now are the first ones was not found.',
+look='A narrow, dark bridge on a row of piers in the shallows, just downstream of the US 15 bridge.',
+hook='Trains, wagons and cars once shared it, on planks.',
+accn='Look from the riverside or from a car on the US 15 bridge. It belongs to a railroad: do not walk on it.',
+links=[W('New Canton, Virginia'),W('Buckingham Branch Railroad')],
+conf='mixed',brick='no',bcol='none',stars='2'),
+
+N('arvonia-slate-town','Arvonia slate town','Arvonia','va','town','standing',37.68143,-78.33294,'area','public','drive','','late 1800s',
+'A company town for the Buckingham slate quarries, founded by Welsh quarrymen. The slate won gold medals at the fairs of 1876, 1893 and 1904. The hotel, the store, the station and the bank are now abandoned or gone.',
+look='Slate used for everything: roofs, walls, sheds and sidewalks. Two of the quarry owners\' houses, Bryn Arvon and Gwyn Arvon of the early 1890s, are clad in it, but they stand back from the road on private land and cannot be seen from it.',
+hook='Even the sidewalks are slate.',
+accn='See it from the public roads and the marker on US 15. The quarries and houses are private: stay out.',
+links=[HM('28974'),SAH('essays/VA-02-0004-0003-0004'),SAH('node/2944','SAH Archipedia: Arvonia buildings'),NR('90002111')],
+brick='no',bcol='none',stars='3'),
+
+N('arvonia-memorial-cemetery','Arvonia Memorial Cemetery and Arvon Presbyterian Church','Arvonia','va','burial','standing',37.68480,-78.34230,'site','public','drive','','1885',
+'The burying ground of the Welsh slate workers. Their gravestones are fine-grained local slate, set to face east, and many of the epitaphs are in Welsh. Arvon Presbyterian Church across the road was founded in 1885. Its sanctuary burned in 2009 and was rebuilt to the first design, reopening in 2012.',
+look='Carving in slate: willows, doves, stars, the gates of heaven, clasped hands, and wheat with a sickle.',
+hook='Welsh epitaphs cut in Virginia slate.',
+accn='Beside the road, across from the church. No visiting hours were found. It is a church cemetery: go by day and keep clear of services.',
+links=[SAH('node/1801'),W('Arvonia, Virginia')],
+brick='no',bcol='none',stars='4'),
+
+N('arvonia-high-school','Arvonia school (Marshall District High School)','Arvonia','va','school','standing',37.68141,-78.33177,'exact','view','drive','','c.1930–1934',
+'A country school complex begun about 1930 and finished about 1934, later the Arvonia Primary School. A fire in 1987 gutted a classroom. It is empty now, with its windows boarded.',
+look='Colonial Revival brickwork trimmed with the local stone: slate shingles, slate keystones and slate fans over the openings, diamond patterns in the brick, and vents shaped like a compass rose. The roof of a kitchen addition has fallen in, and the school\'s cannery is a burned shell.',
+hook='An empty brick school dressed in slate.',
+accn='29406 North James Madison Highway (US 15). Private and closed: look from the road only.',
+links=[L('State preliminary form, 2025 (PDF)','https://dhr.am.virginia.gov/wp-content/uploads/2025/02/014-0151_Arvonia_Primary_School_2025_PIF_for_WEB.pdf')],
+brick='?',stars='3'),
+
+N('buckingham-female-collegiate-institute','Buckingham Female Collegiate Institute','Dillwyn','va','school','traces',37.58330,-78.37200,'site','view','drive','','1837–1863',
+'Virginia\'s first chartered college for women, chartered in 1837. Its main building, put up by Carrol M. Shepard between 1833 and 1838, had 52 rooms. The college closed in 1863 and the building was taken down in 1906. What remains at Gravel Hill is a handful of buildings from the college\'s time.',
+look='Nothing of the main building. Still standing when the place was listed in 1984 were the brick President\'s House and the brick Henry James Brown House, both of about 1852, John S. West\'s frame tavern and his store of about 1850, which was the post office from 1865 to 1901, and another house of about 1850 that was then abandoned.',
+hook='A women\'s college with 52 rooms, taken down to the ground.',
+accn='At the junction of Routes 617 and 668. All of it is private: look from Route 617.',
+links=[DH('014-0127'),L('National Register form (PDF)','https://www.dhr.virginia.gov/wp-content/uploads/2023/03/014-0127_Buckingham_Female_Collegiate_Institute_HD_1984_Final_Nomination.pdf'),SAH('buildings/VA-02-BU9'),HM('181218'),NR('84000035')],
+builder='Carrol M. Shepard',archw='The National Register form names Shepard as builder of the main building, now gone.',
+brick='some',bcol='mixed',stars='2'),
+
+N('buckingham-training-school','Buckingham Training School shop','Dillwyn','va','school','standing',37.53670,-78.46270,'exact','public','drive','','1924–1932',
+'The shop building of a Rosenwald school. From 1924 to 1954 the Buckingham Training School was the only high school for Black students in the county. The shop was added in 1932 with help from the Rosenwald Fund, one of 11 such shops in Virginia and 163 in the country. It was restored between 2008 and 2010 as a community center.',
+look='A frame building in painted weatherboard with six-over-six windows and its original floors. In the grass around it are foundation traces of the 1924 school and of an older one-room school, a capped well, and steps in the hillside.',
+hook='One of only 163 Rosenwald shop buildings put up in the country.',
+accn='In Ellis Acres Park, 254 Camden Street. The grounds are a park; the park\'s hours and the building\'s were not found.',
+links=[DH('208-5001'),L('National Register form (PDF)','https://npgallery.nps.gov/GetAsset/f596d57a-3858-47dc-8707-e47db1eeb3b9'),HM('181214'),NR('15000013')],
+brick='no',bcol='none',stars='3'),
+
+N('dillwyn-station','Dillwyn station','Dillwyn','va','rail','standing',37.54275,-78.45715,'site','view','walk','','',
+'The Chesapeake and Ohio Railway\'s station at the end of its branch into the county, which hauled kaolin clay from Willis Mountain, timber and quarried rock. The Buckingham Branch Railroad, a short line that took over the branch, has its office here. The station has been restored. Its building date was not found.',
+look='A long station under a dark roof, between the main street and the tracks.',
+accn='Beside the railroad\'s office at 1063 Main Street. See it from the street and stay off the tracks.',
+links=[L('Buckingham Branch Railroad','https://buckinghambranch.com/buckingham-division/'),W('Buckingham Branch Railroad')],
+brick='?',stars='2'),
+
+N('alexander-hill-baptist-church','Alexander Hill Baptist Church','Buckingham','va','worship','standing',37.65596,-78.61376,'exact','view','drive','','c.1870',
+'The oldest African American church in the county. On January 1, 1867, Alexander Moseley gave 346 acres here to nine men of color, and the congregation built this church about 1870. People had gathered before that at a preacher\'s mound under a brush arbor, from about 1850. The church was in use until about 2014.',
+look='Logs under white weatherboard, with two front doors, a louvered cupola and an eight-sided apse at the back. Its look dates from the 1890s to about 1910. The mound is still there, under a rebuilt brush arbor.',
+hook='A log church hidden under white boards, beside its first outdoor pulpit.',
+accn='1171 Jerusalem Church Road. Privately owned: look from the road.',
+links=[L('National Register form (PDF)','https://npgallery.nps.gov/GetAsset/cd5c4eb5-5402-4558-8362-ebf7d96703d0'),NR('100001495')],
+brick='no',bcol='none',stars='3'),
+
+N('stanton-family-cemetery','Stanton Family Cemetery','Dillwyn','va','burial','standing',37.65620,-78.39492,'area','ask','drive','','',
+'A burying ground of an African American family, in use for at least four generations, with about 36 graves.',
+look='Rough, uneven slabs of Buckingham slate standing among the trees.',
+accn='In woods on the east side of Route 677, about 0.4 mile north of Route 676. The pin is close, not exact. No visiting arrangements were found, so treat it as private and ask first.',
+links=[W('Stanton Family Cemetery'),NR('93000350')],
+brick='no',bcol='none',stars='2'),
+
+N('peter-francisco-house-locust-grove','Locust Grove, Peter Francisco\'s house','Dillwyn','va','house','standing',37.47971,-78.36782,'exact','ask','drive','','late 1700s',
+'The farmhouse where Peter Francisco lived from 1794 to the mid-1820s. Francisco was a blacksmith and a soldier of the Revolution, famous for great size. In 1972 the house was half a ruin, with a floor fallen in. The Society of the Descendants of Peter Francisco has since restored it.',
+look='A small wooden house of a story and a half with beaded boards and a chimney at each end; the east one, in Flemish bond, is the first. It stands alone at the end of a woods road, on the edge of a hill above Payne Creek.',
+hook='A giant of the Revolution lived in a very small house.',
+accn='On Locust Grove Road, 0.9 mile south of the end of Route 626. Private: by appointment only.',
+links=[DH('014-0097'),L('National Register form (PDF)','https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/014-0097_Peter_Francisco_House_1972_Final_Nomination.pdf'),L('American Battlefield Trust','https://www.battlefields.org/visit/heritage-sites/locust-grove'),NR('72001386')],
+brick='some',bcol='',stars='3'),
+
+N('buffards-mountain-fire-tower','Buffards Mountain fire tower','Dillwyn','va','tower','standing',37.58013,-78.41122,'site','ask','drive','','',
+'A fire lookout tower on a small mountain northeast of Dillwyn, listed as still standing by a national list of lookouts. The county\'s other towers, at Holiday Lake, Spears Mountain and Willis Mountain, are listed as gone.',
+look='The tower stands in trees near the bare rock of the summit. No height or date was found.',
+accn='Who owns the summit and whether anyone may go up were not found. Treat it as private and do not climb it.',
+links=[L('FireLookout.org: Virginia','https://firelookout.org/lookouts/us/va/')],
+conf='mixed',brick='no',bcol='none',stars='2'),
+
+N('hatton-ferry','Hatton Ferry','Scottsville','va','landmark','traces',37.75816,-78.51224,'site','view','drive','','1870s–2025',
+'The last poled ferry in the United States: a boat pushed over the James River with a pole. James A. Brown started it in the late 1870s, and it took the name Hatton in 1883. Floods struck it in 1972 and 1985, and a metal boat came into use in 1986. The Albemarle Charlottesville Historical Society voted on January 14, 2025 to retire it, and nothing read shows it running since.',
+look='The two landings, on the Albemarle County and Buckingham County banks. Satellite pictures show the white-roofed boat at the north landing, though it may have been moved since.',
+hook='The last boat in the country that was poled across a river.',
+accn='On the James River south of Scottsville, a landing on each bank. Do not count on crossing.',
+links=[L('Charlottesville report on the closing, 2025','https://infocville.com/2025/02/03/historic-hatton-ferry-to-be-decommissioned/'),L('Cvillepedia','https://cvillepedia.org/Hatton_Ferry'),HM('12882')],
+conf='mixed',brick='no',bcol='none',stars='3'),
+
+N('tazewell-old-jail','Old Tazewell County Jail','Tazewell','va','jail','standing',37.11643,-81.52007,'exact','view','walk','','1832',
+'The county jail of 1832, said to be the only building from before the Civil War left in the town\'s historic district.',
+look='Two stories of brick in Flemish bond under a low hipped roof, much altered. The wooden beams over the openings are carved with round bosses. Behind the jailer\'s rooms were three cells on each floor.',
+accn='On Central Avenue, a short walk north of the courthouse. What it is used for now was not found: look from the street.',
+links=[SAH('node/2704'),L('National Register form, Tazewell district (PDF)','https://dhr.virginia.gov/VLR_to_transfer/PDFNoms/158-0005_Tazewell%20HD_2001_Final_Nomination.pdf')],
+brick='?',stars='2'),
+
+N('goochland-old-stone-jail','Goochland stone jail and clerk\'s office','Goochland','va','jail','standing',37.68220,-77.88413,'site','view','walk','','c.1825',
+'A jail of river stone on the courthouse green. It burned three times: twice prisoners set the fire, and in 1865 Union troops did. It went on in use into the 1920s and was the county historical society\'s museum from 1980 to 1997. The society dates it about 1825; the National Register form gives 1833 or 1848. The old clerk\'s office on the green, of about 1847, is a meeting room.',
+look='Walls of river stone, with a line of bricks that shows where an older wall ran.',
+hook='Burned three times, twice by its own prisoners.',
+accn='On the courthouse green at 2938 River Road West. Walk up to the outside; it opens for Courthouse Green events.',
+links=[L('Goochland County Historical Society','https://www.goochlandhistory.org/index.php/home/learn/museums'),HM('170086')],
+conf='mixed',brick='some',bcol='',stars='3'),
+
+N('goochland-high-school-1934','Old Goochland High School','Goochland','va','school','standing',37.69466,-77.88793,'site','view','drive','','1934',
+'A county high school of 1934 that became the county\'s administration building and was remodeled in 2005.',
+look='Two stories of red brick in a neoclassical style, with a high portico on two tall columns in the middle of the front.',
+accn='1800 Sandy Hook Road. County offices: look from outside.',
+links=[CO('32268')],
+brick='yes',bcol='red',stars='2'),
+
+N('leesburg-academy','Leesburg Academy','Leesburg','va','school','standing',39.11554,-77.56343,'site','view','walk','','1844',
+'A boys\' school beside the courthouse, begun in 1844. The county bought it in the 1870s for the clerk\'s office and it is now part of the court buildings, with additions of 1886, 1934 and 1959. On the east side of the group is the Valley Bank building, said to have been put up in 1805 as a clerk\'s office and used as a bank from 1818.',
+look='A Greek Revival brick front with four Ionic columns, close beside the courthouse. One history says the portico was added later.',
+accn='18 East Market Street, on the courthouse green. Working courts: look from the street and the green.',
+links=[L('NOVA History: Leesburg Academy','https://novahistory.org/articles/leesburg-academy'),CO('32421')],
+conf='mixed',brick='?',stars='2'),
+
+N('powhatan-courthouse-tavern','Powhatan Courthouse Tavern','Powhatan','va','tavern','standing',37.54229,-77.91831,'exact','view','walk','','c.1800–1830',
+'A large tavern across from the courthouse, where people stayed when the court sat. The state calls it one of the best preserved taverns of any Virginia county seat and dates it to the late 1700s; SAH Archipedia puts the frame part perhaps in the early 1800s, the brick part about 1822 and the rear wing about 1830.',
+look='A long building, part frame and part brick, with a gallery of two stories. The county clerk\'s office of 1796 and 1797 stands on the square with the town pump beside it.',
+accn='3810 Courthouse Tavern Lane. Its present use was not found: look from the street.',
+links=[DH('072-0079'),SAH('buildings/VA-02-PO4'),SAV('VA-02-PO2','SAH Archipedia: the clerk\'s office')],
+conf='mixed',brick='some',bcol='',stars='3'),
+
+N('powhatan-old-jail','Old Powhatan County Jail','Powhatan','va','jail','standing',37.54171,-77.91793,'site','open','walk','','c.1822–1833',
+'The old county jail behind the courthouse, now the home of the Powhatan County Historical Society. The society dates it 1822, the state about 1826, and SAH Archipedia about 1830 with an addition of 1833.',
+look='A small building under a gray roof, behind the newer court wings.',
+accn='3834 Old Buckingham Road, behind the courthouse. Ask the society about opening times.',
+links=[L('Powhatan County Historical Society','https://powhatanhistoricalsociety.org/about'),SAV('VA-02-PO3'),DH('072-0079')],
+conf='mixed',brick='?',hours='?',stars='2'),
+
+N('spotsylvania-old-jail','Old Spotsylvania County Jail','Spotsylvania','va','jail','standing',38.20070,-77.58894,'exact','view','walk','','1855',
+'The little jail by the crossroads, whose age is disputed. The older account has it built about 1781 at an earlier courthouse site and moved here in 1839. The county museum\'s marker says that the moved jail burned in 1853 and that this one was built in 1855.',
+look='A small stuccoed building with a gable roof at the corner of the old courthouse square. The brick Berea Christian Church of 1856 is close by.',
+hook='Moved here in 1839, or built here in 1855: the sources disagree.',
+accn='On the corner of the square at Courthouse Road. See it from the sidewalk.',
+links=[HM('293968'),SAV('VA-01-FR79')],
+conf='mixed',brick='no',bcol='maybe',stars='2'),
+]
+
+PIN_NOTES={
+ 'buckingham-court-house-village':'In the middle of the main street, by the courthouse.',
+ 'maysville-presbyterian-church-buckingham':'On the church, by its street address.',
+ 'housewright-house-buckingham':'On the house, by its street address.',
+ 'buckingham-court-house-tavern':'On the tavern, by its street address.',
+ 'maysville-hotel-buckingham':'On the building beside the courthouse, by its street address.',
+ 'historic-village-lee-wayside':'On the group of small roofs in the clearing.',
+ 'old-buckingham-church':'On the church beside US 15.',
+ 'trinity-presbyterian-church-new-canton':'On the church beside the road.',
+ 'new-canton-railroad-bridge':'On the narrow bridge, downstream of the highway bridge.',
+ 'arvonia-slate-town':'On the town\'s marker beside US 15; the town lies round it.',
+ 'arvonia-memorial-cemetery':'On the cemetery clearing across the road from the church.',
+ 'arvonia-high-school':'On the school.',
+ 'buckingham-female-collegiate-institute':'By the houses at the junction. The main building\'s own spot was not found.',
+ 'buckingham-training-school':'On the shop building in the park.',
+ 'dillwyn-station':'On the long roof beside the tracks, next to the railroad\'s office.',
+ 'alexander-hill-baptist-church':'On the church.',
+ 'stanton-family-cemetery':'Under trees, between the two positions on record for it.',
+ 'peter-francisco-house-locust-grove':'On the house, alone in the woods, where the map of 1968 shows a building and a cemetery.',
+ 'buffards-mountain-fire-tower':'On the summit clearing. The tower itself is hard to make out from above.',
+ 'hatton-ferry':'On the ferry boat at the north landing, as satellite pictures show it.',
+ 'tazewell-old-jail':'On the small building with the hipped roof.',
+ 'goochland-old-stone-jail':'On the small building beside the marker, near the courthouse.',
+ 'goochland-high-school-1934':'On the county building at the street address.',
+ 'leesburg-academy':'On the gabled building just east of the courthouse.',
+ 'powhatan-courthouse-tavern':'On the long pale roof across the lane from the courthouse.',
+ 'powhatan-old-jail':'On the small gray roof behind the courthouse.',
+ 'spotsylvania-old-jail':'On the small building at the corner of the square.',
+}

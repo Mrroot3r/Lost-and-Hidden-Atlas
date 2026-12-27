@@ -1,0 +1,27 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L045ac36607':('gone', '', 'Conejos County Courthouse of 1890-91', 'Conejos, CO', 'Lost 1980 fire. Courthouses.co, Conejos County: the two-story stone courthouse burned in 1980'),
+ 'L0a05e55c3c':('added', 'grand-county-log-courthouse', 'Log courthouse of 1891', 'Hot Sulphur Springs, CO', ''),
+ 'L10cadba46c':('gone', '', 'La Plata County Courthouse of 1891-92', 'Durango, CO', 'Lost 1964 demolished. Courthouses.co, La Plata County: razed in 1964; its 1892 clock is in the present courthouse'),
+ 'L1c4f885e7d':('added', 'mesa-county-courthouse-grand-junction', 'Mesa County Courthouse of 1922-24', 'Grand Junction, CO', ''),
+ 'L323d409fcc':('added', 'julesburg-public-library', 'Julesburg Public Library', 'Julesburg, CO', ''),
+ 'L3bd5528934':('added', 'san-juan-county-courthouse-silverton', 'San Juan County Courthouse of 1908', 'Silverton, CO', ''),
+ 'L3f48c22560':('gone', '', "Fremont County's second courthouse", 'Canon City, CO', 'Lost 1961 demolished. Courthouses.co, Fremont County: razed in 1961 after the third courthouse was built'),
+ 'L409c66a86b':('added', 'teller-county-courthouse-cripple-creek', 'Teller County Courthouse of 1904', 'Cripple Creek, CO', ''),
+ 'L44c6dddbcb':('added', 'summit-county-courthouse-breckenridge', 'Summit County Courthouse of 1909', 'Breckenridge, CO', ''),
+ 'L6339d3a88b':('added', 'eagle-county-courthouse-eagle', 'Eagle County Courthouse of 1932', 'Eagle, CO', ''),
+ 'L6b62cd00ba':('added', 'elbert-county-courthouse-kiowa', 'Elbert County Courthouse of 1913', 'Kiowa, CO', ''),
+ 'L7077708884':('dropped', '', 'Gunnison County Courthouse of 1880-81', 'Gunnison, CO', 'Courthouses.co, Gunnison County: demolished in 2014 except the center section of 1880-81, which is inside the present courthouse; too little shows for a place of its own'),
+ 'L7caaf8b4e2':('added', 'rico-city-hall', 'Dolores County Courthouse of 1892', 'Rico, CO', ''),
+ 'L8c30cca848':('onmap', 'ioof-lodge-meeker', 'Odd Fellows building, once the Rio Blanco courthouse', 'Meeker, CO', ''),
+ 'Lbcbb217db2':('added', 'routt-county-courthouse-steamboat-springs', 'Routt County Courthouse of 1923', 'Steamboat Springs, CO', ''),
+ 'Lc219fbb4ea':('added', 'garfield-county-courthouse-glenwood-springs', 'Garfield County Courthouse of 1929-30', 'Glenwood Springs, CO', ''),
+ 'Lc69a299418':('added', 'lincoln-county-courthouse-portico-hugo', 'Columns of the Lincoln County Courthouse of 1923', 'Hugo, CO', ''),
+ 'Lc6b6c2eda4':('nosource', '', "Delta County's first courthouse of 1896", 'Delta, CO', 'Courthouses.co, Delta County: a two-story frame courthouse of 1896 at Main and Third Streets, enlarged 1913; it does not say what became of it'),
+ 'Lc70b829f9c':('added', 'old-clear-creek-county-courthouse', 'Clear Creek County Courthouse of 1868', 'Georgetown, CO', ''),
+ 'Ldb0e5f68f6':('added', 'weld-county-log-courthouse', 'Weld County log courthouse of 1861', 'Greeley, CO', ''),
+ 'Lf647c480a7':('gone', '', 'Old Arapahoe County Courthouse of 1883', 'Denver, CO', 'Lost 1934 demolished. Courthouses.co, Denver and Arapahoe County pages: razed in 1934'),
+ 'Lfaa3fe3ced':('gone', '', 'Moffat County Courthouse of 1918', 'Craig, CO', 'Lost 2023 demolished. Courthouses.co, Moffat County: cut from three stories to two and its portico taken off in 1962, and demolished in 2023'),
+ 'Lff957f7c65':('added', 'jackson-county-courthouse-walden', 'Jackson County Courthouse of 1913', 'Walden, CO', ''),
+}

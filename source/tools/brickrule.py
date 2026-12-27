@@ -20,6 +20,10 @@ Three things are recorded:
                       like brick or something ... I would like it to be recorded." Painted brick whose courses can be
                       seen is 'painted', not this.
           Left out when nobody could tell.
+          Beside brick='?' (in a place's own entry) a colour may still be given when a source or a picture says that brick
+          is there and nobody has seen whether any red brick shows: glazed, buff, dark or painted. Not red or mixed, which
+          say red brick shows, and not none or maybe, which go with 'no'. The Salida smokestack, December 26, 2026: a
+          source says glazed brick, and the check made the session write brick='no', an answer nobody had.
   fireb   the words of a SOURCE that says fire brick (refractory brick) is there: a kiln, a furnace, a coke oven, a
           boiler setting. Never from a picture: fire brick is mostly buff, and a picture cannot tell it from buff face brick.
 In tools/bricks_*.py a row is (brick, how it is known) or (brick, how it is known, bcol or '', fireb or '').
@@ -42,7 +46,9 @@ def _fit(brick,bcol,fireb):
     if bcol=='none': return None if brick=='no' else "bcol='none' says there is no brick at all, so brick must be 'no', not '%s'"%brick
     if bcol=='maybe': return None if brick=='no' else "bcol='maybe' says no red brick shows and the walls may be brick under a covering or a pale facing, so brick must be 'no', not '%s'; where some red brick does show, say brick='some' with bcol='red' or 'mixed'"%brick
     if bcol and bcol not in COLOURS: return "bcol='%s' must be one of %s, or none, or maybe (or left out)"%(bcol,', '.join(COLOURS))
-    if bcol and brick not in ('yes','some','no'): return "bcol is given but brick is '%s': say yes, some or no for red brick first"%brick
+    if bcol and brick=='?':      # a source or a picture gives a colour that is there, and nobody has seen whether any red brick shows (December 26, 2026)
+        return ("bcol='%s' says red brick shows, so brick is 'some' (or 'yes' when it is the main thing you see), not '?'"%bcol) if bcol in ('red','mixed') else None
+    if bcol and brick not in ('yes','some','no'): return "bcol is given but brick is '%s': say yes, some or no for red brick first, or '?' when nobody has seen whether any shows"%brick
     if brick=='yes' and bcol and bcol!='red': return "brick='yes' means red brick is the main thing you see, so bcol cannot be '%s'; if only part is red say brick='some' with bcol='mixed', and if none is, brick='no'"%bcol
     if brick=='some' and bcol and bcol not in ('red','mixed'): return "brick='some' means part of it is red brick, so bcol is 'red' or 'mixed', not '%s'; brick that is all %s is brick='no'"%(bcol,bcol)
     if brick=='no' and bcol in ('red','mixed'): return "brick='no' says there is no red brick, but bcol='%s' says there is"%bcol

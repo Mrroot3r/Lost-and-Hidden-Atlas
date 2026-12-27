@@ -344,7 +344,7 @@ N('old-solano-county-courthouse-fairfield','Old Solano Courthouse','Fairfield','
   links=[W('Solano County Superior Court'), CO('solano-county')],
   brick='no', arch='E. C. Hemmings; W. A. Jones', builder='Thompson-Starrett', archw='Wikipedia and Courthouses.co'),
 
-N('sutter-county-courthouse-yuba-city','Old Sutter County Courthouse','Yuba City','ca','gov','standing',39.13555,-121.60657,'exact','view','drive','','1899–1900',
+N('sutter-county-courthouse-yuba-city','Old Sutter County Courthouse','Yuba City','ca','gov','standing',39.13536,-121.60634,'exact','view','drive','','1899–1900',
   'Mice gnawing on matches were blamed when Sutter County\'s courthouse burned in 1871. Somebody set fire to the next one in 1899. The county put up a third to the same plan as the second, so what you see is a building of 1900 with the look of one from 1873. The courts moved out in August 2015 and the county kept it for offices.',
   look='White brick, stone and concrete with a porch of four columns and arched windows. The hall of records of about 1890 is next door. Interior not checked.',
   hook='The first one burned because of mice with matches, people said.',
@@ -427,7 +427,7 @@ PIN_NOTES={
  'san-luis-obispo-county-courthouse':'Coordinate from OpenStreetMap; on the satellite picture the pin is on the red-roofed building, with the modern annex beside it.',
  'siskiyou-county-courthouse-yreka':'Coordinate from OpenStreetMap; the pin is in the middle of the courthouse group, and the oldest part is on its west side.',
  'old-solano-county-courthouse-fairfield':'Coordinate from OpenStreetMap; on the satellite picture the pin is on the building beside the long lawn.',
- 'sutter-county-courthouse-yuba-city':'Set from the street address and moved by eye; on the satellite picture the pin is on the old courthouse, with the hall of records next door.',
+ 'sutter-county-courthouse-yuba-city':'On the domed roof at the corner of the block, which shows white on the satellite picture, with a lawn between it and Second Street. Moved there on December 26, 2026: the pin had been about 30 m north-west, on the flat ribbed roof of the building behind.',
  'tehama-county-courthouse-red-bluff':'Coordinate from OpenStreetMap; on the satellite picture the pin is on the building among the trees on the square.',
  'trinity-county-courthouse-weaverville':'Coordinate from OpenStreetMap, moved to the older part of the building; on the satellite picture the pin is on the courthouse at the bend of Main Street.',
  'darling-hotel-visalia':'Map point for the hotel, which agrees with the address; on the satellite picture the pin is on the block on the east side of Court Street.',

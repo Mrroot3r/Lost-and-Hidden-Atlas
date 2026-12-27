@@ -24,20 +24,39 @@ B=os.environ.get('ATLAS_NRHP_URL') or 'https://mapservices.nps.gov/arcgis/rest/s
 # three minutes each, so a service that refused or crawled held the caller for a quarter of an hour a page, and form.py's search
 # by name, which sends for the list, "hung" (tools/netsteps_test.py).
 BUDGET=float(os.environ.get('ATLAS_NRHP_BUDGET','600') or 0); T0=time.time(); left=lambda: (BUDGET-(time.time()-T0)) if BUDGET>0 else 1e9
+# A quick give-up (December 26, 2026: "choose.py --claim and gaps.py hang where the Register map service is refused"). From a cloud
+# session the service is often not answered at all, and each of five tries then waited three minutes: ten minutes, and ten more for
+# the next tool that asked. So: until a first page has come, a question waits ATLAS_NRHP_FIRST seconds (30) and is asked twice; a
+# service that answers 500-something is asked three times; and a failure is remembered for half an hour in cache/nrhp/<state>.failed,
+# so the next asker is told at once (ATLAS_NRHP_AGAIN=1 asks all the same). Every way out ends in words, never in a fault.
+FIRST=float(os.environ.get('ATLAS_NRHP_FIRST','30') or 30); GOT=[False]; NOTE=f'cache/nrhp/{KEY}.failed'; AGAIN=1800
+def fail(msg):
+    try:
+        os.makedirs('cache/nrhp',exist_ok=True); json.dump({'at':time.time(),'why':msg},open(NOTE,'w'))
+    except OSError: pass
+    sys.exit(msg)
+if os.path.exists(NOTE) and not os.environ.get('ATLAS_NRHP_AGAIN'):
+    try: _n=json.load(open(NOTE))
+    except Exception: _n={}
+    if isinstance(_n,dict) and 0<=time.time()-float(_n.get('at') or 0)<AGAIN:
+        sys.exit('%s  (That was %d minutes ago. It is not asked again for half an hour; to ask now:  ATLAS_NRHP_AGAIN=1 python3 tools/nrhp_state.py %s)'%(_n.get('why') or 'The Park Service\'s list could not be had.',(time.time()-float(_n['at']))//60,KEY))
 F='NRIS_Refnum,RESNAME,ResType,City,County,NumCBldg,Is_NHL,CertDate'
 def pull(layer):
     out=[]; off=0
     while True:
         q=urllib.parse.urlencode({'where':f"State='{STATE}'",'outFields':F,'outSR':4326,'geometryPrecision':5,'orderByFields':'OBJECTID','resultOffset':off,'resultRecordCount':1000,'f':'json'})
         for k in range(5):
-            if left()<=0: sys.exit('The Park Service\'s list for %s did not come in the %d seconds allowed: nothing was written. Try again later, or work from reference numbers.'%(STATE,BUDGET))
+            if left()<=0: fail('The Park Service\'s list for %s did not come in the %d seconds allowed: nothing was written. Try again later, or work from reference numbers.'%(STATE,BUDGET))
             try:
-                j=json.loads(urllib.request.urlopen(urllib.request.Request(B+f'{layer}/query?'+q,headers=UA),timeout=max(1,min(180,left()))).read())
+                j=json.loads(urllib.request.urlopen(urllib.request.Request(B+f'{layer}/query?'+q,headers=UA),timeout=max(1,min(180 if GOT[0] else FIRST,left()))).read())
                 if 'error' in j: raise ValueError(str(j['error'])[:100])
-                break
+                GOT[0]=True; break
             except Exception as e:
-                if getattr(e,'code',0) in (401,403,404): sys.exit('The Park Service\'s map service refused the list for %s (HTTP %s): nothing was written. Asking again does not cure a refusal; try later, or work from reference numbers.'%(STATE,e.code))
-                if k==4: raise
+                code=getattr(e,'code',0) or 0
+                if code in (401,403,404): fail('The Park Service\'s map service refused the list for %s (HTTP %s): nothing was written. Asking again does not cure a refusal; try later, or work from reference numbers.'%(STATE,code))
+                if code>=500 and k>=2: fail('The Park Service\'s map service answered HTTP %s three times running for %s: nothing was written. It is seldom down for long; try later, or work from reference numbers (python3 tools/form.py <number>).'%(code,STATE))
+                if not code and isinstance(e,OSError) and not GOT[0] and k>=1: fail('The Park Service\'s map service did not answer the first question for %s, asked twice and waited %d seconds each time (%s): nothing was written. From a cloud session that usually means it cannot be reached from here. Work from reference numbers (python3 tools/form.py <number>), tools/start.py and the open leads.'%(STATE,FIRST,str(e)[:60]))
+                if k==4: fail('The Park Service\'s list for %s could not be read after five tries (%s): nothing was written. Try again later, or work from reference numbers.'%(STATE,str(e)[:80]))
                 print('  retry',str(e)[:70],flush=True); time.sleep(min(8*(k+1),max(0,left())))
         fs=j.get('features',[]); out+=fs; off+=len(fs); print('  layer',layer,off,flush=True)
         if len(fs)<1000: break
@@ -66,5 +85,6 @@ for f in pull(1):
 if not L: sys.exit('The Park Service returned no listings for %s: nothing was written. Check the state\'s name (as the Register writes it, e.g. "NEW YORK") or try again later.'%STATE)
 os.makedirs('cache/nrhp',exist_ok=True)
 json.dump(list(L.values()),open(f'cache/nrhp/{KEY}.json','w'),separators=(',',':'),ensure_ascii=False)
+if os.path.exists(NOTE): os.remove(NOTE)
 from collections import Counter
 print('wrote',f'cache/nrhp/{KEY}.json',len(L),'listings',dict(Counter(e['k'] for e in L.values())),'districts with an outline',sum(1 for e in L.values() if e.get('poly')))
