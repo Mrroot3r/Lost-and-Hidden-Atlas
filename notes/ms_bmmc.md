@@ -8,7 +8,8 @@ file: data_ms_bmmc.py
 ## What this batch is
 22 places in Biloxi, Gulfport, Pass Christian and Long Beach. Sources: the state inventory (MDAH map layer and record
 pages), its National Register forms where read, the Park Service, the American Battlefield Trust, the City of Biloxi's
-pages and owners' pages. Every pin was looked at on the aerial. 11 places have a free picture. The old lead row for Fort
+pages and owners' pages. Every pin was looked at on the aerial. 5 places have a picture recorded, and 6 more should get their Wikipedia article's picture when the
+site builds. The old lead row for Fort
 Massachusetts is deleted: check.py now only warns about an island pin (noted in checked_ok.json).
 
 Not checked: nothing was seen on the ground; parking; interiors; most opening hours (the cathedral's Mass times, the

@@ -29,7 +29,8 @@ links=[L('National Park Service: Ship Island','https://www.nps.gov/guis/planyour
 L('Ship Island ferry: times and fares','https://msshipisland.com/round-trip-ferry/'),
 L('National Park Service: Fort Massachusetts','https://www.nps.gov/guis/learn/historyculture/fort-massachusetts.htm'),
 L('American Battlefield Trust: Fort Massachusetts','https://www.battlefields.org/visit/heritage-sites/fort-massachusetts-west-ship-island'),
-L('Mississippi Gulf Coast National Heritage Area: Fort Massachusetts','https://msgulfcoastheritage.ms.gov/?p=412')],
+L('Mississippi Gulf Coast National Heritage Area: Fort Massachusetts','https://msgulfcoastheritage.ms.gov/?p=412'),
+WP('Fort Massachusetts','Fort_Massachusetts_(Mississippi)')],
 hours='Mid-March to October, by ferry; the fort is listed Wed–Sun 10:15 a.m.–2:15 p.m.',brick='yes',bcol='red',stars='4'),
 
 N('castle-sherman-pass-christian','Castle Sherman','Pass Christian','ms','mansion','standing',30.30593,-89.27647,'exact','view','drive','','1921–1945',
