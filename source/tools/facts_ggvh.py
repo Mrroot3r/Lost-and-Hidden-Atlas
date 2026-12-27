@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'charm-house-clarkesville-ga':{'style':('Neoclassical', 'Vanishing Georgia')},
+ 'clarkesville-square-ga':{'fire':('2014-03 burned', 'UGA Today: a fire on the night of March 5, 2014 destroyed four buildings on the square')},
+ 'cornelia-community-house-ga':{'material':('brick; stone', 'National Register form: brick in running bond above a basement level of rough cut stone')},
+ 'deas-chapel-clarkesville-ga':{'material':('wood', 'National Register form: woodframed structure sheathed in weatherboard')},
+ 'demorest-womans-club-ga':{'built_as':('Methodist Episcopal church', 'National Register form'), 'material':('wood', 'National Register form: beveled wood siding'), 'now':("women's club", 'National Register form')},
+ 'downtown-demorest-ga':{'fire':('1934 rebuilt', 'National Register form: the Brown Building burned in 1934 and was rebuilt')},
+ 'federated-church-demorest-ga':{'material':('concrete block', 'National Register form: rusticated cast-concrete blocks')},
+ 'first-presbyterian-church-clarkesville-ga':{'style':('Greek Revival', 'City of Clarkesville walking tour')},
+ 'glen-ella-springs-ga':{'material':('wood', 'National Register form')},
+ 'grace-church-clarkesville-ga':{'material':('wood', 'National Register form: front of flushboard, frame building'), 'style':('Greek Revival', 'National Register form')},
+ 'habersham-theatre-clarkesville-ga':{'now':('community theater', 'Habersham 200'), 'style':('Art Deco', 'Vanishing Georgia; Cinema Treasures says Streamline Moderne')},
+ 'lawton-place-mount-airy-ga':{'material':('wood', 'National Register form: weatherboards, hidden by vinyl siding on the outside')},
+ 'loudermilk-boarding-house-cornelia-ga':{'material':('wood', 'National Register form: weatherboard'), 'now':('Elvis Presley museum', 'City page for the Loudermilk Boarding House')},
+ 'mark-of-the-potter-grandpa-watts-mill-ga':{'built_as':('grist mill', "Now Georgia and the shop's own page"), 'now':('pottery shop', "The shop's own page")},
+ 'mauldin-house-clarkesville-ga':{'material':('wood; log', 'National Register form for the house and for the log house'), 'now':('city visitor center', 'City of Clarkesville')},
+ 'mount-airy-school-ga':{'material':('brick', 'Now Georgia: a red brick building with 22 inch thick brick walls'), 'now':('town offices and police department', 'Now Georgia and Vanishing Georgia')},
+ 'old-batesville-general-store-ga':{'material':('wood', 'University of Georgia survey: board and batten and novelty siding')},
+ 'porter-york-house-clarkesville-ga':{'style':('Greek Revival', 'National Register form')},
+ 'pyle-davis-house-demorest-ga':{'material':('wood', 'National Register form: clapboard siding on a granite foundation'), 'style':('Queen Anne', 'National Register form; Vanishing Georgia says Folk Victorian with Queen Anne elements')},
+ 'shorts-mill-hazel-creek-ga':{'material':('wood', 'University of Georgia survey: weatherboard on a continuous stone foundation')},
+ 'tallulah-falls-school-ga':{'cost':('$3,574.37', 'National Register form: cost of Lipscomb Cottage, 1909'), 'fire':('1944 replaced', 'National Register form: the first school building of 1909 burned in 1944 and was replaced by the Willet Building')},
+ 'tugalo-dam-ga':{'material':('concrete; brick', 'Department of Energy assessment: concrete gravity dam, brick powerhouse')},
+}
