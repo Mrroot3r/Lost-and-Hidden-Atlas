@@ -1908,3 +1908,4 @@ released 20261227T191319 9d49
 ar:lee 20261227T200722 c021
 skip ar:96001133 20261227T201056 802f gone Register_list_on_Wikipedia:_no_longer_standing
 skip ar:95001410 20261227T201101 802f gone Register_list_on_Wikipedia:_demolished
+skip ar:15000204 20261227T201106 802f notwanted Federal_building_of_1959,_modern
