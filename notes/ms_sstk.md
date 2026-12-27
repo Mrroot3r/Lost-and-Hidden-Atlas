@@ -9,7 +9,7 @@ file: data_ms_sstk.py
 Twenty-one places in and near New Albany: downtown as one town entry, its old civic, business, church and house
 buildings, the old cemetery, Oak Grove Chapel and an abandoned steel truss bridge over the Tallahatchie. Sources: the
 Mississippi state inventory (map layer and record pages, county code 145) and the two New Albany historic district
-forms (1996 and 2024). Stars: eight 3s and thirteen 2s. Three places have a Wikimedia Commons picture. Also recorded:
+forms (1996 and 2024). Stars: ten 3s and eleven 2s. Three places have a Wikimedia Commons picture. Also recorded:
 the cornerstone and completion dates of the county courthouse, which was already on the map.
 
 Not checked: nothing was visited; opening hours; who owns the bridge and chapel; whether the bridge is sound (the only
