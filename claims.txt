@@ -1916,3 +1916,4 @@ skip ar:99001349 20261227T203216 c021 gone delisted_barn;_an_empty_field_on_the_
 released 20261227T200722 c021
 ar:st.francis 20261227T204215 a19e
 skip ar:84000180 20261227T204520 a952 gone Anderson_Boarding_House:_no_building_left_at_the_listed_spot_on_the_August_2025_aerial_or_the_state_survey
+skip ar:84000186 20261227T204523 a952 gone Bounds:_listing_no_longer_standing_per_state_survey_and_2025_aerial
