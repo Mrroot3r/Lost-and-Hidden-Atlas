@@ -252,6 +252,34 @@ form._get=lambda u,timeout=90: _R404
 _t,_how,_u=form.state_copy('tx','Old Maverick County Courthouse','80004138',_tf.gettempdir())
 ok('no file there for that number: it says so, and does not call it refused',_t is None and '404' in _how and 'web fetch' not in _how,_how)
 form._pdf_text=_pt2
+# ---- from the whole list of the unworked counties pass, December 27, 2026 ----
+# The Park Service hands out one 22,151-byte PDF for every form it has not scanned. Where the reader made any text of it, it was kept as
+# the form (09000648, 05001090, 83000974). It is known by its size, whatever text comes out of it.
+ok('the Park Service\'s stand-in file is known by its size',form.stand_in(b'%PDF-'+b'x'*(22151-5)) and not form.stand_in(b'%PDF-'+b'x'*30000) and not form.stand_in(b''))
+GONE0='UNITED STATES DEPARTMENT OF THE INTERIOR NATIONAL PARK SERVICE. REQUEST FOR REMOVAL FROM THE NATIONAL REGISTER OF HISTORIC PLACES. The Made-up Log Barn was razed between 1995 and 1999. '+FORM
+_T2=_tf.mkdtemp(); _h2=os.getcwd(); os.chdir(_T2)
+try:
+    class _RecP: status_code=200; text='<b>Title:</b> Made-up Mill <b>National Register Information System ID:</b> 09000648 <b>Locations:</b> State: Iowa County: Some County Nowhere <a href="/GetAsset/aaaaaaaa-1111-2222-3333-444444444444">x</a>'; content=text.encode()
+    class _RStand: status_code=200; content=b'%PDF-'+b'x'*(22151-5); text=''
+    _pt3=form._pdf_text; form._pdf_text=lambda b,p:(FORM,'text layer'); _sc3=form.state_copy; _lp3=form.living_places
+    form._get=lambda u,timeout=90:(_RecP if 'AssetDetail' in u else _RStand if 'GetAsset' in u else _R404)
+    form.state_copy=lambda *a,**k:(None,'x',None); form.living_places=lambda *a,**k:(None,'not found')
+    _b=_io.StringIO()
+    with _cl.redirect_stdout(_b): form.look('09000648')
+    _o=_b.getvalue()
+    ok('the stand-in is never kept as the form, whatever text was made of it','READ: the record, the form' not in _o and 'stand-in' in _o,_o[-500:])
+    class _RGone: status_code=200; content=b'%PDF-'+b'x'*30000; text=''
+    form._pdf_text=lambda b,p:(GONE0,'text layer'); form._get=lambda u,timeout=90:(_RecP if 'AssetDetail' in u else _RGone if 'GetAsset' in u else _R404)
+    _b=_io.StringIO()
+    with _cl.redirect_stdout(_b): form.look('09000648')
+    _o=_b.getvalue()
+    ok('a form that begins with the removal is read, and the reader is told loudly not to write the place up as standing','the form (Park Service)' in _o and 'REMOVAL FROM THE REGISTER' in _o and 'do NOT write it up as standing' in _o,_o[-700:])
+    form._pdf_text=_pt3; form.state_copy=_sc3; form.living_places=_lp3
+finally: os.chdir(_h2); _sh.rmtree(_T2,ignore_errors=True)
+# A file that begins with the listing's removal: 79001191 (a log barn at Linwood, Minnesota) was razed between 1995 and 1999 and struck
+# in 2016, and nearly went on the map as standing.
+GONE='UNITED STATES DEPARTMENT OF THE INTERIOR NATIONAL PARK SERVICE. REQUEST FOR REMOVAL FROM THE NATIONAL REGISTER OF HISTORIC PLACES. The Made-up Log Barn was razed between 1995 and 1999. '+FORM
+ok('a file that begins with a removal is flagged',form.removal(GONE) and form.removal('The property was removed from the National Register on March 3, 2016. '+FORM) and not form.removal(FORM) and not form.removal(LONGLOG))
 ok('a state with no road yet is told which states have one, Illinois and Texas among them','Illinois' in form.state_copy('nv','Lovelock Cave','84002073',form.W)[1] and 'Texas' in form.state_copy('nv','Lovelock Cave','84002073',form.W)[1],form.state_copy('nv','Lovelock Cave','84002073',form.W)[1])
 form._get=_real_get; form.W=_real_w
 print(f'{len(fails)} FAILED' if fails else 'form test passed'); sys.exit(1 if fails else 0)

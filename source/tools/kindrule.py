@@ -84,7 +84,7 @@ _P={
  'furnace':r"(?<!flint )(?<!glass )(?<!lime )\bfurnaces?\b(?! (creek|brook|road|street|run|hill|mountain|branch|town|village)\b)|(?<!valley )(?<!old )(?<!pigeon )(?<!clifton )\bforges?\b(?! (road|street|river|pond|hill|village)\b)|\bbloomer(y|ies)\b|\biron ?works\b",
  'farm':r"\bfarm(s|stead|steads)?\b|\branch(o|es)?\b|\bdair(y|ies)\b|\borchards?\b|\bvineyards?\b",
  'cbridge':r"\bcovered\b|\bponts? couverts?\b|\bkissing bridge\b",
- 'mill':r"(?<!rolling )(?<!steel )(?<!slitting )(?<!iron )\bmills?\b(?! (street|road|avenue|lane|creek|brook|river|run|pond|hill|village|district|town|city|valley|neck|point|island)\b)|\bgrist ?mill\b|\bsaw ?mill\b|\bwind ?mill\b|\bmoulins?\b",
+ 'mill':r"(?<!rolling )(?<!steel )(?<!slitting )(?<!iron )(?<!cement )\bmills?\b(?! (street|road|avenue|lane|creek|brook|river|run|pond|hill|village|district|town|city|valley|neck|point|island)\b)|\bgrist ?mill\b|\bsaw ?mill\b|\bwind ?mill\b|\bmoulins?\b",
  'mine':r"\bmines?\b(?! (road|street|hill|brook|creek|run|mountain|lane|ridge|falls)\b)|\bquarr(y|ies)\b|\bcollier(y|ies)\b|\bcoal breaker\b|\bbreaker\b|\bmining\b|\badit\b|\bgold dredge\b",
  'brewery':r"\bbrewer(y|ies)\b|\bbrewing\b|\bdistiller(y|ies)\b|\bdistilling\b|\bmalt ?house\b|\bwiner(y|ies)\b|\bwine (cellars?|company|co\.?)\b",
  'fire':r"\bfire ?(house|station|hall|barn)s?\b|\bfire (department|headquarters|company|co\.?|engine)\b|\bengine (house|company|co\.?)\b|\bhose (house|company|co\.?)\b|\bhook (and|&) ladder\b|\bcaserne de pompiers\b",

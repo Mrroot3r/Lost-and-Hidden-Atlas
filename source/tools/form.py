@@ -59,6 +59,18 @@ def placeholder(t):
     """the one-page stand-in for a form that was never scanned, or nothing at all"""
     t=(t or '').strip(); return len(t)<400 or ('not yet been digitized' in t and len(t)<1500)
 
+# The Park Service hands out one and the same PDF for every form it has not scanned: 22,151 bytes. Where the reader made any text of it the
+# text passed for the form (09000648, 05001090, 83000974; December 27, 2026), so the file is known by its size before it is read at all.
+STAND_IN_BYTES=22151
+def stand_in(content):
+    """is this the Park Service's stand-in file for a form it has not scanned? It is known by its size."""
+    return len(content or b'')==STAND_IN_BYTES
+def removal(t):
+    """does the file begin with the listing's removal from the Register? Then the place was struck from it, nearly always because it is gone:
+    79001191, a log barn at Linwood, Minnesota, was razed between 1995 and 1999 and struck in 2016, and its file opens with the request."""
+    head=re.sub(r'\s+',' ',(t or '')[:4000])
+    return bool(re.search(r'request for removal|removal from the national register|removed from the national register|notice of removal|removal documentation|\bde-?listed\b',head,re.I))
+
 # ---- which Park Service file is the nomination, and where else it can be had (from a research pass of December 22, 2026) ----
 def is_form(t):
     """does this text read as a nomination, not the sheet of photographs that is filed beside it? A record page often lists both; the
@@ -423,7 +435,7 @@ def look(ref,st=None,name=None):
             except Exception: pass
     elif r.status_code==200: print('1. PARK SERVICE RECORD: it has no record page for this number (listings of the last ten years or so often have none, and so do some older ones: 85003101 and 98000586 had none on December 8, 2026). The state\'s copy is the road for these.'+((' The Register\'s own list has this number as "%s" in %s.'%(name,_state_name(st))) if L else ''))
     else: print('1. PARK SERVICE RECORD: did not answer (HTTP %s%s). Try again in a few minutes; it is seldom down for long.'%(r.status_code,', asked three times' if r.status_code in (502,503,504) else ''))
-    txt=None; files=[]; best=None
+    txt=None; files=[]; best=None; stood=0
     # the files the record lists (the nomination, and often the sheet of photographs), then four other addresses the same form may be at; one call
     # at a time, and no further once something reads as a nomination
     held=restricted(rec)      # "Address Restricted": the form is kept back, so the record's own files are tried (now and then a blacked-out copy is there) and nothing further
@@ -431,6 +443,7 @@ def look(ref,st=None,name=None):
         try: p=_get(u,timeout=240)
         except Exception: continue
         if p.status_code==200 and p.content[:5]==b'%PDF-':
+            if stand_in(p.content): stood+=1; continue      # the stand-in for a form never scanned: not read, whatever text could be made of it
             t,how=_pdf_text(p.content,os.path.join(out,ref+'_nps_%d.pdf'%n))
             files.append((u,t,how)); best=best_file(files)
             if best and best[3]: break
@@ -444,7 +457,7 @@ def look(ref,st=None,name=None):
     elif held:
         print('2. PARK SERVICE FORM: kept back. The record says "Address Restricted": the Park Service does not give out the forms of listings whose position it withholds (archaeological sites, caves, rock art), and neither does any state, so no other address was tried.')
         print('   That is about the FORM, and says nothing about visiting: many such places are parks with a trail and a sign. Write from the page of whoever manages the place, and take the position from there, never from a guess. If it is a Native American site, GUIDE.md section 8 decides whether it is written up at all.')
-    else: print('2. PARK SERVICE FORM: only the placeholder ("not yet digitized"), or no file, at the record\'s own files and at four other addresses. That is common and is not the end.')
+    else: print('2. PARK SERVICE FORM: only the placeholder ("not yet digitized"), or no file, at the record\'s own files and at four other addresses. That is common and is not the end.'+(' (%d of the files was the Park Service\'s stand-in, known by its size of 22,151 bytes: the form has not been scanned.)'%stood if stood else ''))
     if wrong_text(ref) and not mixed: print('   !! CHECK WHAT CAME BACK AGAINST THE NAME: '+wrong_text(ref)+'.')
     if not txt and held: pass
     elif not txt and st and name:
@@ -464,6 +477,9 @@ def look(ref,st=None,name=None):
         print('   kept in research/forms/%s.txt  Search it:  grep -n -i -E "built|erected|architect|brick|stone|stor(y|ies)|altered|present" research/forms/%s.txt | head -40'%(ref,ref))
         if typed_warning(st,txt[1]): print(typed_warning(st,txt[1]))
         t1=re.sub(r'\s+',' ',txt[0]); m=re.search(r'(Describe the present and original|Narrative Description|7\.\s*Description)',t1); i=m.start() if m else max(t1.lower().find('description'),0); print('   it begins: '+t1[i:i+500])
+    if txt and removal(txt[0]):
+        print('!! THIS FILE BEGINS WITH THE LISTING\'S REMOVAL FROM THE REGISTER. A listing is struck when the place is gone or moved: do NOT write it up as standing.')
+        print('!! Read the first page for the year and the reason (grep -n -i -E "remov|razed|demolish|destroyed|moved" research/forms/%s.txt | head), and set the place aside or write it as gone.'%ref)
     print('READ: '+(', '.join(got) if got else 'nothing')+'.')
     if 'the record' in got and not txt: print('The record alone gives the name, address, architect and years: enough for a short entry once you have LOOKED at the building (pincheck). For more, try:')
     if not txt:

@@ -37,7 +37,8 @@ for f in sorted(glob.glob('tools/data_*.py')):
         # to a session whose list had PIN_NOTES={} (December 21, 2026; test: tools/pinnote_test.py)
         if not m.PIN_NOTES.get(p['id']): raise SystemExit(f"{name}.py: place '{p['id']}' has no pin note. Every place needs one sentence saying where its coordinate came from, in that file's PIN_NOTES: add  '{p['id']}':'<the sentence>',  there (GUIDE.md section 4).")
         if p.get('st') not in ('ruins','traces','standing','marker','gone','water'): raise SystemExit(f"{name}.py: place '{p['id']}' has st='{p.get('st')}': it must be one of ruins, traces, standing, marker, gone, water (a wrong one used to stop the build later with a bare KeyError)")
-        if re.search(r'\d|\s',p.get('tags') or ''): raise SystemExit(f"{name}.py: place '{p['id']}' has tags='{p['tags']}', which looks like years: an N(...) line is probably missing its tags argument ('' between eff and years), so every later field has moved one place along")
+        if re.search(r'\d',p.get('tags') or ''): raise SystemExit(f"{name}.py: place '{p['id']}' has tags='{p['tags']}', which looks like years: an N(...) line is probably missing its tags argument ('' between eff and years), so every later field has moved one place along")
+        if re.search(r'\s',p.get('tags') or ''): raise SystemExit(f"{name}.py: place '{p['id']}' has tags='{p['tags']}': a tag is one word from the list of series, and several are joined by a comma with no space ('stations,towers'). Words of your own ('ghost town') are not tags: leave tags empty ('') where no series fits; check.py prints the list")
         BATCH_OF[p['id']]=bt['key']
     C+=m.PLACES; PNC.update(m.PIN_NOTES)
 BATCHES.sort(key=lambda x:(x['added'],x['file']))
@@ -164,7 +165,7 @@ for s in sites:
     if 'sx' in s:
         s['sk']=stonerule.kind(s['sx']); _y=stonerule.year(s['sx'])
         if _y: s['sy']=_y
-        if stonerule.differs(_y,s.get('years')): s['sd']=1
+        if stonerule.disagrees(s['sx'],s.get('years')): s['sd']=1      # no year on the stone is among the write-up's (a stone may carry two)
 # When a building was begun and finished: tools/built_*.py, each BUILT={id:(ground, stone, done, donek, how, note)} (tools/built.py
 # writes them; tools/builtrule.py holds the rules). 'bd' carries the dates, the line the page shows, the build time, 'q' for a
 # build of a year or less and 'i' for "Seems impossible" (fast, through two or more months that average under 40 F at the nearest

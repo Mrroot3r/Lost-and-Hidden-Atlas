@@ -67,6 +67,9 @@ def features(la,lo,m,ly,timeout=60):
         out.append((math.hypot((mid[1]-la)*111320,(mid[0]-lo)*111320*math.cos(math.radians(la))),(mid[1],mid[0]),t))
     return out
 def main(a):
+    try:
+        import signal; signal.signal(signal.SIGPIPE,signal.SIG_DFL)      # piped into head: stop quietly once the reader has enough, with no BrokenPipeError
+    except Exception: pass
     pat=None
     if '-g' in a:
         i=a.index('-g')
