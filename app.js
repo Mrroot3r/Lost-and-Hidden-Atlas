@@ -148,7 +148,7 @@ const twinsOf=id=>{ const out=[]; twins().forEach((b,m)=>{ if(b===id) out.push(m
    taken off (tools/off.py) are not in D.sites: they travel in a second file, data/off/<stamp>.json, which D.off names, as the Native American
    sites among the leads do. The Atlas asks for it only when a reader has switched "offPlaces" on under the gear; each of its places carries
    off, the reason (OFFWHY). Switched off, which is how it starts, none of them is fetched, drawn, listed or found by a search. */
-const OFFWHY={late:'Put up after 1945, and none of the later kinds the Atlas keeps (fire towers, covered bridges, late buildings in an old style, abandoned places)',modern:'A modern building: the Atlas leaves modernist and brutalist buildings out',notwanted:'Not what the Atlas is for'};
+const OFFWHY={late:'Put up after 1945, and none of the later kinds the Atlas keeps (fire towers, covered bridges, late buildings in an old style, abandoned places)',modern:'A modern building: the Atlas leaves modernist and brutalist buildings out',notwanted:'Not what the Atlas is for',nearmiss:'Close to what the Atlas is for, but an odd fit for its rule: kept here because it is still worth finding'};
 let OFFS=null, BASEOFF=null;
 const base=()=>pref('offPlaces')&&OFFS?(BASEOFF||(BASEOFF=BASE.concat(OFFS))):BASE;
 function offMore(){ const x=D.off; if(!x||!pref('offPlaces')||OFFS||offMore.wait||Date.now()-(offMore.fail||0)<30000) return;
@@ -1211,7 +1211,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     dotsTog, dotsMore,
     pick('dbl','A double tap on the map zooms in',[[1,'One step'],[2,'Two steps'],[3,'Three steps'],[4,'Four steps']],'A double tap on a pin goes straight to street level.'),
     tog('hideGone','Hide places with nothing to see','Takes places marked "Nothing visible" or "Marker only" off the map, the Places list and the Near tab. Choosing either one in Filters still shows them. Drowned places stay: something can show at low water.'),
-    D.off&&D.off.n?tog('offPlaces','Show places outside the Atlas\u2019s rule','The Atlas is for old buildings: a standing one has to have been put up by 1945, and modern ones are left out. '+D.off.n+' places that are not are kept off the map. On: they are on the map and in the list, each marked "Outside the rule", and Filters gains a switch that shows only them.'):null,
+    D.off&&D.off.n?tog('offPlaces','Show places outside the Atlas\u2019s rule','The Atlas is for old buildings: a standing one has to have been put up by 1945, and modern ones are left out. '+D.off.n+' places that are not, near misses among them, are kept off the map. On: they are on the map and in the list, each marked "Outside the rule", and Filters gains a switch that shows only them.'):null,
     tog('nativeLeads','Show Native American sites among the leads','Mounds, pueblos, rock art, heiau and other sites mapped on OpenStreetMap, and old sites on reservation land: turquoise dots when Unchecked leads is on, and rows in the Near tab. Off unless you switch it on here. Many are sacred, protected by law or closed: go only where whoever looks after the place invites visitors.'),
     tog('follow','Keep the map on me as I move','When your dot walks off the edge of the map, the map moves with it.'),
     pick('start','The map opens at',[['last','Where I left it'],['home','My start place']]),
