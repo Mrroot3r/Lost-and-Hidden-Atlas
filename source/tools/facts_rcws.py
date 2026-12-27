@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bear-creek-bridge-route-66-ok':{'material':('steel', 'Route 66 bridge database: pony truss with steel beam approaches')},
+ 'blair-cabin-weatherford-ok':{'material':('log', 'Marker and theroute-66.com: hand-hewn logs')},
+ 'butler-jail-ok':{'cost':('$400', 'Abandoned Oklahoma: about $400 raised by citizens'), 'material':('concrete', 'Abandoned Oklahoma and the state survey: poured concrete')},
+ 'clinton-armory-ok':{'built_as':('National Guard armory', 'National Register form'), 'cost':('$50,000', 'National Register form: the project brought $50,000 into the town'), 'material':('brick', 'National Register form: red brick with cast concrete detail')},
+ 'clinton-firehouse-66-ok':{'material':('sandstone', 'State survey of WPA buildings: two-story native sandstone')},
+ 'clinton-oklahoma-western-depot-clinton-ok':{'material':('wood', 'Waymark page: one-story frame depot')},
+ 'crawford-house-clinton-ok':{'material':('wood', 'National Register form: frame with clapboard')},
+ 'custer-county-courthouse-arapaho-ok':{'cost':('$100,000', 'Oklahoma Historical Society: about $100,000'), 'material':('brick', 'courthouses.co: red brick and concrete')},
+ 'first-national-bank-custer-city-ok':{'material':('brick', 'National Register form: red brick')},
+ 'first-presbyterian-church-the-social-clinton-ok':{'now':('event venue', 'Kansas City Fed, 2026')},
+ 'german-national-bank-weatherford-ok':{'material':('stone', 'theroute-66.com: white stone building'), 'style':('Classical Revival', 'theroute-66.com')},
+ 'langston-jail-ok':{'material':('stone', 'Guthrie News Page: native stone')},
+ 'mclain-rogers-park-clinton-ok':{'style':('Zigzag Art Deco (the gate)', 'National Register form: impressive zigzag Art Deco style')},
+ 'milam-stadium-field-house-weatherford-ok':{'material':('sandstone', 'Living New Deal: native sandstone')},
+ 'sapulpa-masonic-temple-collins-building-ok':{'laid_by':('G. B. Bristow, Grand Master', 'The cornerstone, quoted on a waymark page'), 'masonic':('both', 'Waymark page: a lodge hall, cornerstone laid by the Grand Master'), 'material':('brick', 'Waymark page: blond brick on a stone base'), 'now':('county offices', 'Waymark page')},
+ 'southwest-playhouse-exhibit-building-clinton-ok':{'built_as':('fairground exhibit and auction hall', 'Living New Deal'), 'material':('sandstone', 'Living New Deal: irregularly laid native sandstone'), 'now':('community theater', 'Living New Deal: Southwest Playhouse since 1976')},
+ 'swosu-chapel-weatherford-ok':{'cost':('$3,889', 'State survey of WPA buildings'), 'material':('sandstone', 'Waymark page: native sandstone')},
+ 'swosu-science-building-weatherford-ok':{'cost':('$100,000', 'National Register form: the bill provided $100,000'), 'material':('brick', 'National Register form: pressed brick'), 'style':('Neoclassical', 'National Register form')},
+ 'weatherford-armory-ok':{'built_as':('National Guard armory', 'National Register form'), 'cost':('$45,000', 'National Register form: the project brought $45,000 into the town'), 'material':('brick', 'National Register form: red brick with cast concrete detail')},
+ 'weatherford-post-office-ok':{'material':('brick', 'Waymark page: one-story brick building')},
+ 'wpa-shops-recreation-building-weatherford-ok':{'material':('sandstone', 'Living New Deal: native sandstone')},
+ 'y-service-station-cafe-clinton-ok':{'material':('stucco', 'National Register form and Park Service page: white stucco'), 'now':('car dealership', 'theroute-66.com'), 'style':('Mission Revival', 'National Register form')},
+}
