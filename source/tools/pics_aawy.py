@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'brooksville-baptist-church-ms':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'central-shuqualak-historic-district':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'church-of-the-ascension-brooksville':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'church-of-the-nativity-macon':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'downtown-macon-ms-historic-district':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'first-baptist-church-macon':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'first-united-methodist-church-macon':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'goodwin-harrison-house-macon':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'lynn-creek-presbyterian-church':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'macon-ms-post-office-mural':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'mashulaville-baptist-church':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mashulaville-dormitory-noxubee':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'maudwin-macon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/MAUDWIN%2C_MACON%2C_NOXUBEE_COUNTY.jpg/960px-MAUDWIN%2C_MACON%2C_NOXUBEE_COUNTY.jpg', 900, 597, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:MAUDWIN,_MACON,_NOXUBEE_COUNTY.jpg', '2026-12-27', 'name'),
+ 'mcgeehee-ames-house-noxubee':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fisher_Rhymes_House.jpg/960px-Fisher_Rhymes_House.jpg', 900, 600, 'Mthunter58', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Fisher_Rhymes_House.jpg', '2026-12-27', 'pin'),
+ 'new-zion-church-noxubee':('', '2026-12-27', 'all three are Macon, Georgia', 3),
+ 'noxubee-lookout-tower':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shuqualak-grist-mill':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'soule-chapel-noxubee':('', '2026-12-27', 'Macon, Georgia cemetery and unrelated chapels', 3),
+ 'stennis-law-office-macon':('', '2026-12-27', 'only Macon, Georgia and unrelated pictures', 3),
+ 'william-scales-house-macon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/WILLIAM_HENRY_SCALES_HOUSE%2C_MACON%2C_NOXUBEE_COUNTY%2C_MS.jpg/960px-WILLIAM_HENRY_SCALES_HOUSE%2C_MACON%2C_NOXUBEE_COUNTY%2C_MS.jpg', 900, 597, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:WILLIAM_HENRY_SCALES_HOUSE,_MACON,_NOXUBEE_COUNTY,_MS.jpg', '2026-12-27', 'name'),
+ 'yates-flora-house-macon':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
