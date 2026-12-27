@@ -9,7 +9,6 @@ Twenty-two old county courthouses in Mississippi, from Natchez (1819-21) to Hern
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
 | Panola County Courthouse of 1902 | Sardis, MS | By L. M. Weathers, built by M. T. Lewman and Company, about 1902-03; gone by 1974, when the present building took its place (Courthouses.co) | When and how it went |
-| United States Post Office and Courthouse | Hattiesburg, MS | 1910, James Knox Taylor, marble walls on granite, tile roof, eight engaged Doric columns; courtroom of 1939; south corner of Pine and Forrest Streets, about 31.32605, -89.29119 (National Register 73001007) | What it is used for now |
 | Chickasaw County Courthouse, Okolona | Okolona, MS | Buff brick, 1924-25, a former Masonic lodge the county bought in 1924, 234 West Main Street, about 34.00468, -88.74882 (Courthouses.co) | Its own source, a look at the pin |
 | Old Booneville Post Office | Booneville, MS | Red brick, 1938-39, by Louis A. Simon (Courthouses.co spells it Simmon), 100 North Main Street, now the chancery building; mural by Stefan Hirsch, 1943 (Courthouses.co; Wikipedia) | Its own source, a pin |
 | Old Stone County Jail | Wiggins, MS | Stands just south of the courthouse (Wikipedia) | Date, use, a pin |
