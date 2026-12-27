@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'abingdon-church-white-marsh':{'material':('brick', 'The Register nomination: Flemish-bond brick with glazed headers')},
+ 'botetourt-hotel-gloucester':{'built_as':('tavern (ordinary)', "The county museum's page and the courthouse square nomination"), 'material':('brick', 'The courthouse square nomination: two stories of Flemish-bond brick'), 'now':('county history museum', "The county museum's page")},
+ 'botetourt-masonic-lodge-gloucester':{'masonic':('lodge', "Botetourt Lodge No. 7, the district nomination and the county's page")},
+ 'bucks-store-museum-bena':{'now':('local history museum', "Gloucester County's page on Guinea")},
+ 'burgh-westra-ware-neck':{'fire':('1983 rebuilt', 'The state landmarks page: gutted by fire in 1983, the walls survived and the house was rebuilt'), 'material':('brick', 'Wikipedia on the listing: brick dwelling'), 'style':('Gothic Revival', 'Wikipedia on the listing')},
+ 'cappahosic-house-cappahosic':{'material':('brick', 'The Register nomination as summed up by Wikipedia: two-story brick dwelling'), 'style':('Georgian', 'Wikipedia on the listing')},
+ 'debtors-prison-gloucester':{'built_as':("debtors' prison", "The county's page on the court green")},
+ 'edge-hill-house-gloucester':{'now':("woman's club", "The marker: bought by the Gloucester Woman's Club in 1920")},
+ 'edge-hill-service-station-gloucester':{'built_as':('Texaco service station', 'The marker at the station'), 'now':('archaeology and preservation center', 'The marker: Center for Archaeology, Preservation, and Education'), 'style':('Colonial Revival', 'The downtown district nomination: service station, Colonial Revival, about 1931')},
+ 'fairfield-ruin-white-marsh':{'fire':('1897 ruin', 'The state landmarks page and the marker: destroyed by fire about 1897'), 'material':('brick', 'The Register nomination: Flemish-bond brick')},
+ 'gloucester-county-jail-gloucester':{'built_as':('county jail', "The county's page: built 1873 after Federal troops burned the earlier jail")},
+ 'horsley-store-short-lane':{'built_as':('Texaco station, store and post office', 'Notes on Virginia, 2000')},
+ 'little-england-gloucester-point':{'material':('brick', 'Wikipedia on the listing: Flemish bond'), 'style':('Georgian', 'Wikipedia on the listing')},
+ 'tc-walker-house-gloucester':{'material':('wood', 'The Register nomination: frame, weatherboards under asbestos shingles')},
+ 'timberneck-house-hayes':{'material':('wood', 'Wikipedia on the listing: gable-roofed frame dwelling'), 'style':('Georgian', 'Wikipedia on the listing')},
+ 'troop-111-boy-scout-cabin-gloucester':{'material':('log', 'The Register nomination: round barked logs, saddle-notched')},
+ 'union-zion-baptist-church-ware-neck':{'material':('wood', 'The Register nomination: vinyl over the original wood')},
+ 'walter-reed-birthplace-belroi':{'material':('wood', 'Wikipedia on the listing: one-story frame dwelling')},
+ 'ware-neck-store-ware-neck':{'built_as':('country store', 'The state survey of country stores; Wikipedia on the listing: built 1877'), 'material':('wood', 'Wikipedia on the listing: two-story frame central block'), 'now':('country store, deli and post office', 'The 2026 Garden Week guide')},
+ 'warner-hall-gloucester':{'fire':('c1845 replaced', 'The state landmarks page: the colonial mansion burned around 1845 (other sources 1849 or about 1850); a new mansion was finished about 1905'), 'now':('inn', "The inn's own site"), 'style':('Colonial Revival', 'The state landmarks page')},
+ 'woodville-school-ordinary':{'built_as':('Rosenwald school', 'The Register nomination'), 'cost':('$3,500', 'The Register nomination: $2,500 from the local African American community, $700 from the Rosenwald Fund, $300 from the county'), 'material':('wood', 'The Register nomination: frame, white painted clapboard')},
+ 'zion-poplars-baptist-church-gloucester':{'material':('wood', 'The Register nomination: frame, now under synthetic siding'), 'style':('Gothic Revival', 'The marker at the church names the Gothic revival style')},
+}
