@@ -3,7 +3,7 @@
 
    python3 tools/off.py                          how many places are off, and the commands
    python3 tools/off.py list                     the places that are off: id, name, why, who asked
-   python3 tools/off.py take <id> late|modern|notwanted "<who asked and why>"
+   python3 tools/off.py take <id> late|modern|notwanted|nearmiss "<who asked and why>"
                                                  take a place off the map
    python3 tools/off.py back <id> "<who asked and why>"
                                                  put it back
@@ -13,6 +13,13 @@ The reasons:
                a late building in an old style, an abandoned or vanished place): GUIDE.md section 5, rule 8; tools/agerule.py
    modern      a modernist or brutalist building, whatever its year (the same rule)
    notwanted   anything else that is "not what the Atlas is for": say what, in the words that follow
+   nearmiss    a place close to what the Atlas is for that fits its rule oddly and is still worth finding: say what it misses
+               by, and why it is worth finding. A near miss that is only late says late.
+
+A near miss goes on, behind the switch (the owner, December 26, 2026; GUIDE.md section 5, rule 8, "Near misses"): a session
+that meets one in its ground may write it up in full like any place and take it off in the same batch (tools/build_sites.py
+first, so that the new place counts), and it then shows only to a reader who switches on "Show places outside the Atlas's
+rule". Not something to go looking for; what is far from the Atlas's purpose is still left out, not written up and taken off.
 
 A place taken off is NOT cut out of its list. Its entry, its id, its pictures and everything recorded about it stay; it
 carries the fact "off" in this workspace's tools/facts_<four letters>.py, which travels in your pull request, and the
@@ -21,7 +28,8 @@ place cannot be put on the same spot by mistake (check.py still sees the entry),
 (tools/start.py) and the count of what is left to add (tools/gaps.py) still know it was there.
 
 Who may: the owner's own word (his report "Not what the Atlas is for", or his say in the maintainer's chat), or a place
-that plainly breaks rule 8 found by a session that read its write-up. Never on a stranger's report alone.
+that plainly breaks rule 8 found by a session that read its write-up, or a near miss the session itself is adding. Never
+on a stranger's report alone.
 Run tools/build_sites.py afterwards to see the map without it (or with it again)."""
 import sys,os,json
 HERE=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(HERE); sys.path.insert(0,HERE); sys.dont_write_bytecode=True

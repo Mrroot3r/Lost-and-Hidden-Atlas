@@ -44,6 +44,8 @@ N('zz-wscheck-off','Made-up Motel','Nowhere','alb','hotel','standing',42.58,-73.
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-again','Made-up Motel','Nowhere','alb','hotel','standing',42.58,-73.98,'area','view','drive','','1952',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+N('zz-wscheck-near','Made-up Folly','Nowhere','alb','landmark','standing',42.59,-73.99,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=2),
 N('zz-wscheck-old-site','Made-up Light','Nowhere','alb','light','standing',42.57,-73.97,'area','view','drive','','1986 rebuild; station from 1784',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-star-ok','Made-up Grange Hall','Nowhere','alb','civic','standing',42.61,-73.81,'area','view','drive','','1890',
@@ -58,12 +60,12 @@ N('zz-wscheck-conf-mixed','Made-up Freight House','Nowhere','alb','rail','standi
   'A made-up place.','Nothing.','A test.','Nowhere.',[],conf='mixed'),
 ]
 PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.',
- 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.',
+ 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.','zz-wscheck-near':'A made-up point.',
  'zz-wscheck-star-ok':'A made-up point.','zz-wscheck-star-bad':'A made-up point.','zz-wscheck-star-five':'A made-up point.',
  'zz-wscheck-conf-word':'A made-up point.','zz-wscheck-conf-mixed':'A made-up point.'}
 '''
 # one of the two made-up post offices has been sorted since it was written: the fact "kind" says so
-FACTS = "FACTS={\n 'zz-wscheck-po-sorted':{'kind':('post', 'its name says what it was built as')},\n 'zz-wscheck-off':{'off':('late', 'A test: a motel of 1952, after the year line')},\n}\n"
+FACTS = "FACTS={\n 'zz-wscheck-po-sorted':{'kind':('post', 'its name says what it was built as')},\n 'zz-wscheck-off':{'off':('late', 'A test: a motel of 1952, after the year line')},\n 'zz-wscheck-near':{'off':('nearmiss', 'A test: an old folly that is an odd fit, written up and taken off in the same batch')},\n}\n"
 
 
 def run(ws, *args, **env):
@@ -104,6 +106,9 @@ def main():
         # refused, and the line says why: it was taken off, and is not to be added again.
         again = [l for l in o.split('\n') if 'zz-wscheck-again' in l and 'zz-wscheck-off' in l]
         check('a new entry on the spot of a place that was taken off is refused, and the line says it was taken off', any('taken off the map' in l for l in again), again or o[-900:])
+        # A near miss (December 26, 2026) is written up and taken off in the same batch: the new entry and its fact "off" arrive together.
+        near = [l for l in o.split('\n') if 'nearmiss' in l or 'facts_zzws' in l or ('zz-wscheck-near' in l and ('after 1945' in l or 'off the map' in l))]
+        check('a new entry and the fact that takes it off as a near miss arrive in one batch without a word', not near, near)
         check('a place that is off already is not warned about for its date', not any('zz-wscheck-off:' in l for l in latew), latew)
         okf = os.path.join(T, 'ok.json')
         with open(okf, 'w') as f: f.write('{"zz-wscheck-late-ok": "old style: a stone chapel in the Gothic manner, says the nomination"}')

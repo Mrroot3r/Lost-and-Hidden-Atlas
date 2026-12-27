@@ -56,5 +56,8 @@ def warning(p):
     if not late(p) or stays(p): return ''
     return ("every date it gives (%s) is after %d. The Atlas takes standing buildings put up by %d (GUIDE.md section 5, rule 8). Four kinds of later place stay: "
             "a fire tower, a covered bridge, a late building in an old style, and an abandoned or vanished place. If it is one of those, record which and what says so: "
-            "python3 tools/unchecked.py --ok %s \"<old style: Gothic Revival, says the nomination>\"; if it is none, leave it out"
-            %(' '.join(str(p.get('years') or '').split())[:40],LINE,LINE,p.get('id') or '<place id>'))
+            "python3 tools/unchecked.py --ok %s \"<old style: Gothic Revival, says the nomination>\". If it is none of them but is a near miss, close to "
+            "what the Atlas is for and still worth finding (rule 8, \"Near misses\"), write it up all the same and take it off the map in this batch, "
+            "so that it shows only to a reader who asks for the places outside the rule: python3 tools/build_sites.py, then "
+            "python3 tools/off.py take %s late \"<what it is, and why it is worth finding>\". Anything further from what the Atlas is for: leave it out"
+            %(' '.join(str(p.get('years') or '').split())[:40],LINE,LINE,p.get('id') or '<place id>',p.get('id') or '<place id>'))

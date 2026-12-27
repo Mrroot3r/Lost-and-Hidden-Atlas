@@ -445,7 +445,7 @@ for _x in dupes.find([p for _,p in ALLP]):
     _new=[i for i in (_x['b'],_x['a']) if _file[i]==_newest]      # the entry the sentence is written about: the one in the batch being published
     _n=_new[0] if _new else (_x['a'] if _x['b'].startswith('lm-') else _x['b'])
     _o=next((i for i in (_x['a'],_x['b']) if i in _offs()),None)      # one of the two has been taken off the map (tools/off.py)
-    _was=(f" NOTE: {_o} was taken off the map ({_offs()[_o]}: tools/off.py list says who asked and why). It is not wanted: do not add it again under another id" if _o else '')
+    _was=(f" NOTE: {_o} was taken off the map ({_offs()[_o]}: tools/off.py list says who asked and why). Its entry is still in its list, and a reader who asks for the places outside the rule sees it: do not add it again under another id" if _o else '')
     (err if _new else warn).append(f"{_file[_n]}:{dupes.line(_x,_byid,_n)}{_was}")
 # Warnings a session has looked at and accepted (tools/checked_ok.json: place id -> what was looked at and why it stands) are
 # not printed again: the same seventeen warnings every day taught everyone to stop reading them. Only the kinds of warning
