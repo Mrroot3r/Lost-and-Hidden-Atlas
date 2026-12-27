@@ -11,7 +11,6 @@ National Historic Landmarks in Mississippi that the Atlas did not have, from Wik
 ## Leads
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
-| Jaketown Site | near Belzoni, MS | State-owned; two wooded mounds, 23 and 15 feet high, at about 33.2371, -90.4870; the Park Service says to view them from Highway 7, with no visitor facilities | A page of the state's that invites visitors |
 | Battery F | Corinth, MS | Original Union earthwork of 1862, about 150 feet long, at Bitner and Davis Streets; shows as a horseshoe in the laser survey at 34.94793, -88.55148 | Owner, and whether visitors may go in |
 | Dancing Rabbit Creek Treaty Site | Noxubee County, MS | Granite marker of 1928 and a small Choctaw cemetery on Monument Road | Owner, and a page of theirs that invites visitors |
 | Holly Bluff (Lake George) Site | Holly Bluff, MS | Private land; the 55-foot Mound A can be seen from Satartia Road (state archives' mound trail) | An invitation from the owner; it is a Native American site |
