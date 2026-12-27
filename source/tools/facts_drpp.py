@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'daniels-churches-lincolnton':{'fire':('1936 replaced', 'NC State University Libraries: the Reformed church was destroyed after a lightning strike in 1936 and replaced')},
+ 'duplan-black-ox-mill-ruin-lincolnton':{'built_as':('cotton mill', 'National Register form'), 'now':('vacant and partly collapsed', 'National Register form')},
+ 'emanuel-reformed-church-lincolnton':{'fire':('1991-04-20 damaged', 'National Register form: lightning fire on April 20, 1991; services held again April 19, 1992')},
+ 'emmanuel-lutheran-church-lincolnton':{'style':('Late Gothic Revival', 'Wikipedia, from the National Register form')},
+ 'eureka-manufacturing-mill-lincolnton':{'built_as':('cotton mill', 'National Register form')},
+ 'first-presbyterian-church-lincolnton':{'cost':('$25,000', 'Lincoln County landmark report, 2023'), 'now':('event hall', 'Lincoln County landmark report, 2023'), 'style':('Late Gothic Revival', 'Lincoln County landmark report, 2023')},
+ 'graham-round-barn-iron-station-nc':{'material':('wood', 'National Register form: a frame barn with board and batten walls on a low stone foundation')},
+ 'ingleside-iron-station-nc':{'material':('brick', 'National Register form: a two-story brick mansion with stuccoed brick columns'), 'style':('Federal; Classical Revival', 'Preservation North Carolina: Federal style with early Classical Revival elements')},
+ 'laboratory-mill-lincolnton':{'built_as':('cotton mill', 'National Register form'), 'fire':('1861 replaced', 'Clio: the earlier cotton factory on the site burned in 1861'), 'material':('brick', 'National Register form: brick in common bond with a red wash'), 'now':('wedding and event hall', "The mill's own venue listing and Preservation North Carolina")},
+ 'lincoln-cultural-center-lincolnton':{'built_as':('Baptist church', 'Wikipedia, from the National Register form'), 'now':('cultural center and county museum', 'Lincolnton-Lincoln County Chamber of Commerce'), 'style':('Classical Revival', 'Wikipedia, from the National Register form')},
+ 'lost-cove-ghost-town-nc':{'fire':('2007 ruin', 'Wikipedia: fires in 2007 burned most of the structures'), 'trail':('Lost Cove Trail', "Forest Service page for the Flat Top Mountain area: Devil's Creek and Lost Cove trails"), 'trail_look':('Looked: the Forest Service page for the Flat Top Mountain area names the trails and gives no length', 'Forest Service page')},
+ 'machpelah-church-cemetery-nc':{'cost':('$1,050', 'National Register form'), 'material':('brick', 'National Register form: Flemish bond brick, painted white, on a cut stone foundation')},
+ 'mount-vernon-rosenwald-school-iron-station':{'built_as':('Rosenwald school', 'UNC Charlotte: a two-room Rosenwald school opened in 1925'), 'cost':('$2,500', 'Preservation North Carolina: built for about $2,500')},
+ 'mundy-house-denver-nc':{'material':('wood', 'Lincoln County landmark application: a frame I-house')},
+ 'old-white-church-cemetery-lincolnton':{'fire':('1893-12-23 burned', 'National Register form: the log union church burned on December 23, 1893')},
+ 'pleasant-retreat-academy-lincolnton':{'built_as':('academy', 'National Register form'), 'material':('brick', 'National Register form: Flemish bond with glazed headers')},
+ 'reinhardt-building-lincolnton':{'material':('brick', 'Lincoln County landmark report, 2015: tan brick veneer')},
+ 'reinhardt-craig-kiln-vale-nc':{'bricks':('125000', 'National Register form: over 125,000 bricks in the kiln')},
+ 'rock-springs-camp-meeting-ground-denver-nc':{'fire':('1973 rebuilt; 1981 rebuilt', "The camp meeting's history and the SAH Archipedia: 89 tents burned in 1973 and more in 1981, and were rebuilt"), 'material':('wood', 'SAH Archipedia: hand-hewn pegged timbers and unpainted wooden tents')},
+ 'shadow-lawn-lincolnton':{'style':('Federal', 'City of Lincolnton walking tour')},
+ 'st-lukes-episcopal-church-lincolnton':{'style':('Gothic Revival; Carpenter Gothic', 'National Register form: Gothic Revival in form, its interior ornament best called Carpenter Gothic')},
+ 'tuckers-grove-camp-meeting-ground-nc':{'material':('wood', 'National Register form: frame tents and a pegged timber arbor on tree-trunk posts')},
+}
