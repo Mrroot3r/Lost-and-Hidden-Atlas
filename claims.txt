@@ -1955,3 +1955,4 @@ skip ar:79003432 20261227T232909 bf69 gone Jackson_County_Jail,_Newport:_demolis
 skip ar:00000605 20261227T232912 bf69 gone Phillips_66_station,_Swifton:_lost_to_fire
 skip ar:92000621 20261227T232915 bf69 gone Weldon_depot:_demolished
 skip ar:78000595 20261227T232918 bf69 gone Hickory_Grove_church:_burned
+skip ar:76000421 20261227T232921 bf69 onatlas Jackson_County_Courthouse,_Newport
