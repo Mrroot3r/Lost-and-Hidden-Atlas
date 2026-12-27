@@ -3,7 +3,7 @@
 # the Mississippi Department of Archives and History's historic resources inventory (record pages and survey photographs of
 # 2022), its National Register form for the Tunica Historic District, the Historical Marker Database (marker texts and
 # photographs), the Tunica Convention and Visitors Bureau and the Hollywood Cafe's own page. Every pin was looked at on an
-# aerial picture.
+# aerial picture. The Abbay & Leatherman building was added on the owner's word the same evening; nothing read dates it.
 from data_b import N
 from data_ma import W
 
@@ -126,9 +126,21 @@ look='A small frame depot with a wide hip roof and deep eaves, joined to the new
 accn='13625 U.S. 61 North, with parking on site.',
 links=[L('Tunica Convention and Visitors Bureau: hours','https://tunicatravel.com/connect-with-tunica/'),L('Gateway to the Blues Visitor Center on the Move (2011)','https://tunicatravel.com/blog/gateway-to-the-blues-visitor-center-on-the-move/'),W('Dundee, Mississippi')],
 brick='no',stars='2',hours='Mon–Fri 8:30–5, Sat 10–5, Sun 1–5'),
+N('abbay-and-leatherman-building-commerce','Abbay & Leatherman plantation building','Commerce','ms','farm','standing',34.81736,-90.36773,'exact','view','drive','','',
+'A white-painted brick building that still carries the name of Abbay & Leatherman, one of the oldest and largest cotton plantations '
+'in the Delta. A Mississippi Blues Trail marker beside it says the plantation goes back to 1832, when Richard Abbay bought the land, '
+'and that the blues singer Robert Johnson grew up on it in the 1920s, in a tenant shack by the levee, not in this building. When '
+'this building went up, and what it was first used for, were not found.',
+look='A gable-front building of painted brick with the paint peeling, a small columned porch over the door, the plantation\'s name '
+'on a board in the gable and a lower brick wing behind to the right.',
+accn='Casino Strip Resort Boulevard (Highway 304) at Commerce, west of the casinos. A building on private plantation ground; look '
+'from the road or beside the marker, and do not go round the building.',
+links=[HM(174079,'Abbay & Leatherman'),MD(2145892984,'State inventory record: Abbay and Leatherman Plantation')],
+brick='no',bcol='painted',stars='2'),
 ]
 
 PIN_NOTES={
+'abbay-and-leatherman-building-commerce':'On the roof of the building by the marker, seen on a USDA aerial of August 2025.',
 'old-tunica-county-jail':'The pin is on the red roof behind the courthouse seen on the aerial, a few meters from the state inventory point.',
 'tunica-county-penal-farm-building':'On the building seen on the aerial, at the state inventory point; a USDA aerial of August 2025 shows it there.',
 'downtown-tunica':'The pin is on the median between Main Street and Edwards Avenue near Harris Street, in the middle of the stores.',

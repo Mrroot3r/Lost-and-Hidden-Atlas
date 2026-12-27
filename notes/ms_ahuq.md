@@ -2,7 +2,7 @@
 state: Mississippi
 region: ms
 date: 2026-12-26
-places: 10
+places: 11
 file: data_ms_ahuq.py
 
 ## What this batch is
@@ -14,11 +14,13 @@ form for the Tunica Historic District, Historical Marker Database texts and phot
 cafe's own page. Pins were looked at on aerial pictures; the penal farm also on USDA pictures to August 2025. Not checked:
 nothing was seen on the ground; who owns the jail and penal farm and whether either may be approached closer; courthouse office
 hours; whether the Hotel Marie restaurant is open; the filling station's hours. Six places have no free picture.
+Added after the first pull request, on the owner's word: the white Abbay & Leatherman building beside the Blues Trail marker at
+Commerce. Nothing read dates the building, so it carries no year (the plantation's 1832 is not the building's date), and it has
+no free picture either.
 
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Former Abbay & Leatherman plantation building | Commerce, MS (34.81736, -90.36773) | Small white building with a Blues Trail marker; HMdb 174079 photo of 2021 captions it "Former Abbay & Leatherman building"; state inventory ROB-4105/4104 dates the plantation c.1900 | A source dating this building or saying what it was |
 | Tunica School complex | Tunica, MS (34.6808, -90.3816) | 1920 Colonial Revival school (Mississippi Landmark), 1933 high school, 1935 gym; standing on the aerial | A ground photo; which building is which |
 | Owens Brothers commissary (Evansville General Store) | Evansville, MS (34.63828, -90.39031) | State inventory TUN-5006, c.1920; a building is at the point on the aerial, on a working yard | A ground photo and a description |
 | J. W. Lake and Son Store | Maud, MS (34.56248, -90.43627) | State inventory DND-3001; a long rusty-roofed building at the point | A date and a ground photo |
