@@ -159,6 +159,36 @@ ok('the Register list from a service that refuses (403) ends at once, with no li
 ok('and says it was refused, which waiting does not cure','403' in out and 'refus' in out.lower(),out[-200:])
 rc,out,took,made=run2([os.path.join(HERE,'nrhp_state.py'),'al'],{'ATLAS_NRHP_URL':DEAD+'/','ATLAS_NRHP_BUDGET':'6'})
 ok('from a service that never answers it gives up when its time is spent',rc!=0 and took<40 and not made,'%.0f s, exit %s: %s'%(took,rc,out[-160:]))
+# A quick give-up (a research pass, December 26, 2026: "choose.py --claim and gaps.py hang where the Register map service is refused"). In a
+# cloud session the service is often not answered at all: each of five tries then waited three minutes, ten minutes in all, and the next
+# tool to ask waited ten more. Until a first page has come the downloader now waits ATLAS_NRHP_FIRST seconds (30) and asks twice; and it
+# remembers a failure for half an hour (cache/nrhp/<state>.failed), so the next asker is told at once.
+def run3(T,env,limit=60):
+    e=dict(os.environ); e.update(env); e['PYTHONPATH']=HERE; t=time.time()
+    try: r=subprocess.run([sys.executable,os.path.join(HERE,'nrhp_state.py'),'al'],cwd=T,env=e,capture_output=True,text=True,timeout=limit); out=r.stdout+r.stderr; rc=r.returncode
+    except subprocess.TimeoutExpired: out='STILL RUNNING AFTER %d s'%limit; rc=-1
+    return rc,out,time.time()-t
+T3=tempfile.mkdtemp()
+rc,out,took=run3(T3,{'ATLAS_NRHP_URL':DEAD+'/','ATLAS_NRHP_FIRST':'3'})
+ok('a service that never answers the first question: it gives up after two short waits, with the full time still in hand',rc!=0 and took<25 and 'Traceback' not in out,'%.0f s, exit %s: %s'%(took,rc,out[-200:]))
+ok('and says it did not answer, and what to do instead','did not answer' in out and 'reference number' in out,out[-260:])
+ok('it leaves a note that it failed, and no list',os.path.exists(T3+'/cache/nrhp/al.failed') and not os.path.exists(T3+'/cache/nrhp/al.json'),os.listdir(T3+'/cache/nrhp') if os.path.isdir(T3+'/cache/nrhp') else 'no folder')
+rc,out,took=run3(T3,{'ATLAS_NRHP_URL':DEAD+'/','ATLAS_NRHP_FIRST':'3'})
+ok('asked again within the half hour it answers at once, from the note, and says how to ask anyway',rc!=0 and took<3 and 'ATLAS_NRHP_AGAIN' in out and 'did not answer' in out,'%.1f s, exit %s: %s'%(took,rc,out[-260:]))
+rc,out,took=run3(T3,{'ATLAS_NRHP_URL':LIVE+'/refused/','ATLAS_NRHP_AGAIN':'1'})
+ok('told to ask again it does, and a refusal is remembered the same way',rc!=0 and '403' in out and 'refus' in out.lower() and '403' in open(T3+'/cache/nrhp/al.failed').read(),out[-200:])
+G5=[]
+class H5(BaseHTTPRequestHandler):
+    def log_message(self,*a): pass
+    def do_GET(self):
+        G5.append(1); self.send_response(502); self.send_header('Content-Length','0'); self.end_headers()
+five=HTTPServer(('127.0.0.1',0),H5); threading.Thread(target=five.serve_forever,daemon=True).start()
+rc,out,took=run3(T3,{'ATLAS_NRHP_URL':'http://127.0.0.1:%d/'%five.server_address[1],'ATLAS_NRHP_AGAIN':'1'},limit=90)
+ok('a service that answers 502 each time is asked three times and no more, and ends with words, not a fault',rc!=0 and len(G5)==3 and took<45 and 'Traceback' not in out and '502' in out,'%d questions in %.0f s, exit %s: %s'%(len(G5),took,rc,out[-200:]))
+os.makedirs(T3+'/cache/nrhp',exist_ok=True); open(T3+'/cache/nrhp/al.failed','w').write(json.dumps({'at':time.time()-3600,'why':'an hour ago'}))
+rc,out,took=run3(T3,{'ATLAS_NRHP_URL':LIVE+'/refused/'})
+ok('a note older than half an hour is not believed: the service is asked again','an hour ago' not in out and '403' in out,out[-200:])
+shutil.rmtree(T3,ignore_errors=True)
 sys.path.insert(0,HERE); import form as _form
 def _slow(*a,**k): raise subprocess.TimeoutExpired(a[0] if a else 'gaps.py',k.get('timeout',0))
 ok('form.py has its own way to send for the list',callable(getattr(_form,'state_list',None)))

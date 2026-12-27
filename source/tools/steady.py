@@ -26,6 +26,19 @@ def _held(f):
     try: k=open(f).read().strip()
     except OSError: return ''
     return k if re.fullmatch(r'[a-z0-9]{4}',k) else ''
+def taken(root):
+    """the four letters that a list in the workspace's tools/ already carries (facts_ehtr.py, data_co_xwdq.py and the like). Letters
+    are drawn by lot, and with a few thousand such files on main a new draw now and then met letters in use: "ctybrooks" drew
+    ehtr, which facts_ehtr.py already had, December 26, 2026. Two sessions then write one file."""
+    import glob
+    return {m.group(1) for m in (re.search(r'_([a-z0-9]{4})\.py$',os.path.basename(f)) for f in glob.glob(os.path.join(root,'tools','*_*.py'))) if m}
+def draw(root):
+    """four letters by lot that no list in tools/ carries (after four hundred draws, whatever came last: it never waits for ever)"""
+    used=taken(root)
+    for _ in range(400):
+        k=''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))
+        if k not in used: break
+    return k
 def shared(kf,h=''):
     """(the workspace's one set of letters, the file they are kept in) for a tool whose key file kf does not exist yet. Until
     December 23, 2026 each tool drew letters of its own and kept them where it pleased (facts.py in .factskey in the workspace's
@@ -39,7 +52,7 @@ def shared(kf,h=''):
     if not _held(common):
         import glob
         end=('key'+suf); sib=[f for f in glob.glob(os.path.join(root,'.*'))+glob.glob(os.path.join(root,'tools','.*')) if os.path.basename(f).endswith(end) and f!=common and _held(f)]
-        k=_held(max(sib,key=os.path.getmtime)) if sib else ''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))
+        k=_held(max(sib,key=os.path.getmtime)) if sib else draw(root)
         try:
             with open(common,'x') as f: f.write(k)      # 'x': of several asking at once, one writes and the rest read what it wrote
         except FileExistsError: pass
@@ -48,7 +61,7 @@ def shared(kf,h=''):
         k=_held(common)
         if k: return k,common
         import time; time.sleep(0.02)      # another asker has made the file and not yet written its letters
-    k=''.join(random.SystemRandom().choice(LETTERS) for _ in range(4))      # .atlaskey holds something that is not four letters: leave it, and draw
+    k=draw(root)      # .atlaskey holds something that is not four letters: leave it, and draw
     return k,common
 def key(kf):
     h=helper(); kf=kf+('.'+h if h else '')

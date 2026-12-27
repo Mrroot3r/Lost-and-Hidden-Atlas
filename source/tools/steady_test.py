@@ -18,6 +18,22 @@ def key(helper=None):
     try: return steady.key(kf)
     finally: os.environ.pop('ATLAS_HELPER',None)
 
+# 0. Letters are drawn by lot, and with a few thousand answer files on main a new draw now and then met letters in use ("ctybrooks" drew
+#    ehtr, which facts_ehtr.py on main already carried, December 26, 2026): two sessions then write one file. A draw skips letters that
+#    any list in tools/ carries.
+_W=tempfile.mkdtemp(); os.makedirs(os.path.join(_W,'tools'))
+_all=[a+b+c+d for a in 'ab' for b in 'ab' for c in 'ab' for d in 'ab']
+for _i,_k in enumerate(_all[:-1]): open(os.path.join(_W,'tools',('facts_%s.py','built_%s.py','data_ny_%s.py','bricks_%s.py')[_i%4]%_k),'w').close()
+ok('the letters the lists in tools/ already carry are known, a batch list\'s among them',callable(getattr(steady,'taken',None)) and steady.taken(_W)==set(_all[:-1]),sorted(getattr(steady,'taken',lambda r:set())(_W))[:6])
+_L=steady.LETTERS; steady.LETTERS='ab'
+try: _got={steady.shared(os.path.join(_W,'tools','.built_key'+str(_n)),'h%d'%_n)[0] for _n in range(12)}
+finally: steady.LETTERS=_L
+ok('a draw never lands on letters a list already carries',_got=={'bbbb'},_got)
+open(os.path.join(_W,'tools','facts_bbbb.py'),'w').close(); steady.LETTERS='ab'
+try: _k=steady.shared(os.path.join(_W,'tools','.built_keyz'),'hz')[0]
+finally: steady.LETTERS=_L
+ok('with every combination in use it still draws, and does not wait for ever',len(_k)==4 and set(_k)<=set('ab'),_k)
+import shutil as _sh; _sh.rmtree(_W,ignore_errors=True)
 # 1. a workspace's own four letters, as before
 k=key()
 ok('a workspace gets four letters of its own, kept in the key file',len(k)==4 and k.isalpha() and k.islower() and open(kf).read().strip()==k,k)
