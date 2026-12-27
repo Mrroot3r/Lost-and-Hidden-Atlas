@@ -1911,3 +1911,4 @@ skip ar:95001410 20261227T201101 802f gone Register_list_on_Wikipedia:_demolishe
 skip ar:15000204 20261227T201106 802f notwanted Federal_building_of_1959,_modern
 released 20261227T191558 802f
 ar:monroe 20261227T201507 a952
+skip ar:72000206 20261227T203212 c021 onatlas the_Louisiana_Purchase_survey_marker,_louisiana-purchase-survey-monument,_pull_request_3098
