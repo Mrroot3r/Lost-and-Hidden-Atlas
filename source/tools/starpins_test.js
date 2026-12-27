@@ -5,7 +5,14 @@
 //     its kind, larger than a dot, a 5 larger than a 4, and over the dots. Every other place is drawn as before: nothing is hidden.
 //   - where the numbered bubbles have taken over (from the 100-mile view out, dotsFrom), a 5 keeps a pin of its own beside the
 //     bubbles, on the rim of one it would lie under; a 4 does too from the distance set in Settings (starFar), which starts at none
-//   - close in, where every pin is an icon already, nothing is larger than anything else
+//   - one view closer than the dots, where every pin is an icon again, they are still larger (the owner, December 27, 2026: "they
+//     should stay bigger down to like at least the 30-mile zoom": the view the scale bar reads 20 or 30 mi at, by latitude). How near
+//     is a setting (starNear).
+//   - a larger pin is a larger thing to tap (the owner, the same day: "They are not easier to click though ... I'd like to make it
+//     easier to click on them"). A tap on its body opens it though a dot's middle lies nearer the finger, and a tap a little way
+//     off its edge still opens it (starTap). Until then a tap went to the nearest middle within one reach for every pin, so a dot
+//     under the rim of a large pin took the tap, and with the bubbles showing a large pin had a shorter reach than a dot.
+//   - closer in than that, nothing is larger than anything else
 //   - Settings, in the fold of pins and bubbles: how large they are drawn (starOut, 0 for not at all) and starFar
 //   node tools/starpins_test.js http://localhost:8766/index.html      (serve the built site first, as for smoke.js)
 // Run it after changing starLift(), pinsPicture(), clusterPlan() or the two settings.
@@ -39,6 +46,17 @@ const { chromium } = require('playwright');
   ok('the 5 is painted where it stands',px>200,px);
   ok('the stamps the picture is made from stay few',s.stamps>0&&s.stamps<400,s.stamps);
 
+  // ---- 1b. one view closer the pins are icons again, and the best are still larger ----
+  await view(HUD[0],HUD[1],8); s=await st();
+  ok('one view closer than the dots, where the pins are icons again, a 4 and a 5 are still drawn larger and no other place is',s.look==='icon'&&s.discs===0&&s.all4>=3&&s.big4===s.all4&&s.all5>=1&&s.big5===s.all5&&s.bigLow===0,JSON.stringify([s.look,s.discs,s.all4,s.big4,s.all5,s.big5,s.bigLow]));
+  ok('and they are painted over the other icons',s.onTop===true);
+  await view(HUD[0],HUD[1],9); s=await st();
+  ok('a view closer still, none is lifted',s.look==='icon'&&s.all4>=1&&s.big4+s.big5+s.bigLow===0,JSON.stringify([s.look,s.all4,s.big4,s.big5]));
+  await pref('starNear',9); s=await st();
+  ok('Settings: how near they stay larger is a choice: one view closer',s.all4>=1&&s.big4===s.all4,JSON.stringify([s.all4,s.big4]));
+  await pref('starNear',0); await view(HUD[0],HUD[1],8); s=await st();
+  ok('Settings: or only where the pins are dots, as it was',s.look==='icon'&&s.all4>=3&&s.big4+s.big5===0,JSON.stringify([s.look,s.all4,s.big4,s.big5]));
+  await pref('starNear',8);
   // ---- 2. close in, every pin is an icon and none is larger ----
   await view(41.455,-73.989,11); s=await st();
   ok('close in, where every pin is an icon, none is lifted',s.look==='icon'&&s.n>=1&&s.big4+s.big5+s.bigLow===0,JSON.stringify([s.look,s.n,s.big4,s.big5]));
@@ -65,6 +83,29 @@ const { chromium } = require('playwright');
   const opened=await p.evaluate(()=>location.hash.replace('#',''));
   ok('a tap on a 5 beside the bubbles opens that place',!!s.five&&opened===s.five.id,opened+' for '+(s.five&&s.five.id));
   await p.evaluate(()=>window.__atlasDotsTest.shut()); await p.waitForTimeout(500);
+  // ---- 5b. a larger pin is a larger thing to tap ----
+  // each spot is found afresh on a view just set, because opening a place may move the map
+  const spot=async kind=>{ let f=null; for(const v of [HUD,[43.9,-74.4],[44.8,-69.2],[43.0,-107.5],[39.5,-116.5]]){ await p.evaluate(()=>window.__atlasDotsTest.shut()); await p.waitForTimeout(300); await view(v[0],v[1],7); s=await st(); f=await find(kind); if(f) break; } return f; };      /* the Hudson valley first; a crowded view may hold no clear spot, so then the Adirondacks, Maine, Wyoming, Nevada */
+  const find=kind=>p.evaluate(kind=>{ const d=window.__atlasDots(), r=window.__atlasMap.getContainer().getBoundingClientRect(), H=Math.hypot;
+      const P=d.pts.filter(q=>q[1]>40&&q[1]<r.width-40&&q[2]>140&&q[2]<r.height-180), big=P.filter(q=>q[3]>0), low=P.filter(q=>!q[3]);
+      for(const b of big){ const h=b[3]/2;
+        // on its body, toward a dot whose middle is nearer the finger than the pin's own middle
+        if(kind==='on') for(const l of low){ const dx=l[1]-b[1], dy=l[2]-b[2], dd=H(dx,dy); if(dd<h+1||dd>h+9) continue; const t=(h-1)/dd, x=b[1]+dx*t, y=b[2]+dy*t;
+          if(H(l[1]-x,l[2]-y)>=H(b[1]-x,b[2]-y)||big.some(o=>o!==b&&H(o[1]-x,o[2]-y)<h+16)) continue; return {id:b[0],dot:l[0],x:x,y:y}; }
+        // a little way off its edge, farther than a dot's reach (16 px far out), where no other pin could take the tap
+        if(kind==='off') for(let a=0;a<24;a++){ const R=Math.max(17.5,h+9), x=b[1]+R*Math.cos(a*Math.PI/12), y=b[2]+R*Math.sin(a*Math.PI/12);
+          if(x<30||x>r.width-30||y<130||y>r.height-170||d.pts.some(o=>o!==b&&H(o[1]-x,o[2]-y)<=17)) continue; return {id:b[0],x:x,y:y,far:R}; }
+        // a dot beside a larger pin, outside its body: tapped right on its own middle it is still the dot that opens
+        if(kind==='own') for(const l of low){ const dd=H(l[1]-b[1],l[2]-b[2]); if(dd<h+9||dd>h+13||d.pts.some(o=>o!==l&&o!==b&&H(o[1]-l[1],o[2]-l[2])<9)) continue; return {id:l[0],x:l[1],y:l[2]}; } }
+      return null; },kind);
+  const tapAt=async q=>{ await p.touchscreen.tap(s.left+q.x,s.top+q.y); await p.waitForTimeout(900); return p.evaluate(()=>location.hash.replace('#','')); };
+  let sp=await spot('on'), got=sp?await tapAt(sp):'';
+  ok('a tap on the body of a larger pin opens it, though a dot\'s middle lies nearer the finger',!!sp&&got===sp.id,sp?got+' for '+sp.id+' (the dot: '+sp.dot+')':'no such pair in view');
+  sp=await spot('off'); got=sp?await tapAt(sp):'';
+  ok('a tap a little way off its edge still opens it, from farther than a dot can be tapped',!!sp&&got===sp.id,sp?got+' for '+sp.id+' at '+sp.far+' px':'no such spot in view');
+  sp=await spot('own'); got=sp?await tapAt(sp):'';
+  ok('a dot beside a larger pin still opens when it is the dot that is tapped',!!sp&&got===sp.id,sp?got+' for '+sp.id:'no such dot in view');
+  await p.evaluate(()=>window.__atlasDotsTest.shut()); await p.waitForTimeout(400);
 
   // ---- 6. the settings ----
   await view(HUD[0],HUD[1],7);
@@ -78,6 +119,8 @@ const { chromium } = require('playwright');
   await p.evaluate(()=>{ const f=document.querySelector('#set-dots-more'); if(f) f.open=true; }); await p.waitForTimeout(200);
   const rows=await p.evaluate(()=>['starOut','starFar'].map(k=>{ const e=document.querySelector('#set-'+k); return e&&e.checkVisibility()?e.value+':'+[...e.options].map(o=>o.textContent).join('/'):''; }));
   ok('Settings: both are in the fold of pins and bubbles, and start as larger icons, with only the 5s out of the bubbles',/^100:/.test(rows[0])&&/Not at all|Off/i.test(rows[0])&&/^0:/.test(rows[1])&&/5 stars/i.test(rows[1]),JSON.stringify(rows));
+  const rows2=await p.evaluate(()=>['starNear','starTap'].map(k=>{ const e=document.querySelector('#set-'+k); return e&&e.checkVisibility()?e.value+':'+[...e.options].map(o=>o.textContent).join('/'):''; }));
+  ok('Settings: how near they stay larger and how far a finger may miss are in the same fold',/^8:/.test(rows2[0])&&/dots/i.test(rows2[0])&&/^14:/.test(rows2[1]),JSON.stringify(rows2));
   ok('no script errors',errs.length===0,errs.join(' | '));
   console.log(fails.length?fails.length+' FAILED':'star pins test passed'); await b.close(); process.exit(fails.length?1:0);
 })();
