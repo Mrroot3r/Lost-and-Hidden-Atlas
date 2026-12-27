@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'baird-machine-shop-houston-ms':('', '2026-12-27', 'a painted shop sign elsewhere and a machine shop in Phoenix', 3),
+ 'bank-of-okolona':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'chandler-house-okolona':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'chickasaw-county-courthouse-okolona':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'downtown-okolona':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'elliott-donaldson-house-okolona':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Elliott-Donaldson_House-Okolona_MS.jpg/960px-Elliott-Donaldson_House-Okolona_MS.jpg', 900, 572, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Elliott-Donaldson_House-Okolona_MS.jpg', '2026-12-27', 'name'),
+ 'first-baptist-church-okolona':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-united-methodist-church-okolona':('', '2026-12-27', 'churches of the same name in other towns', 3),
+ 'friendship-presbyterian-church-houlka':('', '2026-12-27', 'churches in Pennsylvania and Taipei', 3),
+ 'grace-episcopal-church-okolona':('', '2026-12-27', 'Grace churches in other states', 3),
+ 'harmon-hall-houston-ms':('', '2026-12-27', 'views of the Earth from orbit', 3),
+ 'houlka-old-school':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'houston-ms-post-office':('', '2026-12-27', 'road signs and post offices in other places', 3),
+ 'houston-ms-presbyterian-church':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'houston-ms-railroad-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/OH%5ECC_Railroad_Depot_-_panoramio.jpg/960px-OH%5ECC_Railroad_Depot_-_panoramio.jpg', 900, 652, 'Matthew Nichols', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:OH%5ECC_Railroad_Depot_-_panoramio.jpg', '2026-12-27', 'pin'),
+ 'houston-state-bank-ms':('', '2026-12-27', 'other banks in other places', 3),
+ 'judge-bates-house-houston-ms':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Judge_Bates_House%2C_Houston%2C_Mississippi.jpg/960px-Judge_Bates_House%2C_Houston%2C_Mississippi.jpg', 900, 1102, 'Magnolia677', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Judge_Bates_House,_Houston,_Mississippi.jpg', '2026-12-27', 'pin+name'),
+ 'okolona-christian-church':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'okolona-college-ruins':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Okolona_College-Okolona_MS.jpg/960px-Okolona_College-Okolona_MS.jpg', 900, 364, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Okolona_College-Okolona_MS.jpg', '2026-12-27', 'name'),
+ 'okolona-high-school-1924':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'okolona-post-office-1937':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'okolona-presbyterian-church':('', '2026-12-27', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
