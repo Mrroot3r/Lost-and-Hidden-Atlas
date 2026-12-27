@@ -10,7 +10,7 @@ Nineteen places round De Kalb, Scooba and Porterville: Sciple's Mill, the courth
 Masonic hall, six churches and seven houses. Sources: the Mississippi state inventory (map layer and record pages,
 county code 069), the Porterville store and Oliver House Register forms, the Kemper County MSGenWeb histories, one HMdb
 marker page, two accounts of Sciple's Mill, Wikipedia for the Perkins House, and aerials from 2012 to 2025. Stars: one 4,
-five 3s, thirteen 2s. One place has a Wikimedia Commons picture (the Porterville store). Zion Baptist Church was
+six 3s, twelve 2s. One place has a Wikimedia Commons picture (the Porterville store). Zion Baptist Church was
 already on the map.
 
 Sciple's Mill: the standing building is a 1974 rebuild on the old floor and foundation after a tornado. It was kept on
