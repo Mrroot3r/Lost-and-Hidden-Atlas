@@ -1932,3 +1932,4 @@ ar:woodruff 20261227T205707 be73
 released 20261227T204215 a19e
 ar:cross 20261227T211858 48da
 skip ar:75000419 20261227T214107 be73 gone Ferguson_House:_the_Register_list_on_Wikipedia_says_demolished_2022
+skip ar:90000505 20261227T214111 be73 gone Augusta_Bridge:_the_Register_list_on_Wikipedia_says_demolished_by_explosives_September_12,_2001
