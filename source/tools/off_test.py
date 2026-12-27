@@ -8,7 +8,9 @@ me the list", so that he can call any back. So a place is not cut out of its lis
 reason, the build leaves it out, and its entry, its id and everything recorded about it stay where they are.
 
 What this guards:
-- the fact takes one of three reasons (late, modern, notwanted) and nothing else;
+- the fact takes one of four reasons (late, modern, notwanted, nearmiss) and nothing else. nearmiss came on December 26, 2026:
+  the owner, on a painted concrete place of 1957 to 1986, "ones that don't really fit ... can still go on, but they'll be
+  filtered by default". A session may write such a place up and take it off in the same batch;
 - tools/off.py take records it for a place on the map, with who asked and why; back takes the fact out of whichever file
   holds it, and says so when the place was never off;
 - the build leaves such a place out of the map and writes it to build/off.json, so that the tools that say what is
@@ -23,12 +25,14 @@ def ok(what,cond,more=''):
     global n,bad; n+=1
     if not cond: bad+=1; print('FAIL '+what+(('  ['+str(more)[:400]+']') if more!='' else ''))
 WHY='The owner, 2026-12-23: a diner of 1953, after the year line'
+NEAR='A research session, 2026-12-26: a painted garden wall, old but an odd fit; worth finding'
 
 # ---- the fact ----
 ok('"off" is a fact the Atlas keeps','off' in R.KEYS)
-ok('it takes late, modern or notwanted, in small letters',[R.clean('off',v) for v in ('late','Modern','NOTWANTED')]==['late','modern','notwanted'],[R.clean('off',v) for v in ('late','Modern','NOTWANTED')])
+ok('it takes late, modern, notwanted or nearmiss, in small letters',[R.clean('off',v) for v in ('late','Modern','NOTWANTED','NearMiss')]==['late','modern','notwanted','nearmiss'] and len(R.OFF)==4,[R.clean('off',v) for v in ('late','Modern','NOTWANTED','NearMiss')])
 ok('and nothing else: not yes, not no, not a sentence',[R.clean('off',v) for v in ('yes','no','','built in 1953')]==[None]*4,[R.clean('off',v) for v in ('yes','no','','built in 1953')])
 ok('a row says whether its place is off, and why',R.off({'off':('late',WHY)})=='late' and R.off({'kind':('gov','x')})=='' and R.off({})=='' and R.off(None)=='')
+ok('a near miss is off the map like the rest, and the rule\'s own words say what one is',R.off({'off':('nearmiss',NEAR)})=='nearmiss' and R.problem('off',('nearmiss',NEAR)) is None and 'nearmiss' in R.KEYS['off'],R.KEYS['off'][:200])
 ok('the fact needs a word on who asked and why, like any other',R.problem('off',('late',WHY)) is None and bool(R.problem('off',('late','x'))))
 sites=[dict(id='a',name='A Diner',lat=42.1,lon=-73.1,reg='alb'),dict(id='b',name='B Church',lat=42.2,lon=-73.2,reg='alb'),dict(id='c',name='C Arena',lat=42.3,lon=-73.3,reg='alb')]
 kept,off=R.split_off(sites,{'a':{'off':('late',WHY)},'b':{'kind':('worship','its name says what it was built as')},'c':{'off':('modern','The owner, 2026-12-23: a concrete arena of 1973')}})
@@ -62,7 +66,7 @@ try:
         return out
     base=rows()
     o=run('take','no-such-place','late',WHY); ok('a place that is not on the map cannot be taken off',o.returncode!=0 and rows()==base,o.stdout+o.stderr)
-    o=run('take','a','because',WHY); ok('nor one with a reason that is not one of the three',o.returncode!=0 and rows()==base and 'late' in (o.stdout+o.stderr),o.stdout+o.stderr)
+    o=run('take','a','because',WHY); ok('nor one with a reason that is not one of the four, and the refusal names them',o.returncode!=0 and rows()==base and 'late' in (o.stdout+o.stderr) and 'nearmiss' in (o.stdout+o.stderr),o.stdout+o.stderr)
     o=run('take','a','late','x'); ok('nor one with no word on who asked and why',o.returncode!=0 and rows()==base,o.stdout+o.stderr)
     o=run('take','a','late',WHY); r=rows(); mine=[f for f in r if f not in base]
     ok('take records the fact in this workspace\'s own file',o.returncode==0 and len(mine)==1 and r[mine[0]]=={'a':{'off':('late',WHY)}},(o.stdout+o.stderr,r))
@@ -71,6 +75,10 @@ try:
     o=run('take','b','notwanted','The owner, 2026-12-23: not what the Atlas is for'); r=rows()
     ok('a place with other facts keeps them',o.returncode==0 and any(x.get('b',{}).get('off',('',))[0]=='notwanted' for x in r.values()) and r['facts_aaaa.py']['b']['kind'][0]=='worship',r)
     o=run('list'); ok('list names what is off, with the reason',o.returncode==0 and 'a' in o.stdout and 'late' in o.stdout and 'notwanted' in o.stdout and '2 place' in o.stdout,o.stdout+o.stderr)
+    o=run('take','c','nearmiss',NEAR); r=rows()
+    ok('a near miss is taken off with its own reason',o.returncode==0 and any(x.get('c',{}).get('off',('',))[0]=='nearmiss' for x in r.values()),(o.stdout+o.stderr,r))
+    o=run('list'); ok('and list names it as one','nearmiss' in o.stdout and '3 place' in o.stdout,o.stdout)
+    o=run('back','c','A test: the near miss is called back'); ok('and it comes back like any other',o.returncode==0 and not any('off' in x.get('c',{}) for x in rows().values()),o.stdout+o.stderr)
     # the same place held off by another session's file as well: back clears every one
     open(T+'/tools/facts_zzzz.py','w').write("FACTS={\n 'a':{'off':('late', 'Another session, 2026-12-24: built 1953'), 'style':('Moderne', 'Wikipedia: a Moderne diner')},\n}\n")
     o=run('back','a','The owner, 2026-12-25: he wants the diner back'); r=rows()
@@ -87,6 +95,10 @@ try:
     ok('the briefing for an area names a place that was taken off there',o.returncode==0 and 'Taken off the map' in said and 'A Diner' in said,said[:600]+o.stderr[-300:])
     ok('and says not to add it again, and why it went',bool(re.search(r'[Dd]o not add',said)) and '1945' in said,said[:600])
     ok('it is not counted among the places on the map','Already in the Atlas within 30 km: 2' in said,said[:200])
+    json.dump(S2[1:2],open(T+'/build/sites.json','w')); json.dump([dict(S2[0],off=['late',WHY]),dict(S2[2],off=['nearmiss',NEAR])],open(T+'/build/off.json','w'))
+    o=subprocess.run([sys.executable,T+'/tools/nearby.py','42.1','-73.1','30'],cwd=T,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+    ok('the briefing says in words that a near miss is one, and still not to add it again','C Arena' in o.stdout and 'near miss' in o.stdout.lower() and '[off: nearmiss]' not in o.stdout,o.stdout[:700]+o.stderr[-300:])
+    json.dump(S2[1:],open(T+'/build/sites.json','w')); json.dump([dict(S2[0],off=['late',WHY])],open(T+'/build/off.json','w'))
     o=subprocess.run([sys.executable,'-c','import sys;sys.path.insert(0,"tools");import gaps;print(sorted(s["id"] for s in gaps.atlas()))'],cwd=T,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     ok('the count of what is left to add takes a place that was taken off as one the Atlas has',o.stdout.strip()=="['a', 'b', 'c']",o.stdout+o.stderr[-300:])
     import dry

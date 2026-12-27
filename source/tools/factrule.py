@@ -56,7 +56,12 @@ TRAILWAY=('one way','round trip','loop')
 # Why a place is off the map (tools/off.py; the owner, December 23, 2026): late, a standing building put up after the year
 # line that is none of the kinds that stay (tools/agerule.py); modern, a modernist or brutalist one; notwanted, anything else
 # that is "not what the Atlas is for". The place's entry and id stay in its list; the build leaves it out.
-OFF=('late','modern','notwanted')
+# nearmiss (the owner, December 26, 2026, on Pasaquan, painted concrete of 1957 to 1986: "ones that don't really fit ... can still
+# go on, but they'll be filtered by default. I don't want stuff that's too far out to be in there, but like stuff that's kind of
+# close, because it's still interesting"): a place that is close to what the Atlas is for and fits its rule oddly, written up all
+# the same and taken off in the same batch, so that it shows only to a reader who switches the places outside the rule on. A near
+# miss that is only late says late; nearmiss is for the one no other reason covers.
+OFF=('late','modern','notwanted','nearmiss')
 KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'style':"the style as a source names it, 80 characters at most (several with '; ')",
       'built_as':'what it was built as, 60 characters at most',
@@ -67,7 +72,7 @@ KEYS={'material':'walls: '+', '.join(MATERIALS)+" (several with '; ')",
       'kind':"the kind of place (cat), for a place sorted after it was written: one of the app's kinds, as tools/kindrule.py lists them ('library', 'gov', 'house' ...). The build lays it over the place's cat; a place that belongs where it is carries the kind it has. A new place is written with its kind and needs none",
       'lost':"'<1964 | c1960 | 1964-03> <%s>'"%'|'.join(LOST),
       'stars':"how exciting the place is to find, 1 to 5, given by somebody who has read about it (tools/starrule.py has the scale; 5: you would drive two hours for this alone). It wins over the place's own stars= and over the first guess the build works out. Most places are a 2 or a 3; say in the reason who rates it and why",
-      'off':'|'.join(OFF)+": the place is taken off the map and why (late: put up after the year line and none of the kinds that stay; modern: modernist or brutalist; notwanted: not what the Atlas is for). The how says who asked and why. Written and taken back by tools/off.py, never by hand: the build leaves the place out, and its entry and id stay in its list",
+      'off':'|'.join(OFF)+": the place is taken off the map and why (late: put up after the year line and none of the kinds that stay; modern: modernist or brutalist; notwanted: not what the Atlas is for; nearmiss: close to what the Atlas is for but an odd fit, written up all the same and kept behind the reader's switch). The how says who asked and why. Written and taken back by tools/off.py, never by hand: the build leaves the place out, and its entry and id stay in its list",
       'cost':"what it cost, as the source gives it, with its money ('$85,000')",
       'floors':'a whole number, 1 to 150',
       'height':"a number and ft or m ('120 ft')",
@@ -198,7 +203,7 @@ def lost_parts(value):
     return (int(m.group(2)),bool(m.group(1)),m.group(5)) if m else None
 
 def off(row):
-    """why a place's facts say it is off the map ('late', 'modern', 'notwanted'), or '' when they do not"""
+    """why a place's facts say it is off the map ('late', 'modern', 'notwanted', 'nearmiss'), or '' when they do not"""
     v=(row or {}).get('off') if isinstance(row,dict) else None
     return v[0] if isinstance(v,(list,tuple)) and v and v[0] in OFF else ''
 

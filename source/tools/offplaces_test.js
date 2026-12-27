@@ -27,11 +27,12 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   await settings();
   const sw = await p.evaluate(() => { const e = document.querySelector('#set-offPlaces'); if (!e) return null; const l = e.closest('label'); return { on: e.checked, text: l ? l.textContent : '' }; });
   ok('Settings has a switch for them, off to begin with', !!sw && sw.on === false, JSON.stringify(sw));
+  ok('and that near misses are among them', !!sw && /near miss/i.test(sw.text), sw && sw.text);
   ok('it says what they are and how many', !!sw && /outside the Atlas/i.test(sw.text) && /1945/.test(sw.text) && new RegExp('\\b' + n + '\\b').test(sw.text), sw && sw.text);
   await p.evaluate(() => document.querySelector('#set-offPlaces').click()); await p.waitForFunction(() => window.__atlasNM.sites().some(x => x.off), null, { timeout: 15000 }).catch(() => {});
   await shut(); const on = await state();
   ok('switched on, their file is fetched once', asked.length === 1 && /data\/off\/[0-9a-f]{8}\.json/.test(asked[0]), asked.join(' '));
-  ok('and every one of them is on the map and in the list, with why it is outside the rule', on.off === n && on.all === s.all + n && on.vis === s.vis + n && /^(late|modern|notwanted)(,(late|modern|notwanted))*$/.test(on.why), JSON.stringify(on));
+  ok('and every one of them is on the map and in the list, with why it is outside the rule', on.off === n && on.all === s.all + n && on.vis === s.vis + n && /^(late|modern|nearmiss|notwanted)(,(late|modern|nearmiss|notwanted))*$/.test(on.why), JSON.stringify(on));
   // what got filtered: one chip lists them and nothing else
   await p.evaluate(() => { const f = document.querySelector('#filters'); if (f && !f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);
   const chip = () => p.evaluate(() => { const c = [...document.querySelectorAll('#f-more .chip')].find(x => /Outside the rule/i.test(x.textContent)); return c ? { pressed: c.getAttribute('aria-pressed'), fold: document.querySelector('#f-more').open } : null; });
@@ -44,8 +45,14 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   // its page says so
   await p.evaluate(id => { location.hash = '#' + id; }, on.first); await p.waitForFunction(() => { const h = document.querySelector('#v-detail h2'); return h && !document.querySelector('#v-detail').hidden; }, null, { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(500);
   const pg = await p.evaluate(() => { const t = [...document.querySelectorAll('#v-detail .tag')].find(x => /Outside the rule/i.test(x.textContent)); return t ? { text: t.textContent, title: t.title } : null; });
-  ok('the page of such a place is marked "Outside the rule", and the mark says why', !!pg && /1945|modern|not what the Atlas is for/i.test(pg.title), JSON.stringify(pg));
+  ok('the page of such a place is marked "Outside the rule", and the mark says why', !!pg && /1945|modern|not what the Atlas is for|close to what the Atlas is for/i.test(pg.title), JSON.stringify(pg));
   await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
+  // a near miss (December 26, 2026) says so in words of its own: another of these places, given that reason for a moment
+  const was = await p.evaluate(id => { const s = window.__atlasNM.sites().find(x => x.off && x.id !== id); const w = [s.id, s.off]; s.off = 'nearmiss'; location.hash = '#' + s.id; return w; }, on.first);
+  await p.waitForFunction(() => { const h = document.querySelector('#v-detail h2'); return h && !document.querySelector('#v-detail').hidden; }, null, { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(500);
+  const pn = await p.evaluate(() => { const t = [...document.querySelectorAll('#v-detail .tag')].find(x => /Outside the rule/i.test(x.textContent)); return t ? { text: t.textContent, title: t.title } : null; });
+  ok('a near miss says so in words of its own: close to what the Atlas is for, not "not what the Atlas is for"', !!pn && /close to what the Atlas is for/i.test(pn.title) && !/not what/i.test(pn.title), JSON.stringify(pn));
+  await p.evaluate(a => { const s = window.__atlasNM.sites().find(x => x.id === a[0]); s.off = a[1]; location.hash = ''; }, was); await p.waitForTimeout(300);
   // it stays chosen, and comes back by itself the next time the app opens
   await load(); const again = await state();
   ok('opened again with the switch on, they are fetched and shown without asking', again.off === n, JSON.stringify(again));

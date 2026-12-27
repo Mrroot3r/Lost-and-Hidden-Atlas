@@ -43,14 +43,28 @@ if len(have)==len(S):
     C=collections.Counter(s['sr'] for s in S); N=len(S)
     FACTS=factrule.merge(lookrule.read(os.path.join(HERE,'facts_*.py'),'FACTS'))
     by_hand={i for i,r in FACTS.items() if 'stars' in r}
+    # A 5 may also be the place's own: the session that wrote the entry says stars=5 and why (starsw=), which check.py asks for. Until
+    # December 27, 2026 this check knew only the fact, so the first entry to give a 5 (Pasaquan, in a research batch whose pull
+    # request runs the short check and not this test) failed every long test run after it.
+    import re
+    def own5(text):
+        """the ids of the entries in a place list's text that give themselves a 5 and say why"""
+        out=set()
+        for chunk in re.split(r"(?m)^N\(",text)[1:]:
+            m=re.match(r"\s*'([^']+)'",chunk)
+            if m and re.search(r"\bstars\s*=\s*'?5'?\s*[,)]",chunk) and re.search(r"\bstarsw\s*=\s*['\"]\s*\S",chunk): out.add(m.group(1))
+        return out
+    ok('an entry that gives itself a 5 and says why is known as rated by hand; one that does not say why is not',own5("N('made-up-castle','Made-up Castle','Nowhere',\n  'A castle.',stars=5,starsw='a castle in ruins on an island'),\nN('made-up-shed','Made-up Shed','Nowhere',\n  'A shed.',stars='5'),\nN('made-up-mill','Made-up Mill','Nowhere',stars=4),\n")=={'made-up-castle'})
+    by_entry=set()
+    for f in glob.glob(os.path.join(HERE,'data_*.py')): by_entry|=own5(open(f,encoding='utf-8').read())
     ok('most places are a 2 or a 3, and few are a 4: the top of the scale means something',0.35<=C[2]/N<=0.70 and 0.15<=C[3]/N<=0.45 and C[4]/N<=0.12 and C[1]/N>=0.02,{k:round(C[k]/N,3) for k in sorted(C)})
-    ok('a 5 is only ever given by hand',all(s['id'] in by_hand for s in S if s['sr']==5),[s['id'] for s in S if s['sr']==5 and s['id'] not in by_hand][:5])
+    ok('a 5 is only ever given by hand: by the fact, or by the place\'s own entry with its reason',all(s['id'] in by_hand or s['id'] in by_entry for s in S if s['sr']==5),[s['id'] for s in S if s['sr']==5 and s['id'] not in by_hand and s['id'] not in by_entry][:5])
     ok('a place rated by hand has that rating on the map',all(B[i]['sr']==int(FACTS[i]['stars'][0]) for i in by_hand if i in B),[(i,B[i]['sr'],FACTS[i]['stars'][0]) for i in by_hand if i in B and B[i]['sr']!=int(FACTS[i]['stars'][0])][:5])
     AIM={'bannerman':5,'white-house-dc':5,'crown-point-forts':4,'bryn-du-mansion-granville':3,'pig-rock-speculator':2,'barker-park':1}      # from the owner's aim check of December 25, 2026
     ok('the owner\'s aim check holds: the castle on the island is a 5',all(B.get(i,{}).get('sr')==v for i,v in AIM.items() if i in B) and sum(i in B for i in AIM)>=4,{i:B.get(i,{}).get('sr') for i in AIM})
     ok('the first 5s are on the map, and they are few',1<=C[5]<=N//200,C[5])
 else:
-    for x in ('most places are a 2 or a 3, and few are a 4: the top of the scale means something','a 5 is only ever given by hand','a place rated by hand has that rating on the map','the owner\'s aim check holds: the castle on the island is a 5','the first 5s are on the map, and they are few'): ok(x,False)
+    for x in ('most places are a 2 or a 3, and few are a 4: the top of the scale means something','a 5 is only ever given by hand: by the fact, or by the place\'s own entry with its reason','a place rated by hand has that rating on the map','the owner\'s aim check holds: the castle on the island is a 5','the first 5s are on the map, and they are few'): ok(x,False)
 # ---- a build with a made-up list: an entry's own stars= reaches the map, and a fact wins over it ----
 LIST='''from data_b import N
 BATCH={'key':'zz_startest','label':'a made-up list for a test','added':'2026-12-26 00:00'}

@@ -125,7 +125,7 @@ for h,t in sorted(_dth.items()):
 # Places outside the Atlas's rule (tools/off.py; build/off.json, which build_sites.py writes). They are not among the places: they
 # go out as one more file, data/off/<stamp>.json, which the app fetches only for a reader who has switched "Show places outside
 # the Atlas's rule" on under the gear (the owner, December 23, 2026: "still on the atlas, but they don't show up by default ...
-# Make it a hard rule, but also make a toggle"). Each carries off, the reason (late, modern, notwanted); who asked and why stays
+# Make it a hard rule, but also make a toggle"). Each carries off, the reason (late, modern, notwanted, nearmiss); who asked and why stays
 # in the repository. They get no old-map crop and no drive times. The page says how many there are and the stamp (off).
 _OFF=json.load(open(R+'build/off.json',encoding='utf-8')) if os.path.exists(R+'build/off.json') else []
 if _OFF:
