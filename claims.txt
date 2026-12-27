@@ -1913,3 +1913,4 @@ released 20261227T191558 802f
 ar:monroe 20261227T201507 a952
 skip ar:72000206 20261227T203212 c021 onatlas the_Louisiana_Purchase_survey_marker,_louisiana-purchase-survey-monument,_pull_request_3098
 skip ar:99001349 20261227T203216 c021 gone delisted_barn;_an_empty_field_on_the_aerial
+released 20261227T200722 c021
