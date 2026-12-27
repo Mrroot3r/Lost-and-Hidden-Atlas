@@ -124,7 +124,7 @@ N('powhatan-county-courthouse-powhatan-va','Powhatan County Courthouse','Powhata
   brick='no', arch='Alexander Jackson Davis', builder='K. Lewis Johnson', archw='Virginia Department of Historic Resources',
   trig='no', legow='National Register form: "crowned by a full Doric entablature but with no triglyphs"'),
 
-N('spotsylvania-county-courthouse-spotsylvania','Spotsylvania County Courthouse','Spotsylvania','va','gov','standing',38.20187,-77.58736,'exact','view','drive','','1840–1901',
+N('spotsylvania-county-courthouse-spotsylvania','Spotsylvania County Courthouse','Spotsylvania','va','gov','standing',38.20125,-77.58851,'exact','view','drive','','1840–1901',
   'After the battle of May 1864 the county clerk wrote that the walls had holes a horse could pass through. The courthouse had been finished in 1840 by Malcolm F. Crawford, one of Jefferson\'s builders at the University of Virginia. It was patched, and in 1900 and 1901 a Washington company refaced it in yellow "fireproof" brick for $6,700.',
   look='A buff brick building behind four white columns, which are the ones of 1840 and stood here through the battle. The old jail nearby, built about 1781, was taken down and moved here brick by brick in 1839; it is covered in stucco.',
   hook='The columns stood through the battle of 1864.',
@@ -163,7 +163,7 @@ PIN_NOTES={
  'petersburg-courthouse-petersburg-va':'On the courthouse, checked on the satellite picture.',
  'tazewell-county-courthouse-tazewell-va':'On the building with the mansard roof and portico, set back behind a lawn; checked on the satellite picture.',
  'powhatan-county-courthouse-powhatan-va':'On the small temple at the west of the group; the larger roofs behind it are newer.',
- 'spotsylvania-county-courthouse-spotsylvania':'On the courthouse, checked on the satellite picture.',
+ 'spotsylvania-county-courthouse-spotsylvania':'On the small gabled building on its lawn at the corner, which OpenStreetMap names the Old Spotsylvania Courthouse (9103 Courthouse Road). Moved there on December 27, 2026: the pin had been about 120 m north-east, on the roof of the modern court buildings.',
  'old-courthouse-buena-vista-va':'On the courthouse, checked on the satellite picture.',
  'loudoun-county-courthouse-leesburg-va':'On the building with the clock tower in the middle of the green.',
 }

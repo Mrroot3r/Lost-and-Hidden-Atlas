@@ -115,7 +115,7 @@ N('farrandsville-iron-furnace','Farrandsville Iron Furnace','Farrandsville','pac
   conf='mixed', th=None, thn=None, brick='no', bcol='none',
   arch='Edward Thomas', builder='John P. Salmon', archw='The Michigan Tech industrial archaeology archive names Edward Thomas of Wales as designer; Wikipedia names John P. Salmon as master mason'),
 
-N('allegheny-furnace-altoona','Allegheny Furnace','Altoona','pac','industry','ruins',40.49222,-78.40722,'area','view','drive','','1811–1870s',
+N('allegheny-furnace-altoona','Allegheny Furnace','Altoona','pac','industry','ruins',40.49222,-78.40722,'exact','view','drive','','1811–1870s',
   'Built in 1811, out of blast from 1817 and started again in 1835; Elias Baker and his cousin Roland Diller bought it in 1836, and it was altered in 1847 and 1852. It burned charcoal until it was turned over to coke in the 1860s and closed for good in the 1870s (Wikipedia). The furnace company store still stands nearby as the Woman\'s Club of Altoona.',
   'What is left of the furnace stands directly behind the old company store, now the Woman\'s Club of Altoona, a few blocks from the Baker Mansion (PA Bucket List, which shows a photograph of the remains). The exact spot was not settled from the aerial.',
   '',
@@ -155,7 +155,7 @@ PIN_NOTES={
  'rockland-furnace-venango':'The OpenStreetMap point of the Rockland Furnace ruin; under the trees the stack was not picked out on the aerial or the bare-ground LiDAR, so the pin marks the site.',
  'buchanan-furnace-clarion':'The OpenStreetMap point of the Buchanan Furnace ruin, above the Clarion River; under the trees the stack was not picked out on the aerial, so the pin marks the site.',
  'farrandsville-iron-furnace':"The coordinate of Wikipedia's article, from the National Register listing; on the aerial a dark square structure a few metres south of the pin, among houses, may be the stack, but it was not settled.",
- 'allegheny-furnace-altoona':"The coordinate of Wikipedia's article, from the National Register listing; the pin falls among trees between buildings and the remains were not picked out on the aerial, so it marks the area only.",
+ 'allegheny-furnace-altoona':"On a small square roofed structure in a wooded hollow between houses, about eight meters across, seen on the satellite picture with the leaves down (looked at December 27, 2026). The National Register's own point falls on it.",
  'baker-mansion-altoona':'The OpenStreetMap point of the Baker Mansion museum; the aerial shows the pin on the house.',
  'joanna-furnace-berks':"The coordinate of Wikipedia's article, from the National Register listing; it falls in woods about 100 m north-west of the group of furnace buildings seen on the aerial, and the stack was not picked out, so the pin marks the site.",
 }
