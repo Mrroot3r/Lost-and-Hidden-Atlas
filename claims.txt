@@ -1928,3 +1928,4 @@ skip ar:84000191 20261227T204834 a952 gone Jefferies_Building:_empty_gap_at_122_
 skip ar:84000196 20261227T204836 a952 gone New_South_Inn:_only_a_concrete_pad_and_a_metal_shed_at_the_spot_on_the_2013_and_2025_aerials
 skip ar:84000188 20261227T204839 a952 gone Ewan_Building:_only_a_concrete_pad_and_a_metal_shed_at_124-128_Second_on_the_2013_and_2025_aerials
 released 20261227T201507 a952
+ar:woodruff 20261227T205707 be73
