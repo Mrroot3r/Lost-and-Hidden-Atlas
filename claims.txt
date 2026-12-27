@@ -1958,3 +1958,4 @@ skip ar:78000595 20261227T232918 bf69 gone Hickory_Grove_church:_burned
 skip ar:76000421 20261227T232921 bf69 onatlas Jackson_County_Courthouse,_Newport
 skip ar:70000121 20261227T232924 bf69 onatlas Jacksonport:_the_courthouse_is_on_the_map
 released 20261227T224818 bf69
+ar:independence 20261227T233759 725b
