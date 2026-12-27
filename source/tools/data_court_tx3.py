@@ -339,7 +339,7 @@ N('mason-county-courthouse-mason-tx','Mason County Courthouse','Mason','tx','gov
 
 N('old-maverick-county-courthouse-eagle-pass','Old Maverick County Courthouse','Eagle Pass','tx','gov','standing',28.70876,-100.50145,'exact','view','drive','','1884–1885',
   'The county moved out in 1979. When it wanted state money to repair the old place, it found that only a courthouse in use could have any, so it declared the building of 1885 to be the courthouse again and the new one its annex. The repairs, by Ford, Powell and Carson, were done by 2005. Wahrenberger and Beckmann designed it and William Hausser built it, with the jail, for $20,489.',
-  look='Two stories of brick under yellow stucco, with a curved, domed cupola holding four clocks and two front doors behind fancy wooden porches. The jail of 1885 is behind. Interior not checked.',
+  look='Two stories of brick under yellow stucco, with a curved, domed cupola holding four clocks and two front doors behind fancy wooden porches. The old county jail stands behind it, on the north side, and the sources disagree about its age: SAH Archipedia calls it the two-story jail of 1885, altered, its battlemented cornice lost in the 1920s and a modern doorway added; Courthouses.co says the jail of 1885 was replaced in 1949. Interior not checked.',
   hook='Demoted in 1979, then made the courthouse again to get the grant.',
   accn=ACC('501 East Main Street'),
   links=[CO('maverick-county'), ['SAH Archipedia','https://sah-archipedia.org/buildings/TX-02-EL1'], NR('80004141')],
