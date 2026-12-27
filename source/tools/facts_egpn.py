@@ -1,0 +1,25 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'adrian-edwards-conn-house-blanco-tx':{'material':('limestone', 'SAH Archipedia: cut limestone')},
+ 'amenthal-blanco-tx':{'cost':('$1,000', 'State marker'), 'material':('stone', 'State marker: native stone quarried near the site')},
+ 'blanco-county-jail-johnson-city-tx':{'material':('limestone', 'Texas Escapes'), 'now':('county offices and emergency center', 'County magazine, summer 2024')},
+ 'blanco-methodist-church-tx':{'material':('limestone', 'State marker: native limestone')},
+ 'blanco-state-park-ccc-tx':{'material':('limestone', 'SAH Archipedia and Texas Parks and Wildlife: limestone and timber pavilion')},
+ 'johnson-settlement-johnson-city-tx':{'material':('log', 'National Park Service: log cabin')},
+ 'jones-rock-house-pedernales-falls-tx':{'material':('stone', 'Texas Parks and Wildlife: rock house'), 'trail':('Jones Spring Trail', 'Texas Parks and Wildlife trails page'), 'trail_len':('2.6 mi', 'Texas Parks and Wildlife trails page; it does not say one way or loop')},
+ 'old-archer-county-jail-archer-city-tx':{'floors':('3', 'CultureMap: three-story'), 'material':('sandstone', 'State marker')},
+ 'old-austin-county-jail-bellville-tx':{'cost':('$19,970', 'SAH Archipedia'), 'material':('brick', 'SAH Archipedia: dark red brick with limestone trim'), 'now':('museum', 'Austin County'), 'style':('Romanesque Revival', 'SAH Archipedia')},
+ 'old-bandera-courthouse-and-jail-tx':{'material':('stone', 'SAH Archipedia: rock-faced stone; marker: local stone')},
+ 'old-bastrop-county-jail-tx':{'material':('brick', 'State marker: tan brick with red brick trim')},
+ 'old-blanco-county-jail-1877-blanco-tx':{'material':('limestone', 'Texas Escapes')},
+ 'old-briscoe-county-jail-silverton-tx':{'material':('stone', 'State marker: handcut stone')},
+ 'old-brown-county-jail-brownwood-tx':{'material':('limestone; sandstone', 'SAH Archipedia says limestone, the Brown County Historical Society native sandstone'), 'style':('Romanesque Revival', 'Texas Time Travel')},
+ 'old-burnet-county-jail-tx':{'material':('stone', 'State marker: hand-hewn rock'), 'now':('museum and visitor center', 'Hill Country Passport, 2022')},
+ 'old-comanche-county-jail-tx':{'material':('stone', 'National Register form: heavily rusticated stone'), 'style':('Romanesque Revival', 'National Register form')},
+ 'old-crockett-county-jail-ozona-tx':{'material':('stone', 'State marker: quarried stone')},
+ 'old-rock-garage-blanco-tx':{'built_as':('filling and service station', 'SAH Archipedia'), 'material':('fieldstone', 'SAH Archipedia: fieldstone filling and service station')},
+ 'pearl-hotel-johnson-city-tx':{'floors':('2', 'Texas Escapes: two stories with a double front porch')},
+ 'round-mountain-stagecoach-inn-tx':{'floors':('2', 'National Register form'), 'material':('limestone', 'National Register form'), 'now':('private house', 'National Register form: private residence')},
+ 'science-mill-johnson-city-tx':{'built_as':('steam grist mill and cotton gin', 'Texas Time Travel'), 'now':('science museum', 'Science Mill')},
+}
