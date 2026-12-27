@@ -17,7 +17,6 @@ Twenty-two old county courthouses in Mississippi, from Natchez (1819-21) to Hern
 | Perry County Courthouse | New Augusta, MS | 1904 (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
 | Jones County Courthouse | Laurel, MS | about 1908, near match of the one at Ellisville (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
 | Kemper County Courthouse | DeKalb, MS | about 1913 (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
-| Lauderdale County Courthouse | Meridian, MS | 1904, remodeled 1937-39 (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
 | Humphreys County Courthouse | Belzoni, MS | 1921 (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
 | Bolivar County Courthouse | Rosedale, MS | 1922 (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
 | Leflore County Courthouse | Greenwood, MS | 1903-05 (named in the National Register form of another Mississippi courthouse) | Its own source, whether it stands, a pin |
