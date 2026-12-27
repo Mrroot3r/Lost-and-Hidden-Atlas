@@ -21,6 +21,11 @@ import leadrule as R
 
 # ---- the rules
 ok('one lead has one key whatever the capitals and spaces', R.key('Hagaman Mill Dam', 'Hagaman, NY') == R.key(' hagaman  mill dam ', 'HAGAMAN,  NY ') and R.key('Hagaman mill dam', 'Hagaman, NY') != R.key('Hagaman mill dam', 'Amsterdam, NY'))
+# start.py "Johnson City, Texas" listed leads in Johnson City, Tennessee: a town's name was matched and the state, written out in full,
+# was not looked at (a research pass, December 27, 2026).
+ok('a lead that names another state, by its letters or in full, is elsewhere',R.elsewhere('Johnson City, Tennessee','tx') and R.elsewhere('Johnson City, TN','tx') and R.elsewhere('near Johnson City (Washington County), Tennessee','tx'),[R.elsewhere(w,'tx') for w in ('Johnson City, Tennessee','Johnson City, TN')])
+ok('one that names the state asked for, or none, is not',not R.elsewhere('Johnson City, Texas','tx') and not R.elsewhere('Johnson City, TX','tx') and not R.elsewhere('Johnson City, on the square','tx') and not R.elsewhere('Virginia, Illinois','il') and not R.elsewhere('Kansas City, Missouri','mo'))
+ok('a lead with no state in its words belongs to the state of the note that holds it',R.elsewhere('Johnson City, on the square','tx','tn') and not R.elsewhere('Johnson City, on the square','tx','tx') and not R.elsewhere('Johnson City, on the square','tx',''))
 ok('a key is a short word a session can type', re.fullmatch(r'L[0-9a-f]{10}', R.key('A', 'B')) is not None, R.key('A', 'B'))
 ok('a row left out on purpose is parked, not a lead to chase', R.parked('Left out on purpose: the tribe asks for no visitors') and R.parked('Nothing known to be left; add only as `gone` if a series wants it') and not R.parked('A second source and a coordinate'))
 ok('the owner\'s spots come first, then names from videos, then leads that miss one small thing',

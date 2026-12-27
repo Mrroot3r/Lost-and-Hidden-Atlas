@@ -102,8 +102,12 @@ try:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import leadrule as _LR, lookrule as _LK
     _closed=_LR.closed(_LK.read(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lead_*.py'),'LEAD'))
 except Exception: _closed=set()
+# A lead in another state is not this ground's, though its town has the same name: its words say so ("Johnson City, Tennessee"), or
+# the note that holds it does (tools/leadrule.py, elsewhere).
+try: _else=_LR.elsewhere
+except Exception: _else=lambda w,s,n='': bool([c for c in re.findall(r',\s*([A-Z]{2})\b',w) if c.lower()!=(s or '')])
 rows=[]
-for l in list(open(os.path.join(repo,'LEADS.md'),encoding='utf-8'))+[x for n in NOTES for x in n['leads']]:
+for l,_ns in [(x,'') for x in open(os.path.join(repo,'LEADS.md'),encoding='utf-8')]+[(x,n['state']) for n in NOTES for x in n['leads']]:
     if not l.startswith('|') or l.startswith('| Place') or l.startswith('|---'): continue
     _c=[x.strip() for x in l.strip().strip('|').split('|')]
     if _closed and len(_c)>=2 and _LR.key(_c[0],_c[1]) in _closed: continue
@@ -111,7 +115,7 @@ for l in list(open(os.path.join(repo,'LEADS.md'),encoding='utf-8'))+[x for n in 
     for m in re.finditer(r'(-?\d{2}\.\d{3,}),\s*(-\d{2,3}\.\d{3,})',l):
         if d(float(m.group(1)),float(m.group(2)))<=km*1.5: hit=True
     where=l.split('|')[2] if l.count('|')>3 else l
-    other=[c for c in re.findall(r',\s*([A-Z]{2})\b',where) if c.lower()!=(st or '')]      # a row in another state ("New Orleans, LA" for Orleans County, NY)
+    other=_else(where,st,_ns)      # a row in another state ("New Orleans, LA" for Orleans County, NY; "Johnson City, Tennessee" for Johnson City, Texas)
     if not hit and not other and any(re.search(r'\b'+re.escape(k)+r'\b',where) for k in keys): hit=True
     if hit: rows.append(l.strip())
 rows.sort(key=lambda l:not l.startswith('| Spot '))       # the owner's own spots first: he marked these buildings himself (tools/visits.py)

@@ -224,6 +224,9 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
             if not(isinstance(l,(list,tuple)) and len(l)==2 and all(isinstance(x,str) for x in l) and l[0].strip()): err.append(f"{w}: a link must be [label, address], both text: {str(l)[:80]}"); continue
             if not re.match(r'https?://[^\s<>"]+$',l[1]) and not re.match(r'https?://[^<>"\n\r\t]+$',l[1]): err.append(f"{w}: the link '{l[0][:40]}' is not a web address (it must begin http:// or https:// and hold no < > or quote marks): {l[1][:80]}")
             elif ' ' in l[1]: warn.append(f"{w}: the link '{l[0][:40]}' has a space in its address; write %20")
+            # W() of data_ma.py turns a title into an address, so a title handed to it already encoded ("B%27Nai") comes out with %2527 and
+            # names a page that does not exist (December 27, 2026). Only the path is looked at: a query may hold %25 honestly (a LIKE '%25...').
+            elif re.search(r'%25[0-9A-Fa-f]{2}',l[1].split('?')[0]) and _ad[:10]>='2026-12-27': warn.append(f"{w}: the link '{l[0][:40]}' has %25 before another code in its address ({re.search(r'%25[0-9A-Fa-f]{2}',l[1]).group(0)}): it looks encoded twice, and such an address names a page that is not there. Give W() the title as it is written (W(\"B'Nai Israel\")), or write the address with the one code; open it to be sure")
         if p['acc'] in('ask','view','permit','boat') and not p.get('accn'): warn.append(f'{w}: access is {p["acc"]} but there is no access note')
         # when it is open (GUIDE.md section 4, "Access and hours"): a place you go into at set times is acc='open' and says its hours
         _h=(p.get('hours') or '').strip()
