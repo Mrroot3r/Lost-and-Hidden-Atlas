@@ -1,0 +1,11 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'falls-hotel-newberry':{'floors':('3', "SAH Archipedia and Northern Michigan University's heritage page: three stories."), 'material':('brick', 'SAH Archipedia: a three-story brick hotel.'), 'style':('classic revival', "Northern Michigan University's heritage page names the style.")},
+ 'luce-county-sheriffs-house-jail-newberry':{'built_as':("county jail and sheriff's residence", "SAH Archipedia's entry on the building says so."), 'material':('sandstone; brick', 'SAH Archipedia: rough brown and red sandstone and pressed brick.'), 'now':('county historical museum', 'The Luce County Historical Society runs it, as SAH Archipedia and the marker file say.'), 'style':('Queen Anne', "SAH Archipedia's entry on the building says so.")},
+ 'newberry-community-building':{'cost':('$100,000', "The Newberry News, on the building's hundredth year."), 'fire':('1926-05-22 rebuilt', 'The Newberry News: fire gutted the inside on May 22, 1926; a new interior went up inside the walls.'), 'material':('brick', 'The Newberry News speaks of the brick work begun in May 1920.')},
+ 'newberry-high-school':{'floors':('3', 'A photograph on Wikimedia Commons shows three stories.'), 'material':('brick; stone', 'A photograph on Wikimedia Commons shows tan brick trimmed in pale stone.')},
+ 'newberry-news-building':{'built_as':('Methodist church', 'The Newberry News: its building was the original Methodist church.'), 'now':('newspaper office', 'The Newberry News: the paper has been there since 1906.')},
+ 'newberry-state-bank-opera-house':{'built_as':('bank with an opera house upstairs', 'The Newberry News history of the bank building.'), 'cost':('$15,000', 'The Newberry News history of the bank building.'), 'material':('brick; sandstone', "Northern Michigan University's heritage page: red brick, trimmed with sandstone."), 'style':('Romanesque Revival', "Northern Michigan University's heritage page names the style.")},
+ 'two-hearted-river-life-saving-station':{'cost':('$4,790', 'The state marker text: erected at a cost of $4,790.'), 'lost':('1944 demolished', 'The state marker text: razed in 1944. The Coast Guard history page says it was disposed of in 1945.')},
+}
