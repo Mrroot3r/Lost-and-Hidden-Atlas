@@ -33,4 +33,4 @@ Places you read about and could not finish. One row each. Leave the table header
 
 ## Tips
 - tools/form.py prints "THIS FILE BEGINS WITH THE LISTING'S REMOVAL FROM THE REGISTER" for forms that only carry an unchecked "removed from the National Register" box (94000827, 06001267, 06001281, 96000450, 98000646).
-- Arkansas survey layer: ask with outFields=* (naming the fields was refused as invalid). Its points in Marianna landed on their buildings far better than the Register's own map points.
+- Arkansas survey layer: its fields are Historic_N, House_Numb, Dir, Street_Nam, Town, Architect, Dec_Deg_X and Dec_Deg_Y (no owner fields); a wrong name in outFields is refused. Its points in Marianna landed on their buildings far better than the Register's own map points.
