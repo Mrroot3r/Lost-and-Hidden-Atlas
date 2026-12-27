@@ -1923,3 +1923,4 @@ skip ar:76000436 20261227T204532 a952 gone Palmer_House:_burned;_state_survey_ma
 skip ar:77000262 20261227T204535 a952 gone Monroe_County_Jail:_state_survey_marks_it_delisted_and_nothing_of_it_was_found
 skip ar:84000194 20261227T204538 a952 gone Marston_House:_lot_at_429_Main_cleared_by_the_2023_aerial
 skip ar:10000287 20261227T204541 a952 notwanted Fargo_Training_School_district:_1958-1964_ranch_and_International_style_buildings
+skip ar:100004944 20261227T204543 a952 notwanted Williamson_House:_mid-century_modern_by_Frank_Doughty,_not_confirmed_by_a_picture
