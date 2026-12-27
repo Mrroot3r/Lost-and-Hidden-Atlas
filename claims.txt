@@ -1937,3 +1937,4 @@ skip ar:03000952 20261227T214115 be73 gone Revel_General_Store:_empty_field_at_t
 released 20261227T205707 be73
 skip ar:92000106 20261227T214449 48da gone Grace_Episcopal_Church:_wrecked_by_the_March_2023_tornado;_no_brick_church_at_the_point_on_a_September_2025_aerial
 skip ar:93000964 20261227T214454 48da gone Deadrick_House:_Encyclopedia_of_Arkansas_says_it_had_collapsed_by_about_2013
+skip ar:92000623 20261227T214457 48da gone Missouri_Pacific_depot,_Wynne:_demolished_1993
