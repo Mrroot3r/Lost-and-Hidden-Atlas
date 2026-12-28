@@ -2099,3 +2099,4 @@ skip ar:06001271 20261228T064731 c9ca gone US_67_bridge:_truss_seen_on_2021_aeri
 skip ar:90000667 20261228T064735 c9ca gone Wortham_Gymnasium,_Oak_Grove:_roof_fallen_by_2014,_delisted_2015,_not_there_on_2025_aerial
 skip ar:01000523 20261228T064739 c9ca gone Allen_Tire_Company_gas_station,_228_W_1st_South,_Prescott:_standing_in_2016_photo,_only_a_bare_slab_on_the_June_2025_USDA_aerial
 released 20261228T053843 c9ca
+ar:miller 20261228T065255 8b20
