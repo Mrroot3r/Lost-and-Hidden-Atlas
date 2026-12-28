@@ -2105,3 +2105,4 @@ skip ar:82000825 20261228T071531 ef97 gone Foster_House,_303_N_Hervey,_Hope:_sta
 skip ar:94001463 20261228T071534 ef97 gone Ruggles_House,_Hope:_hipped-roof_house_on_the_2014_aerial,_gone_on_the_2025_aerial
 skip ar:76000413 20261228T071536 ef97 gone K._G._McRae_House,_Hope:_vacant_lot_with_trees_on_the_July_2025_aerial_(older_aerials_not_checked)
 skip ar:82000827 20261228T071539 ef97 gone Ozan_Methodist_Church:_the_Encyclopedia_of_Arkansas_Ozan_entry_says_the_church_is_gone
+skip ar:82000823 20261228T071542 ef97 gone Columbus_Presbyterian_Church:_destroyed_by_fire_(Wikipedia_county_list)
