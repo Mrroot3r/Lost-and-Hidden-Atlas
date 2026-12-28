@@ -2187,3 +2187,4 @@ skip ar:92000603 20261228T112751 9e8d gone Booneville_Rock_Island_depot:_state_s
 skip ar:78000607 20261228T112755 9e8d gone Blue_Mountain_depot:_Wikipedia_says_it_has_since_been_demolished
 released 20261228T103621 9e8d
 ar:sebastian 20261228T113420 8499
+skip ar:99001247 20261228T113735 89cc gone Koon_House_No._3:_the_Wikipedia_county_list_of_Register_places_gives_it_as_demolished
