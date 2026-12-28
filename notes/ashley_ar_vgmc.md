@@ -6,8 +6,8 @@ places: 19
 file: data_ashley_ar_vgmc.py
 
 ## What this batch is
-19 places in Ashley County (Portland, Hamburg, Parkdale, Crossett, Fountain Hill): 18 on the map and the Crossett post
-office behind the outside-the-rule switch. 17 came from National Register forms, the Portland bank front from its
+19 places in Ashley County (Portland, Hamburg, Parkdale, Crossett, Fountain Hill), all on the map, with the Crossett post
+office among them. 17 came from National Register forms, the Portland bank front from its
 Arkansas Register page, and the old Fountain Hill school building from the state survey's position, Wikipedia on the
 school district and a Commons photograph. Pins were checked on dated aerials. Nobody visited; no inside, hours, owners
 or parking were checked. Left off as later than the line or modern: the county courthouse, the Crossett auditorium and
