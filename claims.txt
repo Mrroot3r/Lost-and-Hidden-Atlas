@@ -2008,3 +2008,4 @@ skip ar:100004000 20261228T025301 586c notwanted Morris_House,_1963_mid-century_
 skip ar:82002121 20261228T025305 586c onatlas Lonoke_County_Courthouse,_already_on_the_Atlas
 skip ar:73000382 20261228T025309 586c onatlas Toltec_Mounds,_on_the_Atlas_as_plum-bayou-mounds-scott
 skip ar:76000431 20261228T025313 586c onatlas Ashley-Alexander_House,_already_on_the_Atlas
+released 20261228T022239 586c
