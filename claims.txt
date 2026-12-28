@@ -1960,3 +1960,4 @@ skip ar:70000121 20261227T232924 bf69 onatlas Jacksonport:_the_courthouse_is_on_
 released 20261227T224818 bf69
 ar:independence 20261227T233759 725b
 skip ar:15000627 20261228T002507 b0df notwanted Lawrence_County_Courthouse_of_1965-66,_a_modern_building
+skip ar:00000631 20261228T002511 b0df notwanted US_63_Black_River_bridge_of_1949,_after_the_year_line,_and_replaced_in_2015
