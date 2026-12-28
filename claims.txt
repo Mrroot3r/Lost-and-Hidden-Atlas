@@ -2296,3 +2296,4 @@ skip ar:100005592 20261228T191459 3bf7 notwanted Snowball_Gymnasium_is_a_plain_1
 released 20261228T185625 3bf7
 ar:craighead 20261228T192023 1fd2
 skip ar:93001023 20261228T193303 1d91 gone Bogg_Springs_Hotel_demolished_2014_(Wikipedia_county_list);_no_building_on_the_2021_aerial
+skip ar:93001076 20261228T193308 1d91 gone Bard_Springs_picnic_shelter_no_longer_standing_(Wikipedia_county_list)
