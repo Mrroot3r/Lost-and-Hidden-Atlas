@@ -2202,3 +2202,4 @@ skip ar:78000631 20261228T120533 8499 gone Josiah_Foster_Building:_destroyed_by_
 skip ar:78000632 20261228T120536 8499 gone Angus_McLeod_House:_burned_2010_and_demolished_2011_(Wikipedia_county_list)
 skip ar:79000459 20261228T120539 8499 gone Karl_Bracht_House:_demolished_in_or_before_2009_(Wikipedia_county_list)
 released 20261228T113420 8499
+ar:pope 20261228T122441 48d4
