@@ -2193,3 +2193,4 @@ skip ar:06001265 20261228T113743 89cc gone Tinsman_School:_the_Encyclopedia_of_A
 skip ar:95000610 20261228T113747 89cc gone State_Highway_274_timber_trestle:_not_in_the_federal_bridge_list_of_pre-1945_bridges,_so_apparently_replaced
 skip ar:83003458 20261228T113750 89cc gone Ouachita_River_Lock_and_Dam_No._8:_the_2025_aerial_shows_only_campground_pads_at_the_listed_spot
 skip ar:100002449 20261228T113753 89cc notwanted Shumaker_depot_office_building_of_1945-46,_plain_and_re-sided
+skip ar:100002448 20261228T113757 89cc notwanted Shumaker_barracks_of_1951-52,_after_the_year_line
