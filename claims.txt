@@ -2102,3 +2102,4 @@ released 20261228T053843 c9ca
 ar:miller 20261228T065255 8b20
 skip ar:93001259 20261228T071528 ef97 gone Ethridge_House,_511_N_Main,_Hope:_a_building_under_trees_on_the_2015_aerial,_cleared_by_2021
 skip ar:82000825 20261228T071531 ef97 gone Foster_House,_303_N_Hervey,_Hope:_standing_on_the_2015_aerial,_a_parking_lot_by_2021
+skip ar:94001463 20261228T071534 ef97 gone Ruggles_House,_Hope:_hipped-roof_house_on_the_2014_aerial,_gone_on_the_2025_aerial
