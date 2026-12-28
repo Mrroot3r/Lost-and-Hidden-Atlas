@@ -2351,3 +2351,4 @@ skip wv:92000321 20261228T230644 e0c1 gone Gone:_a_2012-13_Commons_photo_is_titl
 skip wv:92000324 20261228T230648 e0c1 gone Gone:_Commons_photo_titled_the_site_of_the_store_at_Maybeury;_dated_aerials_show_no_building
 skip wv:92000330 20261228T230652 e0c1 gone Gone:_Commons_photo_titled_the_site_of_the_store_at_Switchback;_no_store_on_the_2025_aerial
 skip wv:92000327 20261228T230655 e0c1 gone Gone:_Wikipedia_(Gary)_says_the_Ream_store_is_demolished;_empty_lot_on_the_2022_aerial
+skip wv:92000328 20261228T230659 e0c1 gone Gone:_Coalwood_store_demolished_March_2008_(Commons_file_note);_empty_on_the_2022_aerial
