@@ -92,7 +92,7 @@ N('bell-house-jonesboro','Bell House','Jonesboro','ar','landmark','standing',35.
   '',
   'Private property as far as any source says; look from West Cherry Street. Parking was not checked on the ground.',
   [NR('76000398','Bell House'),['Wikipedia: Bell House (Jonesboro, Arkansas)',W('Bell House (Jonesboro, Arkansas)')[1]]],conf='mixed',brick='no'),
-N('first-national-bank-monette','First National Bank Building','Monette','ar','civic','standing',35.89214,-90.34279,'area','view','drive','','1918',
+N('first-national-bank-monette','First National Bank Building','Monette','ar','civic','standing',35.89026,-90.34269,'exact','view','drive','','1918',
   'A two-storey Classical Revival bank of 1918 at 207 West Drew Avenue, called the most architecturally important building in the small delta town of Monette.',
   'Load-bearing brick with sculptured stone, a portico framed by two large Doric columns and an entrance under a molded square arch with a dentilled entablature, inside a larger round arch with a keystone. The doorway has since been replaced by a modern glass one. The colour of the brick and the interior were not checked.',
   '',
@@ -114,5 +114,5 @@ PIN_NOTES={
  'willmering-tourist-cabins-silver-hill':'National Register list point. The aerial shows a field and woods at the pin, with no cabins visible under the trees, so the pin marks the area.',
  'mna-depot-leslie':'National Register list point; a white-roofed gabled building stands at the pin on the aerial; the stone walls could not be seen from above.',
  'bell-house-jonesboro':'National Register list point; a house with a gabled roof stands at the pin on the aerial, on West Cherry Street.',
- 'first-national-bank-monette':'National Register list point, which falls at a road crossing beside a water tower; the bank could not be picked out on the aerial, so the pin marks the area.',
+ 'first-national-bank-monette':'State survey point for 207 West Drew Avenue, on the narrow corner building that matches photographs of the bank. The National Register list point, used before, falls on the water tower about 200 m north.',
 }
