@@ -2272,3 +2272,4 @@ skip ar:100011816 20261228T165703 6593 nosource Big_Spring:_address_restricted,_
 skip ar:82002094 20261228T165707 6593 nosource Old_Joe:_Native_American_rock_art,_address_restricted
 released 20261228T163149 6593
 ar:washington 20261228T170641 9121
+skip ar:100004443 20261228T172730 none notwanted Fay_Jones_modern_house_finished_1967
