@@ -2006,3 +2006,4 @@ skip ar:09000741 20261228T025253 586c gone Wikipedia_county_list:_demolished,_fo
 skip ar:95001379 20261228T025257 586c gone Wikipedia_county_list:_Walls_Farm_Barn_destroyed
 skip ar:100004000 20261228T025301 586c notwanted Morris_House,_1963_mid-century_modern
 skip ar:82002121 20261228T025305 586c onatlas Lonoke_County_Courthouse,_already_on_the_Atlas
+skip ar:73000382 20261228T025309 586c onatlas Toltec_Mounds,_on_the_Atlas_as_plum-bayou-mounds-scott
