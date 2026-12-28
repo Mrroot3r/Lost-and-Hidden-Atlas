@@ -2308,3 +2308,4 @@ skip ar:10000842 20261228T193337 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:07000204 20261228T193341 1d91 onatlas sugar-creek-vista-overlook-athens
 released 20261228T185133 1d91
 ar:newton 20261228T194516 e103
+skip ar:100001005 20261228T194532 1fd2 gone Home_Ice_Co:_only_foundations_on_the_March_2023_aerial;_state_survey_says_delisted
