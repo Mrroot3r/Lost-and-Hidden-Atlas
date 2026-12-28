@@ -2178,3 +2178,4 @@ released 20261228T095420 d230
 ar:franklin 20261228T104144 d4ce
 skip ar:76000407 20261228T110559 d4ce onatlas Charleston_courthouse_is_already_on_the_map
 skip ar:95001123 20261228T110603 d4ce onatlas Ozark_courthouse_is_already_on_the_map
+skip ar:06001272 20261228T110606 d4ce gone delisted_2024_(Wikipedia);_no_bridge_at_the_point_on_the_July_2025_aerial
