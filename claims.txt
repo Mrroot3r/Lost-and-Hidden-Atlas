@@ -2031,3 +2031,4 @@ skip ar:92001348 20261228T035317 06b2 gone Portera_Building,_Eudora:_removed_fro
 skip ar:92001622 20261228T035320 06b2 gone Bunker_House,_Lake_Village:_removed_from_the_Register_in_1999_(historypointer)
 released 20261228T022725 06b2
 ar:cleveland 20261228T040041 6116
+skip ar:10001156 20261228T041950 bd52 gone Charles_Hampton_Tracy_House:_delisted_January_2021;_aerial_pictures_from_2021_to_2025_show_debris_and_then_brush
