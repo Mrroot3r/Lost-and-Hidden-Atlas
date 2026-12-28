@@ -2010,3 +2010,4 @@ skip ar:73000382 20261228T025309 586c onatlas Toltec_Mounds,_on_the_Atlas_as_plu
 skip ar:76000431 20261228T025313 586c onatlas Ashley-Alexander_House,_already_on_the_Atlas
 released 20261228T022239 586c
 ar:jefferson 20261228T025817 c6cf
+skip ar:100006921 20261228T033151 495b notwanted Student_Union_built_in_1954,_after_the_year_line,_no_old_style_named
