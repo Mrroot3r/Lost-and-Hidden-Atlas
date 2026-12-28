@@ -2133,3 +2133,4 @@ skip ar:92000618 20261228T080936 548f nosource Nashville_Missouri_Pacific_depot:
 skip ar:92000607 20261228T080939 548f gone Dierks_DeQueen_and_Eastern_depot:_on_aerials_to_2019,_a_bare_slab_by_2021
 skip ar:76000415 20261228T080942 548f gone Adam_Boyd_House:_destroyed_by_fire,_per_Wikipedia
 skip ar:77000255 20261228T080945 548f gone Clardy-Lee_House:_demolished,_per_Preserve_Arkansas
+skip ar:76000417 20261228T080948 548f gone Russey-Murray_House:_collapsed_and_demolished_2011,_per_Preserve_Arkansas
