@@ -7,6 +7,9 @@
    python3 tools/photo_find.py list "<state>" --n 30   thirty waiting places, in a different order each time
    python3 tools/photo_find.py look <place id> ...     the candidates for each: a numbered sheet to LOOK at (research/photofind_<id>.jpg)
                                                        and a list (how each was found, the file's name and description, who, licence)
+   python3 tools/photo_find.py look <place id> --words "<title words>"     also what Commons files under words of your own (the building's
+                                                       other name, its street): photographs with no position and under another name than the place's
+   python3 tools/photo_find.py find "<title words>"    what Commons has under those words, in short lines; no place needed, nothing recorded
    python3 tools/photo_find.py set <place id> <n>      choose candidate n from that sheet
    python3 tools/photo_find.py set <place id> none "<why>"     looked, and none of them shows this place
    python3 tools/photo_find.py sheet [<pics file>]     one sheet of everything chosen in a file, each beside its place's name, for a second look
@@ -573,8 +576,8 @@ def pick(C):
     """the sixteen shown, best first: those that name the place, those in its category, those taken further off that name it, those
     taken at the pin nearest first, and last those whose name half matches, for which four places are kept however many were at the pin"""
     C=sorted(C,key=lambda c:(ORDER[c['how']],c['m'] if c.get('m') is not None else 99999,c['title']))
-    loose=[c for c in C if c['how']=='loose']; rest=[c for c in C if c['how']!='loose']
-    keep=min(len(loose),max(SHOWN_LOOSE,SHOWN-len(rest)))
+    loose=sorted([c for c in C if c['how']=='loose'],key=lambda c:0 if c.get('words') else 1); rest=[c for c in C if c['how']!='loose']      # what the session asked for by its own words comes before the other half matches
+    keep=min(len(loose),max(SHOWN_LOOSE,SHOWN-len(rest),min(8,sum(1 for c in loose if c.get('words')))))
     return rest[:SHOWN-keep]+loose[:keep]
 def _pages(params):
     """one question's pages. Commons answers in parts when there is much to say (the categories of fifty files, say): the parts that
@@ -601,12 +604,13 @@ def _cand(pg,s):
     c=dict(title=pg['title'],mime=ii.get('mime'),width=ii.get('width'),height=ii.get('height'),lic=_plain((m.get('LicenseShortName') or {}).get('value'),40),artist=(m.get('Artist') or {}).get('value'),
            desc=_plain((m.get('ImageDescription') or {}).get('value')),when=_plain((m.get('DateTimeOriginal') or {}).get('value'),10),src=ii.get('thumburl'),tw=ii.get('thumbwidth'),th=ii.get('thumbheight'),page=ii.get('descriptionurl'),
            cats=' ; '.join(str(x.get('title') or '')[9:] for x in (pg.get('categories') or []))[:400],
-           m=round(_hav(s['lat'],s['lon'],co['lat'],co['lon'])) if 'lat' in co else None)
+           m=round(_hav(s['lat'],s['lon'],co['lat'],co['lon'])) if s and 'lat' in co else None)
     if usable(c) or not c['src'] or not c['page']: return None
+    if s is None: c['n']=0; c['at']=(round(co['lat'],5),round(co['lon'],5)) if 'lat' in co else None; return c      # asked by words alone, for no place (find_words)
     c['n']=named(c['title']+' '+c['desc']+' '+c['cats'],s)
     if c['n']==2 and c['m'] is None and other_state(c['title']+' '+c['desc']+' '+c['cats'],state_of(s)): c['n']=1; c['elsewhere']=True      # a namesake in another state, most likely
     return c
-def gather(s):
+def gather(s,words=()):
     """the candidates for one place, best first, 16 at most; each says how it was found (c['how']):
        pin       taken within reach of the pin (150 m exact, 250 m a site, 400 m an area), whatever it is called; pin+name when it names the place too
        far       taken further off (to 600 m, 1,000 m for a site or an area) and its own words name the place
@@ -645,19 +649,41 @@ def gather(s):
             c=_cand(pg,s)
             if not c or (c['m'] is not None and c['m']>1500): continue
             add(c,'category')
+    # The session's own words (look <id> --words "..."): what Commons files under another name than the place's, with a position or
+    # without. They pass the same tests as every candidate (a photograph, a free licence, a photographer to credit; never one whose own
+    # position is more than 1,500 m from the pin) and are offered as a partial match: LOOK TWICE, and a pick is on the second-look sheet.
+    # Before this (December 28, 2026) runs read this file and wrote searches of their own, where none of that was decided.
+    for w in [str(x).strip() for x in words if str(x).strip()][:4]:
+        for pg in _pages(dict(PROPS,action='query',generator='search',gsrnamespace='6',gsrlimit='30',gsrsearch=w+NOBOOKS)):
+            c=_cand(pg,s)
+            if not c or c['title'] in C or (c['m'] is not None and c['m']>1500): continue
+            c['words']=w; add(c,'loose')
     return pick(list(C.values()))
 LABEL={'pin':'%s m from the pin','pin+name':'%s m from the pin, NAMES IT','far':'%s m AWAY, names it','name':'BY NAME ONLY','loose':'NAME PARTLY MATCHES: LOOK TWICE','category':'IN A CATEGORY NAMED FOR IT'}
 def label(c):
+    if c.get('words'): return 'FOUND BY YOUR WORDS: LOOK TWICE'+(' (%d m)'%c['m'] if c.get('m') is not None else ', no position')
     if c.get('elsewhere'): return 'NAMES ANOTHER STATE: LOOK TWICE'
     if c.get('off'): return 'NAMES IT, BUT ITS POSITION IS %d km OFF: LOOK TWICE'%round(c['m']/1000)
     t=LABEL[c['how']]; return t%c['m'] if '%s' in t else t+(' (%d m)'%c['m'] if c.get('m') is not None else ', no position')
 NOTHING='nothing on Commons near the pin, under its names or in a category of its own'
-def look(s,record=None):
+def take_words(a):
+    """(the arguments without them, the words) for  look <id> --words "<title words>" , which may be given more than once"""
+    words=[a[i+1] for i,x in enumerate(a) if x=='--words' and i+1<len(a)]
+    return [x for i,x in enumerate(a) if x!='--words' and (i==0 or a[i-1]!='--words')],words
+def find_words(w,limit=15):
+    """the lines for  find "<title words>" : the photographs Commons files under those words that the Atlas may use (a free licence, a
+    photographer to credit), with a position or without. Short: a title, a year, a licence and a position each. Nothing is recorded."""
+    C=[c for c in (_cand(pg,None) for pg in _pages(dict(PROPS,action='query',generator='search',gsrnamespace='6',gsrlimit='30',gsrsearch=str(w).strip()+NOBOOKS))) if c]
+    out=['== Commons, under "%s": %d photograph%s the Atlas may use%s'%(w,len(C),'' if len(C)==1 else 's',' (the first %d)'%limit if len(C)>limit else '')]
+    for n,c in enumerate(C[:limit],1): out.append(('  %2d  %s  |  %s  |  %s  |  %s'%(n,c['title'][5:72],c['when'][:4] or 'no year',c['lic'][:16],('at %.5f,%.5f'%c['at']) if c.get('at') else 'no position'))[:150])
+    out.append(('   To put them on a place\'s sheet and choose one:  python3 tools/photo_find.py look <place id> --words "%s"'%w)[:150] if C else '   Nothing. Try the building\'s older name, its street and town, or fewer words.')
+    return out
+def look(s,record=None,words=()):
     """print the candidates for one place and write its sheet. Returns how many there were. With record (a pics file), a place with
     none at all is recorded as "none" there and then: nobody needs to look at an empty sheet"""
     import requests,io
     from PIL import Image,ImageDraw
-    C=gather(s)
+    C=gather(s,words) if words else gather(s)
     print('\n== %s  |  %s, %s  |  %s  |  %s pin'%(s['id'],s['name'],s.get('town',''),s.get('years',''),s.get('prec','')))
     print('   '+_plain(s.get('story') or s.get('note') or '',300))
     os.makedirs('research',exist_ok=True)
@@ -691,6 +717,10 @@ def look(s,record=None):
     print('   LOOK at %s, then:  python3 tools/photo_find.py set %s <n>   or   set %s none "<why>"'%(out,s['id'],s['id']))
     return len(C)
 def main(a):
+    if a and a[0]=='find':      # by words alone: no place, no place data, and nothing recorded
+        w=' '.join(a[1:]).strip()
+        if not w: sys.exit('find "<title words>"     for example:  python3 tools/photo_find.py find "Old Stone Tavern Lyme Connecticut"')
+        print('\n'.join(find_words(w))); return
     S=_sites(); BY={s['id']:s for s in S}
     from states import STATES
     REGST={c:st['k'] for st in STATES for c,l in st['regions']}; STNAME={st['k']:st['name'] for st in STATES}
@@ -726,9 +756,11 @@ def main(a):
         print('%d places in %s. %d have a Wikipedia article with a picture: the page shows it by itself. %d wait for a look: %d with no article, %d whose article has no picture the Atlas may show.'%(len(P),nm,sum(1 for v in (R or {}).values() if v),len(L),sum(1 for p in L if no_article(p)),sum(1 for p in L if not no_article(p))))
         if R is None: print('Wikipedia would not answer just now, so places WITH an article were not checked: only those with no article are listed.')
         for p in L: print('%s  |  %s, %s  |  %s'%(p['id'],p['name'],p.get('town',''),p['st']))
-        if L: print('\nNext, five at a time:  python3 tools/photo_find.py look '+' '.join(p['id'] for p in L[:5])+(' ...' if len(L)>5 else '')+'\nthen  set <id> <n>  or  set <id> none "<what they showed>"  for each. The pics file goes in the same pull request.')
+        if L: print('\nNext, five at a time:  python3 tools/photo_find.py look '+' '.join(p['id'] for p in L[:5])+(' ...' if len(L)>5 else '')+'\nthen  set <id> <n>  or  set <id> none "<what they showed>"  for each. The pics file goes in the same pull request.'
+                    +'\nFiled under another name, or with no position?  look <id> --words "<its other name, or its street and town>"  adds what Commons has under those words;  find "<words>"  lists it in short lines. Do not write searches of your own: the tool decides licence and credit.')
         return
     if a[0]=='look':
+        a,words=take_words(a)
         # After tools/resync.sh the build is main's, and a session's own new places are in its list but not in build/sites.json until the
         # data is built again. "look" then answered "is not a place id" for each of them (December 23, 2026); it builds the data first now.
         stale=[i for i in a[1:] if i not in BY and in_lists(i)]
@@ -737,7 +769,7 @@ def main(a):
             rebuild(); BY={s['id']:s for s in _sites()}
         for i in a[1:]:
             if i not in BY: print(i,'is in a place list, but building the place data again did not bring it in. Run  bash tools/all.sh  and read what it says, then look again.' if i in stale else 'is not a place id'); continue
-            try: look(BY[i],_myfile())
+            try: look(BY[i],_myfile(),words) if words else look(BY[i],_myfile())
             except Exception as e: print('%s: the look failed (%s); the others go on. Run  look %s  again by itself.'%(i,str(e)[:100],i))      # one place's error used to stop the whole batch
         return
     if a[0]=='next':
@@ -808,7 +840,7 @@ if __name__=='__main__':
     _a=sys.argv[1:]
     try: main(_a)
     finally:
-        if not _a or _a[0] in ('next','look','new'):          # the last line of the output, where a cut-off log still shows it
+        if not _a or _a[0] in ('next','look','new','find'):          # the last line of the output, where a cut-off log still shows it
             try: _sess()
             except Exception: pass
             print(time_note()); print(login_note())
