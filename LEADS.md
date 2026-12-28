@@ -489,7 +489,6 @@ Places someone read about while researching but did not add, with what is missin
 | Pea Ridge, Prairie Grove, Poison Spring battlefields | Benton, Washington and Ouachita counties, AR | Register lists name Poison Spring State Park (69000036) near Chidester | Not researched this session; NPS and state park pages |
 | Petit Jean State Park CCC works beyond the lodge | Petit Jean Mountain, Conway County, AR | Arkansas State Parks page: CCC trails, roads, bridges and cabins from 1933 | Individual structures and pins |
 | Jerome Relocation Center | Chicot/Drew County, AR | NPS Rohwer page: second Arkansas camp 30 miles southwest of Rohwer | A source for what is left and who owns it |
-| Kemp Cotton Gin Historic District | Rohwer, AR (33.763333, -91.276667) | Desha County Register list | Its article or form, owner and access |
 | George Vanderbilt Hotel (Vanderbilt Apartments) | Asheville, NC, Haywood Street | Opened July 24, 1924; apartments for older people since 1969 (as a web search result quoted Mountain Xpress) | An opened source, the address and a pin |
 | Glen Rock Hotel | Asheville, NC, Depot Street | A 1930 building by Henry Irven Gaines (as a search result quoted a housing nonprofit); an earlier Glen Rock Hotel stood in the 1890s | Which one stands, an opened source, a pin |
 | Central Methodist Church | Asheville, NC, downtown | Listed in the Downtown Asheville Historic District with dates 1902–1905, 1924, 1968 (Wikipedia) | How much of the 1902 building survives |
