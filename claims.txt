@@ -2195,3 +2195,4 @@ skip ar:83003458 20261228T113750 89cc gone Ouachita_River_Lock_and_Dam_No._8:_th
 skip ar:100002449 20261228T113753 89cc notwanted Shumaker_depot_office_building_of_1945-46,_plain_and_re-sided
 skip ar:100002448 20261228T113757 89cc notwanted Shumaker_barracks_of_1951-52,_after_the_year_line
 released 20261228T102838 89cc
+released 20261228T102825 0aa3
