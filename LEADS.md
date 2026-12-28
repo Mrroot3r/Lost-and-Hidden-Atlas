@@ -685,8 +685,6 @@ Places someone read about while researching but did not add, with what is missin
 | Enlarged Erie Lock 53 | West of Clyde, Wayne County, NY | Double lock on private property, minimal maintenance (eriecanal.org Lock53.html) | Position; private, so view from the road only if one passes it |
 | Galen Historical Society Museum | 31 North Park Street, Clyde, NY | First brick building in Clyde, Baptist church 1833 to 1954, library 1955 to 1995 (HMdb 131853) | Hours from the society's own page |
 | Newark-Arcadia Historical Society museum and Hoffman Clock Museum | 120 High Street (society) and the Newark Public Library opposite, Newark, NY | Society museum open Saturdays 1 to 3 p.m., free; clock museum in the 1900 library since 1954 (newarkarcadiamuseum.org) | The clock museum's own hours page |
-| Lyons downtown and Broad Street–Water Street districts | Lyons, NY | Two Register districts (Wayne County courthouse in OpenStreetMap at 43.06374, -76.99285) | The courthouse's date and a source for what stands |
-| Clyde downtown and Smith-Ely Mansion | Clyde, NY | Register district and mansion (Erie Mansion, 39 West Genesee Street, by an HMdb marker) | Sources for dates and use |
 | Sodus Point coal trestle | NY 14 south of Sentell Street, Sodus Point, NY | Pennsylvania Railroad coal dock 1873, rebuilt 1927 to 800 ft (HMdb 79660) | Whether anything is left |
 | Seneca Falls Historical Society (Mynderse-Partridge-Becker House) | Seneca Falls, NY | Museum in a Victorian house | sfhistoricalsociety.org answers 403 to `page.py`; date, hours |
 | Seneca Museum of Waterways and Industry | Fall Street, Seneca Falls, NY | Canal and industry museum | senecamuseum.com answers 403; building and hours |
