@@ -2173,3 +2173,4 @@ skip ar:98000582 20261228T102446 61de gone First_Presbyterian_Church-Berry_House
 ar:grant 20261228T102825 0aa3
 ar:calhoun 20261228T102838 89cc
 released 20261228T095036 61de
+ar:logan 20261228T103621 9e8d
