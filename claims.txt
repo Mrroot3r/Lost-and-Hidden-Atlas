@@ -2123,3 +2123,4 @@ skip ar:82000863 20261228T073323 8b20 nosource First_Methodist_Church,_Texarkana
 skip ar:95000792 20261228T073326 8b20 nosource Dr._J._A._Lightfoot_House:_no_Register_form_online
 released 20261228T065255 8b20
 ar:sevier 20261228T073823 42b6
+skip ar:96000631 20261228T075931 705b gone S.S.P._Mills_store,_Wilton:_a_2016_Commons_photo_shows_it_half_taken_down;_aerials_show_only_the_floor_slab_from_2017
