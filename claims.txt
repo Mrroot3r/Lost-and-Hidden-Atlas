@@ -2070,3 +2070,4 @@ skip ar:92001394 20261228T054112 c95b gone house_seen_on_a_2010_aerial,_not_on_t
 skip ar:100001235 20261228T054116 c95b notwanted Modern_houses_by_E._Fay_Jones:_modernist
 skip ar:100002479 20261228T054118 c95b notwanted 1950_International_Style_airport_building:_modernist
 released 20261228T050053 c95b
+ar:columbia 20261228T054844 3fd4
