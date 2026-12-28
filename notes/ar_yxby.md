@@ -2,21 +2,21 @@
 state: Arkansas
 region: ar
 date: 2026-12-28
-places: 15
+places: 16
 file: data_ar_yxby.py
 
 ## What this batch is
-Fifteen places in Des Arc, DeValls Bluff, Hazen and Slovak: houses, two churches, a log Legion hut, two cemeteries of
-Slavic settlers and one older town cemetery, a vacant hotel, a water tower, a hardware store, a depot, Des Arc's Main
+Sixteen places in Des Arc, DeValls Bluff, Hazen and Slovak: houses, two churches, a log Legion hut, two cemeteries of
+Slavic settlers and one older town cemetery, a vacant hotel, a water tower, a hardware store, a depot, a roofless row of stores, Des Arc's Main
 Street and a disused railroad lift bridge. The two county courthouses were already on the map. Read from National Register
 forms (tools/form.py), the state's Sandwiching in History tour script, the Encyclopedia of Arkansas, Preserve Arkansas,
-the state historic bridges web map and Commons photographs. Pins were checked on USDA aerials of July 2025. NOT checked:
+the state historic bridges web map and Commons photographs. Pins were checked on USDA aerials of July 2025. The storefront row's walls
+were judged standing from their shadows on that picture, not from a ground view. NOT checked:
 anything on the ground, the condition of the boarded buildings today, who owns the cemeteries, and service or shop hours.
 
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| DeValls Bluff old storefronts | DeValls Bluff, AR (34.78500, -91.45875) | A 2013 Commons photo shows a row of boarded brick fronts; aerials show roofs in August 2023 and bare floors in July 2025 | A ground view showing what still stands |
 | Des Arc High School Home Economics Building | 708 Main Street, Des Arc, AR | Register listing 100006928; only a placeholder form | A source and a picture |
 | DeValls Bluff First Baptist Church | Prairie and Mason streets, DeValls Bluff, AR | Register listing 92001616; only a placeholder form | A source |
 | Wingmead | near Roe, AR | Register listing 11000302, a 1939 to 1942 Colonial Revival house on a private 14,000 acre estate | Whether anything can be seen from a public road |

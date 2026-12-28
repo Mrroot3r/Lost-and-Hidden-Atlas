@@ -5,6 +5,7 @@ FACTS={
  'bedford-brown-bethell-house':{'style':('Colonial Revival', 'National Register form')},
  'bethel-house-des-arc':{'style':('Craftsman', 'National Register form')},
  'castleberry-hotel':{'built_as':('hotel with restaurant', 'National Register form'), 'material':('brick', 'National Register form'), 'style':('Craftsman', 'National Register form')},
+ 'devalls-bluff-storefront-ruins':{'material':('brick', 'The 2013 Commons photograph of the row')},
  'devalls-bluff-water-tower':{'material':('steel', 'National Register form')},
  'first-presbyterian-church-des-arc':{'material':('brick', 'National Register form and the 2016 Commons photograph'), 'style':('Colonial Revival', 'National Register form')},
  'frith-plunkett-house':{'material':('wood', 'National Register form: weatherboarded frame'), 'style':('Greek Revival', 'National Register form')},

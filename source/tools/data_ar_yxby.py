@@ -90,6 +90,16 @@ accn='61 Main Street (U.S. 70). Private: look from the sidewalk.',
 links=[FORM('5f909a4a-53ea-4941-bf18-e41f4bdc2bfa','Castleberry Hotel')],
 brick='yes',bcol='red',stars='3'),
 
+N('devalls-bluff-storefront-ruins','DeValls Bluff Storefront Ruins','DeValls Bluff','ar','shop','ruins',34.78502,-91.45872,'exact','view','walk','','',
+'What is left of a row of brick stores on the old highway through town. In a 2013 photograph the fronts stood boarded up, some with '
+'awnings and old painted signs. Air photographs show roofs on them in August 2023 and gone in July 2025, with the bare floors open to '
+'the sky. The shadows in that picture show the front and back walls still standing then. No source read gives the year they were built.',
+look='Roofless red brick fronts along the sidewalk, and a back wall grown over with vines.',
+accn='On Main Street (U.S. 70), just south of the side street below the Castleberry Hotel. Private property and roofless: look from '
+'the sidewalk or across the road, and do not go in.',
+links=[L('Wikimedia Commons: downtown DeValls Bluff in 2013','https://commons.wikimedia.org/wiki/File:Downtown_DeValls_Bluff,_AR.jpg'),EOA('devalls-bluff-965','DeValls Bluff')],
+brick='yes',bcol='red',conf='mixed',stars='3'),
+
 N('devalls-bluff-water-tower','DeValls Bluff Water Tower','DeValls Bluff','ar','water','standing',34.78294,-91.46329,'exact','view','walk','','1936',
 'A steel water tower put up in 1936 with Public Works Administration money by the Pittsburgh Des Moines Steel Company. It is the '
 'one historic piece of the town waterworks.',
@@ -170,6 +180,7 @@ PIN_NOTES={
 'oak-grove-cemetery-des-arc':'The burial ground north of the school fields, placed from the form\'s description of its boundaries on a 2025 aerial picture.',
 'des-arc-downtown':'Main Street between the old storefronts and the courthouse.',
 'castleberry-hotel':'The hotel roof on the west side of U.S. 70, on a 2025 aerial picture.',
+'devalls-bluff-storefront-ruins':'The open floors of the row on the west side of U.S. 70, on a 2025 aerial picture.',
 'devalls-bluff-water-tower':'The tank and its shadow on a 2025 aerial picture.',
 'st-elizabeth-catholic-church-devalls-bluff':'The church roof at Sycamore and Mason streets on a 2025 aerial picture.',
 'rock-island-lift-bridge-devalls-bluff':'The lift span on a 2025 aerial picture.',
