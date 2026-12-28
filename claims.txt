@@ -2236,3 +2236,4 @@ ar:izard 20261228T144609 2c24
 ar:fulton 20261228T144621 a2de
 skip ar:87002366 20261228T153741 88c1 gone Hiwasse_Bank:_the_Register_list_on_Wikipedia_says_demolished_or_burned
 skip ar:87002418 20261228T153745 88c1 gone Osage_Creek_Bridge:_the_Register_list_on_Wikipedia_says_demolished_or_burned
+skip ar:87002368 20261228T153750 88c1 gone Green_Barn:_the_Register_list_on_Wikipedia_says_demolished_or_burned
