@@ -2023,3 +2023,4 @@ skip ar:100009339 20261228T034258 none nosource Redfield_Commercial_Historic_Dis
 ar:lincoln 20261228T034613 bd52
 ar:bradley 20261228T035014 90f1
 skip ar:94000466 20261228T035259 06b2 gone Dermott_Bank_and_Trust:_grass_lot_on_the_2021,_2023_and_2025_aerials
+skip ar:04000490 20261228T035303 06b2 gone Chicot_County_Training_School:_rubble_on_the_November_2021_aerial
