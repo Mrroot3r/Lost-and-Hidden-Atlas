@@ -2289,3 +2289,4 @@ skip ar:92001202 20261228T184159 f769 gone Clarksville_High_School_Building_No._
 skip ar:94000464 20261228T184204 f769 gone Tankersley-Stewart_House:_the_Wikipedia_county_list_says_demolished
 released 20261228T180947 f769
 skip ar:85002239 20261228T185056 none gone Commons_photo_of_2015_shows_the_barn_collapsed_('all_that_remains')
+ar:polk 20261228T185133 1d91
