@@ -2328,3 +2328,4 @@ ar:marion 20261228T211358 f213
 released 20261228T205149 ce51
 skip ar:00000632 20261228T214232 f213 notwanted US_62_Bridge_over_Crooked_Creek_at_Pyatt,_built_1948,_after_the_year_line
 skip ar:87000105 20261228T214235 f213 onatlas rush-ghost-town
+skip ar:92001112 20261228T214238 f213 gone Bruno_School:_delisted_in_the_state_survey;_no_building_at_the_point_on_the_August_2023_aerial
