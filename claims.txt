@@ -2119,3 +2119,4 @@ skip ar:93001521 20261228T073307 8b20 notwanted Crenshaw_Site:_Native_American_s
 skip ar:100007323 20261228T073311 8b20 nosource Nix_Creek_Bridge:_no_Register_form_online
 skip ar:100011830 20261228T073315 8b20 nosource Porter-McClure_Paint_Company_Store:_no_Register_form_online
 skip ar:100009342 20261228T073319 8b20 nosource Williams-Arnold-Staley_House:_no_Register_form_online
+skip ar:82000863 20261228T073323 8b20 nosource First_Methodist_Church,_Texarkana:_no_Register_form_online,_only_trees_at_the_approximate_point
