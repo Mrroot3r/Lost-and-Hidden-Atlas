@@ -1,0 +1,18 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'aggie-hall-bruno':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Aggie_Hall.JPG/960px-Aggie_Hall.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Aggie_Hall.JPG', '2026-12-28', 'pin'),
+ 'aggie-workshop-bruno':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Aggie_Workshop.JPG/960px-Aggie_Workshop.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Aggie_Workshop.JPG', '2026-12-28', 'pin'),
+ 'buffalo-point-ccc-buffalo-river':('', '2026-12-28', 'Only tent sites; the one cabin photo is too small', 3),
+ 'carter-jones-house-yellville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Carter-Jones_House.JPG/960px-Carter-Jones_House.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Carter-Jones_House.JPG', '2026-12-28', 'pin'),
+ 'crooked-creek-bridge-pyatt':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Crooked_Creek_Bridge%2C_Pyatt%2C_AR.JPG/960px-Crooked_Creek_Bridge%2C_Pyatt%2C_AR.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Crooked_Creek_Bridge,_Pyatt,_AR.JPG', '2026-12-28', 'pin+name'),
+ 'eros-school-eros':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Eros_School_Building.JPG/960px-Eros_School_Building.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Eros_School_Building.JPG', '2026-12-28', 'pin+name'),
+ 'fairview-school-fairview':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Fairview_School_Building.JPG/960px-Fairview_School_Building.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Fairview_School_Building.JPG', '2026-12-28', 'pin+name'),
+ 'flippin-city-jail-flippin':('', '2026-12-28', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hirst-mathew-hall-bruno':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Hirst-Mathew_Hall.JPG/960px-Hirst-Mathew_Hall.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hirst-Mathew_Hall.JPG', '2026-12-28', 'pin'),
+ 'mountain-village-1890-bull-shoals':('', '2026-12-28', 'Nothing of the village buildings on Commons', 3),
+ 'pea-ridge-school-bruno':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pea_Ridge_School_Building.JPG/960px-Pea_Ridge_School_Building.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pea_Ridge_School_Building.JPG', '2026-12-28', 'pin'),
+ 'pyatt-school-pyatt':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Pyatt_School_Building.JPG/960px-Pyatt_School_Building.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pyatt_School_Building.JPG', '2026-12-28', 'pin+name'),
+ 'william-jasper-johnson-house-bull-shoals':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/William_Jasper_Johnson_House_-_Bull_Shoals_AR_USA.jpg/960px-William_Jasper_Johnson_House_-_Bull_Shoals_AR_USA.jpg', 900, 675, 'Pauleburgess', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:William_Jasper_Johnson_House_-_Bull_Shoals_AR_USA.jpg', '2026-12-28', 'name'),
+ 'yellville-west-overpass-yellville':('', '2026-12-28', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
