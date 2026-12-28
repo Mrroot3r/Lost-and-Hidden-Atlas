@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bentonville-train-station':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bentonville_Train_Station.jpg/960px-Bentonville_Train_Station.jpg', 900, 600, 'Brandonrush', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bentonville_Train_Station.jpg', '2026-12-28', 'pin+name'),
+ 'kcs-depot-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Decatur_Train_Station_in_Decatur%2C_Arkansas.jpg/960px-Decatur_Train_Station_in_Decatur%2C_Arkansas.jpg', 900, 675, 'Brandonrush', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Decatur_Train_Station_in_Decatur,_Arkansas.jpg', '2026-12-28', 'loose'),
+ 'shiloh-house-sulphur-springs':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Shiloh_House%2C_Sulphur_Springs%2C_AR.JPG/960px-Shiloh_House%2C_Sulphur_Springs%2C_AR.JPG', 900, 596, 'Valis55', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Shiloh_House,_Sulphur_Springs,_AR.JPG', '2026-12-28', 'pin+name'),
+ 'terry-block-bentonville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Terry_Block_Building.jpg/960px-Terry_Block_Building.jpg', 900, 674, 'Brandonrush', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Terry_Block_Building.jpg', '2026-12-28', 'pin+name'),
+ 'van-winkle-mill-site':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bridge_To_Van_Winkle_Grounds.jpg/960px-Bridge_To_Van_Winkle_Grounds.jpg', 900, 643, 'Doug Wertman from Rogers, AR, USA', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Bridge_To_Van_Winkle_Grounds.jpg', '2026-12-28', 'pin'),
+ 'war-eagle-bridge':('https://upload.wikimedia.org/wikipedia/commons/5/53/People_walking_across_War_Eagle_Bridge.jpg', 900, 675, 'Doug Wertman from Rogers, AR, USA', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:People_walking_across_War_Eagle_Bridge.jpg', '2026-12-28', 'pin+name'),
+}
