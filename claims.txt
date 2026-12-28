@@ -2160,3 +2160,4 @@ skip ar:86003582 20261228T090554 a15c nosource Couchwood:_private_estate_with_a_
 ar:garland 20261228T090829 7634
 released 20261228T082017 a15c
 ar:saline 20261228T091808 c53c
+skip ar:93001087 20261228T092821 3b79 gone CCC_camp_shelter_knocked_over_by_a_falling_tree_(Wikipedia,_Crystal_Campground)
