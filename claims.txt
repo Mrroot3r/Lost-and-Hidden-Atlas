@@ -2094,3 +2094,4 @@ skip ar:86003226 20261228T062645 3fd4 onatlas In_the_entry_alexander-ozmer-farms
 released 20261228T054844 3fd4
 ar:lafayette 20261228T063659 0f14
 skip ar:100002454 20261228T064723 c9ca notwanted Nevada_County_Courthouse,_Prescott:_1964_modern_(New_Formalism)
+skip ar:82000870 20261228T064728 c9ca gone T._C._McRae_House,_Prescott:_listed_by_Wikipedia_as_demolished
