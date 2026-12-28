@@ -2155,3 +2155,4 @@ skip ar:82000829 20261228T090533 a15c gone Encyclopedia_of_Arkansas:_the_Old_Roc
 skip ar:04000496 20261228T090536 a15c gone Bethel_AME_Church:_a_vacant_lot_on_the_July_2025_aerial_at_the_survey_point,_and_the_state_survey_marks_it_delisted
 skip ar:15000283 20261228T090539 a15c notwanted Billings-Cole_House:_a_1948_International_Style_house,_modernist
 skip ar:75000388 20261228T090548 a15c nosource Lake_Catherine_Quarry:_address_restricted,_no_form_to_be_had
+skip ar:87001385 20261228T090551 a15c nosource Jones_Mill_Site:_address_restricted_archaeological_site
