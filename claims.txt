@@ -2107,3 +2107,4 @@ skip ar:76000413 20261228T071536 ef97 gone K._G._McRae_House,_Hope:_vacant_lot_w
 skip ar:82000827 20261228T071539 ef97 gone Ozan_Methodist_Church:_the_Encyclopedia_of_Arkansas_Ozan_entry_says_the_church_is_gone
 skip ar:82000823 20261228T071542 ef97 gone Columbus_Presbyterian_Church:_destroyed_by_fire_(Wikipedia_county_list)
 skip ar:87001147 20261228T071544 ef97 gone E._S._Greening_House:_burned_(Wikipedia_county_list_note)
+skip ar:78000591 20261228T071547 ef97 gone Carrigan_House:_taken_off_the_Register_for_alterations
