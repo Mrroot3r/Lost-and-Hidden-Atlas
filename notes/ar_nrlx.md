@@ -11,7 +11,8 @@ Twenty places, mostly in and round Camden: the downtown, the old post office, th
 Service records and nomination forms, the Encyclopedia of Arkansas and ARGenWeb's page on the county's houses built before the
 Civil War. Pins checked on USDA pictures of June and July 2025 and on pincheck. 19 places have a photograph (Ramsey-McClellan
 House has none). Nothing was visited on the ground; parking, visiting hours and whether most buildings are still lived in were not
-checked. The Tate barn was not picked out from above. Whether the Stephens footbridge is open to walk was not checked. The
+checked. The Tate barn is most likely the metal roof
+65 m southeast of the house (33.54174, -92.84715), partly under trees; photographed standing in 2016. Whether the Stephens footbridge is open to walk was not checked. The
 state's survey map layer refuses visitors and was left alone.
 
 ## Leads
