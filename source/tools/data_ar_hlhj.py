@@ -107,9 +107,9 @@ N('crowleys-ridge-dining-hall','CCC Dining Hall, Crowley\'s Ridge State Park','W
   PARK+' The hall is rented to groups, so see it from outside and keep clear when it is in use; staff housing is close by.',
   [NR('1594a99f-a85a-48b4-accb-3685a94728af','Crowley\'s Ridge State Park Dining Hall'),EOA('Crowley\'s Ridge State Park','crowleys-ridge-state-park'),PARKPAGE],brick='no',stars=2,
   builder='Civilian Conservation Corps',archw='National Register nomination'),
-N('crowleys-ridge-stone-bridge','CCC Stone Arch Bridge, Crowley\'s Ridge State Park','Walcott','ar','bridge','standing',36.04500,-90.66306,'area','public','drive','','c. 1935',
+N('crowleys-ridge-stone-bridge','CCC Stone Arch Bridge, Crowley\'s Ridge State Park','Walcott','ar','bridge','standing',36.04543,-90.66348,'site','public','drive','','c. 1935',
   'A stone arch bridge the Civilian Conservation Corps built about 1935 to carry the park\'s main road over a drainage ditch.',
-  'A masonry arch about 40 feet long of rough native stone, for cars and walkers. Trees hide it from the air, so the pin marks the area; look for it where the park road crosses the ditch south of the swimming pond.',
+  'A masonry arch about 40 feet long of rough native stone, for cars and walkers. Trees hide it from the air; look for it where the park road crosses the ditch, east of the swimming pond.',
   'A rough stone arch on the park road.',
   PARK+' It is on a park road: watch for cars.',
   [NR('32b64191-8ac3-496f-8aa4-e053036ae87c','Crowley\'s Ridge State Park Bridge'),['Wikipedia: Crowley\'s Ridge State Park Bridge','https://en.wikipedia.org/wiki/Crowley%27s_Ridge_State_Park_Bridge'],PARKPAGE],brick='no',stars=2,
@@ -139,5 +139,5 @@ PIN_NOTES={
 'crowleys-ridge-bathhouse':'On the hip-roofed building beside the swimming pond, on the aerial; which wing is the CCC part was not checked on the ground.',
 'crowleys-ridge-dining-hall':'On the building at the north end of the park, on the aerial.',
 'shiloh-cemetery-crowleys-ridge':'The cemetery as OpenStreetMap maps it, beside the parking lot seen on the aerial.',
-'crowleys-ridge-stone-bridge':'Approximate: the Register position, which its grid reference agrees with. Trees hide the bridge.',
+'crowleys-ridge-stone-bridge':'On the point where the park road crosses the ditch, seen on bare-ground laser mapping and a late-November aerial of the road. Trees hide the bridge itself.',
 }
