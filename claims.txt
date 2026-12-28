@@ -2039,3 +2039,4 @@ skip ar:00000628 20261228T042909 90f1 gone New_Zion_A.M.E._Zion_Church,_Warren:_
 skip ar:100002944 20261228T042913 90f1 notwanted Moro_Bay_Ferry:_a_1965_towboat_and_barge_displayed_at_the_state_park,_after_the_year_line_and_not_a_building
 released 20261228T035014 90f1
 ar:ouachita 20261228T043422 ccee
+skip ar:02001071 20261228T045103 6116 gone Phoenix_Hotel,_Rison:_torn_down_in_2014_(Encyclopedia_of_Arkansas_cites_the_county_paper);_removed_from_the_Register_in_2024
