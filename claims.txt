@@ -2161,3 +2161,4 @@ ar:garland 20261228T090829 7634
 released 20261228T082017 a15c
 ar:saline 20261228T091808 c53c
 skip ar:93001087 20261228T092821 3b79 gone CCC_camp_shelter_knocked_over_by_a_falling_tree_(Wikipedia,_Crystal_Campground)
+skip ar:100001650 20261228T092824 3b79 notwanted satellite_station_of_1965-66,_concrete_block,_address_restricted
