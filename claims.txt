@@ -2020,3 +2020,4 @@ skip ar:77000258 20261228T034248 none gone Dilley_House,_Pine_Bluff:_destroyed_b
 skip ar:82000841 20261228T034251 none gone Hospital_and_Benevolent_Association,_Pine_Bluff:_demolished_May_2009
 skip ar:100010308 20261228T034255 none nosource Island_of_Hope_Chapel,_Tucker:_placeholder_form_only
 skip ar:100009339 20261228T034258 none nosource Redfield_Commercial_Historic_District:_placeholder_form_only
+ar:lincoln 20261228T034613 bd52
