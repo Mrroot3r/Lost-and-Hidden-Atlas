@@ -2073,3 +2073,4 @@ released 20261228T050053 c95b
 ar:columbia 20261228T054844 3fd4
 skip ar:82000800 20261228T061022 fd9b gone Domestic_Science_Building:_on_USDA_aerials_2019_to_2023,_site_cleared_by_July_2025
 skip ar:06001271 20261228T061025 fd9b gone US_67_bridge_over_the_Little_Missouri:_truss_on_the_2021_aerial,_replaced_by_2023
+skip ar:09001239 20261228T061028 fd9b gone DeGray_Creek_Bridge:_washed_away_by_flooding_(county_list)
