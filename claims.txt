@@ -2172,3 +2172,4 @@ skip ar:09001263 20261228T102443 61de gone Petit_Jean_River_Bridge:_destroyed_by
 skip ar:98000582 20261228T102446 61de gone First_Presbyterian_Church-Berry_House:_demolished_January_23,_2020,_delisted_2024_(Wikipedia)
 ar:grant 20261228T102825 0aa3
 ar:calhoun 20261228T102838 89cc
+released 20261228T095036 61de
