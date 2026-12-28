@@ -2100,3 +2100,4 @@ skip ar:90000667 20261228T064735 c9ca gone Wortham_Gymnasium,_Oak_Grove:_roof_fa
 skip ar:01000523 20261228T064739 c9ca gone Allen_Tire_Company_gas_station,_228_W_1st_South,_Prescott:_standing_in_2016_photo,_only_a_bare_slab_on_the_June_2025_USDA_aerial
 released 20261228T053843 c9ca
 ar:miller 20261228T065255 8b20
+skip ar:93001259 20261228T071528 ef97 gone Ethridge_House,_511_N_Main,_Hope:_a_building_under_trees_on_the_2015_aerial,_cleared_by_2021
