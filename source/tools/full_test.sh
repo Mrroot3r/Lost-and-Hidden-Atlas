@@ -37,7 +37,7 @@ py brick_test.py; py skips_test.py; py fact_test.py; py star_test.py; py waiting
 py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; py arch_test.py; py stone_test.py; py builtrule_test.py; py steady_test.py
 py standing_test.py; sec year_test.js 3 node "$T/year_test.js"
 js pins_test.js; js starpins_test.js 3; js flight_test.js 3; js track_test.js; js debug_test.js; js logtab_test.js; js guide_test.js; js light_test.js; js sign_test.js; js try_test.js; js random_test.js; js offplaces_test.js 3; js sendphoto_test.js; js sentstatus_test.js; js gallery_test.js; js receiver_test.js 3
-sec smoke.js "${SMOKE_LINES:-12}" node "$T/smoke.js" $URL "${SMOKE_ID:-joliet-iron-works}"
+py docsize_test.py "$REPO"; sec smoke.js "${SMOKE_LINES:-12}" node "$T/smoke.js" $URL "${SMOKE_ID:-joliet-iron-works}"
 sec app_smoke.js 6 bash -c "cd '$REPO' && node '$T/app_smoke.js' http://localhost:8772/"
 sec appupdate_test.js 3 bash -c "cd '$REPO' && node '$T/appupdate_test.js' http://localhost:8772/ $URL"
 sec app_pockets.js 16 bash -c "cd '$REPO' && node '$T/app_pockets.js' '$STAGE'"
