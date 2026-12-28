@@ -2206,3 +2206,4 @@ ar:pope 20261228T122441 48d4
 skip ar:91000582 20261228T122606 4558 gone Clarke-Harrell-Burson_House,_603_Parkview,_Van_Buren:_on_USDA_aerials_a_wooded_lot_with_the_house_in_Aug_2021,_cleared_by_Sep_2023,_new_buil
 released 20261228T115731 4558
 ar:conway 20261228T123710 d868
+ar:perry 20261228T123721 d1e6
