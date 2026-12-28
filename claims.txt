@@ -1989,3 +1989,4 @@ skip ar:04001495 20261228T020956 6d5c notwanted county_home_cemetery_of_unmarked
 skip ar:78000579 20261228T020959 6d5c gone Baynham_House:_listed_as_gone_on_the_county's_Register_list
 skip ar:77000246 20261228T021002 6d5c gone Waddle_House:_listed_as_gone_on_the_county's_Register_list
 skip ar:00000604 20261228T021005 6d5c gone Esso_station_demolished_after_April_2016
+skip ar:98000881 20261228T021711 bf66 gone Barrett-Rogers_Building_in_Hazen_was_demolished_December_10,_2008
