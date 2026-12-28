@@ -9,7 +9,7 @@ file: data_ar_fuoy.py
 Twenty places in Clark County: eleven in and near Arkadelphia, four in Gurdon, and Amity, Clear Springs, the Loy
 Kirksey dogtrot, the broken bridge over the Little Missouri and the Graysonia mill town site. Sources: National
 Register forms (tools/form.py), the Encyclopedia of Arkansas, Henderson State University news, the Arkadelphian, and
-the state survey layer for positions. 18 have a Wikimedia Commons picture. Every pin was looked for on the July 2025
+the state survey layer for positions. 17 have a Wikimedia Commons picture. Every pin was looked for on the July 2025
 USDA aerial (Graysonia on LiDAR too). NOT checked: nothing was visited, no interiors, no parking, present condition of
 the private houses, and who owns the Graysonia land. Library hours are not on file (the library's site answered 503).
 
