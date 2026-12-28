@@ -2307,3 +2307,4 @@ skip ar:10000841 20261228T193333 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:10000842 20261228T193337 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:07000204 20261228T193341 1d91 onatlas sugar-creek-vista-overlook-athens
 released 20261228T185133 1d91
+ar:newton 20261228T194516 e103
