@@ -2084,3 +2084,4 @@ ar:hempstead 20261228T062203 ef97
 skip ar:90000428 20261228T062618 3fd4 gone Small_building_seen_on_2017_to_2023_aerial_pictures_is_missing_on_July_2025:_only_a_bare_patch_and_debris
 skip ar:82000801 20261228T062622 3fd4 gone Removed_from_the_Register_September_17,_1999_(historypointer)
 skip ar:93000088 20261228T062625 3fd4 gone Caraway_Hall,_removed_from_the_Register_August_11,_1999
+skip ar:92000614 20261228T062628 3fd4 gone L&NW_depot_in_Magnolia,_removed_from_the_Register_March_31,_2000
