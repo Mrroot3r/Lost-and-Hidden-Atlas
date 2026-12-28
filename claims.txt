@@ -2114,3 +2114,4 @@ released 20261228T062203 ef97
 ar:littleriver 20261228T072447 705b
 skip ar:80000778 20261228T073256 8b20 gone Whitmarsh_House,_Texarkana:_destroyed_by_a_fire_that_was_set,_October_24,_2021_(historypointer,_KKYR)
 skip ar:82002125 20261228T073300 8b20 gone Claude_Foulke_House,_Texarkana:_demolished_March_2022_(Wikipedia_county_list)
+skip ar:90000517 20261228T073304 8b20 gone Red_River_Bridge:_replaced_1990
