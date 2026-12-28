@@ -2034,3 +2034,4 @@ ar:cleveland 20261228T040041 6116
 skip ar:10001156 20261228T041950 bd52 gone Charles_Hampton_Tracy_House:_delisted_January_2021;_aerial_pictures_from_2021_to_2025_show_debris_and_then_brush
 skip ar:100010309 20261228T041953 bd52 notwanted Cummins_prison_chapel:_completed_1977,_inside_a_maximum_security_prison
 released 20261228T034613 bd52
+ar:dallas 20261228T042742 d142
