@@ -2021,3 +2021,4 @@ skip ar:82000841 20261228T034251 none gone Hospital_and_Benevolent_Association,_
 skip ar:100010308 20261228T034255 none nosource Island_of_Hope_Chapel,_Tucker:_placeholder_form_only
 skip ar:100009339 20261228T034258 none nosource Redfield_Commercial_Historic_District:_placeholder_form_only
 ar:lincoln 20261228T034613 bd52
+ar:bradley 20261228T035014 90f1
