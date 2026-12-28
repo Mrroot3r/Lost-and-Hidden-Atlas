@@ -2341,3 +2341,4 @@ skip ar:04001507 20261228T221222 194c gone Greenview_Cafe:_delisted_in_the_state
 skip ar:82002093 20261228T221226 194c gone Wiggins_Cabin:_delisted_in_the_state_survey
 released 20261228T214524 194c
 wv:mcdowell 20261228T222115 e0c1
+skip ar:06001282 20261228T223753 8d0c gone Immanuel_High_School:_a_bare_pad_at_the_point_on_the_March_2019_Esri_picture
