@@ -2016,3 +2016,4 @@ released 20261228T023318 495b
 released 20261228T025817 c6cf
 skip ar:04000507 20261228T034241 none notwanted Community_Theatre,_Pine_Bluff:_built_1951-53,_after_the_year_line
 skip ar:01000480 20261228T034244 none notwanted Arkansas_Louisiana_Gas_building,_Pine_Bluff:_1950,_after_the_year_line
+skip ar:77000258 20261228T034248 none gone Dilley_House,_Pine_Bluff:_destroyed_by_fire_April_28,_2015
