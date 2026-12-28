@@ -2332,3 +2332,4 @@ skip ar:92001112 20261228T214238 f213 gone Bruno_School:_delisted_in_the_state_s
 skip ar:82002123 20261228T214241 f213 nosource Sunburst_Shelter,_address_restricted
 ar:ashley 20261228T214524 194c
 released 20261228T211358 f213
+ar:arkansas 20261228T215142 8d0c
