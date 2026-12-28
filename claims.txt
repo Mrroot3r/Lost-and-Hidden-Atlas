@@ -2029,3 +2029,4 @@ skip ar:92001347 20261228T035310 06b2 gone A._Landi_General_Merchandise:_demolis
 skip ar:82000799 20261228T035313 06b2 gone Walker_House,_Dermott:_removed_from_the_Register_in_2004_(historypointer)
 skip ar:92001348 20261228T035317 06b2 gone Portera_Building,_Eudora:_removed_from_the_Register_in_2002_(historypointer)
 skip ar:92001622 20261228T035320 06b2 gone Bunker_House,_Lake_Village:_removed_from_the_Register_in_1999_(historypointer)
+released 20261228T022725 06b2
