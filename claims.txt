@@ -2041,3 +2041,4 @@ released 20261228T035014 90f1
 ar:ouachita 20261228T043422 ccee
 skip ar:02001071 20261228T045103 6116 gone Phoenix_Hotel,_Rison:_torn_down_in_2014_(Encyclopedia_of_Arkansas_cites_the_county_paper);_removed_from_the_Register_in_2024
 skip ar:03000399 20261228T045107 6116 gone Rison_American_Legion_Hut:_demolished;_removed_from_the_Register_in_2013
+skip ar:00000752 20261228T045111 6116 gone Federal_Building,_20_Magnolia_St,_Rison:_removed_from_the_Register_in_2005;_a_parking_lot_on_the_aerial
