@@ -2035,3 +2035,4 @@ skip ar:10001156 20261228T041950 bd52 gone Charles_Hampton_Tracy_House:_delisted
 skip ar:100010309 20261228T041953 bd52 notwanted Cummins_prison_chapel:_completed_1977,_inside_a_maximum_security_prison
 released 20261228T034613 bd52
 ar:dallas 20261228T042742 d142
+skip ar:00000628 20261228T042909 90f1 gone New_Zion_A.M.E._Zion_Church,_Warren:_USDA_aerial_pictures_show_it_standing_in_2015,_damaged_in_2017_and_a_bare_lot_from_2019_on
