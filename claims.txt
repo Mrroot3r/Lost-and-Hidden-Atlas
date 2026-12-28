@@ -2355,3 +2355,4 @@ skip wv:92000328 20261228T230659 e0c1 gone Gone:_Coalwood_store_demolished_March
 released 20261228T222115 e0c1
 wv:mercer 20261228T233059 4061
 skip wv:92000863 20261228T235635 91de gone Beagle_Hotel:_Wikipedia_says_the_buildings_were_destroyed;_Commons_photo_shows_the_site
+skip wv:80004407 20261228T235640 91de gone West_Liberty_Presbyterian_Church:_a_Commons_photo_shows_a_park_at_the_church_site
