@@ -276,7 +276,7 @@ N('johnson-county-courthouse-clarksville-ar','Johnson County Courthouse','Clarks
   brick='?', arch='Haralson and Nelson', builder='Linebarger & Feaser', archw='National Register form'),
 
 N('lafayette-county-courthouse-lewisville','Lafayette County Courthouse','Lewisville','ar','gov','standing',33.35757,-93.57697,'exact','view','drive','','1940–1942',
-  'The only courthouse in Arkansas that shares its square with a cemetery. The Steel family sold the land the town stands on, and wrote into the deed that their graves, which go back to 1860, must not be disturbed. The Works Progress Administration built the courthouse to plans by Clippard and Vaught. A log building of about 1830 on the grounds, moved here in 1968, is said to be the first jail.',
+  'The only courthouse in Arkansas that shares its square with a cemetery. The Steel family sold the land the town stands on, and wrote into the deed that their graves, which go back to 1860, must not be disturbed. The Works Progress Administration built the courthouse to plans by Clippard and Vaught. A log jail of about 1830, said to be the county\'s first, stood on the grounds from 1968 until 2009 and is a place of its own on the map.',
   look='Buff brick stacked up in steps like a ziggurat, with a band of sunbursts and zigzags and a tall concrete surround at the door. The halls are lined with marble.',
   hook='A courthouse square with a family graveyard on it.',
   accn=ACC('1 Courthouse Square'),
