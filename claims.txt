@@ -2284,3 +2284,4 @@ skip ar:97000452 20261228T181511 160a notwanted Thorncrown_Chapel_is_a_1980_mode
 skip ar:98001603 20261228T181515 160a notwanted Tall_Pines_tourist_court_of_1947,_after_the_year_line
 skip ar:07001421 20261228T181518 160a notwanted ordinary_1950-1952_deck_truss_bridge,_after_the_year_line
 released 20261228T173616 160a
+ar:stone 20261228T182453 f593
