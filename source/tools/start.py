@@ -10,6 +10,11 @@ state and the area; and the order of work. Read its output instead of reading GU
 import sys,os,re,json,math,time,subprocess,urllib.parse,urllib.request
 a=sys.argv[1:]
 if not a: sys.exit(__doc__)
+if a[0]=='--lessons':      # only the lessons of GUIDE.md section 16, by word: no place and no network needed (tools/lessons.py)
+    import lessons
+    g=lessons.guide()
+    if g is None: sys.exit('GUIDE.md not found from here (set REPO=<clone>).')
+    print('\n'.join(lessons.asked(g,a[1:]))); sys.exit(0)
 if a[0]=='--prs':          # only the open pull requests: the second look just before publishing (gh may print nothing in a scheduled session)
     try:
         pr=json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com/repos/Mrroot3r/Lost-and-Hidden-Atlas/pulls?state=open&per_page=50',headers={'User-Agent':'lost-hidden-atlas-research/1.0','Accept':'application/vnd.github+json'}),timeout=30))
@@ -145,18 +150,11 @@ if mine:
     print(f'== Notes from earlier sessions in {sname}: {len(mine)} (nearest ground first; the whole of each is in notes/<key>.md)')
     for n in mine[:6]: print('  [%s, %s, region %s] %s'%(n['key'],n['date'],n['region'],(n['what'].replace('\n',' ') if len(n['what'])<600 else n['what'].replace('\n',' ')[:600]+' …')))
 # ---- what the tidy job has kept from earlier notes (GUIDE.md section 16): the lists for every state and for this one
-m16=re.search(r'^## 16\.[^\n]*\n(.*?)(?=^## \d|\Z)',g,re.M|re.S)
-if m16:
-    def kept(h):
-        mm=re.search(r'^### '+re.escape(h)+r'[ \t]*\n(.*?)(?=^### |\Z)',m16.group(1),re.M|re.S)
-        return [l.strip() for l in (mm.group(1) if mm else '').split('\n') if l.strip().startswith('- ')]
-    here=kept(sname) if sname else []; every=kept('Every state')
-    if here:
-        print(f'== What earlier sessions learned in {sname} (GUIDE.md section 16): {len(here)}')
-        for t in here: print('  '+t)
-    if every:
-        print(f'== What earlier sessions learned that holds in every state (GUIDE.md section 16): {len(every)}')
-        for t in every: print('  '+t)
+# Printed whole, the every-state list had grown to 57,000 characters and pushed everything below it off a session's screen, which is cut
+# at 30,000. tools/lessons.py prints the state's own list, the handful every run needs, and a count of the rest with the command that
+# prints them by word (December 28, 2026).
+import lessons
+for l in lessons.brief(g,sname,[w for w in words[:2]+towns[:12] if w not in ('United States','Canada')]): print(l)
 tips=[]
 for n in sorted(NOTES,key=lambda n:n['date'],reverse=True):
     for t in n['tips']: tips.append((n in mine,n['date'],n['key'],t))
