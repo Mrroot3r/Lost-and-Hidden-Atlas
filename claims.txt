@@ -1992,3 +1992,4 @@ skip ar:00000604 20261228T021005 6d5c gone Esso_station_demolished_after_April_2
 skip ar:98000881 20261228T021711 bf66 gone Barrett-Rogers_Building_in_Hazen_was_demolished_December_10,_2008
 skip ar:90000514 20261228T021715 bf66 gone The_US_70_White_River_Bridge_was_imploded_July_20,_2004
 skip ar:100006928 20261228T021719 bf66 nosource Only_a_placeholder_form_and_no_picture
+skip ar:92001616 20261228T021723 bf66 nosource Only_a_placeholder_form
