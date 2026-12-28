@@ -2018,3 +2018,4 @@ skip ar:04000507 20261228T034241 none notwanted Community_Theatre,_Pine_Bluff:_b
 skip ar:01000480 20261228T034244 none notwanted Arkansas_Louisiana_Gas_building,_Pine_Bluff:_1950,_after_the_year_line
 skip ar:77000258 20261228T034248 none gone Dilley_House,_Pine_Bluff:_destroyed_by_fire_April_28,_2015
 skip ar:82000841 20261228T034251 none gone Hospital_and_Benevolent_Association,_Pine_Bluff:_demolished_May_2009
+skip ar:100010308 20261228T034255 none nosource Island_of_Hope_Chapel,_Tucker:_placeholder_form_only
