@@ -2275,3 +2275,4 @@ ar:washington 20261228T170641 9121
 skip ar:100004443 20261228T172730 none notwanted Fay_Jones_modern_house_finished_1967
 skip ar:100010310 20261228T172734 none notwanted Green_Thumb_roadside_park_built_c._1965-1966,_after_the_year_line
 released 20261228T163459 58e3
+skip ar:92001121 20261228T173232 9121 gone Durham_School_burned_and_was_delisted_in_2018_(Wikipedia)
