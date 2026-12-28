@@ -86,7 +86,7 @@ try{ const raw=localStorage.getItem(LS); if(raw){ const j=JSON.parse(raw); U=Obj
 function sortMove(){ if(!U.ui.sortStars&&(!U.ui.sort||U.ui.sort==='time')) U.ui.sort='stars'; U.ui.sortStars=1; }
 sortMove();
 /* ---- settings (the gear in the map options sheet). Stored in U.set; anything missing falls back to SET0. ---- */
-const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,starNear:8,starTap:14,pinGrow:2,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
+const SET0={beta:false,sign:false,creditName:'',hideSpots:false,photoPins:true,rawTrack:false,blend:false,heat:false,heatFrom:6,pinchStand:true,dots:true,dotsFrom:6,dotsTiny:55,clusPx:40,pinLook:'icon',iconFrom:7,iconSize:22,starOut:100,starFar:0,starNear:8,starTap:14,randLean:2,pinGrow:2,addMore:false,dbl:3,wikiPhotos:true,quietGone:true,hideGone:false,nativeLeads:false,offPlaces:false,buzzVanished:false,theme:'auto',themeL:'brick',themeD:'tomorrow',units:'mi',clock:'auto',trk:'#2563eb',open:'last',start:'last',follow:true,autoPhotos:true,near:25,detail:'normal',buzz:true,trim:0,previews:true,autoBackup:true,kitBase:'topo',kitSign:'',cluster:true,tripStop:45};
 const pref=k=>(U.set&&k in U.set)?U.set[k]:SET0[k];
 const H12=()=>pref('clock')==='24'?false:pref('clock')==='12'?true:undefined;   /* undefined lets the phone's own setting decide */
 const KM=()=>pref('units')==='km';
@@ -988,7 +988,7 @@ function initMap(){
   map.on('contextmenu',onContext);
   map.on('mousemove',e=>{ const r=$('#readout'); r.hidden=false; r.textContent=e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)+' · z'+map.getZoom(); });
   window.addEventListener('resize',debounce(()=>map.invalidateSize(),150));
-  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
+  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
   syncMarkers(); drawHome();
   map.on('dragstart',()=>{ dragging=true; }); map.on('dragend',()=>{ dragging=false; });
   if(U.last&&U.last.ll) placeDot(U.last.ll,false);
@@ -1085,6 +1085,7 @@ const ICON={
   who:'<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.500-6 6-6 1.500 0 2.800.400 3.800 1.200M17 13v.01M17 16v5M14.500 9.500a2.500 2.500 0 1 1 3.500 2.300"/>',
   opt:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   loc:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  rand:'<rect x="4" y="4" width="16" height="16" rx="3.500"/><g fill="currentColor" stroke="none"><circle cx="8.500" cy="8.500" r="1.300"/><circle cx="15.500" cy="8.500" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="8.500" cy="15.500" r="1.300"/><circle cx="15.500" cy="15.500" r="1.300"/></g>',
   big:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   list:'<path d="M4 6h16M4 12h16M4 18h16"/>'
 };
@@ -1131,6 +1132,7 @@ function buildBar(){
     sc.append(el('button',{class:'lb',type:'button',id:'lb-'+b[0],title:b[2],'aria-label':b[2],'aria-pressed':'false',onclick:()=>barTap(b[0])},ico(b[0]),el('span',{class:'lt',text:b[1]}))); });
   { const b=BAR.find(x=>x[0]==='cmp'); if(!schematic) fx.append(el('button',{class:'lb',type:'button',id:'lb-cmp',title:b[2],'aria-label':b[2],'aria-pressed':'false',onclick:()=>barTap('cmp')},ico('cmp'),el('span',{class:'lt',text:b[1]}))); }
   fx.append(el('button',{class:'lb',type:'button',id:'lb-opt',title:'Flight year, light direction, compare and line options','aria-label':'More map options',onclick:openSheet},ico('opt'),el('span',{class:'lt',text:'More'})));
+  fx.append(el('button',{class:'lb',type:'button',id:'lb-rand',title:'Open a random place: one of those the filters allow, likelier the more stars it has','aria-label':'Open a random place',onclick:randGo},ico('rand'),el('span',{class:'lt',text:'Random'})));      /* randGo(), by select() */
   fx.append(el('button',{class:'lb',type:'button',id:'lb-loc',title:'Show where I am','aria-label':'Show where I am','aria-pressed':String(geo.id!==null),onclick:()=>{ if(map) locate(); }},ico('loc'),el('span',{class:'lt',text:'Me'})));
   const big=$('#app').classList.contains('mapbig');
   fx.append(el('button',{class:'lb',type:'button',id:'lb-big',title:'Make the map fill the screen','aria-label':big?'Show the list':'Bigger map',onclick:()=>{ $('#app').classList.toggle('mapbig'); buildBar(); if(map) setTimeout(()=>map.invalidateSize(),60); }},ico(big?'list':'big'),el('span',{class:'lt',text:big?'List':'Full'})));
@@ -1212,6 +1214,7 @@ function buildSettings(){ const lb=$('#sheet-b'); lb.textContent=''; lb.classLis
     tog('pinchStand','Smooth pinching','While two fingers are down the pins are shown as one picture that stretches with the map, and they come back when you let go. Off: every pin is moved on its own, which is slow where places are thick.'),
     dotsTog, dotsMore,
     pick('dbl','A double tap on the map zooms in',[[1,'One step'],[2,'Two steps'],[3,'Three steps'],[4,'Four steps']],'A double tap on a pin goes straight to street level.'),
+    pick('randLean','Random leans toward more stars',[[1,'Not at all'],[1.5,'A little'],[2,'Some'],[3.5,'A lot']],'Random, in the bar under the map, opens one place of those your filters allow. The more it leans, the likelier a place with more stars; places of every rating still come up.'),
     tog('hideGone','Hide places with nothing to see','Takes places marked "Nothing visible" or "Marker only" off the map, the Places list and the Near tab. Choosing either one in Filters still shows them. Drowned places stay: something can show at low water.'),
     D.off&&D.off.n?tog('offPlaces','Show places outside the Atlas\u2019s rule','The Atlas is for old buildings: a standing one has to have been put up by 1945, and modern ones are left out. '+D.off.n+' places that are not, near misses among them, are kept off the map. On: they are on the map and in the list, each marked "Outside the rule", and Filters gains a switch that shows only them.'):null,
     tog('nativeLeads','Show Native American sites among the leads','Mounds, pueblos, rock art, heiau and other sites mapped on OpenStreetMap, and old sites on reservation land: turquoise dots when Unchecked leads is on, and rows in the Near tab. Off unless you switch it on here. Many are sacred, protected by law or closed: go only where whoever looks after the place invites visitors.'),
@@ -3292,6 +3295,34 @@ function select(s,fly){ if(s&&(!sel||sel.id!==s.id)){ dlog('open',s.id); closeMe
   if(map&&fly!==null){ const p=pos(s), z=Math.max(map.getZoom(),s.prec==='area'?14:15); if(fly) map.flyTo([p.lat,p.lon],z,{duration:0.8}); else map.panTo([p.lat,p.lon]); }
   try{ history.replaceState(null,'','#'+s.id); }catch(e){ try{ location.hash=s.id; }catch(x){} }
 }
+/* ---------- a random place ----------
+   The owner, December 27, 2026: "We need a random place button. Maybe it can be weighted towards higher rated, but not too strongly. Like, I
+   don't want it to only show 5-star places. I don't want it to only show 4-star places, but like, I'd like the rest of them to at least be
+   like more common than 1 stars. A lot of the 2s I've looked at have been interesting enough."
+   "Random", in the bar under the map beside Me, opens one place of those the list would hold: match() decides, so the filters, the search
+   box and the switches do, and "a random covered bridge in Vermont" is Filters and then Random. A reader's own pins are never drawn.
+   Each place has a weight: randLean to the power of its stars less one (Settings, under Map: 1 is not at all, then 1.5, 2 to begin with,
+   3.5). Every place of the Atlas has stars; what has none is a thin pin or a lead from a layer the reader switched on, and it counts as one
+   star, so a switched-on layer of markers does not crowd the draw. With 2, of the 28,000 places of December 2026, about one draw in three is a two,
+   one in two a three, one in ten a four and one in eighty a one. A place that was drawn waits until the rest have had their turn (the last
+   300 are remembered for as long as the page is open, or all but one of a pool smaller than that).
+   Test: tools/random_test.js. */
+const RAND={seen:[]};
+function randWeight(s){ const n=starN(s)||1, k=Math.max(1,+pref('randLean')||1); return Math.pow(k,n-1); }
+function randPool(){ return sites().filter(s=>!s.mine&&match(s)); }
+function randPick(pool,rnd,seen){ if(!pool||!pool.length) return null;
+  let P=seen&&seen.size?pool.filter(s=>!seen.has(s.id)):pool; if(!P.length) P=pool;      /* every one has had its turn: start over */
+  let sum=0; const w=P.map(s=>(sum+=randWeight(s)));      /* running totals: the place whose total first passes the number drawn */
+  const x=(rnd||Math.random)()*sum; let lo=0, hi=w.length-1; while(lo<hi){ const m=(lo+hi)>>1; if(w[m]>x) hi=m; else lo=m+1; }
+  return P[lo]; }
+function randGo(){ if(adding||pickingHome||spotting||asking) return;      /* the map is waiting for a tap of another kind */
+  const pool=randPool(), on=activeCount();
+  if(!pool.length){ banner(on?'No place matches the filters that are on, so there is none to draw.':'No place to draw from yet.',false,5000); return; }
+  const keep=Math.min(300,pool.length-1); if(RAND.seen.length>keep) RAND.seen=RAND.seen.slice(RAND.seen.length-keep);
+  const s=randPick(pool,Math.random,new Set(RAND.seen)); if(!s) return;
+  RAND.seen.push(s.id); dlog('random',s.id);
+  if(on) banner('One of the '+pool.length.toLocaleString('en-US')+' place'+(pool.length===1?'':'s')+' your filters allow.',false,3500);      /* so a run of churches is no puzzle */
+  select(s,true); }
 /* Back on a place page: to the Near or Trip tab when the place was opened from there, otherwise to the Places list */
 function backFromPlace(){ const to=cameFrom; deselect(); if(to==='near'||to==='trip') showView(to); }
 function deselect(){ cameFrom='list'; sel=null; drawSel(); showHist(); syncMarkers(); showView('list'); renderList(); try{ history.replaceState(null,'','#'); }catch(e){} }
@@ -4184,6 +4215,7 @@ const TRY=[
   {id:'photo-of',since:'0.1.362',what:'A photo from one of your own pins: say which place it shows',how:'Open a pin of your own that stands near a place the Atlas has (a photo spot from a walk will do) and send a photo from it: "Send a photo" on its page, or "Send to the Atlas" on a walk photo\u2019s card. The box now asks which place the photo shows: the places within about 500 feet, nearest first, and "A place that is not on the Atlas yet". The nearest is already chosen when it is very near. Check that it offers the right buildings, pick one and send.'},
   {id:'star-pins',since:'0.1.354',what:'The best places stand out from far off',how:'Zoom out until the scale bar reads 50 mi: the pins are dots, but a place with four or five stars is still drawn as the icon of its kind, a five larger. Zoom out once more, to the numbered bubbles: a five keeps its icon on the edge of a bubble (Bannerman\u2019s Castle, on the Hudson above New York), and a tap on it opens it. Every other place is still there, as a dot or in a bubble. Settings, "Pins and bubbles: sizes and distances", has how large they are drawn, and whether places with four stars leave the bubbles too.'},
   {id:'bug-report',since:'0.1.355',what:'Report a bug',how:'Settings (More under the map, then the gear), "Report a bug": type a sentence about something that went wrong. A line under the box shows what goes with it: the version, the device, the screen and the settings you changed, and never where you are. "Send it" opens the form with it filled in; nothing is sent until you press Submit there.'},
+  {id:'random-place',since:'0.1.372',what:'Random: a place you did not choose',how:'Tap Random in the bar under the map, beside Me. A place opens and the map goes to it; tap again for another, as often as you like. Places with more stars come up more often, and every rating still comes up. Choose a kind or a region in Filters first, and Random draws only from those. How far it leans is in Settings, under Map: \u201cRandom leans toward more stars\u201d.'},
   {id:'star-tap',since:'0.1.369',what:'The bigger pins are easier to tap, and stay bigger one view closer',how:'Zoom out until the scale bar reads 50 mi and tap a larger pin a little off its middle, or on its edge beside a dot: it should open, not the dot. Then zoom in one step (20 or 30 mi on the scale bar): places with four or five stars should still be drawn larger than the icons round them. Both can be changed in Settings, under Map, in \u201cPins and bubbles: sizes and distances\u201d.'},
   {id:'kinds-seven',since:'0.1.364',what:'Seven more kinds with icons of their own',how:'Farms and ranches (a barn and silo), covered bridges (a roofed bridge), mills (a water wheel), mines and quarries (a pick and hammer), breweries and distilleries (a barrel), fire stations (a hydrant) and synagogues (a six-pointed star). Look at Lancaster County, Pennsylvania or Parke County, Indiana for covered bridges, and at any mill town. In Filters, "Houses & bridges", "Industry", "Civic" and "Churches" each open a row that narrows to them. Tell me which icons you would redraw.'},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
@@ -4372,6 +4404,7 @@ function renderGuide(){
     'Leaf-off: spring air photos, where foundations show through bare trees.',
     'LiDAR: the bare ground. The Light button over the map changes the light direction.',
     'Compare swipes one layer against another. Public land and Owner? show whose ground it is.',
+    'Random opens a place you did not choose, from those your filters allow. More stars make a place likelier.',
     'Old railroads, trolley lines and canals are drawn as lines: tap one to list the places along it.',
     'Push and hold anywhere for coordinates, links, and to add or move a pin.'])]));
   v.append(sec('Near me',false,[UL([
