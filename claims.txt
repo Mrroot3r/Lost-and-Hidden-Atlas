@@ -2227,3 +2227,4 @@ released 20261228T134244 288a
 skip ar:76000462 20261228T143052 3e01 gone St._Joseph's_Home:_burned_March_2025_and_set_to_be_torn_down_(KARK_story,_2025)
 released 20261228T134804 3e01
 skip ar:99001260 20261228T143820 2ee2 onatlas bradford-city-hall-byers-masonic-lodge_is_already_on_the_map
+skip ar:91001200 20261228T143825 2ee2 onatlas searcy-municipal-courthouse-searcy_is_already_on_the_map
