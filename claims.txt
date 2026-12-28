@@ -2264,3 +2264,4 @@ skip ar:90000512 20261228T165637 6593 gone North_Fork_Bridge:_demolished_2014,_d
 skip ar:95000658 20261228T165641 6593 onatlas baxter-county-courthouse-mountain-home
 skip ar:73000380 20261228T165644 6593 onatlas jacob-wolf-house-norfork
 skip ar:90000518 20261228T165647 6593 onatlas cotter-bridge
+skip ar:04001030 20261228T165650 6593 nosource Talbert's_Ferry_road_segments:_address_restricted
