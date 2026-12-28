@@ -1961,3 +1961,4 @@ released 20261227T224818 bf69
 ar:independence 20261227T233759 725b
 skip ar:15000627 20261228T002507 b0df notwanted Lawrence_County_Courthouse_of_1965-66,_a_modern_building
 skip ar:00000631 20261228T002511 b0df notwanted US_63_Black_River_bridge_of_1949,_after_the_year_line,_and_replaced_in_2015
+skip ar:92001107 20261228T002543 none gone Torn_down;_Wikimedia_Commons_file_dated_2005_is_titled_as_the_school_just_before_it_was_torn_down
