@@ -2051,3 +2051,4 @@ skip ar:77000248 20261228T045137 6116 onatlas Cleveland_County_Courthouse,_alrea
 released 20261228T040041 6116
 ar:union 20261228T050053 c95b
 skip ar:75000381 20261228T050614 d142 nosource Pottery_kiln_site,_Address_Restricted_in_the_Register:_no_public_location_to_pin
+skip ar:75000382 20261228T050618 d142 nosource Pottery_kiln_site,_Address_Restricted_in_the_Register:_no_public_location_to_pin
