@@ -2037,3 +2037,4 @@ released 20261228T034613 bd52
 ar:dallas 20261228T042742 d142
 skip ar:00000628 20261228T042909 90f1 gone New_Zion_A.M.E._Zion_Church,_Warren:_USDA_aerial_pictures_show_it_standing_in_2015,_damaged_in_2017_and_a_bare_lot_from_2019_on
 skip ar:100002944 20261228T042913 90f1 notwanted Moro_Bay_Ferry:_a_1965_towboat_and_barge_displayed_at_the_state_park,_after_the_year_line_and_not_a_building
+released 20261228T035014 90f1
