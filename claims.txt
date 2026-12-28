@@ -2260,3 +2260,4 @@ ar:baxter 20261228T163149 6593
 released 20261228T155732 7c5a
 ar:madison 20261228T163459 58e3
 skip ar:95000271 20261228T165634 6593 gone Davis_House:_a_motel-like_complex_stands_on_its_corner_(SE_of_AR_5_and_Wolf_St)_on_satellite_pictures_of_2023_to_2025
+skip ar:90000512 20261228T165637 6593 gone North_Fork_Bridge:_demolished_2014,_delisted_2015_(Wikipedia)
