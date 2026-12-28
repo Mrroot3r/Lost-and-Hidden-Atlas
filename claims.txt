@@ -2059,3 +2059,4 @@ skip ar:100008979 20261228T050629 d142 nosource No_form_online_and_the_Arkansas_
 skip ar:100008559 20261228T050632 d142 nosource No_form_online_and_the_Arkansas_Register_page_is_drawn_by_script_(December_2026);_no_Wikipedia_article
 skip ar:100009338 20261228T050635 d142 nosource No_form_online_and_the_Arkansas_Register_page_is_drawn_by_script_(December_2026);_no_Wikipedia_article
 released 20261228T042742 d142
+ar:clark 20261228T052714 fd9b
