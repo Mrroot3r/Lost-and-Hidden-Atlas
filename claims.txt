@@ -2342,3 +2342,4 @@ skip ar:82002093 20261228T221226 194c gone Wiggins_Cabin:_delisted_in_the_state_
 released 20261228T214524 194c
 wv:mcdowell 20261228T222115 e0c1
 skip ar:06001282 20261228T223753 8d0c gone Immanuel_High_School:_a_bare_pad_at_the_point_on_the_March_2019_Esri_picture
+skip ar:08000723 20261228T223757 8d0c notwanted Crocketts_Bluff_Hunting_Lodge_of_1956,_after_the_year_line
