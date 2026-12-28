@@ -2141,3 +2141,4 @@ ar:pike 20261228T081202 4949
 released 20261228T071911 548f
 ar:hotspring 20261228T082017 a15c
 skip ar:04000489 20261228T083317 42b6 gone Hale_Creek_Bridge:_the_federal_bridge_inventory_shows_the_CR_271_bridge_built_2020
+skip ar:100002458 20261228T083321 42b6 notwanted 1952_cinder-block_gymnasium
