@@ -1983,3 +1983,4 @@ released 20261228T003248 f3c6
 ar:desha 20261228T013509 90d2
 skip ar:100002945 20261228T020944 6d5c notwanted Clay_County_courthouse_of_1966-67_in_New_Formalism,_a_late_modern_building
 skip ar:100002946 20261228T020948 6d5c notwanted Clay_County_courthouse_of_1966-67_in_New_Formalism,_a_late_modern_building
+skip ar:02001074 20261228T020951 6d5c notwanted Eastern_Star_lodge_hall_of_1947,_a_plain_concrete_block_building
