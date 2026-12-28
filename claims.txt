@@ -1972,3 +1972,4 @@ ar:clay 20261228T004558 6d5c
 skip ar:07001433 20261228T010401 f3c6 gone a_new,_much_wider_highway_bridge_stands_at_the_spot;_NAIP_2010_shows_it_being_built
 skip ar:100003338 20261228T010405 f3c6 notwanted built_1960,_modern
 skip ar:76000412 20261228T010631 35de onatlas old-greene-county-courthouse-paragould_is_on_the_map
+skip ar:06000075 20261228T010635 35de notwanted George_Ray's_Dragstrip,_a_racing_strip_of_1961,_after_the_year_line
