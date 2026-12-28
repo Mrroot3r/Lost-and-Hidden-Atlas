@@ -2048,3 +2048,4 @@ skip ar:100010830 20261228T045124 6116 nosource Cherry_Cemetery_(Temperance_Chap
 skip ar:70000119 20261228T045128 6116 notwanted Marks_Mills_Battlefield_Park:_a_battlefield_with_markers,_no_old_building_left_to_see
 skip ar:77000247 20261228T045133 6116 onatlas Barnett-Attwood_House,_already_on_the_Atlas
 skip ar:77000248 20261228T045137 6116 onatlas Cleveland_County_Courthouse,_already_on_the_Atlas
+released 20261228T040041 6116
