@@ -2089,3 +2089,4 @@ skip ar:13000315 20261228T062631 3fd4 notwanted President's_House_of_1957_to_195
 skip ar:12001231 20261228T062634 3fd4 notwanted Plain_dormitories_of_1949_to_1957,_after_the_year_line
 skip ar:100008558 20261228T062636 3fd4 nosource No_readable_form_and_no_build_date_found
 skip ar:100010314 20261228T062639 3fd4 nosource Placeholder_form_only;_nothing_old_found_standing_at_the_campground
+skip ar:79000435 20261228T062642 3fd4 onatlas In_the_entry_alexander-ozmer-farmstead-sau
