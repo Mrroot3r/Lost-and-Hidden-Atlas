@@ -509,4 +509,32 @@ for f in sorted(_glob.glob(os.path.join(HERE,'*.py'))):
     for line in t.split('\n'):
         if line.startswith('UA=') and 'github.com/Mrroot3r/Lost-and-Hidden-Atlas' not in line: nameless.append(n)
 ok('every tool that asks Wikimedia names itself with the Atlas\'s address',not nameless,nameless)
+# ---- a search by the session's own words (December 28, 2026). Runs read this file's code and wrote their own searches of Commons for
+# photographs filed under another name than the place's, or with no position: what the tool decides (a photograph, a free licence, a
+# photographer to credit) was then decided by nobody.
+def canned5(params,tries=8):
+    if params.get('generator')=='search' and str(params.get('gsrsearch','')).startswith('Old Stone Tavern'):
+        return {'query':{'pages':[pg('File:Old Stone Tavern front.jpg',desc='The tavern in 1975'),pg('File:Old Stone Tavern in another county.jpg',0.3),pg('File:Old Stone Tavern survey sheet.pdf',mime='application/pdf'),pg('File:Old Stone Tavern by the shore road.jpg',0.0009)]}}
+    return {'query':{'pages':[]}}
+if G('gather') and G('find_words'):
+    real=pf._get; pf._get=canned5
+    try: C5=pf.gather(LYN,words=['Old Stone Tavern']); C5b=pf.gather(LYN); F5=pf.find_words('Old Stone Tavern')
+    finally: pf._get=real
+    t5={c['title']:c for c in C5}; fr=t5.get('File:Old Stone Tavern front.jpg') or {}
+    ok('look --words: a photograph Commons files under the session\'s own words is offered, though it has no position and does not name the place',fr.get('how')=='loose' and fr.get('m') is None,list(t5))
+    ok('it is labelled as found by those words, to be looked at twice, with "no position"',fr and 'YOUR WORDS' in pf.label(fr) and 'LOOK TWICE' in pf.label(fr) and 'no position' in pf.label(fr),fr and pf.label(fr))
+    ok('one whose own position is far from the pin is still never offered, and what is no photograph is still refused','File:Old Stone Tavern in another county.jpg' not in t5 and 'File:Old Stone Tavern survey sheet.pdf' not in t5,list(t5))
+    nr=t5.get('File:Old Stone Tavern by the shore road.jpg') or {}
+    ok('one that carries a position near the pin says how far it is',nr.get('m') is not None and nr['m']<=150 and '%d m'%nr['m'] in pf.label(nr),nr and pf.label(nr))
+    ok('with no words given nothing changes: the same answers give no candidate',C5b==[],C5b)
+    ok('a pick of one found by words counts as a partial match, so it comes up on the second-look sheet',fr.get('how') in pf.UNSURE)
+    ok('find "<words>": short lines, one a file, with its year or "no year", its licence, and its position or "no position"',len(F5)>=4 and all(len(l)<=150 for l in F5) and any('Old Stone Tavern front' in l and 'no position' in l and 'CC BY-SA 4.0' in l for l in F5) and any(re.search(r'at -?\d+\.\d+,-?\d+\.\d+',l) for l in F5),F5)
+    ok('find lists only what the Atlas may use, and a file far away is listed with its position: there is no pin to be far from',not any('survey sheet' in l for l in F5) and any('another county' in l for l in F5),F5)
+    ok('find says how to put them on a place\'s sheet',any('look <place id> --words "Old Stone Tavern"' in l for l in F5),F5[-1:])
+    real=pf._get; pf._get=lambda params,tries=8:{'query':{'pages':[]}}
+    try: F0=pf.find_words('zzqq nothing')
+    finally: pf._get=real
+    ok('find with nothing found says so in two lines',len(F0)==2 and 'Nothing' in F0[1],F0)
+    ok('look takes --words apart from the ids, more than once',pf.take_words(['look','a-place','--words','Old Stone Tavern','b-place','--words','Smith\'s Inn'])==(['look','a-place','b-place'],['Old Stone Tavern','Smith\'s Inn']) and pf.take_words(['look','a-place'])==(['look','a-place'],[]))
+else: ok('photo_find.py has find_words() and gather(s, words)',False)
 print(f'{len(fails)} FAILED' if fails else 'photo_find test: all checks passed'); sys.exit(1 if fails else 0)
