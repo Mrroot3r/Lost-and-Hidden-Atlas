@@ -2075,3 +2075,4 @@ skip ar:82000800 20261228T061022 fd9b gone Domestic_Science_Building:_on_USDA_ae
 skip ar:06001271 20261228T061025 fd9b gone US_67_bridge_over_the_Little_Missouri:_truss_on_the_2021_aerial,_replaced_by_2023
 skip ar:09001239 20261228T061028 fd9b gone DeGray_Creek_Bridge:_washed_away_by_flooding_(county_list)
 skip ar:04000495 20261228T061031 fd9b gone McNeely_Creek_Bridge:_no_longer_on_the_Register,_looked_for_and_not_found
+skip ar:90001378 20261228T061035 fd9b gone Benjamin_Mercantile_Building:_taken_off_the_Register,_destroyed_about_the_1990s
