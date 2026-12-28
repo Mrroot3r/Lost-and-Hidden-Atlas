@@ -2302,3 +2302,4 @@ skip ar:93001075 20261228T193314 1d91 onatlas bard-springs-ccc-bathhouse
 skip ar:93001097 20261228T193318 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:93001098 20261228T193322 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:93001099 20261228T193326 1d91 onatlas shady-lake-ccc-recreation-area
+skip ar:93001100 20261228T193329 1d91 onatlas shady-lake-ccc-recreation-area
