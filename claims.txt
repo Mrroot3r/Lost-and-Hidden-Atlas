@@ -2168,3 +2168,4 @@ ar:yell 20261228T095036 61de
 released 20261228T084456 3b79
 ar:scott 20261228T095420 d230
 released 20261228T091808 c53c
+skip ar:09001263 20261228T102443 61de gone Petit_Jean_River_Bridge:_destroyed_by_a_truck_on_February_1,_2019,_and_delisted_(Wikipedia_article_on_the_bridge)
