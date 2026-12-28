@@ -1978,3 +1978,4 @@ skip ar:00000629 20261228T010641 35de gone Big_Slough_Ditch_Bridge:_taken_off_th
 skip ar:92000538 20261228T010644 35de notwanted Crowley's_Ridge_comfort_station:_Encyclopedia_of_Arkansas_says_it_was_rebuilt
 skip ar:100008154 20261228T010647 35de nosource Standard_Oil_garage,_202_West_Vine:_no_form,_record_or_picture_found_that_describes_it
 released 20261228T003427 35de
+ar:prairie 20261228T011950 bf66
