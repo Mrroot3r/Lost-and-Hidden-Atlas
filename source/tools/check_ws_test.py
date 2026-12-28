@@ -51,7 +51,7 @@ N('zz-wscheck-pct','Made-up Synagogue','Nowhere','alb','synagogue','standing',42
 N('zz-wscheck-pctq','Made-up Covered Bridge','Nowhere','alb','cbridge','standing',42.612,-73.972,'area','view','drive','','1880',
   'A made-up place.','Nothing.','A test.','Nowhere.',[['A bridge list row','https://example.org/rest/query?where=NAME+LIKE+%27%2518%25%27']],stars=2,brick='?'),
 N('zz-wscheck-old-site','Made-up Light','Nowhere','alb','light','standing',42.57,-73.97,'area','view','drive','','1986 rebuild; station from 1784',
-  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+  'A made-up place.','Nothing.','A test.','Nowhere. Ask at info(AT)made-up-museum.org.',[]),
 N('zz-wscheck-star-ok','Made-up Grange Hall','Nowhere','alb','civic','standing',42.61,-73.81,'area','view','drive','','1890',
   'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=3),
 N('zz-wscheck-star-bad','Made-up Tannery','Nowhere','alb','industry','ruins',42.62,-73.82,'area','view','drive','','1890',
@@ -64,7 +64,7 @@ N('zz-wscheck-conf-mixed','Made-up Freight House','Nowhere','alb','rail','standi
   'A made-up place.','Nothing.','A test.','Nowhere.',[],conf='mixed'),
 ]
 PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.',
- 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.','zz-wscheck-pctq':'A made-up point.','zz-wscheck-pct':'A made-up point.','zz-wscheck-near':'A made-up point.',
+ 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point. Looked at with standing.py as Made-up Light@42.61234,-73.71234 beside it.','zz-wscheck-pctq':'A made-up point.','zz-wscheck-pct':'A made-up point.','zz-wscheck-near':'A made-up point.',
  'zz-wscheck-star-ok':'A made-up point.','zz-wscheck-star-bad':'A made-up point.','zz-wscheck-star-five':'A made-up point.',
  'zz-wscheck-conf-word':'A made-up point.','zz-wscheck-conf-mixed':'A made-up point.'}
 '''
@@ -99,9 +99,13 @@ def main():
         with open(os.path.join(ws2, 'tools', 'data_aaa_wstags.py'), 'w') as f: f.write("from data_b import N\nBATCH={'key':'aaa_wstags','label':'a made-up list for a test','added':'2099-01-01 00:00'}\nPLACES=[\nN('zz-wstags-one','Made-up Depot','Nowhere','alb','rail','standing',42.5,-73.9,'area','view','drive','stations towers','1890',\n  'A made-up place.','Nothing.','A test.','Nowhere.',[]),\n]\nPIN_NOTES={'zz-wstags-one':'A made-up point.'}\n")
         p2 = subprocess.run([sys.executable, os.path.join(ws2, 'tools', 'build_sites.py')], cwd=ws2, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
         check('tags joined by a space stop the build with what to write, and are not called years', p2.returncode != 0 and 'zz-wstags-one' in p2.stdout and 'comma' in p2.stdout and 'looks like years' not in p2.stdout, p2.stdout[-500:])
-        with open(os.path.join(ws, 'tools', 'data_zz_wscheck.py'), 'w') as f: f.write(BAD)
+        with open(os.path.join(ws, 'tools', 'data_zz_wscheck.py'), 'w') as f: f.write(BAD.replace('(AT)', '@'))      # the address is put together here: written out in this file it would itself be refused
         with open(os.path.join(ws, 'tools', 'facts_zzws.py'), 'w') as f: f.write(FACTS)
         c, o = run(ws, '--workspace')
+        # A point is written name@lat,lon for pincheck.py and standing.py: that is no email address, and a real one still is (December 28, 2026)
+        _mail = [l for l in o.split('\n') if 'email address' in l]
+        check('a point written name@lat,lon is not taken for an email address (a number is no mail domain)', not any('42.61234' in l for l in _mail), _mail[:3])
+        check('an email address in a list is still refused', any('made-up-museum.org' in l for l in _mail), _mail[:3])
         # A place whose name reads as another kind is warned about, so that it is written with its kind from the start. Post offices
         # became a kind on December 23, 2026, and the day's own batches had them under 'gov': once the sorting tool has given such a
         # place its kind (the fact "kind", which the build lays over cat), the warning has been answered and is not printed again.

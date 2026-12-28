@@ -400,7 +400,9 @@ for f in sorted(glob.glob(os.path.join(REPO,'source','lidar','units','*.json')))
         if c.get('status')=='no' and not c.get('why'): err.append(f'{rel}: {ci} is set aside with no reason word')
         if ((c.get('check') or {}).get('parcel') or {}).get('kind')=='PRIVATE' and c.get('status')=='published': err.append(f'{rel}: {ci} is published but its tax parcel is private')
 # ---- nothing personal in a public repository ----
-MAIL=re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+'); OKMAIL=('noreply@anthropic.com','users.noreply.github.com','example.com','2x.png')
+# A point written name@lat,lon (pincheck.py, standing.py: "Smith barn@42.61234,-73.71234") is not an address: a bare number is no
+# mail domain, and MAIL passes over it. Anything with letters after the @ is still refused (December 28, 2026).
+MAIL=re.compile(r'[\w.+-]+@(?!-?\d+\.\d+(?![\w.-]))[\w-]+\.[\w.]+'); OKMAIL=('noreply@anthropic.com','users.noreply.github.com','example.com','2x.png')
 _rb=WS or REPO      # in a workspace: its own tools/ and src/, which is what publish.sh carries into the clone
 for dp,dn,fn in (os.walk(REPO) if not WS else [x for _d in ('tools','src') for x in os.walk(os.path.join(WS,_d))]):
     if '.git' in dp.split(os.sep) or '__pycache__' in dp.split(os.sep): continue
