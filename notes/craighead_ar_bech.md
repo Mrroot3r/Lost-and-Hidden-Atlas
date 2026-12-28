@@ -10,7 +10,7 @@ file: data_craighead_ar_bech.py
 Encyclopedia of Arkansas, Arkansas State University's news page and Wikipedia. Pins from the state survey, Register and address
 points, looked at on dated aerials (2023 to 2025). One older pin moved: first-national-bank-monette was on the water tower, 200 m
 north of the bank. Not checked: anything on the ground, parking, which buildings are open today, church service times, theatre
-hours, whether the Dixie plank bridge is open to vehicles, the brick colour of four places ('?'). No photos were set.
+hours, whether the Dixie plank bridge is open to vehicles, the brick colour of four places ('?'). Photos were added afterwards (tools/pics_bech.py): 10 of the 18 places and the Monette bank.
 
 Listings left out: Home Ice Co, C.A. Stuck lumber office (both numbers) and Citizens Bank are demolished; Patteson House and
 Fuller-Shannon House are post-war modern houses. Blessed Sacrament Church (614 South Church) is gone too.
