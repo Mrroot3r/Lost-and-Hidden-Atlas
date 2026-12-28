@@ -2266,3 +2266,4 @@ skip ar:73000380 20261228T165644 6593 onatlas jacob-wolf-house-norfork
 skip ar:90000518 20261228T165647 6593 onatlas cotter-bridge
 skip ar:04001030 20261228T165650 6593 nosource Talbert's_Ferry_road_segments:_address_restricted
 skip ar:100011298 20261228T165654 6593 notwanted Domino_Shed,_c._1972_Green_Thumb_program_structure
+skip ar:100011299 20261228T165657 6593 notwanted Uncle_Willie_Huffines_Park,_c._1968-72_Green_Thumb_program
