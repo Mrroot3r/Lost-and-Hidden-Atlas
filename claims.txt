@@ -2150,3 +2150,4 @@ released 20261228T073823 42b6
 ar:montgomery 20261228T084456 3b79
 skip ar:76000446 20261228T090138 4949 nosource O'Neel-Blackburn_House_near_Daisy:_no_nomination_form_online_and_the_record_gives_the_address_as_restricted
 released 20261228T081202 4949
+skip ar:03000462 20261228T090530 a15c gone NAIP_aerials_show_the_roundhouse_roof_burnt_by_2019_to_2021_and_only_rubble_on_July_22,_2025
