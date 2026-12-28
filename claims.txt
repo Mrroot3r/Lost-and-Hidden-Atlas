@@ -2139,3 +2139,4 @@ skip ar:03000959 20261228T080954 548f notwanted Noel_Owen_Neal_House:_moved_to_W
 skip ar:03000953 20261228T080957 548f onatlas Tollette_Shop_Building:_covered_in_the_Tollette_School_entry
 ar:pike 20261228T081202 4949
 released 20261228T071911 548f
+ar:hotspring 20261228T082017 a15c
