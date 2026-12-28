@@ -2354,3 +2354,4 @@ skip wv:92000327 20261228T230655 e0c1 gone Gone:_Wikipedia_(Gary)_says_the_Ream_
 skip wv:92000328 20261228T230659 e0c1 gone Gone:_Coalwood_store_demolished_March_2008_(Commons_file_note);_empty_on_the_2022_aerial
 released 20261228T222115 e0c1
 wv:mercer 20261228T233059 4061
+skip wv:92000863 20261228T235635 91de gone Beagle_Hotel:_Wikipedia_says_the_buildings_were_destroyed;_Commons_photo_shows_the_site
