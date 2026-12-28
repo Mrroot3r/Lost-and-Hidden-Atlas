@@ -125,7 +125,9 @@ else: print('  (build/sites.json not found: run this from the working folder to 
 
 nt=sum(len(n['tips']) for n in waiting)
 print('\n== Step 2. Tips: %d, from %d note(s). Decide for each one, then write it where it belongs'%(nt,sum(1 for n in waiting if n['tips'])))
-print('''  - A source that works, or a way of reading one: GUIDE.md section 16, under "### Every state" if it holds anywhere,
+print('''  - "### Every run", the first list of section 16, is the handful start.py prints whole to every run. Add nothing to it: a lesson
+    is moved there only by the maintainer, and it must stay a handful (tools/lessons_test.py). Everything you fold goes below it.
+  - A source that works, or a way of reading one: GUIDE.md section 16, under "### Every state" if it holds anywhere,
     else under the state's own "### <State>" heading (add the heading, in alphabetical order, if it is not there).
     One line each, able to stand alone, with the address pattern or the command in it. Merge tips that say the same thing.
   - A site that will not open: a row in the table in GUIDE.md section 3, "What a cloud session usually cannot reach".
