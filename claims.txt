@@ -2280,3 +2280,4 @@ skip ar:04001043 20261228T173237 9121 gone The_federal_bridge_inventory_shows_a_
 ar:carroll 20261228T173616 160a
 released 20261228T170641 9121
 ar:johnson 20261228T180947 f769
+skip ar:97000452 20261228T181511 160a notwanted Thorncrown_Chapel_is_a_1980_modern_building
