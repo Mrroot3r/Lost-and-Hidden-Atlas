@@ -2286,3 +2286,4 @@ skip ar:07001421 20261228T181518 160a notwanted ordinary_1950-1952_deck_truss_br
 released 20261228T173616 160a
 ar:stone 20261228T182453 f593
 skip ar:92001202 20261228T184159 f769 gone Clarksville_High_School_Building_No._1:_the_Wikipedia_county_list_says_demolished
+skip ar:94000464 20261228T184204 f769 gone Tankersley-Stewart_House:_the_Wikipedia_county_list_says_demolished
