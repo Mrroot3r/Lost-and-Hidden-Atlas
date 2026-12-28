@@ -2071,3 +2071,4 @@ skip ar:100001235 20261228T054116 c95b notwanted Modern_houses_by_E._Fay_Jones:_
 skip ar:100002479 20261228T054118 c95b notwanted 1950_International_Style_airport_building:_modernist
 released 20261228T050053 c95b
 ar:columbia 20261228T054844 3fd4
+skip ar:82000800 20261228T061022 fd9b gone Domestic_Science_Building:_on_USDA_aerials_2019_to_2023,_site_cleared_by_July_2025
