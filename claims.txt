@@ -2263,3 +2263,4 @@ skip ar:95000271 20261228T165634 6593 gone Davis_House:_a_motel-like_complex_sta
 skip ar:90000512 20261228T165637 6593 gone North_Fork_Bridge:_demolished_2014,_delisted_2015_(Wikipedia)
 skip ar:95000658 20261228T165641 6593 onatlas baxter-county-courthouse-mountain-home
 skip ar:73000380 20261228T165644 6593 onatlas jacob-wolf-house-norfork
+skip ar:90000518 20261228T165647 6593 onatlas cotter-bridge
