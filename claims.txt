@@ -2095,3 +2095,4 @@ released 20261228T054844 3fd4
 ar:lafayette 20261228T063659 0f14
 skip ar:100002454 20261228T064723 c9ca notwanted Nevada_County_Courthouse,_Prescott:_1964_modern_(New_Formalism)
 skip ar:82000870 20261228T064728 c9ca gone T._C._McRae_House,_Prescott:_listed_by_Wikipedia_as_demolished
+skip ar:06001271 20261228T064731 c9ca gone US_67_bridge:_truss_seen_on_2021_aerials,_replaced_by_2023_(Clark_County_thread)
