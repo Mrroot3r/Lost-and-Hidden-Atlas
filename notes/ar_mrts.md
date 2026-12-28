@@ -8,7 +8,7 @@ file: data_ar_mrts.py
 ## What this batch is
 Six places in Lincoln County: downtown Star City, the Confederate memorial on its square, two Star City houses, Mount Zion Presbyterian Church at Relfs Bluff and the Rice Family Cemetery at Varner. The county is thin. Read: the National Register forms (tools/form.py), the Encyclopedia of Arkansas, the county museum's online collection and marker pages on HMdb. Pins were looked at on recent aerials. Not checked: anything on the ground, parking, service times, or whether the owners of the private places welcome visitors. The county's state survey points were not read.
 
-The Parker House is called International style with Mediterranean influences by its Register form. It was added because it is a 1927 house with columns and an odd shape, not a concrete block.
+The Parker House is called International style with Mediterranean influences by its Register form. It was added because it is a 1927 house with columns and an odd shape, not a concrete block. The owner looked at its photograph on December 28, 2026 and found it too modern, so it is now behind the "outside the rule" switch.
 
 The county courthouse was already on the map. Set aside: the Tracy House (gone) and the Cummins prison chapel (1977).
 
