@@ -9,7 +9,8 @@ file: data_ar_waml.py
 Nineteen places in Crawford County, claimed by name: the Van Buren Main Street district as a town entry, nine houses,
 churches and a post office in Van Buren, the old Lee Creek and Frog Bayou truss bridges, the Yoes store and No. 12 School
 at Chester, the Cedarville and Mulberry stone school buildings, the Muxen craft school and Our Lady of the Ozarks Shrine
-on Mount Gaylor, a hill farm at Uniontown and the Natural Dam. Read: National Register records and forms (form.py), the
+on Mount Gaylor, a hill farm at Uniontown and the Natural Dam (taken off as a near miss: a natural ledge with nothing built
+at it, shown only behind "Show places outside the Atlas's rule"). Read: National Register records and forms (form.py), the
 Encyclopedia of Arkansas, the state survey layer (positions), Wikipedia, the Diocese of Little Rock, the city of Van
 Buren, a local hiking site and KATV for Natural Dam, Commons pictures and USDA aerials of July to September 2025 (older
 years to date a loss). The Chester Masonic Lodge was already on the map. NOT checked: anything on the ground; present
