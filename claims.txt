@@ -1973,3 +1973,4 @@ skip ar:07001433 20261228T010401 f3c6 gone a_new,_much_wider_highway_bridge_stan
 skip ar:100003338 20261228T010405 f3c6 notwanted built_1960,_modern
 skip ar:76000412 20261228T010631 35de onatlas old-greene-county-courthouse-paragould_is_on_the_map
 skip ar:06000075 20261228T010635 35de notwanted George_Ray's_Dragstrip,_a_racing_strip_of_1961,_after_the_year_line
+skip ar:90000524 20261228T010638 35de gone Eight_Mile_Creek_Bridge:_the_Register_list_on_Wikipedia_says_replaced_in_2001
