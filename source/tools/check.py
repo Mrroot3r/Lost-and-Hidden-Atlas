@@ -413,6 +413,13 @@ for dp,dn,fn in (os.walk(REPO) if not WS else [x for _d in ('tools','src') for x
         if os.path.getsize(p)>3_000_000: continue
         for a in set(MAIL.findall(open(p,encoding='utf-8',errors='ignore').read())):
             if not any(o in a for o in OKMAIL) and not re.search(r'\.(png|jpg|webp|js|css)$',a): err.append(f'{os.path.relpath(p,_rb)}: contains what looks like an email address ({a})')
+# ---- a list started by tools/new_batch.py that still holds its example entry. The example is commented out, so nothing breaks;
+#      it is only in the way of the next reader, and is deleted before publishing (December 28, 2026)
+for st_,nm in stamps:
+    if st_>='2026-12-28':
+        try:
+            if '# ---- EXAMPLE (new_batch.py)' in open(importlib.import_module(nm).__file__,encoding='utf-8').read(): warn.append(f"{nm}.py still holds new_batch.py's example entry: delete it, from the line '# ---- EXAMPLE' down to '# ---- END OF EXAMPLE', and the example line in PIN_NOTES")
+        except Exception: pass
 # ---- session notes (notes/<batch key>.md): every batch from November 19, 2026 on has one, and it is filled in
 _nl=warn if SRC_ONLY else err      # publish.sh makes the empty note and checks sources: a warning there, an error on GitHub
 for st_,nm in stamps:

@@ -26,6 +26,9 @@ def check(what, cond, more=''):
 BAD = '''from data_b import N
 BATCH={'key':'zz_wscheck','label':'a made-up list for a test','added':'2099-01-01 00:00'}
 PLACES=[
+# ---- EXAMPLE (new_batch.py): one entry with every part named, left in by mistake
+# N('zz-wscheck-example','Old Mill','Nowhere','alb','mill','ruins',42.6,-73.9,'exact','open','walk','','1840s','a','b','c','d',[]),
+# ---- END OF EXAMPLE
 N('zz-wscheck-test-mill','Made-up mill','Nowhere','alb','industry','ruins',42.5,-73.9,'area','public','walk','zzwrongtag','1850',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-po-sorted','Made-up Post Office','Nowhere','alb','gov','standing',42.51,-73.91,'area','view','drive','','1936',
@@ -123,6 +126,7 @@ def main():
         check('a new entry and the fact that takes it off as a near miss arrive in one batch without a word', not near, near)
         check('a link whose address was encoded twice (%25 in it) is warned about, with what to write', any('zz-wscheck-pct' in l and '%25' in l and 'twice' in l for l in o.split('\n')), [l for l in o.split('\n') if 'zz-wscheck-pct' in l])
         check('a query that holds %25 honestly is not', not any('zz-wscheck-pctq' in l and 'twice' in l for l in o.split('\n')), [l for l in o.split('\n') if 'zz-wscheck-pctq' in l])
+        check('a list that still holds new_batch.py\'s example entry is told to delete it', any('data_zz_wscheck' in l and 'example entry' in l and 'delete' in l for l in o.split('\n')), [l for l in o.split('\n') if 'example' in l][:3])
         check('a place that is off already is not warned about for its date', not any('zz-wscheck-off:' in l for l in latew), latew)
         okf = os.path.join(T, 'ok.json')
         with open(okf, 'w') as f: f.write('{"zz-wscheck-late-ok": "old style: a stone chapel in the Gothic manner, says the nomination"}')
