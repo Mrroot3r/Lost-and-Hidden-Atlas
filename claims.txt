@@ -2198,3 +2198,4 @@ released 20261228T102838 89cc
 released 20261228T102825 0aa3
 ar:crawford 20261228T115731 4558
 skip ar:06000084 20261228T120529 8499 gone Saint_Scholastica_Monastery:_demolition_began_July_2022_(Encyclopedia_of_Arkansas)
+skip ar:78000631 20261228T120533 8499 gone Josiah_Foster_Building:_destroyed_by_fire_in_1997_(Wikipedia_county_list)
