@@ -2061,3 +2061,4 @@ skip ar:100009338 20261228T050635 d142 nosource No_form_online_and_the_Arkansas_
 released 20261228T042742 d142
 ar:clark 20261228T052714 fd9b
 skip ar:01000524 20261228T053334 ccee notwanted Harvey's_Grocery_and_Texaco_Station:_an_ordinary_store_of_1948,_past_the_year_line
+skip ar:00000633 20261228T053339 ccee notwanted Ben_Laney_Bridge:_highway_bridge_with_trusses_of_1947,_past_the_year_line
