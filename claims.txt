@@ -2165,3 +2165,4 @@ skip ar:100001650 20261228T092824 3b79 notwanted satellite_station_of_1965-66,_c
 skip ar:01001231 20261228T092827 3b79 nosource delisted;_only_a_placeholder_form;_2025_aerial_does_not_settle_whether_the_station_stands
 released 20261228T090829 7634
 ar:yell 20261228T095036 61de
+released 20261228T084456 3b79
