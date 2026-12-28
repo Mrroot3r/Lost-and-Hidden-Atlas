@@ -2014,3 +2014,4 @@ skip ar:100006921 20261228T033151 495b notwanted Student_Union_built_in_1954,_af
 skip ar:07001427 20261228T033154 495b onatlas look-see-tree-coleman
 released 20261228T023318 495b
 released 20261228T025817 c6cf
+skip ar:04000507 20261228T034241 none notwanted Community_Theatre,_Pine_Bluff:_built_1951-53,_after_the_year_line
