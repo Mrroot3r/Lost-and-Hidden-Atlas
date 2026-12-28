@@ -2287,3 +2287,4 @@ released 20261228T173616 160a
 ar:stone 20261228T182453 f593
 skip ar:92001202 20261228T184159 f769 gone Clarksville_High_School_Building_No._1:_the_Wikipedia_county_list_says_demolished
 skip ar:94000464 20261228T184204 f769 gone Tankersley-Stewart_House:_the_Wikipedia_county_list_says_demolished
+released 20261228T180947 f769
