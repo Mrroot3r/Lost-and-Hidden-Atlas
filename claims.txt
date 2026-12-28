@@ -2203,3 +2203,4 @@ skip ar:78000632 20261228T120536 8499 gone Angus_McLeod_House:_burned_2010_and_d
 skip ar:79000459 20261228T120539 8499 gone Karl_Bracht_House:_demolished_in_or_before_2009_(Wikipedia_county_list)
 released 20261228T113420 8499
 ar:pope 20261228T122441 48d4
+skip ar:91000582 20261228T122606 4558 gone Clarke-Harrell-Burson_House,_603_Parkview,_Van_Buren:_on_USDA_aerials_a_wooded_lot_with_the_house_in_Aug_2021,_cleared_by_Sep_2023,_new_buil
