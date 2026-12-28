@@ -20,7 +20,6 @@ Where I hesitated: the Traverse City church could perhaps carry a short entry wi
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Clyde downtown historic district | Clyde, NY | Named in the same lead as the Smith-Ely Mansion | A source for the district's buildings and dates |
 
 ## Tips
 - blog.timesunion.com, digitalcollections.eku.edu and archipediavm.upress.virginia.edu refused the shell's connection; issuu.com articles come back drawn by script.
