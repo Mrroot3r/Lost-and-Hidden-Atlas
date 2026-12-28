@@ -2046,3 +2046,4 @@ skip ar:84000004 20261228T045116 6116 nosource Mount_Carmel_Methodist_Church:_re
 skip ar:100006533 20261228T045120 6116 nosource Rison_Overpass:_placeholder_form_only_and_no_build_date_found
 skip ar:100010830 20261228T045124 6116 nosource Cherry_Cemetery_(Temperance_Chapel_Cemetery):_placeholder_form_only;_a_cemetery,_no_building
 skip ar:70000119 20261228T045128 6116 notwanted Marks_Mills_Battlefield_Park:_a_battlefield_with_markers,_no_old_building_left_to_see
+skip ar:77000247 20261228T045133 6116 onatlas Barnett-Attwood_House,_already_on_the_Atlas
