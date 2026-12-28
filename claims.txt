@@ -2130,3 +2130,4 @@ skip ar:12001230 20261228T075941 705b notwanted Ogden_segment_of_old_US_71:_an_o
 skip ar:76000427 20261228T075945 705b onatlas little-river-county-courthouse-ashdown
 released 20261228T072447 705b
 skip ar:92000618 20261228T080936 548f nosource Nashville_Missouri_Pacific_depot:_no_building_at_the_listed_point_on_aerial_photographs_2010_to_2025,_and_it_is_not_in_a_2006_list_of_standi
+skip ar:92000607 20261228T080939 548f gone Dierks_DeQueen_and_Eastern_depot:_on_aerials_to_2019,_a_bare_slab_by_2021
