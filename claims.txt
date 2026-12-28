@@ -2335,3 +2335,4 @@ released 20261228T211358 f213
 ar:arkansas 20261228T215142 8d0c
 skip ar:100009391 20261228T221209 194c notwanted Ashley_County_Courthouse:_a_mid-century_modern_building,_seen_in_a_2025_aerial_and_a_Commons_photo
 skip ar:07000965 20261228T221212 194c notwanted Crossett_Municipal_Auditorium,_1953-54,_built_after_the_year_line
+skip ar:07000966 20261228T221216 194c notwanted Crossett_Municipal_Building,_1953,_built_after_the_year_line
