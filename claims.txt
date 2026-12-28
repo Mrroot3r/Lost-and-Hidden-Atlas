@@ -2092,3 +2092,4 @@ skip ar:100010314 20261228T062639 3fd4 nosource Placeholder_form_only;_nothing_o
 skip ar:79000435 20261228T062642 3fd4 onatlas In_the_entry_alexander-ozmer-farmstead-sau
 skip ar:86003226 20261228T062645 3fd4 onatlas In_the_entry_alexander-ozmer-farmstead-sau
 released 20261228T054844 3fd4
+ar:lafayette 20261228T063659 0f14
