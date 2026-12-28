@@ -1,7 +1,7 @@
 # December 28, 2026: Lafayette County, Arkansas (Lewisville, Stamps, Bradley), claimed by name with tools/choose.py.
 # Sources read in this session: the National Register forms (NPGallery), the Arkansas Register pages for the Brown House
 # and Lake June, the Encyclopedia of Arkansas (the county, Stamps, Lewisville, Conway Cemetery), the Arkansas State Parks
-# page for Conway Cemetery, Preserve Arkansas, argenweb and HMdb for the log jail, and the state survey layer for positions.
+# page for Conway Cemetery, Preserve Arkansas, argenweb and HMdb for the log jail, the 1919 Sanborn map for the Stamps store shell, and the state survey layer for positions.
 # Checked on dated aerial pictures; nothing was checked on the ground.
 from data_b import N
 from data_ma import W
@@ -109,6 +109,14 @@ N('lake-june-stamps','Lake June (Bodcaw Lumber mill pond)','Stamps','ar','mill',
   accn='South of the meeting of Mill Pond Road and Magnolia Street. The town of Stamps got the lake in 1943 and the state Game and Fish Commission took it on in 1956, and there is a fishing pier (Arkansas Register). Who looks after the shore park today, its hours and its rules were not checked.',
   links=[AR('lake-june'), EA('stamps-lafayette-county-915')],
   brick='no', bcol='none', stars=1),
+N('roofless-store-main-street-stamps','Roofless store shell on Main Street','Stamps','ar','shop','ruins',33.36254,-93.49981,'exact','view','drive','','',
+  'The walls of an old downtown building stand open to the sky across the street from the Gulf station. Nothing read for this entry says what it was or when it went up; it is taken to be a store from its place in the business block. A fire insurance map of 1919 shows wooden buildings on this corner, so it is later than that.',
+  look='Seen only from the air so far: walls standing with no roof and debris inside on pictures of 2021, 2023 and July 2025. The front, the material of the walls and any trim have not been seen from the ground.',
+  hook='A shell of a building on the old main street.',
+  accn='On the north side of Main Street just east of Conlan Avenue. Look from the street and do not go in; loose walls can fall. Ownership was not checked. '+TOWN,
+  links=[['Sanborn fire insurance map of Stamps, 1919 (Library of Congress)','https://www.loc.gov/item/sanborn00346_003/']],
+  brick='?', stars=2),
+
 ]
 
 PIN_NOTES={
@@ -121,6 +129,7 @@ PIN_NOTES={
  'gulf-filling-station-stamps':'On the station at 131 Main Street, checked on the aerial picture.',
  'lafayette-county-training-school-stamps':'On the H-shaped building on Berry Street, checked on aerial pictures of several years.',
  'conway-cemetery-bradley':'On the rows of headstones, checked on the aerial picture.',
+ 'roofless-store-main-street-stamps':'On the roofless walls, seen on aerial pictures up to July 2025.',
  'brown-house-stamps':'On a roof found under trees on a leafless aerial picture of 2010 and one of 2023, near the state survey point.',
  'old-lafayette-county-jail-lewisville':'On a small white-roofed building at the extension service, seen on the aerial picture.',
  'lake-june-stamps':'On the park at the south shore of the lake; the pin marks the place to stand, not a building.',
