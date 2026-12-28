@@ -101,4 +101,4 @@ done
 node -e "require('playwright').chromium.launch().then(b=>b.close()).then(()=>process.exit(0),()=>process.exit(3))" 2>/dev/null || echo "MISSING Playwright or its browser: the smoke test cannot run in this session. Try once:  npm i playwright && npx playwright install chromium . If that download is refused, do not look for another way in: say in the pull request that the smoke test was not run here. GitHub runs the same smoke test on every pull request (the check named check), and a research pull request merges only when it passes."
 (cd "$W" && python3 tools/build_sites.py >/dev/null 2>&1) || true         # the place list, so nearby.py and start.py work at once
 echo "Workspace ready at $W. Build with: ATLAS=$W bash $W/tools/all.sh"
-echo "Research session? Begin with:  cd $W && python3 tools/start.py \"Town, State\""
+echo "Research session? Begin with:  cd $W && python3 tools/start.py \"Town, State\"   (before the pull request: python3 tools/smoke.py)"
