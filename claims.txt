@@ -2347,3 +2347,4 @@ skip ar:100007320 20261228T223801 8d0c nosource Paul_and_Ella_Buerkle_House:_no_
 skip ar:06000911 20261228T223805 8d0c notwanted Tichnor_Rice_Dryer_of_1955-56,_after_the_year_line
 released 20261228T215142 8d0c
 wv:ohio 20261228T224619 91de
+skip wv:92000321 20261228T230644 e0c1 gone Gone:_a_2012-13_Commons_photo_is_titled_the_site_of_the_store,_and_dated_aerials_show_empty_roadside
