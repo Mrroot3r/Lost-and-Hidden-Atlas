@@ -2267,3 +2267,4 @@ skip ar:90000518 20261228T165647 6593 onatlas cotter-bridge
 skip ar:04001030 20261228T165650 6593 nosource Talbert's_Ferry_road_segments:_address_restricted
 skip ar:100011298 20261228T165654 6593 notwanted Domino_Shed,_c._1972_Green_Thumb_program_structure
 skip ar:100011299 20261228T165657 6593 notwanted Uncle_Willie_Huffines_Park,_c._1968-72_Green_Thumb_program
+skip ar:100004895 20261228T165700 6593 nosource Mountain_Home_Cemetery_historic_section:_no_form_and_no_page_read
