@@ -2194,3 +2194,4 @@ skip ar:95000610 20261228T113747 89cc gone State_Highway_274_timber_trestle:_not
 skip ar:83003458 20261228T113750 89cc gone Ouachita_River_Lock_and_Dam_No._8:_the_2025_aerial_shows_only_campground_pads_at_the_listed_spot
 skip ar:100002449 20261228T113753 89cc notwanted Shumaker_depot_office_building_of_1945-46,_plain_and_re-sided
 skip ar:100002448 20261228T113757 89cc notwanted Shumaker_barracks_of_1951-52,_after_the_year_line
+released 20261228T102838 89cc
