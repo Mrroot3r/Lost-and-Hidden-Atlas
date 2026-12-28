@@ -2313,3 +2313,4 @@ skip ar:02001597 20261228T194536 1fd2 gone C.A._Stuck_lumber:_office_replaced_by
 skip ar:100002450 20261228T194540 1fd2 gone Stuck_Lumber_office_building:_on_the_2015_and_2017_aerials,_replaced_by_new_building_by_2019
 skip ar:100005581 20261228T194544 1fd2 gone Citizens_Bank_Building_demolished_2025_(Encyclopedia_of_Arkansas)
 skip ar:100004898 20261228T194547 1fd2 notwanted Patteson_House,_1961_Mid-Century_Modern
+skip ar:100005582 20261228T194551 1fd2 notwanted Fuller-Shannon_House,_modern_house_after_Edward_Durell_Stone's_designs
