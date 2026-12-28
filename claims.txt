@@ -1988,3 +1988,4 @@ skip ar:06000440 20261228T020954 6d5c notwanted Piggott_National_Guard_Armory_of
 skip ar:04001495 20261228T020956 6d5c notwanted county_home_cemetery_of_unmarked_graves,_nothing_to_see
 skip ar:78000579 20261228T020959 6d5c gone Baynham_House:_listed_as_gone_on_the_county's_Register_list
 skip ar:77000246 20261228T021002 6d5c gone Waddle_House:_listed_as_gone_on_the_county's_Register_list
+skip ar:00000604 20261228T021005 6d5c gone Esso_station_demolished_after_April_2016
