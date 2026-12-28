@@ -2256,3 +2256,4 @@ skip ar:98001511 20261228T163027 none notwanted Built_c._1947,_after_the_year_li
 skip ar:82002133 20261228T163031 none gone Cochran_Store:_demolished
 skip ar:76000469 20261228T163036 none gone Herrn_House:_burned
 skip ar:82002138 20261228T163041 none gone Metcalfe_House:_burned
+ar:baxter 20261228T163149 6593
