@@ -1975,3 +1975,4 @@ skip ar:76000412 20261228T010631 35de onatlas old-greene-county-courthouse-parag
 skip ar:06000075 20261228T010635 35de notwanted George_Ray's_Dragstrip,_a_racing_strip_of_1961,_after_the_year_line
 skip ar:90000524 20261228T010638 35de gone Eight_Mile_Creek_Bridge:_the_Register_list_on_Wikipedia_says_replaced_in_2001
 skip ar:00000629 20261228T010641 35de gone Big_Slough_Ditch_Bridge:_taken_off_the_Register_on_September_24,_2004
+skip ar:92000538 20261228T010644 35de notwanted Crowley's_Ridge_comfort_station:_Encyclopedia_of_Arkansas_says_it_was_rebuilt
