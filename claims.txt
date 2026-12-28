@@ -2112,3 +2112,4 @@ released 20261228T063659 0f14
 ar:howard 20261228T071911 548f
 released 20261228T062203 ef97
 ar:littleriver 20261228T072447 705b
+skip ar:80000778 20261228T073256 8b20 gone Whitmarsh_House,_Texarkana:_destroyed_by_a_fire_that_was_set,_October_24,_2021_(historypointer,_KKYR)
