@@ -2344,3 +2344,4 @@ wv:mcdowell 20261228T222115 e0c1
 skip ar:06001282 20261228T223753 8d0c gone Immanuel_High_School:_a_bare_pad_at_the_point_on_the_March_2019_Esri_picture
 skip ar:08000723 20261228T223757 8d0c notwanted Crocketts_Bluff_Hunting_Lodge_of_1956,_after_the_year_line
 skip ar:100007320 20261228T223801 8d0c nosource Paul_and_Ella_Buerkle_House:_no_record_page,_form,_description_or_picture_found
+skip ar:06000911 20261228T223805 8d0c notwanted Tichnor_Rice_Dryer_of_1955-56,_after_the_year_line
