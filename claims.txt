@@ -2077,3 +2077,4 @@ skip ar:09001239 20261228T061028 fd9b gone DeGray_Creek_Bridge:_washed_away_by_f
 skip ar:04000495 20261228T061031 fd9b gone McNeely_Creek_Bridge:_no_longer_on_the_Register,_looked_for_and_not_found
 skip ar:90001378 20261228T061035 fd9b gone Benjamin_Mercantile_Building:_taken_off_the_Register,_destroyed_about_the_1990s
 skip ar:02000956 20261228T061038 fd9b gone Cobb-Weber_House:_taken_off_the_Register
+skip ar:11000686 20261228T061041 fd9b notwanted Okolona_Colored_High_School_gymnasium:_a_plain_building_of_about_1950
