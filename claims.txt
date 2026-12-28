@@ -2197,3 +2197,4 @@ skip ar:100002448 20261228T113757 89cc notwanted Shumaker_barracks_of_1951-52,_a
 released 20261228T102838 89cc
 released 20261228T102825 0aa3
 ar:crawford 20261228T115731 4558
+skip ar:06000084 20261228T120529 8499 gone Saint_Scholastica_Monastery:_demolition_began_July_2022_(Encyclopedia_of_Arkansas)
