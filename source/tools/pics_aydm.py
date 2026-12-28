@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'mount-zion-presbyterian-relfs-bluff-ar':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mt._Zion_Presbyterian_Church%2C_Relfs_Bluff%2C_AR.jpg/960px-Mt._Zion_Presbyterian_Church%2C_Relfs_Bluff%2C_AR.jpg', 900, 596, 'Valis55', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mt._Zion_Presbyterian_Church,_Relfs_Bluff,_AR.jpg', '2026-12-28', 'pin'),
+ 'oscar-crow-house-ar':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Oscar_Crow_House.jpg/960px-Oscar_Crow_House.jpg', 900, 596, 'Valis55', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Oscar_Crow_House.jpg', '2026-12-28', 'pin+name'),
+ 'parker-house-star-city-ar':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Parker_House.jpg/960px-Parker_House.jpg', 900, 596, 'Valis55', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Parker_House.jpg', '2026-12-28', 'pin+name'),
+ 'rice-family-cemetery-varner-ar':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Rice_Family_Cemetery.jpg/960px-Rice_Family_Cemetery.jpg', 900, 596, 'Valis55', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Rice_Family_Cemetery.jpg', '2026-12-28', 'pin+name'),
+ 'star-city-confederate-memorial-ar':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Star_City_Confederate_Monument_001.jpg/960px-Star_City_Confederate_Monument_001.jpg', 900, 1200, 'Brandonrush', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Star_City_Confederate_Monument_001.jpg', '2026-12-28', 'name'),
+ 'star-city-downtown-ar':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Downtown_Star_City_001.jpg/960px-Downtown_Star_City_001.jpg', 900, 675, 'Brandonrush', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Downtown_Star_City_001.jpg', '2026-12-28', 'name'),
+}
