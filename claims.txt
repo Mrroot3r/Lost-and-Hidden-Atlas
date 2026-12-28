@@ -2305,3 +2305,4 @@ skip ar:93001099 20261228T193326 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:93001100 20261228T193329 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:10000841 20261228T193333 1d91 onatlas shady-lake-ccc-recreation-area
 skip ar:10000842 20261228T193337 1d91 onatlas shady-lake-ccc-recreation-area
+skip ar:07000204 20261228T193341 1d91 onatlas sugar-creek-vista-overlook-athens
