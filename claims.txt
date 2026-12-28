@@ -2116,3 +2116,4 @@ skip ar:80000778 20261228T073256 8b20 gone Whitmarsh_House,_Texarkana:_destroyed
 skip ar:82002125 20261228T073300 8b20 gone Claude_Foulke_House,_Texarkana:_demolished_March_2022_(Wikipedia_county_list)
 skip ar:90000517 20261228T073304 8b20 gone Red_River_Bridge:_replaced_1990
 skip ar:93001521 20261228T073307 8b20 notwanted Crenshaw_Site:_Native_American_site,_address_restricted
+skip ar:100007323 20261228T073311 8b20 nosource Nix_Creek_Bridge:_no_Register_form_online
