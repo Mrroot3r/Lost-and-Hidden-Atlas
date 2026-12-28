@@ -1969,3 +1969,4 @@ released 20261227T232606 b0df
 ar:randolph 20261228T003248 f3c6
 ar:greene 20261228T003427 35de
 ar:clay 20261228T004558 6d5c
+skip ar:07001433 20261228T010401 f3c6 gone a_new,_much_wider_highway_bridge_stands_at_the_spot;_NAIP_2010_shows_it_being_built
