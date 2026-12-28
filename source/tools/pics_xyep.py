@@ -1,0 +1,24 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'algoma-company-store':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Algoma_Co_Store.jpg/960px-Algoma_Co_Store.jpg', 900, 727, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Algoma_Co_Store.jpg', '2026-12-28', 'name'),
+ 'ashland-company-store':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Ashland_Company_Store.jpg/960px-Ashland_Company_Store.jpg', 900, 602, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Ashland_Company_Store.jpg', '2026-12-28', 'pin'),
+ 'carter-coal-company-store-caretta':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Caretta_Co_Store.jpg/960px-Caretta_Co_Store.jpg', 900, 448, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Caretta_Co_Store.jpg', '2026-12-28', 'loose'),
+ 'dismukes-nurses-home-kimball':('', '2026-12-28', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'elkhorn-inn-landgraff':('https://upload.wikimedia.org/wikipedia/commons/1/1c/Elkhorn_Inn_%28Empire_Coal_%26_Coke_Miner%27s_Clubhouse%29_from_the_Sunflower_Meadow.jpg', 900, 586, 'Elissejo', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Elkhorn_Inn_(Empire_Coal_%26_Coke_Miner%27s_Clubhouse)_from_the_Sunflower_Meadow.jpg', '2026-12-28', 'name'),
+ 'gary-high-school':('', '2026-12-28', 'looked: none of the candidates shows this building', 3),
+ 'gary-national-bank':('', '2026-12-28', 'looked: none of the candidates shows this building', 3),
+ 'gary-us-coal-and-coke-main-office':('', '2026-12-28', 'looked: none of the candidates shows this building', 3),
+ 'gary-us-coal-and-coke-warehouse':('', '2026-12-28', 'looked: none of the candidates shows this building', 3),
+ 'houston-coal-company-store-kimball':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Houston_Coal_Company_Store.jpg/960px-Houston_Coal_Company_Store.jpg', 900, 675, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Houston_Coal_Company_Store.jpg', '2026-12-28', 'pin+name'),
+ 'james-ellwood-jones-house-switchback':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/James_Ellwood_Jones.jpg/960px-James_Ellwood_Jones.jpg', 900, 675, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:James_Ellwood_Jones.jpg', '2026-12-28', 'loose'),
+ 'jenkinjones-methodist-church':('', '2026-12-28', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-j-lincoln-house-elkhorn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/John_J_Lincoln_House.jpg/960px-John_J_Lincoln_House.jpg', 900, 444, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:John_J_Lincoln_House.jpg', '2026-12-28', 'name'),
+ 'olga-machine-shops-coalwood':('', '2026-12-28', 'looked: none of the candidates shows this building', 3),
+ 'our-lady-of-victory-church-gary':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Gary_WV_center.jpg/960px-Gary_WV_center.jpg', 900, 675, 'Coal town guy', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Gary_WV_center.jpg', '2026-12-28', 'loose'),
+ 'page-coal-company-store-pageton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Pageton_WV_Coal_Store.jpg/960px-Pageton_WV_Coal_Store.jpg', 900, 675, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pageton_WV_Coal_Store.jpg', '2026-12-28', 'name'),
+ 'peerless-coal-company-store-vivian':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Peerless_Co_Store.jpg/960px-Peerless_Co_Store.jpg', 900, 592, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Peerless_Co_Store.jpg', '2026-12-28', 'name'),
+ 'pocahontas-fuel-company-store-jenkinjones':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jenkinjones_WV_Store.jpg/960px-Jenkinjones_WV_Store.jpg', 900, 621, 'Coal town guy', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Jenkinjones_WV_Store.jpg', '2026-12-28', 'name'),
+ 'saints-peter-and-paul-church-gary':('', '2026-12-28', 'looked: none of the candidates shows this building', 3),
+ 'welch-commercial-historic-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/McDowell_Street_in_Welch%2C_West_Virginia_in_July_2019.jpg/960px-McDowell_Street_in_Welch%2C_West_Virginia_in_July_2019.jpg', 900, 600, 'Aaron F. Stone', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:McDowell_Street_in_Welch,_West_Virginia_in_July_2019.jpg', '2026-12-28', 'loose'),
+}
