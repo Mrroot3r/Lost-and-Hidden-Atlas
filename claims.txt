@@ -2135,3 +2135,4 @@ skip ar:76000415 20261228T080942 548f gone Adam_Boyd_House:_destroyed_by_fire,_p
 skip ar:77000255 20261228T080945 548f gone Clardy-Lee_House:_demolished,_per_Preserve_Arkansas
 skip ar:76000417 20261228T080948 548f gone Russey-Murray_House:_collapsed_and_demolished_2011,_per_Preserve_Arkansas
 skip ar:82000831 20261228T080951 548f notwanted First_Christian_Church,_Nashville:_taken_off_the_Register_for_major_alterations
+skip ar:03000959 20261228T080954 548f notwanted Noel_Owen_Neal_House:_moved_to_Washington,_Arkansas_and_taken_off_the_Register
