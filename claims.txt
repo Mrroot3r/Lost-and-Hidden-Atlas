@@ -2339,3 +2339,4 @@ skip ar:07000966 20261228T221216 194c notwanted Crossett_Municipal_Building,_195
 skip ar:100009337 20261228T221219 194c nosource Crossett_Youth_Center:_no_form,_no_page_with_a_date_or_description_that_could_be_read
 skip ar:04001507 20261228T221222 194c gone Greenview_Cafe:_delisted_in_the_state_survey
 skip ar:82002093 20261228T221226 194c gone Wiggins_Cabin:_delisted_in_the_state_survey
+released 20261228T214524 194c
