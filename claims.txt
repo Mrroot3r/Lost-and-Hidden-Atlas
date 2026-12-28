@@ -2208,3 +2208,4 @@ released 20261228T115731 4558
 ar:conway 20261228T123710 d868
 ar:perry 20261228T123721 d1e6
 skip ar:93000090 20261228T130020 48d4 gone Galla_Creek_Bridge:_the_state_survey_marks_it_delisted
+skip ar:99001064 20261228T130025 48d4 gone Old_South_Restaurant,_1947:_the_state_survey_marks_it_delisted
