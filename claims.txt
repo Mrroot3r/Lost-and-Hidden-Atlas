@@ -2001,3 +2001,4 @@ skip ar:04001501 20261228T022910 90d2 notwanted Jay_Lewis_House_is_a_1955_modern
 skip ar:06000441 20261228T022915 90d2 notwanted National_Guard_Armory_is_a_1954_building
 skip ar:100004905 20261228T022919 90d2 notwanted Dante_House_is_a_1965_mid-century_modern_house,_says_the_Encyclopedia_of_Arkansas
 released 20261228T013509 90d2
+ar:drew 20261228T023318 495b
