@@ -2485,3 +2485,4 @@ wv:monongalia 20261229T104434 d02b
 skip wv:05001004 20261229T104658 none gone Morgan_County_Courthouse_burned_in_2006_and_was_demolished_(LEADS.md)
 skip wv:85001549 20261229T104702 none gone Kuykendall_Polygonal_Barn_fell_in_2003_(LEADS.md,_Travis);_field_empty_on_the_aerial
 released 20261229T095524 4a62
+released 20261229T095505 7895
