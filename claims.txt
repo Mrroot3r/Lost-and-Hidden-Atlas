@@ -2379,3 +2379,4 @@ skip wv:100003250 20261229T020242 eb8d notwanted International_Style_service_sta
 skip wv:13000603 20261229T020246 eb8d notwanted 1977_steel_arch_bridge:_post-war
 skip wv:07000846 20261229T020249 eb8d onatlas nuttallburg
 skip wv:90001641 20261229T020253 eb8d onatlas kaymoor-mine-ruins
+skip wv:84003520 20261229T020256 eb8d onatlas thurmond-coal-town
