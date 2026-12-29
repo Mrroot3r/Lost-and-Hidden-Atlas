@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alexander-devin-house-princeton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Alexander_Devin_House%2C_412_West_State_Street_%28Princeton%2C_Ind.%29_-_DPLA_-_405e1e178a6b53a6f1bf9157c8232b39.jpg/960px-Alexander_Devin_House%2C_412_West_State_Street_%28Princeton%2C_Ind.%29_-_DPLA_-_405e1e178a6b53a6f1bf9157c8232b39.jpg', 900, 602, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Alexander_Devin_House,_412_West_State_Street_(Princeton,_Ind.)_-_DPLA_-_405e1e178a6b53a6f1bf9157c8232b39.jpg', '2026-12-29', 'name'),
+ 'arthur-odd-fellows-building':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'caldemeyer-mill-stendal':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cockrum-house-oakland-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/William_M._Cockrum_House.jpg/960px-William_M._Cockrum_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_M._Cockrum_House.jpg', '2026-12-29', 'pin+name'),
+ 'dongola-iron-bridge-patoka-river':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Bridge_246_at_Patoka%2C_northern_portal.jpg/960px-Bridge_246_at_Patoka%2C_northern_portal.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Bridge_246_at_Patoka,_northern_portal.jpg', '2026-12-29', 'pin'),
+ 'first-presbyterian-church-oakland-city':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hartwell-fire-tower-pike-state-forest':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'haubstadt-state-bank':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Haubstadt_State_Bank.jpg/960px-Haubstadt_State_Bank.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Haubstadt_State_Bank.jpg', '2026-12-29', 'loose'),
+ 'hazleton-white-river-bridge':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'houchins-ditch-bridge-patoka-river':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'jr-adams-building-petersburg':('', '2026-12-29', 'no free picture of this place found on Commons by position or name', 3),
+ 'lyles-consolidated-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Lyles_Station_Historic_Preservation_Corporation_%2820210114-BO-NRCS-004%29.jpg/960px-Lyles_Station_Historic_Preservation_Corporation_%2820210114-BO-NRCS-004%29.jpg', 900, 600, 'USDAgov', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lyles_Station_Historic_Preservation_Corporation_(20210114-BO-NRCS-004).jpg', '2026-12-29', 'loose'),
+ 'new-liberty-union-church-velpen':('', '2026-12-29', 'no free picture of this place found on Commons by position or name', 3),
+ 'pike-state-forest-stable':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'princeton-depot-in':('', '2026-12-29', 'no free picture of this place found on Commons by position or name', 3),
+ 'saint-james-church-gibson-county':('', '2026-12-29', 'no free picture of this place found on Commons by position or name', 3),
+ 'severens-bridge-patoka-river':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'sollman-school-gibson-county':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'stoneberger-bridge-big-bayou':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wabash-erie-canal-section-patoka':('', '2026-12-29', 'no free picture of this place found on Commons by position or name', 3),
+ 'welborn-ross-house-princeton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Welborn-Ross_House.jpg/960px-Welborn-Ross_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Welborn-Ross_House.jpg', '2026-12-29', 'pin+name'),
+}
