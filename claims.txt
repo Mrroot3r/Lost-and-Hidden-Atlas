@@ -2515,3 +2515,4 @@ de:newcastle 20261229T115147 ef02
 skip de:78000918 20261229T122715 c0d8 gone state_survey_S00400_marks_it_demolished
 skip de:90001702 20261229T122721 c0d8 gone state_survey_S06758_marks_it_demolished
 skip de:01000886 20261229T122727 c0d8 gone state_survey_S00402_marks_it_demolished
+skip de:79003309 20261229T122732 c0d8 gone state_survey_S00754_marks_it_demolished
