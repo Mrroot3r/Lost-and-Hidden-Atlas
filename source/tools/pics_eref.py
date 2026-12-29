@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'camp-mad-anthony-wayne':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carroll-memorial-chapel-hamlin':('', '2026-12-29', 'Candidates show unrelated places elsewhere or drawings, not this building.', 3),
+ 'cw-ferguson-house-wayne':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dunlow-norfolk-western-depot':('', '2026-12-29', 'Candidates show unrelated places elsewhere or drawings, not this building.', 3),
+ 'first-congregational-church-ceredo':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/First_Congr_Church_of_Ceredo_WV.jpg/960px-First_Congr_Church_of_Ceredo_WV.jpg', 900, 1002, 'Youngamerican (talk)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Congr_Church_of_Ceredo_WV.jpg', '2026-12-29', 'name'),
+ 'fort-gay-high-school':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'four-mile-baptist-church-branchland':('', '2026-12-29', 'Unrelated books and places elsewhere; no picture of this church.', 3),
+ 'four-mile-creek-log-house-branchland':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'guyan-valley-high-school-pleasant-view':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'holley-hills-estate-alum-creek':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Holley_Hills_Estate_farmhouse.jpg/960px-Holley_Hills_Estate_farmhouse.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Holley_Hills_Estate_farmhouse.jpg', '2026-12-29', 'pin+name'),
+ 'joseph-miller-pumpkin-house-kenova':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kenova_Pumpkin_House_2006.jpg/960px-Kenova_Pumpkin_House_2006.jpg', 900, 600, 'Tunesizcat', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Kenova_Pumpkin_House_2006.jpg', '2026-12-29', 'name'),
+ 'laurel-creek-school-hamlin':('', '2026-12-29', 'Candidates show unrelated places elsewhere or drawings, not this building.', 3),
+ 'lincoln-national-bank-hamlin':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Lincoln_National_Bank%2C_Hamlin.jpg/960px-Lincoln_National_Bank%2C_Hamlin.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lincoln_National_Bank,_Hamlin.jpg', '2026-12-29', 'pin+name'),
+ 'mcghee-funeral-home-west-hamlin':('', '2026-12-29', 'Only a road view up WV 10 and unrelated files; the building cannot be made out.', 3),
+ 'oil-field-national-bank-griffithsville':('', '2026-12-29', 'A church down the road and unrelated files; no picture of the bank.', 3),
+ 'quaint-road-log-cabin-hamlin':('', '2026-12-29', 'Candidates show unrelated places elsewhere or drawings, not this building.', 3),
+ 'ramsdell-house-ceredo':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Z._D._Ramsdell_House.jpg/960px-Z._D._Ramsdell_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Z._D._Ramsdell_House.jpg', '2026-12-29', 'name'),
+ 'roswell-cyrus-farm':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'stark-house-ceredo':('', '2026-12-29', 'Candidates show unrelated places elsewhere or drawings, not this building.', 3),
+ 'wayne-county-wwi-memorial':('', '2026-12-29', 'Only a street view beside the courthouse; the memorial is not the subject.', 3),
+ 'west-hamlin-coaling-tower':('', '2026-12-29', 'The two files show the C&O coaling tower at Thurmond in Fayette County, not this one.', 3),
+ 'william-mary-queen-store-crum':('', '2026-12-29', 'Unrelated programs and places elsewhere; no picture of the store.', 3),
+}
