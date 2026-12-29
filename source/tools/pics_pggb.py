@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'arnolds-creek-church-west-union':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'big-flint-schoolhouse':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'brick-farmhouse-greenbrier-road':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'central-station-tunnel-west-union':('', '2026-12-29', 'Australian stations', 3),
+ 'charter-house-west-union':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/LATHROP_RUSSELL_CHARTER_HOUSE%3B_WEST_UNION%2C_DODDRIDGE_COUNTY.JPG/960px-LATHROP_RUSSELL_CHARTER_HOUSE%3B_WEST_UNION%2C_DODDRIDGE_COUNTY.JPG', 900, 597, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:LATHROP_RUSSELL_CHARTER_HOUSE;_WEST_UNION,_DODDRIDGE_COUNTY.JPG', '2026-12-29', 'loose'),
+ 'doddridge-county-jail-west-union':('', '2026-12-29', 'A Court Street house, not the jail', 3),
+ 'emmanuel-methodist-church-west-union':('', '2026-12-29', 'An Emmanuel church elsewhere (1902 cornerstone), not this one', 3),
+ 'gamsjager-wysong-farm-st-clara':('', '2026-12-29', 'Only the Krenn School nearby', 3),
+ 'krenn-school-st-clara':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Krenn_School%2C_St._Clara%2C_WV.jpg/960px-Krenn_School%2C_St._Clara%2C_WV.jpg', 900, 675, 'Patricia J Harris', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Krenn_School,_St._Clara,_WV.jpg', '2026-12-29', 'pin+name'),
+ 'locust-grove-church-porto-rico':('', '2026-12-29', 'Locust Grove Church on a Highway 206 elsewhere', 3),
+ 'log-house-grove-summers-road':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'log-house-meathouse-fork':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'sherwood-tunnel-smithburg':('', '2026-12-29', 'A cave elsewhere', 3),
+ 'smithton-depot-museum-smithburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-clare-church-st-clara':('', '2026-12-29', 'Other St. Clare churches elsewhere', 3),
+ 'st-johannes-church-st-clara':('', '2026-12-29', 'Churches in other countries and states', 3),
+ 'stuart-house-west-union':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/W._SCOTT_STUART_HOUSE%2C_WEST_UNION%2C_DODDRIDGE_COUNTY%2C_WV.jpg/960px-W._SCOTT_STUART_HOUSE%2C_WEST_UNION%2C_DODDRIDGE_COUNTY%2C_WV.jpg', 900, 615, 'JERRYE AND ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:W._SCOTT_STUART_HOUSE,_WEST_UNION,_DODDRIDGE_COUNTY,_WV.jpg', '2026-12-29', 'name'),
+ 'trough-tunnel-smithburg':('', '2026-12-29', 'A canal tunnel elsewhere', 3),
+ 'two-porch-house-central-station':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'upper-buckeye-school':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'upper-indian-fork-school':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
