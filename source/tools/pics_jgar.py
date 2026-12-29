@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'ballard-beechwood-mansion-west-baden':('', '2026-12-29', 'Only road views of the town from a moving car, none showing this building', 3),
+ 'braxtan-house-paoli':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Thomas_Newby_Braxtan_House%2C_front.jpg/960px-Thomas_Newby_Braxtan_House%2C_front.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Thomas_Newby_Braxtan_House,_front.jpg', '2026-12-29', 'pin+name'),
+ 'burton-tunnel-french-lick':('', '2026-12-29', 'Only road views of the town from a moving car, none showing this building', 3),
+ 'dixie-garage-west-baden':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Dixie_Garage.jpg/960px-Dixie_Garage.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Dixie_Garage.jpg', '2026-12-29', 'pin+name'),
+ 'first-baptist-church-west-baden':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/First_Baptist_Church_of_West_Baden_Springs_from_southeast.jpg/960px-First_Baptist_Church_of_West_Baden_Springs_from_southeast.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:First_Baptist_Church_of_West_Baden_Springs_from_southeast.jpg', '2026-12-29', 'pin+name'),
+ 'french-lick-depot':('', '2026-12-29', 'Only road views of the town from a moving car, none showing this building', 3),
+ 'french-lick-methodist-church':('', '2026-12-29', 'Only road views of the town from a moving car, none showing this building', 3),
+ 'french-lick-springs-hotel':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/French_Lick_Springs_Hotel.jpg/960px-French_Lick_Springs_Hotel.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:French_Lick_Springs_Hotel.jpg', '2026-12-29', 'pin+name'),
+ 'gospel-street-bridges-paoli':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Gospel_Street_bridge.jpg/960px-Gospel_Street_bridge.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Gospel_Street_bridge.jpg', '2026-12-29', 'pin'),
+ 'hagenbeck-wallace-circus-barn-west-baden':('', '2026-12-29', 'Only road views of the town from a moving car, none showing this building', 3),
+ 'homestead-hotel-west-baden':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Homestead_Hotel_in_West_Baden_Springs_at_sunset.jpg/960px-Homestead_Hotel_in_West_Baden_Springs_at_sunset.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Homestead_Hotel_in_West_Baden_Springs_at_sunset.jpg', '2026-12-29', 'pin+name'),
+ 'lindley-house-paoli':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Thomas_Elwood_Lindley_House.jpg/960px-Thomas_Elwood_Lindley_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Thomas_Elwood_Lindley_House.jpg', '2026-12-29', 'pin+name'),
+ 'lynd-school-orleans':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Lynd_School.jpg/960px-Lynd_School.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lynd_School.jpg', '2026-12-29', 'pin'),
+ 'maples-farm-west-baden':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mineral-springs-hotel-paoli':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Mineral_Springs_Hotel.jpg/960px-Mineral_Springs_Hotel.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Mineral_Springs_Hotel.jpg', '2026-12-29', 'pin+name'),
+ 'newberry-friends-meeting-house-paoli':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Newberry_Friends_Meeting_House.jpg/960px-Newberry_Friends_Meeting_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Newberry_Friends_Meeting_House.jpg', '2026-12-29', 'name'),
+ 'owl-hollow-bridge-patoka':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'oxford-hotel-west-baden':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oxford_Hotel_in_West_Baden_Springs.jpg/960px-Oxford_Hotel_in_West_Baden_Springs.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Oxford_Hotel_in_West_Baden_Springs.jpg', '2026-12-29', 'pin+name'),
+ 'pierstown-school-paoli':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pluto-water-bottling-plant-french-lick':('', '2026-12-29', 'Only road views of the town from a moving car, none showing this building', 3),
+ 'shindler-stetson-house-orleans':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'west-baden-national-bank':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/West_Baden_National_Bank.jpg/960px-West_Baden_National_Bank.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:West_Baden_National_Bank.jpg', '2026-12-29', 'pin+name'),
+}
