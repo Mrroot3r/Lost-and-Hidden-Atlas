@@ -2394,3 +2394,4 @@ wv:boone 20261229T030444 37c7
 wv:doddridge 20261229T030808 154a
 released 20261229T021809 4b22
 wv:webster 20261229T031758 1160
+skip wv:01000788 20261229T032535 154a gone Silas_P._Smith_Opera_House:_the_building_at_117_Court_Street_is_on_the_2018_USDA_aerial_and_gone_on_2020_and_2022,_where_a_large_new_buildin
