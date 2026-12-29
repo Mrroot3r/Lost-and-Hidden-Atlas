@@ -1,0 +1,24 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'beard-kerr-farm-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Beard-Kerr_Farm_barn.jpg/960px-Beard-Kerr_Farm_barn.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Beard-Kerr_Farm_barn.jpg', '2026-12-29', 'pin+name'),
+ 'chapel-hill-school-navilleton':('', '2026-12-29', 'other places called Chapel Hill', 3),
+ 'clear-fork-methodist-church-new-albany':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'corydon-pike-school-new-albany':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'division-street-school-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Division_Street_School.jpg/960px-Division_Street_School.jpg', 900, 675, 'Bedford', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Division_Street_School.jpg', '2026-12-29', 'pin+name'),
+ 'gabriel-farnsley-house-bridgeport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Gabriel_Farnsley_House.jpg/960px-Gabriel_Farnsley_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Gabriel_Farnsley_House.jpg', '2026-12-29', 'pin'),
+ 'hoosier-no-3-firehouse-new-albany':('', '2026-12-29', 'only the William Young House', 3),
+ 'indiana-state-bank-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Old_State_Bank_47150.jpg/960px-Old_State_Bank_47150.jpg', 900, 675, 'Bedford at en.wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Old_State_Bank_47150.jpg', '2026-12-29', 'pin+name'),
+ 'jersey-park-farm-galena':('', '2026-12-29', 'only the driveway', 3),
+ 'ki-bridge-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Kentucky_and_Indiana_Bridge_seen_from_New_Albany_Indiana_in_February_2006_a6b001.jpg/960px-Kentucky_and_Indiana_Bridge_seen_from_New_Albany_Indiana_in_February_2006_a6b001.jpg', 900, 608, 'William Alden', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kentucky_and_Indiana_Bridge_seen_from_New_Albany_Indiana_in_February_2006_a6b001.jpg', '2026-12-29', 'pin+name'),
+ 'm-fine-and-sons-building-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/M._Fine_and_Sons_Building.jpg/960px-M._Fine_and_Sons_Building.jpg', 900, 437, 'Quentin Melson', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:M._Fine_and_Sons_Building.jpg', '2026-12-29', 'pin+name'),
+ 'mansion-row-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Victor_Pepin_House_in_Mansion_Row.jpg/960px-Victor_Pepin_House_in_Mansion_Row.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Victor_Pepin_House_in_Mansion_Row.jpg', '2026-12-29', 'pin+name'),
+ 'mount-saint-francis-seminary-floyds-knobs':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-pike-inn-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Old_Pike_Inn_from_southeast.jpg/960px-Old_Pike_Inn_from_southeast.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Old_Pike_Inn_from_southeast.jpg', '2026-12-29', 'pin+name'),
+ 'simpson-memorial-church-greenville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Simpson_Memorial_Methodist_Church_in_Greenville.jpg/960px-Simpson_Memorial_Methodist_Church_in_Greenville.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Simpson_Memorial_Methodist_Church_in_Greenville.jpg', '2026-12-29', 'pin+name'),
+ 'st-mary-of-the-knobs-chapel-floyds-knobs':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'town-clock-church-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Town_Clock_Church.jpg/960px-Town_Clock_Church.jpg', 900, 1200, 'Bedford at en.wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Town_Clock_Church.jpg', '2026-12-29', 'pin+name'),
+ 'william-young-house-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/William_Young_House.jpg/960px-William_Young_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_Young_House.jpg', '2026-12-29', 'pin+name'),
+ 'wolfe-hotel-georgetown':('', '2026-12-29', 'a neighbouring house and a creek', 3),
+ 'woodbine-new-albany':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Gateway_to_Woodbine.jpg/960px-Gateway_to_Woodbine.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Gateway_to_Woodbine.jpg', '2026-12-29', 'pin+name'),
+}
