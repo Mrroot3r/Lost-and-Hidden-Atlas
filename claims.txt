@@ -2580,3 +2580,4 @@ skip in:07001280 20261229T205238 bafe gone Cavanaugh_Bridge_demolished_March_201
 skip in:05000194 20261229T205243 bafe gone Bell_Ford_Bridge_collapsed_1999_and_2006;_delisting_form
 released 20261229T200717 bafe
 in:washington 20261229T205714 066f
+skip in:100002867 20261229T211127 c934 onatlas District_covered_by_its_buildings_in_data_sullivan_in_xwts_and_the_courthouse_and_library_already_on_the_map
