@@ -2488,3 +2488,4 @@ released 20261229T095524 4a62
 released 20261229T095505 7895
 de:kent 20261229T105110 4c71
 skip wv:82001770 20261229T110503 none gone Case_House:_parking_lot;_Commons_shows_the_empty_site_(2012).
+skip wv:82001772 20261229T110508 none gone Citizens_National_Bank:_demolished_June_2018.
