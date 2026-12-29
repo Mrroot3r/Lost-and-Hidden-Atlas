@@ -2414,3 +2414,4 @@ wv:gilmer 20261229T044102 1457
 wv:calhoun 20261229T044115 b0a2
 skip wv:87001059 20261229T050125 8d10 onatlas Sutton_downtown_district:_its_buildings_are_entered_one_by_one_(courthouse,_jail,_Farmers_Bank,_Landmark,_theatre,_Berry_house,_truss_bridge
 released 20261229T040638 8d10
+wv:roane 20261229T051031 7a49
