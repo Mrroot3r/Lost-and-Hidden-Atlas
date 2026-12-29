@@ -4,7 +4,7 @@
 // that is not offered as optional. Each photo is made smaller and loses everything but its pixels on the device, then goes to the
 // receiver (source/receiver/photos.gs), which this test stands in for. With "Sign what I send" on, each photo is signed, and Python
 // checks the signature against the bytes that arrived.
-// Run it after changing phBtn(), phBox(), phShrink(), phPost() or the receiver's address:  node tools/sendphoto_test.js http://localhost:8766/index.html
+// Run it after changing phBtn(), phBox(), phDraw(), phTap(), phShrink(), phPost() or the receiver's address:  node tools/sendphoto_test.js http://localhost:8766/index.html
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process'); const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto');
 const url = process.argv[2] || 'http://localhost:8766/index.html';
@@ -192,6 +192,59 @@ open(d + '/notes.jpg', 'w').write('this is not a picture at all')
   ok('a pin with no place within 150 m is asked nothing', W3.length === 0 && F === null, JSON.stringify([W3, F])); await p.click('#ph-cancel');
   await on('my-tree'); await pick(['two.jpg']);
   ok('an odd find\'s pin keeps its own offer and is not asked this', await ofBox() === null); await p.click('#ph-cancel');
+  // ---- "Tap the building" (the owner, December 26, 2026, chose it on a card: he drops a pin and sends, and whoever looks cannot tell
+  //      which of the houses round the pin it was). For a photo of a place the Atlas does not have, sent from a pin of the reader's
+  //      own, the box offers one tap on the satellite view: the pin goes onto the building tapped and the photo goes with that spot.
+  //      Doing nothing keeps the pin (a ruin or a wood has no roof to tap).
+  const tapState = () => p.evaluate(() => { const x = document.querySelector('#sendph'), t = x && x.querySelector('#ph-tap'), bar = document.querySelector('#addbar');
+    return { offer: !!t && t.getClientRects().length > 0, says: t ? t.textContent.replace(/\s+/g, ' ').trim() : '', thumbs: x ? x.querySelectorAll('.sendph-t img').length : 0,
+      bar: bar && !bar.hidden ? bar.textContent.replace(/\s+/g, ' ').trim() : '', sat: (document.querySelector('#lb-sat') || { getAttribute: () => '' }).getAttribute('aria-pressed') === 'true', z: window.__atlasMap.getZoom(),
+      mid: [window.__atlasMap.getCenter().lat, window.__atlasMap.getCenter().lng] }; });
+  const movedTo = id => p.evaluate(i => (JSON.parse(localStorage.getItem('lost-hidden-atlas-v1') || '{}').moved || {})[i] || null, id);
+  const tapMap = async (dx, dy) => { const at = await p.evaluate(([dx, dy]) => { const M = window.__atlasMap, r = M.getContainer().getBoundingClientRect(), c = M.getSize(), pt = [c.x / 2 + dx, c.y / 2 + dy], g = M.containerPointToLatLng(pt); return { x: r.left + pt[0], y: r.top + pt[1], lat: g.lat, lon: g.lng }; }, [dx, dy]); await p.mouse.click(at.x, at.y); await p.waitForTimeout(700); return at; };
+  const lone = (id, name, dLat, dLon) => p.evaluate(([id, name, dLat, dLon]) => { const j = window.__atlasNM.sites().find(q => q.id === 'joliet-iron-works'); window.__atlasNM.addMine({ id: id, mine: true, name: name, name2: '', town: '', years: '', reg: '', cat: 'landmark', st: 'standing', prec: 'exact', acc: 'view', eff: 'walk', conf: 'lead', lat: +(j.lat + dLat).toFixed(6), lon: +(j.lon + dLon).toFixed(6), tags: [], story: '', look: '', hook: '', accn: '', links: [], now: false }); }, [id, name, dLat, dLon]);
+  const mineAt = id => p.evaluate(i => window.__atlasNM.custom().find(q => q.id === i), id);
+  await p.evaluate(() => document.getElementById('lb-streets').click());
+
+  await on('joliet-iron-works'); await pick(['two.jpg']);
+  ok('a photo sent from a place\'s own page is not asked to tap a building', !(await tapState()).offer); await p.click('#ph-cancel');
+  await on('my-tree'); await pick(['two.jpg']);
+  ok('nor is an odd find\'s pin, which is beside a building and not one', !(await tapState()).offer); await p.click('#ph-cancel');
+  await on('my-shot'); await pick(['two.jpg']); let T = await tapState();
+  ok('nor while the reader says it shows a place the Atlas has', !T.offer, JSON.stringify(T));
+  await p.check('#sendph #ph-of input[value=""]'); T = await tapState();
+  ok('with "not on the Atlas yet" chosen, the box offers "Tap the building"', T.offer && /Tap the building/.test(T.says), JSON.stringify(T));
+  await p.click('#ph-cancel');
+
+  await lone('my-tap', 'Photo spot \u00b7 3:00 PM', 0.02, 0.02); await on('my-tap'); const before = await mineAt('my-tap');
+  await pick(['two.jpg']); T = await tapState();
+  ok('a pin with no place near it is offered it too, and says it can be left out', T.offer && /ruin|woods/i.test(T.says), JSON.stringify(T));
+  const g0 = got.length; await p.click('#ph-tap-go'); await p.waitForTimeout(800); T = await tapState();
+  ok('one press shows the satellite view close up on the pin, and says what to do; nothing is sent', T.sat && T.z === 19 && Math.abs(T.mid[0] - before.lat) < 1e-4 && Math.abs(T.mid[1] - before.lon) < 1e-4 && /Tap the building/.test(T.bar) && /Cancel/.test(T.bar) && got.length === g0 && T.thumbs === 1, JSON.stringify(T));
+  const at = await tapMap(90, 30); T = await tapState(); const mv = await movedTo('my-tap');
+  ok('a tap on the map puts the pin on that spot', !!mv && Math.abs(mv[0] - at.lat) < 2e-5 && Math.abs(mv[1] - at.lon) < 2e-5, JSON.stringify([mv, at]));
+  ok('the map goes back to the layer it was on, the bar goes, and the photos are still there to send', !T.sat && T.bar === '' && T.thumbs === 1 && /on the building/i.test(T.says), JSON.stringify(T));
+  let R = await sendNow();
+  ok('and the photo is sent with the building\'s spot, not where the pin was', R.n === 1 && R.o.place === '' && Math.abs(R.o.lat - at.lat) < 2e-5 && Math.abs(R.o.lon - at.lon) < 2e-5 && Math.abs(R.o.lon - before.lon) > 1e-4, JSON.stringify([R.o.lat, R.o.lon, at]));
+  await p.click('#ph-cancel');
+
+  await lone('my-keep', 'Photo spot \u00b7 3:10 PM', 0.02, 0.03); await on('my-keep'); const keep = await mineAt('my-keep');
+  await pick(['three.jpg']); await p.click('#ph-tap-go'); await p.waitForTimeout(500); await p.click('#add-cancel'); await p.waitForTimeout(300); T = await tapState();
+  ok('Cancel keeps the pin where it is and puts the map back', (await movedTo('my-keep')) === null && !T.sat && T.bar === '' && T.offer && T.thumbs === 1, JSON.stringify(T));
+  await p.click('#ph-tap-go'); await p.waitForTimeout(700);
+  const k2 = await tapMap(0, -6); T = await tapState(); const mv2 = await movedTo('my-keep');
+  ok('a tap on the pin itself ends it too, with the pin where it was', T.bar === '' && !T.sat && (!mv2 || (Math.abs(mv2[0] - keep.lat) < 3e-5 && Math.abs(mv2[1] - keep.lon) < 3e-5)), JSON.stringify([T, mv2, keep, k2]));
+  await p.click('#ph-tap-go'); await p.waitForTimeout(500); await p.click('#mapback'); await p.waitForTimeout(400); T = await tapState();
+  ok('leaving the place ends it, so a later tap on the map moves nothing', T.bar === '' && !T.sat, JSON.stringify(T));
+
+  // a pin the reader moved (dragged onto the building) before sending: the spot it was moved to is what goes, for its photo and for itself
+  await lone('my-dragged', 'Photo spot \u00b7 3:20 PM', 0.02, 0.04); const dr = await mineAt('my-dragged');
+  await p.evaluate(([la, lo]) => window.__atlasDbg.move('my-dragged', la, lo), [dr.lat + 0.0003, dr.lon + 0.0002]); await on('my-dragged');
+  await pick(['two.jpg']); R = await sendNow();
+  ok('a photo from a pin the reader has moved goes with the spot it was moved to', R.n === 1 && Math.abs(R.o.lat - (dr.lat + 0.0003)) < 2e-6 && Math.abs(R.o.lon - (dr.lon + 0.0002)) < 2e-6, JSON.stringify([R.o.lat, R.o.lon, dr.lat, dr.lon]));
+  await p.click('#ph-cancel'); await p.click('#lead-send'); await p.waitForTimeout(300);
+  const href = await p.evaluate(() => [...document.querySelectorAll('.sendrow .sharebox a')].map(a => decodeURIComponent(a.href.replace(/\+/g, ' '))).join(' '));
+  ok('and so does the pin itself, sent to the public Atlas', href.includes((dr.lat + 0.0003).toFixed(5)) && href.includes((dr.lon + 0.0002).toFixed(5)) && !href.includes(dr.lat.toFixed(5)), href.slice(0, 400));
   ok('no script errors', errs.length === 0, JSON.stringify(errs));
   await b.close(); fs.rmSync(dir, { recursive: true, force: true });
   console.log(fails.length ? fails.length + ' FAILED' : 'send photo test passed'); process.exit(fails.length ? 1 : 0);
