@@ -2447,3 +2447,4 @@ wv:pendleton 20261229T075507 9ecc
 skip wv:11000931 20261229T075854 09d1 notwanted 1955_steel_truss_bridge,_after_the_1945_year_line;_not_an_old_style
 released 20261229T073423 09d1
 wv:cabell 20261229T080124 d1c1
+skip wv:89000184 20261229T080702 a5d8 gone Salem_College_Administration_Building:_demolished_2023_(Wikipedia_category);_Nov_2025_aerial_shows_grass
