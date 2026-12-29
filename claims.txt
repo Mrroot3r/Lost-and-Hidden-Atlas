@@ -2459,3 +2459,4 @@ released 20261229T075507 9ecc
 wv:kanawha 20261229T084942 7cd3
 skip wv:80004039 20261229T085242 f764 gone Wikipedia_says_the_mill_was_torn_down_in_2017;_nothing_at_the_point_on_the_state_leaf-off_aerial
 skip wv:85003111 20261229T085245 f764 onatlas ralphsnyder-decagonal-barn
+skip wv:88001862 20261229T085248 f764 onatlas arthurdale-new-deal-homestead
