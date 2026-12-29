@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'annadale-north-vernon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Annadale_in_North_Vernon.jpg/960px-Annadale_in_North_Vernon.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Annadale_in_North_Vernon.jpg', '2026-12-29', 'pin+name'),
+ 'county-bridge-36-jennings':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'crosley-bridge-vernon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'eli-wells-house-jennings':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'geneva-ford-bridge-jennings':('', '2026-12-29', 'no picture of this building found', 3),
+ 'jennings-county-courthouse-vernon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jennings_County_Courthouse%2C_24_North_Pike_Street%2C_1989_%28Vernon%2C_Ind.%29_-_DPLA_-_1e29e0b34e8beca8c9e593dbbd8a6664.jpg/960px-Jennings_County_Courthouse%2C_24_North_Pike_Street%2C_1989_%28Vernon%2C_Ind.%29_-_DPLA_-_1e29e0b34e8beca8c9e593dbbd8a6664.jpg', 900, 600, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Jennings_County_Courthouse,_24_North_Pike_Street,_1989_(Vernon,_Ind.)_-_DPLA_-_1e29e0b34e8beca8c9e593dbbd8a6664.jpg', '2026-12-29', 'name'),
+ 'lone-cedar-school':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lovett-school-ruin':('', '2026-12-29', 'no picture of this building found', 3),
+ 'new-log-house-vernon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'north-american-house-vernon':('', '2026-12-29', 'no picture of this building found', 3),
+ 'red-men-lodge-north-vernon':('', '2026-12-29', 'no picture of this building found', 3),
+ 'saint-annes-church-jennings':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'saint-josephs-church-jennings':('', '2026-12-29', 'no picture of this building found', 3),
+ 'saint-marys-church-north-vernon':('', '2026-12-29', 'no picture of this building found', 3),
+ 'sherman-house-rows-vernon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'tripp-house-north-vernon':('', '2026-12-29', 'no picture of this building found', 3),
+ 'tunnel-mill-vernon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'vernon-christian-church':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'vernon-normal-school-house':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'vernon-presbyterian-church':('', '2026-12-29', 'no picture of this building found', 3),
+ 'vernon-railroad-arch-indiana':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'zenas-stone-bridge':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
