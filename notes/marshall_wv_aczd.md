@@ -1,7 +1,7 @@
 # marshall_wv_aczd: West Virginia: Marshall County
 
 ## What this batch is
-21 places in Marshall County (Moundsville, Cameron, Glen Dale, Benwood and the countryside): a house-sized rock carved in 1852, the Palace of Gold (1973-79, on as a late building in an old style), two truss bridges over Fish Creek, a PWA swimming pool, churches, houses, a schoolhouse and downtown buildings. Sources: National Register records and nominations, the West Virginia SHPO inventory forms (mapwv.gov), and the pages linked on each place. Pins were looked at on the Esri aerial of September 14, 2025; Rosby's Rock also on LiDAR.
+21 places in Marshall County (Moundsville, Cameron, Glen Dale, Benwood and the countryside): a house-sized rock carved in 1852, the Palace of Gold (1973-79, behind the "outside the rule" switch as a late place), two truss bridges over Fish Creek, a PWA swimming pool, churches, houses, a schoolhouse and downtown buildings. Sources: National Register records and nominations, the West Virginia SHPO inventory forms (mapwv.gov), and the pages linked on each place. Pins were looked at on the Esri aerial of September 14, 2025; Rosby's Rock also on LiDAR.
 
 Not checked: owners and parking at the rural places, current hours (none could be read for the Strand, Cockayne house, courthouse or Palace of Gold; the pool hours are from 2021), whether the Meighen schoolhouse has decayed further since 2017, and whether Rosby's Rock's lettering is still painted. No picture was found for most rural places.
 
