@@ -2507,3 +2507,4 @@ skip de:83001360 20261229T111515 4c71 gone state_survey_K01369_marks_it_demolish
 skip de:83001385 20261229T111518 4c71 gone state_survey_K01362_marks_it_demolished
 skip de:78000892 20261229T111521 4c71 gone state_survey_K00360_marks_it_demolished
 skip de:100009680 20261229T111524 4c71 notwanted Futuro_house_of_1969,_after_the_year_line
+released 20261229T104434 d02b
