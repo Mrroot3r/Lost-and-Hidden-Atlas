@@ -1,0 +1,15 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'bahala-creek-truss-bridge':{'built_as':('bridge', "Read the Park Service's copy of the nomination (88002417) and its record: builder unknown.")},
+ 'dickinson-moore-house':{'built_as':('house', "Read the National Register record and form (10001192) and the state's Arkansas City walking tour: the form gives the architect or builder as unknown; the tour names only the family that had it built."), 'style':('Bungalow/Craftsman', "Read the National Register record and form (10001192) and the state's Arkansas City walking tour: the form gives the architect or builder as unknown; the tour names only the family that had it built.")},
+ 'hawley-octagon-house-barrington':{'built_as':('house', "The National Register record (79000820) lists Brown, Joseph as its architect; the Atlas's write-up, from its sources, calls him the builder and says it is believed to have been him."), 'style':('Octagon Mode', "The National Register record (79000820) lists Brown, Joseph as its architect; the Atlas's write-up, from its sources, calls him the builder and says it is believed to have been him.")},
+ 'king-covered-bridge-kuhntown':{'built_as':('bridge', 'Read the Washington and Greene covered bridges nomination and the Register record: local carpenters built them all, and none is named.')},
+ 'mount-ovis-primitive-baptist-church':{'built_as':('church', 'Read the West Virginia survey form CY-0023: under architect or builder it says various local residents, and names nobody.')},
+ 'mountain-fork-bridge-polk':{'built_as':('bridge', 'Read the nomination (90000540) and Wikipedia: both say the builder is unknown.')},
+ 'oak-hall-pine-apple':{'built_as':('house', 'Read the RuralSWAlabama and Wilcox Historical Society pages and the Pine Apple district form: none names who first built it. Contractor Tom McKee took it down and put it up again here; he did not build it.'), 'style':('Greek Revival', 'Read the RuralSWAlabama and Wilcox Historical Society pages and the Pine Apple district form: none names who first built it. Contractor Tom McKee took it down and put it up again here; he did not build it.')},
+ 'old-union-county-courthouse-lake-butler':{'built_as':('courthouse', 'Read the National Register record and form (03001309): architect or builder unknown. The WPA work named there is the footbridge and changes after the 1938 move, not the building of it.')},
+ 'tuckabatchee-masonic-lodge-crawford':{'built_as':('lodge', 'Read the Historical Marker Database page for the lodge: it names no architect or builder of the 1848 building.')},
+ 'union-springs-presbyterian-church-union-springs-al':{'built_as':('church', "Read the Alabama Historical Commission survey record: its architect or builder field is empty. The write-up's architect from Philadelphia is not named there.")},
+ 'whiteman-octagon-barn-topeka':{'built_as':('barn', 'Read Kansas History 1999, The Round Barns of Kansas: it says the actual carpenter or carpenters are unknown.')},
+}
