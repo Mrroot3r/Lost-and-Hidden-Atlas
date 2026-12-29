@@ -2579,3 +2579,4 @@ in:jackson 20261229T200717 bafe
 skip in:07001280 20261229T205238 bafe gone Cavanaugh_Bridge_demolished_March_2015_(Wikipedia)
 skip in:05000194 20261229T205243 bafe gone Bell_Ford_Bridge_collapsed_1999_and_2006;_delisting_form
 released 20261229T200717 bafe
+in:washington 20261229T205714 066f
