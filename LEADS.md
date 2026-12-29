@@ -926,7 +926,6 @@ Places someone read about while researching but did not add, with what is missin
 | Old Market House | Galena, IL (42.41583, -90.4275) | Wikipedia: brick Greek Revival market and city hall of 1845, a state historic site, now the welcome centre | Mentioned inside the Galena entry; could be a place of its own with hours |
 | Channahon locks (I&M Canal) | Channahon, IL (41.42417, -88.2275) | Channahon State Park lies at the canal; the Wikipedia article read says nothing of the locks | A source for the locks and locktender's house |
 | Kaskaskia and the Kaskaskia Bell | Kaskaskia, IL | Named in the Fort de Chartres article as part of the French Colonial district | Not read |
-| Old Treasury Building and Posey House | Corydon, IN | Named in the Corydon Historic District article | Own sources and whether they open |
 | Wabash and Erie Canal remains | Delphi / Fort Wayne, IN | Wikipedia article on the canal | A particular lock or section with a public way in |
 | Tunnelton's Big Tunnel (B&O, 1857) | Tunnelton, Lawrence County, IN (38.773, -86.341 is the town) | Wikipedia (Tunnelton, Indiana): a 1,731-foot tunnel finished April 15, 1857, the town's namesake | Whether the line is still active (it appears to be CSX), a safe public viewpoint and an owner's word on access |
 | Conner House, Conner Prairie | Fishers, IN (39.98453, -86.02886) | Wikipedia: William Conner's house, restored by Eli Lilly, at the centre of the Conner Prairie museum | Conner Prairie's own page for when the house itself is shown (seasonal) |
