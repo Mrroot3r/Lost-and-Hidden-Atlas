@@ -2601,3 +2601,4 @@ skip in:95001113 20261229T232221 6211 onatlas District_covered_by_the_courthouse
 released 20261229T223150 6211
 in:fayette 20261229T232855 bab2
 in:union 20261229T233039 91ee
+in:clark 20261229T235329 1b76
