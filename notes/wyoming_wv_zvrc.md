@@ -6,7 +6,7 @@ places: 15
 file: data_wyoming_wv_zvrc.py
 
 ## What this batch is
-15 places in Wyoming County: the Itmann company store, four churches, two country schools and a high school, the Mullens downtown and its hotel, the Glen Rogers coal camp ruins, Castle Rock, a 1917 arch bridge and a stone road-department building. Read: the state survey forms (mapwv.gov, text and photos), the National Register, Wikipedia, coalcampusa.com and West Virginia Explorer. Every pin was checked on dated aerials. NOT checked: nothing on the ground; present owners and use of most buildings; parking (no mapped lot near any but Castle Rock, so none has a parking point); whether Kopperston church still has its tower; most places have no free photograph.
+15 places in Wyoming County: the Itmann company store, four churches, two country schools and a high school, the Mullens downtown and its hotel, the Glen Rogers coal camp ruins, Castle Rock (a natural rock, so behind the outside-the-rule switch), a 1917 arch bridge and a stone road-department building. Read: the state survey forms (mapwv.gov, text and photos), the National Register, Wikipedia, coalcampusa.com and West Virginia Explorer. Every pin was checked on dated aerials. NOT checked: nothing on the ground; present owners and use of most buildings; parking (no mapped lot near any but Castle Rock, so none has a parking point); whether Kopperston church still has its tower; most places have no free photograph.
 
 ## Leads
 Places you read about and could not finish. One row each.
