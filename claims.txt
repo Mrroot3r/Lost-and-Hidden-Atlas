@@ -2470,3 +2470,4 @@ wv:brooke 20261229T092750 dc3b
 skip wv:100009143 20261229T094815 71a6 notwanted Waiteville_School:_a_plain_concrete-block_school_of_1950,_after_the_year_line
 released 20261229T090418 71a6
 wv:morgan 20261229T095505 7895
+wv:hampshire 20261229T095524 4a62
