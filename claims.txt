@@ -2473,3 +2473,4 @@ wv:morgan 20261229T095505 7895
 wv:hampshire 20261229T095524 4a62
 released 20261229T091400 047d
 wv:greenbrier 20261229T100347 7cff
+skip wv:78002790 20261229T103532 e384 gone Miller's_Tavern,_Wellsburg:_demolished_in_December_2019_for_a_courthouse_annex_(Weirton_Daily_Times)
