@@ -2474,3 +2474,4 @@ wv:hampshire 20261229T095524 4a62
 released 20261229T091400 047d
 wv:greenbrier 20261229T100347 7cff
 skip wv:78002790 20261229T103532 e384 gone Miller's_Tavern,_Wellsburg:_demolished_in_December_2019_for_a_courthouse_annex_(Weirton_Daily_Times)
+skip wv:90001066 20261229T103537 e384 gone James_F._Murray_House:_only_its_site_is_left_(Commons_picture_of_the_site;_aerial_shows_a_garden,_no_building)
