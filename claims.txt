@@ -2378,3 +2378,4 @@ wv:tyler 20261229T014244 bfc9
 skip wv:100003250 20261229T020242 eb8d notwanted International_Style_service_station_of_about_1945-60,_per_its_nomination
 skip wv:13000603 20261229T020246 eb8d notwanted 1977_steel_arch_bridge:_post-war
 skip wv:07000846 20261229T020249 eb8d onatlas nuttallburg
+skip wv:90001641 20261229T020253 eb8d onatlas kaymoor-mine-ruins
