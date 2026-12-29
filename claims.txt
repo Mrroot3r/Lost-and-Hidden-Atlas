@@ -2478,3 +2478,4 @@ skip wv:90001066 20261229T103537 e384 gone James_F._Murray_House:_only_its_site_
 skip wv:93001230 20261229T103541 e384 gone Marland_Heights_Park_and_Weir_Memorial_Pool,_Weirton:_the_pool_was_demolished_in_2022_(Weirton_Daily_Times)
 skip wv:02001528 20261229T103545 e384 notwanted Waterford_Park:_a_post-war_racetrack_with_a_1949_and_1965_grandstand_and_block_barns
 released 20261229T092656 e384
+released 20261229T092750 dc3b
