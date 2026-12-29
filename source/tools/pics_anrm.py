@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'austin-pennsylvania-depot-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bateman-schoolhouse-martin-county-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'blocher-public-school-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'brooks-bridge-martin-county-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dobson-hotel-indian-springs-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'doty-mill-road-bridge-muscatatuck-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gwin-schoolhouse-martin-county-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hearts-gravel-school-scott-county-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lewis-brooks-house-mount-pleasant-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lexington-christian-church-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'martin-county-old-jail-dover-hill-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'ox-fork-church-scott-county-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pigeon-roost-monument-in':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Pigeon_Roost_IN_Monument.JPG/960px-Pigeon_Roost_IN_Monument.JPG', 900, 1200, 'Searchme', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pigeon_Roost_IN_Monument.JPG', '2026-12-29', 'loose'),
+ 'saint-johns-catholic-church-loogootee-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'scott-county-courthouse-scottsburg-in':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Scott_County_Courthouse%2C_1_East_McClain_Avenue_%28Scottsburg%2C_Ind.%29_-_DPLA_-_f35497d8daefcd0910899ac2a4509191.jpg/960px-Scott_County_Courthouse%2C_1_East_McClain_Avenue_%28Scottsburg%2C_Ind.%29_-_DPLA_-_f35497d8daefcd0910899ac2a4509191.jpg', 900, 590, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Scott_County_Courthouse,_1_East_McClain_Avenue_(Scottsburg,_Ind.)_-_DPLA_-_f35497d8daefcd0910899ac2a4509191.jpg', '2026-12-29', 'name'),
+ 'scott-county-home-scottsburg-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'scottsburg-depot-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'scottsburg-state-bank-city-hall-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shady-nook-motel-loogootee-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shoals-high-street-tavern-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'south-martin-church-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'star-mill-shoals-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'steam-tower-shoals-in':('', '2026-12-29', 'none of the candidates shows this building', 3),
+ 'trinity-springs-methodist-church-in':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
