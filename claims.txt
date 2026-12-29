@@ -2398,3 +2398,4 @@ skip wv:01000788 20261229T032535 154a gone Silas_P._Smith_Opera_House:_the_build
 skip wv:03000458 20261229T032538 154a onatlas West_Union_downtown_district:_its_buildings_are_entered_one_by_one_(jail;_courthouse_already_on_the_map);_the_opera_house_is_gone
 skip wv:10001029 20261229T032541 154a onatlas West_Union_residential_district:_entered_through_its_houses_and_church_(Charter,_Stuart,_Emmanuel)
 released 20261229T030808 154a
+wv:lewis 20261229T034733 e04d
