@@ -46,3 +46,13 @@ form-ec4a1dbefb  lead "Photo spot · huge tree", 5 Englewood Place, Albany, same
 form-b6adaaab84  visit report "Photo spot · bricks" (signed by the owner's phone), at 761 Madison Avenue, Albany, 20 m from 759-madison-avenue-albany: no source says what the bricks are; nothing changed on the map, kept as a lead in notes/inbox_albany_2026-12-10.md, December 10, 2026
 form-456db71889  lead "Photo spot · Dec 12, 2:49 PM" (two stone slabs), Washington Park, Albany: no source says what they are; Reader's tip row in notes/inbox_albany_2026-12-15.md, December 15, 2026
 form-2b0ffcbb0c  problem report "Not what the Atlas is for" (signed by the owner's phone), West Taghkanic Diner (west-taghkanic-diner): a factory-built diner of 1953; taken off the map (tools/off.py, late) under the year line he set the same day, December 23, 2026
+form-6e53f649ef  lead "Photo spot · 4:22 PM", Albany, signed by the owner's phone: the Charles LaDow House, added December 26, 2026 (charles-ladow-house-albany); listed here December 29, 2026
+form-44aa64c92d  lead "Photo spot · 4:23 PM", Albany, signed by the owner's phone: 8 Thurlow Terrace, added December 26, 2026 (8-thurlow-terrace-albany); listed here December 29, 2026
+form-a4dd63094b  problem report, stars, signed by the owner's phone: former-albany-high-school-western-avenue "at least 3, maybe 4", set to 3 (facts_waar.py), December 29, 2026
+form-006c5f96e9  problem report, stars, signed by the owner's phone: rathalla-rosemont set to 4, December 29, 2026
+form-7c6ad51a34  problem report, stars, signed by the owner's phone: liberty-hall-crawfordville "2 or 3", set to 2, December 29, 2026
+form-6adf4e1888  problem report, stars, signed by the owner's phone: hosmer-carnegie-library-mn set to 3, December 29, 2026
+form-dd70fa9079  problem report, stars, signed by the owner's phone: tulane-building-montgomery set to 3, December 29, 2026
+form-8990b11dd3  problem report, stars, signed by the owner's phone: pillow-thompson-house-helena set to 5, December 29, 2026
+form-cd2406b1a8  problem report, stars, signed by the owner's phone: oheka-castle set to 5, December 29, 2026
+form-c27a1808b8  problem report, stars, signed by the owner's phone: fallingwater-mill-run set to 3, December 29, 2026
