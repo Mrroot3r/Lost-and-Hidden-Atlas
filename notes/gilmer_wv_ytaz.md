@@ -10,7 +10,7 @@ file: data_gilmer_wv_ytaz.py
 of the Calhoun High School nomination, state inventory and bridge forms from mapwv.gov, courthouses.co, Hur Herald, HMdb and a PR
 Newswire release. Pins checked on the newest dated aerial and the state's leaf-off imagery. Not checked: anything on the ground,
 interiors, present owners, hours, whether the Ruddell store and Stump Hotel museums open, and the present state of the decks of the
-Glenville and Duck Run bridges. Eight places have no picture on Commons.
+Glenville and Duck Run bridges. Eleven places have no picture on Commons.
 
 ## Leads
 | Place | Where | What is known | What is missing |
