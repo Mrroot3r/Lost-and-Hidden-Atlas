@@ -2439,3 +2439,4 @@ released 20261229T063500 1eb1
 wv:harrison 20261229T071841 a5d8
 skip wv:79002589 20261229T072633 none gone Demolished:_Point_Pleasant_Register_report,_reprinted_by_the_West_Virginia_Press_Association,_says_the_Virgil_A._Lewis_House_on_Brown_Street
 released 20261229T064351 f7a0
+wv:putnam 20261229T073423 09d1
