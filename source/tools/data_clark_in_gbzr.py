@@ -24,7 +24,7 @@ N('grisamore-house-jeffersonville','Grisamore House','Jeffersonville','in','hous
   'A brick double house on land that Wilson and David Grisamore bought in 1837. David Grisamore was a brick mason who helped found St. Paul\'s Episcopal Church. A fire damaged the house in 1981, and Historic Landmarks Foundation of Indiana was repairing it when it was listed in 1983.',
   'Two and a half storeys on a raised basement, right on the sidewalk, with three giant Doric columns under a pediment, two front doors reached by curving stairs with iron railings, and a stepped brick cornice (the Register form). Interior not checked.',
   'A Greek Revival double house with columns two storeys high.',
-  'Offices and private use, at 111-113 East Chestnut Street; look from the street.',
+  'At 111-113 East Chestnut Street; look from the street.',
   [NR('83000119','Grisamore House'),SV('019-305-56592')],stars=3,brick='yes'),
 
 N('henry-french-house-jeffersonville','Henry French House','Jeffersonville','in','house','standing',38.28045,-85.72105,'exact','view','drive','','about 1832',
@@ -67,7 +67,7 @@ N('jeffersonville-quartermaster-depot','Jeffersonville Quartermaster Depot (Quar
   'The Army\'s great supply depot for the Ohio Valley, designed by Quartermaster General Montgomery C. Meigs, with Frederick Law Olmsted helping, and opened in 1874. It made so many shirts, more than 700,000 in the First World War, that it was called the largest shirt factory in America. It closed in 1958, was a low-rent shopping center, lost much to fire in the early 1990s and was bought by the city and rebuilt around its old buildings in the 2000s. Sources differ on the year of the fire (1992 or 1993).',
   'Red brick buildings with arched windows round a square, with a two-storey central building that houses city offices; shops and places to eat fill the rest.',
   'An army fort of a warehouse that sewed shirts for two wars.',
-  'Open shopping square on East 10th Street, owned in part by the city.',
+  'Open shopping square on East 10th Street; the city bought the depot and has offices in the central building (SoIN Tourism).',
   [L('Wikipedia: Jeffersonville Quartermaster Depot','https://en.wikipedia.org/wiki/Jeffersonville_Quartermaster_Depot'),L('SoIN Tourism: Southern Indiana unearthed, the Quartermaster Depot','https://www.gosoin.com/blog/post/southern-indiana-unearthed-quartermaster-depot/')],
   stars=3,brick='yes',arch='Montgomery C. Meigs',archw='Wikipedia and SoIN Tourism'),
 
@@ -117,7 +117,7 @@ N('county-bridge-17-new-washington','Abandoned truss bridge over East Fork of Si
 
 N('new-washington-1894-school','1894 New Washington school and Masonic hall','New Washington','in','school','standing',38.56347,-85.53726,'exact','view','drive','','1894',
   'Washington Township finished this school in 1894, and New Washington\'s Masonic lodge paid 400 dollars to fit out the third floor as its hall. The school was also called the New Washington Normal School. After the township built a new school, the lodge bought this one, remodelled it by 1930 and ran a theater on the ground floor, made into a banquet hall in 1954 (the lodge\'s history).',
-  'Tall red brick with a bell tower and steep gables, at the edge of the town water tower. A restaurant called the 1894 Lodge has used it; whether it is open now was not checked.',
+  'Tall red brick with a bell tower and steep gables, beside the town water tower. A restaurant called the 1894 Lodge has used it; whether it is open now was not checked.',
   'A schoolhouse that became a lodge hall and a theater.',
   'At 409 East Main Street; look from the street.',
   [SV('019-462-06008'),L('New Washington Lodge 167: lodge history','http://www.mastermason.com/NWMasonsOnline/lodgehistory.html')],
@@ -153,9 +153,9 @@ N('abbott-holloway-house-bethlehem','Abbott-Holloway House','Bethlehem','in','ho
   [NR('94001129','Abbott-Holloway Farm'),SV('019-047-01005')],stars=2,brick='yes'),
 
 N('silver-creek-baptist-church-clark','Silver Creek Baptist Church (Brick Church)','Memphis','in','worship','standing',38.4397,-85.745,'exact','view','drive','','1861',
-  'The congregation was organised on November 22, 1798, on Owens Creek east of where Charlestown now is, the church says, before the county or town existed. It built a brick church by its cemetery in 1824; the state survey dates the present brick building to 1861.',
+  'A Baptist congregation organised on November 22, 1798, on Owens Creek east of where Charlestown now is, moved to a log church here in 1804 and built a brick one in 1824 (a historical sketch read in 1885). The state survey dates the present brick building to 1861.',
   'A plain red brick box with gable returns, its side windows boarded in the survey photograph, standing in a cemetery of old stones.',
-  'The oldest burying ground of one of Indiana\'s first congregations.',
+  'A plain brick church and old graves from one of Indiana\'s earliest congregations.',
   'On Brick Church Road; the cemetery is in use, so go quietly.',
   [SV('019-106-35003'),L('USGenNet: Silver Creek Church, a historical sketch of 1885','https://usgennet.org/usa/in/county/clark/pioneer.htm')],stars=2,brick='yes'),
 ]
