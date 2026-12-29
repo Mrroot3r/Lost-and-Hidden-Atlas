@@ -1,0 +1,30 @@
+# Brick, looked up after the places were written (tools/brick.py set; the rules are in tools/brickrule.py).
+# id: (red brick yes|some|no, how it is known, the brick's colour or '', the words of a source that says fire brick or '')
+# or ('?', 'Looked: <what was seen>', '', '') for a look that settled nothing (tools/brick.py unsure)
+BRICK={
+ 'babbs-covered-bridge-windham':('no', 'A wooden covered bridge with unpainted board sides; no brick; https://en.wikipedia.org/wiki/Babb%27s_Bridge', 'none', ''),
+ 'barnes-hiscock-house-syracuse':('yes', 'Red brick house with white columns and red brick chimneys; https://en.wikipedia.org/wiki/Barnes-Hiscock_House', 'red', ''),
+ 'brandon-plantation-spring-grove':('?', "Looked: Only a small black and white photograph; the walls' material cannot be told surely from it", '', ''),
+ 'bruce-donaldson-house-yankton-sd':('yes', 'Red brick walls and chimneys; https://en.wikipedia.org/wiki/Bruce-Donaldson_House', 'red', ''),
+ 'canal-de-chambly-locks-1-2-3':('?', 'Looked: The picture shows the canal and path, not the lock buildings', '', ''),
+ 'cartier-brebeuf-quebec':('?', 'Looked: The picture shows a sculpture in the park with the city behind, not a building', '', ''),
+ 'crater-lake-superintendents-residence':('no', 'A black and white photograph shows boulder walls and timber gables; no brick on the walls; https://en.wikipedia.org/wiki/Superintendent%27s_Residence_(Crater_Lake)', 'none', ''),
+ 'depew-lodge-823-lancaster':('no', 'Grey-brown stone walls, a columned porch and stone chimneys, no brick to be seen; https://en.wikipedia.org/wiki/DePew_Lodge_No._823', 'none', ''),
+ 'hopital-general-de-quebec':('no', 'Grey coursed stone walls and gable; no brick to be seen; https://en.wikipedia.org/wiki/H%C3%B4pital_G%C3%A9n%C3%A9ral_de_Qu%C3%A9bec', 'none', ''),
+ 'john-deere-house-grand-detour':('some', 'White clapboard house with a red brick chimney; https://en.wikipedia.org/wiki/John_Deere_House_and_Shop', 'red', ''),
+ 'joubert-white-building-glens-falls':('yes', 'Red brick commercial block; https://en.wikipedia.org/wiki/Joubert_and_White_Building', 'red', ''),
+ 'level-club-manhattan':('no', 'Yellow-buff brick walls with stone carving, clear courses up close; https://en.wikipedia.org/wiki/Level_Club', 'buff', ''),
+ 'lexington-battle-green':('?', 'Looked: The picture shows only the 1799 stone monument on the common, not the whole green', '', ''),
+ 'old-governors-mansion-columbus':('yes', 'Red brick walls with pale stone trim and red brick chimneys; https://en.wikipedia.org/wiki/Old_Ohio_Governor%27s_Mansion', 'red', ''),
+ 'plainfield-masonic-temple':('no', 'Pale cream walls, brick courses on the lower floors, pale stone or terracotta trim; https://en.wikipedia.org/wiki/Plainfield_Masonic_Temple', 'buff', ''),
+ 'revere-beach-reservation':('?', 'Looked: The picture is a view of the beach and roadway from a tall building, not a building of the reservation', '', ''),
+ 'roann-covered-bridge-roann':('no', 'A wooden covered bridge with red painted boards; no brick; https://en.wikipedia.org/wiki/Roann_Covered_Bridge', 'none', ''),
+ 'rudolph-oyster-house-west-sayville':('some', 'White clapboard walls with a red brick chimney; picture in the list it belongs to on https://en.wikipedia.org/wiki/Long_Island_Maritime_Museum', 'red', ''),
+ 'snooks-covered-bridge-fishertown':('no', 'White painted wooden covered bridge; no brick; https://en.wikipedia.org/wiki/Snooks_Covered_Bridge', 'none', ''),
+ 'stone-tolan-house-brighton':('some', 'Red painted clapboard walls with a red brick chimney; https://en.wikipedia.org/wiki/Stone%E2%80%93Tolan_House', 'red', ''),
+ 'waugoshance-light':('some', 'A small red brick chimney stands on the rust-brown plated base beside the weathered tower; https://en.wikipedia.org/wiki/Waugoshance_Light', 'red', ''),
+ 'white-oak-creek-covered-bridge-alvaton':('no', 'What is left is rusted steel beams over the creek; no brick; https://en.wikipedia.org/wiki/White_Oak_Creek_Covered_Bridge', 'none', ''),
+ 'william-murray-house-salem':('some', 'Clapboard walls with a red brick chimney; https://en.wikipedia.org/wiki/William_Murray_House', 'red', ''),
+ 'winchester-mystery-house-san-jose':('no', 'Painted wood siding and shingles under red roofs; no brick to be seen; https://en.wikipedia.org/wiki/Winchester_Mystery_House', 'none', ''),
+ 'wyckoff-house-museum-brooklyn':('some', 'Dark wood shingle walls with red brick chimneys; https://en.wikipedia.org/wiki/Wyckoff_House', 'red', ''),
+}
