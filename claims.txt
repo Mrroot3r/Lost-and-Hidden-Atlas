@@ -2368,3 +2368,4 @@ wv:raleigh 20261229T003522 0330
 wv:wetzel 20261229T003918 b50c
 wv:logan 20261229T004032 1d2d
 skip wv:84003658 20261229T005105 0330 gone Church_burned_in_June_2022_(arson);_news_reports;_only_the_cemetery_is_left
+skip wv:00001309 20261229T005108 0330 gone Wikipedia_county_list:_demolished_in_2013
