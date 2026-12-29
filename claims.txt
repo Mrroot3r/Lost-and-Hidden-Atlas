@@ -2499,3 +2499,4 @@ skip wv:82001781 20261229T110533 none gone Oeldorf_Building,_809_Market:_now_law
 skip de:73000488 20261229T111453 4c71 gone 625_S_State_St_is_a_parking_lot_on_Delaware's_2024_aerial
 skip de:73000500 20261229T111456 4c71 gone cleared_to_brush_on_Delaware's_2024_aerial
 skip de:82001025 20261229T111459 4c71 gone state_survey_K02029_marks_it_demolished
+skip de:82001863 20261229T111503 4c71 gone state_survey_K00156_marks_it_demolished
