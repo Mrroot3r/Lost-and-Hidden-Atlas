@@ -2494,3 +2494,4 @@ skip wv:82001773 20261229T110515 none gone Elks_Club:_the_state_survey_marks_it_
 skip wv:82001792 20261229T110518 none gone Van_Winkle_House:_parking_lot_at_the_site.
 skip wv:82001793 20261229T110522 none gone Walton_Wait_House:_empty_lot_(Commons_2015).
 skip wv:82001767 20261229T110526 none gone Bethel_AME_Church:_demolished_(Commons_shows_the_site).
+skip wv:91000450 20261229T110530 none gone Tracewell_House:_the_state_survey_marks_it_demolished;_cleared_on_leaf-off_imagery.
