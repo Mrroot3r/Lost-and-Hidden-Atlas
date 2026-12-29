@@ -2487,3 +2487,4 @@ skip wv:85001549 20261229T104702 none gone Kuykendall_Polygonal_Barn_fell_in_200
 released 20261229T095524 4a62
 released 20261229T095505 7895
 de:kent 20261229T105110 4c71
+skip wv:82001770 20261229T110503 none gone Case_House:_parking_lot;_Commons_shows_the_empty_site_(2012).
