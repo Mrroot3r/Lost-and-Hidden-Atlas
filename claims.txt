@@ -2491,3 +2491,4 @@ skip wv:82001770 20261229T110503 none gone Case_House:_parking_lot;_Commons_show
 skip wv:82001772 20261229T110508 none gone Citizens_National_Bank:_demolished_June_2018.
 skip wv:82001780 20261229T110511 none gone Mather_Building:_demolished_with_the_Citizens_bank_in_2018;_lawn_on_the_state_leaf-off_imagery.
 skip wv:82001773 20261229T110515 none gone Elks_Club:_the_state_survey_marks_it_demolished.
+skip wv:82001792 20261229T110518 none gone Van_Winkle_House:_parking_lot_at_the_site.
