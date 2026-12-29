@@ -2451,3 +2451,4 @@ skip wv:89000184 20261229T080702 a5d8 gone Salem_College_Administration_Building
 skip wv:84003584 20261229T080706 a5d8 gone Trinity_Memorial_ME_Church:_demolished_(Wikipedia);_aerial_shows_a_vacant_lot
 released 20261229T071841 a5d8
 wv:preston 20261229T081432 f764
+skip wv:97001413 20261229T083736 none gone Demolished_in_2011_(Wikipedia:_West_Virginia_Colored_Children's_Home);_the_aerial_shows_a_parking_lot
