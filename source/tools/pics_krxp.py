@@ -1,0 +1,21 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'durham-house-sistersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/E.A._Durham_House_at_Sistersville.jpg/960px-E.A._Durham_House_at_Sistersville.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:E.A._Durham_House_at_Sistersville.jpg', '2026-12-29', 'pin+name'),
+ 'first-national-bank-middlebourne':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Middlebourne_West_Virginia.jpg/960px-Middlebourne_West_Virginia.jpg', 900, 547, 'Tim Kiser (w:User:Malepheasant)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:Middlebourne_West_Virginia.jpg', '2026-12-29', 'pin'),
+ 'friendly-city-building-jail':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Friendly_City_Building_and_Jail.jpg/960px-Friendly_City_Building_and_Jail.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Friendly_City_Building_and_Jail.jpg', '2026-12-29', 'pin+name'),
+ 'friendly-hill-general-store':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kile-bridge-middlebourne':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lemasters-bridge-middlebourne':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'meadville-general-store':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'sistersville-city-hall':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Sistersville_City_Hall_from_south.jpg/960px-Sistersville_City_Hall_from_south.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sistersville_City_Hall_from_south.jpg', '2026-12-29', 'pin+name'),
+ 'sistersville-post-office':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_U.S._Post_Office_building_in_Sistersville%2C_West_Virginia_LCCN2015632133.tif/lossy-page1-960px-The_U.S._Post_Office_building_in_Sistersville%2C_West_Virginia_LCCN2015632133.tif.jpg', 900, 494, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:The_U.S._Post_Office_building_in_Sistersville,_West_Virginia_LCCN2015632133.tif', '2026-12-29', 'pin+name'),
+ 'the-jug-mill-race-middlebourne':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Middle_Island_Creek_raceway.jpg/960px-Middle_Island_Creek_raceway.jpg', 900, 675, 'Tim Kiser (w:User:Malepheasant)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:Middle_Island_Creek_raceway.jpg', '2026-12-29', 'loose'),
+ 'tyler-county-museum-middlebourne':('', '2026-12-29', 'no photograph of the building on Commons', 3),
+ 'union-national-bank-sistersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Union_National_Bank_Building_in_Sistersville%2C_West_Virginia_LCCN2015632139.tif/lossy-page1-960px-The_Union_National_Bank_Building_in_Sistersville%2C_West_Virginia_LCCN2015632139.tif.jpg', 900, 897, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:The_Union_National_Bank_Building_in_Sistersville,_West_Virginia_LCCN2015632139.tif', '2026-12-29', 'pin+name'),
+ 'walnut-fork-church-lima':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wells-schaff-house-sistersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Wells-Schaff_House_from_east.jpg/960px-Wells-Schaff_House_from_east.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Wells-Schaff_House_from_east.jpg', '2026-12-29', 'pin+name'),
+ 'wells-twyford-house-sistersville':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wick-school':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'william-wells-house-tyler':('', '2026-12-29', 'no photograph of the house on Commons', 3),
+}
