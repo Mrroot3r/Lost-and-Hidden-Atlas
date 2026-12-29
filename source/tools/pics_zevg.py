@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bergoo-road-arch-bergoo':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'birch-river-queen-anne-house':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'camp-caesar-cowen':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Camp_Caesar_from_WV_20.jpg/960px-Camp_Caesar_from_WV_20.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Camp_Caesar_from_WV_20.jpg', '2026-12-29', 'pin+name'),
+ 'cowen-depot':('', '2026-12-29', 'street views only; none shows the building clearly', 3),
+ 'fairview-church-webster-springs':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-baptist-church-webster-springs':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Webster_Springs%2C_West_Virginia_-_panoramio_-_Idawriter_%281%29.jpg/960px-Webster_Springs%2C_West_Virginia_-_panoramio_-_Idawriter_%281%29.jpg', 900, 544, 'Idawriter', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Webster_Springs,_West_Virginia_-_panoramio_-_Idawriter_(1).jpg', '2026-12-29', 'pin'),
+ 'first-national-bank-webster-springs':('', '2026-12-29', 'street views only; none shows the building clearly', 3),
+ 'hacker-valley-methodist-church':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'harman-callahan-buildings-camden-on-gauley':('', '2026-12-29', 'street views only; none shows the building clearly', 3),
+ 'holly-river-state-park-hacker-valley':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Cabin_6%2C_Holly_River_State_Park.JPG/960px-Cabin_6%2C_Holly_River_State_Park.JPG', 900, 675, 'Aparkswv', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Cabin_6,_Holly_River_State_Park.JPG', '2026-12-29', 'loose'),
+ 'jerry-hall-arch-diana':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'johnson-home-pugh':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Johnson_Home.jpg/960px-Johnson_Home.jpg', 900, 675, 'WV262', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Johnson_Home.jpg', '2026-12-29', 'pin'),
+ 'lowther-store-wheeler':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lowther%27s_Store.jpg/960px-Lowther%27s_Store.jpg', 900, 602, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Lowther%27s_Store.jpg', '2026-12-29', 'pin'),
+ 'morton-house-webster-springs':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mount-zion-church-wheeler':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mount_Zion_Church.jpg/960px-Mount_Zion_Church.jpg', 900, 602, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Mount_Zion_Church.jpg', '2026-12-29', 'pin'),
+ 'old-sulphur-spring-hacker-valley':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Old_Sulfur_Spring.JPG/960px-Old_Sulfur_Spring.JPG', 900, 675, 'WV262', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_Sulfur_Spring.JPG', '2026-12-29', 'pin'),
+ 'pleasant-grove-church-bergoo-road':('', '2026-12-29', 'other churches of the same name', 3),
+ 'webster-county-courthouse-webster-springs':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Webster_County_Courthouse_West_Virginia.jpg/960px-Webster_County_Courthouse_West_Virginia.jpg', 900, 686, 'Tim Kiser (w:User:Malepheasant)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:Webster_County_Courthouse_West_Virginia.jpg', '2026-12-29', 'name'),
+ 'webster-county-high-school-webster-springs':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'webster-springs-post-office':('', '2026-12-29', 'street views only; none shows the building clearly', 3),
+ 'webster-springs-truss-bridge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Central%2C_WV%2C_USA_-_panoramio_-_Idawriter.jpg/960px-Central%2C_WV%2C_USA_-_panoramio_-_Idawriter.jpg', 900, 591, 'Idawriter', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Central,_WV,_USA_-_panoramio_-_Idawriter.jpg', '2026-12-29', 'pin'),
+ 'wpa-building-webster-springs':('', '2026-12-29', 'street views only; none shows the building clearly', 3),
+}
