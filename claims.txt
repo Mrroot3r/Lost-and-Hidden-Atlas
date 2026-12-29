@@ -2461,3 +2461,4 @@ skip wv:80004039 20261229T085242 f764 gone Wikipedia_says_the_mill_was_torn_down
 skip wv:85003111 20261229T085245 f764 onatlas ralphsnyder-decagonal-barn
 skip wv:88001862 20261229T085248 f764 onatlas arthurdale-new-deal-homestead
 released 20261229T081432 f764
+wv:monroe 20261229T090418 71a6
