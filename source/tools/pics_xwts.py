@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'busseron-creek-bridge-sullivan':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'citizens-bank-building-dugger':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'county-bridge-276-carlisle':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dugger-library-town-hall-dugger':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fairbanks-methodist-church-fairbanks':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fairbanks-school-fairbanks':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'first-presbyterian-church-sullivan':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'four-way-bridge-dugger':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'herbert-bland-house-fairbanks':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'interurban-stop-25-shelter-sullivan':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'merom-station-methodist-church-merom-station':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'modern-woodmen-hall-new-lebanon':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'mount-zion-methodist-church-new-lebanon':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'odd-fellows-hall-carlisle':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'riverton-wabash-railroad-bridge-riverton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shelburn-interurban-depot-shelburn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Shelburn_Interurban_Depot-THI%26E_Interurban_Depot.jpg/960px-Shelburn_Interurban_Depot-THI%26E_Interurban_Depot.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Shelburn_Interurban_Depot-THI%26E_Interurban_Depot.jpg', '2026-12-29', 'pin+name'),
+ 'sherman-building-sullivan':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Sherman_Building_in_Sullivan.jpg/960px-Sherman_Building_in_Sullivan.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sherman_Building_in_Sullivan.jpg', '2026-12-29', 'pin+name'),
+ 'sullivan-coaling-tower-sullivan':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'sullivan-county-poor-home-sullivan':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Sullivan_County_Poor_Home.jpg/960px-Sullivan_County_Poor_Home.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sullivan_County_Poor_Home.jpg', '2026-12-29', 'loose'),
+ 'sunflower-coal-company-building-dugger':('', '2026-12-29', 'only same-named places elsewhere turned up', 3),
+ 'turman-township-school-graysville':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'turret-house-west-washington-sullivan':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'union-christian-college-hall-merom':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Union_Christian_College_building_in_Merom.jpg/960px-Union_Christian_College_building_in_Merom.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Union_Christian_College_building_in_Merom.jpg', '2026-12-29', 'pin+name'),
+ 'will-hays-house-sullivan':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
