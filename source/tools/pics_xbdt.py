@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'beatty-trimpe-farm-seymour':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bolles-house-brownstown':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carr-high-school-medora':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Carr_High_School.jpg/960px-Carr_High_School.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Carr_High_School.jpg', '2026-12-29', 'pin+name'),
+ 'cortland-union-church-cortland':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'farmers-club-seymour':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Farmers_Club_in_Seymour_front.jpg/960px-Farmers_Club_in_Seymour_front.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Farmers_Club_in_Seymour_front.jpg', '2026-12-29', 'pin+name'),
+ 'first-presbyterian-church-crothersville':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-presbyterian-church-seymour':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/First_Presbyterian_Church_in_Seymour%2C_Indiana.jpg/960px-First_Presbyterian_Church_in_Seymour%2C_Indiana.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_in_Seymour,_Indiana.jpg', '2026-12-29', 'pin+name'),
+ 'frank-wheeler-hotel-freetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Frank_Wheeler_Hotel_in_Freetown.jpg/960px-Frank_Wheeler_Hotel_in_Freetown.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Frank_Wheeler_Hotel_in_Freetown.jpg', '2026-12-29', 'pin+name'),
+ 'houston-methodist-church-houston':('', '2026-12-29', 'the pictures are of Houston, Texas', 3),
+ 'houston-school-houston':('', '2026-12-29', 'the pictures are of schools in Texas', 3),
+ 'jackson-county-visitor-center-freight-depot-seymour':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Southern_Indiana_Railroad_Freighthouse_in_Seymour%2C_southern_side.jpg/960px-Southern_Indiana_Railroad_Freighthouse_in_Seymour%2C_southern_side.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Southern_Indiana_Railroad_Freighthouse_in_Seymour,_southern_side.jpg', '2026-12-29', 'pin+name'),
+ 'james-b-thompson-farm-cortland':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'joseph-jackson-hotel-vallonia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Joseph_Jackson_Hotel%2C_front.jpg/960px-Joseph_Jackson_Hotel%2C_front.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Joseph_Jackson_Hotel,_front.jpg', '2026-12-29', 'pin+name'),
+ 'medora-brick-plant-medora':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Medora_Brick_Kilns%2C_CR_825_W%2C_2007_%28Medora%2C_Ind.%29_-_DPLA_-_7ffa6014ab45683d5f2b97ec68c24794.jpg/960px-Medora_Brick_Kilns%2C_CR_825_W%2C_2007_%28Medora%2C_Ind.%29_-_DPLA_-_7ffa6014ab45683d5f2b97ec68c24794.jpg', 900, 675, 'Greg Sekula; Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Medora_Brick_Kilns,_CR_825_W,_2007_(Medora,_Ind.)_-_DPLA_-_7ffa6014ab45683d5f2b97ec68c24794.jpg', '2026-12-29', 'loose'),
+ 'myers-cabin-muscatatuck-seymour':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Myers_farmstead_at_Muscatatuck_NWR.jpg/960px-Myers_farmstead_at_Muscatatuck_NWR.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Myers_farmstead_at_Muscatatuck_NWR.jpg', '2026-12-29', 'pin'),
+ 'one-room-school-road-400-east-brownstown':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'rockford-truss-bridge-seymour':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'seymour-post-office-city-hall-seymour':('', '2026-12-29', 'the only post office picture is of Seymour in Australia', 3),
+ 'southern-indiana-telephone-building-seymour':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Southern_Indiana_Telephone_and_Telegraph_Building.jpg/960px-Southern_Indiana_Telephone_and_Telegraph_Building.jpg', 900, 1200, 'Itsjustjody', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Southern_Indiana_Telephone_and_Telegraph_Building.jpg', '2026-12-29', 'name'),
+ 'sparks-ferry-bridge-sparksville':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'trimpe-dx-station-seymour':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'vehslage-house-seymour':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/George_H._Vehslage_House.jpg/960px-George_H._Vehslage_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:George_H._Vehslage_House.jpg', '2026-12-29', 'pin+name'),
+}
