@@ -2542,3 +2542,4 @@ in:knox 20261229T143259 b58e
 released 20261229T143048 a1f1
 released 20261229T143006 c6bd
 in:harrison 20261229T150919 808b
+skip in:78000035 20261229T151223 b58e gone Kixmiller's_Store:_demolished_by_its_owner_February_20,_2017_(Wikipedia);_empty_lot_on_the_2025_aerial
