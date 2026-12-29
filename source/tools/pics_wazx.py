@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'arnold-farmhouse-crandall':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'branham-tavern-corydon':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'constitution-elm-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Constitution_Elm.JPG/960px-Constitution_Elm.JPG', 900, 1327, 'FTSKfan', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Constitution_Elm.JPG', '2026-12-29', 'pin+name'),
+ 'corydon-old-post-office':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'first-state-office-building-corydon':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'gethsemane-lutheran-church-corydon':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'governors-headquarters-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Corydon_Governor%27s_residence.jpg/960px-Corydon_Governor%27s_residence.jpg', 900, 675, 'User:Charles Edward', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Corydon_Governor%27s_residence.jpg', '2026-12-29', 'pin+name'),
+ 'harrison-county-courthouse-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Harrison_county_indiana_courthouse.jpg/960px-Harrison_county_indiana_courthouse.jpg', 900, 675, 'W.marsh', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Harrison_county_indiana_courthouse.jpg', '2026-12-29', 'name'),
+ 'hayswood-iron-bridge-corydon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kintner-house-hotel-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kintner_house_inn.jpg/960px-Kintner_house_inn.jpg', 900, 675, 'Cool10191', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Kintner_house_inn.jpg', '2026-12-29', 'pin+name'),
+ 'kintner-withers-house-laconia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kintner-Withers_House_from_the_road.jpg/960px-Kintner-Withers_House_from_the_road.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Kintner-Withers_House_from_the_road.jpg', '2026-12-29', 'pin+name'),
+ 'leora-brown-school-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leora_brown_school1.jpg/960px-Leora_brown_school1.jpg', 900, 675, 'Cool10191', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Leora_brown_school1.jpg', '2026-12-29', 'pin+name'),
+ 'lickford-bridge-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Lickford_Bridge.jpg/960px-Lickford_Bridge.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lickford_Bridge.jpg', '2026-12-29', 'pin'),
+ 'lock-and-dam-43-building-new-boston':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'methodist-church-new-amsterdam':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'odd-fellows-masonic-building-corydon':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'posey-house-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Posey_House.jpg/960px-Posey_House.jpg', 900, 675, 'User:Charles Edward', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Posey_House.jpg', '2026-12-29', 'name'),
+ 'rice-island-bridge-corydon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'rice-island-shelter-house-corydon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'thompson-chapel-depauw':('', '2026-12-29', 'no Commons picture shows it', 3),
+ 'westfall-house-corydon':('', '2026-12-29', 'no Commons picture shows it', 3),
+}
