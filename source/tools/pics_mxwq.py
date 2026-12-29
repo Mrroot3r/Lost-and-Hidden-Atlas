@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'beehunter-ditch-truss-bridge-linton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'black-creek-truss-bridge-linton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Thru_Truss_PB240136.jpg/960px-Thru_Truss_PB240136.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Thru_Truss_PB240136.jpg', '2026-12-29', 'loose'),
+ 'blackmore-store-scotland-in':('', '2026-12-29', 'Looked: nearby files show other buildings or other places', 3),
+ 'bogard-school-ruin-linton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'easter-round-barn-worthington':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-methodist-church-linton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/First_Methodist_Episcopal_Church%2C_B_Street_Northeast%2C_c2000_%28Linton%2C_Ind.%29_-_DPLA_-_d755b039a7dad85ca0ced6ca1ee191a5.jpg/960px-First_Methodist_Episcopal_Church%2C_B_Street_Northeast%2C_c2000_%28Linton%2C_Ind.%29_-_DPLA_-_d755b039a7dad85ca0ced6ca1ee191a5.jpg', 900, 598, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:First_Methodist_Episcopal_Church,_B_Street_Northeast,_c2000_(Linton,_Ind.)_-_DPLA_-_d755b039a7dad85ca0ced6ca1ee191a5.jpg', '2026-12-29', 'name'),
+ 'folsom-memorial-church-worthington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Folsom_Memorial_United_Methodist_Church.jpg/960px-Folsom_Memorial_United_Methodist_Church.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Folsom_Memorial_United_Methodist_Church.jpg', '2026-12-29', 'pin+name'),
+ 'humphreys-park-linton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'linton-city-hall-1912':('', '2026-12-29', 'Looked: nearby files show other buildings or other places', 3),
+ 'linton-commercial-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Vincennes_in_downtown_Linton.jpg/960px-Vincennes_in_downtown_Linton.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Vincennes_in_downtown_Linton.jpg', '2026-12-29', 'pin+name'),
+ 'monon-underpass-owensburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'noah-brown-house-owensburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-clifty-church-owensburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'plummer-school-bloomfield':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'raney-office-linton':('', '2026-12-29', 'Looked: nearby files show other buildings or other places', 3),
+ 'richland-building-bloomfield':('', '2026-12-29', 'Looked: nearby files show other buildings or other places', 3),
+ 'richland-mill-ruin-bloomfield':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'scotland-hotel-scotland-in':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Scotland_Hotel%2C_front.jpg/960px-Scotland_Hotel%2C_front.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Scotland_Hotel,_front.jpg', '2026-12-29', 'pin+name'),
+ 'shakamak-state-park-gatehouse':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Shakamak_State_Park_gatehouse.jpg/960px-Shakamak_State_Park_gatehouse.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Shakamak_State_Park_gatehouse.jpg', '2026-12-29', 'pin+name'),
+ 'tulip-viaduct-solsberry':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Side_View_Tulip_Trestle_2009.jpg/960px-Side_View_Tulip_Trestle_2009.jpg', 900, 600, 'Eli Duke from Portland, OR, USA', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Side_View_Tulip_Trestle_2009.jpg', '2026-12-29', 'pin'),
+ 'white-river-railroad-bridge-newberry':('', '2026-12-29', 'Looked: nearby files show other buildings or other places', 3),
+ 'worthington-carnegie-library':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Worthington_Public_Library%2C_Commercial_Street%2C_c2000_%28Worthington%2C_Ind.%29_-_DPLA_-_8490233b7f6f6f5ef761cff7ddeaa897.jpg/960px-Worthington_Public_Library%2C_Commercial_Street%2C_c2000_%28Worthington%2C_Ind.%29_-_DPLA_-_8490233b7f6f6f5ef761cff7ddeaa897.jpg', 900, 597, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Worthington_Public_Library,_Commercial_Street,_c2000_(Worthington,_Ind.)_-_DPLA_-_8490233b7f6f6f5ef761cff7ddeaa897.jpg', '2026-12-29', 'name'),
+ 'worthington-livery-stable':('', '2026-12-29', 'Looked: nearby files show other buildings or other places', 3),
+}

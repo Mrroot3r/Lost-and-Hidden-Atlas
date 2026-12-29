@@ -22,7 +22,6 @@ Thirty-two round and many-sided barns in Indiana, 30 standing and two ruins (the
 | Crown Point barn | 41.369828,-87.318462 | 40 ft, roof seen | Any date |
 | Mark barn, the last round barn built in Indiana | Sweetser, about 40.58473,-85.80757 | 1936 (Travis) | A look at the aerial |
 | Swartz barn | McCordsville, about 39.88152,-85.91937 | 1916 (Travis) | A look at the aerial |
-| Easter barn | Worthington, about 39.134583,-86.982783 | Poured concrete, 1914, roof gone, walls and silo left | Not visible under trees on the aerial |
 | Minix-Sult barn | NW of Talma, about 41.157017,-86.146833 | Eight or nine sides | Not clear on the aerial |
 | Thurman octagon | Upland | 1887 (Travis) | Position and a look |
 | Others in the statewide study or the Travis survey | Tipton (museum barn), Camden, Cutler, Albany, Spiceland, Huntington, Liberty, Bargersville, Patriot | Named only | Everything else |
