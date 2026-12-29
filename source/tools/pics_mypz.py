@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'annamede-walkersville':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bo-depot-weston':('', '2026-12-29', 'only other buildings, a bridge and depots in other towns', 3),
+ 'brannon-house-weston':('', '2026-12-29', 'only neighbouring buildings', 3),
+ 'broad-run-baptist-church':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'camden-building-weston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Weston_Downtown_Historic_District_2021a.jpg/960px-Weston_Downtown_Historic_District_2021a.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Weston_Downtown_Historic_District_2021a.jpg', '2026-12-29', 'pin'),
+ 'citizens-bank-weston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Weston_Downtown_Historic_District_2021c.jpg/960px-Weston_Downtown_Historic_District_2021c.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Weston_Downtown_Historic_District_2021c.jpg', '2026-12-29', 'pin'),
+ 'cowgar-general-store-crawford':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'crawford-lodge-store':('', '2026-12-29', 'only namesakes in other states', 3),
+ 'kincheloe-oil-engine-house':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lewis-county-courthouse-weston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/The_Lewis_County_Courthouse_in_Weston%2C_West_Virginia_LCCN2015631723.tif/lossy-page1-960px-The_Lewis_County_Courthouse_in_Weston%2C_West_Virginia_LCCN2015631723.tif.jpg', 900, 821, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:The_Lewis_County_Courthouse_in_Weston,_West_Virginia_LCCN2015631723.tif', '2026-12-29', 'pin+name'),
+ 'louis-bennett-library-weston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Louis_Bennett_Library_in_the_historic_Jonathan_M._Bennett_House_in_Weston%2C_West_Virginia_LCCN2015631725.tif/lossy-page1-960px-The_Louis_Bennett_Library_in_the_historic_Jonathan_M._Bennett_House_in_Weston%2C_West_Virginia_LCCN2015631725.tif.jpg', 900, 847, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:The_Louis_Bennett_Library_in_the_historic_Jonathan_M._Bennett_House_in_Weston,_West_Virginia_LCCN2015631725.tif', '2026-12-29', 'pin+name'),
+ 'may-kraus-farm-alum-bridge':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'peoples-bank-jane-lew':('', '2026-12-29', 'namesakes elsewhere; one distant street view where the bank cannot be told for sure', 3),
+ 'polk-creek-school-weston':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'posts-chapel-crawford':('', '2026-12-29', 'only namesakes in other states', 3),
+ 'st-bernard-church-camden':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Front_view_of_St_Bernard_church.jpg/960px-Front_view_of_St_Bernard_church.jpg', 900, 636, 'tjcpowers', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Front_view_of_St_Bernard_church.jpg', '2026-12-29', 'name'),
+ 'st-patricks-church-weston':('', '2026-12-29', 'the files near the pin are photos of cars', 3),
+ 'upper-glady-school-crawford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Upper_Glady_School.jpg/960px-Upper_Glady_School.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Upper_Glady_School.jpg', '2026-12-29', 'pin'),
+ 'walkersville-truss-bridge':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'weston-colored-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Weston_Colored_School%2C_Weston%2C_West_Virginia.jpg/960px-Weston_Colored_School%2C_Weston%2C_West_Virginia.jpg', 900, 1131, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Weston_Colored_School,_Weston,_West_Virginia.jpg', '2026-12-29', 'pin+name'),
+ 'weston-post-office':('', '2026-12-29', 'only neighbouring buildings', 3),
+}
