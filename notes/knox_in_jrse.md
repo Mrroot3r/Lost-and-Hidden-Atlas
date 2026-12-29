@@ -2,7 +2,7 @@
 
 ## What this batch is
 20 places in Vincennes, Wheatland, Bruceville, Edwardsport, Oaktown and nearby: Register listings and county-survey (IHSSI)
-sites rated Outstanding or Notable. Pins looked at on aerials of 2023 to 2025. 11 have a picture.
+sites rated Outstanding or Notable. Pins looked at on aerials of 2023 to 2025. 10 have a picture.
 Not checked: interiors; whether county bridges 45 and 165 are open to traffic; present owner of Shadowwood; hours of the
 Clark Memorial come from the National Park Service, "except some federal holidays". The Cannonball Bridge's owner is given
 two ways by two sources.
