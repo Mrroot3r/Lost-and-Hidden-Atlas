@@ -13,7 +13,10 @@ and none of barriers: ask buildings, tourism or pois with -g 'historic|ruins|mem
 The point printed for a building or any other outline is its MIDDLE; for a line, the vertex half way along. Until
 December 22, 2026 an outline gave the vertex half way round it, a corner, and a pin set from it landed 5 to 25 m off.
 Test: tools/osmnear_test.py."""
-import sys,math,re
+import os,sys,math,re
+BASE=os.environ.get('OSM_LAYERS_URL') or 'https://services6.arcgis.com/Do88DoK2xjTUCXd1/arcgis/rest/services/OSM_NA_%s/FeatureServer/0/query'      # the variable: for a test's stand-in
+class Refused(RuntimeError):
+    """the server answered, and the answer was an error"""
 LAYERS=('Railways','Highways','Waterways','Buildings','Amenities','Tourism','Trails','Water','Landuse','Leisure','Shops','POIs','Educational','Medical')      # what the server has as OSM_NA_<name> (asked December 22, 2026)
 ALIAS={'amenity':'Amenities','building':'Buildings','railway':'Railways','rail':'Railways','roads':'Highways','road':'Highways','highway':'Highways','waterway':'Waterways',
        'trail':'Trails','shop':'Shops','poi':'POIs','school':'Educational','schools':'Educational','education':'Educational'}
@@ -49,8 +52,24 @@ def words(rest):
     """the layers asked for: several may be given, apart or joined by commas ("buildings,tourism"); none means the usual four"""
     return [w for x in rest for w in re.split(r'[,\s]+',x) if w] or ['railways','highways','waterways','tourism']
 SKIP={'OBJECTID','osm_id','osm_version','osm_timestamp','osm_uid','osm_user','osm_changeset','Shape__Length','Shape__Area','source_transform','source_date','source_ref','attribution'}
-def main(a):
+def features(la,lo,m,ly,timeout=60):
+    """what the layer ly holds in the box m metres round a point, as [(metres off, (lat, lon), tags)]; raises when it cannot be asked"""
     import requests
+    dla=m/111320; dlo=m/(111320*math.cos(math.radians(la)))
+    r=requests.get(BASE%ly,params={'geometry':f'{lo-dlo},{la-dla},{lo+dlo},{la+dla}','geometryType':'esriGeometryEnvelope','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'*','returnGeometry':'true','outSR':4326,'geometryPrecision':5,'resultRecordCount':400,'f':'json'},timeout=timeout)
+    r.raise_for_status(); j=r.json()
+    if 'error' in j: raise Refused(j['error'].get('message') or 'error')
+    out=[]
+    for f in j.get('features',[]):
+        mid=centre(f.get('geometry'))
+        if not mid: continue
+        t={k:v for k,v in f['attributes'].items() if v not in (None,'',' ') and k not in SKIP}
+        out.append((math.hypot((mid[1]-la)*111320,(mid[0]-lo)*111320*math.cos(math.radians(la))),(mid[1],mid[0]),t))
+    return out
+def main(a):
+    try:
+        import signal; signal.signal(signal.SIGPIPE,signal.SIG_DFL)      # piped into head: stop quietly once the reader has enough, with no BrokenPipeError
+    except Exception: pass
     pat=None
     if '-g' in a:
         i=a.index('-g')
@@ -62,24 +81,17 @@ def main(a):
     la,lo=float(a[0]),float(a[1]); rest=a[2:]; m=500.0
     if rest and re.match(r'^\d+(\.\d+)?$',rest[0]): m=float(rest[0]); rest=rest[1:]
     words=globals()['words'](rest)
-    dla=m/111320; dlo=m/(111320*math.cos(math.radians(la)))
     for word in words:
         ly,own,why=layer(word)
         if not ly: print('##',word,'->',why); continue
-        u='https://services6.arcgis.com/Do88DoK2xjTUCXd1/arcgis/rest/services/OSM_NA_%s/FeatureServer/0/query'%ly
-        try:
-            j=requests.get(u,params={'geometry':f'{lo-dlo},{la-dla},{lo+dlo},{la+dla}','geometryType':'esriGeometryEnvelope','inSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'*','returnGeometry':'true','outSR':4326,'geometryPrecision':5,'resultRecordCount':400,'f':'json'},timeout=60).json()
+        try: found=features(la,lo,m,ly)
+        except Refused as e: print('##',word,'->',e); continue
         except Exception as e: print('##',word,'-> ERROR',str(e)[:80]); continue
-        if 'error' in j: print('##',word,'->',j['error'].get('message')); continue
         out=[]
-        for f in j.get('features',[]):
-            t={k:v for k,v in f['attributes'].items() if v not in (None,'',' ') and k not in SKIP}
+        for d,at,t in found:
             s=' '.join('%s=%s'%kv for kv in sorted(t.items()))
             if (pat and not pat.search(s)) or (own and not own.search(s)): continue
-            mid=centre(f.get('geometry'))
-            if not mid: continue
-            d=math.hypot((mid[1]-la)*111320,(mid[0]-lo)*111320*math.cos(math.radians(la)))
-            out.append((d,'%.5f,%.5f'%(mid[1],mid[0]),s[:230]))
+            out.append((d,'%.5f,%.5f'%at,s[:230]))
         print('##',word,':',len(out),'feature(s) within',int(m),'m'+(' matching' if pat or own else ''))
         for d,p,s in sorted(out)[:40]: print('  %4d m  %s  %s'%(d,p,s))
 if __name__=='__main__': main(sys.argv[1:])

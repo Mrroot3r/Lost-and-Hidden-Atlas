@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bank-of-mitchell-building':('', '2026-12-29', 'no picture of this place among the results', 3),
+ 'bedford-downtown-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Soo_Line_Station_P5250476.jpg/960px-Soo_Line_Station_P5250476.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Soo_Line_Station_P5250476.jpg', '2026-12-29', 'far'),
+ 'bedford-elks-lodge':('', '2026-12-29', 'no picture of this place among the results', 3),
+ 'county-bridge-139-saddle-barn-road':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'county-bridge-198-lawrence-county':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dunn-memorial-temple-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Downtown_Bedford%2C_Indiana.jpg/960px-Downtown_Bedford%2C_Indiana.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Downtown_Bedford,_Indiana.jpg', '2026-12-29', 'pin'),
+ 'gaussin-house-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Constant_Gaussin_House.jpg/960px-Constant_Gaussin_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Constant_Gaussin_House.jpg', '2026-12-29', 'pin+name'),
+ 'green-hill-cemetery-bedford':('', '2026-12-29', 'only houses nearby and another Green Hill Cemetery', 3),
+ 'indiana-limestone-company-building-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Indiana_Limestone_Company_Building%2C_Bedford.jpg/960px-Indiana_Limestone_Company_Building%2C_Bedford.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Indiana_Limestone_Company_Building,_Bedford.jpg', '2026-12-29', 'pin+name'),
+ 'jacob-finger-methodist-church-mitchell':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-guthrie-memorial-church-tunnelton':('', '2026-12-29', 'no picture of this place among the results', 3),
+ 'lawrence-county-courthouse-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Lawrence_County_Courthouse_in_Bedford%2C_northern_front_and_eastern_side.jpg/960px-Lawrence_County_Courthouse_in_Bedford%2C_northern_front_and_eastern_side.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lawrence_County_Courthouse_in_Bedford,_northern_front_and_eastern_side.jpg', '2026-12-29', 'pin+name'),
+ 'lawrence-county-jail-bedford':('', '2026-12-29', "only neighbours and other counties' jails", 3),
+ 'madden-school-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Madden_School_in_Bedford.jpg/960px-Madden_School_in_Bedford.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Madden_School_in_Bedford.jpg', '2026-12-29', 'name'),
+ 'mitchell-opera-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Mitchell_Opera_House_in_2022.jpg/960px-Mitchell_Opera_House_in_2022.jpg', 900, 600, 'Indiana Courts', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Mitchell_Opera_House_in_2022.jpg', '2026-12-29', 'name'),
+ 'monon-station-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Monon_Station_P5250480.jpg/960px-Monon_Station_P5250480.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Monon_Station_P5250480.jpg', '2026-12-29', 'name'),
+ 'norton-mansion-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/C.S._Norton_Mansion.jpg/960px-C.S._Norton_Mansion.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:C.S._Norton_Mansion.jpg', '2026-12-29', 'pin+name'),
+ 'otis-park-band-shell-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Otis_Park_Band_Shell%281939%29.jpg/960px-Otis_Park_Band_Shell%281939%29.jpg', 900, 625, 'Figmig', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Otis_Park_Band_Shell(1939).jpg', '2026-12-29', 'loose'),
+ 'ragsdale-house-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/William_A._Ragsdale_House%2C_front.jpg/960px-William_A._Ragsdale_House%2C_front.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_A._Ragsdale_House,_front.jpg', '2026-12-29', 'pin+name'),
+ 'st-vincent-de-paul-church-bedford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/St._Vincent_de_Paul_in_Bedford%2C_front_and_southern_side_horizontal.jpg/960px-St._Vincent_de_Paul_in_Bedford%2C_front_and_southern_side_horizontal.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._Vincent_de_Paul_in_Bedford,_front_and_southern_side_horizontal.jpg', '2026-12-29', 'pin+name'),
+ 'stalker-school-bedford':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'stone-city-bank-building-bedford':('', '2026-12-29', 'no picture of this place among the results', 3),
+}

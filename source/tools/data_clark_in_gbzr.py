@@ -1,0 +1,183 @@
+# December 29, 2026: Clark County, Indiana. Found through the National Register list (tools/gaps.py) and the state survey of
+# historic sites (IHSSI, county number 019). Sources: Register forms, survey report pages and their photographs, Wikipedia,
+# HMdb markers, the county masonic lodge's history page and a state Register summary. Pins: survey points and building
+# addresses checked on aerials dated 2022 to 2026. Interiors were not visited by any source unless the entry says so.
+from data_b import N
+from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
+def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
+BATCH={'key':'clark_in_gbzr','label':'Indiana: Clark County','added':'2026-12-29 14:17'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_clark_in_gbzr
+S='https://shaard.dnr.in.gov/printcountysurvey?snum='
+def SV(n): return L('Indiana Historic Sites and Structures Inventory: survey %s'%n,S+n)
+def NR(r,name): return L('National Register of Historic Places: '+name,'https://npgallery.nps.gov/AssetDetail/NRIS/'+r)
+def H(t,m): return L('HMdb: '+t,'https://www.hmdb.org/m.asp?m=%s'%m)
+
+PLACES=[
+N('howard-home-steamboat-museum-jeffersonville','Howard Home (Howard Steamboat Museum)','Jeffersonville','in','mansion','standing',38.27827,-85.72536,'exact','open','walk','','1890',
+  'The mansion Edmunds J. Howard, son of the shipyard founder James Howard, built in 1890, designed by Drach and Thomas and much of it supervised by Arthur Loomis of Jeffersonville; many of the craftsmen came from the family yards. The Howards built riverboats from 1834 to 1941. A fire in March 1971 burned the roof and the upper floors, and the museum reopened in June 1972.',
+  'A big red brick late Victorian house with stained and leaded glass in its own block of lawn. Inside, the stair from the front hall is a copy of the stair on the riverboat J. M. White, built by the Howards in 1878, and the museum shows models of river boats and hull models (the 1973 Register form).',
+  'A mansion built by riverboat builders, with a steamboat staircase inside.',
+  'Run by the Howard Steamboat Museum at 1101 East Market Street. Its front page in December 2026 announced a winter closure, with tours arranged by email, and listed Saturdays 11 a.m. to 4 p.m. as the open hours; check before you go.',
+  [NR('73000031','Howard Home'),L('Howard Steamboat Museum','https://www.howardsteamboatmuseum.org/'),SV('019-305-58198')],
+  stars=4,brick='yes',hours='Saturdays 11 to 4; winter closure announced, tours by arrangement',arch='Drach & Thomas',archw='the Register record and form'),
+
+N('grisamore-house-jeffersonville','Grisamore House','Jeffersonville','in','house','standing',38.27154,-85.74063,'exact','view','walk','','1837',
+  'A brick double house on land that Wilson and David Grisamore bought in 1837. David Grisamore was a brick mason who helped found St. Paul\'s Episcopal Church. A fire damaged the house in 1981, and Historic Landmarks Foundation of Indiana was repairing it when it was listed in 1983.',
+  'Two and a half storeys on a raised basement, right on the sidewalk, with three giant Doric columns under a pediment, two front doors reached by curving stairs with iron railings, and a stepped brick cornice (the Register form). Interior not checked.',
+  'A Greek Revival double house with columns two storeys high.',
+  'At 111-113 East Chestnut Street; look from the street.',
+  [NR('83000119','Grisamore House'),SV('019-305-56592')],stars=3,brick='yes'),
+
+N('henry-french-house-jeffersonville','Henry French House','Jeffersonville','in','house','standing',38.28045,-85.72105,'exact','view','drive','','about 1832',
+  'The brick house of Henry French (1812 to 1878), an early shipbuilder who came to the area from Philadelphia by way of Cincinnati around 1829. The main block dates from about 1832 and the rear wing from about 1839. The Register form calls it the only property linked with the French shipbuilding family that survives.',
+  'A two-storey late Federal brick house that drops a basement storey toward the river, facing High Street, with two dormers and a small portico. Photographs of about 1988 show it painted white; in the survey photograph of about 2010 the brick is red behind heavy trees. Interior not checked.',
+  '',
+  'Private home on High Street in the old Port Fulton part of Jeffersonville; look from the street.',
+  [NR('89000772','French, Henry, House'),SV('019-305-58199')],stars=2,brick='yes'),
+
+N('spring-street-freight-house-jeffersonville','Spring Street Freight House (Big Four)','Jeffersonville','in','rail','standing',38.28015,-85.7465,'exact','view','drive','','about 1925',
+  'A wooden freight house put up about 1925 by the Cleveland, Cincinnati, Chicago and St. Louis Railway, the Big Four, whose lines were leased to the New York Central in 1930. It was used as shops after about 1970, and was restored in 2012.',
+  'A low frame building with a wide overhanging hip roof on brackets. A Fairbanks floor scale was set into the floor inside when the Register form was written in 2006. It stood boarded up in the survey photograph and was restored in 2012, painted green and cream (photographs from then). Its present use was not checked.',
+  'One of the last pieces of the Big Four railroad yard left in town.',
+  'At 1030 Spring Street; look from the street.',
+  [NR('07000209','Spring Street Freight House'),L('Wikimedia Commons: photograph of the restored freight house, 2012','https://commons.wikimedia.org/wiki/File:Exterior_-_South_Facade.jpg'),SV('019-305-58112')],stars=2,brick='no'),
+
+N('schimpffs-confectionery-jeffersonville','Schimpff\'s Candy Store','Jeffersonville','in','shop','standing',38.27273,-85.74134,'exact','open','walk','','about 1870',
+  'A commercial building of about 1870 on Spring Street, known in the state survey as Schimpff\'s Candy Store, part of the old main street of Jeffersonville.',
+  'A two-storey Italianate storefront of painted brick with arched windows over the shop, rated Outstanding by the state survey, which said it appeared unaltered. Interior not checked.',
+  'A candy shop in an 1870s storefront on the old main street.',
+  'A working candy shop at 347 Spring Street; hours were not checked.',
+  [SV('019-305-56281')],stars=3,brick='no',bcol='painted',hours='?'),
+
+N('st-augustine-church-jeffersonville','Saint Augustine Catholic Church','Jeffersonville','in','worship','standing',38.27346,-85.73804,'exact','view','walk','','1905',
+  'A Catholic church of 1905 in the Mission or Spanish Colonial Revival style, rated Outstanding by the state survey.',
+  'Red brick with stone trim, two towers with green copper domes, a rose window over the doors and leaded glass. Interior not checked.',
+  'Two copper-domed towers over downtown.',
+  'At 315 East Chestnut Street; look from the street. Mass times not checked.',
+  [SV('019-305-56615')],stars=3,brick='yes'),
+
+N('taylor-high-school-jeffersonville','Taylor High School (City School)','Jeffersonville','in','school','standing',38.27775,-85.74358,'exact','view','walk','','1891',
+  'Built in 1891 to teach Black children, grades 1 to 12, designed by Arthur Loomis, and named City School, later for Robert Frank Taylor, its principal for 40 years. It was remodelled in 1949 and renamed Wall Street School after desegregation in 1952 (the marker). It later stood boarded up, and in 2020 former students were pressing to save it (a local account).',
+  'Two storeys of red brick with a pediment reading City School over an arched entrance. The 2010 survey photograph shows the windows boarded; an aerial of February 2026 shows a new red roof. What it is used for now was not checked.',
+  'A segregation-era school that still stands.',
+  'At 821 Wall Street; look from the street. A historical marker stands there.',
+  [H('Taylor High School marker','206907'),L('The Hyphen: the history and legacy of Taylor High School','https://thehyphennews.com/2020/05/12/taylor-high-school-jeffersonville/'),SV('019-305-58062')],
+  stars=3,brick='yes',arch='Arthur Loomis',archw='the historical marker'),
+
+N('jeffersonville-quartermaster-depot','Jeffersonville Quartermaster Depot (Quartermaster Station)','Jeffersonville','in','industry','standing',38.2835,-85.74081,'exact','public','walk','','1871–1874',
+  'The Army\'s great supply depot for the Ohio Valley, designed by Quartermaster General Montgomery C. Meigs, with Frederick Law Olmsted helping, and opened in 1874. It made so many shirts, more than 700,000 in the First World War, that it was called the largest shirt factory in America. It closed in 1958, was a low-rent shopping center, lost much to fire in the early 1990s and was bought by the city and rebuilt around its old buildings in the 2000s. Sources differ on the year of the fire (1992 or 1993).',
+  'Red brick buildings with arched windows round a square, with a two-storey central building that houses city offices; shops and places to eat fill the rest.',
+  'An army fort of a warehouse that sewed shirts for two wars.',
+  'Open shopping square on East 10th Street; the city bought the depot and has offices in the central building (SoIN Tourism).',
+  [L('Wikipedia: Jeffersonville Quartermaster Depot','https://en.wikipedia.org/wiki/Jeffersonville_Quartermaster_Depot'),L('SoIN Tourism: Southern Indiana unearthed, the Quartermaster Depot','https://www.gosoin.com/blog/post/southern-indiana-unearthed-quartermaster-depot/')],
+  stars=3,brick='yes',arch='Montgomery C. Meigs',archw='Wikipedia and SoIN Tourism'),
+
+N('big-four-bridge-jeffersonville','Big Four Bridge','Jeffersonville','in','bridge','standing',38.2698,-85.7416,'area','public','walk','','1888–1895; rebuilt 1928–1929',
+  'A railroad bridge of six truss spans, 2,525 feet long, over the Ohio River to Louisville, finished in 1895 by the Louisville and Jeffersonville Bridge Company and rebuilt larger in 1928 and 1929. Thirty-seven people died building it. Trains stopped in 1968 and the approaches were torn down in the 1970s, so it was called the Bridge That Goes Nowhere, until it reopened for walkers and cyclists in 2013.',
+  'The great steel trusses over the river, walked from either bank by spiral or long ramps.',
+  'A dead railroad bridge you can now walk across to another state.',
+  'Public walking and cycling bridge. On the Indiana side the ramp starts at Big Four Station park in Jeffersonville; hours and parking were not checked.',
+  [W('Big Four Bridge')],stars=4,brick='no',th=[38.27083,-85.74189],thn='Big Four Station park, Jeffersonville'),
+
+N('colgate-clock-indiana-state-prison-clarksville','Colgate Clock and the old Indiana State Prison South','Clarksville','in','jail','standing',38.2748,-85.75379,'site','view','drive','','1847; factory 1921–1924',
+  'The state prison for southern Indiana opened here in 1847 and later became a reformatory. After a fire in 1919 the state moved the inmates to Pendleton and sold the buildings to Colgate, which turned them into a soap works, using prisoners for the conversion. In 1924 the company hung its 40-foot clock, made by Seth Thomas, on the roof, moved from Jersey City. Colgate left in 2008. A redevelopment called Clockworks, with hotels and a conference center, was announced in May 2026.',
+  'Long red brick ranges with tall windows under the giant clock, seen from across the river in Louisville. The site is closed private property waiting for redevelopment.',
+  'One of the largest clocks in the world, on an old state prison.',
+  'Private redevelopment site on South Clark Boulevard; look from the public street.',
+  [W('Colgate Clock (Indiana)'),L('WFIU: Clockworks development plan unveiled for former Colgate site','https://www.ipm.org/news/2026-05-14/clockworks-development-plan-unveiled-for-former-colgate-site-in-clarksville'),SV('019-446-60001')],
+  stars=4,brick='yes'),
+
+N('m-fine-and-sons-building-jeffersonville','M. Fine & Sons Building','Jeffersonville','in','industry','standing',38.2770,-85.74515,'exact','view','drive','','about 1925; addition about 1939',
+  'The local plant of M. Fine & Sons, a Louisville maker of men\'s shirts, jeans and wool trousers, which employed hundreds of people here for nearly twenty years. The three-storey part is thought to date from about 1925 and a two-storey wing from about 1939; the exact sequence is uncertain.',
+  'Plain red brick on a steel frame with large banks of many-paned steel windows. Its present use was not checked.',
+  '',
+  'Look from the street.',
+  [NR('100005505','M. Fine & Sons Building'),L('Indiana DNR: National Register listings, April to October 2020','https://www.in.gov/dnr/historic-preservation/files/hp_NR1120.pdf')],
+  stars=2,brick='yes'),
+
+N('queen-city-lime-kiln-sellersburg','Queen City lime kiln','Sellersburg','in','industry','ruins',38.35687,-85.70988,'site','ask','walk','','about 1860',
+  'A lime kiln of about 1860 that the state survey lists as the Sable and Gilmore Mill lime kiln, or Queen City Mill kiln. A two-bay addition was built on its south end, and it could make 600 barrels of lime a day, each of 90 pounds. The survey marked it endangered by suburban development.',
+  'Six brick arches along the east side and tall brick-lined kiln shafts open to the sky (the survey of about 2010), hidden in a patch of woods. A structure still shows at the spot on the laser ground map.',
+  'A big kiln with six arches, swallowed by woods.',
+  'Private ground north of Utica-Sellersburg Road; ask the owner before going in.',
+  [SV('019-305-45059')],stars=3,brick='some'),
+
+N('belknap-lime-kilns-sellersburg','Belknap Kilns','Sellersburg','in','industry','ruins',38.38629,-85.74407,'site','ask','walk','','about 1840',
+  'A long bank of stone lime kilns, added to over the years, dated by the state survey to about 1840. The survey counted five brick-arched openings, four stone-arched ones and three fallen kilns, and marked the site endangered by neglect.',
+  'A tall cut stone wall with arched kiln mouths, deep in trees. Interior not checked.',
+  'A stone wall of kilns as long as a building, lost in the woods.',
+  'Private ground east of East Utica Street; ask the owner before going in.',
+  [SV('019-106-50026')],stars=3,brick='some'),
+
+N('county-bridge-17-new-washington','Abandoned truss bridge over East Fork of Silver Creek','New Washington','in','bridge','ruins',38.55867,-85.57985,'exact','view','walk','','about 1915',
+  'County Bridge Number 17, a steel truss of about 1915 that once carried the Nabb to New Washington road over the East Fork of Silver Creek. The road has since moved, leaving the bridge at the end of a grassy lane.',
+  'A rusting through truss with the old lane running up to it, rated Outstanding by the survey; the bridge still showed on an aerial of February 2022.',
+  'A forgotten steel bridge at the end of a green lane.',
+  'Back a lane on the south side of the Nabb to New Washington road; the lane may be private, so look from the road or ask first.',
+  [SV('019-462-05041')],stars=3,brick='no'),
+
+N('new-washington-1894-school','1894 New Washington school and Masonic hall','New Washington','in','school','standing',38.56347,-85.53726,'exact','view','drive','','1894',
+  'Washington Township finished this school in 1894, and New Washington\'s Masonic lodge paid 400 dollars to fit out the third floor as its hall. The school was also called the New Washington Normal School. After the township built a new school, the lodge bought this one, remodelled it by 1930 and ran a theater on the ground floor, made into a banquet hall in 1954 (the lodge\'s history).',
+  'Tall red brick with a bell tower and steep gables, beside the town water tower. A restaurant called the 1894 Lodge has used it; whether it is open now was not checked.',
+  'A schoolhouse that became a lodge hall and a theater.',
+  'At 409 East Main Street; look from the street.',
+  [SV('019-462-06008'),L('New Washington Lodge 167: lodge history','http://www.mastermason.com/NWMasonsOnline/lodgehistory.html')],
+  stars=3,brick='yes'),
+
+N('new-market-presbyterian-church','New Market Presbyterian Church','New Market','in','worship','standing',38.53575,-85.61749,'exact','view','drive','','1874',
+  'A country church of 1874 in a mix of Greek Revival and Italianate, rated Outstanding by the state survey.',
+  'A white frame church with heavy brackets under the eaves and a square bell tower with a moon and star medallion on each side, beside a small cemetery. Interior not checked.',
+  'A white country church with moons and stars on its bell tower.',
+  'At 11207 New Market Road; look from the road.',
+  [SV('019-462-12001')],stars=2,brick='no'),
+
+N('old-borden-tavern-museum','Old Borden Tavern and Borden Museum','Borden','in','tavern','standing',38.46771,-85.94585,'exact','view','drive','','1819; 1900',
+  'William W. Borden\'s mother kept a tavern here from 1824 to 1851. In 1900 Borden, who had made a fortune in silver mines, put up a museum for his geological collection and built the 1819 tavern into it as a memorial to his parents (the marker). His collection later went to the Field Museum in Chicago, and the school he founded next door, the Borden Institute, was razed in the 1980s.',
+  'A red brick hall with tall round-arched windows and a round one, on a stone base. It has been used as a community center; interior not checked.',
+  'A frontier tavern folded into a silver miner\'s museum.',
+  'At Main Street and Borden Ridge Road; look from the street.',
+  [H('Old Borden Tavern and Borden Museum marker','74116'),L('Borden, Indiana: history','https://bordenindiana.com/history.html'),SV('019-059-21028')],
+  stars=3,brick='yes'),
+
+N('watson-house-charlestown','Ward Watson House','Charlestown','in','house','standing',38.44544,-85.66092,'exact','view','drive','','about 1900',
+  'The house Ward Watson, a lawyer, state senator and later an appellate judge, had built about 1900. After his wife died in 1911 it was locked up and stood empty until after his death in 1932.',
+  'A two-storey white frame house with bevelled front corners, a columned porch with dentil trim and a large dormer; the Register form calls it the best example of its mix of Colonial Revival and Queen Anne in Charlestown. Interior not checked.',
+  '',
+  'Private home at 1015 Water Street; look from the street.',
+  [NR('83000051','Watson House'),SV('019-106-36017')],stars=2,brick='no'),
+
+N('abbott-holloway-house-bethlehem','Abbott-Holloway House','Bethlehem','in','house','standing',38.53802,-85.42124,'site','view','drive','','about 1830',
+  'A brick house believed to have been built about 1830 by Asa Abbott, who kept a store in the north wing and was named postmaster in 1835. Bethlehem was then a steamboat landing and ferry town where many settlers from the south came into Indiana. The house was bought in 1988 to be a bed and breakfast.',
+  'A long two-storey Federal brick house with paired end chimneys and a brick dentil cornice, facing the Ohio River, with sheds, a privy and a mid-19th-century barn.',
+  'A river-town house that looks out over the Ohio.',
+  'Private property on Walnut Street; look from the road. Whether it still takes guests was not checked.',
+  [NR('94001129','Abbott-Holloway Farm'),SV('019-047-01005')],stars=2,brick='yes'),
+
+N('silver-creek-baptist-church-clark','Silver Creek Baptist Church (Brick Church)','Memphis','in','worship','standing',38.4397,-85.745,'exact','view','drive','','1861',
+  'A Baptist congregation organised on November 22, 1798, on Owens Creek east of where Charlestown now is, moved to a log church here in 1804 and built a brick one in 1824 (a historical sketch read in 1885). The state survey dates the present brick building to 1861.',
+  'A plain red brick box with gable returns, its side windows boarded in the survey photograph, standing in a cemetery of old stones.',
+  'A plain brick church and old graves from one of Indiana\'s earliest congregations.',
+  'On Brick Church Road; the cemetery is in use, so go quietly.',
+  [SV('019-106-35003'),L('USGenNet: Silver Creek Church, a historical sketch of 1885','https://usgennet.org/usa/in/county/clark/pioneer.htm')],stars=2,brick='yes'),
+]
+PIN_NOTES={
+ 'howard-home-steamboat-museum-jeffersonville':'State survey point, on the house on the February 2026 aerial.',
+ 'grisamore-house-jeffersonville':'State survey point, on the brick roof on the February 2026 aerial.',
+ 'henry-french-house-jeffersonville':'State survey point, on the house among trees on the February 2026 aerial.',
+ 'spring-street-freight-house-jeffersonville':'State survey point, on the building on the February 2026 aerial.',
+ 'schimpffs-confectionery-jeffersonville':'State survey point moved about 12 m west off Spring Street onto the storefront row.',
+ 'st-augustine-church-jeffersonville':'State survey point, on the church on the February 2026 aerial.',
+ 'taylor-high-school-jeffersonville':'State survey point, on the building on the February 2026 aerial.',
+ 'jeffersonville-quartermaster-depot':'On the central depot building as the February 2026 aerial shows it.',
+ 'big-four-bridge-jeffersonville':'On the trusses at the Indiana bank, from the February 2026 aerial.',
+ 'colgate-clock-indiana-state-prison-clarksville':'State survey point on the prison building, on the February 2026 aerial.',
+ 'm-fine-and-sons-building-jeffersonville':'National Register point, on a brick block on the February 2026 aerial; not confirmed by a photograph.',
+ 'queen-city-lime-kiln-sellersburg':'State survey point, in woods; the laser ground map shows a rectangular cut and wall at the spot.',
+ 'belknap-lime-kilns-sellersburg':'State survey point, in woods on the February 2026 aerial.',
+ 'county-bridge-17-new-washington':'State survey point; the truss shows over the creek on the February 2022 aerial.',
+ 'new-washington-1894-school':'State survey point, on the building on the June 2025 aerial.',
+ 'new-market-presbyterian-church':'State survey point, on the church on the February 2022 aerial.',
+ 'old-borden-tavern-museum':'State survey point, on the building on the April 2023 aerial.',
+ 'watson-house-charlestown':'State survey point, on the house on the September 2023 aerial.',
+ 'abbott-holloway-house-bethlehem':'State survey point, on the house on the November 2022 aerial.',
+ 'silver-creek-baptist-church-clark':'State survey point, on the church on the February 2026 aerial.',
+}

@@ -23,7 +23,13 @@ TRIES = 2      # how many sessions may find a place's page shut before the place
 # that has failed this many times in all (behind a robot check, or gone) is left alone, or that job, run every hour, would go on
 # drawing the same shut pages and its pile could never run dry (December 21, 2026).
 LAST = TRIES + 2
-_FAILED = re.compile(r"(?<![\d,.])(?:40[1379]|429|50[0234])(?![\d,]|\.\d| (?:[A-Z][a-z]+ )?(?:Street|St\b|Avenue|Ave\b|Road|places|rows))"
+# A number such as 403 or 500 is a page's error code only when the words say it as one ("answered 403", "a 500 from the site",
+# "403 Forbidden"). Until December 27, 2026 the bare number was enough, and an outcome that told of a hall seating 500, a lot at
+# 500 Main or a farm of 403 acres was refused as a page that would not open.
+_CODE = r"(?:40[1379]|429|50[0234])"
+_NOT_A_COUNT = r"(?![\d,]|\.\d| (?:dollars|feet|foot|acres|seats|people|men|miles|yards|pounds|tons|places|rows|years|members|students|volumes|books|spindles|looms|(?:[A-Z][a-z]+ )?(?:Street|St\b|Avenue|Ave\b|Road)))"
+_FAILED = re.compile(r"(?:\b(?:answer(?:ed|s|ing)?|g[ao]ve|gives?|giving|return(?:ed|s|ing)?|got|gets|getting|sent|sends|said|says|status|code|errors?|refus(?:ed|es|ing)|fail(?:ed|s|ing))(?:,| with| back)?(?: an?| the| only| a plain| me| us)? |[:(] ?)" + _CODE + _NOT_A_COUNT +
+                     r"|(?<![\d,.$#])" + _CODE + r"(?= (?:errors?|from|twice|again|each time|every time|both times|three times|on (?:every|each|both)|response|status|\())"
                      r"|\b(?:would|did|does)(?: not|n.t) (?:open|load|answer|respond)"
                      r"|\b(?:could|can)(?: not|n.t|not) (?:be )?(?:open|read|reach|fetch|load)"
                      r"|\bconnection (?:was )?(?:reset|refused)|\breset the connection|\btim(?:ed|es|e|ing)[ -]?out\b"
@@ -32,9 +38,15 @@ _FAILED = re.compile(r"(?<![\d,.])(?:40[1379]|429|50[0234])(?![\d,]|\.\d| (?:[A-
                      r"|\brate[- ]?limit|\btoo many requests\b|\bnot (?:be )?opened\b|\bHTTP (?:error )?[45]\d\d\b", re.I)
 
 
+# The short way sessions write it: the site's name, the code, and a stop ("Wikipedia 429; the record gave no text", "NPS form 504").
+# The word before the number says which it is: a site or a page, or a count, a road or a house ("seats 500.", "Route 403,", "NY 403.").
+_SHORT = re.compile(r"([A-Za-z][\w.'-]*)\)? " + _CODE + r"(?=[;,.)]|\s*$)")
+_COUNTS = set('about some nearly almost over under around roughly approximately circa c of for at to than from between through by in with and or the a an was were is are seats seated seating holds held housed numbered number no lot cost paid sold weighs weighed room rooms building pier route highway interstate road box suite unit apartment mile milepost elevation population pop capacity id item p pp vol volume'.split())
 def failed(text):
     """do these words say that a page would not open (so the look was never really made)?"""
-    return bool(_FAILED.search(str(text or '')))
+    t=str(text or '')
+    if _FAILED.search(t): return True
+    return any(m.group(1).lower().rstrip('.') not in _COUNTS and not re.fullmatch(r'[A-Z]{2}',m.group(1)) for m in _SHORT.finditer(t))
 
 
 def kind(how):

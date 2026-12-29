@@ -1,0 +1,198 @@
+# December 29, 2026: Grant and Pendleton Counties, West Virginia. Places found in the state historic property survey (the
+# forms for both counties), the National Register and Wikipedia; Fort Mulligan from the American Battlefield Trust and the
+# Historical Marker Database. Pins set on the state's leaf-off aerial pictures. Interiors were not visited by any source
+# unless an entry says so.
+from data_b import N
+from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
+def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
+BATCH={'key':'grant_wv_sgpf','label':'West Virginia: Grant and Pendleton Counties','added':'2026-12-29 08:38'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_grant_wv_sgpf
+
+def S(form,by):
+    return L('West Virginia historic property inventory form %s (%s)'%(form.split('_')[0],by),'https://mapwv.gov/shpo/docs/PDFs/ArchitecturalSites/%s.pdf'%form)
+def NR(ref):
+    return L('National Register of Historic Places: file %s'%ref,'https://npgallery.nps.gov/AssetDetail/NRIS/%s'%ref)
+
+PLACES=[
+N('the-manor-petersburg','The Manor (Hutton Farm)','Petersburg','wv','mansion','standing',39.01024,-79.12773,'exact','view','drive','','c. 1830',
+  'A brick farmhouse in the Greek Revival style, built about 1830 on the farm of Peter and Jesse Hutton. It is L-shaped, with a two-story portico on four square columns under a pediment. It was listed on the National Register in 1975.',
+  'The brick house with its tall columned front, and a group of log outbuildings around it. The nomination lists an outside kitchen, a meat house, a slave house, a loom shed and a still house among them, some moved here from nearby.',
+  'An 1830s brick house with its old log outbuildings still around it.',
+  'A private farm. Look from the public road and do not enter the property.',
+  [W('The Manor (West Virginia)'),NR('75001886')],
+  brick='yes',stars=3),
+
+N('noah-snyder-farm','Noah Snyder Farm','Lahmansville','wv','farm','standing',39.10999,-79.09876,'exact','view','drive','','c. 1853–1870',
+  'Three log houses joined into one farmhouse. Lemuel Vance built a four-room log house here about 1853; Noah Snyder bought the farm in 1856, moved in a two-room log house and an early log kitchen, and by about 1870 had them all under one roof. The house was a stopping place for travellers on the road from Petersburg to Keyser until about 1910. It was listed on the National Register in 1975.',
+  'A two-story hewn-log house with a metal roof and chimneys at both ends, set well back from the road among farm buildings. A 2012 state survey saw it with the weatherboard off and the daubed logs showing.',
+  'Three log houses made into one, once a stop for travellers.',
+  'A private farm about half a mile off the road behind fencing. Look from the public road and do not enter the property; trees hide much of it.',
+  [NR('75001885'),S('GT-0389','Mills Group, 2012')],
+  brick='some',stars=2),
+
+N('hermitage-inn-petersburg','Hermitage Inn (Cunningham Hotel)','Petersburg','wv','hotel','standing',38.99300,-79.12010,'exact','open','drive','','c. 1840',
+  'A two-story brick building put up about 1840, older than Grant County and the state of West Virginia. It has been an inn since 1881, when it was John and Mary Cunningham\'s hotel. A third story was added in the early 1900s. It is on the National Register (1986) and was renovated in 2021.',
+  'A tall painted brick front with a two-story porch on turned posts. A wagon shed, a storage cellar with a granary above it, a log stable and a smokehouse also belong to the property.',
+  'An inn since 1881 in a brick building from about 1840.',
+  'A working inn and taproom at 203 Virginia Avenue. Opening hours were not found. Street parking not checked.',
+  [W('Hermitage Motor Inn'),L('Hermitage Inn and Taphouse: its own page','https://hermitageinnwv.com/'),NR('86000776')],
+  brick='no',bcol='painted',hours='?',stars=3),
+
+N('rohrbaugh-cabin-smoke-hole','Rohrbaugh Cabin','Smoke Hole','wv','house','standing',38.95600,-79.24070,'exact','public','walk','','c. 1880',
+  'A hewn-log house built about 1880 in Smoke Hole, the narrow valley of the South Branch. The Rohrbaugh family farmed here until 1962. The Forest Service bought the land in 1971 and took off later additions; the house has stood empty since about 1972. It was listed on the National Register in 1993.',
+  'A two-story log house with a stone chimney and a tin roof, alone in a meadow. The nomination also lists a frame storage shed, a log animal pen, what is left of a stone springhouse and the bed of the old Smoke Hole road.',
+  'An empty two-story log house in a mountain meadow.',
+  'On Monongahela National Forest land beside Smoke Hole Road (County Route 28/11), about 3 miles south of its junction with WV 28/55. No parking lot or marked path was found; the house is about 200 metres off the road across the meadow. Leave everything as it is.',
+  [NR('93000490'),S('GT-0036','New South Associates, 2004')],
+  brick='no',stars=3),
+
+N('gormania-presbyterian-church','Gormania Presbyterian Church','Gormania','wv','worship','standing',39.29248,-79.34608,'exact','view','drive','','1888',
+  'A wooden Gothic Revival church built in 1888, the last church left from Gormania\'s early days; the town\'s Methodist church was destroyed by a tornado in 1927 and its Catholic church was moved away. A Sunday school wing was added in 1925. The congregation closed in the mid-1980s, and the United Methodists bought the building in 1994. It was listed on the National Register in 2005.',
+  'A small weatherboard church on a sandstone foundation, with a bell tower at the corner that carries a tall spire.',
+  'A wooden church with a tall corner spire in an old mill town.',
+  'A church on Mabis Avenue, now United Methodist. Look from the street; service times were not found.',
+  [NR('05001008')],
+  brick='no',stars=3),
+
+N('fort-mulligan','Fort Mulligan (Fort Hill)','Petersburg','wv','fort','traces',39.00090,-79.13940,'exact','public','walk','','1863',
+  'An earthwork fort built from August to December 1863 by Union troops under Colonel James A. Mulligan, on high ground above the roads and the South Branch. The garrison left on January 31, 1864, as Confederates under General Jubal Early approached, and Early reported that his men demolished the works. About 6 acres have been preserved since 1993.',
+  'Banks and ditches of the fort, about 700 by 400 feet, with a walking trail, signs and a monument. Most of the site can be managed in a wheelchair.',
+  'Civil War earthworks on a hill behind the hospital.',
+  'Preserved by the American Battlefield Trust with local partners. Park at Grant Memorial Hospital\'s west lot, off Route 55. Stay off the earthworks, no relic hunting, and only feet or wheelchairs on the trails.',
+  [L('American Battlefield Trust: Fort Mulligan','https://www.battlefields.org/visit/heritage-sites/fort-mulligan'),L('Historical Marker Database: Fort Mulligan','https://www.hmdb.org/m.asp?m=14518')],
+  th=[39.00115,-79.13845],thn='Grant Memorial Hospital, west parking lot',brick='no',stars=3),
+
+N('welton-log-house-petersburg','Welton Farm Log House','Petersburg','wv','house','standing',38.99372,-79.11001,'exact','view','drive','','c. 1800',
+  'A large two-story house of dovetailed logs on the Welton farm, dated by a 2012 state survey to about 1800, with a long rear wing. The surveyors thought it may qualify for the National Register.',
+  'Exposed logs, big stone chimneys at the gable ends, a porch hood on two tapered columns and a two-story rear wing with its own stone chimney.',
+  'A big old log house with three stone chimneys beside Route 220.',
+  'A private farm on Route 220 at Lunice Creek. Look from the road and do not enter the property.',
+  [S('GT-0008','Mills Group, 2012')],
+  brick='no',stars=3),
+
+N('williamsport-mill-lyons-mill','Williamsport Mill (Lyon\'s Mill)','Williamsport','wv','mill','standing',39.20203,-79.02830,'exact','view','drive','','c. 1882',
+  'A three-story frame mill built about 1882 into the hillside near Patterson Creek. The state survey calls it the Williamsport Mill, also known as Lyon\'s Mill.',
+  'A front-gabled wooden mill on a stone foundation with a metal roof, doors on the upper floors where grain was hoisted, and an open archway through the middle that splits it in two. A barn stands to the southeast.',
+  'A tall old mill with hoist doors and an arch through its middle.',
+  'On Patterson Creek Road. Ownership not checked; treat it as private and look from the road.',
+  [S('GT-0016','Mills Group, 2012')],
+  brick='no',stars=3),
+
+N('old-allegheny-church-brethren','Old Allegheny Church of the Brethren','Bismarck','wv','worship','standing',39.21248,-79.22546,'exact','view','drive','','1883',
+  'A plain country church of the Brethren. A sign over its door says 1883; one state survey dates it to 1883–1888 and another to about 1863. It was no longer used as a church when surveyed.',
+  'A white weatherboard church on a dry-laid cut-stone foundation, with a wide frieze and returning eaves, three windows down each side and, in 2010, plywood over them.',
+  'A bare white Brethren church on a mountain ridge.',
+  'On Grassy Ridge Road. Ownership not checked; look from the road.',
+  [S('GT-0062','Louis Berger Group, 2010, with earlier forms')],
+  stone='Old Allegheny Church of the Brethren 1883',stonew='the state survey form quotes the sign over the door',brick='no',stars=2),
+
+N('accident-school-bismarck','Accident School','Mount Storm','wv','school','standing',39.23575,-79.26020,'exact','view','drive','','c. 1880–1900',
+  'A one- or two-room country school from the last decades of the 1800s, known as the Accident School after the road and place where it stands.',
+  'A wooden school on a stone foundation with a brick chimney at the middle of the ridge, a tin roof, returns at the gable ends, a plank door and stone steps. Windows were boarded and it was in fair condition in 2016.',
+  'A weathered country schoolhouse at Accident.',
+  'At Bismarck Road and Accident School Road. Ownership not checked; look from the road.',
+  [S('GT-0343_Rev01','ERM, 2016')],
+  brick='some',stars=2),
+
+N('mount-carmel-church-patterson-creek','Mount Carmel Church','Old Arthur','wv','worship','standing',39.08106,-79.10985,'exact','view','drive','','1873',
+  'A brick country church dated 1873 by the sign in its gable, with a cemetery around it.',
+  'A front-gabled brick church with a red wash over the brick, two front doors with stained-glass transoms and tall nine-over-nine stained-glass windows down the sides, among rows of old gravestones. A small school building stands with it.',
+  'A two-door brick church of 1873 among its graves.',
+  'On Patterson Creek Road. Look from the road or walk respectfully in the cemetery; service times were not found.',
+  [S('GT-0400','Mills Group, 2012')],
+  stone='Mt. Carmel Church 1873',stonew='the state survey form quotes the sign in the gable',brick='no',bcol='painted',stars=2),
+
+N('st-pauls-stone-church-patterson-creek','St. Paul\'s Stone Church (Christ Church)','Williamsport','wv','worship','standing',39.18928,-79.04267,'exact','view','drive','','1869',
+  'A fieldstone Gothic Revival church, now St. Paul\'s United Methodist. A stone set in the gable reads "Christ Church AD 1869". A state survey in 2011 called it a rare surviving example of a late 19th-century Gothic stone church in Grant County.',
+  'A one-story stone church with two front doors under a porch, pointed-arch windows in the gable around the date stone, and stone chimneys on both sides. A small frame building and two outhouses stand behind it.',
+  'A small stone Gothic church with its date set in the gable.',
+  'On Patterson Creek Road. A church; look from the road. Service times were not found.',
+  [S('GT-0115','Louis Berger Group, 2011')],
+  stone='Christ Church AD 1869',stonew='the state survey form quotes the stone in the gable',brick='no',stars=3),
+
+N('upper-tract-presbyterian-church','Upper Tract Presbyterian Church','Upper Tract','wv','worship','standing',38.79083,-79.28315,'exact','view','drive','','1904',
+  'Built in 1904 by Eugene Keister, a Pendleton County master builder, to replace a log church about a mile south. The Pendleton County Historical Society calls it by far his most outstanding public building in the county. He cut the trim and shingles with a foot-powered jigsaw, and many people asked him to copy them on their houses.',
+  'A Gothic Revival wooden church with Queen Anne trim: a three-story corner bell tower with ten pointed arches and a pyramid roof, fish-scale and diamond shingles in the gable, and a woodshed behind. The 40-inch bell was made in Toledo, Ohio. Inside, the survey describes chestnut oak beadboard and pews from the earlier log church.',
+  'A tall-towered Gothic church with fancy shingle work.',
+  'Beside US 220 in Upper Tract. Look from the road; whether it is in use was not checked.',
+  [S('PD-0113','Pendleton County Historical Society, 2008')],
+  builder='Eugene Keister',archw='state survey form PD-0113 (Pendleton County Historical Society, 2008)',brick='some',stars=3),
+
+N('mount-zion-lutheran-church-dahmer','Mount Zion Lutheran Church at Dahmer','Franklin','wv','worship','standing',38.55624,-79.34140,'exact','view','drive','','1913',
+  'Built in 1913 by the Reverend A. E. Krause and his community, on the site of an earlier log church and school. Krause made the altar and furniture himself. The doors closed in 1980, and a preservation association has kept the church since, with a reunion service each August. A forest fire in 2024 damaged it with fire, water and smoke; it was repaired and repainted that year.',
+  'A white clapboard church with pointed-arch windows, a metal roof, a steeple bell tower and a brick chimney, on a stone foundation among cedars and pines. The altar inside was made by the builder.',
+  'A white mountain church that neighbours saved from a forest fire.',
+  'On Capito Hill Road in the Dahmer community. The preservation association looks after it; look from the road unless a service or reunion is on.',
+  [S('PD-0526_Rev01','2025')],
+  builder='A. E. Krause',archw='state survey form PD-0526 (2025 revision) names the Reverend A. E. Krause and the community as builders',brick='some',stars=2),
+
+N('propst-school-dahmer','Propst School at Dahmer','Franklin','wv','school','standing',38.55596,-79.34160,'exact','view','drive','','1913',
+  'A one-room school built in 1913 beside Mount Zion church. It served children, mostly of German descent, until about 1944, then became the church\'s Sunday school; it was also a voting place and community hall. It came through the 2024 forest fire undamaged and was repainted in 2025.',
+  'A small white clapboard school on a stone foundation with a stone chimney, and a one-hole outhouse behind. The 2025 survey says the desks, recitation bench, stove, blackboard and books are still inside, as if the pupils had just left for recess.',
+  'A one-room school still furnished inside.',
+  'Privately owned, beside Mount Zion church on Capito Hill Road. Look from the road and ask before going any closer.',
+  [S('PD-0527_Rev01','2025')],
+  brick='no',stars=3,apart='mount-zion-lutheran-church-dahmer: a separate school building beside the church'),
+
+N('propstburg-school','Propstburg School','Brandywine','wv','school','standing',38.60256,-79.25760,'exact','view','drive','','c. 1890',
+  'A one-room school used from about 1890 until 1941, when it joined the Brandywine school. It stands within the grounds of the Old Propst Church.',
+  'A white clapboard schoolhouse on a fieldstone foundation with a tin roof, a small louvred cupola with a pyramid roof on the ridge and six-over-six windows.',
+  'A small white school with a cupola beside an old church.',
+  'County Route 21/9 south of Brandywine. Ownership not checked; look from the road.',
+  [S('PD-0041-0002','West Virginia Division of Highways, 2003')],
+  brick='no',stars=2),
+
+N('circleville-gristmill','Circleville Gristmill','Circleville','wv','mill','standing',38.66745,-79.49563,'exact','view','drive','','c. 1860',
+  'A three-story gristmill from about 1860, across the river from Route 28. A state survey in 2011 thought it might be significant on its own or as part of a Circleville district.',
+  'A tall wooden building with a steep gable roof and returns, doors in the middle of the front on every floor and windows each side of them, on a stone foundation.',
+  'A tall three-story mill across the river.',
+  'Across the river from Route 28. Look from the road; ownership not checked.',
+  [S('PD-0384','Skelly and Loy, 2011')],
+  brick='no',stars=3),
+
+N('dolly-ridge-log-house','Dolly Ridge Log House','Dolly Ridge','wv','house','standing',38.72216,-79.40658,'exact','ask','drive','','c. 1850',
+  'A two-story log house from about 1850, recorded as abandoned by a 2011 state survey.',
+  'A log house with a very large stone chimney and a one-story log wing behind, with a cellar house and two log barns.',
+  'An abandoned log homestead with its log barns.',
+  'On private land near county route 9/7. Ask the owner before going onto the property; do not enter the buildings.',
+  [S('PD-0264','Skelly and Loy, 2011')],
+  brick='no',stars=3),
+
+N('dolly-ridge-log-church','Dolly Ridge Log Church','Dolly Ridge','wv','worship','standing',38.72509,-79.40274,'exact','ask','drive','','c. 1860',
+  'A log building from about 1860 that a 2011 state survey thought may once have been a church. It stands near a marker for the grave of John Dolly (Dahle).',
+  'A two-story building, the first floor of logs and the second framed with boards, a door in the middle of the gable end and no windows left.',
+  'A windowless log building that may have been a church.',
+  'On private land near county route 9/7. Ask the owner before going onto the property; do not enter the building.',
+  [S('PD-0267','Skelly and Loy, 2011')],
+  conf='mixed',brick='no',stars=2),
+
+N('seneca-rocks-hill-schoolhouse','Hillside Schoolhouse near Seneca Rocks','Seneca Rocks','wv','school','standing',38.91033,-79.32264,'exact','view','drive','','c. 1890',
+  'A frame schoolhouse from about 1890, on the county road north of Seneca Rocks, recorded by a 2011 state survey.',
+  'A one-story front-gabled building with returns, a vestibule door between two old two-over-two windows, and six windows down the side, most of them gone in 2011.',
+  'An old empty schoolhouse on a hillside.',
+  'About 115 metres off county route 28/1. Ownership not checked; look from the road.',
+  [S('PD-0337','Skelly and Loy, 2011')],
+  brick='no',stars=2),
+]
+
+PIN_NOTES={
+ 'the-manor-petersburg':'The pin is on the house, seen on the state leaf-off aerial pictures.',
+ 'noah-snyder-farm':'The pin is on the house among the farm buildings, seen on the aerial pictures.',
+ 'hermitage-inn-petersburg':'The pin is on the inn on Virginia Avenue, seen on the aerial pictures.',
+ 'rohrbaugh-cabin-smoke-hole':'The Register point showed no building; the cabin was found in its meadow about 120 m northeast on the leaf-off aerial pictures.',
+ 'gormania-presbyterian-church':'The Register point is about 220 m north of the church; the pin is on the building whose spire casts its shadow on the aerial pictures.',
+ 'fort-mulligan':'The pin is on the earthworks, which show clearly on the leaf-off aerial pictures.',
+ 'welton-log-house-petersburg':'The pin is on the house by Route 220, seen on the aerial pictures.',
+ 'williamsport-mill-lyons-mill':'The pin is on the mill beside Patterson Creek, seen on the aerial pictures.',
+ 'old-allegheny-church-brethren':'The pin is on the church, seen on the aerial pictures.',
+ 'accident-school-bismarck':'The pin is on the school at the road junction, seen on the aerial pictures.',
+ 'mount-carmel-church-patterson-creek':'The pin is on the church by its cemetery, seen on the aerial pictures.',
+ 'st-pauls-stone-church-patterson-creek':'The pin is on the stone church, seen on the aerial pictures.',
+ 'upper-tract-presbyterian-church':'The pin is on the church beside US 220, seen on the aerial pictures.',
+ 'mount-zion-lutheran-church-dahmer':'The pin is on the church, seen on the aerial pictures.',
+ 'propst-school-dahmer':'The pin is on the school beside the church, seen on the aerial pictures.',
+ 'propstburg-school':'The pin is on the school near the Old Propst Church, seen on the aerial pictures.',
+ 'circleville-gristmill':'The pin is on the mill across the river from Route 28, seen on the aerial pictures.',
+ 'dolly-ridge-log-house':'The pin is on the house among its barns, seen on the aerial pictures.',
+ 'dolly-ridge-log-church':'The pin is on the building in the hollow, seen on the aerial pictures.',
+ 'seneca-rocks-hill-schoolhouse':'The pin is on the schoolhouse on the slope, seen on the aerial pictures.',
+}

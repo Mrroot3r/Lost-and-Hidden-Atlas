@@ -112,7 +112,7 @@ N('carteret-county-courthouse-beaufort-nc','Carteret County Courthouse','Beaufor
   links=[CO('carteret'), ['Carteret County courthouses history','https://beaufortartist.blogspot.com/2008/04/carteret-county-courthouses-history.html']],
   brick='yes', bcol='red', arch='Herbert Woodley Simpson', builder='Porter and Goodwin', archw='Courthouses.co'),
 
-N('carteret-county-courthouse-of-1796-beaufort-nc','Carteret County Courthouse of 1796','Beaufort','nc','gov','standing',34.71755,-76.66528,'area','open','drive','','1796',
+N('carteret-county-courthouse-of-1796-beaufort-nc','Carteret County Courthouse of 1796','Beaufort','nc','gov','standing',34.71774,-76.66499,'area','open','drive','','1796',
   'The oldest wooden courthouse left in North Carolina is one room. Colonel William Thomson, the county treasurer, saw it built in 1796, and it served for about forty years. Then it was moved across the street, sold for $170, and used as a doctor\'s office and a family\'s house until the local historical association took it in 1976 and moved it again, to the grounds where it stands now.',
   look='A one-story clapboard building restored to its first color, a brownish shade, and fitted up as a courtroom, where school classes put on mock trials. It is one of six old buildings on the site; the stout county jail of 1829 is another.',
   hook='A one-room courthouse that was a house for more than a century.',
@@ -376,7 +376,7 @@ PIN_NOTES={
  'caldwell-county-courthouse-lenoir':'Pin is on the front part facing the square; later additions are joined on behind.',
  'camden-county-courthouse-camden-nc':'Pin is on the courthouse, the middle roof of the three in a row beside the highway.',
  'carteret-county-courthouse-beaufort-nc':'Pin is on the courthouse roof, checked on the aerial picture.',
- 'carteret-county-courthouse-of-1796-beaufort-nc':'Pin is on the Beaufort Historic Site, at its street address on Turner Street. Several old buildings stand together there and the aerial does not show which is the courthouse, so ask at the visitor center.',
+ 'carteret-county-courthouse-of-1796-beaufort-nc':'On the lawn of the Beaufort Historic Site, east of Turner Street, with its small old buildings round it. The old county jail, another of those buildings, has its own pin a few steps away. Moved there on December 27, 2026: the pin had been about 45 m south-west, on the roof of a shop at the corner. The satellite picture does not show which of the buildings is the courthouse, so ask at the visitor center.',
  'catawba-county-courthouse-newton-nc':'Pin is on the courthouse roof, checked on the aerial picture.',
  'historic-clay-county-courthouse-hayesville':'Pin is on the courthouse, half hidden by trees on the north side of the square.',
  'cleveland-county-courthouse-shelby-nc':'Pin is on the courthouse roof, checked on the aerial picture.',

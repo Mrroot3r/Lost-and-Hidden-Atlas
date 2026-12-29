@@ -2,8 +2,9 @@
 """Test of tools/photo_inbox.py: the maintainer's side of "Add your photo".
    python3 tools/photo_inbox_test.py
 A stand-in receiver on this machine answers as the Google script does (a redirect to the answer), with made-up rows and pictures,
-a made-up repository and a made-up key list: nothing of anybody's is read, and Google is not asked."""
-import base64, hashlib, http.server, io, json, os, subprocess, sys, tempfile, threading
+a made-up repository and a made-up key list: nothing of anybody's is read, and Google is not asked.
+The same stand-in answers for the map layers and the address lookup that fetch asks what stands round the sending point."""
+import base64, hashlib, http.server, io, json, os, subprocess, sys, tempfile, threading, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from PIL import Image
 import photo_find as pf, sigrule as S
@@ -34,6 +35,16 @@ ROWS = [row(2, '2026-06-29T10:00:00Z', 'old-kiln-example', 'Old kiln', 42.0, -73
         row(4, WHEN, '', "'1850", 42.65, -73.76, '', 'f-pin', stranger['pub'], T, stranger['sigs'][0]),
         row(6, '2026-06-29T14:00:00Z', 'mill-race-example', 'Mill race', 42.2, -73.7, 'mrrooterBOTG', 'f-name')]                  # the owner's name typed by somebody whose phone is not his
 KEY = 'k' * 64; BIN = []; ANS = {}; ASKED = []
+# what stands round the made-up pin at 42.65, -73.76 (one degree of latitude is about 111 km: 0.0001 is 11 m)
+def box(lat, lon): return {'rings': [[[lon - 0.00002, lat - 0.00002], [lon - 0.00002, lat + 0.00002], [lon + 0.00002, lat + 0.00002], [lon + 0.00002, lat - 0.00002], [lon - 0.00002, lat - 0.00002]]]}
+def feat(g, **t): return {'attributes': dict(t, OBJECTID=1, osm_id2='1'), 'geometry': g}
+LAYER = {'Buildings': [feat(box(42.65036, -73.76), building='commercial', old_name='The Old Exchange'),
+                       feat(box(42.65018, -73.76), building='yes', name='Example Cottage', addr_housenumber='8', addr_street='Example Street', start_date='1890'),
+                       feat(box(42.65, -73.76030), building='yes'),
+                       feat(box(42.65, -73.75970), building='house', addr_housenumber='10')],
+         'POIs': [feat({'x': -73.76, 'y': 42.64991}, historic='yes', name='Example Watering Trough'), feat({'x': -73.76, 'y': 42.6501}, highway='crossing', crossing='zebra')]}
+REV = {'address': {'Match_addr': '8 Example St, Albany, New York, 12203', 'Addr_type': 'PointAddress'}, 'location': {'x': -73.76, 'y': 42.65018}}
+MAPS = {'layers': 'ok', 'rev': 'ok'}; LOOKED = []
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
@@ -45,9 +56,20 @@ class H(http.server.BaseHTTPRequestHandler):
         else: a = {'ok': False, 'why': 'words'}
         k = str(len(ANS)); ANS[k] = a; self.send_response(302); self.send_header('Location', '/echo?' + k); self.end_headers()      # as Google does: the answer is somewhere else
     def do_GET(self):
-        b = json.dumps(ANS.get(self.path.split('?')[-1], {'ok': False})).encode(); self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+        path, _, q = self.path.partition('?')
+        if path.startswith('/osm/') or path == '/rev':
+            LOOKED.append((path, dict(urllib.parse.parse_qsl(q)), dict(self.headers)))
+            mode = MAPS['rev' if path == '/rev' else 'layers']
+            if mode == 'down': self.send_response(503); self.send_header('Content-Length', '4'); self.end_headers(); self.wfile.write(b'busy'); return
+            if mode == 'refuse': a = {'error': {'code': 403, 'message': 'Token Required'}}
+            elif mode == 'none': a = {'error': {'code': 400, 'message': 'Cannot perform query. Invalid query parameters.', 'details': ['Unable to find address for the specified location.']}}
+            elif path == '/rev': a = REV
+            else: a = {'features': LAYER.get(path.split('/')[2].replace('OSM_NA_', ''), [])}
+        else: a = ANS.get(q or path, {'ok': False})
+        b = json.dumps(a).encode(); self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
-ENV = dict(os.environ, PHOTO_TO='http://127.0.0.1:%d/exec' % srv.server_address[1], PHOTO_IN=inn, OWNPHOTO_SITES=sites, OWNPHOTO_TOOLS=tools)
+ENV = dict(os.environ, PHOTO_TO='http://127.0.0.1:%d/exec' % srv.server_address[1], PHOTO_IN=inn, OWNPHOTO_SITES=sites, OWNPHOTO_TOOLS=tools,
+           OSM_LAYERS_URL='http://127.0.0.1:%d/osm/OSM_NA_%%s/query' % srv.server_address[1], REVERSE_URL='http://127.0.0.1:%d/rev' % srv.server_address[1])
 ENV.pop('PHOTO_KEY', None); OUT = []
 def run(*a, key=KEY):
     r = subprocess.run([sys.executable, os.path.join(HERE, 'photo_inbox.py')] + list(a) + ['--clone', repo], capture_output=True, text=True, env=dict(ENV, **({'PHOTO_KEY': key} if key else {})))
@@ -143,6 +165,40 @@ ok('a photo sent as a sign or plaque is listed as one, to be read for what it sa
 PICS['f-swap'] = jpeg((1, 2, 3)); ghost = sha(b'a picture that was never sent'); ROWS.append({'n': 8, 'v': ['2026-06-29T16:00:00Z', 'old-kiln-example', 'Old kiln', 42.0, -73.8, 'Swapper', 'p1', 'web 1', 5000, ghost, 'f-swap', '', '', '']})
 bad = ghost[:12]; run('list'); r = run('fetch', bad)
 ok('a file that is not the one its row means is refused, and nothing is saved', bool(bad) and r.returncode != 0 and 'NOT the one' in r.all and not os.path.exists(os.path.join(inn, bad + '.jpg')), r.all)
+# ---- what stands round the point a photo was sent from (the owner, December 26, 2026: he had only dropped a pin and sent, and whoever
+#      looked was given bare coordinates and could not tell which house it was).
+PICS['f-near'] = jpeg((15, 80, 200)); ROWS.append(row(11, '2026-07-01T09:00:00Z', '', 'Photo spot', 42.65, -73.76, 'Example Walker', 'f-near')); ID['f-near'] = sha(PICS['f-near'])[:12]
+run('list'); LOOKED.clear(); r = run('fetch', ID['f-near']); out = r.stdout
+ok('fetching lists the buildings round the point it was sent from, by name and street address', r.returncode == 0 and 'Example Cottage' in out and '8 Example Street' in out and 'The Old Exchange' in out and 'within 60 m' in out, r.all)
+ok('nearest first, each with how far off it is', 0 < out.find('Example Watering Trough') < out.find('Example Cottage') < out.find('The Old Exchange') and '  20 m N ' in out, out)
+# A live trial, December 27, 2026 (the owner: "sometimes you're shooting from across the street"): from 35 m off two Albany houses, on each
+# of four sides, the building was in the list every time and first in it only half the time, and the nearest street address was a
+# neighbour's in four tries of eight. So each line says which way the thing lies from the point, and the address says whose it is.
+import re as _re
+ok('and which way it lies from the point: the cottage to the north, the trough to the south, number 10 to the east', bool(_re.search(r'20 m N +"Example Cottage"', out)) and bool(_re.search(r'10 m S +"Example Watering Trough"', out)) and bool(_re.search(r' m E +number 10', out)), out)
+ok('the address is called what it is, the one nearest where the sender stood, with which way it lies', 'nearest street address to where the sender stood: 8 Example St, Albany, New York, 12203' in out and bool(_re.search(r'\(20 m N\)', out)), out)
+ok('and it warns that from across a street that is often a neighbour\'s, and that the picture decides', 'across a street' in out and 'picture decides' in out, out)
+ok('the address lookup asks for street addresses only, so that no business or practice, which may be a person\'s name, comes back', any(q.get('featureTypes') == 'PointAddress,StreetAddress' for p, q, h in LOOKED if p == '/rev'), [q for p, q, h in LOOKED if p == '/rev'])
+ok('a house with a number and no name is listed by its number', any('number 10' in l for l in out.split('\n')), out)
+ok('what has neither a name nor an address is counted, not listed: a crossing is not a building', '1 more building with no name or address' in out and 'crossing' not in out and 'zebra' not in out, out)
+ok('and the nearest street address is given', '8 Example St, Albany, New York, 12203' in out, out)
+b = [q for p, q, h in LOOKED if 'Buildings' in p]; x0, y0, x1, y1 = [float(v) for v in b[0]['geometry'].split(',')] if b else (0, 0, 0, 0)
+ok('asked about the row\'s own position, 60 m round it', bool(b) and abs((y0 + y1) / 2 - 42.65) < 1e-6 and abs((x0 + x1) / 2 + 73.76) < 1e-6 and abs((y1 - y0) / 2 * 111320 - 60) < 0.5, b)
+ok('nothing about the sender or the review key goes to the lookup', bool(LOOKED) and not any(w in json.dumps(LOOKED) for w in (KEY, 'Example Walker', ID['f-near'], sha(PICS['f-near']))), LOOKED)
+MAPS.update(layers='down', rev='down'); LOOKED.clear(); os.remove(os.path.join(inn, ID['f-near'] + '.jpg')); r = run('fetch', ID['f-near'])
+ok('with the lookup service down the photo is fetched all the same, and it says the lookup failed and how to ask again', r.returncode == 0 and os.path.exists(os.path.join(inn, ID['f-near'] + '.jpg')) and 'hash matches' in r.stdout and r.stdout.count('lookup failed') == 2 and 'osmnear.py 42.65 -73.76 60 buildings' in r.stdout and 'Traceback' not in r.all and 'LOOK' in r.stdout, r.all)
+ok('and a service that is down is asked once, not layer by layer', len([1 for p, q, h in LOOKED if p.startswith('/osm/')]) == 1, [p for p, q, h in LOOKED])
+MAPS.update(layers='refuse', rev='refuse'); r = run('fetch', ID['f-near'])
+ok('a service that refuses is a failed lookup too, not an empty answer', r.returncode == 0 and r.stdout.count('lookup failed') == 2 and 'Token Required' in r.stdout, r.all)
+MAPS.update(layers='refuse', rev='ok'); r = run('fetch', ID['f-near'])
+ok('the address still comes when only the map layers fail', r.returncode == 0 and r.stdout.count('lookup failed') == 1 and '8 Example St,' in r.stdout, r.all)
+MAPS.update(layers='ok', rev='none'); r = run('fetch', ID['f-near'])
+ok('where there is no street address it says so, and that is not a failure', r.returncode == 0 and 'no street address' in r.stdout and 'lookup failed' not in r.stdout and 'Example Cottage' in r.stdout and 'across a street' not in r.stdout, r.all)
+MAPS.update(layers='ok', rev='ok')
+PICS['f-nopos'] = jpeg((200, 80, 15)); ROWS.append(row(12, '2026-07-01T10:00:00Z', '', 'Photo spot', '', '', 'Example Walker', 'f-nopos')); ID['f-nopos'] = sha(PICS['f-nopos'])[:12]
+run('list'); LOOKED.clear(); r = run('fetch', ID['f-nopos'])
+ok('a row with no position is fetched with nothing looked up', r.returncode == 0 and not LOOKED and 'lookup failed' not in r.stdout, r.all)
+
 r = subprocess.run([sys.executable, os.path.join(HERE, 'ownphoto.py'), 'check', '--clone', repo], capture_output=True, text=True, env=ENV)
 ok('the folder of photographs passes its own check after all that', r.returncode == 0, r.stdout + r.stderr)
 leak = [p for root, _, fs in os.walk(d) for p in (os.path.join(root, f) for f in fs) if KEY.encode() in open(p, 'rb').read()]

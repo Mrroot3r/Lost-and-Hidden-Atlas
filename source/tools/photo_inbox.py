@@ -13,7 +13,11 @@
 
 list   the photos nobody has dealt with yet, the owner's own first (signed by his phone), then known contributors, then the rest.
 fetch  brings one picture to research/photos_in/<id>.jpg and says three things about it: that the file is the one its row means
-       (its hash), whose signature it carries if any, and what picture the place has now. Then LOOK at it with the Read tool.
+       (its hash), whose signature it carries if any, and what picture the place has now. Then it lists what stands within 60 m of
+       the point it was sent from: the nearest street address (ArcGIS) and the buildings and named things OpenStreetMap has there, each with which way it lies,
+       so that whoever looks is not left with bare coordinates (the owner had only dropped a pin and sent, December 26, 2026). A
+       lookup that fails is said and does not stop the fetch. Only the position is sent to those two services, nothing of the
+       sender's. Then LOOK at the picture with the Read tool.
 take   after looking: the picture goes through tools/ownphoto.py (upright, 1280 on its long side, nothing in the file but pixels)
        and onto the place, credited to the name its sender gave, CC BY 4.0. --nobody is your word that you looked and nobody can be
        recognised in it. A photo sent for a pin of the sender's own has no place id: give the place it turned out to be with --place.
@@ -120,6 +124,59 @@ def signed(r, K):
     if v['ok']: return 1, 'SIGNED by a known contributor (%s)' % v['who']
     return 2, 'signed by a device that is not on the list (key %s): a stranger\'s photo like any other' % v['k']
 
+AROUND = 60      # metres: how far round the sending point fetch looks
+AROUND_LAYERS = ('Buildings', 'POIs', 'Amenities', 'Tourism', 'Shops')
+
+def _way(lat, lon, la2, lo2, d):
+    """which way a thing lies from a point, in eight directions; 'at' when it stands on the point itself"""
+    import math
+    if d < 5: return 'at'
+    b = math.degrees(math.atan2((lo2 - lon) * math.cos(math.radians(lat)), la2 - lat)) % 360
+    return ('N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW')[int((b + 22.5) // 45) % 8]
+
+def around(r):
+    """the lines that say what stands round the point a photo was sent from; none for a row with no position"""
+    try: lat, lon = round(float(r['lat']), 6), round(float(r['lon']), 6)
+    except (TypeError, ValueError): return []
+    if not (lat or lon): return []
+    import geo, osmnear
+    out = ['   sent from %s, %s. What stands within %d m of that point (the street address from ArcGIS; the rest from OpenStreetMap, measured to the middle of each):' % (lat, lon, AROUND)]
+    try:
+        a = geo.reverse(lat, lon, AROUND, timeout=20)
+        # A live trial (December 27, 2026): from 35 m off two houses, on each of four sides, this address was a neighbour's in four tries
+        # of eight, and the house was in the list below every time but first in it only half the time. So the line says whose address it
+        # is, and every line says which way the thing lies from where the sender stood.
+        if a: out += ['      nearest street address to where the sender stood: %s  (%d m %s)' % (a[0], round(a[1]), _way(lat, lon, a[2][0], a[2][1], a[1])),
+                      '      From across a street that is often a neighbour\'s, not the building in the picture: the picture decides.']
+        else: out.append('      no street address within %d m' % AROUND)
+    except Exception as e: out.append('      the address lookup failed (%s)' % str(e)[:80])
+    seen = {}; bare = 0; failed = ''
+    for ly in AROUND_LAYERS:
+        try: found = osmnear.features(lat, lon, AROUND, ly, timeout=20)
+        except Exception as e: failed = str(e)[:80]; break      # one server holds every layer: not asked again for each
+        for d, at, t in found:
+            name = t.get('name') or ''; old = t.get('old_name') or ''; num = t.get('addr_housenumber') or ''; street = t.get('addr_street') or ''
+            if not (name or old or num):
+                bare += ly == 'Buildings'
+                continue
+            words = []
+            if name: words.append('"%s"' % name)
+            if old: words.append('formerly "%s"' % old)
+            if num: words.append('%s %s' % (num, street) if street else 'number %s' % num)
+            elif street: words.append('on %s' % street)
+            for k in ('historic', 'amenity', 'tourism', 'shop', 'building'):
+                if t.get(k) and t[k] != 'yes': words.append('%s=%s' % (k, t[k]))
+            if t.get('start_date'): words.append('built %s' % t['start_date'])
+            key = (name or old or num + ' ' + street).lower()      # a church is often both a building and an amenity
+            if key not in seen or d < seen[key][0]: seen[key] = (d, _way(lat, lon, at[0], at[1], d), '  '.join(words)[:200])
+    found = sorted(seen.values())
+    out += ['      %4d m %-2s  %s' % (round(d), way, w) for d, way, w in found[:15]]
+    if len(found) > 15: out.append('      and %d more named or numbered, farther off' % (len(found) - 15))
+    if bare: out.append('      and %d more building%s with no name or address' % (bare, '' if bare == 1 else 's'))
+    if failed: out.append('      the map lookup failed (%s). The photo is fetched all the same; ask again with:  python3 tools/osmnear.py %s %s %d buildings' % (failed, lat, lon, AROUND))
+    elif not found and not bare: out.append('      no building or named thing is mapped there')
+    return out
+
 def waiting(R, D, K):
     """the rows nobody has dealt with, the owner's first, then known contributors, then the oldest"""
     out = [dict(r, rank=signed(r, K)[0], says=signed(r, K)[1]) for r in R if r['id'] not in D]
@@ -187,6 +244,7 @@ if __name__ == '__main__':
                     print('   the place has now: ' + ('a picture from %s, by %s' % (pf.source_of(tuple(have)) if len(have) > 7 else 'its Wikipedia article', have[3]) if have else 'no picture'))
             except Exception as e: print('   (what picture the place has now could not be read: %s)' % str(e)[:80])
         else: print('   it was sent for a pin of the sender\'s own: find which place on the Atlas it is, if any, and take it with  --place <place id>')
+        for line in around(r): print(line)
         print('   saved to %s : open it with the Read tool and LOOK before anything else.' % pic); sys.exit(0)
     if a[0] == 'drop':
         if r['id'] not in D: sys.exit('Take or skip it first: a photo nobody has dealt with stays where it is.')

@@ -26,6 +26,9 @@ def check(what, cond, more=''):
 BAD = '''from data_b import N
 BATCH={'key':'zz_wscheck','label':'a made-up list for a test','added':'2099-01-01 00:00'}
 PLACES=[
+# ---- EXAMPLE (new_batch.py): one entry with every part named, left in by mistake
+# N('zz-wscheck-example','Old Mill','Nowhere','alb','mill','ruins',42.6,-73.9,'exact','open','walk','','1840s','a','b','c','d',[]),
+# ---- END OF EXAMPLE
 N('zz-wscheck-test-mill','Made-up mill','Nowhere','alb','industry','ruins',42.5,-73.9,'area','public','walk','zzwrongtag','1850',
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-po-sorted','Made-up Post Office','Nowhere','alb','gov','standing',42.51,-73.91,'area','view','drive','','1936',
@@ -46,8 +49,12 @@ N('zz-wscheck-again','Made-up Motel','Nowhere','alb','hotel','standing',42.58,-7
   'A made-up place.','Nothing.','A test.','Nowhere.',[]),
 N('zz-wscheck-near','Made-up Folly','Nowhere','alb','landmark','standing',42.59,-73.99,'area','view','drive','','1890',
   'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=2),
+N('zz-wscheck-pct','Made-up Synagogue','Nowhere','alb','synagogue','standing',42.61,-73.97,'area','view','drive','','1890',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[['Wikipedia: BNai X','https://en.wikipedia.org/wiki/B%2527Nai_X']],stars=2,brick='?'),
+N('zz-wscheck-pctq','Made-up Covered Bridge','Nowhere','alb','cbridge','standing',42.612,-73.972,'area','view','drive','','1880',
+  'A made-up place.','Nothing.','A test.','Nowhere.',[['A bridge list row','https://example.org/rest/query?where=NAME+LIKE+%27%2518%25%27']],stars=2,brick='?'),
 N('zz-wscheck-old-site','Made-up Light','Nowhere','alb','light','standing',42.57,-73.97,'area','view','drive','','1986 rebuild; station from 1784',
-  'A made-up place.','Nothing.','A test.','Nowhere.',[]),
+  'A made-up place.','Nothing.','A test.','Nowhere. Ask at info(AT)made-up-museum.org.',[]),
 N('zz-wscheck-star-ok','Made-up Grange Hall','Nowhere','alb','civic','standing',42.61,-73.81,'area','view','drive','','1890',
   'A made-up place.','Nothing.','A test.','Nowhere.',[],stars=3),
 N('zz-wscheck-star-bad','Made-up Tannery','Nowhere','alb','industry','ruins',42.62,-73.82,'area','view','drive','','1890',
@@ -60,7 +67,7 @@ N('zz-wscheck-conf-mixed','Made-up Freight House','Nowhere','alb','rail','standi
   'A made-up place.','Nothing.','A test.','Nowhere.',[],conf='mixed'),
 ]
 PIN_NOTES={'zz-wscheck-test-mill':'A made-up point for a test.','zz-wscheck-po-sorted':'A made-up point.','zz-wscheck-po-new':'A made-up point.',
- 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point.','zz-wscheck-near':'A made-up point.',
+ 'zz-wscheck-off':'A made-up point.','zz-wscheck-again':'A made-up point.', 'zz-wscheck-late':'A made-up point.','zz-wscheck-late-ok':'A made-up point.','zz-wscheck-late-tower':'A made-up point.','zz-wscheck-late-ruin':'A made-up point.','zz-wscheck-old-site':'A made-up point. Looked at with standing.py as Made-up Light@42.61234,-73.71234 beside it.','zz-wscheck-pctq':'A made-up point.','zz-wscheck-pct':'A made-up point.','zz-wscheck-near':'A made-up point.',
  'zz-wscheck-star-ok':'A made-up point.','zz-wscheck-star-bad':'A made-up point.','zz-wscheck-star-five':'A made-up point.',
  'zz-wscheck-conf-word':'A made-up point.','zz-wscheck-conf-mixed':'A made-up point.'}
 '''
@@ -87,9 +94,21 @@ def main():
         check('the workspace as it stands is checked, with no clone named', 'place ids' in o and 'errors' in o, o)
         check('it says the lists are the workspace\'s own and what is left for publishing', 'workspace' in o and 'publish' in o, o[-500:])
         check('and it passes there, as the same lists do in a clone', c == 0, o)
-        with open(os.path.join(ws, 'tools', 'data_zz_wscheck.py'), 'w') as f: f.write(BAD)
+        # The build's own check of an entry's tags (tools/build_sites.py). It is tried in a folder of its own with an empty build/, so nothing
+        # can reach the real one. Tags joined by a space were called "years" (December 27, 2026).
+        ws2 = os.path.join(T, 'ws2'); os.makedirs(os.path.join(ws2, 'tools')); os.makedirs(os.path.join(ws2, 'build'))
+        for f in os.listdir(HERE):
+            if os.path.isfile(os.path.join(HERE, f)): os.symlink(os.path.join(HERE, f), os.path.join(ws2, 'tools', f))
+        with open(os.path.join(ws2, 'tools', 'data_aaa_wstags.py'), 'w') as f: f.write("from data_b import N\nBATCH={'key':'aaa_wstags','label':'a made-up list for a test','added':'2099-01-01 00:00'}\nPLACES=[\nN('zz-wstags-one','Made-up Depot','Nowhere','alb','rail','standing',42.5,-73.9,'area','view','drive','stations towers','1890',\n  'A made-up place.','Nothing.','A test.','Nowhere.',[]),\n]\nPIN_NOTES={'zz-wstags-one':'A made-up point.'}\n")
+        p2 = subprocess.run([sys.executable, os.path.join(ws2, 'tools', 'build_sites.py')], cwd=ws2, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
+        check('tags joined by a space stop the build with what to write, and are not called years', p2.returncode != 0 and 'zz-wstags-one' in p2.stdout and 'comma' in p2.stdout and 'looks like years' not in p2.stdout, p2.stdout[-500:])
+        with open(os.path.join(ws, 'tools', 'data_zz_wscheck.py'), 'w') as f: f.write(BAD.replace('(AT)', '@'))      # the address is put together here: written out in this file it would itself be refused
         with open(os.path.join(ws, 'tools', 'facts_zzws.py'), 'w') as f: f.write(FACTS)
         c, o = run(ws, '--workspace')
+        # A point is written name@lat,lon for pincheck.py and standing.py: that is no email address, and a real one still is (December 28, 2026)
+        _mail = [l for l in o.split('\n') if 'email address' in l]
+        check('a point written name@lat,lon is not taken for an email address (a number is no mail domain)', not any('42.61234' in l for l in _mail), _mail[:3])
+        check('an email address in a list is still refused', any('made-up-museum.org' in l for l in _mail), _mail[:3])
         # A place whose name reads as another kind is warned about, so that it is written with its kind from the start. Post offices
         # became a kind on December 23, 2026, and the day's own batches had them under 'gov': once the sorting tool has given such a
         # place its kind (the fact "kind", which the build lays over cat), the warning has been answered and is not printed again.
@@ -109,6 +128,9 @@ def main():
         # A near miss (December 26, 2026) is written up and taken off in the same batch: the new entry and its fact "off" arrive together.
         near = [l for l in o.split('\n') if 'nearmiss' in l or 'facts_zzws' in l or ('zz-wscheck-near' in l and ('after 1945' in l or 'off the map' in l))]
         check('a new entry and the fact that takes it off as a near miss arrive in one batch without a word', not near, near)
+        check('a link whose address was encoded twice (%25 in it) is warned about, with what to write', any('zz-wscheck-pct' in l and '%25' in l and 'twice' in l for l in o.split('\n')), [l for l in o.split('\n') if 'zz-wscheck-pct' in l])
+        check('a query that holds %25 honestly is not', not any('zz-wscheck-pctq' in l and 'twice' in l for l in o.split('\n')), [l for l in o.split('\n') if 'zz-wscheck-pctq' in l])
+        check('a list that still holds new_batch.py\'s example entry is told to delete it', any('data_zz_wscheck' in l and 'example entry' in l and 'delete' in l for l in o.split('\n')), [l for l in o.split('\n') if 'example' in l][:3])
         check('a place that is off already is not warned about for its date', not any('zz-wscheck-off:' in l for l in latew), latew)
         okf = os.path.join(T, 'ok.json')
         with open(okf, 'w') as f: f.write('{"zz-wscheck-late-ok": "old style: a stone chapel in the Gothic manner, says the nomination"}')

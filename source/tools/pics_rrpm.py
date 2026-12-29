@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'archabbey-church-st-meinrad':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/St_Meinrad_Archabbeym%2C_St_Meinrad%2C_Indiana.jpg/960px-St_Meinrad_Archabbeym%2C_St_Meinrad%2C_Indiana.jpg', 900, 604, 'Bedmonds7622', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St_Meinrad_Archabbeym,_St_Meinrad,_Indiana.jpg', '2026-12-29', 'name'),
+ 'carnegie-library-grandview':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Grandview_Carnegie_Library.jpg/960px-Grandview_Carnegie_Library.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Grandview_Carnegie_Library.jpg', '2026-12-29', 'pin+name'),
+ 'carnegie-library-tell-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tell_City_Indiana_Carnegie_Library_copy.jpg/960px-Tell_City_Indiana_Carnegie_Library_copy.jpg', 900, 600, 'Charles W. Chapman', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Tell_City_Indiana_Carnegie_Library_copy.jpg', '2026-12-29', 'name'),
+ 'city-hall-tell-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/City_Hall_in_Tell_City.jpg/960px-City_Hall_in_Tell_City.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:City_Hall_in_Tell_City.jpg', '2026-12-29', 'pin+name'),
+ 'colonel-william-jones-house-gentryville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Col._William_Jones_House_2013.JPG/960px-Col._William_Jones_House_2013.JPG', 900, 547, 'McGhiever', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Col._William_Jones_House_2013.JPG', '2026-12-29', 'pin'),
+ 'free-school-cannelton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Myers_Grade_School%2C_Cannelton.JPG/960px-Myers_Grade_School%2C_Cannelton.JPG', 900, 600, 'Sarah Ewart', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Myers_Grade_School,_Cannelton.JPG', '2026-12-29', 'name'),
+ 'gwaltney-store-midway':('', '2026-12-29', 'no photograph of this building among the candidates', 3),
+ 'hardy-baumgaertner-house-rockport':('', '2026-12-29', 'no photograph of this building among the candidates', 3),
+ 'mary-help-of-christians-church-mariah-hill':('', '2026-12-29', 'no photograph of this building among the candidates', 3),
+ 'mathias-sharp-house-rockport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Mathias_Sharp_House.jpg/960px-Mathias_Sharp_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Mathias_Sharp_House.jpg', '2026-12-29', 'pin+name'),
+ 'monte-cassino-shrine-st-meinrad':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'nester-house-troy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Nester_House_in_Troy.jpg/960px-Nester_House_in_Troy.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Nester_House_in_Troy.jpg', '2026-12-29', 'pin+name'),
+ 'odd-fellows-block-cannelton':('', '2026-12-29', 'no photograph of this building among the candidates', 3),
+ 'rickenbaugh-house-st-croix':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Jacob_Rickenbaugh_House%2C_front.jpg/960px-Jacob_Rickenbaugh_House%2C_front.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Jacob_Rickenbaugh_House,_front.jpg', '2026-12-29', 'pin+name'),
+ 'st-augustine-church-leopold':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-bernard-church-rockport':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-boniface-church-fulda':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/St._Boniface%27s_Catholic_Church_at_Fulda%2C_front_and_southern_side.jpg/960px-St._Boniface%27s_Catholic_Church_at_Fulda%2C_front_and_southern_side.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._Boniface%27s_Catholic_Church_at_Fulda,_front_and_southern_side.jpg', '2026-12-29', 'pin+name'),
+ 'st-lukes-church-cannelton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/St._Luke%27s_Episcopal_Church_in_Cannelton.jpg/960px-St._Luke%27s_Episcopal_Church_in_Cannelton.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._Luke%27s_Episcopal_Church_in_Cannelton.jpg', '2026-12-29', 'pin+name'),
+ 'st-marks-church-perry-county':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-michaels-church-cannelton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/St._Michael%27s_Church_in_Cannelton.jpg/960px-St._Michael%27s_Church_in_Cannelton.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._Michael%27s_Church_in_Cannelton.jpg', '2026-12-29', 'pin+name'),
+ 'tell-city-national-bank':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wheeler-hotel-rome':('', '2026-12-29', 'no photograph of this building among the candidates', 3),
+}

@@ -30,6 +30,32 @@ def key(name, where):
     return 'L' + hashlib.sha1((fold(name) + '|' + fold(where)).encode()).hexdigest()[:10]
 
 
+def _named(where):
+    """the keys of the states a lead's words name: by their letters after a comma ("Johnson City, TN"), or in full after a comma or
+    a bracket ("Johnson City, Tennessee"). A state's name that opens a town's name is not counted (Kansas City; Virginia, Illinois)."""
+    from states import STATES
+    w = str(where or ''); got = set(c.lower() for c in re.findall(r',\s*([A-Z]{2})\b', w))
+    for s in STATES:
+        if re.search(r'[,(]\s*' + re.escape(s['name']) + r'\b(?! (?:City|County|Avenue|Street|Road|Township|Beach|Springs))', w): got.add(s['k'])
+    return got
+
+
+def elsewhere(where, st, note=''):
+    """Is this lead in another state than the one asked for (st, the state's key)? It is when its words name a state and not that
+    one; and when they name none, by the state of the note that holds it (the note's "state:" line, a name in full or a key).
+    The area briefing matched a town's name and looked only for two letters after a comma, so "Johnson City, Texas" was handed
+    the leads of Johnson City, Tennessee (December 27, 2026)."""
+    st = str(st or '').lower()
+    if not st: return False
+    named = _named(where)
+    if named: return st not in named
+    note = str(note or '').strip()
+    if not note: return False
+    from states import STATES
+    nk = {note.lower()} if note.lower() in {s['k'] for s in STATES} else _named(', ' + note)
+    return bool(nk) and st not in nk
+
+
 def parked(missing):
     """a row somebody left out on purpose is a decision, not a lead to chase"""
     return bool(_PARKED.search(str(missing or '')))

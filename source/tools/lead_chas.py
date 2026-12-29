@@ -1,0 +1,9 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L7d2d1acb56':('nosource', '', 'Travis State School (Austin State School Farm Colony)', 'Decker Lane area, east Austin, TX', "Mixerr Reviews history (2017) and Atlas Obscura: campus reused by charter schools and offices, water tower of 1966, a residents' cemetery on the south side (about 30.26906,-97.63883) on ground posted no trespassing; no building of the 1930s or 1940s is named as standing."),
+ 'Lafc17682ab':('nosource', '', 'San Antonio State Hospital (Southwestern Insane Asylum)', 'San Antonio, TX', 'Community Impact and San Antonio Report (2024 to 2026): vacant buildings of the old campus still stand for reuse, but neither gives the age of any; the lead itself quotes the Handbook of Texas that the old main building and wards were replaced in the 1970s. No source names a building from before 1945.'),
+ 'Lc55122913c':('nosource', '', 'Big Spring State Hospital', 'Big Spring, TX', "Asylum Projects: opened June 1939 with eight buildings, still a working hospital of 25 buildings, patients' cemetery open on signing in; it does not say which of the 1939 buildings stand or what they look like, nor does the state's own page."),
+ 'Lcfe3fcf9b4':('nosource', '', 'Austin State School (State Colony for the Feebleminded)', '2203 W. 35th St., Austin, TX', 'Asylum Projects: opened 1917, cottage plan, still in use on 95 acres; no source read gives the age or survival of any early building, and the part read of the 2021 city survey does not mention the campus.'),
+ 'Ldf25a9e27f':('added', 'galveston-state-psychopathic-hospital', 'Galveston State Psychopathic Hospital (Marvin Graves Building)', '301 University Blvd., UTMB, Galveston, TX', ''),
+}

@@ -1,0 +1,108 @@
+# December 28, 2026: Cleveland County, Arkansas (Rison, Kingsland, New Edinburg, Woodlawn). County claimed by name. Sources
+# read: the National Register nomination forms and records, the Arkansas Register nominations on the Arkansas Heritage site,
+# the Encyclopedia of Arkansas, the state's bridge list and survey database (points and names only), Wikipedia, Wikimedia
+# Commons photographs, and USDA aerial pictures of August 2025. Nothing was visited on the ground.
+from data_b import N
+from data_ma import W
+BATCH={'key':'ar_bxgf','label':'Arkansas: Rison, New Edinburg and Cleveland County','added':'2026-12-28 04:47'}
+
+def NR(asset,label):
+    return [label+' (National Register nomination)','https://npgallery.nps.gov/GetAsset/'+asset]
+def AR(slug,label):
+    return [label+' (Arkansas Register nomination)','https://www.arkansasheritage.com/arkansas-register/'+slug]
+RISON=['Encyclopedia of Arkansas: Rison','https://encyclopediaofarkansas.net/entries/rison-854/']
+PRIV='A private house; present owner and use not checked. See it from the public street and do not go onto the property.'
+VILLAGE='On the Cleveland County fairgrounds in Rison, where the county historical society gathered old buildings into a Pioneer Village. It opens for events such as a crafts festival; opening days were not checked, so expect to see it from outside. Parking was not checked.'
+
+PLACES=[
+N('new-edinburg-commercial-district','New Edinburg','New Edinburg','ar','town','standing',33.75849,-92.24024,'exact','view','drive','','1898\u20131940',
+  'A village that did its trade along what is now Highway 8 and then went quiet, leaving its wooden stores in a row. A rail spur to the Cotton Belt and the timber trade kept it busy from the 1890s into the 1920s. When the district was listed in 2001 the stores stood vacant. The oldest piece is the New Edinburg Hotel: the Register form says Tom Clemons built it in 1898, and the Encyclopedia of Arkansas says the Clements family built it around 1879. Around 1915 it was jacked onto logs and skidded back from the road by mules.',
+  'Weatherboarded country stores with tin gable roofs, several with car canopies on tapered posts from the days of the gas pumps: the Stewart, Parham, Hamaker-Hearnsberger, Lash and Frye stores, and the Parrot store, said to have been built as the Methodist church. The two-storey white hotel stands back from the road. A tin barn-roofed garage of about 1940 houses the volunteer fire department.',
+  'A row of old wooden country stores, hardly changed.',
+  'Along Highway 8 in the middle of New Edinburg. The buildings are privately owned: look from the road and do not go in or onto the porches. Parking was not checked; do not stop in the traffic lane.',
+  [NR('65a1f7a0-f444-4eee-bdcc-b2386160ab00','New Edinburg Commercial Historic District'),['Encyclopedia of Arkansas: New Edinburg Commercial Historic District','https://encyclopediaofarkansas.net/entries/new-edinburg-commercial-historic-district-14765/'],['Encyclopedia of Arkansas: New Edinburg','https://encyclopediaofarkansas.net/entries/new-edinburg-cleveland-county-7215/']],brick='no',stars=4),
+N('mount-olivet-church-rison','Mount Olivet Methodist Church','Rison','ar','worship','standing',33.95340,-92.19217,'exact','view','walk','','c. 1867',
+  'A plain country church thought to be the oldest Methodist church building left in the county. The land, on the road from Pine Bluff to Warren, was deeded on July 10, 1867, and members are believed to have started building soon after, with lumber hauled some 23 miles from Warren by ox wagon. In 1975 it was saved from demolition and moved about 16 miles to the county fairgrounds.',
+  'A white weatherboard front with two matching doors side by side, one gable, and six-pane windows down the sides. Inside, not visible from outside, a row of slender posts divides the single room.',
+  'A two-door church from just after the Civil War, moved to save it.',
+  VILLAGE,
+  [NR('ec591793-9cb6-44bd-bc45-dc9b5a535ab9','Mount Olivet Methodist Church'),W('Mount Olivet Methodist Church')],brick='no',stars=3),
+N('cleveland-county-clerks-building-rison','Cleveland County Clerk\'s Building','Rison','ar','gov','standing',33.95325,-92.19219,'exact','view','walk','','1902',
+  'A one-room wooden office, 20 by 32 feet, built in 1902 on the courthouse lawn to give the county clerk more room than the old frame courthouse had. The clerk moved out when the brick courthouse was finished in 1911. It was later the county farm agent\'s office, was hauled downtown about 1940 for a doctor and other businesses, and was moved again to the fairgrounds in 1975.',
+  'A small narrow-clapboard building with a gable roof, a porch on four plain posts across the front and tall windows that reach the porch floor beside the door. In a 2016 photograph the village has lettered MERCANTILE across its gable.',
+  'The county clerk\'s little frame office, moved twice.',
+  VILLAGE,
+  [NR('46131f2a-4c4c-4314-a115-ea77b8bc8957','Cleveland County Clerk\'s Building'),W('Cleveland County Clerk\'s Building')],brick='no',stars=2),
+N('rison-texaco-service-station','Rison Texaco Service Station','Rison','ar','shop','standing',33.95952,-92.19075,'exact','view','walk','','c. 1926',
+  'An Art Deco filling station built about 1926 on the edge of Rison\'s old downtown, with two garage bays toward the back. The garage doors have since been filled in.',
+  'A pale stucco building with a pair of stepped towers that rise well above the flat roof at the corners, and thin lines banding the parapet. A 2016 photograph shows an old round Lion oil sign on a post out front.',
+  'A small Art Deco gas station with two towers.',
+  'At the corner of Third and Main streets. A commercial building; present use not checked. See it from the sidewalk. Street parking was not checked.',
+  [NR('ea943bfe-3199-4ad3-a1d0-94d6a48ec621','Rison Texaco Service Station'),RISON],brick='no',stars=3),
+N('rison-cities-service-station','Rison Cities Service Station','Rison','ar','shop','standing',33.95863,-92.19011,'exact','view','walk','','1938',
+  'A brick filling station built in 1938 to look like an English cottage, in the fashion oil companies used to make a gas station sit politely on a town street. It sold gas until 1969. When it was listed in 2001 it was used for storage.',
+  'A steep cross gable over the front door, a small round window in each of the three gables and big display windows. The brick was painted yellow in a 2016 photograph, and the roof is under trees in part.',
+  'A gas station dressed up as a cottage.',
+  'At the corner of Main and Magnolia streets. Present use not checked; see it from the sidewalk and stay off the lot unless invited. Street parking was not checked.',
+  [NR('3755de30-86c7-4ec6-85ef-1ab99b543139','Rison Cities Service Station'),RISON],brick='no',bcol='painted',stars=2),
+N('j-w-calaway-house-rison','J. W. Calaway House','Rison','ar','house','standing',33.95952,-92.18221,'exact','view','drive','','1928\u20131929',
+  'A Tudor Revival house that a Rison druggist, J. W. Calaway, had the local builder R. E. Quinn put up in 1928, finished in 1929. It was one of the first brick houses in town and was known for its indoor plumbing and hot water. The family sold drugs in Rison from 1920 into the 1940s.',
+  'Buff brick with steeply pitched gables nested one inside another, and a ribbon driveway of two concrete strips.',
+  'A steep-gabled Tudor house in buff brick.',
+  'At 707 East Magnolia Street. '+PRIV,
+  [AR('j.-w.-calaway-house','J. W. Calaway House')],brick='no',bcol='buff',stars=2,
+  builder='R. E. Quinn',archw='Arkansas Register nomination'),
+N('ira-e-moore-house-rison','Ira E. Moore House','Rison','ar','house','standing',33.95617,-92.19006,'exact','view','walk','','1917',
+  'The house built in 1917 for Ira E. Moore, a farmer and merchant who had started as a hired hand at six dollars a month and owned more than 20,000 acres when he died in 1934. He also built Rison\'s first electric cotton gin and served as sheriff and mayor.',
+  'A large plain house with porches on the front and side, casement windows and a second-floor sleeping porch. Parts of the outside have been bricked again and some windows replaced.',
+  'The big 1917 house of the county\'s largest planter.',
+  'At 106 Amis Street. '+PRIV,
+  [AR('ira-e-moore-house','Ira E. Moore House')],brick='?',stars=2),
+N('wesley-chapel-woodlawn-ar','Wesley Chapel','Woodlawn','ar','worship','standing',34.00341,-92.04103,'exact','view','drive','','1872',
+  'A wooden Methodist chapel built by men of the community in 1872 on land given by Augustus and Margaret Bridges. The congregation disbanded in the 1960s, and from the 1990s local people restored it and kept up the outside.',
+  'A white one-storey clapboard church with two front doors, a sign over them reading Wesley Chapel Church, and simple Greek Revival gable ends. It stands on blocks, with its cemetery, oldest grave dated 1869, across Norton Road.',
+  'A two-door country chapel of 1872 beside its graveyard.',
+  'At the corner of Norton Road and the highway, at 130 Norton Road. A church no longer in regular use and privately kept: see it from the road. Do not go inside. Parking was not checked.',
+  [NR('f3cd0c76-d1b0-4d91-927b-042c3f8656a2','Wesley Chapel'),['Encyclopedia of Arkansas: Wesley Chapel','https://encyclopediaofarkansas.net/entries/wesley-chapel-15052/'],W('Wesley Chapel (Woodlawn, Arkansas)')],brick='no',stars=3),
+N('magnolia-filling-station-kingsland','Magnolia Petroleum Company Filling Station','Kingsland','ar','shop','standing',33.85869,-92.29572,'exact','view','drive','','c. 1930',
+  'A very small filling station built about 1930 for the Magnolia Petroleum Company in downtown Kingsland, at least the second station on that spot. A station of the same plan in North Little Rock was demolished in 2018. When this one was listed, in 2019, it was empty with its windows boarded.',
+  'A steep front-facing gable, a stucco gable end, brick walls in two colours with red below and buff above, red brick corners that imitate stonework, and a raised pump island in front.',
+  'A pocket-sized gas station in two colours of brick.',
+  'Southwest of the corner of Larch and 1st streets. Vacant when listed; look from the street and do not go in. Parking was not checked.',
+  [NR('b0f7b363-1144-4aa5-9457-952c5d6fecc3','Magnolia Petroleum Company Filling Station')],brick='some',bcol='mixed',stars=2),
+N('old-kingsland-post-office','Old Kingsland Post Office','Kingsland','ar','post','standing',33.85894,-92.29654,'exact','view','drive','','c. 1939',
+  'Kingsland\'s post office from about 1939 to 1994, put up by the postmistress, Jessie Garner, after a fire on Main Street destroyed the earlier one. Johnny Cash, who was born near Kingsland, was photographed on its front steps with Johnny Horton in May 1959.',
+  'A small one-storey building that has been altered since that photograph: brick veneer along the bottom of most walls, metal siding above, a metal roof and a new gabled awning over the door.',
+  'The little post office where Johnny Cash sat on the steps.',
+  'On the north side of 1st Street, about 125 feet east of Cedar Street. Present use not checked; see it from the street. Parking was not checked.',
+  [AR('old-kingsland-post-office','Old Kingsland Post Office')],brick='?',stars=1),
+N('kingsland-overpass-old-us-79','Kingsland Overpass and old U.S. 79','Kingsland','ar','bridge','standing',33.86079,-92.30664,'exact','public','drive','','1938',
+  'A stretch of the old concrete U.S. 79, about 2,150 feet long and 22 feet wide, with the bridge that carried it over the Cotton Belt tracks and ended a level crossing where drivers could not see well. S. M. Dixon of Warren built the bridge and D. B. Hill of Little Rock the approaches, both under contracts of July 1938. The route itself was already on the state road map of 1916.',
+  'A curving, banked concrete road with built-in curbs, now under a thin coat of chip seal, and a concrete bridge with pointed-arch openings in its rails and Art Deco end posts that carry metal plaques.',
+  'A 1930s concrete highway and bridge, left behind.',
+  'Southwest of Kingsland on the old road, where it leaves the present U.S. 79. The state\'s bridge list gives it to the county as County Road 22, in service when last inspected in 2005; whether it is open to traffic today was not checked. Stay off the railroad below.',
+  [NR('95222d79-6493-4306-a446-9a7b71ba9624','Old U.S. 79, Kingsland Segment'),['Encyclopedia of Arkansas: Kingsland','https://encyclopediaofarkansas.net/entries/kingsland-cleveland-county-6142/']],brick='no',stars=2,
+  builder='S. M. Dixon; D. B. Hill',archw='National Register nomination'),
+N('attwood-hopson-house-new-edinburg','Attwood-Hopson House','New Edinburg','ar','house','standing',33.75980,-92.24112,'exact','view','drive','','c. 1890, remodelled 1917',
+  'W. D. Attwood, an early merchant who put up New Edinburg\'s first brick store, built this as a showy Queen Anne house about 1890. In 1917 the builder Emmett Moseley made it over in the newer Craftsman style, while much of the inside stayed as it was. It is said to have been the first house in New Edinburg wired for electricity, from its own small generator.',
+  'A white one-and-a-half-storey house under a tall hipped roof with a dormer on each side and a porch wrapping three sides on square columns. A lattice well house of about 1890 stands beside it.',
+  'A Victorian house turned into a bungalow in 1917.',
+  'On the north side of Highway 8. '+PRIV,
+  [NR('3c575ab8-cc3d-4f85-8cfc-b6b577f75288','Attwood-Hopson House')],brick='no',stars=2,
+  builder='Emmett Moseley',archw='National Register nomination (the 1917 remodelling)'),
+]
+
+PIN_NOTES={
+ 'new-edinburg-commercial-district':'On the row of stores along Highway 8, state survey point, checked on the aerial.',
+ 'mount-olivet-church-rison':'On the white roof at the fairgrounds on the August 2025 aerial, at the state survey point.',
+ 'cleveland-county-clerks-building-rison':'On the second white roof just south of the church on the August 2025 aerial, at the state survey point.',
+ 'rison-texaco-service-station':'State survey point; on the flat white roof on the aerial.',
+ 'rison-cities-service-station':'State survey point; a dark roof among the branches on the 2023 and 2025 aerials.',
+ 'j-w-calaway-house-rison':'State survey point; on the house on the aerial.',
+ 'ira-e-moore-house-rison':'State survey point; on the house on the aerial.',
+ 'wesley-chapel-woodlawn-ar':'State survey point; on the church roof on the aerial.',
+ 'magnolia-filling-station-kingsland':'State survey point; on the small building south of 1st Street on the aerial.',
+ 'old-kingsland-post-office':'State survey point; on the gabled red roof north of 1st Street on the aerial.',
+ 'kingsland-overpass-old-us-79':'State survey point, on the bridge deck on the aerial.',
+ 'attwood-hopson-house-new-edinburg':'State survey point; on the house under its trees on the aerial.',
+}

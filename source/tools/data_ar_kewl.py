@@ -1,0 +1,103 @@
+# December 27, 2026: Cross County, Arkansas (Wynne, Levesque, the Village Creek country and Parkin). Region ar; the county
+# was claimed by name. Sources opened: the Park Service records and nomination forms (tools/form.py), the Encyclopedia of
+# Arkansas, the Arkansas Historic Preservation Program's 2010 walking tour of downtown Wynne, the pages of Arkansas State
+# Parks and the Cross County Historical Society. Standing checked on USDA aerial pictures of August and September 2025.
+# Nothing was visited on the ground.
+from data_b import N
+BATCH={'key':'ar_kewl','label':'Arkansas: Cross County (Wynne, Levesque, Village Creek and Parkin)','added':'2026-12-27 21:40'}
+
+def NR(asset,label):
+    return [label+' (National Register nomination)','https://npgallery.nps.gov/GetAsset/'+asset]
+EOA='https://encyclopediaofarkansas.net/entries/'
+TOUR=['Arkansas Historic Preservation Program: walking tour of downtown Wynne, 2010','https://www.arkansasheritage.com/docs/default-source/ahpp-documents/sandwiching-tour-scripts/wynne-chd-tour-script-2010a734152f-d177-43b6-88f5-d9f13c0772d4.pdf?sfvrsn=e2d82133_5']
+CCHS=['Cross County Historical Society: museum','https://www.crosscountyar.org/museum']
+NP='Parking was not checked on the ground.'
+
+PLACES=[
+N('wynne-downtown-ar','Downtown Wynne','Wynne','ar','town','standing',35.22440,-90.79190,'area','view','walk','','1891',
+  'Wynne grew where two branches of the Iron Mountain railroad crossed, and its stores lined Front Street beside the tracks. A fire in September 1887 took most of the business district (a 2010 walking tour gives the year as 1897), and it was rebuilt in brick. The county seat came here from Vanndale in 1903. The district was listed on the National Register in 2009.',
+  'Start on Front Street. 102 North Front, the old Cross County Bank of 1891, is the oldest building in the district: round-arched openings, brick later covered in stucco. The walking tour points out painted signs that were still readable in 2010: "Palace Saloon" high on 204 North Front, "Automotive Parts Co." on 208 South Front, and "Opera House" on 218 South Front, a building of about 1900 with a grocery downstairs and an opera hall above. Merriman Avenue has the old Bank of Wynne (210 East) and more storefronts of 1890 to 1910. Several buildings the district once had are gone, among them the 1910 railroad depot, demolished in 1993.',
+  '',
+  'The buildings are privately owned: look from the public sidewalks; which shops are open was not checked. '+NP,
+  [NR('0c637cfb-cbde-4928-b698-4e20350a0b38','Wynne Commercial Historic District'),TOUR,['Encyclopedia of Arkansas: Wynne',EOA+'wynne-873/']],
+  brick='yes',stars=2),
+N('isaac-block-house-wynne','Isaac Block House','Wynne','ar','house','standing',35.22638,-90.78884,'exact','view','drive','','c. 1885',
+  'A small Queen Anne house built about 1885 in Wittsburg, the river town that was then fading. In the early 1900s it was cut into sections and hauled some seven miles to Wynne with mule teams, log wheels and oversized wagons.',
+  'A one-and-a-half-storey weatherboarded cottage with a wraparound porch on Tuscan columns, a bay with fish-scale shingles and lattice in its gable, and a narrow dormer (as the 1998 nomination describes it). The porch columns date from the move. Interior not open.',
+  '',
+  'A private house at 404 East Hamilton Avenue: look from the street. Its roof was whole on an aerial picture of September 2025. '+NP,
+  [NR('18546889-08c9-4319-b9e5-471951f90031','Isaac Block House')],brick='some',stars=2),
+N('giboney-robertson-stewart-house-wynne','Giboney-Robertson-Stewart House','Wynne','ar','house','standing',35.22587,-90.78484,'exact','view','drive','','1895',
+  'A two-storey Queen Anne house of 1895, built a few years after Wynne became a town. Later owners included a judge, the county\'s first chancery judge in its district, and a doctor. It lost its turret sometime before the 1940s and was hidden under blue asbestos siding until it was restored in the 1990s. A photograph of 2020 shows a turret on it again.',
+  'A wraparound porch on Tuscan columns, gingerbread and staggered shingles in the front gable, and a small porch on the second floor (1998 nomination). Interior not open.',
+  '',
+  'A private house at 734 Hamilton Avenue, on the corner of Bruce Street: look from the street. Its roof was whole on an aerial picture of September 2025. '+NP,
+  [NR('f16feb75-cc86-40cb-8e2b-dad33aa0823f','Giboney-Robertson-Stewart House')],brick='some',stars=2),
+N('servetus-ogan-house-wynne','Servetus W. Ogan House','Wynne','ar','house','standing',35.22851,-90.78742,'exact','view','drive','','c. 1910',
+  'A big square house of about 1910 built entirely of rock-faced concrete blocks, the kind of block that makers sold machines for by mail order. The 2015 nomination calls it one of the few such houses in Wynne and the only one done as a Colonial Revival foursquare.',
+  'Two and a half storeys of rough-faced blocks, each 8 by 16 inches, under a steep hipped roof with a dormer on every side. A full-width front porch carries a balcony, and a tall chimney is built of the same block. Interior not open.',
+  '',
+  'A private house at 504 East Forrest Avenue, at North Harrell Street: look from the street. Its roof was whole on an aerial picture of September 2025, though the blocks around it show how much the March 2023 tornado cleared. '+NP,
+  [NR('89e4726f-4857-4409-804f-00af22d8efcc','Servetus W. Ogan House')],brick='no',stars=2),
+N('womans-progressive-club-wynne','Woman\'s Progressive Club','Wynne','ar','civic','standing',35.22377,-90.78948,'exact','view','drive','','1935–1937',
+  'A club house and auditorium that the Woman\'s Progressive Club got built with Works Progress Administration labour from 1935. It seated 250, cost $8,000 and was dedicated on March 12, 1937.',
+  'A low, one-storey brick building with a broad hip-and-gable roof and a Colonial Revival front door: fanlight, keystone and paired pilasters under a flat porch roof on iron brackets. Two bronze plaques flank the door, one naming the club and one reading "USA, 1936, WPA" (1990 nomination). Interior not checked.',
+  '',
+  'At Rowena Street and Merriman Avenue, in the middle of town. Present use and hours were not checked: look from the street. '+NP,
+  [NR('c91e9571-09ac-4643-8d94-20795b7c5d19','Woman\'s Progressive Club')],brick='yes',stars=2),
+N('wynne-post-office-ar','Wynne Post Office','Wynne','ar','post','standing',35.22414,-90.78932,'exact','open','drive','','1936',
+  'The post office built in 1936, a plain Art Deco box of brick. In 1940 the painter Ethel Magafan put up a mural over the postmaster\'s door, "Cotton Pickers", after coming to see the fields.',
+  'The cornerstone on the east corner of the original building, the lettering between parapet and cornice, and inside the mural, the original wooden vestibule and marble wainscoting (1998 nomination). An addition of 1971 sticks out on the east side.',
+  '',
+  'A working post office at 402 East Merriman Avenue; lobby hours were not checked. '+NP,
+  [NR('dcaf0471-76f1-4de0-9a56-4c71f34ae07f','Wynne Post Office'),['Encyclopedia of Arkansas: Wynne',EOA+'wynne-873/']],
+  brick='yes',stars=2,hours='?',arch='Louis A. Simon',builder='Farnsworth Construction Co.',archw='The 1998 Register nomination names Simon as supervising architect and the company as builder',
+  stone='HENRY MORGENTHAU JR / SECRETARY OF THE TREASURY / JAMES A FARLEY / POSTMASTER GENERAL / LOUIS A SIMON / SUPERVISING ARCHITECT / NEAL A MELICK / SUPERVISING ENGINEER / 1936',stonew='The 1998 Register nomination quotes the cornerstone'),
+N('cross-county-museum-wynne','Cross County Museum (South Elementary School)','Wynne','ar','school','standing',35.22332,-90.78574,'exact','open','drive','','1939',
+  'A four-room brick school put up in 1939 with Works Progress Administration money, for about $15,000. A basement furnace fire damaged it in 1942. The county bought the school grounds in 1968 for a new courthouse and pulled the older school buildings down, but kept this one, first as a mental health clinic and since 2005 as the county museum.',
+  'A one-storey brick-veneered schoolhouse on a T-shaped plan, the last of the school buildings that stood here. A photograph shows the brick painted a pale cream. Inside are the museum and county archives. (The Register nomination has a 1968 newspaper putting it in the early 1930s; the 1939 newspapers quoted by the Encyclopedia of Arkansas settle the year.)',
+  '',
+  'The Cross County Historical Society runs the museum at 711 East Union Avenue, on the courthouse grounds, and posts these hours; it is closed on state and federal holidays. '+NP,
+  [CCHS,['Encyclopedia of Arkansas: South Elementary School',EOA+'south-elementary-school-wynne-14827/'],NR('7354d89a-0163-47ed-ae96-5d2a8066b4bb','South Elementary School')],
+  brick='no',bcol='painted',stars=2,hours='Monday to Thursday 10 a.m. to 4 p.m., Friday 10 a.m. to 3 p.m.'),
+N('new-hope-school-wynne','New Hope School','Wynne','ar','school','standing',35.20699,-90.73187,'exact','view','drive','','1903',
+  'A one-room country school of 1903 east of Wynne, given a second room before 1930. After the district was merged away, it was turned into a shed for storing and grading peaches in the 1950s and wrapped in corrugated metal. The Cross County Historical Society took the metal off and restored it.',
+  'A T-shaped frame school with lap siding on concrete piers under a metal roof, with one of its original doors still in place (2008 nomination). Interior not checked.',
+  '',
+  'At 3762 Highway 284, about three miles east of Wynne. The historical society owned it when it was listed; no opening hours were found, so look from the roadside. '+NP,
+  [NR('5bf82330-365a-450e-b534-d48cde6fffae','New Hope School')],brick='no',stars=2),
+N('northern-ohio-school-parkin','Northern Ohio School','Parkin','ar','school','standing',35.27981,-90.55775,'exact','public','walk','','c. 1910',
+  'A one-room school built about 1910 for the Black children of families who worked at the sawmill here, on top of the old Native American town of Parkin. It is the only building left of that mill community, called Sawdust Hill, and it has been restored.',
+  'A frame school under a metal roof, with big knee braces over the double doors, rafter tails showing at the eaves and rows of tall six-over-six windows (2014 nomination). It stands on brick piers at the north edge of Parkin Archeological State Park. Whether you can step inside was not stated; ask at the museum.',
+  '',
+  'In Parkin Archeological State Park, 60 Highway 184; the 2014 nomination says Arkansas State Parks had acquired the school. Arkansas State Parks posts the museum hours, and admission to look round on your own is free. There is a gravel lot beside the school on the aerial picture.',
+  [NR('799ef1da-a64c-4a4e-ad56-5efc33bf2ed4','Northern Ohio School'),['Arkansas State Parks: Parkin Archeological State Park','https://www.arkansasstateparks.com/parks/parkin-archeological-state-park'],['Encyclopedia of Arkansas: Parkin',EOA+'parkin-cross-county-872/']],
+  brick='some',stars=3,hours='Park museum: Wednesday to Saturday 8 a.m. to 5 p.m., Sunday 1 to 5 p.m.; closed Monday and Tuesday except some holidays'),
+N('johnston-cotton-gin-levesque','John H. Johnston Concrete Cotton Gin','Levesque','ar','industry','standing',35.24843,-90.71298,'site','view','drive','','1941',
+  'A cotton gin built almost wholly of reinforced concrete, floor, walls and roof, because wartime made steel for an ordinary gin very hard to get. Work began in August 1941 and it was ginning by November. An addition of 1951 made room for a 212-horsepower engine.',
+  'A concrete gin in a stripped Art Moderne style with metal-framed windows, its cooling tower and, around it, a seed house, shed, privy and cyclone of wood and sheet metal (2005 nomination). The 2005 nomination calls the gin vacant. On the aerial picture of September 2025 the buildings are there, and one of the long ones has lost much of its roof.',
+  '',
+  'Private farm property at the northwest corner of US 64 and Highway 163: look from the road and do not go in. '+NP,
+  [NR('d5213719-5fcd-4c3f-8f15-a5a0bc272da5','John H. Johnston Cotton Gin Historic District')],brick='no',stars=3,
+  builder='John H. Johnston',archw='The 2005 Register nomination: Johnston, who owned the farm, built it'),
+N('military-road-village-creek','Old Military Road in Village Creek State Park (Trail of Tears)','Wynne','ar','landmark','traces',35.155972,-90.720392,'area','public','hike','','1828',
+  'A stretch of the road from Memphis to Little Rock, opened in the late 1820s through the swamps and over Crowley\'s Ridge. Choctaw, Creek, Chickasaw and Cherokee people were moved west along it in the 1830s. The 2002 nomination calls this mile and a half the best surviving stretch of the road in Arkansas.',
+  'The road has worn down into the soft soil of the ridge, in places about 30 feet deep and 20 to 25 feet wide, with high earth walls on both sides. The park\'s Military Road Trail follows much of it.',
+  '',
+  'Village Creek State Park, 201 County Road 754, Wynne. The Military Road Trail is 2 1/4 miles as the park gives it, rated easy to moderate; the pin is at the trailhead the park marks. Park gates close at dusk.',
+  [NR('f6bd8f72-c80b-4cbf-bb37-34c56b0204d5','Memphis to Little Rock Road, Village Creek Segment'),['Arkansas State Parks: Military Road Trail','https://www.arkansasstateparks.com/trails/military-road-trail'],['Arkansas State Parks: Village Creek State Park','https://www.arkansasstateparks.com/parks/village-creek-state-park']],
+  brick='no',stars=4,th=[35.15606,-90.72070],thn='Parking lot beside the trailhead',builder='Anderson B. Carr',archw='The 2002 Register nomination names Carr as builder of this stretch'),
+]
+PIN_NOTES={
+ 'wynne-downtown-ar':'Near Front Street and Merriman Avenue, from the address geocoder and the 2025 aerial.',
+ 'isaac-block-house-wynne':'The address point of 404 East Hamilton Avenue, checked on the 2025 aerial.',
+ 'giboney-robertson-stewart-house-wynne':'The address point of 734 East Hamilton Avenue, checked on the 2025 aerial.',
+ 'servetus-ogan-house-wynne':'The square hipped-roof house at the northeast corner of Harrell Street and Forrest Avenue on the 2025 aerial.',
+ 'womans-progressive-club-wynne':'The building at Rowena Street and Merriman Avenue that matches the nomination\'s plan, on the 2025 aerial.',
+ 'wynne-post-office-ar':'The address point of 402 East Merriman Avenue, checked on the 2025 aerial.',
+ 'cross-county-museum-wynne':'OpenStreetMap\'s Cross County Museum building.',
+ 'new-hope-school-wynne':'From the nomination\'s UTM reference, which falls on the building on the 2025 aerial.',
+ 'northern-ohio-school-parkin':'From the nomination\'s UTM reference, which falls on the building on the 2025 aerial.',
+ 'johnston-cotton-gin-levesque':'The gin buildings on the 2025 aerial near the nomination\'s UTM reference; which roof is the concrete gin was judged from the air.',
+ 'military-road-village-creek':'The trailhead as the Arkansas State Parks trail page gives it, beside a mapped parking lot. The worn road itself was not picked out from the air.',
+}

@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'berry-house-elk-river-hotel-sutton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'braxton-county-courthouse-sutton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Braxton_County_Courthouse_West_Virginia.jpg/960px-Braxton_County_Courthouse_West_Virginia.jpg', 900, 767, 'Tim Kiser (w:User:Malepheasant)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:Braxton_County_Courthouse_West_Virginia.jpg', '2026-12-29', 'pin+name'),
+ 'braxton-county-jail-sutton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'burnsville-bridge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Burnsville_Bridge.jpg/960px-Burnsville_Bridge.jpg', 900, 602, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Burnsville_Bridge.jpg', '2026-12-29', 'pin+name'),
+ 'copen-stone-railroad-viaduct':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'davis-memorial-presbyterian-gassaway':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'elk-river-church-frametown':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'elk-theatre-sutton':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'exchange-stone-railroad-underpass':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'falls-run-church':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'farmers-bank-and-trust-sutton':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'landmark-studio-sutton':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'little-otter-united-methodist-church':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'michael-smith-house-cedarville':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'old-woman-run-truss-bridge-sutton':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'orlando-stone-railroad-arch':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pleasant-dale-church':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-michaels-church-bulltown':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-thomas-catholic-church-gassaway':('', '2026-12-29', 'nothing on the sheet shows this building', 3),
+ 'william-edgar-haymond-house-sutton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/William_Edgar_Haymond_House.jpg/960px-William_Edgar_Haymond_House.jpg', 900, 599, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_Edgar_Haymond_House.jpg', '2026-12-29', 'pin+name'),
+ 'windy-run-grade-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Windy_Run_Grade_School.jpg/960px-Windy_Run_Grade_School.jpg', 900, 602, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Windy_Run_Grade_School.jpg', '2026-12-29', 'name'),
+}

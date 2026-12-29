@@ -237,4 +237,5 @@ try:
     o=run(); ok('with no command it counts: sorted, left to look at',o.returncode==0 and 'library' in o.stdout,o.stdout+o.stderr)
 finally:
     shutil.rmtree(T,ignore_errors=True)
+ok('a cement mill made cement: its name does not speak for a mill (the Round Top Cement Mill at Hancock, December 27, 2026)','mill' not in K.says('Round Top Cement Mill') and 'mill' in K.says('Round Top Grist Mill'),(K.says('Round Top Cement Mill'),K.says('Round Top Grist Mill')))
 print('kind test: %d checks %s'%(n,'passed' if not bad else '(%d FAILED)'%bad)); sys.exit(1 if bad else 0)

@@ -42,4 +42,9 @@ try: O.main(['38.2','-76.6','200','buildings','-g','[unclosed']); r='ran'
 except SystemExit as e: r=str(e)
 except Exception as e: r='died: '+type(e).__name__
 ok('and so is a pattern that cannot be read',not r.startswith('died') and r!='ran' and 'pattern' in r,r[:120])
+# "osmnear.py ... | head" ended in a BrokenPipeError and its traceback (a research pass, December 27, 2026)
+import subprocess as _sp
+_p=_sp.Popen([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'osmnear.py'),'42.5','-73.9','100']+['zz-not-a-layer-%d'%i for i in range(4000)],stdout=_sp.PIPE,stderr=_sp.PIPE)
+_first=_p.stdout.readline(); _p.stdout.close(); _err=_p.stderr.read().decode('utf-8','replace'); _p.wait()
+ok('piped into a reader that stops early, it ends quietly',_first.startswith(b'##') and 'BrokenPipe' not in _err and 'Traceback' not in _err,_err[-300:])
 print('%d FAILED'%len(fails) if fails else 'osmnear test passed'); sys.exit(1 if fails else 0)

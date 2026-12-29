@@ -224,6 +224,9 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
             if not(isinstance(l,(list,tuple)) and len(l)==2 and all(isinstance(x,str) for x in l) and l[0].strip()): err.append(f"{w}: a link must be [label, address], both text: {str(l)[:80]}"); continue
             if not re.match(r'https?://[^\s<>"]+$',l[1]) and not re.match(r'https?://[^<>"\n\r\t]+$',l[1]): err.append(f"{w}: the link '{l[0][:40]}' is not a web address (it must begin http:// or https:// and hold no < > or quote marks): {l[1][:80]}")
             elif ' ' in l[1]: warn.append(f"{w}: the link '{l[0][:40]}' has a space in its address; write %20")
+            # W() of data_ma.py turns a title into an address, so a title handed to it already encoded ("B%27Nai") comes out with %2527 and
+            # names a page that does not exist (December 27, 2026). Only the path is looked at: a query may hold %25 honestly (a LIKE '%25...').
+            elif re.search(r'%25[0-9A-Fa-f]{2}',l[1].split('?')[0]) and _ad[:10]>='2026-12-27': warn.append(f"{w}: the link '{l[0][:40]}' has %25 before another code in its address ({re.search(r'%25[0-9A-Fa-f]{2}',l[1]).group(0)}): it looks encoded twice, and such an address names a page that is not there. Give W() the title as it is written (W(\"B'Nai Israel\")), or write the address with the one code; open it to be sure")
         if p['acc'] in('ask','view','permit','boat') and not p.get('accn'): warn.append(f'{w}: access is {p["acc"]} but there is no access note')
         # when it is open (GUIDE.md section 4, "Access and hours"): a place you go into at set times is acc='open' and says its hours
         _h=(p.get('hours') or '').strip()
@@ -397,7 +400,9 @@ for f in sorted(glob.glob(os.path.join(REPO,'source','lidar','units','*.json')))
         if c.get('status')=='no' and not c.get('why'): err.append(f'{rel}: {ci} is set aside with no reason word')
         if ((c.get('check') or {}).get('parcel') or {}).get('kind')=='PRIVATE' and c.get('status')=='published': err.append(f'{rel}: {ci} is published but its tax parcel is private')
 # ---- nothing personal in a public repository ----
-MAIL=re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+'); OKMAIL=('noreply@anthropic.com','users.noreply.github.com','example.com','2x.png')
+# A point written name@lat,lon (pincheck.py, standing.py: "Smith barn@42.61234,-73.71234") is not an address: a bare number is no
+# mail domain, and MAIL passes over it. Anything with letters after the @ is still refused (December 28, 2026).
+MAIL=re.compile(r'[\w.+-]+@(?!-?\d+\.\d+(?![\w.-]))[\w-]+\.[\w.]+'); OKMAIL=('noreply@anthropic.com','users.noreply.github.com','example.com','2x.png')
 _rb=WS or REPO      # in a workspace: its own tools/ and src/, which is what publish.sh carries into the clone
 for dp,dn,fn in (os.walk(REPO) if not WS else [x for _d in ('tools','src') for x in os.walk(os.path.join(WS,_d))]):
     if '.git' in dp.split(os.sep) or '__pycache__' in dp.split(os.sep): continue
@@ -410,6 +415,13 @@ for dp,dn,fn in (os.walk(REPO) if not WS else [x for _d in ('tools','src') for x
         if os.path.getsize(p)>3_000_000: continue
         for a in set(MAIL.findall(open(p,encoding='utf-8',errors='ignore').read())):
             if not any(o in a for o in OKMAIL) and not re.search(r'\.(png|jpg|webp|js|css)$',a): err.append(f'{os.path.relpath(p,_rb)}: contains what looks like an email address ({a})')
+# ---- a list started by tools/new_batch.py that still holds its example entry. The example is commented out, so nothing breaks;
+#      it is only in the way of the next reader, and is deleted before publishing (December 28, 2026)
+for st_,nm in stamps:
+    if st_>='2026-12-28':
+        try:
+            if '# ---- EXAMPLE (new_batch.py)' in open(importlib.import_module(nm).__file__,encoding='utf-8').read(): warn.append(f"{nm}.py still holds new_batch.py's example entry: delete it, from the line '# ---- EXAMPLE' down to '# ---- END OF EXAMPLE', and the example line in PIN_NOTES")
+        except Exception: pass
 # ---- session notes (notes/<batch key>.md): every batch from November 19, 2026 on has one, and it is filled in
 _nl=warn if SRC_ONLY else err      # publish.sh makes the empty note and checks sources: a warning there, an error on GitHub
 for st_,nm in stamps:

@@ -11,7 +11,6 @@ Thirteen fire towers standing in Indiana, in state parks, state forests and the 
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Hartwell fire tower | Pike State Forest, IN; 38.34978, -87.15737 | dated 1935 or about 1939; looks over the Patoka valley | a source that says more than a line |
 | Cincinnati and Salem fire towers | Greene and Washington Counties, IN; 39.01815, -86.72490 and 38.64142, -85.98722 | standing | a source for each, and who owns them |
 | Crane towers | Navy base, Martin County, IN | four; one of 1938 is 125 feet, and the Navy may give one up | nothing for a visitor while they are on the base |
 

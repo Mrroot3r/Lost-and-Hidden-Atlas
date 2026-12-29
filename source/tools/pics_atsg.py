@@ -1,0 +1,19 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'buxton-landstreet-company-store-thomas':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Buxton_and_Landstreet_Company_Store.jpg/960px-Buxton_and_Landstreet_Company_Store.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Buxton_and_Landstreet_Company_Store.jpg', '2026-12-29', 'pin+name'),
+ 'cottrills-opera-house-thomas':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Cottrill_Opera_House_2020a.jpg/960px-Cottrill_Opera_House_2020a.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Cottrill_Opera_House_2020a.jpg', '2026-12-29', 'pin+name'),
+ 'davis-coal-coke-office-building-thomas':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Davis_Coal_and_Coke-1-2.jpg/960px-Davis_Coal_and_Coke-1-2.jpg', 900, 600, 'MountainSide', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Davis_Coal_and_Coke-1-2.jpg', '2026-12-29', 'far'),
+ 'irons-chapel-pleasant-run':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'jennings-manor-house-jenningston':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'meyer-house-davis-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Meyer_House-1.jpg/960px-Meyer_House-1.jpg', 900, 600, 'MountainSide', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Meyer_House-1.jpg', '2026-12-29', 'pin+name'),
+ 'national-bank-of-davis-davis-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/National_Bank_of_Davis_2020.jpg/960px-National_Bank_of_Davis_2020.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:National_Bank_of_Davis_2020.jpg', '2026-12-29', 'pin+name'),
+ 'olson-observation-tower-parsons':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Olson_Observation_Tower.jpg/960px-Olson_Observation_Tower.jpg', 900, 1200, 'Brian M. Powell (user Bitmapped on en.wikipedia)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Olson_Observation_Tower.jpg', '2026-12-29', 'category'),
+ 'otter-creek-company-store-hambleton':('', '2026-12-29', 'Commons candidates are other buildings', 3),
+ 'red-creek-schoolhouse-red-creek':('', '2026-12-29', 'Commons candidates are other buildings', 3),
+ 'snyder-run-railroad-arch-coketon':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-george-academy-st-george':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/St._George_Academy_from_east.jpg/960px-St._George_Academy_from_east.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._George_Academy_from_east.jpg', '2026-12-29', 'pin+name'),
+ 'st-johns-lutheran-church-davis-wv':('', '2026-12-29', 'Commons candidates are other buildings', 3),
+ 'western-maryland-depot-parsons':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Western_Maryland_Depot_%28Parsons%2C_West_Virginia%29.jpg/960px-Western_Maryland_Depot_%28Parsons%2C_West_Virginia%29.jpg', 900, 600, 'Generic1139', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Western_Maryland_Depot_(Parsons,_West_Virginia).jpg', '2026-12-29', 'pin+name'),
+ 'western-maryland-railway-bridge-parsons':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Shavers_Fork_Parsons_WV_2021a.jpg/960px-Shavers_Fork_Parsons_WV_2021a.jpg', 900, 675, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Shavers_Fork_Parsons_WV_2021a.jpg', '2026-12-29', 'pin'),
+}
