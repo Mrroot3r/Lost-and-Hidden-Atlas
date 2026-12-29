@@ -1,4 +1,12 @@
 {
+ "714-madison-avenue-albany": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 13,
+  "sha": "6dcbbbced6b9ecbc1b89db5ed8c88f0844d61801ead5b7aa61527333fea4a720",
+  "terms": "p1",
+  "when": "2026-12-08T03:54:13Z"
+ },
  "759-madison-avenue-albany": {
   "by": "MrRooterBOTG",
   "key": "d35472d4",
@@ -110,6 +118,22 @@
   "sha": "df88855cd4f9df87188b6fb6b3793b494369c0e67f0a602612cef07a58f6d60c",
   "terms": "p1",
   "when": "2026-12-26T20:00:34Z"
+ },
+ "poestenkill-gorge--25fb833f040d": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 29,
+  "sha": "25fb833f040d867c72394a4012207c72bdd70eceb459f4edaaa81f450c46d5ae",
+  "terms": "p1",
+  "when": "2026-12-28T00:53:00Z"
+ },
+ "red-tiles-under-asphalt-washington-park-albany": {
+  "by": "MrRooterBOTG",
+  "key": "d35472d4",
+  "row": 10,
+  "sha": "26e6903f16216afdae1210b822de05f854cb624397b45a080ff839f3265d9e69",
+  "terms": "p1",
+  "when": "2026-12-07T21:32:20Z"
  },
  "st-pauls-episcopal-troy--f120ec967274": {
   "by": "MrRooterBOTG",
