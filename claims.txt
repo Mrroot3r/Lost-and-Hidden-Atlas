@@ -2545,3 +2545,4 @@ in:harrison 20261229T150919 808b
 skip in:78000035 20261229T151223 b58e gone Kixmiller's_Store:_demolished_by_its_owner_February_20,_2017_(Wikipedia);_empty_lot_on_the_2025_aerial
 skip in:100003183 20261229T151228 b58e gone Knox_County_Poor_Asylum:_demolished_(Inside_INdiana_Business,_citing_Indiana_Landmarks)
 released 20261229T143259 b58e
+in:gibson 20261229T151814 9bc0
