@@ -9,7 +9,7 @@ file: data_in_mxwq.py
 23 places in Greene County (Linton, Worthington, Bloomfield, Scotland, Owensburg, Solsberry, Newberry, Jasonville). Only
 three National Register listings were missing (all three are in), so the rest come from the state county survey: the report
 pages and photographs of its Outstanding and Notable sites, checked against the state's leaf-off aerial pictures, the
-August 2025 satellite pictures and the federal bridge inventory. 10 places have a picture. Not checked: anything on the
+August 2025 satellite pictures and the federal bridge inventory. 8 places have a picture. Not checked: anything on the
 ground, owners, parking, and hours (Worthington library is hours='?'). The ruins and several conditions rest on aerials and
 on survey reports that are years old.
 
