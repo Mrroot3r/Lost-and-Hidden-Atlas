@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alderson-memorial-bridge-alderson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Alderson_Memorial_Bridge_in_West_Virginia.jpg/960px-Alderson_Memorial_Bridge_in_West_Virginia.jpg', 900, 675, 'CZmarlin', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Alderson_Memorial_Bridge_in_West_Virginia.jpg', '2026-12-29', 'pin+name'),
+ 'alexander-arbuckle-house-lewisburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'argabrite-house-alderson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Argabrite_House.jpg/960px-Argabrite_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Argabrite_House.jpg', '2026-12-29', 'pin+name'),
+ 'blakers-mill-store-blakers-mill':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'blue-bend-forest-camp-alvon':('', '2026-12-29', 'nothing on the sheet shows this place', 3),
+ 'cedars-miller-house-alderson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Alexander_McVeigh_Miller_House_2020_%28cropped%29.jpg/960px-Alexander_McVeigh_Miller_House_2020_%28cropped%29.jpg', 900, 534, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Alexander_McVeigh_Miller_House_2020_(cropped).jpg', '2026-12-29', 'pin'),
+ 'deitz-farm-meadow-bluff':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%22Grandview%22_a.k.a._Lee%27s_Headquarters.JPG/960px-%22Grandview%22_a.k.a._Lee%27s_Headquarters.JPG', 900, 600, 'Troy Hunter', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:%22Grandview%22_a.k.a._Lee%27s_Headquarters.JPG', '2026-12-29', 'pin'),
+ 'elmhurst-tavern-caldwell':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'governor-samuel-price-house-lewisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Governor_Samuel_Price_House.jpg/960px-Governor_Samuel_Price_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Governor_Samuel_Price_House.jpg', '2026-12-29', 'pin+name'),
+ 'greenbrier-supreme-court-law-library-lewisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Supreme_Court_Library_Building.jpg/960px-Supreme_Court_Library_Building.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Supreme_Court_Library_Building.jpg', '2026-12-29', 'name'),
+ 'hartland-farmhouse-lewisburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'homeplace-livesay-house-frankford':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'immaculate-conception-chapel-williamsburg':('', '2026-12-29', 'nothing on the sheet shows this place', 3),
+ 'james-withrow-house-lewisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Withrow-Montgomery_House_in_Lewisburg%2C_West_Virginia%2C_built_in_1818_by_John_Weir_for_James_Withrow%2C_who_ran_a_prosperous_tannery_nearby_LCCN2015634331.tif/lossy-page1-960px-The_Withrow-Montgomery_House_in_Lewisburg%2C_West_Virginia%2C_built_in_1818_by_John_Weir_for_James_Withrow%2C_who_ran_a_prosperous_tannery_nearby_LCCN2015634331.tif.jpg', 900, 646, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:The_Withrow-Montgomery_House_in_Lewisburg,_West_Virginia,_built_in_1818_by_John_Weir_for_James_Withrow,_who_ran_a_prosperous_tannery_nearby_LCCN2015634331.tif', '2026-12-29', 'pin+name'),
+ 'john-wesley-methodist-church-lewisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/John_Wesley_Methodist_Church%2C_Lewisburg.jpg/960px-John_Wesley_Methodist_Church%2C_Lewisburg.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_Wesley_Methodist_Church,_Lewisburg.jpg', '2026-12-29', 'pin+name'),
+ 'meadow-river-lumber-building-fairlea':('', '2026-12-29', 'nothing on the sheet shows this place', 3),
+ 'montescena-david-creigh-house-lewisburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'morlunda-mcclung-house-lewisburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mount-tabor-baptist-church-lewisburg':('', '2026-12-29', 'the sheet shows other Lewisburg buildings, not this church', 3),
+ 'mountain-home-locust-hill-white-sulphur-springs':('', '2026-12-29', 'nothing on the sheet shows this place', 3),
+ 'north-house-star-tavern-lewisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/John_A._North_House.jpg/960px-John_A._North_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_A._North_House.jpg', '2026-12-29', 'pin'),
+ 'tuscawilla-house-lewisburg':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
