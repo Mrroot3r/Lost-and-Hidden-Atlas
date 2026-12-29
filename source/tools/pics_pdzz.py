@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alpine-theatre-ripley-wv':('', '2026-12-29', 'looked: none of the candidates shows this building for certain', 3),
+ 'armstrong-house-ripley-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Armstrong_House_in_Ripley.jpg/960px-Armstrong_House_in_Ripley.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Armstrong_House_in_Ripley.jpg', '2026-12-29', 'pin+name'),
+ 'beauchamp-newman-house-elizabeth-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Beauchamp-Newman_House_2012-09-29_18-00-59.jpg/960px-Beauchamp-Newman_House_2012-09-29_18-00-59.jpg', 900, 675, 'mjswisher79', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Beauchamp-Newman_House_2012-09-29_18-00-59.jpg', '2026-12-29', 'category'),
+ 'bethesda-baptist-church-palestine-wv':('', '2026-12-29', 'looked: none of the candidates shows this building for certain', 3),
+ 'beulah-hill-community-building-center-hill-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'beulah-humble-church-center-hill-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'buffalo-church-palestine-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'clerc-carson-house-ripley-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Clerc-Carson_House.jpg/960px-Clerc-Carson_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Clerc-Carson_House.jpg', '2026-12-29', 'pin+name'),
+ 'coleman-chapel-murraysville-wv':('', '2026-12-29', 'looked: none of the candidates shows this building for certain', 3),
+ 'curved-front-farmhouse-millwood-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'faber-double-crib-barn-kenna-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Faber_double_crib_barn%2C_angle%2C_Kenna%2C_WV%2C_US.jpg/960px-Faber_double_crib_barn%2C_angle%2C_Kenna%2C_WV%2C_US.jpg', 900, 601, 'Jud McCranie', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Faber_double_crib_barn,_angle,_Kenna,_WV,_US.jpg', '2026-12-29', 'name'),
+ 'foughts-general-store-newark-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'grace-episcopal-church-ravenswood-wv':('', '2026-12-29', 'looked: none of the candidates shows this building for certain', 3),
+ 'jackson-county-courthouse-ripley-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/JacksonCountyWVCourthouse.jpg/960px-JacksonCountyWVCourthouse.jpg', 900, 602, 'Robert Jacob Bennett', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:JacksonCountyWVCourthouse.jpg', '2026-12-29', 'name'),
+ 'kanawha-hotel-elizabeth-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kanawha_Hotel_2012-09-29_18-07-06.jpg/960px-Kanawha_Hotel_2012-09-29_18-07-06.jpg', 900, 675, 'mjswisher79', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Kanawha_Hotel_2012-09-29_18-07-06.jpg', '2026-12-29', 'pin'),
+ 'knights-of-pythias-hall-ravenswood-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Ravenswood_WV.JPG/960px-Ravenswood_WV.JPG', 900, 675, 'Analogue Kid at en.wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Ravenswood_WV.JPG', '2026-12-29', 'loose'),
+ 'lemley-wood-sayre-house-ravenswood-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Lemley-Wood-Sayer_House.jpg/960px-Lemley-Wood-Sayer_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lemley-Wood-Sayer_House.jpg', '2026-12-29', 'pin'),
+ 'mail-pouch-barn-sandyville-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Freshly_painted_%28or_repainted%29_Mail_Pouch_Tobacco_sign_on_a_barn_in_rural_Jackson_County%2C_West_Virginia_LCCN2015631965.tif/lossy-page1-960px-Freshly_painted_%28or_repainted%29_Mail_Pouch_Tobacco_sign_on_a_barn_in_rural_Jackson_County%2C_West_Virginia_LCCN2015631965.tif.jpg', 900, 601, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Freshly_painted_(or_repainted)_Mail_Pouch_Tobacco_sign_on_a_barn_in_rural_Jackson_County,_West_Virginia_LCCN2015631965.tif', '2026-12-29', 'pin'),
+ 'mccutchens-chapel-hillbert-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-gilmore-school-sandyville-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-presbyterian-church-ravenswood-wv':('', '2026-12-29', 'looked: none of the candidates shows this building for certain', 3),
+ 'otterbein-church-evans-wv':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ottherbein_Church%2C_Evans%2C_WV%2C_US.jpg/960px-Ottherbein_Church%2C_Evans%2C_WV%2C_US.jpg', 900, 601, 'Jud McCranie', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ottherbein_Church,_Evans,_WV,_US.jpg', '2026-12-29', 'pin+name'),
+ 'ruble-church-burning-springs-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wolverton-cemetery-church-munday-wv':('', '2026-12-29', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
