@@ -2766,3 +2766,4 @@ skip il:80001356 20261230T195421 ed64 gone Duncan_Mills_Bridge:_demolished,_per_
 skip il:80001363 20261230T195424 ed64 gone Tartar's_Ferry_Bridge:_demolished,_per_its_Wikipedia_article_and_the_group_article;_no_old_truss_at_the_spot_on_the_aerial
 released 20261230T185942 ed64
 il:mcdonough 20261230T200236 6463
+il:schuyler 20261230T200300 6160
