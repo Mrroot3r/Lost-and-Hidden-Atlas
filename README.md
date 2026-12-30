@@ -1,6 +1,6 @@
 # Lost & Hidden Atlas
 
-A map for finding old buildings, ruins and what is left of them, made for a phone in the field. More than 5,000 places across the United States and Canada, each with what is there now, whose land it is and how to reach it legally.
+A map for finding old buildings, ruins and what is left of them, made for a phone in the field. More than 30,000 places across the United States and Canada, each with what is there now, whose land it is and how to reach it legally.
 
 **Open it:** https://mrroot3r.github.io/Lost-and-Hidden-Atlas/
 
@@ -13,13 +13,13 @@ It is free and there is no account. Notes, favourites, trips and field logs stay
 <table>
 <tr>
 <td width="33%" valign="top"><a href="docs/features/01-map.jpg"><img src="docs/features/01-map.jpg" width="250" alt="The whole map"></a><br><b>The whole map</b><br>More than 31,800 old places across the United States and Canada. Zoomed out, numbered bubbles count them, or a heat map shows where they are thick: blue for a few, red for many. The picture shows half of each; you choose under the gear.</td>
-<td width="33%" valign="top"><a href="docs/features/02-place.jpg"><img src="docs/features/02-place.jpg" width="250" alt="A page for every place"></a><br><b>A page for every place</b><br>What was there, what is left to see, a photo, and the old survey map laid over the spot.</td>
-<td width="33%" valign="top"><a href="docs/features/03-access.jpg"><img src="docs/features/03-access.jpg" width="250" alt="How to get there, legally"></a><br><b>How to get there, legally</b><br>Whose land it is, how far the walk is, directions, and a way to look up the owner. Nothing about getting past a fence.</td>
+<td width="33%" valign="top"><a href="docs/features/02-place.jpg"><img src="docs/features/02-place.jpg" width="250" alt="A page for every place"></a><br><b>A page for every place</b><br>What was there and what is left to see, a photo, one to five stars for how exciting it is to find, and the old survey map laid over the spot. Here Bannerman's Castle on Pollepel Island, New York.</td>
+<td width="33%" valign="top"><a href="docs/features/03-access.jpg"><img src="docs/features/03-access.jpg" width="250" alt="How to get there, legally"></a><br><b>How to get there, legally</b><br>Whose land it is and how far the walk is, with directions and a way to look up the owner one tap away. Nothing about getting past a fence.</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="docs/features/04-filters.jpg"><img src="docs/features/04-filters.jpg" width="250" alt="Filters"></a><br><b>Filters</b><br>Ruins you can walk to, standing since before 1800, red brick, places of worship, within 30 minutes, and by kind of place.</td>
-<td width="33%" valign="top"><a href="docs/features/05-compare.jpg"><img src="docs/features/05-compare.jpg" width="250" alt="See through the trees"></a><br><b>See through the trees</b><br>Swipe between a bare-tree aerial photo and LiDAR terrain. Here the walls of the forts at Crown Point, New York.</td>
-<td width="33%" valign="top"><a href="docs/features/06-lines.jpg"><img src="docs/features/06-lines.jpg" width="250" alt="Old rails, canals and leads"></a><br><b>Old rails, canals and leads</b><br>Abandoned rail and trolley lines, canals, and unchecked leads: mapped ruins, vanished places, old mines and quarries.</td>
+<td width="33%" valign="top"><a href="docs/features/04-filters.jpg"><img src="docs/features/04-filters.jpg" width="250" alt="Filters"></a><br><b>Filters</b><br>Most stars first, three stars and up, places you can go inside, red brick, built in a year or less, and by kind of place.</td>
+<td width="33%" valign="top"><a href="docs/features/05-compare.jpg"><img src="docs/features/05-compare.jpg" width="250" alt="See through the trees"></a><br><b>See through the trees</b><br>Press Compare and swipe between a bare-tree aerial photo and LiDAR terrain. Here the walls of the forts at Crown Point, New York.</td>
+<td width="33%" valign="top"><a href="docs/features/06-lines.jpg"><img src="docs/features/06-lines.jpg" width="250" alt="Old rails, canals and leads"></a><br><b>Old rails, canals and leads</b><br>Abandoned rail and trolley lines, canals, and unchecked leads: mapped ruins, vanished places, old mines and quarries. Close in, each pin is the icon of its kind of place.</td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="docs/features/07-oldtowns.jpg"><img src="docs/features/07-oldtowns.jpg" width="250" alt="Old towns"></a><br><b>Old towns</b><br>Circles mark old town centres and clusters of historic markers and listed buildings, for finding ground worth a walk.</td>
@@ -33,16 +33,16 @@ It is free and there is no account. Notes, favourites, trips and field logs stay
 </tr>
 </table>
 
-Tap a picture to see it full size. Photographs shown in the screenshots: Kinzua Bridge by the Pennsylvania Department of Conservation and Natural Resources ([CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Phot_kinzuabridge2.jpg)), Harmony Mills by Daniel Case ([CC BY 2.5](https://commons.wikimedia.org/wiki/File:Harmony_Mills,_Cohoes,_NY.jpg)), both from Wikimedia Commons.
+Tap a picture to see it full size. Photographs shown in the screenshots: Bannerman's Castle by Leonard G. ([public domain](https://commons.wikimedia.org/wiki/File:BannermanCastle3685.jpg)), Crown Point by Rania al-Bahara ([CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Crown_Point_ruins.jpg)), Harmony Mills by Daniel Case ([CC BY 2.5](https://commons.wikimedia.org/wiki/File:Harmony_Mills,_Cohoes,_NY.jpg)), all from Wikimedia Commons.
 
 ## How to use it
 
 1. **Open the link** above, on a phone or a computer. Zoomed out, colour shows where the places are thick; double-tap or pinch to zoom in, and tap a pin to open its page.
 2. **Say where you start** ("Use my location" or "Choose a place"). Drive times and "nearest first" count from there.
 3. **Narrow it down** with the search box and Filters on the Places tab.
-4. **Change the map** with the bar under it: streets, bare-tree aerial, LiDAR, satellite, old topo maps. "More" holds the rest.
+4. **Change the map** with the bar under it: streets, bare-tree aerial, LiDAR, satellite, old topo maps. "More" holds the rest, Compare swipes between two of them, and Random opens a place you did not pick. On a phone, drag the bar down for a bigger map.
 5. **Out walking,** tap Me to see your dot, and open the Near tab for what is close.
-6. **Planning a day,** tap "+ Add to trip" on each place, then open the Trip tab. Before you lose signal, use "Save for offline" on a place page or in Map options.
+6. **Planning a day,** tap "+ Add to trip" on each place, then open the Trip tab. Before you lose signal, save the ground for offline: "Offline" on a place page, or in Map options.
 7. **Found something?** "I was here" on a place page and "+ Add" on the Places tab each end in a button that sends it to the public Atlas.
 
 The Guide tab in the Atlas explains the layers and the buttons.
