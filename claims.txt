@@ -2651,3 +2651,4 @@ released 20261230T040540 91d0
 released 20261230T040155 14ab
 in:grant 20261230T045143 709a
 in:tipton 20261230T045333 6ecc
+skip in:94000228 20261230T050650 8fb8 gone Scotland_Bridge:_the_federal_bridge_inventory_lists_a_2023_bridge_on_County_Road_200_East_over_Sugar_Creek
