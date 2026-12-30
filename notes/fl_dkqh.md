@@ -20,7 +20,6 @@ Lafayette County, Florida (Mayo), a thin county on the Suwannee River with nothi
 | Bishop-Andrews Hotel | Greenville, Madison County; 30.46889, -83.63028 | National Register 90001002, railroad hotel of 1902 | Whether it still stands |
 | Mill Creek Lookout Tower | Madison County; 30.26439, -83.28393 | A tower stands there on the satellite picture; government survey of 1960 names it | Date, owner, access |
 | Horseshoe Lookout Tower | Horseshoe Beach road, Dixie County; 29.52724, -83.24093 | A tower stands there on the satellite picture; government survey of 1961 names it | Date, owner, access |
-| Cooks Hammock fire tower | Near 29.92967, -83.27653, Lafayette County | A lookout association article of 2015 says it still stands (its number 294) | Position: it does not show within half a mile of the hamlet |
 | Trenton Coca-Cola plant, Crystal Ice House and depot | Trenton, Gilchrist County | Bottling plant and ice house of 1925, side by side, now a quilt shop and other shops (Historical Marker Database 126397 and 126400); depot opened for events | Pins and present use |
 | Branford depot | Branford, Suwannee County; near 29.9557, -82.9288 | Marker 17723: railroad reached the river port in 1882; depot moved in 1982 | Which building it is |
 | Logging locomotive in wayside park | Cross City, Dixie County | An old logging engine on show by US 19 (travel blog, 2011) | Position, and whether it is still there |
