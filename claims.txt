@@ -2610,3 +2610,4 @@ released 20261229T232855 bab2
 in:henry 20261230T003351 50ce
 skip in:11000127 20261230T011155 bfec onatlas Covered_by_the_Toner_House,_Legate-Cutsinger_House_and_Edinburgh_Presbyterian_Church_entries
 skip in:11000126 20261230T011159 bfec onatlas Covered_by_the_First_Christian_Church_entry_and_the_Edinburgh_entries
+skip in:100011041 20261230T011203 bfec onatlas Covered_by_the_Old_Main_and_Shirk_Hall_entries
