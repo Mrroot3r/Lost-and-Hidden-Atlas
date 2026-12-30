@@ -11,7 +11,7 @@ whose courthouse is already on the map) and the best of the HARGIS survey in the
 records, the state's scanned nominations (text recognised), survey photos and cards, Wikipedia and a few local pages.
 Every pin is on a building (or the column, or the lock) seen on the state's 2025 leaf-off aerial. NOT checked: nothing
 on the ground, interiors, current owners and uses of most private places, opening hours except the Stewart House,
-public access at Lock and Dam 18. 13 places have a picture.
+public access at Lock and Dam 18. 12 places have a picture.
 
 ## Leads
 | Place | Where | What is known | What is missing |
