@@ -1,0 +1,23 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'cline-house-angola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cyrus_andJennie_Cline_House.jpg/960px-Cyrus_andJennie_Cline_House.jpg', 900, 579, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Cyrus_andJennie_Cline_House.jpg', '2026-12-30', 'pin+name'),
+ 'cold-springs-hotel-hamilton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'collins-school-fremont':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'congregational-church-angola':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'croxton-opera-house-angola':('', '2026-12-30', 'only a picture from the air', 3),
+ 'enos-michael-house-fremont':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Enos_Michael_House.jpg/960px-Enos_Michael_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Enos_Michael_House.jpg', '2026-12-30', 'pin+name'),
+ 'erastus-farnham-house-fremont':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fawn-river-hatchery-arch-orland':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Fawn_River_State_Fish_Hatchery_arch_%28NRHP%29.JPG/960px-Fawn_River_State_Fish_Hatchery_arch_%28NRHP%29.JPG', 900, 539, 'MrHarman', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Fawn_River_State_Fish_Hatchery_arch_(NRHP).JPG', '2026-12-30', 'pin+name'),
+ 'fox-lake-resort-angola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Fox_Lake_resort_from_public_roadway.jpg/960px-Fox_Lake_resort_from_public_roadway.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Fox_Lake_resort_from_public_roadway.jpg', '2026-12-30', 'pin+name'),
+ 'lake-shore-freight-depot-angola':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lime-lake-channel-bridge-orland':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pleasant-lake-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Pleasant_Lake_Depot_IN_USA_2.jpg/960px-Pleasant_Lake_Depot_IN_USA_2.jpg', 900, 661, 'MrHarman', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pleasant_Lake_Depot_IN_USA_2.jpg', '2026-12-30', 'name'),
+ 'pokagon-ccc-shelter-angola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/CCC_Shelter%2C_Pokagon_Park.jpg/960px-CCC_Shelter%2C_Pokagon_Park.jpg', 900, 388, 'MrHarman at en.wikipedia', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:CCC_Shelter,_Pokagon_Park.jpg', '2026-12-30', 'pin+name'),
+ 'potawatomi-inn-pokagon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Pokagan_SP_Original_Inn_1927_P2280511.jpg/960px-Pokagan_SP_Original_Inn_1927_P2280511.jpg', 900, 675, 'Chris Light', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pokagan_SP_Original_Inn_1927_P2280511.jpg', '2026-12-30', 'loose'),
+ 'powers-church-angola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Powers_Church_2.jpg/960px-Powers_Church_2.jpg', 900, 675, 'Ihssenr', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Powers_Church_2.jpg', '2026-12-30', 'pin+name'),
+ 'pryors-country-place-angola':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'soldiers-monument-angola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Steuben_county_courthouse_and_civil_war_monument.jpg/960px-Steuben_county_courthouse_and_civil_war_monument.jpg', 900, 1303, 'Caroleannfrye53', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Steuben_county_courthouse_and_civil_war_monument.jpg', '2026-12-30', 'name'),
+ 'steuben-county-jail-angola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Steuben_County_Jail_in_Angola.jpg/960px-Steuben_County_Jail_in_Angola.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Steuben_County_Jail_in_Angola.jpg', '2026-12-30', 'pin+name'),
+ 'william-lords-stone-house-fremont':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/William_L._Lords_House.jpg/960px-William_L._Lords_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_L._Lords_House.jpg', '2026-12-30', 'pin'),
+}
