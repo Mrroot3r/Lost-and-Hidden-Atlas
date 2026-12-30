@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'burnettsville-baptist-church':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'courthouse-square-bandstand-monticello':('', '2026-12-30', "Only the courthouse or another town's building", 3),
+ 'dr-kelly-house-brookston':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'french-opera-house-brookston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Facade_19-08-23_048.jpg/960px-Facade_19-08-23_048.jpg', 900, 821, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Facade_19-08-23_048.jpg', '2026-12-30', 'loose'),
+ 'gustuval-house-monticello':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'jackson-house-monticello':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'james-culbertson-reynolds-house-monticello':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/James_Culbertson_Reynolds_House.jpg/960px-James_Culbertson_Reynolds_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:James_Culbertson_Reynolds_House.jpg', '2026-12-30', 'pin+name'),
+ 'james-f-french-house-brookston':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'james-moore-farmhouse-brookston':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-karr-farmhouse-buffalo':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lee-methodist-church':('', '2026-12-30', "A grain elevator and another church's drawing", 3),
+ 'mckain-dairy-barn-monticello':('', '2026-12-30', 'None shows this barn', 3),
+ 'monon-commercial-district':('', '2026-12-30', 'A train and a water tower only', 3),
+ 'monon-district-two-school':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'monon-methodist-church':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'monticello-old-city-hall':('', '2026-12-30', "Only the courthouse or another town's building", 3),
+ 'norway-dam-monticello':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Crest_of_the_Dam_5608.jpg/960px-Crest_of_the_Dam_5608.jpg', 900, 600, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Crest_of_the_Dam_5608.jpg', '2026-12-30', 'far'),
+ 'oconner-house-monticello':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Thomas_W._O%27Conner_House%2C_Monticello.jpg/960px-Thomas_W._O%27Conner_House%2C_Monticello.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Thomas_W._O%27Conner_House,_Monticello.jpg', '2026-12-30', 'pin+name'),
+ 'old-power-dam-ruins-monticello':('', '2026-12-30', 'None shows this place', 3),
+ 'pennsylvania-depot-wolcott':('', '2026-12-30', "Other towns' depots", 3),
+ 'south-grade-school-monticello':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/South_Grade_School_Building.jpg/960px-South_Grade_School_Building.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:South_Grade_School_Building.jpg', '2026-12-30', 'pin+name'),
+ 'stone-front-block-wolcott':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wolcott-house-wolcott':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/North_fa%C3%A7ade_8247.jpg/960px-North_fa%C3%A7ade_8247.jpg', 900, 493, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:North_fa%C3%A7ade_8247.jpg', '2026-12-30', 'loose'),
+}
