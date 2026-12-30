@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'brownsville-lodge-hall':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'canal-house-connersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Canal_House_in_the_daytime.jpg/960px-Canal_House_in_the_daytime.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Canal_House_in_the_daytime.jpg', '2026-12-30', 'pin+name'),
+ 'college-corner-methodist-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Methodist_Episcopal_Church_n.d._%283200527626%29.jpg/960px-Methodist_Episcopal_Church_n.d._%283200527626%29.jpg', 900, 700, 'Snyder, Frank R. Flickr: Miami U. Libraries - Digital Collections', 'No restrictions', 'https://commons.wikimedia.org/wiki/File:Methodist_Episcopal_Church_n.d._(3200527626).jpg', '2026-12-30', 'pin+name'),
+ 'connersville-depot':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'connersville-furniture-factory':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'elmhurst-connersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elmhurst_at_Connersville.jpg/960px-Elmhurst_at_Connersville.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Elmhurst_at_Connersville.jpg', '2026-12-30', 'pin+name'),
+ 'fayette-county-jail-connersville':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'john-kitchel-school-union':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'junction-railroad-arch-brownsville':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'liberty-depot':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'mitchell-house-union':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'newkirk-mansion-connersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Newkirk_Mansion%2C_Connersville%2C_IN_%2848483678941%29.jpg/960px-Newkirk_Mansion%2C_Connersville%2C_IN_%2848483678941%29.jpg', 900, 675, 'Warren LeMay from Cullowhee, NC, United States', 'CC0', 'https://commons.wikimedia.org/wiki/File:Newkirk_Mansion,_Connersville,_IN_(48483678941).jpg', '2026-12-30', 'name'),
+ 'philomath-school':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'st-gabriel-church-connersville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Saint_Gabriel_Church_%28Connersville%2C_Indiana%29_-_nave.jpg/960px-Saint_Gabriel_Church_%28Connersville%2C_Indiana%29_-_nave.jpg', 900, 1440, 'Nheyob', 'CC0', 'https://commons.wikimedia.org/wiki/File:Saint_Gabriel_Church_(Connersville,_Indiana)_-_nave.jpg', '2026-12-30', 'name'),
+ 'treaty-line-village-dunlapsville':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'trinity-church-connersville':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'union-county-home-liberty':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'union-county-jail-liberty':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Union_County_Sheriff_Department%2C_Liberty%2C_IN_%2848491213502%29.jpg/960px-Union_County_Sheriff_Department%2C_Liberty%2C_IN_%2848491213502%29.jpg', 900, 675, 'Warren LeMay from Cullowhee, NC, United States', 'CC0', 'https://commons.wikimedia.org/wiki/File:Union_County_Sheriff_Department,_Liberty,_IN_(48491213502).jpg', '2026-12-30', 'pin'),
+ 'union-county-seminary-liberty':('', '2026-12-30', 'no Commons picture found that shows this building', 3),
+ 'union-school-college-corner':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/College_Corner_Union_Elementary_School.jpg/960px-College_Corner_Union_Elementary_School.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:College_Corner_Union_Elementary_School.jpg', '2026-12-30', 'pin+name'),
+ 'village-creek-church-connersville':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'william-lowry-house-bentonville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/William_Lowry_House_near_Bentonville.jpg/960px-William_Lowry_House_near_Bentonville.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_Lowry_House_near_Bentonville.jpg', '2026-12-30', 'pin+name'),
+}
