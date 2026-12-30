@@ -2671,3 +2671,4 @@ released 20261230T060401 f91b
 in:huntington 20261230T065154 1c25
 in:wabash 20261230T065554 bf00
 skip in:81000027 20261230T070056 ad5c gone Washington_School,_Logansport:_delisted_1985_and_demolished_(Wikipedia)
+skip in:87000838 20261230T070059 ad5c onatlas dentzel-carousel-logansport
