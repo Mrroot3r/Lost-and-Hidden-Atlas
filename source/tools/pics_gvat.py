@@ -1,0 +1,22 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'calvary-presbyterian-church-logansport':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'cass-county-bridge-150-young-america':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'christian-science-church-logansport':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'fieldstone-house-us-24-cass-county':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'gothic-cottage-sycamore-street-galveston':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'kendrick-baldwin-house-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kendrick-Baldwin_House.jpg/960px-Kendrick-Baldwin_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Kendrick-Baldwin_House.jpg', '2026-12-30', 'pin+name'),
+ 'lucerne-brick-schoolhouse':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'masonic-temple-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/20190905_24_Logansport%2C_Indiana_02.jpg/960px-20190905_24_Logansport%2C_Indiana_02.jpg', 900, 506, 'David Wilson', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:20190905_24_Logansport,_Indiana_02.jpg', '2026-12-30', 'pin'),
+ 'ninth-street-christian-church-logansport':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'peoples-bank-building-logansport':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'pollard-nelson-house-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Pollard-Nelson_House.jpg/960px-Pollard-Nelson_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Pollard-Nelson_House.jpg', '2026-12-30', 'pin+name'),
+ 'royal-center-carnegie-library':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Carnegie_P4200002.jpg/960px-Carnegie_P4200002.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Carnegie_P4200002.jpg', '2026-12-30', 'pin+name'),
+ 'st-vincent-de-paul-church-school-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/St._Vincent_de_Paul_Rectory%2C_Church%2C_and_School%2C_805-829_Spencer_Street_%28Logansport%2C_Ind.%29_-_DPLA_-_3708e390650b0bb0a82e0a9b9b4dfaeb.jpg/960px-St._Vincent_de_Paul_Rectory%2C_Church%2C_and_School%2C_805-829_Spencer_Street_%28Logansport%2C_Ind.%29_-_DPLA_-_3708e390650b0bb0a82e0a9b9b4dfaeb.jpg', 900, 604, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:St._Vincent_de_Paul_Rectory,_Church,_and_School,_805-829_Spencer_Street_(Logansport,_Ind.)_-_DPLA_-_3708e390650b0bb0a82e0a9b9b4dfaeb.jpg', '2026-12-30', 'name'),
+ 'state-theater-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/20190905_27_Logansport%2C_Indiana.jpg/960px-20190905_27_Logansport%2C_Indiana.jpg', 900, 506, 'David Wilson', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:20190905_27_Logansport,_Indiana.jpg', '2026-12-30', 'pin'),
+ 'vandalia-railroad-depot-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Logansport_Depot%2C_1983_%28Logansport%2C_Ind.%29_-_DPLA_-_272a5bad5268952fa959b77c8e21f1d5.jpg/960px-Logansport_Depot%2C_1983_%28Logansport%2C_Ind.%29_-_DPLA_-_272a5bad5268952fa959b77c8e21f1d5.jpg', 900, 601, 'Indiana Landmarks', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Logansport_Depot,_1983_(Logansport,_Ind.)_-_DPLA_-_272a5bad5268952fa959b77c8e21f1d5.jpg', '2026-12-30', 'loose'),
+ 'wabash-erie-canal-aqueduct-logansport':('', '2026-12-30', 'no Commons candidate shows this building', 3),
+ 'wabash-river-railroad-bridge-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/PRR_West_Bridge_in_Logansport%2C_Indiana_01.jpg/960px-PRR_West_Bridge_in_Logansport%2C_Indiana_01.jpg', 900, 671, 'Kevin Burkett', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:PRR_West_Bridge_in_Logansport,_Indiana_01.jpg', '2026-12-30', 'pin'),
+ 'willard-place-house-logansport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Willard_B._Place_House.jpg/960px-Willard_B._Place_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Willard_B._Place_House.jpg', '2026-12-30', 'pin+name'),
+}
