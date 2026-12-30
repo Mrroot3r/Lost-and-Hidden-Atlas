@@ -2662,3 +2662,4 @@ released 20261230T045333 6ecc
 in:cass 20261230T055608 ad5c
 released 20261230T051303 49b5
 in:miami 20261230T060401 f91b
+skip in:83000008 20261230T060632 none gone Paw_Paw_Creek_covered_truss_damaged_by_a_falling_tree_April_9,_2001_and_taken_down;_Register_removal_requested_2015
