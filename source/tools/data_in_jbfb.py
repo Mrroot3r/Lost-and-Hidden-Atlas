@@ -1,0 +1,193 @@
+# December 30, 2026: Carroll County, Indiana. Found through the county's National Register listings and the state survey
+# (IHSSI, survey numbers 015-...). Every fact comes from a nomination form, a survey report page, the National Bridge
+# Inventory or the owner's or operator's own page opened in this session. Pins were set on the survey's points and checked
+# on the state's newest aerial pictures and, for bridges, against the bridge inventory. Nothing was visited on the ground.
+from data_b import N
+from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
+def L(t,u): return [t,u]
+def NR(n): return ['National Register record','https://npgallery.nps.gov/AssetDetail/NRIS/'+n]
+def NF(u): return ['National Register nomination form','https://npgallery.nps.gov/GetAsset/'+u]
+def SV(n): return ['Indiana Historic Sites and Structures Inventory: report '+n,'https://shaard.dnr.in.gov/printcountysurvey?snum='+n]
+NBI=['National Bridge Inventory (US Department of Transportation)','https://geodata.bts.gov/datasets/national-bridge-inventory']
+BATCH={'key':'in_jbfb','label':'Indiana: Carroll County','added':'2026-12-30 07:50'}
+PLACES=[
+N('adams-mill-cutler','Adams Mill','Cutler','in','mill','standing',40.48083,-86.50907,'exact','open','drive','','1845–1846',
+  'John Adams built a sawmill and then, in 1835, a small grist mill in a bend of Wildcat Creek. In 1845 he began this four-story frame mill, finished in 1846, with four runs of millstones and two turbines. It served as a post office place, a Masonic lodge was organized on its third floor in 1864, and from 1913 its turbines drove a generator that lit the first electric street lights in Cutler. It likely stopped work by 1938 and was brought back into working order in the 1940s (the mill museum\'s history).',
+  'A tall red clapboard mill on cut stone piers, with a heavy timber frame. The museum\'s page says the public can tour the first through third floors during posted hours for a fee; floors above the first are not accessible by wheelchair. The covered bridge of 1872 is a few hundred yards up the road.',
+  'A four-story water mill you can walk up inside, next to its covered bridge.',
+  'Run as a museum. Its facilities page says it is open during posted hours, with admission; no hours were found, and its front page was asking for volunteers to open it, so check before going. An Indiana DNR fishing area with a lot is across the road.',
+  [L('Adams Mill: history','https://adams-mill.org/history'),L('Adams Mill: facilities','https://adams-mill.org/facilities'),W('Adams Mill'),SV('015-553-67004')],
+  brick='no',stars=4,hours='?',th=[40.48072,-86.50826],thn='Adams Mill public fishing access lot',builder='John Adams',archw='The state survey names him as builder'),
+
+N('earl-haun-house-burlington','Earl Haun House','Burlington','in','house','standing',40.48897,-86.38749,'exact','view','drive','','1930–1931',
+  'A Spanish Mission style stucco house built where the Star Roller Mill had stood. Its builder bought the mill in 1918, put up the house in 1930 and 1931, landscaped the grounds and made them a tourist attraction where visitors could buy corn meal. The state survey says there is nothing else like the site in Carroll County.',
+  'Tan stucco with red tile roofs and a round, arched tower pavilion, beside a long pond. Private home; interior not checked.',
+  'A piece of Spanish California beside an Indiana mill pond.',
+  'Private house off East Mill Road at Haun Drive: look from the road and stay off the grounds. The survey noted it was being restored.',
+  [SV('015-081-71001')],brick='no',stars=3),
+
+N('burnetts-creek-arch-lockport','Burnett\'s Creek Arch (Wabash and Erie Canal Culvert No. 100)','Lockport','in','canal','standing',40.70201,-86.56950,'exact','view','drive','canal','1840',
+  'The stone arch that carried the Wabash and Erie Canal and its towpath over Burnett\'s Creek, where the canal ran about 15 feet above the stream. Limestone from a quarry near Logansport was cut on the spot and laid without mortar on a bed of walnut timbers, some over 40 feet long. The canal stopped working here in 1874. The nomination calls it the only original arch left on the canal.',
+  'A semicircular arch of large limestone blocks about 20 feet across and more than 80 feet long, with Towpath Road now running over it. Summer leaves hide much of it.',
+  'A dry-laid canal arch still holding up a road.',
+  'On Towpath Road over Burnett\'s Creek, northeast of Lockport. Look from the road; the creek banks were not checked for ownership.',
+  [NR('02000194'),NF('7aa3781e-5612-4c37-8b5d-928e3f375f4a'),SV('015-084-15027'),NBI],brick='no',stars=3),
+
+N('half-way-house-lockport-in','Half-Way House','Lockport','in','house','standing',40.69709,-86.54958,'exact','view','drive','','1849',
+  'A two-story frame house of 1849, an Italianate I-house that the state survey records as the Half-Way House and rates outstanding.',
+  'White clapboard with engaged columns at all four corners, a cornice with dentils and scroll brackets, and two doors one above the other. Private; interior not checked.',
+  '',
+  'Private house near County Roads 275 West and 1050 North: look from the road.',
+  [SV('015-084-10001')],brick='some',stars=2),
+
+N('baum-shaeffer-farm-delphi','Baum-Shaeffer Farm','Delphi','in','farm','standing',40.57459,-86.65318,'exact','view','drive','','c. 1855',
+  'A farmstead built up by David Baum, a well-off Carroll County farmer. The nomination counts a brick farmhouse of about 1855, a brick summer kitchen and log smokehouse, a hay barn, a sheep barn and a granary of about 1900.',
+  'A red brick Italianate house of cross plan on a limestone base, with a two-story columned front in the state survey\'s photograph, among its old outbuildings. Private; interior not checked.',
+  'A whole 1850s farmyard still together.',
+  'Private farm at 6678 West County Road 200 North: look from the road.',
+  [NR('98001102'),NF('ff7d1f12-f712-4b75-86ad-bef346510532'),SV('015-162-30035')],brick='yes',stars=2,builder='David Baum',archw='The nomination says Baum built the house'),
+
+N('mccain-schweitzer-barn-delphi','McCain\'s Schweitzer Barn','Delphi','in','barn','standing',40.59307,-86.64739,'exact','view','drive','','c. 1880',
+  'A big Swiss-style bank barn of about 1880 in the Deer Creek valley, with an upper floor that overhangs the stone basement on one side. The state survey rates it outstanding.',
+  'Three levels of white vertical boards on a tall stone foundation, with two cupolas on the roof. Working farm; interior not checked.',
+  '',
+  'Private farm on the north side of County Road 300 North: look from the road.',
+  [SV('015-162-34003')],brick='no',stars=2),
+
+N('barnett-seawright-wilson-house-delphi','Barnett-Seawright-Wilson House','Delphi','in','house','standing',40.58850,-86.67390,'exact','view','walk','','1857',
+  'A brick house of 1857 that mixes Greek Revival and Italianate. The bricks were made by its first owner, the limestone came from a local quarry and one of Delphi\'s many lime kilns supplied the mortar.',
+  'Two and a half stories of red brick on limestone blocks, with limestone sills and lintels and a recessed door with blue glass in the transom. Private home; interior not checked.',
+  'A house made of Delphi\'s own brick, stone and lime.',
+  'Private home at 203 East Monroe Street: look from the sidewalk.',
+  [NR('80000054'),NF('3da5baba-e436-47bd-a4c4-51e9818b7bf0'),SV('015-162-32009')],brick='yes',stars=2,builder='William Barnett',archw='The nomination names him as builder and architect'),
+
+N('delphi-opera-house','Delphi Opera House (old City Hall)','Delphi','in','theatre','standing',40.58682,-86.67409,'exact','open','walk','','1864–1865',
+  'Two grocers put up this block on the courthouse square, finished in June 1865, with a public hall upstairs where soldiers home from the Civil War were welcomed; it was renovated into an opera house. The theater was closed by the fire marshal and stood shut for more than 80 years. The Delphi Preservation Society bought the building in 1996, with its ceiling collapsing and pigeons on the balcony rail, and restored it.',
+  'Three stories of red brick with tall round-headed windows, an iron balcony and CITY HALL cut in the limestone over the middle window. The restored theater is upstairs.',
+  'A theater left dark for 80 years and brought back.',
+  'Run by the Delphi Preservation Society as the Delphi Opera House, 109 South Washington Street. Its page gives box office hours Tuesday to Saturday, 11 to 2, with tours then by chance and by reservation; shows on set dates. Street parking round the square.',
+  [L('Delphi Opera House: hours and tours','https://www.delphioperahouse.org/'),L('Indiana Landmarks: the opera house restoration','https://www.indianalandmarks.org/2017/04/setting-the-stage-delphi-opera-house-takes-prize/'),NR('98001525'),NF('2eec345b-9c6a-40e9-827e-98a7cc2f7312')],
+  brick='yes',stars=3,hours='Box office Tue–Sat 11–2; tours then by chance or by reservation',stone='CITY HALL',stonew='The nomination says the words are inscribed in the limestone over the windows'),
+
+N('delphi-methodist-church','Delphi Methodist Episcopal Church','Delphi','in','worship','standing',40.58798,-86.67416,'exact','view','walk','','1869',
+  'The Gothic Revival brick church of 1869, altered in 1884 and 1897 and again in 1926, when an education wing was added. A brick parsonage of 1897, designed by the Lafayette architect Frank Wolever, stands beside it.',
+  'Red brick with limestone trim and a tall bell tower with a spire at the northeast corner. Interior not checked.',
+  '',
+  'On Union Street at Monroe Street: look from the sidewalk. Service times not checked.',
+  [NR('15000592'),NF('f33f468f-b872-4318-9746-fbacfd3127d5'),SV('015-162-32186')],brick='yes',stars=2),
+
+N('niewerth-building-delphi','Niewerth Building','Delphi','in','shop','standing',40.58635,-86.67297,'exact','view','walk','','1874',
+  'Frederick Niewerth bought a tailor shop\'s lot near the courthouse in 1874 and at once built this block, with his grocery below and his family\'s rooms above. He lost the business and the building to creditors in 1881. The soft brick was covered with stucco in the 1930s.',
+  'A narrow Italianate front of five bays with round-headed windows of several sizes, pilasters and limestone trim, and a nameplate near the top. It looks like stone but is stucco over brick.',
+  'The builder\'s name and the year are still up top.',
+  '124 East Main Street: look from the sidewalk.',
+  [NR('84001001'),NF('2d614494-89cf-41d6-abcf-cd5012c30877'),SV('015-162-31042')],brick='no',stars=2,stone='1874 Fred. Niewerth',stonew='The nomination quotes the nameplate'),
+
+N('rock-creek-district-3-school-rockfield','Rock Creek Township District School No. 3','Rockfield','in','school','standing',40.65585,-86.54381,'exact','view','drive','','1874',
+  'A one-room brick school of 1874, also used for elections. Classes were held until 1900, when the townships were gathering their small schools into graded ones. It was later restored as a schoolhouse of the period.',
+  'Red brick on fieldstone with a round stone in the gable reading District Number 3 1874, and inside a low vaulted ceiling. Interior not checked.',
+  '',
+  'At the southeast corner of County Roads 750 North and 100 West: look from the road; visits inside were not checked.',
+  [NR('88000374'),NF('76dc4d0b-c526-428e-92ee-f1258ade3d9e'),SV('015-084-05018'),W('District School No. 3 (Rockfield, Indiana)')],brick='yes',stars=2,stone='District Number 3 1874',stonew='The nomination quotes the inscription on the gable stone'),
+
+N('milburn-school-burlington','Milburn School (Burlington Township No. 9)','Burlington','in','school','standing',40.46067,-86.41117,'exact','view','drive','','c. 1876',
+  'A one-room district school with simple Italianate details, closed by 1910 when the township gathered its schools. The nomination gives about 1876 in one place and about 1880 in another, and says a church also used it.',
+  'A small red brick gable-front building alone at a corner of the fields, with two front doors under arched brick hoods; the original doors and windows are gone and it was being restored when nominated.',
+  'A lone schoolhouse with two front doors in open farmland.',
+  'At a corner of two county roads in the southeast of Burlington Township: look from the road.',
+  [NR('100004727'),NF('159bedce-7d6a-44d1-98d3-1dcc046c96d2'),SV('015-081-70020')],brick='yes',stars=2),
+
+N('american-house-hotel-burlington','American House Hotel','Burlington','in','tavern','standing',40.48372,-86.39527,'exact','view','walk','','c. 1850',
+  'A roadside inn on the Michigan Road, where stage routes to Delphi and Lafayette crossed it. It served travelers until about 1890 and in 1904 was moved from the middle of town to this spot and made a house. The nomination says about 1850; the state survey says 1869.',
+  'A two-story clapboard I-house with Greek Revival details, on the same road it always served. Private; interior not checked.',
+  '',
+  'Private house on South Michigan Street (State Road 29): look from the road.',
+  [NR('100002859'),NF('9d97e288-c22e-4353-bccb-538fb229c3b8'),SV('015-081-71002')],brick='no',stars=2),
+
+N('andrew-thomas-house-camden','Andrew Thomas House (Camden-Jackson Township Public Library)','Camden','in','house','standing',40.60871,-86.54040,'exact','open','walk','','1869',
+  'Built in 1869 for Andrew Thomas, a banker and grain dealer and a founder of the Camden Bank, on the site of one of the town\'s first houses. It became the township\'s public library.',
+  'A tall red brick Italianate house with a flat roof, bracketed cornice and a porch with carved posts, with a newer white wing beside it.',
+  'A banker\'s house you can walk into as a library.',
+  'The Camden-Jackson Township Public Library, 183 West Main Street. Hours from the Indiana State Library\'s 2026 directory: Tuesday to Friday 2 to 6:30, Saturday 9 to 1.',
+  [NR('84000485'),NF('1e0b863b-7187-4099-8d50-91c5fe807c26'),L('Indiana State Library: public library directory 2026','https://www.in.gov/library/files/PL-Directory-2026.pdf'),SV('015-207-41052')],brick='yes',stars=2,hours='Tue–Fri 2–6:30, Sat 9–1'),
+
+N('carroll-county-infirmary-delphi','Carroll County Infirmary','Delphi','in','inst','standing',40.56287,-86.64638,'exact','view','drive','','1910–1911',
+  'The county poor farm. A poor house here burned in 1849, and a visitor from the state charities board in 1889 and 1890 called the cottages then in use very poor and the asylum the worst north of the National Road. This brick home, with the superintendent\'s house in the middle and wings for men and women, was built to Carl J. Horn\'s plans and finished in 1911 for $40,000.',
+  'A long red brick Colonial Revival building with a columned porch, and a 2007 addition at the back. People live here; interior not checked.',
+  '',
+  'County home at 6409 West County Road 100 North: look from the road and respect the residents.',
+  [NR('100003177'),NF('22ff6c2d-eeec-4fd0-911c-873fb2a8bb40'),SV('015-162-30036')],brick='yes',stars=2,arch='Carl J. Horn',archw='The nomination says the county hired him'),
+
+N('wilson-bridge-delphi','Wilson Bridge','Delphi','in','bridge','standing',40.59051,-86.62171,'exact','public','drive','','1898',
+  'In 1897 J. D. Wilson and dozens of neighbors asked the county for a bridge at an old ford of Deer Creek. The Lafayette Bridge Company built it in 1898.',
+  'A single red iron through truss of the Pratt pattern, 122 feet long and held by pins, with its seven-panel sides, latticed railings and the Lafayette Bridge Company\'s nameplates over each end.',
+  'A red iron truss with its maker\'s nameplates, deep in the creek valley.',
+  'A public county road, 300 North, over Deer Creek: the bridge inventory shows it open to traffic with a posted weight limit. No parking area is mapped; do not stop on the bridge.',
+  [NR('01000623'),NF('6cdf8f23-d748-4ae3-8184-921f44d6567a'),SV('015-207-34016'),NBI],brick='no',stars=3,builder='Lafayette Bridge Company',archw='The nomination and the bridge nameplates'),
+
+N('carrollton-bridge-delphi','Carrollton Bridge','Delphi','in','bridge','standing',40.64911,-86.65754,'exact','public','drive','','1927',
+  'A concrete arch bridge over the Wabash designed by Daniel B. Luten, a well-known engineer of reinforced concrete bridges, and built in 1927 by the National Concrete Company of Indianapolis. It was rehabilitated in 2006 and 2007.',
+  'Six low arches in a row, about 80 to 95 feet each, with deck brackets and a concrete baluster railing. A gravel track leads down to the river beside it.',
+  'Six arches marching across the Wabash.',
+  'A public county road, Carrollton Road, carries it over the Wabash River; the bridge inventory shows it open to traffic. No parking area is mapped.',
+  [NR('03000539'),NF('41c5148b-8728-40f4-b9d0-c333289c4690'),SV('015-696-30006'),NBI],brick='no',stars=3,arch='Daniel B. Luten',builder='National Concrete Company',archw='The nomination'),
+
+N('adams-township-school-lockport','Adams Township School','Lockport','in','school','ruins',40.70690,-86.60071,'exact','view','drive','','1923',
+  'A two-story brick township school of 1923 with classical trim. By the state survey of 2009 it stood with its windows boarded and its front door gone, and its owner lived in a mobile home behind it.',
+  'Red brick with limestone belt courses and patterned brickwork low down. In the state\'s newest aerial pictures parts of the roof are gone and the inside is open to the weather; the walls still stand.',
+  'A big country school coming apart in the fields.',
+  'Private property on County Road 1100 North: look from the road only. Do not go in.',
+  [SV('015-084-15026')],brick='yes',stars=3),
+
+N('davies-service-station-delphi','Davies Service Station','Delphi','in','shop','standing',40.58757,-86.67524,'exact','view','walk','','1930',
+  'A gas station of 1930 dressed up as an English cottage, a common way of making a station look homely then.',
+  'A tiny stuccoed concrete block building with a steep gable, dark half-timber trim and a tall chimney with stone-like blocks up its side. It now shares its lot with parking and outdoor seating.',
+  'A storybook cottage that sold gasoline.',
+  '120 North Washington Street: look from the sidewalk. What is in it now was not checked.',
+  [SV('015-162-31050')],brick='no',stars=3),
+
+N('owasco-school','Owasco School','Owasco','in','school','standing',40.46051,-86.62765,'exact','view','drive','','1879',
+  'A brick schoolhouse of 1879 that replaced a frame one of 1857. After a new school was built in 1896 it was used as a Baptist church, and by 2009 as a tool shed.',
+  'A plain red brick gable-front box with boarded windows and a big shed door in one end. Private; interior not checked.',
+  '',
+  'On private land beside West County Road 600 South at Owasco: look from the road.',
+  [SV('015-525-60029')],brick='yes',stars=2),
+
+N('gilbert-gates-house','Gilbert Gates House','Delphi','in','house','standing',40.70775,-86.66689,'exact','view','drive','','1905',
+  'A Queen Anne farm house of 1905. When the state surveyed it, the porches had been rebuilt from old photographs and the original blueprints, which the house still had.',
+  'A three-story eight-sided turret, a curving porch and two lower floors laid in bands of wide and narrow stone, with clapboard above. Private home; interior not checked.',
+  'A turreted house among the fields.',
+  'Private home at 7433 West County Road 1100 North: look from the road.',
+  [SV('015-696-20036')],brick='no',stars=2),
+
+N('jj-hawkins-building-burlington','J. J. Hawkins Building','Burlington','in','barn','standing',40.48179,-86.39468,'exact','view','walk','','c. 1920',
+  'A very large barn of about 1920 with brick walls under a tall rounded roof, standing right on the main street. The state survey calls it unusual and largely intact; what it was first used for is not known, and in 2009 it stored grain.',
+  'Dark red brick walls with decorative brickwork and a huge arched metal roof. Interior not checked.',
+  'A barn the size of a hangar on Main Street.',
+  'On South Michigan Street (State Road 29): look from the sidewalk.',
+  [SV('015-081-71010')],brick='yes',stars=2),
+]
+PIN_NOTES={
+ 'adams-mill-cutler':'State survey point; on the roof on the state\'s newest aerial.',
+ 'earl-haun-house-burlington':'State survey point; on the house on the state\'s newest aerial.',
+ 'burnetts-creek-arch-lockport':'National Bridge Inventory point for Towpath Road over Burnetts Creek (1840).',
+ 'half-way-house-lockport-in':'State survey point; on the house on the state\'s newest aerial.',
+ 'baum-shaeffer-farm-delphi':'State survey point moved about 20 m northwest onto the red roof of the house seen on the state\'s newest aerial.',
+ 'mccain-schweitzer-barn-delphi':'State survey point; on the barn on the state\'s newest aerial.',
+ 'barnett-seawright-wilson-house-delphi':'State survey point; on the house on the state\'s newest aerial.',
+ 'delphi-opera-house':'State survey point moved a few metres onto the roof on the state\'s newest aerial.',
+ 'delphi-methodist-church':'State survey point; on the church on the state\'s newest aerial.',
+ 'niewerth-building-delphi':'State survey point; on the building on the state\'s newest aerial.',
+ 'rock-creek-district-3-school-rockfield':'State survey point; on the schoolhouse on the state\'s newest aerial.',
+ 'milburn-school-burlington':'State survey point; on the schoolhouse on the state\'s newest aerial.',
+ 'american-house-hotel-burlington':'State survey point; on the house on the state\'s newest aerial.',
+ 'andrew-thomas-house-camden':'State survey point; on the house on the state\'s newest aerial.',
+ 'carroll-county-infirmary-delphi':'State survey point; on the building on the state\'s newest aerial.',
+ 'wilson-bridge-delphi':'National Bridge Inventory point, on the truss on the state\'s newest aerial.',
+ 'carrollton-bridge-delphi':'National Bridge Inventory point, on the bridge deck on the state\'s newest aerial.',
+ 'adams-township-school-lockport':'State survey point; on the school shell on the state\'s newest aerial.',
+ 'davies-service-station-delphi':'State survey point moved a few metres onto the little station seen on the state\'s newest aerial.',
+ 'owasco-school':'State survey point; on the schoolhouse on the state\'s newest aerial.',
+ 'gilbert-gates-house':'State survey point; on the house on the state\'s newest aerial.',
+ 'jj-hawkins-building-burlington':'State survey point; on the arched roof on the state\'s newest aerial.',
+}
