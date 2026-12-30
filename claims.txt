@@ -2644,3 +2644,4 @@ skip in:94001111 20261230T040729 4279 gone Kellum-Jessup-Chandler_Farm:_the_Febr
 released 20261230T025604 4279
 in:boone 20261230T041450 8fb8
 skip in:08001209 20261230T043834 91d0 onatlas Courthouse_square_district_covered_by_the_City_Building_and_Learner_Building_in_data_in_cqca
+skip in:08000917 20261230T043837 91d0 onatlas Depot_district_covered_by_the_depot_in_data_in_cqca
