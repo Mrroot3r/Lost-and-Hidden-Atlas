@@ -2730,3 +2730,4 @@ skip in:92001165 20261230T135826 296e notwanted Lustron_house,_post-war_modern
 skip in:96001006 20261230T135830 296e notwanted modern_house
 skip in:12000974 20261230T135834 296e notwanted Meyer_House,_1961_modern
 skip in:100007172 20261230T135837 296e notwanted Chapel_of_the_Resurrection,_1959_modern
+skip in:86001472 20261230T135841 296e notwanted 1933_Century_of_Progress_houses,_modernist
