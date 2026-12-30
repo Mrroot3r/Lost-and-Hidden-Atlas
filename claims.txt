@@ -2760,3 +2760,4 @@ il:fulton 20261230T185942 ed64
 released 20261230T182034 c812
 il:ogle 20261230T193236 6a4f
 skip il:80001357 20261230T195410 ed64 gone Indian_Ford_Bridge:_demolished,_per_its_Wikipedia_article_and_the_group_article;_no_old_truss_at_the_spot_on_the_aerial
+skip il:80001358 20261230T195414 ed64 gone London_Mills_Bridge:_demolished,_per_its_Wikipedia_article_and_the_group_article;_no_old_truss_at_the_spot_on_the_aerial
