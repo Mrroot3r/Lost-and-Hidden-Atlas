@@ -2775,3 +2775,4 @@ il:hancock 20261230T211900 d76a
 released 20261230T202415 3ed7
 il:stephenson 20261230T214644 d870
 skip il:74002284 20261230T221938 d870 gone Courthouse_of_1870_demolished_1974;_a_newer_courthouse_stands_on_the_site
+skip il:84001157 20261230T221941 d870 gone James_Bruce_round_barn:_no_round_roof_on_the_2025_state_aerial
