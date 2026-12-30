@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'adams-county-courthouse-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Decatur-indiana-courthouse.jpg/960px-Decatur-indiana-courthouse.jpg', 900, 1076, 'Derek Jensen (Tysto)', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Decatur-indiana-courthouse.jpg', '2026-12-30', 'pin+name'),
+ 'brushwood-school-geneva':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'charles-dugan-house-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Charles_Dugan_House.jpg/960px-Charles_Dugan_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Charles_Dugan_House.jpg', '2026-12-30', 'pin+name'),
+ 'commercial-block-west-main-berne':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'eberson-service-station-decatur':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'first-mennonite-church-berne':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'french-township-school-3':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'geneva-downtown-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Downtown_Geneva%2C_Indiana.jpg/960px-Downtown_Geneva%2C_Indiana.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Downtown_Geneva,_Indiana.jpg', '2026-12-30', 'pin+name'),
+ 'grand-rapids-indiana-depot-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/GR%26I_depot%2C_Decatur.jpg/960px-GR%26I_depot%2C_Decatur.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:GR%26I_depot,_Decatur.jpg', '2026-12-30', 'pin+name'),
+ 'indiana-pipeline-building-preble':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'john-s-bowers-house-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/John_S._Bowers_House.jpg/960px-John_S._Bowers_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_S._Bowers_House.jpg', '2026-12-30', 'pin+name'),
+ 'lenhart-farmhouse-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lenhart_Farmhouse.jpg/960px-Lenhart_Farmhouse.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lenhart_Farmhouse.jpg', '2026-12-30', 'pin+name'),
+ 'masonic-temple-decatur':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'miesse-hotel-decatur':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'monroe-township-school-2':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'monroe-township-school-9-muensterberg':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'schug-house-berne':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'sprunger-house-berne':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'st-john-lutheran-church-bingen':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'wabash-truss-bridge-geneva':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'washington-township-school-3':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+ 'zion-lutheran-church-friedheim':('', '2026-12-30', 'No free picture of this building found on Wikimedia Commons', 3),
+}
