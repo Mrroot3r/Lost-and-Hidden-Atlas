@@ -1,0 +1,24 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bushnell-freight-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bushnell%2C_IL_%2824652980736%29.jpg/960px-Bushnell%2C_IL_%2824652980736%29.jpg', 900, 598, 'Ron Frazier from Bloomington IL, United States', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Bushnell,_IL_(24652980736).jpg', '2026-12-30', 'loose'),
+ 'cole-apartments-bushnell':('', '2026-12-30', 'only a post office mural found', 3),
+ 'lamoine-hotel-macomb':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lamoine_Hotel.jpg/960px-Lamoine_Hotel.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lamoine_Hotel.jpg', '2026-12-30', 'pin+name'),
+ 'macomb-courthouse-square':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Macomb_Square.JPG/960px-Macomb_Square.JPG', 900, 600, 'Robert Lawton', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:Macomb_Square.JPG', '2026-12-30', 'loose'),
+ 'macomb-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/AmtrackStop.JPG/960px-AmtrackStop.JPG', 900, 675, 'IlliniGradResearch', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:AmtrackStop.JPG', '2026-12-30', 'pin'),
+ 'macomb-post-office-1914':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Macomboldusps.jpg/960px-Macomboldusps.jpg', 900, 593, 'IlliniGradResearch', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Macomboldusps.jpg', '2026-12-30', 'pin+name'),
+ 'moses-king-brickworks-colchester':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/MKBTW.JPG/960px-MKBTW.JPG', 900, 675, 'Timschroll', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:MKBTW.JPG', '2026-12-30', 'pin+name'),
+ 'phoenix-opera-house-rushville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Phoenix_Opera_House_Block.jpg/960px-Phoenix_Opera_House_Block.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Phoenix_Opera_House_Block.jpg', '2026-12-30', 'pin+name'),
+ 'presbyterian-church-rushville':('', '2026-12-30', 'no picture of the building found on Commons', 3),
+ 'princess-theatre-rushville':('', '2026-12-30', 'no picture of the building found on Commons', 3),
+ 'randolph-house-macomb':('', '2026-12-30', 'no photograph of the building', 3),
+ 'rialto-theatre-bushnell':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Rialto_Theater._Bushnell%2C_IL_%2840027345142%29.jpg/960px-Rialto_Theater._Bushnell%2C_IL_%2840027345142%29.jpg', 900, 900, 'Ron Frazier from Bloomington IL, United States', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Rialto_Theater._Bushnell,_IL_(40027345142).jpg', '2026-12-30', 'loose'),
+ 'schuyler-jail-museum-rushville':('', '2026-12-30', 'no picture of the building found on Commons', 3),
+ 'sherman-hall-macomb':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Shermanwide.jpg/960px-Shermanwide.jpg', 900, 675, 'IlliniGradResearch', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Shermanwide.jpg', '2026-12-30', 'pin+name'),
+ 'st-george-episcopal-macomb':('', '2026-12-30', 'no photograph of the church', 3),
+ 'union-block-macomb':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Corner_Building%2C_Macomb%2C_Illinois_LCCN2017707106.tif/lossy-page1-960px-Corner_Building%2C_Macomb%2C_Illinois_LCCN2017707106.tif.jpg', 900, 623, 'John Margolies', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Corner_Building,_Macomb,_Illinois_LCCN2017707106.tif', '2026-12-30', 'loose'),
+ 'vishnu-springs-hotel':('', '2026-12-30', 'no picture found on Commons', 3),
+ 'welling-everly-horse-barn-adair':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Welling-Everly_Horse_Barn_on_CR1150N.jpg/960px-Welling-Everly_Horse_Barn_on_CR1150N.jpg', 900, 675, 'fafinney', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Welling-Everly_Horse_Barn_on_CR1150N.jpg', '2026-12-30', 'pin'),
+ 'white-oak-hall-rushville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/White_Oak_Hall_at_intersection_of_Beardstown_and_Teel_%28White_Oak%29_Roads.jpg/960px-White_Oak_Hall_at_intersection_of_Beardstown_and_Teel_%28White_Oak%29_Roads.jpg', 900, 1201, 'fafinney', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:White_Oak_Hall_at_intersection_of_Beardstown_and_Teel_(White_Oak)_Roads.jpg', '2026-12-30', 'pin+name'),
+ 'william-bailey-house-macomb':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/William_S._Bailey_House.jpg/960px-William_S._Bailey_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_S._Bailey_House.jpg', '2026-12-30', 'pin+name'),
+}
