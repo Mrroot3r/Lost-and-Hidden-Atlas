@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'campbell-house-tipton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'diana-theatre-tipton':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'district-16-school-tipton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hobbs-farmers-bank':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'hopewell-methodist-church-tipton':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'italianate-farmhouse-county-road-700-north':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kelley-museum-round-barn-sharpsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Kelley_Historical_Agricultural_Museum_03.jpg/960px-Kelley_Historical_Agricultural_Museum_03.jpg', 900, 704, 'Jim Hammer from Lafayette, Indiana, USA', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Kelley_Historical_Agricultural_Museum_03.jpg', '2026-12-30', 'pin'),
+ 'lake-erie-and-western-depot-tipton':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'martin-kleyla-house-tipton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mccarthy-building-kempton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'naylor-school-tipton':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'nevada-methodist-church':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'new-lancaster-school':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'ogan-house-tipton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'sharpsville-drug-store':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'sharpsville-methodist-church':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shockney-log-house-tipton-county':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-johns-log-church-tipton':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'swingtown-school-sharpsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Kelley_Historical_Agricultural_Museum_-_School_House.jpg/960px-Kelley_Historical_Agricultural_Museum_-_School_House.jpg', 900, 675, 'Jim Hammer from Lafayette, Indiana, USA', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Kelley_Historical_Agricultural_Museum_-_School_House.jpg', '2026-12-30', 'pin'),
+ 'tipton-county-jail-and-sheriffs-home':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'tipton-park-gate':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+ 'union-traction-depot-tipton':('', '2026-12-30', 'no photograph of this building among the candidates', 3),
+}
