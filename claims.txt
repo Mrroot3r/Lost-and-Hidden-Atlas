@@ -2706,3 +2706,4 @@ released 20261230T102817 2a25
 in:marshall 20261230T110850 f2c4
 released 20261230T094134 d5be
 skip in:16000331 20261230T112848 9da0 notwanted Halleck_Student_Center:_1960s_modernist
+skip in:16000333 20261230T112853 9da0 notwanted Schwietermann_Hall:_1962,_near-Brutalist_per_its_nomination
