@@ -13,7 +13,7 @@ file: data_in_wthx.py
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | District 7 "Catholic" schoolhouse (1887) | Across State Road 9 from St. Catharine's, Washington Township | Ted Shideler: built about 1887, now a home | Which roof it is on the aerial |
-| Abandoned Greek Revival house, about 1850 | 41.19229, -85.55360 | County survey 183-368-15005: deteriorated | Only debris shows under trees on the 2025 aerial |
+| Abandoned Greek Revival house, about 1850 | 41.19229, -85.55360 | County survey 183-368-15005: deteriorated | Only debris shows under trees on recent aerials |
 | Washington Center School (1901, 1917) | South Washington Road and County Road 800 South | tedshideler.com: now a well drilling business | Not looked up on the aerial |
 | Peabody Library (1919) | 201 North Main Street, Columbia City | Columbia City district form, architect A. F. Wickes | The survey point is a parking lot |
 | Masonic Temple (1904), Central Building (1872), Presbyterian Church (1892), Clugston House | Downtown Columbia City | District form, with architects | Not written up |
