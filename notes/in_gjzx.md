@@ -8,7 +8,7 @@ file: data_in_gjzx.py
 ## What this batch is
 24 places in Huntington County from the National Register listings and the state county survey (IHSSI). About 210 survey
 report pages and 100 of their photographs were read; standing was checked on 2023-2025 aerials and the state leaf-off
-imagery. 14 have a Commons picture. Not checked: anything on the ground, interiors, present use of the city building, the
+imagery. 13 have a Commons picture. Not checked: anything on the ground, interiors, present use of the city building, the
 Moore/Carlew building and the Roanoke bank, parking, church service times, courthouse hours.
 
 ## Leads
