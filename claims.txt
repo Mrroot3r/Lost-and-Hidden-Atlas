@@ -2720,3 +2720,4 @@ in:pulaski 20261230T122057 9d7e
 released 20261230T113504 915a
 in:porter 20261230T123729 296e
 vtc 20261230T134016 bbdb
+skip in:12000339 20261230T134258 9d7e gone Monterey_Bandstand_was_moved_to_private_land_in_Fulton_County_and_delisted
