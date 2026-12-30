@@ -2700,3 +2700,4 @@ skip in:83000023 20261230T101514 d5be gone Henry_Shull_Farmhouse_Inn:_bare_groun
 released 20261230T094445 8b0c
 in:elkhart 20261230T102817 2a25
 skip in:85003124 20261230T105206 2a25 gone Commons_picture_of_July_2012_shows_an_empty_lot_where_the_house_stood_(Nyttend)
+skip in:09001128 20261230T105348 2a25 notwanted Koerting_House,_Alden_Dow_1937_modern_house
