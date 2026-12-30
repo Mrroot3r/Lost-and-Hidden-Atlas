@@ -2716,3 +2716,4 @@ in:steuben 20261230T113504 915a
 skip in:15000888 20261230T121014 f2c4 gone Bourbon_Community_Building-Gymnasium:_demolished_(Times-Union,_2020,_Triton_demolishing_old_gym);_the_newest_aerial_shows_an_empty_lot.
 released 20261230T110850 f2c4
 in:starke 20261230T122025 1257
+in:pulaski 20261230T122057 9d7e
