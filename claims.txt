@@ -2639,3 +2639,4 @@ released 20261230T025024 ed42
 in:brown 20261230T040155 14ab
 released 20261230T031722 9276
 in:howard 20261230T040540 91d0
+skip in:07001279 20261230T040724 4279 gone Smith_Farm:_a_February_2025_aerial_shows_new_streets_and_bare_ground_where_it_stood
