@@ -2728,3 +2728,4 @@ skip in:76000016 20261230T135819 296e notwanted Heritage_Hall_was_taken_down_and
 skip in:66000005 20261230T135823 296e onatlas bailly-homestead-porter
 skip in:92001165 20261230T135826 296e notwanted Lustron_house,_post-war_modern
 skip in:96001006 20261230T135830 296e notwanted modern_house
+skip in:12000974 20261230T135834 296e notwanted Meyer_House,_1961_modern
