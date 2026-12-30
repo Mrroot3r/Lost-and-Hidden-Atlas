@@ -2786,3 +2786,4 @@ il:carroll 20261230T225115 8eb9
 released 20261230T223542 ee05
 released 20261230T223502 1cbc
 il:whiteside 20261230T233032 1aa3
+skip il:85000771 20261230T234349 8eb9 gone Joseph_Steffens_rammed_earth_house:_its_spot_700_feet_east_of_Sunshine_Road,_just_south_of_Elkhorn_Road,_is_a_ploughed_field_on_the_2021_and
