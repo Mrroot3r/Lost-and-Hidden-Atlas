@@ -2633,3 +2633,4 @@ skip in:11000909 20261230T030811 e819 onatlas Residential_district;_its_standout
 skip in:09000234 20261230T030814 e819 notwanted A_WWII_airplane_at_an_airport,_not_a_building
 released 20261230T020833 e819
 in:montgomery 20261230T031722 9276
+skip in:00000211 20261230T035154 ed42 gone The_1935_State_Road_46_bridge_over_the_Eel_River_at_Bowling_Green_is_gone:_the_2025_leaf-off_aerial_shows_a_new_concrete_bridge_there
