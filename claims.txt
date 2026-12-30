@@ -2724,3 +2724,4 @@ skip in:12000339 20261230T134258 9d7e gone Monterey_Bandstand_was_moved_to_priva
 skip in:03000546 20261230T134303 9d7e gone Pulaski_County_Bridge_No._31_was_moved_to_Delphi_and_delisted_in_2014
 released 20261230T122057 9d7e
 released 20261230T122025 1257
+skip in:76000016 20261230T135819 296e notwanted Heritage_Hall_was_taken_down_and_rebuilt_2008-2011_(Indiana_Lawyer:_two-year_reconstruction,_some_materials_salvaged)
