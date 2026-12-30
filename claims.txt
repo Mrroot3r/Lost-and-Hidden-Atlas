@@ -2667,3 +2667,4 @@ skip in:93000540 20261230T064525 none gone B-17G_moved_to_the_Museum_of_Aviation
 skip in:12000188 20261230T064529 none gone Terrell_Jacobs_circus_barns:_elephant_barn_razed_2018_(WFYI);_Feb_2025_aerial_shows_only_concrete_floors_by_US_31
 released 20261230T054905 f182
 released 20261230T054905 f182
+released 20261230T060401 f91b
