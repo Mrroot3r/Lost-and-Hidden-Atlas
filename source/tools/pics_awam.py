@@ -1,0 +1,23 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alexis-opera-house-alexis':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Alexis_Opera_House.jpg/960px-Alexis_Opera_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Alexis_Opera_House.jpg', '2026-12-30', 'pin+name'),
+ 'alexis-phelps-house-oquawka':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Alexis_Phelps_House.jpg/960px-Alexis_Phelps_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Alexis_Phelps_House.jpg', '2026-12-30', 'pin+name'),
+ 'brewer-house-monmouth':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carr-house-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Carr_House_in_Monmouth.jpg/960px-Carr_House_in_Monmouth.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Carr_House_in_Monmouth.jpg', '2026-12-30', 'pin+name'),
+ 'colwell-store-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/E.B._Colwell_and_Company_Department_Store.jpg/960px-E.B._Colwell_and_Company_Department_Store.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:E.B._Colwell_and_Company_Department_Store.jpg', '2026-12-30', 'pin+name'),
+ 'first-presbyterian-church-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Monmouth_IL_1st_United_Presby_PHS948.jpg/960px-Monmouth_IL_1st_United_Presby_PHS948.jpg', 900, 571, 'Unknown authorUnknown author', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Monmouth_IL_1st_United_Presby_PHS948.jpg', '2026-12-30', 'loose'),
+ 'martin-house-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Sarah_Martin_House_in_Monmouth.jpg/960px-Sarah_Martin_House_in_Monmouth.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sarah_Martin_House_in_Monmouth.jpg', '2026-12-30', 'pin+name'),
+ 'patton-block-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Patton_Block_Building.jpg/960px-Patton_Block_Building.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Patton_Block_Building.jpg', '2026-12-30', 'pin+name'),
+ 'pike-sheldon-house-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/PIKE-SHELDON_HOUSE.jpg/960px-PIKE-SHELDON_HOUSE.jpg', 900, 570, 'JERRYE & ROY KLOTZ MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:PIKE-SHELDON_HOUSE.jpg', '2026-12-30', 'pin+name'),
+ 'quinby-house-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ivory_Quinby_House.jpg/960px-Ivory_Quinby_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Ivory_Quinby_House.jpg', '2026-12-30', 'pin+name'),
+ 'renstrom-stone-house-oquawka':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'roseville-old-high-school-roseville':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'rozetta-baptist-church-rozetta':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'second-empire-house-kirkwood':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'soldiers-monument-oquawka':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'south-henderson-church-gladstone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/South_Henderson_Church.jpg/960px-South_Henderson_Church.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:South_Henderson_Church.jpg', '2026-12-30', 'pin+name'),
+ 'stewart-house-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Minnie_Stewart_House.jpg/960px-Minnie_Stewart_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Minnie_Stewart_House.jpg', '2026-12-30', 'pin+name'),
+ 'tucker-octagon-house-roseville':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'weir-house-monmouth':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/William_S._Weir%2C_Jr._House.jpg/960px-William_S._Weir%2C_Jr._House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_S._Weir,_Jr._House.jpg', '2026-12-30', 'pin+name'),
+}
