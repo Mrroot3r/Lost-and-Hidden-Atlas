@@ -11,7 +11,8 @@ Register records and forms (the state's copies of the Red Bud, Sparta, Shiloh an
 Shiloh ones are scans read with OCR), the Illinois survey (HARGIS, early 1970s) and its photographs, county, diocese,
 tourism and marker pages. 11 pictures from Wikimedia Commons. Pins set from address points and the 2022 to 2025 aerials.
 Not checked: anything on the ground, interiors, hours except where given, parking points (none set: street or church lots).
-Melliere House: the pin marks the street corner, the house itself was not picked out (marked mixed). The Cole Library,
+Melliere House: matched from the air to the house at 38.07741,-90.09318 by roof and chimney; wants a ground photo.
+The survey's own point for it (38.07785,-90.0930) is about 50 m off. The Cole Library,
 Sparta bank and Sparta church pins rest on address points and pictures. Sparta bank and church have no date.
 
 ## Leads
