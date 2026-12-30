@@ -2779,3 +2779,4 @@ skip il:84001157 20261230T221941 d870 gone James_Bruce_round_barn:_no_round_roof
 skip il:84001155 20261230T221945 d870 gone Gerald_Harbach_round_barn:_no_round_roof_at_either_point_on_the_2025_state_aerial
 skip il:84001150 20261230T221948 d870 gone Chris_Jensen_round_barn:_Wikipedia_county_list_marks_it_demolished
 released 20261230T211900 d76a
+il:warren 20261230T223502 1cbc
