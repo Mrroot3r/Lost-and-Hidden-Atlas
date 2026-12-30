@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'amboy-illinois-central-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/20170819_06_Amboy_Depot_Museum.jpg/960px-20170819_06_Amboy_Depot_Museum.jpg', 900, 675, 'David Wilson', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:20170819_06_Amboy_Depot_Museum.jpg', '2026-12-30', 'pin+name'),
+ 'christopher-brookner-house-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Dixon_Il_Christopher_Brookner_House6.jpg/960px-Dixon_Il_Christopher_Brookner_House6.jpg', 900, 675, 'IvoShandor', 'CC BY 2.5', 'https://commons.wikimedia.org/wiki/File:Dixon_Il_Christopher_Brookner_House6.jpg', '2026-12-30', 'name'),
+ 'dixon-theatre-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dixon_Theatre_%2850310171557%29.jpg/960px-Dixon_Theatre_%2850310171557%29.jpg', 900, 600, 'Joseph Gage from USA', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Dixon_Theatre_(50310171557).jpg', '2026-12-30', 'pin+name'),
+ 'doctor-adams-office-lee-center':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'first-presbyterian-church-dixon':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'four-bottle-tavern-lee-center':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'h-i-lincoln-building-franklin-grove':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Franklin_Grove_IL_Lincoln_Hwy_Assc_HQ1.jpg/960px-Franklin_Grove_IL_Lincoln_Hwy_Assc_HQ1.jpg', 900, 675, 'IvoShandor', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Franklin_Grove_IL_Lincoln_Hwy_Assc_HQ1.jpg', '2026-12-30', 'loose'),
+ 'illinois-central-stone-arches-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Dixon_Il_ICRR_Second_St_Bridge7.jpg/960px-Dixon_Il_ICRR_Second_St_Bridge7.jpg', 900, 675, 'IvoShandor', 'CC BY 2.5', 'https://commons.wikimedia.org/wiki/File:Dixon_Il_ICRR_Second_St_Bridge7.jpg', '2026-12-30', 'pin+name'),
+ 'loveland-community-house-dixon':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'lowell-park-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Lowell_Park_Dixon%2C_Illinois.JPG/960px-Lowell_Park_Dixon%2C_Illinois.JPG', 900, 675, 'Kepper66', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Lowell_Park_Dixon,_Illinois.JPG', '2026-12-30', 'loose'),
+ 'mills-petrie-memorial-building-ashton':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'nachusa-house-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Nachusa_House_Dixon_Illinois_2022-2.jpg/960px-Nachusa_House_Dixon_Illinois_2022-2.jpg', 900, 600, 'Paul R. Burley', 'CC0', 'https://commons.wikimedia.org/wiki/File:Nachusa_House_Dixon_Illinois_2022-2.jpg', '2026-12-30', 'pin+name'),
+ 'nathan-whitney-house-franklin-grove':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Colonel_Nathan_Whitney_House.jpg/960px-Colonel_Nathan_Whitney_House.jpg', 900, 951, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Colonel_Nathan_Whitney_House.jpg', '2026-12-30', 'pin'),
+ 'o-b-dodge-library-dixon':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'pankhurst-memorial-library-amboy':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'reagan-boyhood-home-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dixon_Il_Reagan_Boyhood_Home1.jpg/960px-Dixon_Il_Reagan_Boyhood_Home1.jpg', 900, 675, 'IvoShandor', 'CC BY 2.5', 'https://commons.wikimedia.org/wiki/File:Dixon_Il_Reagan_Boyhood_Home1.jpg', '2026-12-30', 'pin+name'),
+ 'sherman-shaw-house-lee-center':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'small-stone-house-franklin-grove':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'st-michaels-cemetery-chapel-maytown':('', '2026-12-30', 'No Commons picture of this building found by place or name, December 30, 2026', 3),
+ 'stephen-wright-house-paw-paw':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paw_Paw_IL_Wright_House1.jpg/960px-Paw_Paw_IL_Wright_House1.jpg', 900, 675, 'IvoShandor', 'CC BY 2.5', 'https://commons.wikimedia.org/wiki/File:Paw_Paw_IL_Wright_House1.jpg', '2026-12-30', 'name'),
+ 'william-van-epps-house-dixon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Dixon_Il_Van_Epps_House3.jpg/960px-Dixon_Il_Van_Epps_House3.jpg', 900, 675, 'IvoShandor', 'CC BY 2.5', 'https://commons.wikimedia.org/wiki/File:Dixon_Il_Van_Epps_House3.jpg', '2026-12-30', 'name'),
+}
