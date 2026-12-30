@@ -20,7 +20,6 @@ Thirty-two round and many-sided barns in Indiana, 30 standing and two ruins (the
 | Clendenning barn | Mulberry, 40.305433,-86.673833 | 1912, about 70 ft, domed, roof seen | A second source |
 | Muncie barn | 40.13197,-85.32786 | 1908, 52 ft, roof seen | Name and a second source |
 | Crown Point barn | 41.369828,-87.318462 | 40 ft, roof seen | Any date |
-| Mark barn, the last round barn built in Indiana | Sweetser, about 40.58473,-85.80757 | 1936 (Travis) | A look at the aerial |
 | Minix-Sult barn | NW of Talma, about 41.157017,-86.146833 | Eight or nine sides | Not clear on the aerial |
 | Thurman octagon | Upland | 1887 (Travis) | Position and a look |
 | Others in the statewide study or the Travis survey | Tipton (museum barn), Camden, Cutler, Albany, Spiceland, Huntington, Liberty, Bargersville, Patriot | Named only | Everything else |
