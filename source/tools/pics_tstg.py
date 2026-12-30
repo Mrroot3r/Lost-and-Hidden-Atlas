@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'batson-christian-church':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'c-d-morgan-house-knightstown':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dayton-heritage-house-knightstown':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'eli-murphey-house-new-castle':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'elias-hinshaw-house-knightstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Elias_Hinshaw_House.jpg/960px-Elias_Hinshaw_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Elias_Hinshaw_House.jpg', '2026-12-30', 'pin+name'),
+ 'guyer-opera-house-lewisville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Guyer_Opera_House.jpg/960px-Guyer_Opera_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Guyer_Opera_House.jpg', '2026-12-30', 'pin+name'),
+ 'john-hedrick-house-middletown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/John_W._Hedrick_House.jpg/960px-John_W._Hedrick_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_W._Hedrick_House.jpg', '2026-12-30', 'pin+name'),
+ 'knightstown-academy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Knightstown_Academy.jpg/960px-Knightstown_Academy.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Knightstown_Academy.jpg', '2026-12-30', 'pin+name'),
+ 'lewisville-tavern-house':('', '2026-12-30', 'Looked: the pictures near the pin show other buildings, or the building cannot be told apart', 3),
+ 'mechanicsburg-masonic-lodge':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'morgan-building-knightstown':('', '2026-12-30', 'Looked: the pictures near the pin show other buildings, or the building cannot be told apart', 3),
+ 'new-light-christian-church-middletown':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'newby-house-knightstown':('', '2026-12-30', 'Looked: the pictures near the pin show other buildings, or the building cannot be told apart', 3),
+ 'old-town-hall-knightstown':('', '2026-12-30', 'Looked: the pictures near the pin show other buildings, or the building cannot be told apart', 3),
+ 'probasco-morrison-house-knightstown':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'richsquare-friends-meetinghouse-lewisville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Richsquare_Friends_Meetinghouse_comprehensive_with_cemetery.jpg/960px-Richsquare_Friends_Meetinghouse_comprehensive_with_cemetery.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Richsquare_Friends_Meetinghouse_comprehensive_with_cemetery.jpg', '2026-12-30', 'pin+name'),
+ 'spiceland-friends-meetinghouse':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'spiceland-methodist-church':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'springport-interurban-station':('', '2026-12-30', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'whitelock-house-and-farm-shirley':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Henry_F._Whitelock_House.jpg/960px-Henry_F._Whitelock_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Henry_F._Whitelock_House.jpg', '2026-12-30', 'pin'),
+ 'william-grose-house-new-castle':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Grose_Hs_New_Castle_IN.jpg/960px-Grose_Hs_New_Castle_IN.jpg', 900, 600, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:Grose_Hs_New_Castle_IN.jpg', '2026-12-30', 'pin+name'),
+}
