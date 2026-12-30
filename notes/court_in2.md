@@ -8,7 +8,6 @@ Thirteen old county courthouses in Indiana, the ones the list pass left for a se
 
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
-| LaPorte County Courthouse, Michigan City | Michigan City, IN | Gray stone, 1908-09, by Mahurin and Mahurin of Fort Wayne, built by William Stillwell, 300 Washington Street, about 41.71890, -86.90366 (Courthouses.co) | Its own source, a look at the pin |
 | Old Kosciusko County Jail | Warsaw, IN | Castle-like stone jail of 1870 by George O. Garnsey, Gothic Revival, east of the courthouse; the county historical museum was to take it over (the Warsaw district's National Register form) | Whether it is the museum now, hours, a pin |
 
 ## Tips
