@@ -8,7 +8,7 @@ file: data_mcdonough_il_nvsq.py
 ## What this batch is
 15 places in McDonough County and 5 in Schuyler, including all 8 National Register listings tools/gaps.py showed as
 missing. Sources: Park Service records, the state's copies of the nominations (scans, read with tesseract), the state
-survey (HARGIS), county history pages and the visitors bureau. Every pin was looked at on the state's March 2025
+survey (HARGIS), county history pages, Wikipedia and local accounts. Every pin was looked at on the state's March 2025
 bare-tree aerial (IL_Blk2_West_2025). 13 places have a picture. NOT checked: anything on the ground, parking, most
 opening hours and owners' wishes. The jail museum's age is not settled (1857 or 1902, both sources given). The Princess
 Theatre rests on one county attractions page. Five entries have the store front or outside only as the survey or a
@@ -38,4 +38,5 @@ Left out as gone (nothing old at the point on the 2025 aerial): HARGIS 304015, 3
 ## Tips
 - The state aerials are not wired into tools/ortho.py; IL_Blk2_West_2025 covers both counties at 15 cm.
 - Commons has Ron Frazier and John pictures of Bushnell that carry no position: photo_find.py look --words "Rialto Bushnell".
+- visitforgottonia.com (county tourism) shows a robot check: leave it alone.
 - Searches for Rushville pull up Rushville, Indiana (church, Masonic hall, historic district): read the state on each file.
