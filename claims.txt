@@ -2857,3 +2857,4 @@ released 20261231T054301 0775
 il:christian 20261231T064922 bea6
 skip il:00001334 20261231T065742 f48e gone Lot_is_grass_on_the_April_2025_state_aerial
 skip il:00001335 20261231T065747 f48e gone Bresee_Tower,_demolished_(county-authorised_demolition;_news_reports)
+skip il:78003064 20261231T065752 f48e onatlas danville-carnegie-library-war-museum
