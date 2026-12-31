@@ -3068,3 +3068,4 @@ skip ia:90001195 20261231T213620 60c0 gone Hayesville_Independent_School:_the_st
 released 20261231T203955 60c0
 ia:howard 20261231T213731 5ea7
 skip ia:86001421 20261231T214029 8e2d gone Darrow_round_barn_near_Alta_Vista:_torn_down,_removed_from_the_Register_in_2022_(Wikipedia);_no_round_roof_at_the_spot_on_aerials_from_2011_
+skip ia:81000228 20261231T214033 8e2d onatlas Chickasaw_County_Courthouse_is_already_on_as_chickasaw-county-courthouse-new-hampton
