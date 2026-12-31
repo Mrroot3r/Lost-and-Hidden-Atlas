@@ -2842,3 +2842,4 @@ released 20261231T043517 e44d
 il:kendall 20261231T054301 0775
 skip il:04000867 20261231T054418 0775 notwanted Farnsworth_House,_modernist_glass_house_of_1951
 skip il:99001708 20261231T055808 3679 notwanted canal_boat_remains_under_water_in_the_wide_water_at_Morris;_nothing_to_see
+skip il:82002603 20261231T060526 58e9 gone Christ_Episcopal_Church_Joliet:_a_fire_on_October_8,_2006_destroyed_most_of_the_building_(Wikipedia);_the_aerial_of_March_2026_shows_a_parki
