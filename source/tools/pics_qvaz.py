@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bo-railroad-depot-flora':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Old_B%26O_depot_in_Flora.jpg/960px-Old_B%26O_depot_in_Flora.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Old_B%26O_depot_in_Flora.jpg', '2026-12-31', 'pin+name'),
+ 'first-baptist-church-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'first-united-methodist-church-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'frank-weber-house-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'harvey-spring-house-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'henry-sands-house-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'heritage-house-museum-olney':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Ambrose_Hopkinson_House.jpg/960px-Ambrose_Hopkinson_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Ambrose_Hopkinson_House.jpg', '2026-12-31', 'pin+name'),
+ 'larchmound-olney':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Larchmound_March_26_2020.jpg/960px-Larchmound_March_26_2020.jpg', 900, 506, 'Editorb1', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Larchmound_March_26_2020.jpg', '2026-12-31', 'pin'),
+ 'masonic-hall-clay-city':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'masonic-hall-louisville-il':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'mccawley-house-clay-city':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'meyer-house-flora':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Pearl_and_Bess_Meyer_House_in_Flora.jpg/960px-Pearl_and_Bess_Meyer_House_in_Flora.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Pearl_and_Bess_Meyer_House_in_Flora.jpg', '2026-12-31', 'pin+name'),
+ 'olney-trust-banking-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chestnut_and_Whittle_in_Olney.jpg/960px-Chestnut_and_Whittle_in_Olney.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Chestnut_and_Whittle_in_Olney.jpg', '2026-12-31', 'pin'),
+ 'paine-house-xenia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Paine_House_in_Xenia.jpg/960px-Paine_House_in_Xenia.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Paine_House_in_Xenia.jpg', '2026-12-31', 'pin+name'),
+ 'parker-building-louisville-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Church_Street_in_downtown_Louisville.jpg/960px-Church_Street_in_downtown_Louisville.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Church_Street_in_downtown_Louisville.jpg', '2026-12-31', 'pin'),
+ 'redman-house-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'sailor-springs-school':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'schickle-block-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'scott-grocery-building-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'shriver-house-flora':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Shriver_House_in_Flora.jpg/960px-Shriver_House_in_Flora.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Shriver_House_in_Flora.jpg', '2026-12-31', 'pin+name'),
+ 'st-joseph-church-olney':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+ 'sullivan-house-louisville-il':('', '2026-12-31', 'No picture of this building found on Commons by place or name', 3),
+}
