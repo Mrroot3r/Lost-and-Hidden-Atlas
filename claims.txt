@@ -3089,3 +3089,4 @@ released 20261231T220932 676f
 skip ia:98000495 20261231T225511 98ff gone Otranto_Bridge:_truss_on_2011_aerial,_gone_by_2015_beside_the_new_road_bridge
 skip ia:77000542 20261231T225514 98ff gone 1858_courthouse_pulled_down_2014,_a_likeness_built_in_its_place
 skip ia:100007944 20261231T225517 98ff notwanted present_church_first_used_in_1955_(county_genealogy_site,_centennial_article)
+ia:butler 20261231T225831 7163
