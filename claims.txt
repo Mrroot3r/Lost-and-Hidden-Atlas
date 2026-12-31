@@ -2930,3 +2930,4 @@ released 20261231T094512 7a45
 released 20261231T094451 90be
 il:wayne 20261231T104427 0101
 il:white 20261231T104456 4ed2
+skip il:05000434 20261231T104617 627e gone Demolished_after_a_new_gym_was_built_in_2006,_says_its_Wikipedia_article;_the_spot_is_grass_on_the_2025_state_aerial
