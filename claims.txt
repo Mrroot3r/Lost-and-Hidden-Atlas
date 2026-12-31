@@ -2822,3 +2822,4 @@ skip il:94000973 20261231T034816 6db7 gone El_Paso_freight_house:_the_lot_is_emp
 skip il:10000365 20261231T041104 6db7 onatlas Eureka_College_campus_district:_added_as_its_buildings_(Burrus_Dickinson_Hall_with_the_Chapel,_Burgess_Hall,_Vennum-Binkley_Hall)
 released 20261231T031745 6db7
 released 20261231T031657 48c4
+skip il:96000857 20261231T041900 d435 notwanted a_restored_C-53_airplane,_not_a_building
