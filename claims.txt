@@ -3046,3 +3046,4 @@ skip ia:86001427 20261231T201456 cb94 gone No_round_barn_at_the_point_on_2018_or
 skip ia:98000779 20261231T201459 cb94 gone Federal_bridge_inventory_shows_a_2010_bridge_at_the_site_on_N_Ave_over_the_Volga_River
 skip ia:98000782 20261231T201502 cb94 gone Wikipedia_and_the_federal_bridge_inventory:_replaced_in_2007
 released 20261231T194032 cb94
+ia:bremer 20261231T202237 18a1
