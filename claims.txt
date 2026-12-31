@@ -2882,3 +2882,4 @@ il:cumberland 20261231T080834 7802
 skip il:84001071 20261231T082325 0d6f gone Pine_Grove_Community_Club:_only_a_grove_of_trees_at_its_crossroads_on_the_2025_state_aerial
 skip il:76000721 20261231T082330 75b4 onatlas Carlinville_district:_added_as_its_buildings_(courthouse,_jail,_Loomis_House,_Palmer_House,_churches,_bank)
 released 20261231T074637 75b4
+released 20261231T074408 0d6f
