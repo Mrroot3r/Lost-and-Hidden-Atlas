@@ -2860,3 +2860,4 @@ skip il:00001335 20261231T065747 f48e gone Bresee_Tower,_demolished_(county-auth
 skip il:78003064 20261231T065752 f48e onatlas danville-carnegie-library-war-museum
 released 20261231T061325 4873
 released 20261231T060934 f48e
+il:shelby 20261231T071045 3102
