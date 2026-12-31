@@ -2883,3 +2883,4 @@ skip il:84001071 20261231T082325 0d6f gone Pine_Grove_Community_Club:_only_a_gro
 skip il:76000721 20261231T082330 75b4 onatlas Carlinville_district:_added_as_its_buildings_(courthouse,_jail,_Loomis_House,_Palmer_House,_churches,_bank)
 released 20261231T074637 75b4
 released 20261231T074408 0d6f
+released 20261231T074341 1005
