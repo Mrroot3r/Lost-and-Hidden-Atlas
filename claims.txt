@@ -2924,3 +2924,4 @@ released 20261231T092030 3983
 il:clay 20261231T101520 0779
 il:richland 20261231T101555 12d9
 skip il:08001171 20261231T101706 2374 gone Wikipedia_calls_it_a_historic_building_that_was;_the_2025_state_aerial_shows_a_plaza_with_a_monument_at_328_E_Broadway
+skip il:67000029 20261231T103136 7a45 gone Goldenrod_showboat_burned_in_2017_and_the_remains_were_scrapped,_per_Wikipedia_county_list
