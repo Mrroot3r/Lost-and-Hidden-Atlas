@@ -3029,3 +3029,4 @@ skip ia:15000729 20261231T184357 297a gone St._Joseph_Hospital_site_is_an_empty_
 released 20261231T174637 297a
 ia:delaware 20261231T184740 0acd
 ia:jackson 20261231T185052 0966
+skip ia:86001445 20261231T192254 8ab3 gone Miller_Round_Barn:_Wikipedia_says_torn_down;_no_round_barn_on_the_2022_aerial
