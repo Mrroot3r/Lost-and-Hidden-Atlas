@@ -2995,3 +2995,4 @@ ia:muscatine 20261231T163157 5668
 skip ia:98000533 20261231T164526 2fe5 gone Bridgeport_Bridge:_south_abutment_collapsed_February_27,_2024_and_the_bridge_was_demolished_(Wikipedia)
 skip ia:74000796 20261231T164709 2fe5 onatlas lee-county-courthouse-keokuk_(the_former_federal_post_office_and_courthouse)
 released 20261231T154306 2fe5
+ia:vanburen 20261231T165905 9ce6
