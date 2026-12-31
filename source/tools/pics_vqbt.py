@@ -1,0 +1,20 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bruce-goldfish-fisheries-thornburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bruce_House.jpg/960px-Bruce_House.jpg', 900, 630, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bruce_House.jpg', '2026-12-31', 'far'),
+ 'delta-christian-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/DeltaIowaChristianChurch.jpg/960px-DeltaIowaChristianChurch.jpg', 900, 506, 'PopePompus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:DeltaIowaChristianChurch.jpg', '2026-12-31', 'name'),
+ 'hedrick-brick-streets':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Hedrick_iowa.jpg/960px-Hedrick_iowa.jpg', 900, 1036, 'Bill Whittaker (talk)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hedrick_iowa.jpg', '2026-12-31', 'name'),
+ 'hedrick-union-depot':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'keokuk-county-stone-house':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'kinross-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kinross_Iowa_abandoned_school.jpg/960px-Kinross_Iowa_abandoned_school.jpg', 900, 633, 'Bill Whittaker (talk)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Kinross_Iowa_abandoned_school.jpg', '2026-12-31', 'loose'),
+ 'lancaster-school-sigourney':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/The_Lancaster_School.jpg/960px-The_Lancaster_School.jpg', 900, 976, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:The_Lancaster_School.jpg', '2026-12-31', 'pin'),
+ 'odd-fellows-opera-house-south-english':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/South_English_%28Iowa%29_Post_Office.jpg/960px-South_English_%28Iowa%29_Post_Office.jpg', 900, 680, 'Photo by William Whittaker, Office of the State Archaeologist,…', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:South_English_(Iowa)_Post_Office.jpg', '2026-12-31', 'loose'),
+ 'ramsey-building-keota':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ramsey_Building.jpg/960px-Ramsey_Building.jpg', 900, 1350, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ramsey_Building.jpg', '2026-12-31', 'pin+name'),
+ 'saints-peter-and-paul-clear-creek':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Saints_Peter_and_Paul_Church_-_Clear_Creek%2C_Iowa_01.jpg/960px-Saints_Peter_and_Paul_Church_-_Clear_Creek%2C_Iowa_01.jpg', 900, 675, 'Farragutful', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Church_-_Clear_Creek,_Iowa_01.jpg', '2026-12-31', 'pin+name'),
+ 'sigourney-memorial-hall':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'sigourney-public-square':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Sigourney_iowa.jpg/960px-Sigourney_iowa.jpg', 900, 745, 'Bill Whittaker (talk)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Sigourney_iowa.jpg', '2026-12-31', 'name'),
+ 'singmaster-house-keota':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/C.F._and_Mary_Singmaster_House.jpg/960px-C.F._and_Mary_Singmaster_House.jpg', 900, 701, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:C.F._and_Mary_Singmaster_House.jpg', '2026-12-31', 'pin'),
+ 'stein-barn-walls-clear-creek':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'tracy-house-richland':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'union-state-bank-keota':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Keota%2C_Iowa.jpg/960px-Keota%2C_Iowa.jpg', 900, 675, 'Farragutful', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Keota,_Iowa.jpg', '2026-12-31', 'pin'),
+}
