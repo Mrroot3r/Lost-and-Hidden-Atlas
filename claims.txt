@@ -3014,3 +3014,4 @@ ia:jefferson 20261231T174631 9728
 ia:wapello 20261231T174637 297a
 released 20261231T172152 0f4f
 ia:clayton 20261231T181030 c95b
+skip ia:99000122 20261231T183034 9728 gone Iowa_Malleable_Iron_Company:_greenhouses_cover_its_site_west_of_North_9th_Street_on_aerials_since_2023
