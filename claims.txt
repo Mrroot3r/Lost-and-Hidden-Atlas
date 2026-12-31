@@ -3021,3 +3021,4 @@ skip ia:99000119 20261231T183045 9728 notwanted Fulton_barn_was_built_in_1947,_a
 skip ia:96001159 20261231T183549 c95b gone Wikipedia's_county_list_says_it_was_destroyed_by_a_tornado_on_July_19,_2017
 skip ia:98000809 20261231T183552 c95b gone Mallory_Township_Bridge:_Wikipedia_says_removed_and_replaced;_the_federal_bridge_inventory_shows_a_steel_stringer_there
 released 20261231T174631 9728
+ia:johnson 20261231T184120 8ab3
