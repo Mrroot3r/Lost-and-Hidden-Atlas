@@ -3051,3 +3051,4 @@ skip ia:98000743 20261231T202609 55cc gone Wikipedia_says_the_bridge_was_moved_t
 skip ia:13000594 20261231T202614 55cc onatlas herbert-hoover-birthplace-west-branch
 skip ia:95000386 20261231T202619 55cc onatlas west-branch-downtown-ia
 skip ia:90000158 20261231T202624 55cc onatlas west-branch-downtown-ia
+skip ia:83000409 20261231T202948 9252 gone Smouse_House:_Wikipedia_says_that_as_of_May_2026_it_has_been_replaced_with_a_Scooter's_Coffee
