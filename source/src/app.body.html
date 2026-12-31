@@ -19,8 +19,9 @@
     <section class="view" id="v-list" aria-labelledby="tab-list">
       <div class="tools pad">
         <div class="findbar">
-          <label class="field"><span class="vh">Find a place</span>
-            <input type="search" id="q" placeholder="Find a place, town or word" autocomplete="off"></label>
+          <div class="field"><label class="vh" for="q">Find a place</label>
+            <input type="search" id="q" placeholder="Find a place, town or word" autocomplete="off">
+            <button type="button" id="q-clear" aria-label="Clear the search box" title="Clear the search box">&times;</button></div>   <!-- the Atlas's own x: shown by app.css whenever the box holds words -->
           <button class="btn" type="button" id="q-done" title="Put the keyboard away and show the map again">Done</button>   <!-- shown only while the list has the whole screen for a search (searchStart in app.js) -->
           <button class="btn" type="button" id="filt-btn" aria-expanded="false" aria-controls="filters">Filters<span id="fcount" class="mono"></span></button>
           <button class="btn" type="button" id="add-place" title="Add a place of your own: tap the map to drop a pin" aria-label="Add a place of your own">+ Add</button>
