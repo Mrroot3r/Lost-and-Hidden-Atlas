@@ -68,7 +68,7 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
     ok('"Sheridan" is not taken for "ida" ahead of them', head.every(n => !/sheridan/i.test(n)), JSON.stringify(head.filter(n => /sheridan/i.test(n)))); }
 
   // ---- the phone's back button puts the keyboard away and leaves the box in focus: that ends it too
-  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(350);
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(700);
   const D = await look();
   ok('the keyboard going away ends it, and the box lets go', !D.on && D.focus !== 'q', JSON.stringify([D.on, D.focus]));
   ok('the map is back as it was', D.stageSeen && D.map === A.map && D.stage.h === A.stage.h && D.side.top > 200, JSON.stringify([D.stageSeen, D.map, D.stage, D.side]));
@@ -106,6 +106,32 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   await p.tap('#q'); await p.waitForTimeout(250); const H0 = await look(); await p.evaluate(() => document.querySelector('#q').blur()); await p.waitForTimeout(120);
   const H1 = await look(); await p.waitForTimeout(500); const H2 = await look();
   ok('when the box loses the keyboard it waits a moment (a tap on a match must land first), then ends', H0.on && H1.on && !H2.on, JSON.stringify([H0.on, H1.on, H2.on]));
+
+  // ---- the keyboard opening is not the keyboard closing. The owner's phone, December 30, 2026, in a screen recording: the list took the
+  //      screen, the keyboard began to rise, and a tenth of a second later the search shut itself and took the keyboard with it. That
+  //      phone changes the page's height more than once while the keyboard comes up, and a jump upward was taken for the keyboard going.
+  await p.tap('#q'); await p.waitForTimeout(60);
+  for (const h of [430, 760, 844, 430]) { await p.setViewportSize({ width: 390, height: h }); await p.waitForTimeout(50); }
+  await p.waitForTimeout(400); const O1 = await look(); await p.waitForTimeout(1200); const O2 = await look();
+  ok('a page that jumps shorter, taller and shorter again while the keyboard opens does not end the search', O1.on && O1.focus === 'q', JSON.stringify([O1.on, O1.focus]));
+  ok('nor does it a second later, when the page has settled short', O2.on && O2.focus === 'q', JSON.stringify([O2.on, O2.focus]));
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(700);
+  ok('and the keyboard going away after that still ends it', !(await look()).on);
+  await p.tap('#q'); await p.waitForTimeout(60); await p.setViewportSize({ width: 390, height: 430 }); await p.waitForTimeout(120); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(250);
+  const Q1 = await look(); await p.waitForTimeout(1300); const Q2 = await look();
+  ok('a keyboard put away again within the first second ends it when that second is up, not on the way', Q1.on && !Q2.on, JSON.stringify([Q1.on, Q2.on]));
+  // a keyboard already up when the box is tapped (it came from another box): the page growing past where it started is the sign
+  await p.setViewportSize({ width: 390, height: 430 }); await p.waitForTimeout(200); await p.tap('#q'); await p.waitForTimeout(1300); const R1 = await look();
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(700); const R2 = await look();
+  ok('a keyboard that was already up when the box was tapped ends it when it goes', R1.on && !R2.on, JSON.stringify([R1.on, R2.on]));
+  // the page caught at its very shortest when the box is tapped, then a little taller with the keyboard still up: taller than it began is not "gone"
+  await p.setViewportSize({ width: 390, height: 300 }); await p.waitForTimeout(150); await p.tap('#q'); await p.waitForTimeout(80); await p.setViewportSize({ width: 390, height: 430 }); await p.waitForTimeout(1500);
+  const S1 = await look(); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(700); const S2 = await look();
+  ok('a page that grows a little after the box is tapped, the keyboard still up, does not end it; the full height does', S1.on && !S2.on, JSON.stringify([S1.on, S2.on]));
+  // turning the phone ends it: the heights no longer mean anything
+  await p.tap('#q'); await p.waitForTimeout(200); const U1 = await look(); await p.setViewportSize({ width: 700, height: 390 }); await p.waitForTimeout(400); const U2 = await look();
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500);
+  ok('turning the phone ends it', U1.on && !U2.on, JSON.stringify([U1.on, U2.on]));
 
   // ---- Filters, tapped while searching, ends the search and opens its panel (searching had shut it)
   await p.tap('#q'); await p.waitForTimeout(250); const K0 = await look(); await p.tap('#filt-btn'); await p.waitForTimeout(150);
