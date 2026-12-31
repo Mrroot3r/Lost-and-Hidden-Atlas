@@ -2907,3 +2907,4 @@ skip il:91000568 20261231T093238 d0ce gone Greene_County_Almshouse:_a_plowed_fie
 skip il:75000638 20261231T093250 3a2f gone Old_Main_(Hogue_Hall)_was_demolished_in_2008,_says_Wikipedia's_county_list;_Commons_shows_the_empty_site_in_2013
 released 20261231T085850 d0ce
 il:brown 20261231T094451 90be
+il:calhoun 20261231T094512 7a45
