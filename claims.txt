@@ -2979,3 +2979,4 @@ skip il:94001267 20261231T142213 c643 nosource No_building_seen_at_the_address_o
 skip il:99000977 20261231T142218 c643 notwanted Plain_house_moved_in_1994_and_hidden_by_trees_on_the_aerial
 il:monroe 20261231T142342 8cc9
 released 20261231T131918 c643
+il:lake 20261231T142805 e3aa
