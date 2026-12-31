@@ -2811,3 +2811,4 @@ il:putnam 20261231T031657 48c4
 il:woodford 20261231T031745 6db7
 skip il:15000226 20261231T032808 db19 notwanted North_Eighth_Street_Plaza:_modern_urban_plaza_of_1950s
 skip il:04000169 20261231T032812 db19 notwanted Peoria_Lock_and_Dam:_1939_engineering_works,_little_to_see_of_an_old_building
+skip il:91001687 20261231T032815 db19 onatlas Delavan_district:_added_as_masonic-hall-delavan-il
