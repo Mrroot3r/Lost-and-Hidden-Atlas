@@ -59,7 +59,7 @@ N('farmer-city-downtown','Farmer City downtown','Farmer City','il','town','stand
   'The business blocks around the town square. The state survey dated several of them: a store block of 1894, another of 1895, the old city hall of 1904 and a theatre of 1910. Which of those still stand was not checked one by one.',
   'Two-storey brick store fronts with bracketed and corbelled cornices along Main Street and the square.',
   'An old main street of brick store blocks.',
-  'Public streets; park around the square.',
+  'Walk it from the public sidewalks; the buildings themselves are businesses and town property. Park around the square.',
   [HS],stars=2,brick='yes'),
 N('voorhies-castle-bement','Voorhies Castle','Bement','il','mansion','standing',39.86681,-88.58054,'exact','view','drive','','1900–1904',
   'Nels Larson, a Swedish immigrant who came to own the land of the little settlement of Voorhies, built himself a house like a manor of his homeland. After his wife died in 1914 he left it, and it stood empty until the 1970s. The round towers were first a storey taller.',
