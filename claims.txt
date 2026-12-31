@@ -2879,3 +2879,4 @@ released 20261231T071453 84d9
 il:montgomery 20261231T080531 eb93
 il:clark 20261231T080811 32c9
 il:cumberland 20261231T080834 7802
+skip il:84001071 20261231T082325 0d6f gone Pine_Grove_Community_Club:_only_a_grove_of_trees_at_its_crossroads_on_the_2025_state_aerial
