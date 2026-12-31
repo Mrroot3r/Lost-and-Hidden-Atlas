@@ -139,6 +139,38 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   ok('Filters ends the search and opens the panel, with the words kept', K0.on && !K.on && K.filters === true && K.exp === 'true' && K.val === 'mount ida', JSON.stringify([K0.on, K.on, K.filters, K.exp, K.val]));
   await p.tap('#filt-btn'); await p.waitForTimeout(150);
 
+  // ---- the x in the box. The owner, December 31, 2026: "when you type, and you want to clear the type box with one press, the X button
+  //      doesn't seem to work anymore. It would either do nothing or open the keyboard again. And if you like open a place and then close
+  //      it, then the X disappears ... I would like to clear the type box without having to open the keyboard." That x was the browser's
+  //      own, which shows and works as the browser pleases. The Atlas draws its own: there whenever the box holds words, one tap empties
+  //      the box, and it neither opens the keyboard nor takes it away.
+  const xs = () => p.evaluate(() => { const b = document.querySelector('#q-clear'), q = document.querySelector('#q'); if (!b) return { seen: false, none: true }; const r = b.getBoundingClientRect(), qr = q.getBoundingClientRect();
+    return { seen: r.width > 0 && r.height > 0, w: Math.round(r.width), h: Math.round(r.height), inside: r.left >= qr.left && r.right <= qr.right + 1 && r.top >= qr.top - 1 && r.bottom <= qr.bottom + 1, name: b.getAttribute('aria-label') || '',
+      own: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /#q::-webkit-search-cancel-button/.test(r.selectorText || '') && r.style.display === 'none'); } catch (e) { return false; } }), n: window.__atlasNM.visible().length }; });
+  const letgo = async () => { await p.evaluate(() => document.querySelector('#q').blur()); await p.waitForTimeout(450); };
+  await p.fill('#q', ''); await letgo(); const X0 = await xs(), all = X0.n;
+  ok('an empty box shows no x', !X0.seen, JSON.stringify(X0));
+  await p.fill('#q', 'mount ida'); await letgo(); const X1 = await xs(), L1 = await look();
+  ok('a box with words shows the x, inside the box, big enough for a thumb, with a name', X1.seen && X1.inside && X1.w >= 36 && X1.h >= 36 && /clear/i.test(X1.name), JSON.stringify(X1));
+  ok('the page tells the browser not to draw its own x as well', X1.own === true, String(X1.own));
+  ok('(the words narrow the list, and the keyboard is away)', X1.n < all && !L1.on && L1.focus !== 'q', JSON.stringify([X1.n, all, L1.on, L1.focus]));
+  await p.tap('#q-clear'); await p.waitForTimeout(300); const X2 = await xs(), L2 = await look();
+  ok('one tap on the x empties the box and brings every place back', L2.val === '' && X2.n === all && !/Find/.test(L2.note), JSON.stringify([L2.val, X2.n, all, L2.note]));
+  ok('without opening the keyboard: the box is not in focus and nothing is searching', !L2.on && L2.focus !== 'q', JSON.stringify([L2.on, L2.focus]));
+  ok('and the x goes with the words', !X2.seen, JSON.stringify(X2));
+  await p.tap('#q'); await p.waitForTimeout(250); await type('mount ida'); const X3 = await xs();
+  await p.tap('#q-clear'); await p.waitForTimeout(450); const X4 = await xs(), L4 = await look();
+  ok('with the keyboard up, the x empties the box and leaves the keyboard where it is', X3.seen && L4.val === '' && L4.on && L4.focus === 'q' && X4.n === all, JSON.stringify([X3.seen, L4.val, L4.on, L4.focus, X4.n, all]));
+  await type('mount ida'); await p.tap('#q-done'); await p.waitForTimeout(200); await p.tap('#list > li:nth-child(1) > button.item'); await p.waitForTimeout(900);
+  await p.click('#tab-list'); await p.waitForTimeout(300); if ((await look()).view !== 'list') { await p.click('#tab-list'); await p.waitForTimeout(300); }
+  const X5 = await xs(), L5 = await look();
+  ok('after a place is opened and closed the words are still in the box, and so is the x', L5.view === 'list' && L5.val === 'mount ida' && X5.seen, JSON.stringify([L5.view, L5.val, X5.seen]));
+  await p.tap('#q-clear'); await p.waitForTimeout(300); const L6 = await look();
+  ok('and it still empties the box in one tap, the keyboard staying away', L6.val === '' && !L6.on && L6.focus !== 'q', JSON.stringify([L6.val, L6.on, L6.focus]));
+  await p.fill('#q', 'mount ida'); await letgo(); await p.click('#fclear'); await p.waitForTimeout(300);
+  ok('"Clear" beside the count empties the box too, and the x goes', (await look()).val === '' && !(await xs()).seen, JSON.stringify([(await look()).val, (await xs()).seen]));
+  await p.fill('#q', 'mount ida'); await letgo();
+
   // ---- a wide screen has the list beside the map and no keyboard over it: nothing changes there
   const c2 = await b.newContext({ viewport: { width: 1280, height: 800 } }), p2 = await c2.newPage(); p2.on('pageerror', e => errs.push('wide: ' + String(e.message)));
   await p2.goto(url); await ready(p2); await p2.waitForTimeout(700); await p2.click('#q'); await p2.waitForTimeout(300); await p2.fill('#q', 'mount ida'); await p2.waitForTimeout(450);
