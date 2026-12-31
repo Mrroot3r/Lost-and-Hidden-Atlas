@@ -7,7 +7,7 @@ file: data_floyd_ia_wvaw.py
 
 ## What this batch is
 18 places in Charles City, Marble Rock, Rockford and Nora Springs. Sources: the county's National Register nominations
-(tools/form.py and the NPGallery _photos files), Buildings of Iowa entries on sah-archipedia.org (nodes 12314 to 12329),
+(tools/form.py and the NPGallery _photos files), Wikipedia, Cinema Treasures,
 the state inventory layer (INV_ID 34-), and the pages of the county museum, the Catt home and the train museum. Ten have a
 free picture. Not checked: interiors, parking, anything on the ground, and the current use of the old high school, the
 nursery office and the Marble Rock bank. The theatre, chapel and depot are rated from their sources, with no picture seen.
@@ -24,5 +24,5 @@ nursery office and the Marble Rock bank. The theatre, chapel and depot are rated
 | Rockford Depot, 1876 | Rockford (43.05386, -92.95742) | Inventory: wood; a building stands beside the elevator | Whether it is the depot |
 
 ## Tips
-- Buildings of Iowa (sah-archipedia.org nodes, Charles City is 12314 to 12329) reads with tools/page.py; archipediavm reset the connection.
+- Do not read sah-archipedia.org or its archipediavm mirror: its robots.txt shuts out ClaudeBot and anthropic-ai.
 - The Spotts and Brooks round barns are both gone. The Milwaukee depot moved in 2021; the inventory point is the old spot.
