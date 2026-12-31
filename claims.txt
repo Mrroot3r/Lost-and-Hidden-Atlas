@@ -2964,3 +2964,4 @@ released 20261231T115354 33b2
 released 20261231T115426 a080
 skip il:76000730 20261231T131634 adc3 gone Willard_House,_608_S_Main,_Anna:_a_large_flat-roofed_modern_building_covers_the_address_on_the_2025_state_aerial
 il:st.clair 20261231T131918 c643
+skip il:06000012 20261231T132208 9e29 notwanted Fuller_dome_house,_1960_geodesic_dome:_modernist,_after_the_year_line
