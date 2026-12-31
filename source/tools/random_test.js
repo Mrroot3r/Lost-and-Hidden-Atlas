@@ -71,11 +71,12 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   ok('and the map says how many places the filters leave to draw from', new RegExp('\\b' + bn.toLocaleString('en-US').replace(/,/g, ',?') + '\\b').test(said) && /filter/i.test(said), said + ' (' + bn + ')');
   await p.waitForTimeout(1000);
   await p.click('#mapback'); await p.waitForTimeout(400);
-  await p.fill('#q', 'zzqqxxzzqq'); await p.waitForTimeout(900);
+  // After typing in the search box the test lets go of it, as a reader puts the keyboard away: on a phone the list has the whole screen while the box has the keyboard (searchStart in app.js), and the map cannot be touched.
+  await p.fill('#q', 'zzqqxxzzqq'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900);
   const before = await open(); await p.click('#lb-rand'); await p.waitForTimeout(700);
   const none = { said: await banner(), open: await open(), page: await p.evaluate(() => !document.querySelector('#mapback').hidden) };
   ok('where the filters leave no place, it says so and opens nothing', /no place/i.test(none.said) && none.open === before && !none.page, JSON.stringify(none));
-  await p.fill('#q', ''); await p.waitForTimeout(600);
+  await p.fill('#q', ''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(600);
 
   // ---- Settings: how far it leans
   await p.click('#lb-opt'); await p.waitForTimeout(300); await p.click('#sheet-set'); await p.waitForTimeout(500);
