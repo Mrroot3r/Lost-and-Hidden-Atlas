@@ -4,7 +4,7 @@
 Seventeen places in and around Osage, St. Ansgar, Stacyville, Carpenter and Mitchell: National Register listings first
 (forms through tools/form.py), then the state's Iowa Site Inventory layer (INV_ID '66-%'), the federal bridge
 inventory, Loras College's parish notes, the county's IAGenWeb pages and Cinema Treasures.
-Eleven have a picture. Not checked: insides, service times, who owns the Severson barn, and what the old St. Ansgar
+Nine have a picture. Not checked: insides, service times, who owns the Severson barn, and what the old St. Ansgar
 school is used for now.
 
 ## Left out, and why
