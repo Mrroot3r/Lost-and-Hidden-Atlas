@@ -2912,3 +2912,4 @@ skip il:06000675 20261231T095322 3f43 gone Church_of_Christ,_Perry:_destroyed_by
 skip il:12001116 20261231T095327 3f43 notwanted Zoe_Theatre:_a_1950_modern_front_on_an_old_auto_parts_store
 skip il:80001404 20261231T095331 3f43 onatlas historic_district:_its_buildings_are_added_one_by_one_(batch_il_cxzb)
 skip il:79000862 20261231T095336 3f43 onatlas historic_district:_its_buildings_are_added_one_by_one_(batch_il_cxzb)
+skip il:79000863 20261231T095340 3f43 onatlas historic_district:_its_buildings_are_added_one_by_one_(batch_il_cxzb)
