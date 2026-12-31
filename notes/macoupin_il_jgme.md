@@ -9,7 +9,7 @@ file: data_macoupin_il_jgme.py
 The first batch for Macoupin County: National Register listings read from the state's copies of the nominations (scans,
 read by OCR), then buildings from the state's HARGIS survey checked on the state's 2025 leaf-off aerial
 (IL_Blk3_West_2025). Not checked: anything on the ground, interiors, most church building years, and the businesses now
-inside the downtown buildings. Six places have pictures.
+inside the downtown buildings. Five places have pictures.
 
 ## Leads
 Places read about and not finished.
