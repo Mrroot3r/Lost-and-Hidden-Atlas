@@ -7,7 +7,7 @@ file: data_il_cham.py
 
 ## What this batch is
 22 places (14 Menard, 8 Mason) from the National Register listings, the Petersburg Historic District form and the state's
-historic survey (HARGIS) with its scanned cards. Pins were set on the state's April 2025 bare-tree aerial. 10 have a picture.
+historic survey (HARGIS) with its scanned cards. Pins were set on the state's April 2025 bare-tree aerial. 9 have a picture.
 Not checked: any place on the ground, insides, parking except two points, today's use of most private buildings, the Masters
 home's opening times, and whether The Oaks still runs as a bed and breakfast. Some tiles of the ground-shape (LiDAR) pin check
 did not download; all these places are standing buildings and were looked at on the aerial.
