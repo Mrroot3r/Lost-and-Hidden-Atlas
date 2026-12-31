@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'b-g-roots-house-tamaroa':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'brookings-building-du-quoin':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Brookings_Building_-_DuQuoin%2C_Illinois.jpg/960px-Brookings_Building_-_DuQuoin%2C_Illinois.jpg', 900, 854, 'pasa47', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Brookings_Building_-_DuQuoin,_Illinois.jpg', '2026-12-31', 'name'),
+ 'captain-krughoff-house-nashville-il':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'dr-poos-home-okawville':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'dry-home-du-quoin':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'du-quoin-state-fairgrounds':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Du_Quoin_State_Fairgrounds_entrance.jpg/960px-Du_Quoin_State_Fairgrounds_entrance.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Du_Quoin_State_Fairgrounds_entrance.jpg', '2026-12-31', 'name'),
+ 'first-baptist-church-du-quoin':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/First_Baptist_Church_-_DuQuoin%2C_Illinois.jpg/960px-First_Baptist_Church_-_DuQuoin%2C_Illinois.jpg', 900, 600, 'pasa47', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:First_Baptist_Church_-_DuQuoin,_Illinois.jpg', '2026-12-31', 'name'),
+ 'first-presbyterian-church-nashville-il':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'gothic-brick-house-division-street-du-quoin':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'john-paul-jones-house-nashville-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/John_Paul_Jones_House_in_Nashville.jpg/960px-John_Paul_Jones_House_in_Nashville.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_Paul_Jones_House_in_Nashville.jpg', '2026-12-31', 'pin+name'),
+ 'krughoff-house-washington-street-nashville-il':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'louisville-nashville-depot-nashville-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nashville_L%26N_depot_in_Illinois.jpg/960px-Nashville_L%26N_depot_in_Illinois.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Nashville_L%26N_depot_in_Illinois.jpg', '2026-12-31', 'pin'),
+ 'original-springs-hotel-okawville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Original_Springs_Hotel_and_Bathhouse_-_Okawville_Illinois.jpg/960px-Original_Springs_Hotel_and_Bathhouse_-_Okawville_Illinois.jpg', 900, 502, 'Ian Poellet', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Original_Springs_Hotel_and_Bathhouse_-_Okawville_Illinois.jpg', '2026-12-31', 'pin+name'),
+ 'paradise-missionary-baptist-church-tamaroa':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'queen-anne-tower-house-du-quoin':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'round-tower-house-pinckneyville':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'schlosser-complex-okawville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Schlosser_House_at_the_Heritage_House_Museum.jpg/960px-Schlosser_House_at_the_Heritage_House_Museum.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Schlosser_House_at_the_Heritage_House_Museum.jpg', '2026-12-31', 'pin'),
+ 'st-charles-borromeo-church-du-bois':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'the-washington-okawville':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'trinity-lutheran-church-hoyleton':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'two-story-column-house-mill-street-nashville-il':('', '2026-12-31', 'none of the candidates shows this place', 3),
+}
