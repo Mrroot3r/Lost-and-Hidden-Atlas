@@ -10,7 +10,7 @@ The five National Register listings the county lacked (read with tools/form.py; 
 buildings from the state survey (HARGIS, 1971-1975), Marion's public square, and Carterville, Herrin and Johnston City.
 Sources: county historical society pages (wcihs.org), Landmarks Illinois, Enjoy Illinois, the Johnston City library,
 Cinema Treasures, KBSI and Wikimedia Commons. Buildings were looked at on the state's 2025 leaf-off aerial
-(IL_Blk4_East_2025); a picture on the ground was seen for 14 of the 20. NOT checked: anything on the ground, parking,
+(IL_Blk4_East_2025); 13 of the 20 carry a picture. NOT checked: anything on the ground, parking,
 interiors, present use and most hours. Several entries have no date because no page read gave one. "brick" is '?' where only
 a black and white survey photograph was seen. Our Lady of Mount Carmel was rated without seeing a ground picture.
 
