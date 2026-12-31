@@ -4621,6 +4621,11 @@ $('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>qNow(e
 $('#q').addEventListener('focus',searchStart);
 $('#q').addEventListener('blur',()=>{ if(SEARCH.on){ clearTimeout(SEARCH.t); SEARCH.t=setTimeout(()=>searchEnd('blur'),SEARCHWAIT); } });
 $('#q-done').addEventListener('click',()=>searchEnd('done'));
+/* The x in the box empties it in one tap (the owner, December 31, 2026: "I would like to clear the type box without having to open the
+   keyboard"). It neither gives the box the keyboard nor takes it away: the press is kept from moving the focus, so a box that had the
+   keyboard keeps it for the next words, and a box that had not stays as it was. */
+$('#q-clear').addEventListener('mousedown',e=>e.preventDefault());
+$('#q-clear').addEventListener('click',()=>{ $('#q').value=''; qNow(''); });
 /* Enter puts the keyboard away and keeps the matches. It asks OpenStreetMap about the words only when no place matches them (the owner,
    December 30, 2026: "I generally end up hitting enter and then scrolling down and seeing, oh, it went and did a web search too"); the
    row under the box still looks them up when it is tapped. Pasted coordinates have already moved the map. */
