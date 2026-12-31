@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'allen-home-allenhurst-robinson-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carnegie-library-robinson-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Robinson_Carnegie_Library.jpg/960px-Robinson_Carnegie_Library.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Robinson_Carnegie_Library.jpg', '2026-12-31', 'pin+name'),
+ 'central-christian-church-sumner-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'central-methodist-church-oblong-il':('', '2026-12-31', 'nearby Commons pictures show other buildings', 3),
+ 'columned-house-north-jefferson-robinson-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'crawford-county-jail-robinson-il':('', '2026-12-31', 'nearby Commons pictures show the post office and courthouse', 3),
+ 'farmers-state-bank-palestine-il':('', '2026-12-31', 'nearby Commons pictures show other buildings', 3),
+ 'fife-opera-house-palestine-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Fife_Opera_House_in_Palestine.jpg/960px-Fife_Opera_House_in_Palestine.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Fife_Opera_House_in_Palestine.jpg', '2026-12-31', 'pin+name'),
+ 'first-baptist-church-hutsonville-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-christian-church-bridgeport-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bridgeport-First-Christian-Church-il.jpg/960px-Bridgeport-First-Christian-Church-il.jpg', 900, 597, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Bridgeport-First-Christian-Church-il.jpg', '2026-12-31', 'name'),
+ 'first-christian-church-robinson-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Crawford_County_Christian_Center.jpg/960px-Crawford_County_Christian_Center.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Crawford_County_Christian_Center.jpg', '2026-12-31', 'pin+name'),
+ 'first-methodist-church-flat-rock-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-methodist-church-lawrenceville-il':('', '2026-12-31', 'nearby Commons pictures show other buildings', 3),
+ 'first-methodist-church-robinson-il':('', '2026-12-31', 'nearby Commons pictures show other buildings', 3),
+ 'first-national-bank-palestine-il':('', '2026-12-31', 'nearby Commons pictures show other buildings', 3),
+ 'first-presbyterian-church-palestine-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/First_Presbyterian_Church_in_Palestine%2C_Illinois.jpg/960px-First_Presbyterian_Church_in_Palestine%2C_Illinois.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_in_Palestine,_Illinois.jpg', '2026-12-31', 'pin+name'),
+ 'lagow-house-palestine-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lawrenceville-armory-il':('', '2026-12-31', 'nearby Commons pictures show other buildings', 3),
+ 'marion-may-building-sumner-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Sumner-Marion-May-building-il.jpg/960px-Sumner-Marion-May-building-il.jpg', 900, 598, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Sumner-Marion-May-building-il.jpg', '2026-12-31', 'name'),
+ 'meserve-house-robinson-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'presbyterian-church-bridgeport-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'thirteenth-street-wooden-bridge-st-francisville-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bridge_at_Thirteenth_Street.jpg/960px-Bridge_at_Thirteenth_Street.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Bridge_at_Thirteenth_Street.jpg', '2026-12-31', 'pin+name'),
+}
