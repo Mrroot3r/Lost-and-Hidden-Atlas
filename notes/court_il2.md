@@ -9,7 +9,6 @@ County courthouses, Illinois (part 2): 41 places. It has the old courthouses sti
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
 | Modern Woodmen of America building | Rock Island, IL | 1504 3rd Avenue, 1898-1900, Leonard Drack and George Kerns, brick, stone and terracotta, now county offices (Courthouses.co) | a source of its own, a pin |
-| Federal building, now Joseph G. Cannon County Administration Building | Danville, IL | 201 North Vermilion Street, 1909-11, James Knox Taylor | a pin, a description |
 | First McHenry County Courthouse | McHenry, IL | frame, 1838, said to be still standing (Courthouses.co) | address, pin |
 | Stark County jails | Toulon, IL | an old jail of 1844 and a jail of 1895 | whether they stand, pins |
 | Marshall County sheriff's residence and jail | Lacon, IL | beside the courthouse | date, source, pin |
