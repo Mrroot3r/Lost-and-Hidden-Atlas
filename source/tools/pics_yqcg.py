@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'ariston-cafe-litchfield-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ame05275.jpg/960px-Ame05275.jpg', 900, 600, 'Gorup de Besanez', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ame05275.jpg', '2026-12-31', 'name'),
+ 'belvidere-cafe-motel-litchfield-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Belvidere_Caf%C3%A9%2C_Motel%2C_and_Gas_Station.JPG/960px-Belvidere_Caf%C3%A9%2C_Motel%2C_and_Gas_Station.JPG', 900, 675, 'Teemu08', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Belvidere_Caf%C3%A9,_Motel,_and_Gas_Station.JPG', '2026-12-31', 'pin+name'),
+ 'brown-shoe-factory-litchfield-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Brown_Shoe_Company_Factory.JPG/960px-Brown_Shoe_Company_Factory.JPG', 900, 600, 'Adt1982', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Brown_Shoe_Company_Factory.JPG', '2026-12-31', 'pin+name'),
+ 'corner-block-hillsboro-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Main_street_in_Hillsboro%2C_Illinois.jpg/960px-Main_street_in_Hillsboro%2C_Illinois.jpg', 900, 506, 'Coalfather', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Main_street_in_Hillsboro,_Illinois.jpg', '2026-12-31', 'pin'),
+ 'first-presbyterian-church-hillsboro-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'freeman-brewer-sawyer-house-hillsboro-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Image_The_Freeman-Brewer-Sawyer_House.jpeg/960px-Image_The_Freeman-Brewer-Sawyer_House.jpeg', 900, 611, 'Boscophotos', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Image_The_Freeman-Brewer-Sawyer_House.jpeg', '2026-12-31', 'pin+name'),
+ 'george-blackman-house-hillsboro-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Image_Blackman-Evans_House.jpeg/960px-Image_Blackman-Evans_House.jpeg', 900, 483, 'Boscophotos', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Image_Blackman-Evans_House.jpeg', '2026-12-31', 'pin+name'),
+ 'grubbs-house-litchfield-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Damuel_Moody_Grubbs_House.jpg/960px-Damuel_Moody_Grubbs_House.jpg', 900, 632, 'Boscophotos', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Damuel_Moody_Grubbs_House.jpg', '2026-12-31', 'pin+name'),
+ 'harkey-house-hillsboro-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Harkey_House_in_Hillsboro%2C_Illinois.jpg/960px-Harkey_House_in_Hillsboro%2C_Illinois.jpg', 900, 675, 'Coalfather', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Harkey_House_in_Hillsboro,_Illinois.jpg', '2026-12-31', 'pin+name'),
+ 'hayward-hill-house-hillsboro-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Image_The_Hayward-Hill_House.jpeg/960px-Image_The_Hayward-Hill_House.jpeg', 900, 913, 'Boscophotos', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Image_The_Hayward-Hill_House.jpeg', '2026-12-31', 'name'),
+ 'hillsboro-carnegie-library-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'lewis-thomas-house-virden-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'manske-niemann-farm-litchfield-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Image_The_Manske-Nieman_Farm.jpeg/960px-Image_The_Manske-Nieman_Farm.jpeg', 900, 601, 'Boscophotos', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Image_The_Manske-Nieman_Farm.jpeg', '2026-12-31', 'category'),
+ 'oak-grove-cemetery-mausoleum-hillsboro-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'raymond-united-methodist-church-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'south-main-807-house-hillsboro-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'st-agnes-church-hillsboro-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'st-louis-catholic-church-nokomis-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'wabash-depot-litchfield-il':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'wares-grove-lutheran-church-butler-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'woodlawn-house-hillsboro-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
