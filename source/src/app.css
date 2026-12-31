@@ -172,6 +172,13 @@ button.chip[aria-pressed="true"]:hover{border-color:var(--ink)}
 #goto .gonote{font-size:11.5px;color:var(--mute);margin:0 2px}
 .findbar .field{flex:1 1 auto}
 .findbar .btn{flex:none;white-space:nowrap}
+/* Searching on a phone (searchStart in app.js): while the search box has the keyboard, the list has the whole screen and the matches
+   start right under the box. The map is hidden, never resized. */
+#app:not(.searching) #q-done{display:none}
+#app.searching #side{position:absolute;inset:0;border-top:0;padding-top:env(safe-area-inset-top,0px)}
+#app.searching #stage{visibility:hidden}
+#app.searching .top,#app.searching #add-place,#app.searching #startslot,#app.searching #spotcard,#app.searching #v-list .count,#app.searching #yrs,#app.searching #linechip{display:none}
+#app.searching #v-list .tools{position:sticky;top:0;z-index:5;background:var(--panel);padding-top:8px;padding-bottom:6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #filt-btn .mono{background:var(--accent-ink);color:var(--accent);border-radius:9px;padding:0 6px;font-size:11.5px;font-weight:700}
 #filt-btn .mono:empty{display:none}

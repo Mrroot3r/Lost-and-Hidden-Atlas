@@ -53,8 +53,9 @@ const { chromium } = require('playwright');
     ok(name+': "Show N of M places" names the same number, and the number of places there are',await p.evaluate(a=>{ const m=/^Show ([\d,.\s]+) of ([\d,.\s]+) places$/.exec(document.querySelector('#f-done').textContent); return !!m&&+m[1].replace(/\D/g,'')===a[0]&&+m[2].replace(/\D/g,'')===a[1]; },[n1,total]),await p.evaluate(()=>document.querySelector('#f-done').textContent));
     await p.click('#f-done'); await p.waitForTimeout(200);
     ok(name+': it shuts the panel; the filter stays on and the button still says so',!(await vis('#fbody'))&&await p.evaluate(()=>document.querySelector('#filt-btn').classList.contains('on')));
-    await p.fill('#q','mill'); await p.waitForTimeout(400); ok(name+': typing in the search box narrows the list and is not counted as a filter',await p.evaluate(n=>+document.querySelector('#count').textContent.split(' ')[0]<n&&document.querySelector('#fcount').textContent==='1',n1));
-    await p.fill('#q',''); await p.waitForTimeout(400); await p.click('#filt-btn'); await p.click('#fbody .fdone .btn.sm'); await p.waitForTimeout(250);
+    // After typing in the search box the test lets go of it, as a reader puts the keyboard away: on a phone the list has the whole screen while the box has the keyboard (searchStart in app.js), and the map cannot be touched.
+    await p.fill('#q','mill'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400); ok(name+': typing in the search box narrows the list and is not counted as a filter',await p.evaluate(n=>+document.querySelector('#count').textContent.split(' ')[0]<n&&document.querySelector('#fcount').textContent==='1',n1));
+    await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400); await p.click('#filt-btn'); await p.click('#fbody .fdone .btn.sm'); await p.waitForTimeout(250);
     ok(name+': "Clear all filters" brings every place back',await p.evaluate(n=>+document.querySelector('#count').textContent.split(' ')[0]===n&&document.querySelector('#fcount').textContent===''&&!document.querySelector('#filt-btn').classList.contains('on'),total));
     await p.click('#filt-btn'); await p.click('#list li button'); await p.waitForTimeout(400);
     ok(name+': a place shows one drive time, from the start place, on the line under its name',await p.evaluate(()=>document.querySelectorAll('#v-detail .sub2 #d-time').length===1&&/from /.test(document.querySelector('#v-detail #d-time').textContent)&&!document.querySelector('#v-detail .times')));
@@ -151,8 +152,8 @@ const { chromium } = require('playwright');
       ok('Back from a place opened on the Places tab is the list, as before, and the place is closed',l.open&&l.views==='v-list'&&l.tab==='tab-list'&&l.hash.length<=1&&n.hash.length<=1,JSON.stringify(l)); }
     // The search box, typed on a phone: the curly apostrophe a phone keyboard puts in, a straight one, or none, and "St" with or without
     // its full stop, all find the same places (November 28, 2026: "Chancellor’s Hall" found nothing, with the hall in the write-up)
-    { const find=async q=>{ await p.fill('#q',q); await p.waitForTimeout(450); return p.evaluate(()=>[...document.querySelectorAll('#list li')].slice(0,40).map(l=>l.innerText.split('\n')[0])); };
-      const a=await find("St. Peter's Church"), b=await find('St. Peter\u2019s Church'), c=await find('St Peters Church'), d=await find('Chancellor\u2019s Hall'), e=await find('U.S. Post Office'), f=await find('US Post Office'); await p.fill('#q',''); await p.waitForTimeout(450);
+    { const find=async q=>{ await p.fill('#q',q); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(450); return p.evaluate(()=>[...document.querySelectorAll('#list li')].slice(0,40).map(l=>l.innerText.split('\n')[0])); };
+      const a=await find("St. Peter's Church"), b=await find('St. Peter\u2019s Church'), c=await find('St Peters Church'), d=await find('Chancellor\u2019s Hall'), e=await find('U.S. Post Office'), f=await find('US Post Office'); await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(450);
       ok('search: the same places whichever apostrophe is typed, or none, and with or without the full stop',a.length>3&&JSON.stringify(a)===JSON.stringify(b)&&JSON.stringify(a)===JSON.stringify(c)&&e.length>3&&JSON.stringify(e)===JSON.stringify(f),JSON.stringify([a.length,b.length,c.length,e.length,f.length]));
       ok('search: words from a write-up are found though the reader adds an apostrophe the write-up does not have',d.indexOf('New York State Education Building')>=0,JSON.stringify(d.slice(0,3))); }
     await p.evaluate(x=>window.__atlasMap.setView([x.lat,x.lon],9,{animate:false}),two[0]); v=await seen();
@@ -318,7 +319,7 @@ const { chromium } = require('playwright');
       const now=N.sites().find(s=>s.now&&s.st==='standing'&&!s.mine); if(now){ const e=at(now.lat,now.lon); o.now=now.id; o.pulse=!!(e&&e.querySelector('path.p'))&&getComputedStyle(e.querySelector('path.p')).animationName; }
       const calm=N.sites().find(s=>!s.now&&s.st==='standing'&&!s.mine), e2=at(calm.lat,calm.lon); o.calm=e2?e2.querySelectorAll('path').length:null; return o; });
     ok('a place of your own that is standing is a diamond on the map, not a tilted star',r.mine==='span.pin.mine',r.mine);
-    await p.fill('#q','Zz my own'); await p.waitForTimeout(450);
+    await p.fill('#q','Zz my own'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(450);
     ok('and a diamond in the list',await p.evaluate(()=>{ const d=document.querySelector('#list li button[data-id="my-test-1"] .dot'); return !!d&&d.classList.contains('mine')&&!d.classList.contains('star'); }));
     if(r.now) ok('a standing place that is changing now is a star that pulses',r.pulse==='starpulse',r.now+': '+r.pulse);
     ok('a standing place that is not changing has no pulse',r.calm===2,r.calm+' paths');
@@ -490,9 +491,9 @@ const { chromium } = require('playwright');
     const st=()=>p.evaluate(()=>({clus:document.querySelectorAll('.leaflet-marker-pane .clus').length,pins:document.querySelectorAll('.leaflet-marker-pane .pin').length,n:window.__atlasNM.visible().length}));
     await p.evaluate(()=>window.__atlasMap.setView([40,-95],4,{animate:false})); await p.waitForTimeout(900); const a0=await st();
     ok('few: with everything showing, the whole country is numbered discs',a0.clus>5&&a0.n>1000,JSON.stringify(a0));
-    let a1=null; for(const w of ['lighthouse','lime kiln','covered bridge','trolley park','ice house']){ await p.fill('#q',w); await p.waitForTimeout(900); a1=await st(); if(a1.n>5&&a1.n<=400) break; }      /* a word that leaves few enough: the Atlas grows, and 'covered bridge' alone passed 400 in December 2026 */
+    let a1=null; for(const w of ['lighthouse','lime kiln','covered bridge','trolley park','ice house']){ await p.fill('#q',w); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); a1=await st(); if(a1.n>5&&a1.n<=400) break; }      /* a word that leaves few enough: the Atlas grows, and 'covered bridge' alone passed 400 in December 2026 */
     ok('few: a search that leaves a few hundred places or fewer shows every one as its own pin, zoomed right out',a1.n>5&&a1.n<=400&&a1.clus===0&&a1.pins>=Math.min(a1.n,5),JSON.stringify(a1));
-    await p.fill('#q',''); await p.waitForTimeout(900); const a2=await st();
+    await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); const a2=await st();
     ok('few: clearing it brings the discs back',a2.clus>5,JSON.stringify(a2));
     // ---- a date that begins "before" or "by" gives no year, only a latest one (the owner, November 24, 2026: LiDAR finds dated
     // "before 1900–after 1946" were turning up in 1900 to 1915). Such a place answers "up to a year" and no range with a first year.
@@ -523,7 +524,7 @@ const { chromium } = require('playwright');
     ok('years: tapped, the chart opens: with every place listed, a bar every 50 years, at most 14 of them, inside the screen',y.bars&&y.bars.length>=5&&y.bars.length<=14&&y.bars.every(b=>b.z-b.a===49)&&y.w<=390,JSON.stringify((y.bars||[]).map(b=>b.l)));
     ok('years: every listed place is in a bar or counted as having no year',y.bars.reduce((a,b)=>a+b.n,0)+y.none===y.vis&&y.none>0&&/no year/.test(y.cap),[y.bars.reduce((a,b)=>a+b.n,0),y.none,y.vis].join(' '));
     ok('years: the tallest bar is the fullest, and an empty span has no height',(()=>{ const m=y.bars.reduce((a,b)=>b.n>a.n?b:a); return m.h>=40&&y.bars.every(b=>b.h<=m.h)&&y.bars.filter(b=>b.n===0).every(b=>b.h===0); })());
-    await p.fill('#q','carnegie'); await p.waitForTimeout(900); y=await yb();
+    await p.fill('#q','carnegie'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); y=await yb();
     const step0=y.bars?y.bars[0].z-y.bars[0].a+1:0;
     ok('years: a search spanning a century or two is shown in finer bars, 25 years or a decade',y.bars&&y.bars.length>=3&&y.bars.length<=14&&(step0===25||step0===10),JSON.stringify((y.bars||[]).map(b=>b.l+':'+b.n)));
     const tall=y.bars.reduce((a,b)=>b.n>a.n?b:a), before=y.vis;
@@ -538,7 +539,7 @@ const { chromium } = require('playwright');
     ok('years: left open, that is kept for the next visit',await p.evaluate(()=>JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).ui.yrs===true));
     await p.click('#yrs-btn'); await p.waitForTimeout(500); y=await yb();
     ok('years: and tapped again it shuts',y.pressed==='false'&&y.bars===null&&await p.evaluate(()=>JSON.parse(localStorage.getItem('lost-hidden-atlas-v1')).ui.yrs===false));
-    await p.fill('#q',''); await p.waitForTimeout(400);
+    await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400);
     ok('clear and few: no script errors',errs.length===0,errs.join(' | ').slice(0,200)); await c.close(); }
   // ---- the search box also goes to a spot: pasted coordinates, a Google Maps link, or a street, town or address looked up when asked
   // (the owner, November 23, 2026: find a street in Google Maps, copy the coordinates, paste them here and be taken there)
@@ -556,21 +557,21 @@ const { chromium } = require('playwright');
     ok('go to: words, a year or a house number are not coordinates',(await R('mill'))===null&&(await R('1836'))===null&&(await R('12 Main Street'))===null&&(await R('fort 1812, 1814'))===null);
     const cen=()=>p.evaluate(()=>{ const m=window.__atlasMap, c=m.getCenter(); return {lat:c.lat,lon:c.lng,z:m.getZoom(),mark:document.querySelectorAll('.gomark').length,rows:[...document.querySelectorAll('#goto button')].map(b=>b.textContent.trim()),note:(document.querySelector('#goto .gonote')||{}).textContent||'',count:document.querySelector('#count').textContent,goto:!document.querySelector('#goto').hidden}; });
     const before=await cen();
-    await p.fill('#q','42.65508, -73.75792'); await p.waitForTimeout(900); let g=await cen();
+    await p.fill('#q','42.65508, -73.75792'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); let g=await cen();
     ok('go to: pasting coordinates takes the map there, close in, with a mark on the spot',Math.abs(g.lat-42.65508)<0.002&&Math.abs(g.lon+73.75792)<0.002&&g.z>=15&&g.mark===1,JSON.stringify([g.lat.toFixed(4),g.lon.toFixed(4),g.z,g.mark]));
     ok('go to: coordinates do not empty the list of places',g.count===before.count,g.count);
     await p.click('.gomark',{force:true}).catch(()=>{}); await p.waitForTimeout(400);
     ok('go to: a tap on the mark opens the small box for that spot',await p.evaluate(()=>{ const n=document.querySelector('.leaflet-popup .ctx-ll, .ctxflat .ctx-ll'); return !!n&&n.textContent.trim()==='42.65508, -73.75792'; }));
-    await p.evaluate(()=>window.__atlasMap.closePopup()); await p.fill('#q',''); await p.waitForTimeout(400); g=await cen();
+    await p.evaluate(()=>window.__atlasMap.closePopup()); await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400); g=await cen();
     ok('go to: clearing the box takes the mark away',g.mark===0&&!g.goto);
-    await p.fill('#q','lewis school road'); await p.waitForTimeout(500); g=await cen();
+    await p.fill('#q','lewis school road'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(500); g=await cen();
     ok('go to: typing words offers to look them up on the map, and asks nobody until told to',g.goto&&g.rows.length===1&&/lewis school road/i.test(g.rows[0])&&asked.length===0,JSON.stringify([g.rows,asked.length]));
     await p.click('#goto button'); await p.waitForTimeout(700); g=await cen();
     ok('go to: one question is asked, and the answers are listed, shortened, with their source named',asked.length===1&&/countrycodes=us,ca/.test(asked[0])&&g.rows.length===2&&g.rows[0]==='Lewis School Road, Wayne Township, Buchanan County, Missouri'&&/OpenStreetMap/.test(g.note),JSON.stringify([asked.length,g.rows,g.note]));
     await p.click('#goto button'); await p.waitForTimeout(900); g=await cen();
     ok('go to: choosing an answer takes the map there with a mark',Math.abs(g.lat-39.6321)<0.003&&Math.abs(g.lon+94.9441)<0.003&&g.z>=14&&g.mark===1,JSON.stringify([g.lat.toFixed(4),g.lon.toFixed(4),g.z,g.mark]));
-    await p.fill('#q','nowhere at all'); await p.waitForTimeout(400); await p.press('#q','Enter'); await p.waitForTimeout(700); g=await cen();
-    ok('go to: Enter looks it up too, and nothing found is said plainly',asked.length===2&&/Nothing found/.test(g.note),g.note);
+    await p.fill('#q','zzqx nowhere at all'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400); await p.press('#q','Enter'); await p.waitForTimeout(700); g=await cen();
+    ok('go to: Enter looks it up too when no place matches the words, and nothing found is said plainly',asked.length===2&&/Nothing found/.test(g.note),g.note);      // Enter with matches only puts the keyboard away (December 30, 2026; tools/search_test.js): "nowhere at all" alone is found in a write-up
     // ---- what a place page says of its brick (November 26, 2026): the colour beside the red-brick answer, and fire brick when a source says so
     { const W=o=>p.evaluate(o=>window.__atlasGo.brick(o),o);
       ok('brick: red brick as before',await W({bk:'y',bc:'r'})==='Red brick'&&await W({bk:'y'})==='Red brick'&&await W({bk:'s',bc:'r'})==='Some red brick');
@@ -605,16 +606,16 @@ const { chromium } = require('playwright');
       ok('legos: pegs, holes and a yes of unseen kind are named in the owner\'s word with the proper one after it',await W({lg:'p'})==='Legos (mutules with pegs)'&&await W({lg:'h'})==='Legos with holes (mutules)'&&await W({lg:'y'})==='Legos (mutules)',await W({lg:'h'}));
       ok('legos: triglyphs are added, or stand alone',await W({lg:'p',tg:1})==='Legos (mutules with pegs) · Triglyphs'&&await W({tg:1})==='Triglyphs');
       ok('legos: none, or not looked at, says nothing',await W({lg:'n'})===''&&await W({})==='');
-      await p.fill('#q',''); await p.waitForTimeout(400);      // the check before this one leaves words in the search box
+      await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400);      // the check before this one leaves words in the search box
       const want=await p.evaluate(()=>JSON.parse(document.getElementById('d-sites').textContent).sites.filter(x=>x.lg==='p'||x.lg==='h'||x.lg==='y'||x.tg).length);
       await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(200);
       const chip=await p.evaluate(()=>{ const c=[...document.querySelectorAll('#filters .chip')].find(b=>/^Legos/.test(b.textContent)); if(!c) return null; const all=[...c.parentNode.children].map(x=>x.textContent); c.click(); return {after:all[all.indexOf(c.textContent)-1]}; }); await p.waitForTimeout(350);
       const got=await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0]);
       ok('legos: the filter sits beside Red brick among the quick picks and lists the places marked, and only those',!!chip&&/Red brick/.test(chip.after)&&want>=3&&got===want,JSON.stringify(chip)+' '+got+' listed, '+want+' marked');
-      await p.fill('#q','mutules'); await p.waitForTimeout(400);
-      ok('legos: the proper name finds them in the search box too',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])>=1); await p.fill('#q',''); }
+      await p.fill('#q','mutules'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(400);
+      ok('legos: the proper name finds them in the search box too',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])>=1); await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); }
     // ---- architects (the owner, November 27, 2026): tap a building's architect and see the others by the same hand
-    { await p.fill('#q',''); await p.evaluate(()=>{ const c=[...document.querySelectorAll('#filters .chip')].find(b=>/^Legos/.test(b.textContent)); if(c&&c.getAttribute('aria-pressed')==='true') c.click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);
+    { await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.evaluate(()=>{ const c=[...document.querySelectorAll('#filters .chip')].find(b=>/^Legos/.test(b.textContent)); if(c&&c.getAttribute('aria-pressed')==='true') c.click(); const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);
       const pick=await p.evaluate(()=>{ const S=JSON.parse(document.getElementById('d-sites').textContent).sites, n={}; S.forEach(s=>(s.ar||[]).concat(s.bb||[]).forEach(x=>{ n[x]=(n[x]||0)+1; }));
         const name=Object.keys(n).sort((a,b)=>n[b]-n[a])[0], one=Object.keys(n).find(k=>n[k]===1); return {name:name,n:n[name],id:S.find(s=>(s.ar||[]).includes(name)).id,one:one,oneId:S.find(s=>(s.ar||[]).includes(one)).id,total:S.length}; });
       ok('architects: the place data names them, and some are on several places',!!pick.name&&pick.n>=5,JSON.stringify(pick));
@@ -627,8 +628,8 @@ const { chromium } = require('playwright');
       ok('architects: a tap lists that name\'s places, all of them and only them, and says whose they are',got.n===pick.n&&got.chip.indexOf('By '+pick.name)>=0&&got.list,JSON.stringify(got));
       await p.evaluate(()=>document.querySelector('#linechip button.x').click()); await p.waitForTimeout(400);
       ok('architects: the ✕ beside the name brings every place back',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])===pick.total||await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])>pick.n*50);
-      await p.fill('#q',pick.name); await p.waitForTimeout(450);
-      ok('architects: the name finds them in the search box too',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])>=pick.n); await p.fill('#q','');
+      await p.fill('#q',pick.name); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(450);
+      ok('architects: the name finds them in the search box too',await p.evaluate(()=>+document.querySelector('#count').textContent.split(' ')[0])>=pick.n); await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur());
       await p.goto(url+'#'+pick.oneId); await p.reload(); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(900);
       const solo=await p.evaluate(()=>{ const l=document.querySelector('#v-detail .archline'); return l?{t:l.textContent,btn:l.querySelectorAll('button').length}:null; });
       ok('architects: a name on one place only is plain words, not a button to a list of one',!!solo&&solo.t.indexOf(pick.one)>=0&&solo.btn===0&&!/more on the Atlas/.test(solo.t),JSON.stringify(solo)); }

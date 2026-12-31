@@ -1,0 +1,126 @@
+// Searching on a phone (the owner, December 30, 2026: "when you go to use the search function, it doesn't actually show the results. You
+// can't even see the top result when you're typing ... you have to scroll down ... I generally end up hitting enter and then scrolling
+// down and seeing, oh, it went and did a web search too. I think you should be able to see the top result instead of filters while
+// you're searching").
+// On an upright phone the keyboard takes the lower half of the screen and the map the upper, so the matches were under the keyboard.
+// While the search box has the keyboard the list has the whole screen: the map steps aside (it keeps its size, so nothing about it is
+// redrawn), the Filters panel shuts, and the matches start right under the box. It ends when the keyboard goes: Done, Enter, a tap on a
+// match or on Filters, or the phone's back button. Enter keeps the matches and asks nobody; it looks the words up as an address only when no place
+// matches. A match whose name has the words as words comes before one that only has them inside a longer word ("ida" in "Sheridan").
+// Run it after changing searchStart(), searchEnd(), searchVV(), qTier(), the handlers on #q, ".searching" in app.css or the search row
+// in app.body.html:
+//   node tools/search_test.js http://localhost:8766/index.html
+const { chromium } = require('playwright');
+const url = process.argv[2] || 'http://localhost:8766/index.html';
+const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' : 'FAIL ') + what + (cond || got === undefined ? '' : '  [' + got + ']')); if (!cond) fails.push(what); };
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await c.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e.message)));
+  const asked = []; await c.route(/nominatim\.openstreetmap\.org/, r => { asked.push(r.request().url()); r.fulfill({ contentType: 'application/json', body: '[]' }); });
+  const ready = pg => pg.waitForFunction(() => window.__atlasNM && window.__atlasMap && window.__atlasNM.sites().length > 1000, null, { timeout: 90000 });
+  await p.goto(url); await ready(p); await p.waitForTimeout(900);
+  // what the screen holds: is the list searching, where the panel and the map are, what shows in the search row, and the first rows
+  const look = () => p.evaluate(() => { const q = s => document.querySelector(s), box = s => { const n = q(s); if (!n) return null; const r = n.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height), w: Math.round(r.width) }; };
+    const seen = s => { const n = q(s); if (!n) return false; const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== 'hidden'; };
+    const rows = [...document.querySelectorAll('#list > li > button.item')].slice(0, 8).map(x => { const r = x.getBoundingClientRect(); return { id: x.dataset.id, top: Math.round(r.top), bottom: Math.round(r.bottom) }; });
+    const m = window.__atlasMap.getSize();
+    return { on: q('#app').classList.contains('searching'), side: box('#side'), stage: box('#stage'), stageSeen: seen('#stage'), map: m.x + 'x' + m.y, filters: q('#filters').open, exp: q('#filt-btn').getAttribute('aria-expanded'),
+      filt: seen('#filt-btn'), add: seen('#add-place'), done: seen('#q-done'), years: seen('#yrs-btn'), tabs: seen('.tabs'), qbox: box('#q'), rows: rows, focus: document.activeElement && document.activeElement.id, val: q('#q').value, H: innerHeight,
+      hash: decodeURIComponent(location.hash.slice(1)), view: ['list', 'detail', 'near'].filter(k => !q('#v-' + k).hidden).join(','), note: q('#goto').textContent }; });
+  const type = async words => { await p.fill('#q', words); await p.waitForTimeout(450); };
+  const names = () => p.evaluate(() => window.__atlasNM.visible().map(s => s.name));
+
+  // ---- before: the map above, the list below, and the first match far down the screen
+  const A = await look();
+  ok('to begin with nothing is searching, and the map has the top of the screen', !A.on && A.stageSeen && A.stage.h > 200 && A.side.top > 200 && !A.done && A.filt && A.add, JSON.stringify([A.on, A.stage, A.side, A.done]));
+
+  // ---- the search box takes the keyboard: the list has the whole screen and the Filters panel shuts
+  await p.click('#filt-btn'); await p.waitForTimeout(150);
+  ok('(the Filters panel was open, as it was on the owner\'s phone)', (await look()).filters === true);
+  await p.tap('#q'); await p.waitForTimeout(250);
+  const B = await look();
+  ok('tapping the search box starts it', B.on && B.focus === 'q', JSON.stringify([B.on, B.focus]));
+  ok('the list has the whole screen', B.side && B.side.top <= 1 && B.side.bottom >= B.H - 1, JSON.stringify(B.side));
+  ok('the map steps aside without changing size, so nothing of it is redrawn', !B.stageSeen && B.map === A.map && B.stage.h === A.stage.h, JSON.stringify([B.stageSeen, B.map, A.map, B.stage, A.stage]));
+  ok('the Filters panel shuts, and its button says so', B.filters === false && B.exp === 'false', JSON.stringify([B.filters, B.exp]));
+  ok('Add, the Years row and the tabs give their room to the matches; Done stands where Add was, and Filters stays', B.filt && !B.add && !B.years && !B.tabs && B.done, JSON.stringify([B.filt, B.add, B.years, B.tabs, B.done]));
+  ok('the search box is at the top of the screen', B.qbox.top < 40, JSON.stringify(B.qbox));
+
+  // ---- typing: the matches are right under the box, above where the keyboard is (it had the lower half of the owner's screen)
+  await type('mount ida');
+  const C = await look(), half = C.H * 0.5, above = C.rows.filter(r => r.bottom <= half).length;
+  ok('the first match is right under the box', C.rows.length > 2 && C.rows[0].top < C.H * 0.2, JSON.stringify(C.rows.slice(0, 2)));
+  ok('four matches show whole in the upper half of the screen', above >= 4, above + ' of ' + JSON.stringify(C.rows.map(r => r.bottom)) + ' above ' + half);
+  await p.setViewportSize({ width: 390, height: 430 }); await p.waitForTimeout(300);      // the keyboard comes up in the app: the page gets shorter
+  const C2 = await look(), in2 = C2.rows.filter(r => r.bottom <= C2.H).length;
+  ok('with the keyboard up (a page half as tall) it is still searching, with four matches in view', C2.on && in2 >= 4, JSON.stringify([C2.on, in2, C2.H]));
+  await p.evaluate(() => { document.querySelector('#v-list').scrollTop = 300; }); await p.waitForTimeout(100);
+  ok('the box stays in view while the matches are scrolled', (await look()).qbox.top >= 0 && (await look()).qbox.top < 40, JSON.stringify((await look()).qbox));
+  await type('mount id');
+  ok('and typing on brings the list back to its top', (await p.evaluate(() => document.querySelector('#v-list').scrollTop)) === 0);
+  await type('mount ida');
+
+  // ---- the order: the words as words in the name come before the words inside a longer word
+  { const N = await names(), fold = s => s.toLowerCase(), starts = n => ['mount', 'ida'].every(w => fold(n).split(/[^a-z0-9]+/).some(t => t.indexOf(w) === 0));
+    const k = N.filter(starts).length, head = N.slice(0, k);
+    ok('there are names with both words as words, and names that only hold them', k >= 3 && N.length > k, k + ' of ' + N.length);
+    ok('every name with both words as words comes before the others', head.every(starts), JSON.stringify(head.filter(n => !starts(n)).slice(0, 3)) + ' in the first ' + k);
+    ok('"Sheridan" is not taken for "ida" ahead of them', head.every(n => !/sheridan/i.test(n)), JSON.stringify(head.filter(n => /sheridan/i.test(n)))); }
+
+  // ---- the phone's back button puts the keyboard away and leaves the box in focus: that ends it too
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(350);
+  const D = await look();
+  ok('the keyboard going away ends it, and the box lets go', !D.on && D.focus !== 'q', JSON.stringify([D.on, D.focus]));
+  ok('the map is back as it was', D.stageSeen && D.map === A.map && D.stage.h === A.stage.h && D.side.top > 200, JSON.stringify([D.stageSeen, D.map, D.stage, D.side]));
+  ok('the words and the matches stay', D.val === 'mount ida' && D.rows.length > 2 && D.rows[0].id === C.rows[0].id, JSON.stringify([D.val, D.rows[0], C.rows[0]]));
+  ok('Add, the Years row and the tabs are back, and Done is gone', D.filt && D.add && D.years && D.tabs && !D.done, JSON.stringify([D.filt, D.add, D.years, D.tabs, D.done]));
+  ok('the Filters panel stays shut, so the matches are not pushed down again', D.filters === false);
+
+  // ---- Enter: with matches it only puts the keyboard away; with none it looks the words up
+  await p.tap('#q'); await p.waitForTimeout(250);
+  ok('tapping the box again starts it again', (await look()).on);
+  const n0 = asked.length; await p.press('#q', 'Enter'); await p.waitForTimeout(500);
+  const E = await look();
+  ok('Enter with matches asks nobody', asked.length === n0, asked.slice(n0).join(' '));
+  ok('Enter ends it and keeps the matches', !E.on && E.focus !== 'q' && E.val === 'mount ida' && E.rows.length > 2 && E.rows[0].id === C.rows[0].id, JSON.stringify([E.on, E.focus, E.val, E.rows[0]]));
+  await p.tap('#q'); await p.waitForTimeout(250); await p.fill('#q', 'zzqx nowhere at all');      // Enter at once, before the list has caught up with the typing
+  const n1 = asked.length; await p.press('#q', 'Enter'); await p.waitForTimeout(700);
+  const E2 = await look();
+  ok('Enter with no match looks the words up as an address, once', asked.length === n1 + 1 && /Nothing found/.test(E2.note), (asked.length - n1) + ' ' + E2.note);
+  ok('and ends it', !E2.on, String(E2.on));
+
+  // ---- a tap on a match opens that match, not the row that slides under the finger
+  await p.tap('#q'); await p.waitForTimeout(250); await type('mount ida');
+  const F1 = await look(); await p.tap('#list > li:nth-child(2) > button.item'); await p.waitForTimeout(900);
+  const F2 = await look();
+  ok('a tap on the second match opens the second match', F1.on && F2.hash === F1.rows[1].id && F2.view === 'detail', JSON.stringify([F1.on, F2.hash, F1.rows[1].id, F2.view]));
+  ok('and ends it, with the map in view for the place', !F2.on && F2.stageSeen, JSON.stringify([F2.on, F2.stageSeen]));
+  await p.click('#tab-list'); await p.waitForTimeout(300); if ((await look()).view !== 'list') { await p.click('#tab-list'); await p.waitForTimeout(300); }
+
+  // ---- Done, Escape and another tab end it as well
+  await p.tap('#q'); await p.waitForTimeout(250); const G0 = await look(); await p.tap('#q-done'); await p.waitForTimeout(120);
+  const G = await look();
+  ok('Done ends it at once and keeps the words', G0.on && !G.on && G.val === 'mount ida' && G.focus !== 'q', JSON.stringify([G0.on, G.on, G.val, G.focus]));
+  await p.tap('#q'); await p.waitForTimeout(250); await p.keyboard.press('Escape'); await p.waitForTimeout(450);
+  ok('Escape ends it', !(await look()).on);
+  await p.tap('#q'); await p.waitForTimeout(250); const H0 = await look(); await p.evaluate(() => document.querySelector('#q').blur()); await p.waitForTimeout(120);
+  const H1 = await look(); await p.waitForTimeout(500); const H2 = await look();
+  ok('when the box loses the keyboard it waits a moment (a tap on a match must land first), then ends', H0.on && H1.on && !H2.on, JSON.stringify([H0.on, H1.on, H2.on]));
+
+  // ---- Filters, tapped while searching, ends the search and opens its panel (searching had shut it)
+  await p.tap('#q'); await p.waitForTimeout(250); const K0 = await look(); await p.tap('#filt-btn'); await p.waitForTimeout(150);
+  const K = await look();
+  ok('Filters ends the search and opens the panel, with the words kept', K0.on && !K.on && K.filters === true && K.exp === 'true' && K.val === 'mount ida', JSON.stringify([K0.on, K.on, K.filters, K.exp, K.val]));
+  await p.tap('#filt-btn'); await p.waitForTimeout(150);
+
+  // ---- a wide screen has the list beside the map and no keyboard over it: nothing changes there
+  const c2 = await b.newContext({ viewport: { width: 1280, height: 800 } }), p2 = await c2.newPage(); p2.on('pageerror', e => errs.push('wide: ' + String(e.message)));
+  await p2.goto(url); await ready(p2); await p2.waitForTimeout(700); await p2.click('#q'); await p2.waitForTimeout(300); await p2.fill('#q', 'mount ida'); await p2.waitForTimeout(450);
+  const W = await p2.evaluate(() => { const q = s => document.querySelector(s), seen = s => { const r = q(s).getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(q(s)).visibility !== 'hidden'; };
+    return { on: q('#app').classList.contains('searching'), stage: seen('#stage'), filt: seen('#filt-btn'), done: seen('#q-done'), tabs: seen('.tabs') }; });
+  ok('on a wide screen the search box changes nothing', !W.on && W.stage && W.filt && !W.done && W.tabs, JSON.stringify(W));
+  await c2.close();
+
+  ok('no errors on the page', errs.length === 0, errs.join(' | '));
+  console.log('\n' + (fails.length ? fails.length + ' FAILED' : 'search test: all passed')); await b.close(); process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

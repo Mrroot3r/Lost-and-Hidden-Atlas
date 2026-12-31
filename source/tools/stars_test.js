@@ -70,11 +70,15 @@ const { chromium } = require('playwright');
   ok('list: a row of a 3 or less carries none',rows2.length>20&&rows2.filter(r=>byId[r.id]&&byId[r.id].sr<=3).length>10&&rows2.filter(r=>byId[r.id]&&byId[r.id].sr<=3).every(r=>r.st===''),JSON.stringify(rows2.slice(0,3)));
 
   // ---- 4. a search keeps its own order, and inside it the order chosen ----
-  await setF('#sort','stars','change'); await p.fill('#q','castle'); await p.waitForTimeout(900); v=await vis();
+  // After typing in the search box the test lets go of it, as a reader puts the keyboard away: on a phone the list has the whole screen while the box has the keyboard (searchStart in app.js), and the map cannot be touched.
+  await setF('#sort','stars','change'); await p.fill('#q','castle'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); v=await vis();
   const hit=v.filter(x=>x.n.indexOf('castle')>=0), firstMiss=v.findIndex(x=>x.n.indexOf('castle')<0);
   ok('search: places with the word in their name still come before the others',hit.length>20&&(firstMiss<0||v.slice(firstMiss).every(x=>x.n.indexOf('castle')<0)),hit.length+' of '+v.length+', first other at '+firstMiss);
-  ok('search: and among them the most stars come first',hit[0].sr>=4&&hit.every((x,i)=>i===0||x.sr<=hit[i-1].sr),hit.slice(0,5).map(x=>x.id+' '+x.sr).join(', '));
-  await p.fill('#q',''); await setF('#sort','time','change'); await p.waitForTimeout(700);
+  // names with the word as a word come ahead of names that only hold it inside a longer word (qTier, December 30, 2026); the stars order each group
+  { const starts=x=>x.n.split(/[^a-z0-9]+/).some(t=>t.indexOf('castle')===0), w0=hit.filter(starts), w1=hit.filter(x=>!starts(x)), desc=a=>a.every((x,i)=>i===0||x.sr<=a[i-1].sr);
+    ok('search: and among them the most stars come first, the word as a word ahead of the word inside another',hit[0].sr>=4&&w0.length>20&&desc(w0)&&desc(w1)&&hit.slice(0,w0.length).every(starts),w0.length+' and '+w1.length+': '+hit.slice(0,5).map(x=>x.id+' '+x.sr).join(', ')); }
+  await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await setF('#sort','time','change'); await p.waitForTimeout(700);
+  await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);      // typing in the search box shut the panel (searchStart): open it again for the checks below
 
   // ---- 5. the filter ----
   const chips=()=>p.evaluate(()=>{ const g=document.querySelector('#fg-stars'); if(!g) return null; const r=g.getBoundingClientRect(); return {lbl:(g.querySelector('.lbl')||{}).textContent||'',c:[...g.querySelectorAll('.chip')].map(c=>({t:c.textContent,a:c.getAttribute('aria-label'),on:c.getAttribute('aria-pressed')==='true'})),h:Math.round(r.height),right:Math.round(Math.max(...[...g.querySelectorAll('.chip')].map(c=>c.getBoundingClientRect().right))),vw:innerWidth,above:!!(g.compareDocumentPosition(document.querySelector('#fg-st'))&4)}; });
