@@ -2887,3 +2887,4 @@ released 20261231T074341 1005
 il:effingham 20261231T083331 9e41
 il:jasper 20261231T083350 1828
 il:fayette 20261231T083512 d0dd
+skip il:99000165 20261231T084922 eb93 onatlas litchfield-carnegie-library-il
