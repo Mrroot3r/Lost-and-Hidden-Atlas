@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'chautauqua-auditorium-shelbyville-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Shelbyville_Chautauqua_Auditorium.jpg/960px-Shelbyville_Chautauqua_Auditorium.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Shelbyville_Chautauqua_Auditorium.jpg', '2026-12-31', 'pin+name'),
+ 'cumberland-presbyterian-church-bethany-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'first-christian-church-sullivan-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-methodist-church-shelbyville-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'first-methodist-church-sullivan-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'first-presbyterian-church-shelbyville-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'frazee-house-moweaqua-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gaskill-chapel-windsor-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'herrick-tower-house-shelbyville-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'immaculate-conception-church-shelbyville-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'palace-hotel-moweaqua-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'patterson-house-sullivan-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'sacred-heart-church-oconee-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'shelby-county-jail-shelbyville-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'st-isadore-church-dora-township-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'st-michael-church-sigel-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'st-pauls-united-church-of-christ-tower-hill-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'sullivan-progress-building-sullivan-il':('', '2026-12-31', 'none of the candidates shows this building', 3),
+ 'tallman-house-shelbyville-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Horace_M._Tallman_House.jpg/960px-Horace_M._Tallman_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Horace_M._Tallman_House.jpg', '2026-12-31', 'pin+name'),
+ 'thornton-house-shelbyville-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'westervelt-christian-church-westervelt-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Westervelt_Christian_Church%2C_southern_side.jpg/960px-Westervelt_Christian_Church%2C_southern_side.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Westervelt_Christian_Church,_southern_side.jpg', '2026-12-31', 'pin+name'),
+}
