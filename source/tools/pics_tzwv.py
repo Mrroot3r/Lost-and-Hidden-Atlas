@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'albion-national-bank-building':('', '2026-12-31', 'Commons has only other Albion buildings', 3),
+ 'beall-orr-house-mount-carmel':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Beall-Orr_House.jpg/960px-Beall-Orr_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Beall-Orr_House.jpg', '2026-12-31', 'loose'),
+ 'congregational-church-albion':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'edwards-county-jail-albion':('', '2026-12-31', 'Commons has only other Albion buildings', 3),
+ 'first-christian-church-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'first-methodist-church-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'first-presbyterian-church-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'judge-e-b-green-house-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'knull-house-west-salem':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'moravian-church-west-salem':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'queen-anne-house-261-main-albion':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'security-bank-and-trust-mount-carmel':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Mount_Carmel_Market.JPG/960px-Mount_Carmel_Market.JPG', 900, 675, 'Mrzaius at en.wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Mount_Carmel_Market.JPG', '2026-12-31', 'pin'),
+ 'seitz-house-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'simpson-methodist-church-browns':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'st-john-the-baptist-episcopal-church-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'st-johns-episcopal-church-albion':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/St._John%27s_Episcopal_Church_in_Albion.jpg/960px-St._John%27s_Episcopal_Church_in_Albion.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._John%27s_Episcopal_Church_in_Albion.jpg', '2026-12-31', 'pin+name'),
+ 'st-marys-catholic-church-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'stein-house-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'thompson-house-albion-public-library':('', '2026-12-31', 'Commons has only other Albion buildings', 3),
+ 'william-pickering-house-albion':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+ 'zion-lutheran-church-mount-carmel':('', '2026-12-31', 'nothing on Commons shows this building', 3),
+}
