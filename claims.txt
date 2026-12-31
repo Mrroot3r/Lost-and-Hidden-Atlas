@@ -2840,3 +2840,4 @@ skip il:100012297 20261231T053144 3f03 nosource Watseka_downtown_district:_no_re
 released 20261231T043657 3f03
 released 20261231T043517 e44d
 il:kendall 20261231T054301 0775
+skip il:04000867 20261231T054418 0775 notwanted Farnsworth_House,_modernist_glass_house_of_1951
