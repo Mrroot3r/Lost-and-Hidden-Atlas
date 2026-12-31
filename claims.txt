@@ -3076,3 +3076,4 @@ skip ia:82000408 20261231T221645 5ea7 gone South_Ward_School_was_demolished_in_t
 skip ia:86001437 20261231T221648 5ea7 gone No_polygonal_roof_at_the_spot_on_the_March_2025_aerial,_only_a_long_white_building
 released 20261231T214038 24fa
 skip ia:88002142 20261231T221738 none notwanted Frank_Lloyd_Wright_Usonian_of_1951
+skip ia:88002146 20261231T221742 none notwanted Frank_Lloyd_Wright_Usonian_of_1951
