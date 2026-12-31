@@ -3054,3 +3054,4 @@ skip ia:90000158 20261231T202624 55cc onatlas west-branch-downtown-ia
 skip ia:83000409 20261231T202948 9252 gone Smouse_House:_Wikipedia_says_that_as_of_May_2026_it_has_been_replaced_with_a_Scooter's_Coffee
 skip ia:86001451 20261231T202952 9252 notwanted Thomas_Johnson_round_barn_was_moved_to_the_county_fairgrounds_about_2013_with_new_materials_and_delisted_in_2014
 skip ia:81000273 20261231T202955 9252 onatlas washington-county-courthouse-washington-ia
+released 20261231T192957 55cc
