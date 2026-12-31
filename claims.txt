@@ -3061,3 +3061,4 @@ ia:keokuk 20261231T203955 60c0
 skip ia:100002485 20261231T204506 18a1 gone Third_Street_SE_bridge_at_Waverly:_truss_on_the_2021_aerial,_open_river_at_the_spot_on_the_2023_and_2025_aerials
 skip ia:98000760 20261231T204509 18a1 gone Green_Mill_Ford_Bridge_destroyed_by_a_flood_in_2019,_per_the_county_list
 skip ia:09000516 20261231T211722 42e9 gone Big_Stone_Mills,_Spillville:_demolished_in_fall_2011_after_the_2008_flood_(HMDB_marker_239000)
+released 20261231T202237 18a1
