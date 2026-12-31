@@ -2839,3 +2839,4 @@ il:champaign 20261231T052418 e337
 skip il:100012297 20261231T053144 3f03 nosource Watseka_downtown_district:_no_record_page,_no_form_in_the_state_list,_none_on_Living_Places
 released 20261231T043657 3f03
 released 20261231T043517 e44d
+il:kendall 20261231T054301 0775
