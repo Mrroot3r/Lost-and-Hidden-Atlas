@@ -3080,3 +3080,4 @@ skip ia:88002146 20261231T221742 none notwanted Frank_Lloyd_Wright_Usonian_of_19
 released 20261231T213731 5ea7
 ia:marion 20261231T222248 b35b
 ia:mitchell 20261231T222649 98ff
+skip ia:98000501 20261231T223644 b35b gone Partly_collapsed_in_March_2025;_demolition_began_July_2025_(Ottumwa_Radio)
