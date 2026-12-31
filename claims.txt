@@ -2998,3 +2998,4 @@ released 20261231T154306 2fe5
 ia:vanburen 20261231T165905 9ce6
 skip ia:99000126 20261231T170134 9ce6 gone Midway_Stock_Farm_barn_destroyed_by_a_tornado_July_19,_2018_and_removed_from_the_Register_(NPS_removal_sheet)
 skip ia:76000761 20261231T170145 667e gone Empty_lot_at_237_S_4th_St_on_the_August_2025_aerial
+skip ia:98000792 20261231T170150 667e gone Flint_River_Bridge_was_delisted_in_2014_(Wikipedia_county_list,_former_listings)
