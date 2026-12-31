@@ -3036,3 +3036,4 @@ released 20261231T184120 8ab3
 ia:cedar 20261231T192957 55cc
 released 20261231T184740 0acd
 skip ia:77000507 20261231T193601 none gone Ruth_Suckow_House_is_gone;_a_small_park_is_on_the_lot_(Reformed_Journal_2019)
+skip ia:75000681 20261231T193606 none gone removed_from_the_Register_in_2018;_no_building_at_the_point
