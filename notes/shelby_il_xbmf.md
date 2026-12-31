@@ -9,7 +9,7 @@ file: data_shelby_il_xbmf.py
 Sixteen places in Shelby County (the Chautauqua Auditorium, the Tallman House, Westervelt's church, Shelbyville churches, houses and old jail,
 country churches, two places in Moweaqua) and six in Moultrie County (Sullivan, Bethany, St. Isadore's). Sources: the Register records, the
 state's scanned nominations and survey cards (HARGIS), Wikipedia for the auditorium. Standing was checked on the 2025 state aerial
-(IL_Blk3_East_2025). Not checked: on the ground, interiors, hours, service times, present use of most, years for five of them, and whether the
+(IL_Blk3_East_2025). Not checked: on the ground, interiors, hours, service times, present use of most, years for four of them, and whether the
 fronts still look as in the survey's 1970s photographs.
 
 ## Leads
