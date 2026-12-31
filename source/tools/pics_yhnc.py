@@ -1,0 +1,15 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ '210-west-walnut-house-harrisburg-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'city-national-bank-old-shawneetown-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/City_National_Bank%2C_Old_Shawneetown.jpg/960px-City_National_Bank%2C_Old_Shawneetown.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:City_National_Bank,_Old_Shawneetown.jpg', '2026-12-31', 'pin+name'),
+ 'crenshaw-house-equality-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/The_Old_Slave_House.jpg/960px-The_Old_Slave_House.jpg', 900, 600, 'HaarFager at en.wikipedia', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:The_Old_Slave_House.jpg', '2026-12-31', 'pin+name'),
+ 'eldorado-city-hall-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Eldorado_City_Hall%2C_Eldorado%2C_IL.jpg/960px-Eldorado_City_Hall%2C_Eldorado%2C_IL.jpg', 900, 600, 'TheCatalyst31', 'CC0', 'https://commons.wikimedia.org/wiki/File:Eldorado_City_Hall,_Eldorado,_IL.jpg', '2026-12-31', 'name'),
+ 'harrisburg-city-hall-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Harrisburg_City_Hall.jpg/960px-Harrisburg_City_Hall.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Harrisburg_City_Hall.jpg', '2026-12-31', 'pin+name'),
+ 'lawler-monument-equality-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Equality-Illinois-Monument.jpg/960px-Equality-Illinois-Monument.jpg', 900, 602, 'MattHucke', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Equality-Illinois-Monument.jpg', '2026-12-31', 'name'),
+ 'old-brushy-church-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'ridgway-bank-building-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Ridgway-bank-building-il.jpg/960px-Ridgway-bank-building-il.jpg', 900, 600, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Ridgway-bank-building-il.jpg', '2026-12-31', 'name'),
+ 'saline-county-poor-farm-harrisburg-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Saline_County_Poor_Farmhouse.jpg/960px-Saline_County_Poor_Farmhouse.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Saline_County_Poor_Farmhouse.jpg', '2026-12-31', 'pin+name'),
+ 'shawneetown-district-high-school-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Shawneetown_District_High_School.jpg/960px-Shawneetown_District_High_School.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Shawneetown_District_High_School.jpg', '2026-12-31', 'pin+name'),
+ 'wolf-creek-primitive-baptist-church-il':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
