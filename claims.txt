@@ -2813,3 +2813,4 @@ skip il:15000226 20261231T032808 db19 notwanted North_Eighth_Street_Plaza:_moder
 skip il:04000169 20261231T032812 db19 notwanted Peoria_Lock_and_Dam:_1939_engineering_works,_little_to_see_of_an_old_building
 skip il:91001687 20261231T032815 db19 onatlas Delavan_district:_added_as_masonic-hall-delavan-il
 released 20261231T024915 db19
+il:livingston 20261231T033743 52dd
