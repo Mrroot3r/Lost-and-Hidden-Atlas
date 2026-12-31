@@ -3032,3 +3032,4 @@ ia:jackson 20261231T185052 0966
 skip ia:86001445 20261231T192254 8ab3 gone Miller_Round_Barn:_Wikipedia_says_torn_down;_no_round_barn_on_the_2022_aerial
 skip ia:77000532 20261231T192259 8ab3 gone St._John's_Lutheran_Church_near_Kalona:_Wikipedia_says_former_buildings;_a_marker_stands_at_the_site
 skip ia:83000379 20261231T192303 8ab3 gone Van_Patten_House:_demolished_January_2012_(Wikipedia_county_list)
+released 20261231T184120 8ab3
