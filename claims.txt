@@ -2923,3 +2923,4 @@ released 20261231T092135 3a2f
 released 20261231T092030 3983
 il:clay 20261231T101520 0779
 il:richland 20261231T101555 12d9
+skip il:08001171 20261231T101706 2374 gone Wikipedia_calls_it_a_historic_building_that_was;_the_2025_state_aerial_shows_a_plaza_with_a_monument_at_328_E_Broadway
