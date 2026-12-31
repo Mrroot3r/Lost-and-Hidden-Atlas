@@ -3048,3 +3048,4 @@ skip ia:98000782 20261231T201502 cb94 gone Wikipedia_and_the_federal_bridge_inve
 released 20261231T194032 cb94
 ia:bremer 20261231T202237 18a1
 skip ia:98000743 20261231T202609 55cc gone Wikipedia_says_the_bridge_was_moved_to_a_saloon_in_2020;_a_road_bridge_stands_at_the_site_on_the_2025_aerial
+skip ia:13000594 20261231T202614 55cc onatlas herbert-hoover-birthplace-west-branch
