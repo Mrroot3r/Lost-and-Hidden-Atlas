@@ -3072,3 +3072,4 @@ skip ia:81000228 20261231T214033 8e2d onatlas Chickasaw_County_Courthouse_is_alr
 ia:mahaska 20261231T214038 24fa
 released 20261231T212819 8e2d
 ia:floyd 20261231T220932 676f
+skip ia:82000408 20261231T221645 5ea7 gone South_Ward_School_was_demolished_in_the_mid-1980s,_per_its_own_Register_form
