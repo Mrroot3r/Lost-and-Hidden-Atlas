@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'barry-masonic-temple':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'blair-hotel-building-barry':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'brown-library-building-barry':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'davidson-house-pittsfield':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'east-ward-school-pittsfield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Pittsfield_East_School.jpg/960px-Pittsfield_East_School.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Pittsfield_East_School.jpg', '2026-12-31', 'pin'),
+ 'first-christian-church-barry':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/First_Christian_Church_-_54652024933.jpg/960px-First_Christian_Church_-_54652024933.jpg', 900, 1200, 'Gerry Dincher', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:First_Christian_Church_-_54652024933.jpg', '2026-12-31', 'pin+name'),
+ 'garbutt-nicolay-house-pittsfield':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'griggsville-carnegie-library':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Griggsville_%28IL%29_Public_Library.jpg/960px-Griggsville_%28IL%29_Public_Library.jpg', 900, 675, '2cooljohn', 'CC0', 'https://commons.wikimedia.org/wiki/File:Griggsville_(IL)_Public_Library.jpg', '2026-12-31', 'pin+name'),
+ 'griggsville-landing-lime-kiln':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'griggsville-methodist-church':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'hayes-house-pittsfield':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-shastid-house-pittsfield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/John_Shastid_House_%28back%29.jpg/960px-John_Shastid_House_%28back%29.jpg', 900, 675, 'HotWheels53', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:John_Shastid_House_(back).jpg', '2026-12-31', 'pin+name'),
+ 'lawton-octagon-house-griggsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Octagon_house_Griggsville%2C_Illinois.JPG/960px-Octagon_house_Griggsville%2C_Illinois.JPG', 900, 600, 'Handspup', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Octagon_house_Griggsville,_Illinois.JPG', '2026-12-31', 'name'),
+ 'lyman-scott-house-summer-hill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Lyman_Scott_House2_NRHP_83000334_Pike_County%2C_IL.jpg/960px-Lyman_Scott_House2_NRHP_83000334_Pike_County%2C_IL.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Lyman_Scott_House2_NRHP_83000334_Pike_County,_IL.jpg', '2026-12-31', 'category'),
+ 'massie-variety-store-new-canton':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'noyes-house-pittsfield':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pittsfield-carnegie-library':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'rowand-drug-store-barry':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Public_square_in_Barry%2C_western_side.jpg/960px-Public_square_in_Barry%2C_western_side.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Public_square_in_Barry,_western_side.jpg', '2026-12-31', 'pin'),
+ 'united-methodist-church-barry':('', '2026-12-31', 'no candidate shows this building', 3),
+ 'watson-hay-house-pittsfield':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'williams-house-pittsfield':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
