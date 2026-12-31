@@ -2,7 +2,7 @@
 
 ## What this batch is
 18 places: Sterling, Rock Falls, Morrison, Fulton, Lyndon, Prophetstown and Tampico. From the National Register
-listings (9 of the 10 gaps), the state survey (HARGIS) and a few pages about single buildings. 13 have pictures.
+listings (all 10 of the gaps), the state survey (HARGIS) and a few pages about single buildings. 13 have pictures.
 Pins were looked at on the 2025 state aerial.
 
 ## Not checked
