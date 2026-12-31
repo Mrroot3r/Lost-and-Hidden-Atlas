@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'abner-martin-house-mount-zion':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Abner_Martin_House_1979.jpg/960px-Abner_Martin_House_1979.jpg', 900, 609, 'Mrbusybusy', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Abner_Martin_House_1979.jpg', '2026-12-31', 'category'),
+ 'bentonsport-academy-bentonsport':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bentonsport-bridge-bentonsport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Bentonsport%2C_Iowa.jpg/960px-Bentonsport%2C_Iowa.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bentonsport,_Iowa.jpg', '2026-12-31', 'loose'),
+ 'bonaparte-pottery-bonaparte':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Bonaparte_Pottery.jpg/960px-Bonaparte_Pottery.jpg', 900, 600, 'TheCatalyst31', 'CC0', 'https://commons.wikimedia.org/wiki/File:Bonaparte_Pottery.jpg', '2026-12-31', 'name'),
+ 'burg-wagon-works-farmington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/FarmingtonIowaBuggyFactory.jpg/960px-FarmingtonIowaBuggyFactory.jpg', 900, 506, 'PopePompus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:FarmingtonIowaBuggyFactory.jpg', '2026-12-31', 'pin'),
+ 'congregational-church-farmington-ia':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'cresap-stadler-building-bonaparte':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Bonaparte%2C_Iowa.jpg/960px-Bonaparte%2C_Iowa.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bonaparte,_Iowa.jpg', '2026-12-31', 'pin'),
+ 'des-moines-river-lock-5-bonaparte':('', '2026-12-31', 'the only candidate is a bandshell view with the lock at its edge', 3),
+ 'eisenhower-bridge-milton':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'goodin-building-farmington':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'greef-general-store-bentonsport':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kilbourn-bridge-kilbourn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kilbourn_Bridge.jpg/960px-Kilbourn_Bridge.jpg', 900, 717, 'Bruce A. Harms', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Kilbourn_Bridge.jpg', '2026-12-31', 'pin+name'),
+ 'lacey-keosauqua-bathhouse-keosauqua':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'lacey-keosauqua-lodge-keosauqua':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mason-house-inn-bentonsport':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'meeks-flour-mill-bonaparte':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Bonaparte_Retreat_P6070933.jpg/960px-Bonaparte_Retreat_P6070933.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bonaparte_Retreat_P6070933.jpg', '2026-12-31', 'name'),
+ 'milton-heritage-house-milton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/DJI_20240816134029_0050_D.jpg/960px-DJI_20240816134029_0050_D.jpg', 900, 506, 'PopePompus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:DJI_20240816134029_0050_D.jpg', '2026-12-31', 'pin+name'),
+ 'presbyterian-church-bentonsport':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'stockport-depot-stockport':('', '2026-12-31', 'none of the candidates shows this place', 3),
+ 'twombley-building-keosauqua':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Voltaire_Twombley_Building_NRHP_93000655_Van_Buren_County%2C_IA.jpg/960px-Voltaire_Twombley_Building_NRHP_93000655_Van_Buren_County%2C_IA.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Voltaire_Twombley_Building_NRHP_93000655_Van_Buren_County,_IA.jpg', '2026-12-31', 'pin+name'),
+ 'vernon-school-vernon-ia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Vernon_School%2C_Vernon%2C_IA.jpg/960px-Vernon_School%2C_Vernon%2C_IA.jpg', 900, 675, 'Chfstew', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Vernon_School,_Vernon,_IA.jpg', '2026-12-31', 'pin+name'),
+}
