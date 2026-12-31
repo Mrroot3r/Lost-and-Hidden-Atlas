@@ -2909,3 +2909,4 @@ released 20261231T085850 d0ce
 il:brown 20261231T094451 90be
 il:calhoun 20261231T094512 7a45
 skip il:06000675 20261231T095322 3f43 gone Church_of_Christ,_Perry:_destroyed_by_a_lightning_fire_in_2014,_the_site_is_a_city_park_(Commons_photo_descriptions,_2018)
+skip il:12001116 20261231T095327 3f43 notwanted Zoe_Theatre:_a_1950_modern_front_on_an_old_auto_parts_store
