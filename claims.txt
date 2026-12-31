@@ -3001,3 +3001,4 @@ skip ia:76000761 20261231T170145 667e gone Empty_lot_at_237_S_4th_St_on_the_Augu
 skip ia:98000792 20261231T170150 667e gone Flint_River_Bridge_was_delisted_in_2014_(Wikipedia_county_list,_former_listings)
 released 20261231T161932 667e
 ia:henry 20261231T170838 e416
+released 20261231T163157 5668
