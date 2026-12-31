@@ -2870,3 +2870,4 @@ il:edgar 20261231T074341 1005
 il:douglas 20261231T074408 0d6f
 il:macoupin 20261231T074637 75b4
 skip il:81000213 20261231T075754 84d9 gone Harrison_Street_Bridge,_demolished_2011_and_delisted_2020_(Wikipedia_county_list)
+skip il:94000974 20261231T075758 84d9 gone Railway_Express_Agency_building_in_Mattoon,_demolished_2013_and_delisted_2020_(Wikipedia_county_list)
