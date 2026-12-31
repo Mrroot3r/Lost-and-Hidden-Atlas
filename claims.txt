@@ -3058,3 +3058,4 @@ released 20261231T192957 55cc
 released 20261231T194354 9252
 ia:winneshiek 20261231T203724 42e9
 ia:keokuk 20261231T203955 60c0
+skip ia:100002485 20261231T204506 18a1 gone Third_Street_SE_bridge_at_Waverly:_truss_on_the_2021_aerial,_open_river_at_the_spot_on_the_2023_and_2025_aerials
