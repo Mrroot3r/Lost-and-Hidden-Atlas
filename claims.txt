@@ -2985,3 +2985,4 @@ released 20261231T140046 2b3a
 il:dupage 20261231T151145 a895
 released 20261231T142342 8cc9
 ia:clinton 20261231T152105 4a51
+skip ia:07001031 20261231T153213 4a51 gone City_Hotel_stood_at_the_south_end_of_Wheatland's_Main_Street_block;_Esri_pictures_of_July_2024_and_earlier_releases_show_lawn_and_small_shed
