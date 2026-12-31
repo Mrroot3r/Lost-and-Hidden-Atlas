@@ -3034,3 +3034,4 @@ skip ia:77000532 20261231T192259 8ab3 gone St._John's_Lutheran_Church_near_Kalon
 skip ia:83000379 20261231T192303 8ab3 gone Van_Patten_House:_demolished_January_2012_(Wikipedia_county_list)
 released 20261231T184120 8ab3
 ia:cedar 20261231T192957 55cc
+released 20261231T184740 0acd
