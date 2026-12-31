@@ -3042,3 +3042,4 @@ released 20261231T185052 0966
 ia:fayette 20261231T194032 cb94
 ia:washington 20261231T194354 9252
 skip ia:77000516 20261231T201453 cb94 gone State_survey_marks_it_gone_in_2010;_empty_lot_at_223_Mill_St_Wadena_on_the_September_2025_aerial
+skip ia:86001427 20261231T201456 cb94 gone No_round_barn_at_the_point_on_2018_or_September_2025_aerials
