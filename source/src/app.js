@@ -317,7 +317,7 @@ function qStart(n,w){ let i=-1; while((i=n.indexOf(w,i+1))>=0){ if(i===0||!/[a-z
    town; 3, the rest. The first step is of December 30, 2026: for "mount ida" the second match was "Mount Sheridan Fire Lookout". */
 function qTier(s){ const h=hay(s), w=qWords(); return w.every(x=>qStart(h.n,x))?0:w.every(x=>h.n.indexOf(x)>=0)?1:w.every(x=>h.n.indexOf(x)>=0||h.t.indexOf(x)>=0)?2:3; }
 /* Searching on a phone: see searchStart(). Kept here, early, because showView() ends it and runs while the page is still being set up. */
-const SEARCH={on:false,min:0,t:0};
+const SEARCH={on:false,low:false,t0:0,t:0,s:0};
 /* hidden by "Hide places with nothing to see"? Not when its chip is chosen in Filters, not the place that is open, and not a stop on the trip */
 const goneHid=s=>pref('hideGone')&&nothingToSee(s)&&!F.st.has(s.st)&&!(sel&&sel.id===s.id)&&U.trip.indexOf(s.id)<0&&!isFav(s.id);
 /* a photo spot nobody has named yet, hidden by the switch in Map options (the owner, December 1, 2026); "Pins to move" still lists them */
@@ -3290,7 +3290,7 @@ function onContext(e){
 
 /* ---------- views ---------- */
 let view='list', cameFrom='list';
-function showView(v){ if(v!==view){ dlog('view',v); searchEnd(); } view=v; { const mb=$('#mapback'); if(mb) mb.hidden=v!=='detail'; } if(v!=='detail'){ dropFormPin(); tapStop(); } if(v==='list'&&listFrom!==nearFrom()){ if(F.max) refresh(); else renderList(); }      /* the position changed while another tab was open */
+function showView(v){ if(v!==view){ dlog('view',v); searchEnd('view'); } view=v; { const mb=$('#mapback'); if(mb) mb.hidden=v!=='detail'; } if(v!=='detail'){ dropFormPin(); tapStop(); } if(v==='list'&&listFrom!==nearFrom()){ if(F.max) refresh(); else renderList(); }      /* the position changed while another tab was open */
   ['list','detail','trip','log','guide','near'].forEach(k=>{ $('#v-'+k).hidden=(k!==v); });
   $('#tab-list').setAttribute('aria-selected',String(v==='list'||v==='detail')); $('#tab-trip').setAttribute('aria-selected',String(v==='trip')); $('#tab-guide').setAttribute('aria-selected',String(v==='guide')); $('#tab-log').setAttribute('aria-selected',String(v==='log')); $('#tab-near').setAttribute('aria-selected',String(v==='near'));
   nmCompass(v==='near'); if(v==='near'){ nmEnsure(true); renderNear(); if(NM.org==='me'&&geo.id===null&&U.last&&map) locate(); }
@@ -4592,32 +4592,44 @@ try{ window.__atlasSet=(k,v)=>setPref(k,v); }catch(e){}      /* for the tests: a
    nothing; the Filters panel is shut for good, so the matches are not pushed down again afterwards; the tabs, Add, the start card and
    the Years row give up their room, and Done stands where Add was (Filters stays: it ends the search and opens its panel). It ends when the keyboard goes: Done, Enter,
    Escape, a place or another tab opened (showView), the box losing the keyboard, or the phone's back button, which puts the keyboard
-   away and leaves the box in focus, so the page growing taller again is the sign (searchVV). Losing the keyboard waits a moment before
-   it ends: a tap on a match takes the keyboard first, and the match must still be under the finger when the tap lands. A wide screen has
-   the list beside the map and is left alone. Test: tools/search_test.js. */
-const SEARCHKB=100, SEARCHWAIT=300;      /* a page this much taller than its shortest while searching has lost its keyboard (an address bar coming or going is about half that); how long a lost keyboard waits */
+   away and leaves the box in focus, so the page being as tall again as when the search began is the sign (searchVV, searchGone). Losing
+   the keyboard waits a moment before it ends: a tap on a match takes the keyboard first, and the match must still be under the finger
+   when the tap lands. A wide screen has the list beside the map and is left alone. Test: tools/search_test.js.
+   The keyboard's opening must not be taken for its closing. The first version ended the search whenever the page was 100 px taller
+   than its shortest, and on the owner's phone the search shut itself a tenth of a second after it began, taking the keyboard with it
+   (his screen recording, December 30, 2026): that phone changes the page's height more than once while the keyboard comes up. So no
+   single change of height ends anything. Each one only asks for a look a quarter of a second after the heights stop changing, and
+   never within the first second. The look ends the search only if the page has been short during this search (a keyboard that takes
+   room was there) and is now back near its full height: the tallest it has been at this width (vvNote), which is its height with no
+   keyboard. A keyboard that takes no room from the page never ends anything, and Done is there for it. Turning the phone ends the
+   search, because the heights then mean something else. */
+const SEARCHKB=100, SEARCHFULL=80, SEARCHSETTLE=1000, SEARCHSTILL=250, SEARCHWAIT=300;      /* px short of its full height that says a keyboard has room from the page (an address bar coming or going is about half that); px short of full that still counts as back; ms after the search begins in which nothing is judged; ms the height must hold; ms a lost keyboard waits */
 function vvH(){ return window.visualViewport?visualViewport.height:innerHeight; }
+let vvFull=0, vvW=0;      /* the tallest the page has been at this width, and the width */
+function vvNote(){ const w=innerWidth, h=vvH(); if(Math.abs(w-vvW)>50){ vvW=w; vvFull=h; if(SEARCH.on) searchEnd('turned'); } else if(h>vvFull) vvFull=h; }
 function searchStart(){ clearTimeout(SEARCH.t); if(SEARCH.on||!(window.matchMedia&&matchMedia('(max-width:820px)').matches)) return;
-  SEARCH.on=true; SEARCH.min=vvH(); const d=$('#filters'); if(d.open){ d.open=false; syncFcount(); } $('#app').classList.add('searching'); $('#v-list').scrollTop=0; dlog('search','on'); }
-function searchEnd(){ clearTimeout(SEARCH.t); if(!SEARCH.on) return; SEARCH.on=false; $('#app').classList.remove('searching'); const q=$('#q'); if(document.activeElement===q) q.blur(); dlog('search','off'); }
-function searchVV(){ if(!SEARCH.on) return; const h=vvH(); if(h<SEARCH.min) SEARCH.min=h; else if(h>SEARCH.min+SEARCHKB) searchEnd(); }
+  vvNote(); SEARCH.on=true; SEARCH.low=vvH()<=vvFull-SEARCHKB; SEARCH.t0=Date.now(); const d=$('#filters'); if(d.open){ d.open=false; syncFcount(); } $('#app').classList.add('searching'); $('#v-list').scrollTop=0; dlog('search','on '+Math.round(vvH())+' of '+Math.round(vvFull)); }
+function searchEnd(why){ clearTimeout(SEARCH.t); clearTimeout(SEARCH.s); if(!SEARCH.on) return; SEARCH.on=false; $('#app').classList.remove('searching'); const q=$('#q'); if(document.activeElement===q) q.blur(); dlog('search','off '+(typeof why==='string'?why:'')+' '+Math.round(vvH())); }
+function searchVV(){ vvNote(); if(!SEARCH.on) return; if(vvH()<=vvFull-SEARCHKB) SEARCH.low=true; clearTimeout(SEARCH.s); SEARCH.s=setTimeout(searchGone,Math.max(SEARCHSTILL,SEARCH.t0+SEARCHSETTLE-Date.now())); }
+function searchGone(){ if(!SEARCH.on) return; const h=vvH(); if(h<=vvFull-SEARCHKB){ SEARCH.low=true; return; } if(SEARCH.low&&h>=vvFull-SEARCHFULL) searchEnd('keyboard'); }
+vvNote();
 if(window.visualViewport) visualViewport.addEventListener('resize',searchVV); window.addEventListener('resize',searchVV);
 /* what is typed narrows the list a moment after the last key; Enter does it at once (qNow), so that it judges by what is in the box */
 let qT=0;
 function qNow(v){ clearTimeout(qT); const spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); if(SEARCH.on) $('#v-list').scrollTop=0; return spot; }
 $('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>qNow(e.target.value.trim()),150); });
 $('#q').addEventListener('focus',searchStart);
-$('#q').addEventListener('blur',()=>{ if(SEARCH.on){ clearTimeout(SEARCH.t); SEARCH.t=setTimeout(searchEnd,SEARCHWAIT); } });
-$('#q-done').addEventListener('click',searchEnd);
+$('#q').addEventListener('blur',()=>{ if(SEARCH.on){ clearTimeout(SEARCH.t); SEARCH.t=setTimeout(()=>searchEnd('blur'),SEARCHWAIT); } });
+$('#q-done').addEventListener('click',()=>searchEnd('done'));
 /* Enter puts the keyboard away and keeps the matches. It asks OpenStreetMap about the words only when no place matches them (the owner,
    December 30, 2026: "I generally end up hitting enter and then scrolling down and seeing, oh, it went and did a web search too"); the
    row under the box still looks them up when it is tapped. Pasted coordinates have already moved the map. */
-$('#q').addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(SEARCH.on){ e.preventDefault(); searchEnd(); } return; } if(e.key!=='Enter') return;
-  const v=e.target.value.trim(), spot=qNow(v); if(!spot&&v.length>=3&&!/^https?:\/\//i.test(v)&&!visible.length) goLook(v); searchEnd(); e.target.blur(); });
+$('#q').addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(SEARCH.on){ e.preventDefault(); searchEnd('escape'); } return; } if(e.key!=='Enter') return;
+  const v=e.target.value.trim(), spot=qNow(v); if(!spot&&v.length>=3&&!/^https?:\/\//i.test(v)&&!visible.length) goLook(v); searchEnd('enter'); e.target.blur(); });
 /* the Filters button opens the panel under the search box and shows how many filters are on (the search box is not counted) */
 $('#yrs-btn').addEventListener('click',()=>{ U.ui.yrs=!U.ui.yrs; save(); yearsBar(); });
 $('#fclear').addEventListener('click',()=>{ clearF(); $('#q').value=''; goSync(''); refresh(); });      /* beside the count: clear without opening the panel and scrolling to its foot */
-$('#filt-btn').addEventListener('click',()=>{ searchEnd(); const d=$('#filters'); d.open=!d.open; syncFcount(); });      /* from a search it ends the search and opens the panel: searching had shut it */
+$('#filt-btn').addEventListener('click',()=>{ searchEnd('filters'); const d=$('#filters'); d.open=!d.open; syncFcount(); });      /* from a search it ends the search and opens the panel: searching had shut it */
 $('#sort').addEventListener('change',e=>{ U.ui.sort=e.target.value; save(); renderList(); });
 $('#sort').value=U.ui.sort||'stars';
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{ const v=b.getAttribute('data-view'); if(v==='list'&&sel&&view!=='detail'){ showView('detail'); } else if(v==='list'){ if(sel) deselect(); else showView('list'); } else showView(v); }));
