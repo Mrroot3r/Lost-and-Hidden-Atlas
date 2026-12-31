@@ -3091,3 +3091,4 @@ skip ia:77000542 20261231T225514 98ff gone 1858_courthouse_pulled_down_2014,_a_l
 skip ia:100007944 20261231T225517 98ff notwanted present_church_first_used_in_1955_(county_genealogy_site,_centennial_article)
 ia:butler 20261231T225831 7163
 released 20261231T222649 98ff
+ia:cerrogordo 20261231T230439 06df
