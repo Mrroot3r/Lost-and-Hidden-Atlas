@@ -26,7 +26,6 @@ Not checked:
 | Octagon at the Edgar County fairgrounds, Paris | 39.62758, -87.69308 | 45 feet, louvered cupola, on the Dale Travis list; octagon roof seen | date and a fuller source |
 | Octagon barn near Assumption | 39.47120, -89.03655 | 1912, cypress boards, on the Dale Travis list; eight-sided roof seen | a fuller source |
 | Octagon barn near Hinckley (Kane County side) | 41.77808, -88.58767 | 1888, 84 feet, on the Dale Travis list | not looked at; a fuller source |
-| Ten-sided barn near Edinburg | 39.60457, -89.38780 | 1890, 32 feet, once a hog barn and lately a tool museum, on the Dale Travis list | not looked at; whether the museum is open |
 | Fourteen-sided barn near Princeton | 41.45480, -89.51777 | 1912, 60 feet, on the Dale Travis list | not looked at; a fuller source |
 
 Gone, by a source: Chris Jensen (Lena, demolished), Teeple (storm, 2007), McCarty, Leek, Forehand.
