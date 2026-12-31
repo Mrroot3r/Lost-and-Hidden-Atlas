@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'christian-church-petersburg':('', '2026-12-31', 'only churches in Russia', 3),
+ 'edgar-lee-masters-home-petersburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Edgar_Lee_Masters_Home.JPG/960px-Edgar_Lee_Masters_Home.JPG', 900, 675, 'Kenrossalex', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Edgar_Lee_Masters_Home.JPG', '2026-12-31', 'name'),
+ 'edward-laning-later-house-petersburg':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'elijah-gault-house-petersburg':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fairview-methodist-church-snicarte':('', '2026-12-31', 'only churches in other states', 3),
+ 'farmers-state-bank-mason-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Farmers_State_Bank%2C_Mason_City%2C_IL.jpg/960px-Farmers_State_Bank%2C_Mason_City%2C_IL.jpg', 900, 1350, 'TheCatalyst31', 'CC0', 'https://commons.wikimedia.org/wiki/File:Farmers_State_Bank,_Mason_City,_IL.jpg', '2026-12-31', 'name'),
+ 'first-christian-church-mason-city':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-methodist-church-petersburg':('', '2026-12-31', 'only churches in other states', 3),
+ 'frackelton-bank-building-petersburg':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'havana-national-bank-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mason_County%2C_Illinois_13.jpg/960px-Mason_County%2C_Illinois_13.jpg', 900, 600, 'Joe K Gage', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Mason_County,_Illinois_13.jpg', '2026-12-31', 'pin'),
+ 'havana-water-tower':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mason_County%2C_Illinois_03.jpg/960px-Mason_County%2C_Illinois_03.jpg', 900, 1350, 'Joe K Gage', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Mason_County,_Illinois_03.jpg', '2026-12-31', 'pin+name'),
+ 'marbold-state-bank-greenview':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'matthew-rogers-building-athens':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Matthew_Rogers_Building_in_Athens.jpg/960px-Matthew_Rogers_Building_in_Athens.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Matthew_Rogers_Building_in_Athens.jpg', '2026-12-31', 'pin+name'),
+ 'mcharry-house-havana':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mcneely-house-edgewood-petersburg':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'north-sangamon-church-athens':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/North_Sangamon_United_Presbyterian_Church.jpg/960px-North_Sangamon_United_Presbyterian_Church.jpg', 900, 933, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:North_Sangamon_United_Presbyterian_Church.jpg', '2026-12-31', 'pin'),
+ 'onstot-cooper-shop-new-salem':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Henry_Onstot%E2%80%99s_Cooper_Shop_-_Lincoln%E2%80%99s_New_Salem_State_Historic_Site.jpg/960px-Henry_Onstot%E2%80%99s_Cooper_Shop_-_Lincoln%E2%80%99s_New_Salem_State_Historic_Site.jpg', 900, 506, 'Kradsk', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Henry_Onstot%E2%80%99s_Cooper_Shop_-_Lincoln%E2%80%99s_New_Salem_State_Historic_Site.jpg', '2026-12-31', 'name'),
+ 'robinson-bonnett-inn-oakford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Robinson-Bennett_Inn.jpg/960px-Robinson-Bennett_Inn.jpg', 900, 554, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Robinson-Bennett_Inn.jpg', '2026-12-31', 'pin'),
+ 'scott-greene-house-tallula':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'scott-lucas-bridge-havana':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Mason_County%2C_Illinois_14.jpg/960px-Mason_County%2C_Illinois_14.jpg', 900, 600, 'Joe K Gage', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Mason_County,_Illinois_14.jpg', '2026-12-31', 'pin'),
+ 'the-oaks-petersburg':('', '2026-12-31', 'only a painting by name', 3),
+ 'united-presbyterian-church-mason-city':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
