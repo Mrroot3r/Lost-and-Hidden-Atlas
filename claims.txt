@@ -3064,3 +3064,4 @@ skip ia:09000516 20261231T211722 42e9 gone Big_Stone_Mills,_Spillville:_demolish
 released 20261231T202237 18a1
 ia:chickasaw 20261231T212819 8e2d
 released 20261231T203724 42e9
+skip ia:90001195 20261231T213620 60c0 gone Hayesville_Independent_School:_the_state_survey_marks_it_gone_and_only_small_buildings_show_on_the_2025_aerial
