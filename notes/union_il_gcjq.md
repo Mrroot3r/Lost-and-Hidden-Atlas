@@ -21,7 +21,6 @@ the Mt. Pleasant store, the two Cobden stone and brick churches); hours of the S
 | Mt. Zion Cumberland Presbyterian Church | T13S R1E S32 (37.34018, -89.11906) | Survey card: small decorated frame church; stands on the aerial | A ground picture or date; left out as plain |
 | Corzine Brothers building | 100 NW Front St, Dongola (37.36205, -89.16583) | Brick store; the 2025 aerial shows the back of the roof gone | A ground picture of what is left |
 | Bell Hill house | 333 Bell Hill Rd, Cobden (37.53527, -89.24500) | Survey record: brick house, now a wedding venue | A date or the venue's own history |
-| Giant City State Park Lodge | Makanda (37.59222, -89.18333), listing 85002403 | CCC era lodge, standing on the aerial, not on the Atlas; the record puts it in Jackson County | Left for Jackson County; gaps.py does not list it |
 
 ## Tips
 - HARGIS points in Anna, Jonesboro and Cobden are good to the building; many 1970s buildings are gone (depot, county jail, old courthouse).
