@@ -3,7 +3,7 @@
 ## What this batch is
 22 places in McLean County from the National Register listings the Atlas lacked, the state survey (HARGIS) and local pages.
 Pins were looked at on the Illinois 2025 leaf-off aerial (IL_Blk2_East_2025) and address or OpenStreetMap points.
-17 places have a Wikimedia Commons picture. No picture found: Ewing Manor, Funk Prairie Home, Funks Grove Church,
+16 places have a Wikimedia Commons picture. No picture found: Ewing Manor, Funk Prairie Home, Funks Grove Church,
 Crumbaugh Library, Colfax Methodist Church, the Chicago & Alton freight house.
 
 ## Not checked
