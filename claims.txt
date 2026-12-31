@@ -3093,3 +3093,4 @@ ia:butler 20261231T225831 7163
 released 20261231T222649 98ff
 ia:cerrogordo 20261231T230439 06df
 skip ia:82002613 20261231T230909 06df gone Destroyed_by_fire_April_24,_2023,_per_its_Wikipedia_article
+skip ia:89000405 20261231T230913 06df onatlas mason-city-carnegie-library-ia
