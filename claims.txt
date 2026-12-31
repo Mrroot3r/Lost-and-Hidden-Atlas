@@ -3074,3 +3074,4 @@ released 20261231T212819 8e2d
 ia:floyd 20261231T220932 676f
 skip ia:82000408 20261231T221645 5ea7 gone South_Ward_School_was_demolished_in_the_mid-1980s,_per_its_own_Register_form
 skip ia:86001437 20261231T221648 5ea7 gone No_polygonal_roof_at_the_spot_on_the_March_2025_aerial,_only_a_long_white_building
+released 20261231T214038 24fa
