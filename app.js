@@ -255,7 +255,8 @@ function favToggle(s){ if(!Array.isArray(U.fav)) U.fav=[]; const i=U.fav.indexOf
 const F={stars:0,off:false,mv:false,fav:false,line:null,arch:'',says:'',stone:false,q:'',cat:new Set(),st:new Set(),reg:'',acc:new Set(),eff:new Set(),max:0,tag:'',now:false,lead:false,oldmap:false,pub:false,brick:false,lego:false,fast:false,imp:false,bt:'',tip:false,y0:0,y1:0,fresh:'',my:'any',hideDone:false};
 /* Searching. Each place's words are gathered once, lower-cased and with accents removed: its names, its town, and the
    rest (years, kind, what is left, region, the texts, the access note, series tags). Every word typed must be found
-   somewhere. In the list, places with all the words in their name come first, then name or town, then the rest. */
+   somewhere. In the list, places whose name has every word as a word come first, then all the words in the name anywhere, then name or
+   town, then the rest (qTier). */
 /* what the search box compares: lower case, accents off, apostrophes of every kind out (a phone types \u2019, a write-up may have ' or none:
    "St. Peter\u2019s", "St Peters" and "Chancellors" must all meet), and the full stop after a letter out ("St." is "St", "U.S." is "US"; 1.5 stays) */
 const HAY=new Map(), fold=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2018\u2019\u02bc\u2032`]/g,'').replace(/([a-z])\.(?![0-9])/g,'$1');
@@ -310,7 +311,13 @@ function hay(s){ let h=HAY.get(s.id); if(!h||h.s!==s){ h={s:s,n:fold(s.name+' '+
   x:fold([s.years,(CAT[s.cat]||[])[0],STS[s.st],REG[s.reg],s.hook,s.story,s.look,s.accn,s.hrs,Array.isArray(s.tags)?s.tags.join(' '):s.tags,brickWords(s).toLowerCase().replace(' · ',' '),legoWords(s).toLowerCase().replace(' · ',' '),(s.ar||[]).concat(s.bb||[]).join(' '),s.sx?(s.sx+' '+(STONEK[s.sk]||'')):'',s.tip?'sent in by a reader':'',s.eff==='hike'?'hike':'',(s.tr||[])[0]].filter(Boolean).join(' '))}; HAY.set(s.id,h); } return h; }      /* a hike is found by the word, and by its trail's name */
 let qMemo=['',[]];
 function qWords(){ if(qMemo[0]!==F.q) qMemo=[F.q,fold(F.q).split(/\s+/).filter(Boolean)]; return qMemo[1]; }
-function qTier(s){ const h=hay(s), w=qWords(); return w.every(x=>h.n.indexOf(x)>=0)?0:w.every(x=>h.n.indexOf(x)>=0||h.t.indexOf(x)>=0)?1:2; }
+/* does w begin a word of n? "ida" begins one in "Mount Ida" and none in "Mount Sheridan" */
+function qStart(n,w){ let i=-1; while((i=n.indexOf(w,i+1))>=0){ if(i===0||!/[a-z0-9]/.test(n.charAt(i-1))) return true; } return false; }
+/* The order of the matches: 0, every word begins a word of the name; 1, every word is in the name somewhere; 2, in the name or the
+   town; 3, the rest. The first step is of December 30, 2026: for "mount ida" the second match was "Mount Sheridan Fire Lookout". */
+function qTier(s){ const h=hay(s), w=qWords(); return w.every(x=>qStart(h.n,x))?0:w.every(x=>h.n.indexOf(x)>=0)?1:w.every(x=>h.n.indexOf(x)>=0||h.t.indexOf(x)>=0)?2:3; }
+/* Searching on a phone: see searchStart(). Kept here, early, because showView() ends it and runs while the page is still being set up. */
+const SEARCH={on:false,min:0,t:0};
 /* hidden by "Hide places with nothing to see"? Not when its chip is chosen in Filters, not the place that is open, and not a stop on the trip */
 const goneHid=s=>pref('hideGone')&&nothingToSee(s)&&!F.st.has(s.st)&&!(sel&&sel.id===s.id)&&U.trip.indexOf(s.id)<0&&!isFav(s.id);
 /* a photo spot nobody has named yet, hidden by the switch in Map options (the owner, December 1, 2026); "Pins to move" still lists them */
@@ -3283,7 +3290,7 @@ function onContext(e){
 
 /* ---------- views ---------- */
 let view='list', cameFrom='list';
-function showView(v){ if(v!==view) dlog('view',v); view=v; { const mb=$('#mapback'); if(mb) mb.hidden=v!=='detail'; } if(v!=='detail'){ dropFormPin(); tapStop(); } if(v==='list'&&listFrom!==nearFrom()){ if(F.max) refresh(); else renderList(); }      /* the position changed while another tab was open */
+function showView(v){ if(v!==view){ dlog('view',v); searchEnd(); } view=v; { const mb=$('#mapback'); if(mb) mb.hidden=v!=='detail'; } if(v!=='detail'){ dropFormPin(); tapStop(); } if(v==='list'&&listFrom!==nearFrom()){ if(F.max) refresh(); else renderList(); }      /* the position changed while another tab was open */
   ['list','detail','trip','log','guide','near'].forEach(k=>{ $('#v-'+k).hidden=(k!==v); });
   $('#tab-list').setAttribute('aria-selected',String(v==='list'||v==='detail')); $('#tab-trip').setAttribute('aria-selected',String(v==='trip')); $('#tab-guide').setAttribute('aria-selected',String(v==='guide')); $('#tab-log').setAttribute('aria-selected',String(v==='log')); $('#tab-near').setAttribute('aria-selected',String(v==='near'));
   nmCompass(v==='near'); if(v==='near'){ nmEnsure(true); renderNear(); if(NM.org==='me'&&geo.id===null&&U.last&&map) locate(); }
@@ -4239,6 +4246,7 @@ const TRY=[
   {id:'star-pins',since:'0.1.354',what:'The best places stand out from far off',how:'Zoom out until the scale bar reads 50 mi: the pins are dots, but a place with four or five stars is still drawn as the icon of its kind, a five larger. Zoom out once more, to the numbered bubbles: a five keeps its icon on the edge of a bubble (Bannerman\u2019s Castle, on the Hudson above New York), and a tap on it opens it. Every other place is still there, as a dot or in a bubble. Settings, "Pins and bubbles: sizes and distances", has how large they are drawn, and whether places with four stars leave the bubbles too.'},
   {id:'bug-report',since:'0.1.355',what:'Report a bug',how:'Settings (More under the map, then the gear), "Report a bug": type a sentence about something that went wrong. A line under the box shows what goes with it: the version, the device, the screen and the settings you changed, and never where you are. "Send it" opens the form with it filled in; nothing is sent until you press Submit there.'},
   {id:'random-place',since:'0.1.372',what:'Random: a place you did not choose',how:'Tap Random in the bar under the map, beside Me. A place opens and the map goes to it; tap again for another, as often as you like. Places with more stars come up more often, and every rating still comes up. Choose a kind or a region in Filters first, and Random draws only from those. How far it leans is in Settings, under Map: \u201cRandom leans toward more stars\u201d.'},
+  {id:'search-top',since:'0.1.377',what:'Searching: the matches show while you type',how:'On the phone, tap the search box above the list and type a few letters of a place you know. The list takes the whole screen while the keyboard is up, and the best matches sit right under the box, names with your words first. Tap one to open it. Done, or the phone\u2019s back button, puts the keyboard away and brings the map back with the matches kept. The search key on the keyboard does the same; it looks the words up as an address only when no place matches.'},
   {id:'star-tap',since:'0.1.369',what:'The bigger pins are easier to tap, and stay bigger one view closer',how:'Zoom out until the scale bar reads 50 mi and tap a larger pin a little off its middle, or on its edge beside a dot: it should open, not the dot. Then zoom in one step (20 or 30 mi on the scale bar): places with four or five stars should still be drawn larger than the icons round them. Both can be changed in Settings, under Map, in \u201cPins and bubbles: sizes and distances\u201d.'},
   {id:'kinds-seven',since:'0.1.364',what:'Seven more kinds with icons of their own',how:'Farms and ranches (a barn and silo), covered bridges (a roofed bridge), mills (a water wheel), mines and quarries (a pick and hammer), breweries and distilleries (a barrel), fire stations (a hydrant) and synagogues (a six-pointed star). Look at Lancaster County, Pennsylvania or Parke County, Indiana for covered bridges, and at any mill town. In Filters, "Houses & bridges", "Industry", "Civic" and "Churches" each open a row that narrows to them. Tell me which icons you would redraw.'},
   {id:'photo-place',since:'0.1.274',what:'Make a place from a photo',how:'More, then "Make a place from a photo". Tap a photo taken outdoors: the pin should land where it was taken. Try one with no location too.',app:1},
@@ -4576,12 +4584,40 @@ function debugReport(){ const done3=(U.logs||[]).filter(l=>l!==rec&&!l.loose), s
   return Promise.all([AT.call('status').then(st=>{ o.phone=st; },()=>{})].concat(walks.map(w=>AT.call('fixes',{logId:w.id}).then(r=>{ if(r&&r.text) w.fx=r.text; },()=>{})))).then(done,done); }
 try{ window.__atlasDbg={log:()=>dbg,add:dlog,save:dbgSave,report:debugReport,banner:m=>banner(m,true,2000),move:(id,lat,lon)=>{ movePin(byId(id),lat,lon,'by a test'); save(); },fixes:t=>{ const o=fixSum(t); o.words=fixWords(o); return o; }}; }catch(e){}
 try{ window.__atlasSet=(k,v)=>setPref(k,v); }catch(e){}      /* for the tests: a setting changed as the Settings sheet changes it */
-$('#q').addEventListener('input',debounce(e=>{ const v=e.target.value.trim(), spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); },150));
-$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const v=e.target.value.trim(), c=readCoords(v); if(c) goTo(c.lat,c.lon,ll(c)); else if(v.length>=3&&!/^https?:\/\//i.test(v)) goLook(v); });
+/* Searching on a phone (the owner, December 30, 2026: "when you go to use the search function, it doesn't actually show the results.
+   You can't even see the top result when you're typing ... you have to scroll down ... I think you should be able to see the top result
+   instead of filters while you're searching"). On an upright phone the keyboard has the lower half of the screen and the map the upper,
+   so the matches were under the keyboard, and further down still with the Filters panel open. While the search box has the keyboard
+   the list has the whole screen (".searching" in app.css): the map is hidden, not resized, so Leaflet is told nothing and redraws
+   nothing; the Filters panel is shut for good, so the matches are not pushed down again afterwards; the tabs, Add, the start card and
+   the Years row give up their room, and Done stands where Add was (Filters stays: it ends the search and opens its panel). It ends when the keyboard goes: Done, Enter,
+   Escape, a place or another tab opened (showView), the box losing the keyboard, or the phone's back button, which puts the keyboard
+   away and leaves the box in focus, so the page growing taller again is the sign (searchVV). Losing the keyboard waits a moment before
+   it ends: a tap on a match takes the keyboard first, and the match must still be under the finger when the tap lands. A wide screen has
+   the list beside the map and is left alone. Test: tools/search_test.js. */
+const SEARCHKB=100, SEARCHWAIT=300;      /* a page this much taller than its shortest while searching has lost its keyboard (an address bar coming or going is about half that); how long a lost keyboard waits */
+function vvH(){ return window.visualViewport?visualViewport.height:innerHeight; }
+function searchStart(){ clearTimeout(SEARCH.t); if(SEARCH.on||!(window.matchMedia&&matchMedia('(max-width:820px)').matches)) return;
+  SEARCH.on=true; SEARCH.min=vvH(); const d=$('#filters'); if(d.open){ d.open=false; syncFcount(); } $('#app').classList.add('searching'); $('#v-list').scrollTop=0; dlog('search','on'); }
+function searchEnd(){ clearTimeout(SEARCH.t); if(!SEARCH.on) return; SEARCH.on=false; $('#app').classList.remove('searching'); const q=$('#q'); if(document.activeElement===q) q.blur(); dlog('search','off'); }
+function searchVV(){ if(!SEARCH.on) return; const h=vvH(); if(h<SEARCH.min) SEARCH.min=h; else if(h>SEARCH.min+SEARCHKB) searchEnd(); }
+if(window.visualViewport) visualViewport.addEventListener('resize',searchVV); window.addEventListener('resize',searchVV);
+/* what is typed narrows the list a moment after the last key; Enter does it at once (qNow), so that it judges by what is in the box */
+let qT=0;
+function qNow(v){ clearTimeout(qT); const spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); if(SEARCH.on) $('#v-list').scrollTop=0; return spot; }
+$('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>qNow(e.target.value.trim()),150); });
+$('#q').addEventListener('focus',searchStart);
+$('#q').addEventListener('blur',()=>{ if(SEARCH.on){ clearTimeout(SEARCH.t); SEARCH.t=setTimeout(searchEnd,SEARCHWAIT); } });
+$('#q-done').addEventListener('click',searchEnd);
+/* Enter puts the keyboard away and keeps the matches. It asks OpenStreetMap about the words only when no place matches them (the owner,
+   December 30, 2026: "I generally end up hitting enter and then scrolling down and seeing, oh, it went and did a web search too"); the
+   row under the box still looks them up when it is tapped. Pasted coordinates have already moved the map. */
+$('#q').addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(SEARCH.on){ e.preventDefault(); searchEnd(); } return; } if(e.key!=='Enter') return;
+  const v=e.target.value.trim(), spot=qNow(v); if(!spot&&v.length>=3&&!/^https?:\/\//i.test(v)&&!visible.length) goLook(v); searchEnd(); e.target.blur(); });
 /* the Filters button opens the panel under the search box and shows how many filters are on (the search box is not counted) */
 $('#yrs-btn').addEventListener('click',()=>{ U.ui.yrs=!U.ui.yrs; save(); yearsBar(); });
 $('#fclear').addEventListener('click',()=>{ clearF(); $('#q').value=''; goSync(''); refresh(); });      /* beside the count: clear without opening the panel and scrolling to its foot */
-$('#filt-btn').addEventListener('click',()=>{ const d=$('#filters'); d.open=!d.open; syncFcount(); });
+$('#filt-btn').addEventListener('click',()=>{ searchEnd(); const d=$('#filters'); d.open=!d.open; syncFcount(); });      /* from a search it ends the search and opens the panel: searching had shut it */
 $('#sort').addEventListener('change',e=>{ U.ui.sort=e.target.value; save(); renderList(); });
 $('#sort').value=U.ui.sort||'stars';
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{ const v=b.getAttribute('data-view'); if(v==='list'&&sel&&view!=='detail'){ showView('detail'); } else if(v==='list'){ if(sel) deselect(); else showView('list'); } else showView(v); }));
