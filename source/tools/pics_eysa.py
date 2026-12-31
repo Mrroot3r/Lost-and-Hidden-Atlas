@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bachmann-house-salem-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Charles_and_Naomi_Bachmann_House.jpg/960px-Charles_and_Naomi_Bachmann_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Charles_and_Naomi_Bachmann_House.jpg', '2026-12-31', 'pin+name'),
+ 'badollet-house-salem-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Badollet_House_in_Salem.jpg/960px-Badollet_House_in_Salem.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Badollet_House_in_Salem.jpg', '2026-12-31', 'pin+name'),
+ 'broadway-christian-church-salem-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Broadway_Christian_Church_in_Salem.jpg/960px-Broadway_Christian_Church_in_Salem.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Broadway_Christian_Church_in_Salem.jpg', '2026-12-31', 'pin+name'),
+ 'bryan-boyhood-home-salem':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/William_Jennings_Bryan_Boyhood_Home.jpg/960px-William_Jennings_Bryan_Boyhood_Home.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_Jennings_Bryan_Boyhood_Home.jpg', '2026-12-31', 'pin+name'),
+ 'centralia-commercial-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Downtown_Centralia_IL_1.jpg/960px-Downtown_Centralia_IL_1.jpg', 900, 533, 'Jon Platek', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Downtown_Centralia_IL_1.jpg', '2026-12-31', 'name'),
+ 'city-hall-block-salem-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Salem_City_Hall_%28Salem%2C_Illinois%29.jpg/960px-Salem_City_Hall_%28Salem%2C_Illinois%29.jpg', 900, 1350, 'pasa47', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Salem_City_Hall_(Salem,_Illinois).jpg', '2026-12-31', 'pin+name'),
+ 'coca-cola-bottling-plant-centralia':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'farmhouse-1847-odin-il':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'first-state-bank-patoka':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'harlan-tomb-kinmundy':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'illinois-central-water-tower-kinmundy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/IL_Central_RR_Water_Tower%2C_Kinmundy.jpg/960px-IL_Central_RR_Water_Tower%2C_Kinmundy.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:IL_Central_RR_Water_Tower,_Kinmundy.jpg', '2026-12-31', 'pin+name'),
+ 'mcmackin-building-salem-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/McMackin_Building_-_Salem%2C_Illinois.jpg/960px-McMackin_Building_-_Salem%2C_Illinois.jpg', 900, 900, 'pasa47', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:McMackin_Building_-_Salem,_Illinois.jpg', '2026-12-31', 'pin'),
+ 'methodist-church-salem-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Methodist_Episcopal_Church_%28Salem%2C_Illinois%29.jpg/960px-Methodist_Episcopal_Church_%28Salem%2C_Illinois%29.jpg', 900, 474, 'Quentin Melson', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Methodist_Episcopal_Church_(Salem,_Illinois).jpg', '2026-12-31', 'pin+name'),
+ 'prairie-house-240-n-lincoln-centralia':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'queen-anne-house-404-w-broadway-centralia':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'rohrbough-house-kinmundy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Calendar_Rohrbough_House.jpg/960px-Calendar_Rohrbough_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Calendar_Rohrbough_House.jpg', '2026-12-31', 'pin+name'),
+ 'salem-depot-il':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'salem-theater-il':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Salem_Theater.jpg/960px-Salem_Theater.jpg', 900, 600, 'pasa47', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Salem_Theater.jpg', '2026-12-31', 'pin+name'),
+ 'second-empire-house-416-marion-salem':('', '2026-12-31', 'no picture of this place among those found', 3),
+ 'sentinel-building-centralia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sentinel_Building%2C_Centralia%2C_Illinois_LCCN2017707047.tif/lossy-page1-960px-Sentinel_Building%2C_Centralia%2C_Illinois_LCCN2017707047.tif.jpg', 900, 630, 'John Margolies', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sentinel_Building,_Centralia,_Illinois_LCCN2017707047.tif', '2026-12-31', 'name'),
+ 'st-marys-church-centralia':('', '2026-12-31', 'no picture of this place among those found', 3),
+}
