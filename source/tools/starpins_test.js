@@ -85,7 +85,11 @@ const { chromium } = require('playwright');
   await p.evaluate(()=>window.__atlasDotsTest.shut()); await p.waitForTimeout(500);
   // ---- 5b. a larger pin is a larger thing to tap ----
   // each spot is found afresh on a view just set, because opening a place may move the map
-  const spot=async kind=>{ let f=null; for(const v of [HUD,[43.9,-74.4],[44.8,-69.2],[43.0,-107.5],[39.5,-116.5]]){ await p.evaluate(()=>window.__atlasDotsTest.shut()); await p.waitForTimeout(300); await view(v[0],v[1],7); s=await st(); f=await find(kind); if(f) break; } return f; };      /* the Hudson valley first; a crowded view may hold no clear spot, so then the Adirondacks, Maine, Wyoming, Nevada */
+  /* The Hudson valley first; a crowded view may hold no clear spot, so then the Adirondacks, Maine, Wyoming, Nevada. Which pins are larger
+     changes whenever the stars do (on December 30, 2026 the first guess lost its bonuses, and none of those five views had a dot at the
+     right distance from a larger pin any more): seven more views follow, and then all twelve again one step closer. */
+  const VIEWS=[HUD,[43.9,-74.4],[44.8,-69.2],[43.0,-107.5],[39.5,-116.5],[40.0,-75.6],[42.3,-71.8],[41.6,-72.7],[39.3,-76.8],[40.4,-82.9],[38.0,-84.5],[44.0,-72.7]];
+  const spot=async kind=>{ let f=null; for(const z of [7,8]){ for(const v of VIEWS){ await p.evaluate(()=>window.__atlasDotsTest.shut()); await p.waitForTimeout(300); await view(v[0],v[1],z); s=await st(); f=await find(kind); if(f) break; } if(f) break; } return f; };
   const find=kind=>p.evaluate(kind=>{ const d=window.__atlasDots(), r=window.__atlasMap.getContainer().getBoundingClientRect(), H=Math.hypot;
       const P=d.pts.filter(q=>q[1]>40&&q[1]<r.width-40&&q[2]>140&&q[2]<r.height-180), big=P.filter(q=>q[3]>0), low=P.filter(q=>!q[3]);
       for(const b of big){ const h=b[3]/2;

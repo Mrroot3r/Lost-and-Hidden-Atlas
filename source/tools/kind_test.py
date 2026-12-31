@@ -133,7 +133,8 @@ ok('the catch-alls are still the three they were: a bridge, a mill or a church i
 import agerule as _A, starrule as _ST
 ok('a covered bridge is still let through the year line, by its kind or by its name',_A.stays({'cat':'cbridge','name':'Smith Bridge','st':'standing'})=='covered bridge' and _A.stays({'cat':'bridge','name':'Smith Covered Bridge','st':'standing'})=='covered bridge' and _A.stays({'cat':'bridge','name':'Smith Bridge','st':'standing'})=='',[_A.stays({'cat':'cbridge','name':'Smith Bridge','st':'standing'}),_A.stays({'cat':'bridge','name':'Smith Bridge','st':'standing'})])
 _p=lambda cat:{'name':'Smith Works','cat':cat,'st':'standing','story':'','hook':'','look':''}
-ok('a mill, a mine and a brewery get the first guess at their stars that the works they were among get',_ST.first(_p('mill'))==_ST.first(_p('industry')) and _ST.first(_p('mine'))==_ST.first(_p('industry')) and _ST.first(_p('brewery'))==_ST.first(_p('industry')),[_ST.first(_p(c)) for c in ('industry','mill','mine','brewery')])
+# A plain mill is a 2 since December 30, 2026 (the owner's ratings: "most covered bridges and mills"; MORE in starrule.py leaves mills out), so a mill no longer gets what the works get.
+ok('a mine and a brewery get the first guess at their stars that the works they were among get, and a plain mill gets a 2',_ST.first(_p('mine'))==_ST.first(_p('industry')) and _ST.first(_p('brewery'))==_ST.first(_p('industry')) and _ST.first(_p('mill'))==2,[_ST.first(_p(c)) for c in ('industry','mill','mine','brewery')])
 
 # ---- kept as a fact ----
 ok('the fact "kind" takes a kind on the list and nothing else',R.clean('kind','library')=='library' and R.clean('kind','civic')=='civic' and R.clean('kind','Library')=='library' and R.clean('kind','castle') is None,sorted(R.KEYS))
