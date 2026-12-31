@@ -2874,3 +2874,4 @@ skip il:94000974 20261231T075758 84d9 gone Railway_Express_Agency_building_in_Ma
 skip il:11000030 20261231T075801 84d9 notwanted Roytek_House,_a_1950_Modern_Movement_ranch_house
 skip il:100002149 20261231T075804 84d9 notwanted Burgess-Osborne_Auditorium,_1953,_mid-century_modern
 skip il:00000952 20261231T075939 3102 gone Clarksburg_Schoolhouse:_nothing_stands_at_the_spot_or_nearby_on_the_2025_state_aerial
+released 20261231T071045 3102
