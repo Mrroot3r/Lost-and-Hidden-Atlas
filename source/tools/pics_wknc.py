@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'aux-sable-creek-aqueduct':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/SR_P5130009_AuSable_Aqueduct.jpg/960px-SR_P5130009_AuSable_Aqueduct.jpg', 900, 675, 'Chris Light (talk)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:SR_P5130009_AuSable_Aqueduct.jpg', '2026-12-31', 'pin'),
+ 'aux-sable-lock-8':('https://upload.wikimedia.org/wikipedia/commons/f/fe/SR_Locktender_house_AuSable_Aqueduct.jpg', 900, 675, 'Chris Light (talk)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:SR_Locktender_house_AuSable_Aqueduct.jpg', '2026-12-31', 'pin'),
+ 'coleman-hardware-building-morris':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Coleman_Hardware_Company_Building.jpg/960px-Coleman_Hardware_Company_Building.jpg', 900, 409, 'Teemu08', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Coleman_Hardware_Company_Building.jpg', '2026-12-31', 'pin+name'),
+ 'congregational-church-morris':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dresden-island-lock-and-dam':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/VIEW_OF_DOWNSTREAM_SIDE_OF_DAM._LOOKING_NORTH_NORTHEAST._-_Illinois_Waterway%2C_Dresden_Island_Lock_and_Dam_%2C_7521_North_Lock_Road%2C_Channahon%2C_Will_County%2C_IL_HAER_IL-164-F-15.tif/lossy-page1-960px-thumbnail.tif.jpg', 900, 730, 'Brian Grogan', 'Public domain', 'https://commons.wikimedia.org/wiki/File:VIEW_OF_DOWNSTREAM_SIDE_OF_DAM._LOOKING_NORTH_NORTHEAST._-_Illinois_Waterway,_Dresden_Island_Lock_and_Dam_,_7521_North_Lock_Road,_Channahon,_Will_County,_IL_HAER_IL-164-F-15.tif', '2026-12-31', 'category'),
+ 'gardner-two-cell-jail':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Mayor_Mike_Serena_in_the_Gardner%2C_Illinois_historic_two-celled_jail_%2831_May_2024%2C_1_of_2%29.tif/lossy-page1-960px-Mayor_Mike_Serena_in_the_Gardner%2C_Illinois_historic_two-celled_jail_%2831_May_2024%2C_1_of_2%29.tif.jpg', 900, 1199, 'Fourthords', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mayor_Mike_Serena_in_the_Gardner,_Illinois_historic_two-celled_jail_(31_May_2024,_1_of_2).tif', '2026-12-31', 'pin+name'),
+ 'gebhard-brewery-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+ 'interurban-depot-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+ 'interurban-station-minooka':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'morris-canal-truss-bridge':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'morris-downtown-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Morris%2C_IL_1.jpg/960px-Morris%2C_IL_1.jpg', 900, 600, 'TCP04', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Morris,_IL_1.jpg', '2026-12-31', 'pin+name'),
+ 'morris-post-office':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Morris%2C_IL_2.jpg/960px-Morris%2C_IL_2.jpg', 900, 600, 'TCP04', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Morris,_IL_2.jpg', '2026-12-31', 'pin+name'),
+ 'rock-island-depot-morris':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Chicago%2C_Rock_Island_%26_Pacific_Railroad_Station_%287395454922%29.jpg/960px-Chicago%2C_Rock_Island_%26_Pacific_Railroad_Station_%287395454922%29.jpg', 900, 487, 'Teemu008 from Palatine, Illinois', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Chicago,_Rock_Island_%26_Pacific_Railroad_Station_(7395454922).jpg', '2026-12-31', 'pin'),
+ 'rutherford-mule-barn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rutherford_mule_barn%2C_Minooka_IL%2C_on_the_Illinois_%26_Michigan_Canal.jpg/960px-Rutherford_mule_barn%2C_Minooka_IL%2C_on_the_Illinois_%26_Michigan_Canal.jpg', 900, 600, 'Cnkaufmann', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Rutherford_mule_barn,_Minooka_IL,_on_the_Illinois_%26_Michigan_Canal.jpg', '2026-12-31', 'pin+name'),
+ 'sanford-house-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+ 'staely-house-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+ 'stratton-ray-house-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+ 'turret-house-calhoun-morris':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'turret-house-fremont-morris':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'turret-house-jefferson-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+ 'turret-house-west-main-morris':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'washington-house-hotel-morris':('', '2026-12-31', 'looked: no candidate shows this building', 3),
+}
