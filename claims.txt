@@ -3084,3 +3084,4 @@ skip ia:98000501 20261231T223644 b35b gone Partly_collapsed_in_March_2025;_demol
 skip ia:12000246 20261231T223923 b35b gone Former_VA_campus_cleared;_USDA_aerial_of_August_2025_shows_the_hospital_buildings_gone
 skip ia:86001430 20261231T224212 676f gone No_round_barn_at_the_point_or_within_300_m_on_the_September_2025_USDA_aerial
 skip ia:86001429 20261231T224216 676f gone Wikipedia's_county_list_says_it_no_longer_exists
+skip ia:78001221 20261231T224219 676f notwanted Alvin_Miller_House_is_a_1951-52_Usonian_house,_post-war_modern
