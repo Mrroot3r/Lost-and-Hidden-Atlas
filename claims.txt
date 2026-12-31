@@ -2962,3 +2962,4 @@ il:union 20261231T130226 adc3
 skip il:83000317 20261231T131046 a080 gone Peeples_Houses:_an_empty_lot;_a_2016_Wikimedia_Commons_photo_description_says_the_houses_are_demolished
 released 20261231T115354 33b2
 released 20261231T115426 a080
+skip il:76000730 20261231T131634 adc3 gone Willard_House,_608_S_Main,_Anna:_a_large_flat-roofed_modern_building_covers_the_address_on_the_2025_state_aerial
