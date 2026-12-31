@@ -3102,3 +3102,4 @@ ia:madison 20261231T231141 c320
 ia:story 20261231T231146 9316
 released 20261231T222248 b35b
 ia:jasper 20261231T231958 47c5
+skip ia:08001250 20261231T232740 622f gone Herring_Hotel:_the_corner_of_8th_Avenue_and_13th_Street_is_a_bare_lot_on_the_October_2025_aerial;_the_building_shows_on_earlier_ones
