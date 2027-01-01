@@ -1,0 +1,21 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bedstemors-house-elk-horn':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'chris-larsen-house-elk-horn':('', '2027-01-01', 'street views of Elk Horn that do not show this house', 3),
+ 'chris-poldberg-farmstead':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'danish-windmill-elk-horn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Elk_Horn_Iowa_Windmill.JPG/960px-Elk_Horn_Iowa_Windmill.JPG', 900, 1200, 'Smallbones', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Elk_Horn_Iowa_Windmill.JPG', '2027-01-01', 'name'),
+ 'floral-hall-harlan':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Floral_Hall.jpg/960px-Floral_Hall.jpg', 900, 577, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Floral_Hall.jpg', '2027-01-01', 'pin'),
+ 'george-rewerts-house-defiance':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/GEORGE_Rewerts_House.jpg/960px-GEORGE_Rewerts_House.jpg', 900, 670, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:GEORGE_Rewerts_House.jpg', '2027-01-01', 'pin+name'),
+ 'indian-creek-bridge-305155-shelby':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'irwin-consolidated-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Shelby_County%2C_Iowa._The_general_attitude_in_this_community_about_education_is_that_every_child_shou_._._._-_NARA_-_522345.jpg/960px-Shelby_County%2C_Iowa._The_general_attitude_in_this_community_about_education_is_that_every_child_shou_._._._-_NARA_-_522345.jpg', 900, 731, 'Irving Rusinow', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Shelby_County,_Iowa._The_general_attitude_in_this_community_about_education_is_that_every_child_shou_._._._-_NARA_-_522345.jpg', '2027-01-01', 'pin+name'),
+ 'longs-opera-house-harlan':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Harlan_Theatre%2C_Harlan%2C_IA.jpg/960px-Harlan_Theatre%2C_Harlan%2C_IA.jpg', 900, 600, 'TheCatalyst31', 'CC0', 'https://commons.wikimedia.org/wiki/File:Harlan_Theatre,_Harlan,_IA.jpg', '2027-01-01', 'name'),
+ 'nishnabotna-bridge-306220-shelby':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'nishnabotna-bridge-306270-shelby':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shelby-consolidated-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shelby_Consolidated_School_Shelby_Co_Iowa_east_and_north_elevations.jpg/960px-Shelby_Consolidated_School_Shelby_Co_Iowa_east_and_north_elevations.jpg', 900, 600, 'SharonPapierdreams', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Shelby_Consolidated_School_Shelby_Co_Iowa_east_and_north_elevations.jpg', '2027-01-01', 'pin+name'),
+ 'shelby-county-museum-cabins-harlan':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-boniface-church-westphalia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/St._Boniface_Catholic_Church_%28Westphalia%2CIowa%29.jpg/960px-St._Boniface_Catholic_Church_%28Westphalia%2CIowa%29.jpg', 900, 1511, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St._Boniface_Catholic_Church_(Westphalia,Iowa).jpg', '2027-01-01', 'pin+name'),
+ 'st-joseph-church-earling':('', '2027-01-01', 'only churches in other countries offered', 3),
+ 'st-marys-church-panama':('', '2027-01-01', 'post office and churches elsewhere only', 3),
+ 'st-pauls-episcopal-harlan':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/St._Paul_Episcopal_Church_%28Harlan%2C_Iowa%29.jpg/960px-St._Paul_Episcopal_Church_%28Harlan%2C_Iowa%29.jpg', 900, 601, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St._Paul_Episcopal_Church_(Harlan,_Iowa).jpg', '2027-01-01', 'name'),
+}
