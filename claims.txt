@@ -3391,3 +3391,4 @@ released 20270101T094115 6453
 tn:monroe 20270101T102006 b083
 tn:sevier 20270101T102239 1c50
 released 20270101T094806 b719
+skip tn:82003967 20270101T103737 1fc1 nosource Shule_barn:_no_barn_of_the_listed_66_by_40_foot_size_seen_at_the_Register_point_on_the_state_leaf-off_aerial;_a_smaller_rusty-roofed_buildin
