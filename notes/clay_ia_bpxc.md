@@ -18,7 +18,7 @@ Places you read about and could not finish. One row each; delete the example row
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Christian Kirchner House | Peterson, IA (Kirchner Park) | Restored frame house, the town's first; state survey year 1867 | Which building in the park it is |
+| Christian Kirchner House | Peterson, IA (Kirchner Park) | Restored frame house, the town's first; state survey year 1867 | Which building in the park it is (maybe the house with two chimneys north of the school; not confirmed) |
 | Milwaukee Road depot | Spencer, IA (43.14427, -95.14503) | State survey: 1879, 705 Grand Avenue | No depot seen on the 2025 aerial |
 | St. Stephen's Episcopal Church | Spencer, IA (43.13770, -95.14521) | State survey: 1897, 24 W Park Street | No church recognised at the point |
 | Clay County Jail | Spencer, IA (43.14176, -95.14624) | State survey: 1938, 409 1st Avenue | No building seen at the point |
