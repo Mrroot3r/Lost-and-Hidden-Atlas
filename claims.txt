@@ -3464,3 +3464,4 @@ skip tn:72001231 20270101T133206 5b66 gone Graham-Parkey_House:_the_Claiborne_Pr
 released 20270101T123014 d9bc
 skip tn:80003832 20270101T134133 98bb onatlas the_district's_notable_houses_are_on_the_Atlas_one_by_one
 skip tn:09000534 20270101T134138 98bb onatlas district_additions:_church_and_houses_on_the_Atlas_one_by_one
+skip tn:93001153 20270101T134142 98bb onatlas a_two-building_district_addition_beside_the_Ross_House;_covered_by_the_district_houses_on_the_Atlas
