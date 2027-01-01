@@ -3588,3 +3588,4 @@ nc:wake 20270101T182635 92d7
 skip tn:82004027 20270101T183855 af0a gone MacPherson_House:_only_a_bare_field_at_its_point_on_the_state_leaf-off_aerial
 skip tn:82004019 20270101T183859 af0a gone Feezell_Barn:_pine_plantation_at_its_point_on_the_state_leaf-off_aerial
 skip tn:82003996 20270101T183903 af0a gone Buchanan_House:_empty_lot_at_its_address_on_the_state_leaf-off_aerial
+released 20270101T175817 af0a
