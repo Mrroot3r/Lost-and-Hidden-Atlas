@@ -1,0 +1,20 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'akron-opera-house-akron':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/AkronIA_OperaHouse.jpg/960px-AkronIA_OperaHouse.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:AkronIA_OperaHouse.jpg', '2027-01-01', 'pin+name'),
+ 'le-mars-armory':('', '2027-01-01', 'car show pictures, not the armory', 3),
+ 'le-mars-downtown-historic-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/LeMarsIA_Downtown.jpg/960px-LeMarsIA_Downtown.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:LeMarsIA_Downtown.jpg', '2027-01-01', 'pin+name'),
+ 'le-mars-municipal-park-stone-buildings':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/LeMarsIA_MunicipalPark3.jpg/960px-LeMarsIA_MunicipalPark3.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:LeMarsIA_MunicipalPark3.jpg', '2027-01-01', 'name'),
+ 'melbourne-church-merrill':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-central-high-school-le-mars':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/LeMarsIA_LeMarsCentralHighSchool.jpg/960px-LeMarsIA_LeMarsCentralHighSchool.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:LeMarsIA_LeMarsCentralHighSchool.jpg', '2027-01-01', 'pin'),
+ 'old-post-office-le-mars':('', '2027-01-01', 'car show pictures, not the post office', 3),
+ 'royal-theatre-le-mars':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Royal_Theater%2C_Central_Avenue%2C_Le_Mars%2C_Iowa_LCCN2017703157.tif/lossy-page1-960px-Royal_Theater%2C_Central_Avenue%2C_Le_Mars%2C_Iowa_LCCN2017703157.tif.jpg', 900, 614, 'John Margolies', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Royal_Theater,_Central_Avenue,_Le_Mars,_Iowa_LCCN2017703157.tif', '2027-01-01', 'loose'),
+ 'sacred-heart-hospital-le-mars':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/LeMarsIA_FormerSacredHeartHospital.jpg/960px-LeMarsIA_FormerSacredHeartHospital.jpg', 900, 598, 'Magicpiano', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:LeMarsIA_FormerSacredHeartHospital.jpg', '2027-01-01', 'pin'),
+ 'st-georges-episcopal-church-le-mars':('', '2027-01-01', 'none of the candidates is this church', 3),
+ 'st-marys-church-remsen':('', '2027-01-01', 'none shows this church', 3),
+ 'st-michaels-church-kingsley':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/St._Michael%27s_Catholic_Church_in_Kingsley%2C_Iowa.jpg/960px-St._Michael%27s_Catholic_Church_in_Kingsley%2C_Iowa.jpg', 900, 675, 'SL93', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St._Michael%27s_Catholic_Church_in_Kingsley,_Iowa.jpg', '2027-01-01', 'name'),
+ 'st-pauls-lutheran-church-johnson-township':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Saint_Paul_Church_-_55645373886.jpg/960px-Saint_Paul_Church_-_55645373886.jpg', 900, 700, 'George Neat', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Saint_Paul_Church_-_55645373886.jpg', '2027-01-01', 'loose'),
+ 'united-methodist-church-kingsley':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/United_Methodist_Church_in_Kingsley%2C_Iowa.jpg/960px-United_Methodist_Church_in_Kingsley%2C_Iowa.jpg', 900, 675, 'SL93', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:United_Methodist_Church_in_Kingsley,_Iowa.jpg', '2027-01-01', 'name'),
+ 'west-branch-floyd-river-truss-bridge-le-mars':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'white-house-bathing-palace-le-mars':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
