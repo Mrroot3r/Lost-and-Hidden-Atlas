@@ -1,0 +1,10 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'corydon-post-office-ia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Post_office_in_Corydon%2C_Iowa.jpg/960px-Post_office_in_Corydon%2C_Iowa.jpg', 900, 600, 'Goematus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Post_office_in_Corydon,_Iowa.jpg', '2027-01-01', 'name'),
+ 'hotel-rea-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hotel_Rea_in_Corydon_Iowa.jpg/960px-Hotel_Rea_in_Corydon_Iowa.jpg', 900, 622, 'Jeff the quiet', 'CC0', 'https://commons.wikimedia.org/wiki/File:Hotel_Rea_in_Corydon_Iowa.jpg', '2027-01-01', 'name'),
+ 'madges-cafe-millerton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/MadgesCafeMillertonIowa.jpg/960px-MadgesCafeMillertonIowa.jpg', 900, 675, 'PopePompus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:MadgesCafeMillertonIowa.jpg', '2027-01-01', 'name'),
+ 'miles-log-cabin-corydon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Miles_Log_Cabin_1853_P6070897.jpg/960px-Miles_Log_Cabin_1853_P6070897.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Miles_Log_Cabin_1853_P6070897.jpg', '2027-01-01', 'name'),
+ 'pleasant-hill-school-lineville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/LinevilleIowaLittleRedSchoolhouse.jpg/960px-LinevilleIowaLittleRedSchoolhouse.jpg', 900, 675, 'PopePompus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:LinevilleIowaLittleRedSchoolhouse.jpg', '2027-01-01', 'name'),
+ 'sewal-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/SewalChurchWayneCoIA.jpg/960px-SewalChurchWayneCoIA.jpg', 900, 675, 'SamuelNelsonGISP', 'CC0', 'https://commons.wikimedia.org/wiki/File:SewalChurchWayneCoIA.jpg', '2027-01-01', 'pin+name'),
+}
