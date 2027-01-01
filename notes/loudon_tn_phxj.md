@@ -6,8 +6,8 @@ the Register records and nomination forms, the City of Lenoir City's museum page
 Tennessee Civil War Trails marker on HMdb, a 2019 Daily Times story and Wikipedia. 18 have a Commons photo (mostly Brian
 Stansberry, 2009, so the condition shown is that old). The state survey was not used.
 
-Not checked: the Cannon-Calloway House is placed on the large house at the Calloway Road address, 320 m south of the
-Register point, with no photograph to confirm it. Whether the McCollum farm's outbuildings still stand. Whether the Pond
+Not checked: the Cannon-Calloway House is placed on the large house on Calloway Road, 320 m south of the Register
+point, beside the Canon-Calloway dairy barn of the state survey (LD-69); no photograph was found to confirm it. Whether the McCollum farm's outbuildings still stand. Whether the Pond
 Creek Mill still grinds. Today's tenants of the Carmichael Inn and the Orme Wilson storehouse. Ownership of the Bowman
 House ground (mapped as TVA land).
 
