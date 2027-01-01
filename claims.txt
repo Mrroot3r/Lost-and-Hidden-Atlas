@@ -3208,3 +3208,4 @@ released 20270101T021307 8518
 skip ia:86001471 20270101T025643 c2ea gone only_the_silo_left_on_2023-2025_aerials
 ia:audubon 20270101T025940 e38b
 released 20270101T022627 c2ea
+skip ia:83000397 20270101T030403 c7d5 onatlas emmetsburg-carnegie-library-ia
