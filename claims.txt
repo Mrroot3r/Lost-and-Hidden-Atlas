@@ -3191,3 +3191,4 @@ released 20270101T014113 2c2c
 ia:union 20270101T022457 2fe3
 ia:ringgold 20270101T022627 c2ea
 skip ia:90001209 20270101T023109 bcea onatlas lake-city-carnegie-library-ia
+skip ia:86001433 20270101T023443 8518 gone Octagon_barn_in_Richland_Township:_no_octagonal_building_on_the_farm_on_the_2011_to_2025_aerials,_and_the_Dale_Travis_round_barn_list_marks_
