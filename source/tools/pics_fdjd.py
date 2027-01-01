@@ -1,0 +1,11 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alamo-courthouse-square-stores-alamo':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Alamo-courthouse-square-southeast-tn.jpg/960px-Alamo-courthouse-square-southeast-tn.jpg', 900, 652, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Alamo-courthouse-square-southeast-tn.jpg', '2027-01-01', 'loose'),
+ 'bank-of-alamo-alamo':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Alamo-Bank-tn.jpg/960px-Alamo-Bank-tn.jpg', 900, 675, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Alamo-Bank-tn.jpg', '2027-01-01', 'name'),
+ 'bells-main-street-bells':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Bells-Main-St-tn.jpg/960px-Bells-Main-St-tn.jpg', 900, 600, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Bells-Main-St-tn.jpg', '2027-01-01', 'loose'),
+ 'crockett-county-courthouse-alamo':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Alamo-Crockett-County-Courthouse-tn.jpg/960px-Alamo-Crockett-County-Courthouse-tn.jpg', 900, 598, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Alamo-Crockett-County-Courthouse-tn.jpg', '2027-01-01', 'name'),
+ 'fruitvale-historic-district':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'green-frog-farm-bells':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Green_Frog_Village_Bells_TN_26_Church.jpg/960px-Green_Frog_Village_Bells_TN_26_Church.jpg', 900, 675, 'Thomas R Machnitzki', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Green_Frog_Village_Bells_TN_26_Church.jpg', '2027-01-01', 'loose'),
+ 'maury-city-first-street-maury-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Maury-City-1st-St-W-tn.jpg/960px-Maury-City-1st-St-W-tn.jpg', 900, 600, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Maury-City-1st-St-W-tn.jpg', '2027-01-01', 'loose'),
+}
