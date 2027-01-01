@@ -22,3 +22,5 @@ Mapleton's city pages and county history pages. Not visited; insides not checked
   carry a wrong position (all at Onawa), so find them by name.
 - mapleton.com pages (museum, Ring House, history) and iagenweb.org/monona read with page.py.
   siouxcityjournal.com answered 429 and iowabackroads.com HTTP 500 (left alone).
+
+- Lead, not added: Young & Aldrich Ranch near Rodney (67-00103 stone house, 67-00104 stone cook house, both 1880 in the inventory). The house point falls on a bare farm lane and the air cannot show which building in the yard (about 42.1946,-95.9187) is stone. Needs a ground photo. Private working farm.

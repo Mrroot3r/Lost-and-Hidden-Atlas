@@ -120,13 +120,6 @@ N('ring-house-mapleton','William Ring House','Mapleton','ia','house','standing',
   'Owned by the City of Mapleton, on North Sixth Street. Tours are by appointment or for special events; the city page gives the number.',
   [L('City of Mapleton: the William Ring House','https://www.mapleton.com/tourism.asp?key=6'),SI('67-00178')],
   stars=2,brick='no',hours='By appointment'),
-N('young-aldrich-ranch-rodney','Young & Aldrich Ranch house','Rodney','ia','farm','standing',42.19459,-95.91869,'exact','view','drive','','1880',
-  'A ranch headquarters near Rodney. The state inventory records a stone ranch house and a stone cook house here, both dated 1880, and a later barn.',
-  'A house in a farmyard behind trees. How much of the stonework can be seen from the road was not checked.',
-  'Stone ranch buildings are rare in this county.',
-  'A private working farm. Look from the road only and do not go up the lane.',
-  [SI('67-00103'),SI('67-00104')],
-  stars=2,brick='no',conf='mixed'),
 ]
 PIN_NOTES={
  'newell-whiting-house-onawa':'Address point for 1106 Iowa Avenue; the house with its cupola shows there on the August 2025 aerial.',
@@ -145,5 +138,4 @@ PIN_NOTES={
  'dane-hall-turin':'Inventory point, moved a few metres north onto the long white roof on the April 2025 aerial.',
  'congregational-church-whiting':'Inventory point, on the church roof on the July 2023 aerial.',
  'ring-house-mapleton':'Address point for 104 North Sixth Street, on a small front-gabled house like the city photograph.',
- 'young-aldrich-ranch-rodney':'Set on the house in the farmyard on the April 2025 aerial, beside the inventory point for the cook house.',
 }
