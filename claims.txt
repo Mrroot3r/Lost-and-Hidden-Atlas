@@ -3129,3 +3129,4 @@ ia:poweshiek 20270101T000907 dce8
 skip ia:98000517 20270101T001942 b4f1 gone Alden_Bridge:_the_federal_bridge_inventory_has_a_2023_bridge_on_Main_St,_and_the_2025_aerial_shows_it
 skip ia:98000516 20270101T001945 b4f1 gone Iowa_Falls_(Oak_Street)_Bridge:_replaced_by_the_2011_US_65_arch_(federal_bridge_inventory,_2025_aerial)
 skip ia:14000971 20270101T001949 b4f1 notwanted Kurtz_Lustron_house:_post-war_prefab,_after_the_1945_line
+released 20261231T234401 6816
