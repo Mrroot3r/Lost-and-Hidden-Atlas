@@ -3443,3 +3443,4 @@ tn:lawrence 20270101T123014 d9bc
 tn:putnam 20270101T123258 f146
 skip tn:85001490 20270101T124057 0e4c gone Union_Central_School:_the_county's_Register_list_on_Wikipedia_says_demolished_and_removed_from_the_Register_in_2024;_no_building_on_a_2025_a
 skip tn:100002750 20270101T124102 0e4c notwanted Booker_T._Motel:_a_plain_concrete-block_motel_of_the_1950s,_after_the_year_line
+skip tn:99001369 20270101T124107 0e4c notwanted Skullbone_Store:_a_1948_concrete-block_store,_after_the_year_line
