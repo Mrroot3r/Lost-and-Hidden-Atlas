@@ -3199,3 +3199,4 @@ released 20270101T015955 bcea
 skip ia:93000654 20270101T024104 b799 notwanted Dau_House,_Algona,_1937:_the_form_calls_it_Art_Moderne_and_International_Style,_a_flat-roofed_modern_house
 ia:decatur 20270101T024351 46b1
 ia:paloalto 20270101T024419 c7d5
+released 20270101T020237 b799
