@@ -3509,3 +3509,4 @@ tn:morgan 20270101T151301 1852
 released 20270101T143614 c0fa
 tn:dyer 20270101T151834 3868
 released 20270101T143808 ad2d
+skip tn:100009096 20270101T152959 3868 notwanted Bruce_High_School:_the_standing_building_is_of_1951_and_later,_after_the_year_line,_per_its_nomination
