@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'broyles-mercantile-broylesville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Broyles-Mercantile-building-tn1.jpg/960px-Broyles-Mercantile-building-tn1.jpg', 900, 599, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Broyles-Mercantile-building-tn1.jpg', '2027-01-01', 'loose'),
+ 'ccandco-railroad-station-johnson-city':('', '2027-01-01', 'Commons has no picture of this building', 3),
+ 'central-christian-church-jonesborough':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Jonesborough-central-church1.jpg/960px-Jonesborough-central-church1.jpg', 900, 655, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Jonesborough-central-church1.jpg', '2027-01-01', 'name'),
+ 'colonel-george-gillespie-house-limestone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Col._George_Gillespie_House.jpg/960px-Col._George_Gillespie_House.jpg', 900, 555, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Col._George_Gillespie_House.jpg', '2027-01-01', 'loose'),
+ 'devault-tavern-jonesborough':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/DeVault-Tavern.jpg/960px-DeVault-Tavern.jpg', 900, 675, 'Steven C. Price', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:DeVault-Tavern.jpg', '2027-01-01', 'pin'),
+ 'embree-stone-house-telford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Embree_House.jpg/960px-Embree_House.jpg', 900, 620, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Embree_House.jpg', '2027-01-01', 'loose'),
+ 'johnson-city-post-office-ashe-street':('', '2027-01-01', 'Commons has no picture of this building', 3),
+ 'jonesborough-methodist-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jonesborough_UMC_Belltower.JPG/960px-Jonesborough_UMC_Belltower.JPG', 900, 1202, 'DrBrop77', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Jonesborough_UMC_Belltower.JPG', '2027-01-01', 'name'),
+ 'jonesborough-presbyterian-church':('', '2027-01-01', 'only Central Christian turned up', 3),
+ 'martin-kitzmiller-house-gray':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Martin_Kitzmiller_House.jpg/960px-Martin_Kitzmiller_House.jpg', 900, 672, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Martin_Kitzmiller_House.jpg', '2027-01-01', 'loose'),
+ 'michael-bashor-mill-broylesville':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'montrose-court-apartments-johnson-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Montrose_Court_Apartments.jpg/960px-Montrose_Court_Apartments.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Montrose_Court_Apartments.jpg', '2027-01-01', 'pin+name'),
+ 'mountain-home-chapel-johnson-city':('', '2027-01-01', 'Commons has no picture of this building', 3),
+ 'mountain-home-memorial-hall-johnson-city':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mountain-home-mess-hall-johnson-city':('', '2027-01-01', 'Commons has no picture of this building', 3),
+ 'peter-range-stone-house-johnson-city':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/1804_Peter_Range_house.jpg/960px-1804_Peter_Range_house.jpg', 900, 506, 'Boppertoad', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:1804_Peter_Range_house.jpg', '2027-01-01', 'pin+name'),
+ 'rees-hawley-house-jonesborough':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'salem-presbyterian-church-washington-college':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Salem-Presbyterian-Church-tn1.jpg/960px-Salem-Presbyterian-Church-tn1.jpg', 900, 638, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Salem-Presbyterian-Church-tn1.jpg', '2027-01-01', 'name'),
+ 'sulphur-springs-campground-jonesborough':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Sulphur-Springs.jpg/960px-Sulphur-Springs.jpg', 900, 600, 'Steven C. Price', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Sulphur-Springs.jpg', '2027-01-01', 'pin'),
+ 'thomas-telford-house-limestone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Thomas-Telford-House-tn1.jpg/960px-Thomas-Telford-House-tn1.jpg', 900, 638, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Thomas-Telford-House-tn1.jpg', '2027-01-01', 'loose'),
+ 'washington-county-courthouse-jonesborough':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Washington-county-courthouse-tn1.jpg/960px-Washington-county-courthouse-tn1.jpg', 900, 675, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Washington-county-courthouse-tn1.jpg', '2027-01-01', 'name'),
+}
