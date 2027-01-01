@@ -1,0 +1,22 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'chapel-on-the-hill-south-pittsburg':('', '2027-01-01', 'only other chapels were offered', 3),
+ 'christ-church-episcopal-south-pittsburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Christ-Church-South-Pittsburg-tn1.jpg/960px-Christ-Church-South-Pittsburg-tn1.jpg', 900, 598, 'Brian Stansberry', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Christ-Church-South-Pittsburg-tn1.jpg', '2027-01-01', 'name'),
+ 'cumberland-presbyterian-church-south-pittsburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'ebenezer-cumberland-presbyterian-church-jasper':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ebenezer_Cumberland_Presbyterian_Church_1.jpg/960px-Ebenezer_Cumberland_Presbyterian_Church_1.jpg', 900, 675, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ebenezer_Cumberland_Presbyterian_Church_1.jpg', '2027-01-01', 'category'),
+ 'first-national-bank-south-pittsburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/South-Pittsburg-City-Hall-tn1.jpg/960px-South-Pittsburg-City-Hall-tn1.jpg', 900, 653, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:South-Pittsburg-City-Hall-tn1.jpg', '2027-01-01', 'name'),
+ 'hales-bar-dam-powerhouse':('https://upload.wikimedia.org/wikipedia/commons/2/2b/Hales_Bar_Powerhouse.jpg', 900, 675, 'Dylan Maddox', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Hales_Bar_Powerhouse.jpg', '2027-01-01', 'loose'),
+ 'jasper-depot':('', '2027-01-01', 'only depots in other places were offered', 3),
+ 'ketners-mill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Ketner%27s_Mill_03.jpg/960px-Ketner%27s_Mill_03.jpg', 900, 675, 'MrNCg8r', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ketner%27s_Mill_03.jpg', '2027-01-01', 'pin'),
+ 'marion-county-courthouse-jasper':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Marion_Courthouse.jpg/960px-Marion_Courthouse.jpg', 900, 600, 'Tholcomb', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Marion_Courthouse.jpg', '2027-01-01', 'name'),
+ 'marion-post-62-south-pittsburg':('', '2027-01-01', "only neighbors' pictures were offered", 3),
+ 'mckendree-methodist-church-jasper':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'primitive-baptist-church-sweetens-cove':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Primitive_Baptist_Church%2C_Sweeten%27s_Cove%2C_TN.jpg/960px-Primitive_Baptist_Church%2C_Sweeten%27s_Cove%2C_TN.jpg', 900, 675, 'MrNCg8r', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Primitive_Baptist_Church,_Sweeten%27s_Cove,_TN.jpg', '2027-01-01', 'pin'),
+ 'princess-theatre-south-pittsburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/South-Pittsburg-NCF-Theatre-tn1.jpg/960px-South-Pittsburg-NCF-Theatre-tn1.jpg', 900, 644, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:South-Pittsburg-NCF-Theatre-tn1.jpg', '2027-01-01', 'name'),
+ 'richard-city-cement-village':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'richard-hardy-memorial-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Richard-Hardy-Memorial-School-tn1.jpg/960px-Richard-Hardy-Memorial-School-tn1.jpg', 900, 561, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Richard-Hardy-Memorial-School-tn1.jpg', '2027-01-01', 'name'),
+ 'ryemabee-monteagle':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/RyeMabee.JPG/960px-RyeMabee.JPG', 900, 545, 'Skye Marthaler', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:RyeMabee.JPG', '2027-01-01', 'pin'),
+ 'wesley-methodist-church-south-pittsburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'whitwell-cumberland-presbyterian-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Whitwell_Presbyterian_Church%2C_Whitwell%2C_TN.jpg/960px-Whitwell_Presbyterian_Church%2C_Whitwell%2C_TN.jpg', 900, 583, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Whitwell_Presbyterian_Church,_Whitwell,_TN.jpg', '2027-01-01', 'pin+name'),
+}
