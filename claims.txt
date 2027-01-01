@@ -3181,3 +3181,4 @@ ia:clarke 20270101T020041 5347
 ia:kossuth 20270101T020237 b799
 released 20270101T011646 dcb8
 ia:wayne 20270101T020726 9891
+skip ia:86001432 20270101T020756 ddb3 gone Wikipedia's_county_list_marks_the_Frantz_Round_Barn_demolished
