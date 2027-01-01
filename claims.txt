@@ -3156,3 +3156,4 @@ skip ia:95000362 20270101T011040 375d onatlas pilot-knob-entrance-portals
 skip ia:98000456 20270101T011131 db11 gone Goldfield_Bridge_taken_down_about_2004_and_replaced
 released 20270101T003456 0acb
 released 20270101T002535 375d
+released 20270101T003106 673a
