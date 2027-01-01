@@ -9,7 +9,6 @@ file: data_tn_fwdd.py
 Seventeen places in Johnson County, Tennessee (Mountain City, Shouns, Neva, Laurel Bloomery, Shady Valley): five farm, house and store listings on the National Register (read with tools/form.py), ten buildings from the Tennessee Historical Commission's architectural survey, the Heritage Hall theatre (county chamber page) and the Backbone Rock road tunnel (HMdb marker page). Pins are address points, mapped buildings or survey points, each looked at on the state's leaf-off aerial. Not checked: anything on the ground, hours (none found), present use and owners, and what is left of the farm outbuildings named by forms and the survey (surveyed about 1990 and 2001). Only three places have pictures; the rest are rated from descriptions and the aerial. The Stoffel Hardware picture was matched as the three-story brick store at the Church and Main Street corner, which the picture's own caption does not name. The Bruce Rhea House (listing 73001799) is demolished and set aside. The 1959 county courthouse is modern and was left out.
 
 ## Leads
-Places you read about and could not finish. One row each; delete the example row. Leave the table header.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
