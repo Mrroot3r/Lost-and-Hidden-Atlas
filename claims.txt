@@ -3414,3 +3414,4 @@ skip tn:100001465 20270101T111027 f607 notwanted Tims_Ford_dam_and_powerhouse,_1
 released 20270101T104003 f607
 tn:hardeman 20270101T112251 2400
 released 20270101T104805 5afc
+skip tn:91001108 20270101T113905 3c20 gone Luther_Brannon_House_demolished_2021,_site_is_a_parking_lot
