@@ -3146,3 +3146,4 @@ ia:grundy 20270101T003456 0acb
 ia:hamilton 20270101T003532 a4ac
 released 20261231T235229 4b07
 ia:tama 20270101T004733 423a
+skip ia:13000069 20270101T005153 dce8 notwanted Farmers_Mutual_Reinsurance_building:_1951-57_modern,_post-war
