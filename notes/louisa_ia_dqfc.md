@@ -1,8 +1,9 @@
 # louisa_ia_dqfc: Louisa County, Iowa (January 1, 2027)
 
+## What this batch is
 19 places: all 7 Register listings the Atlas lacked, plus inventory and county-history finds (prefix 58-).
 
-## Not checked
+Not checked:
 - Nothing seen on the ground. Bethel School ruin: known only from the inventory (58-00018, stone, 1855) and aerials (roofless walls, September 2025); who owns the field and whether the lane is public are unknown.
 - County Line Bridge: abandoned, deck unsafe by a 2015 photo caption; the road to it may be private.
 - Mellinger Library, Fairview Church: no Register form online. Hours unknown for the library and the Columbus Junction museum. Heritage Center pages give different days.
