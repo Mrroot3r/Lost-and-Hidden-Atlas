@@ -8,7 +8,7 @@ file: data_tama_ia_actp.py
 ## What this batch is
 Tama County's first full batch. Eight places come from National Register records and nominations, the rest from the
 county travel guide, the 2017 Czech Trail brochure, local newspaper histories, the Iowa site inventory and the federal
-bridge inventory. Eight places have a Commons picture. Every pin was looked at on a 2024 or 2025 aerial. Not checked:
+bridge inventory. Seven places have a Commons picture. Every pin was looked at on a 2024 or 2025 aerial. Not checked:
 anything on the ground, present hours except where an entry gives them with their year, parking beyond street parking,
 and who owns the two closed truss bridges beyond their being county road bridges.
 
