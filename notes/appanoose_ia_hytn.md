@@ -6,7 +6,7 @@ places: 20
 file: data_appanoose_ia_hytn.py
 
 ## What this batch is
-Twenty places in Appanoose County: fourteen in Centerville, four in Moravia (three at the museum grounds), and single
+Twenty places in Appanoose County: fifteen in Centerville, three in Moravia at the museum grounds, and single
 churches at Livingston and Unionville. Sources: National Register nominations (tools/form.py), the Iowa state historic
 inventory layer (INV_ID 04-), appanoosecounty.iowa.gov, centerville-ia.org, appanoosehistory.com, moraviaiowa.com,
 hmdb.org and preservationiowa.org. Standing was checked on dated aerials (2024 to 2025). Ten places have a picture;
