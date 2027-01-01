@@ -102,7 +102,7 @@ N('ut-carnegie-library-austin-peay-knoxville','Austin Peay Building (old Carnegi
   '',
   '','1404 Circle Drive, on the University of Tennessee campus. A university building: look from outside.',
   [['University of Tennessee Volopedia: Carnegie Library','https://volopedia.lib.utk.edu/?p=2526'],['University of Tennessee Volopedia: Austin Peay Building','https://volopedia.lib.utk.edu/entries/austin-peay-building'],LK],brick='?'),
-N('tusculum-carnegie-library-garland','Thomas J. Garland Library (Carnegie Hall), Tusculum University','Tusculum','tn','inst','standing',36.17406,-82.76084,'exact','open','walk','','1910–1911',
+N('tusculum-carnegie-library-garland','Thomas J. Garland Library (Carnegie Hall), Tusculum University','Tusculum','tn','inst','standing',36.17433,-82.76160,'exact','open','walk','','1910–1911',
   "Tusculum and Washington College, merged for a time, won a $21,000 Carnegie pledge, and after a court case it was split equally between them. Tusculum's half built Carnegie Hall in 1910: two storeys of red brick on a cut limestone base, more a building for everything than a library, with a gymnasium, an oval running track on a balcony, classrooms and the library in the basement. After a new gym was built in 1927 it became all library. A stack wing came in 1961, it was renamed Tate Library in 1991, enlarged and reopened in 2005, and named the Thomas J. Garland Library in 2008. The college's library page says the building still has its indoor running track, which it calls the only one in an American library. Part of the Tusculum College Historic District since 1980.",
   'An indoor running track round the old gymnasium, now the reading room.',
   '','On the Tusculum University campus; Clio gives 60 Shiloh Road, the state list 910 Erwin Highway. A college library; its hours were not found on its own page.',
@@ -131,6 +131,6 @@ PIN_NOTES={
  'lmu-carnegie-vincent-library-harrogate':'Placed at the geocoder\'s point for the library\'s address; the state list puts the building about 130 metres to the west, so the pin marks the area.',
  'peabody-library-vanderbilt':'Placed at the geocoder\'s point for 1210 21st Avenue South.',
  'ut-carnegie-library-austin-peay-knoxville':'Placed at the geocoder\'s point for 1404 Circle Drive.',
- 'tusculum-carnegie-library-garland':'Placed at the geocoder\'s point for 60 Shiloh Road; the state list gives 910 Erwin Highway, about 70 metres away.',
+ 'tusculum-carnegie-library-garland':'On the library building (OpenStreetMap, 910 Erwin Highway; large building on the 2025 USDA aerial). The first point was McCormick Hall, 70 m east.',
  'washington-college-carnegie-temple-hall':'Placed at the geocoder\'s point for 116 Doak Lane, the historic district\'s address; the hall is on the quadrangle near it, so the pin marks the area.',
 }
