@@ -3518,3 +3518,4 @@ tn:chester 20270101T154521 fca7
 released 20270101T151301 1852
 skip tn:07000930 20270101T155039 7a2e gone Marion_Memorial_Bridge_demolished_2012-2015_(the_nomination's_removal_note)
 skip tn:100001472 20270101T155045 7a2e notwanted Nickajack_Dam,_built_1964-67
+skip tn:90001573 20270101T155050 7a2e onatlas district:_its_buildings_are_on_as_chapel-on-the-hill-south-pittsburg_and_others
