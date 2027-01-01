@@ -3381,3 +3381,4 @@ skip tn:92000781 20270101T095726 b719 gone state_survey_CF-471:_Cumberland_Presb
 skip tn:100002748 20270101T095729 b719 notwanted mid-century_modern_building_of_1954
 skip tn:100001464 20270101T095732 b719 notwanted TVA_Normandy_Dam_of_1972-76
 tn:dickson 20270101T095938 1fc1
+skip tn:100005144 20270101T100001 7131 notwanted Stanton_School_was_built_in_1948,_after_the_year_line
