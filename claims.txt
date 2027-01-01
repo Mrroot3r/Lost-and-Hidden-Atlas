@@ -3132,3 +3132,4 @@ skip ia:14000971 20270101T001949 b4f1 notwanted Kurtz_Lustron_house:_post-war_pr
 released 20261231T234401 6816
 ia:hancock 20270101T002535 375d
 released 20261231T234905 a27e
+skip ia:03000818 20270101T002707 none gone Warren_County_Courthouse_was_demolished_in_2019_and_the_listing_removed
