@@ -1,0 +1,20 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'glick-sower-house-marshalltown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Glick-Sower_House%2C_Marshalltown%2C_Iowa_02.jpg/960px-Glick-Sower_House%2C_Marshalltown%2C_Iowa_02.jpg', 900, 675, 'ChickenPieLinux', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Glick-Sower_House,_Marshalltown,_Iowa_02.jpg', '2026-12-31', 'name'),
+ 'grumme-mowry-irvine-mansion-marshalltown':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'home-oil-service-station-state-center':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hotel-tallcorn-marshalltown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tallcorn_Towers.jpg/960px-Tallcorn_Towers.jpg', 900, 1042, 'Kepper66', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Tallcorn_Towers.jpg', '2026-12-31', 'name'),
+ 'le-grand-bridge-1914':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Le_Grande_Bridge_%281914%29.jpg/960px-Le_Grande_Bridge_%281914%29.jpg', 900, 561, 'Kepper66', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Le_Grande_Bridge_(1914).jpg', '2026-12-31', 'loose'),
+ 'marshalltown-memorial-coliseum':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'marshalltown-municipal-building':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'matthew-edel-blacksmith-shop-haverhill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Matthew_Edel_Blacksmith_Shop_01.jpg/960px-Matthew_Edel_Blacksmith_Shop_01.jpg', 900, 675, 'ChickenPieLinux', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Matthew_Edel_Blacksmith_Shop_01.jpg', '2026-12-31', 'category'),
+ 'minerva-creek-bridge-clemons':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'quarry-bridge-marshall-county':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Quarry_Bridge_1.jpg/960px-Quarry_Bridge_1.jpg', 900, 673, 'Kepper66', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Quarry_Bridge_1.jpg', '2026-12-31', 'loose'),
+ 'riemenschneider-house-state-center':('', '2026-12-31', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'state-center-main-street':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/State_Center%2C_Iowa_-_51982038987.jpg/960px-State_Center%2C_Iowa_-_51982038987.jpg', 900, 675, 'Robert Stinnett', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:State_Center,_Iowa_-_51982038987.jpg', '2026-12-31', 'loose'),
+ 'thaddeus-binford-house-marshalltown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Thaddeus_Binford_House_Marshalltown%2C_Iowa_01.jpg/960px-Thaddeus_Binford_House_Marshalltown%2C_Iowa_01.jpg', 900, 675, 'ChickenPieLinux', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Thaddeus_Binford_House_Marshalltown,_Iowa_01.jpg', '2026-12-31', 'name'),
+ 'watsons-grocery-state-center':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/WatsonsGrocery.jpg/960px-WatsonsGrocery.jpg', 900, 1350, 'Dan Breyfogle', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:WatsonsGrocery.jpg', '2026-12-31', 'pin'),
+ 'whitehead-house-marshalltown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/C.H._Whitehead_House.jpg/960px-C.H._Whitehead_House.jpg', 900, 850, 'Kepper66', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:C.H._Whitehead_House.jpg', '2026-12-31', 'name'),
+ 'willard-mansion-marshalltown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Willard_Mansion.jpg/960px-Willard_Mansion.jpg', 900, 578, 'Kepper66', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Willard_Mansion.jpg', '2026-12-31', 'pin+name'),
+}
