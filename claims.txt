@@ -3239,3 +3239,4 @@ ia:buenavista 20270101T035358 93b6
 skip ia:74000804 20270101T035507 4e28 onatlas Already_on_as_laurens-carnegie-library-museum-ia
 released 20270101T030634 6e0a
 skip ia:73000724 20270101T035816 6f5e onatlas abbie-gardner-sharp-cabin
+skip ia:80001448 20270101T035819 6f5e onatlas spirit-lake-carnegie-library-ia
