@@ -3504,3 +3504,4 @@ skip tn:100010300 20270101T150551 84af notwanted Webb_School,_McKenzie:_the_stan
 skip tn:02001338 20270101T150724 c0fa gone First_Christian_Church,_Gleason:_standing_on_the_fall_2024_aerial,_bare_lot_at_308_College_St_on_the_Vantor_picture_of_2025-10-13
 tn:marion 20270101T150731 7a2e
 skip tn:12000489 20270101T150749 c2f6 notwanted Quonset_hut_of_1948,_later_than_the_year_line
+released 20270101T140357 c2f6
