@@ -14,6 +14,10 @@ Elfsborg also on older pictures). Not checked: anything on the ground or inside,
 the Old Rolfe marker's spot. Only three places have free pictures; Wikimedia began answering "too many requests".
 Dates not found: the Fonda bank, the Elfsborg brick church, the Old Rolfe marker.
 
+Pins rechecked after publishing: the Cooper's Cove bridge is pinned on the structure (found on Esri's 2014 release, ends visible
+on the Sept 2025 USDA picture); the Old Rolfe marker was moved 220 m east, by the grain bins, and is approximate (address 44673
+325th Ave and a visitor's directions).
+
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
