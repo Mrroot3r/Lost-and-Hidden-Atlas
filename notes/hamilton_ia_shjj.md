@@ -1,9 +1,9 @@
 # hamilton_ia_shjj: Hamilton County, Iowa (January 1, 2027)
 
 ## What this batch is
-17 places: 14 in Webster City, 2 in Stratford and 1 in Williams, less the county round barn and first courthouse that were already on.
-Six of the seven Register gaps had forms to read (all seven are used: library, post office, Zitterell House, Stratford bank, drug store,
-Tremaine and Albright bridges). The rest came from the state inventory, Iowa GenWeb's local history pages, Travel Iowa and the Freeman Journal.
+16 places: 13 in Webster City, 2 at Stratford and 1 in Williams. The first courthouse and the Oakland round barn were already on.
+All seven Register listings the Atlas lacked are in (library, post office, Zitterell House, Stratford bank, drug store, Tremaine and
+Albright bridges). The rest came from the state inventory, Iowa GenWeb's local history pages, Travel Iowa and the Freeman Journal.
 10 have a Commons photograph. Both old bridges are marked closed in the federal bridge inventory.
 
 Not checked: nothing was seen on the ground. Which roof in Wilson Brewer Park is the church, the school and the cabins (area pins).
