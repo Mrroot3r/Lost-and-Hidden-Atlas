@@ -3323,3 +3323,4 @@ skip tn:97000245 20270101T064503 ddd7 onatlas hale-house-patterson-hotel-waterto
 skip tn:95001274 20270101T064506 ddd7 onatlas cedar-forest-lodge-cedars-of-lebanon
 released 20270101T060532 8f24
 released 20270101T054745 bfd0
+skip tn:76001794 20270101T064631 none notwanted Sanctuary_and_steeples_destroyed_by_the_January_22,_1999_tornado_and_rebuilt_in_2000_(Wikipedia)
