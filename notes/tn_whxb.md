@@ -14,7 +14,7 @@ the ground; whether all four Isabella manager houses stand; the Kimsey building'
 Central headframe; whether the Fort Marr blockhouse can be entered.
 
 ## Leads
-Places you read about and could not finish. One row each; delete the example row. Leave the table header.
+Places read about and not finished.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
