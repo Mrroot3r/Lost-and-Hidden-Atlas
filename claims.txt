@@ -3236,3 +3236,4 @@ skip ia:92001661 20270101T035059 0406 gone county_jail_torn_down_after_the_new_l
 skip ia:79000918 20270101T035103 0406 gone delisted_2000;_2024_aerial_shows_grain_bins_at_the_spot
 ia:fremont 20270101T035109 db9c
 ia:buenavista 20270101T035358 93b6
+skip ia:74000804 20270101T035507 4e28 onatlas Already_on_as_laurens-carnegie-library-museum-ia
