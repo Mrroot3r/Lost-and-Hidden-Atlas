@@ -3261,3 +3261,4 @@ released 20270101T040027 9af5
 released 20270101T040804 20e8
 released 20270101T041356 25e7
 skip ia:98000496 20270101T044528 9c11 gone Federal_bridge_inventory_shows_a_2018_bridge_on_M16_over_the_Nishnabotna;_the_March_2024_aerial_shows_a_plain_deck_and_no_truss
+ia:carroll 20270101T044656 f4cd
