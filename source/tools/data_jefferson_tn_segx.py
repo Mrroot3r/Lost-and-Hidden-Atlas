@@ -153,10 +153,10 @@ N('hill-hance-house-chestnut-hill','Hill-Hance House','Chestnut Hill','tn',
   'house','standing',35.94119,-83.30829,'site',
   'view','drive','','c. 1800',
   'A log saddlebag house, two log units sharing one central chimney, that family tradition dates to 1796 and the structure to about 1800. Grapevine Hollow Road in front of it was once the main road between Newport and Knoxville.',
-  'A weatherboarded log house with a central limestone chimney and two enclosed porches, in a narrow valley off US 411. Trees hide much of it from above; it was not confirmed from the ground.',
+  'A weatherboarded log house with a central limestone chimney and two enclosed porches, in a narrow valley off US 411, with its back to the highway and its front to Grapevine Hollow Road. It was not checked from the ground.',
   'A rare log saddlebag house on an old stage road.',
-  'A private home by Grapevine Hollow Road. Look from the road; do not enter the yard.',
-  [NR('82003977'),THC],stars=1,brick='no',conf='mixed'),
+  'A private home beside the old highway by Grapevine Hollow Road. Look from the road; do not enter the yard.',
+  [NR('82003977'),THC],stars=1,brick='no'),
 ]
 PIN_NOTES={
 'jefferson-county-courthouse-dandridge':'On the courthouse roof on an aerial.',
@@ -176,5 +176,5 @@ PIN_NOTES={
 'new-market-presbyterian-church-tennessee':"The state survey's point, on the roof on a 2018 aerial.",
 'old-city-hall-jefferson-city':"The state survey's point, on the roof on a 2018 aerial.",
 'mossy-creek-presbyterian-church-jefferson-city':"The state survey's point, on the roof on a 2018 aerial.",
-'hill-hance-house-chestnut-hill':"On the metal-roofed building by US 411 near the state survey's point, on an October 2024 aerial; trees hide much of it, so that it is this house is likely, not certain.",
+'hill-hance-house-chestnut-hill':"On the metal roof just south of the old highway, where the nomination's site plan draws the house, checked on the state's leaf-off aerial.",
 }

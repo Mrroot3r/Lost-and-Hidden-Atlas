@@ -10,8 +10,8 @@ file: data_jefferson_tn_segx.py
 listings (read with tools/form.py), and buildings named by the Dandridge district nomination and the Tennessee
 Historical Commission's survey layer. 16 have Wikimedia Commons pictures (none for the Hill-Hance House or Mossy Creek
 Presbyterian). NOT checked: anything on the ground; present owners and parking; service times; museum and tour hours
-(Glenmore runs seasonal tours, no dates read). The Hill-Hance pin is on a metal-roofed building among trees by US 411
-that is only probably the house. Several other aerials used for "still standing" date to November 2018. Dates that
+(Glenmore runs seasonal tours, no dates read). The Hill-Hance pin was settled from the nomination's site plan and
+the state's leaf-off aerial (its map coordinate lands about 230 m south, in woods). Several other aerials used for "still standing" date to November 2018. Dates that
 disagree are given both ways (the dike 1941 or 1942-43, Hickman Tavern about 1820 or 1845).
 
 ## Leads
