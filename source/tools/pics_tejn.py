@@ -3,7 +3,6 @@
 PICS={
  'algona-high-school-1931':('', '2027-01-01', 'only pictures of neighbouring buildings', 3),
  'algona-milwaukee-depot':('', '2027-01-01', 'only a postcard of the town', 3),
- 'algona-pow-nativity-scene':('', '2027-01-01', 'only an unrelated race picture', 3),
  'call-state-park-lodge-algona':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
  'des-moines-river-bridge-swea-city':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
  'first-methodist-church-algona':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Algona_First_Methodist_Church%2C_Nebraska_Street_and_Moore_Street%2C_Algona%2C_IA_-_54370160602.jpg/960px-Algona_First_Methodist_Church%2C_Nebraska_Street_and_Moore_Street%2C_Algona%2C_IA_-_54370160602.jpg', 900, 675, 'w_lemay', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Algona_First_Methodist_Church,_Nebraska_Street_and_Moore_Street,_Algona,_IA_-_54370160602.jpg', '2027-01-01', 'pin+name'),
