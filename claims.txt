@@ -3458,3 +3458,4 @@ skip tn:100012064 20270101T131402 none nosource Ralph's_Donut_Shop:_only_a_place
 tn:claiborne 20270101T131856 5b66
 released 20270101T125042 7011
 tn:campbell 20270101T132621 4a87
+skip tn:79002419 20270101T133125 5b66 gone James_Wier_House:_moved_in_2007_to_a_private_farm_south_of_Tazewell,_removed_from_the_Register_2021_(Wikipedia_article);_courthouse_parking_
