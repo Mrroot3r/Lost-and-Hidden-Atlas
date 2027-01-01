@@ -6,12 +6,12 @@ places: 20
 file: data_blount_tn_jahz.py
 
 ## What this batch is
-Nine Cades Cove buildings and eleven places around Maryville, Alcoa, Friendsville, Rockford, Walland and Wildwood. The National
+Eight Cades Cove places and twelve around Maryville, Alcoa, Friendsville, Rockford, Walland and Wildwood. The National
 Register nominations were read with tools/form.py, the Cades Cove buildings also on nps.gov/places pages, dates of some on Wikipedia.
 Pictures are from Wikimedia Commons (19 of 20; none found for Millennium Manor). Not checked: anything on the ground; who owns the
 private houses, mill, barn and bridges today; whether Clover Hill Mill still runs and the churches are in use; parking outside the
 park. Harper Memorial Library's pin is on the small building that matches its photograph, beside a Register point that falls in the
-street. The park's parking tag rule was not re-read on a park page in this session.
+street. The parking tag rule was checked on the park's fees page (nps.gov/grsm/planyourvisit/fees.htm).
 
 ## Leads
 Places you read about and could not finish. One row each. Leave the table header.
