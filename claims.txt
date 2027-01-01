@@ -3253,3 +3253,4 @@ ia:cass 20270101T041356 25e7
 skip ia:07001117 20270101T043120 db9c onatlas The_Tabor_Antislavery_district_is_the_Todd_House,_already_on_as_todd-house-tabor,_and_the_town_square
 released 20270101T035109 db9c
 skip ia:83000346 20270101T043510 93b6 onatlas storm-lake-carnegie-library-ia
+skip ia:90001300 20270101T043514 93b6 gone demolished_February_25,_2013;_NAIP_2015_shows_no_building
