@@ -1,0 +1,17 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'american-legion-memorial-building-atlantic':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/American_Legion_Atlantic_IA.jpg/960px-American_Legion_Atlantic_IA.jpg', 900, 600, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:American_Legion_Atlantic_IA.jpg', '2027-01-01', 'pin+name'),
+ 'chase-house-atlantic':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Chase_Atlantic_IA.jpg/960px-Chase_Atlantic_IA.jpg', 900, 600, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:Chase_Atlantic_IA.jpg', '2027-01-01', 'pin+name'),
+ 'chicago-road-buck-creek-bridge':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fair-river-road-bridge':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'griswold-national-bank':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Griswold_National_Bank_2012-09-25_23-26-29.jpg/960px-Griswold_National_Bank_2012-09-25_23-26-29.jpg', 900, 507, 'porterhse', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Griswold_National_Bank_2012-09-25_23-26-29.jpg', '2027-01-01', 'pin+name'),
+ 'hotel-whitney-atlantic':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hotel_Whitney.jpg/960px-Hotel_Whitney.jpg', 900, 741, 'Jim Roberts', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Hotel_Whitney.jpg', '2027-01-01', 'pin+name'),
+ 'job-mcwaid-house-atlantic':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/702_4th_Atlantic_IA.jpg/960px-702_4th_Atlantic_IA.jpg', 900, 675, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:702_4th_Atlantic_IA.jpg', '2027-01-01', 'pin'),
+ 'nishnabotna-ferry-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Nishnabotna_Ferry_House_2012-09-25_23-31-13.jpg/960px-Nishnabotna_Ferry_House_2012-09-25_23-31-13.jpg', 900, 507, 'porterhse', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Nishnabotna_Ferry_House_2012-09-25_23-31-13.jpg', '2027-01-01', 'category'),
+ 'octagon-house-atlantic':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-atlantic-high-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Old_Atlantic_IA_High_School.jpg/960px-Old_Atlantic_IA_High_School.jpg', 900, 600, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:Old_Atlantic_IA_High_School.jpg', '2027-01-01', 'pin+name'),
+ 'rock-island-depot-atlantic':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Atlantic_IA_Rock_Island_Station.jpg/960px-Atlantic_IA_Rock_Island_Station.jpg', 900, 600, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:Atlantic_IA_Rock_Island_Station.jpg', '2027-01-01', 'pin+name'),
+ 's-f-martin-house-atlantic':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/SF_Martin_Atlantic_IA.jpg/960px-SF_Martin_Atlantic_IA.jpg', 900, 675, 'Smallbones', 'CC0', 'https://commons.wikimedia.org/wiki/File:SF_Martin_Atlantic_IA.jpg', '2027-01-01', 'name'),
+ 'ss-peter-paul-church-atlantic':('', '2027-01-01', 'no picture of this church found', 3),
+}
