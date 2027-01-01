@@ -3168,3 +3168,4 @@ ia:louisa 20270101T013052 ffbc
 ia:greene 20270101T013152 ddb3
 skip ia:86001465 20270101T013250 c497 gone No_round_barn_on_the_August_2025_USDA_aerial_at_the_listing's_spot;_a_lone_silo_and_sheds_stand_there
 skip ia:83000392 20270101T013253 c497 nosource Buxton_townsite:_the_Register_keeps_the_address_private,_so_it_is_left_as_a_lead_without_its_location
+released 20270101T010301 c497
