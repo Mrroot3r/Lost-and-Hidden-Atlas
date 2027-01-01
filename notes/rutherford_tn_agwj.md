@@ -8,7 +8,7 @@ file: data_rutherford_tn_agwj.py
 ## What this batch is
 First county batch for Rutherford (Murfreesboro, Smyrna, Eagleville, Walter Hill, Rockvale, Christiana): 22 National
 Register listings the Atlas lacked, written from the nominations at npgallery.nps.gov (tools/form.py read nearly all),
-pins set on the county's January 2026 aerial, 20 with a Commons picture (Elmwood has none; the Dement House was left
+pins set on the county's January 2026 aerial, 21 with a Commons picture (Elmwood has none; the Dement House was left
 out). Not checked: anything on the ground, interiors, current use of the private houses, church service times except
 First Presbyterian's, Bradley Academy's hours, parking at Walter Hill.
 
