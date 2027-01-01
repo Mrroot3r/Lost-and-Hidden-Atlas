@@ -3492,3 +3492,4 @@ skip tn:13000948 20270101T142724 5000 notwanted Crockett_Tavern_Museum:_a_1950s_
 released 20270101T134453 5000
 skip tn:73001799 20270101T143054 da15 gone Vaught_Office_form_says_the_Bruce_Rhea_house_was_demolished_and_the_listing_removed;_empty_lot_at_the_list_point_on_the_2020s_aerial
 released 20270101T135640 7c10
+tn:dekalb 20270101T143221 cb85
