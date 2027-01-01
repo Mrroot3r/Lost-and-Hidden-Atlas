@@ -11,11 +11,8 @@ Thirteen places in Grundy County on the Cumberland Plateau, the county `choose.p
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Monteagle Sunday School Assembly Historic District (82003974) | Monteagle, TN (35.24488, -85.83760) | Register district of 1982 with about 170 listed buildings (cottages, gates, a manager's house); its form is mostly photographs | text of its history and the best buildings; Wikipedia/the Assembly's own page |
 | Wonder Cave Historic District | Monteagle, TN (35.27347, -85.84865) | Added as an area pin | exact cave entrance and the owner's hours (site returned 403) |
 | Highlander Folk School Library Building (100007964) | Monteagle, TN (35.25508, -85.80863) | Listed recently; Park Service record only was found | no form text or state copy was read |
-| Stoker-Stampfli Farm (87000525) | Gruetli, TN (35.39234, -85.64537) | 1869 house of a Swiss colonist, five outbuildings of about 1913, log barn dated 1927 (form read) | owner and any public view; probably private |
-| Hampton, Shook and Patton houses; Frank White House; Woodlee and Northcutt houses; Northcutts Cove Chapel | Tracy City, Coalmont, Altamont | Register houses; forms for Hampton and Shook were downloaded but not written up; the chapel's file holds only photo captions | house forms read in full; ownership |
 | Beersheba Springs Historic District (80003801) | Beersheba Springs, TN | Atlas place 1.4 km away may already cover it | check the existing entry before adding |
 
 ## Tips
