@@ -3121,3 +3121,4 @@ skip ia:79000902 20270101T000145 47c5 gone Zoar_church:_bare_pad_where_it_stood_
 skip ia:94001255 20270101T000150 47c5 gone Byal_Orchard:_the_Park_Service_file_begins_with_its_removal_from_the_Register
 skip ia:100013063 20270101T000155 47c5 nosource Butters_House:_no_record_or_form_on_NPGallery,_empty_on_Wikipedia_list
 skip ia:100005889 20270101T000159 47c5 nosource First_Avenue_West_district:_no_form_readable
+released 20261231T231958 47c5
