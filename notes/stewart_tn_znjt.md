@@ -10,8 +10,8 @@ Two thin neighboring counties in one batch: nine places in Houston County (Erin)
 Cumberland City, Big Rock, the Fort Henry ground). Read from National Register forms (tools/form.py), the Tennessee
 Historical Commission's survey layer, HMdb markers and TNGenWeb. Pins were looked at on the TDOT leaf-off aerial and
 with pincheck.py. Not checked: nothing was seen on the ground. The Brandon-Sykes (Showboat) House has no hours on any
-page read. The Quarry lime kiln itself is hard to make out from above, so its pin sits by the marker, and the city's
-ownership is as of the 2004 listing. Several houses and the two Big Rock churches rest on an old survey and an aerial,
+page read. The city's ownership of the Quarry lime kiln is as
+of the 2004 listing. Several houses and the two Big Rock churches rest on an old survey and an aerial,
 so a later change to a front would not show. Ten places have no picture.
 
 ## Leads
@@ -36,5 +36,6 @@ Places read about and not finished.
 - The Register points for the Erin limekilns are off; the twin kilns show on the TDOT aerial at 36.31586, -87.71453.
 - Dover's old town square is mostly gone (US 79 widening; the 1870 courthouse came down in 1965). Check every storefront on a dated aerial.
 - HMdb's county lists are worth reading here (93 markers in Stewart, 10 in Houston).
+- A kiln hidden by trees on the aerial can be found in the USGS LiDAR point cloud (TN_WestCentral_B2_2017): the Quarry kiln shows as a flat-topped stack 7 m tall.
 - form.py's "removal from the Register" warning on both kiln listings was a blank checkbox.
 - stewartcountystandard.com answers 403: leave it.
