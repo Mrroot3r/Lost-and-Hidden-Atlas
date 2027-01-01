@@ -1,5 +1,5 @@
-# January 1, 2027: Sevier County, Tennessee. WRITE HERE, in a few lines: how the places were found, which sources were read (every
-# fact comes from a source opened in this session), how the pins were set, and what was not checked.
+# January 1, 2027: Sevier County, Tennessee. National Register forms (tools/form.py) and Park Service pages; pins set on the state
+# leaf-off aerial, dated satellite pictures and OpenStreetMap's cabin footprints. Nothing checked on the ground.
 from data_b import N
 from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
 def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
