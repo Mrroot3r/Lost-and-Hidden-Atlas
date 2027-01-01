@@ -1,0 +1,16 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'antlers-hotel-spirit-lake':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Antlers_Hotel%2C_Spirit_Lake%2C_IA.jpg/960px-Antlers_Hotel%2C_Spirit_Lake%2C_IA.jpg', 900, 600, 'TheCatalyst31', 'CC0', 'https://commons.wikimedia.org/wiki/File:Antlers_Hotel,_Spirit_Lake,_IA.jpg', '2027-01-01', 'name'),
+ 'arnolds-park-legend-coaster':('https://upload.wikimedia.org/wikipedia/commons/f/fb/Arnolds-Park-From-Lake.jpg', 1200, 619, 'MisterE727', 'CC0', 'https://commons.wikimedia.org/wiki/File:Arnolds-Park-From-Lake.jpg', '2027-01-01', 'pin'),
+ 'gerome-clark-stone-house-milford':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Garonne_Clark_House.jpg/960px-Garonne_Clark_House.jpg', 900, 600, 'Dan Breyfogle', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Garonne_Clark_House.jpg', '2027-01-01', 'pin'),
+ 'gull-point-gates-ia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Dickinson_County_-_Gull_Point_State_Park%2C_Area_B_-_20190902134741.jpg/960px-Dickinson_County_-_Gull_Point_State_Park%2C_Area_B_-_20190902134741.jpg', 900, 675, 'KoryUnderscore', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dickinson_County_-_Gull_Point_State_Park,_Area_B_-_20190902134741.jpg', '2027-01-01', 'loose'),
+ 'gull-point-lodge-boathouse-ia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Dickinson_County_-_Gull_Point_State_Park%2C_Area_A_-_20190902134325.jpg/960px-Dickinson_County_-_Gull_Point_State_Park%2C_Area_A_-_20190902134325.jpg', 900, 675, 'KoryUnderscore', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dickinson_County_-_Gull_Point_State_Park,_Area_A_-_20190902134325.jpg', '2027-01-01', 'loose'),
+ 'hill-avenue-spirit-lake':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Stevens_Block_in_Spirit_Lake%2C_Iowa_%281902%29.jpg/960px-Stevens_Block_in_Spirit_Lake%2C_Iowa_%281902%29.jpg', 900, 590, 'Internet Archive Book Images', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Stevens_Block_in_Spirit_Lake,_Iowa_(1902).jpg', '2027-01-01', 'loose'),
+ 'iowa-lakeside-laboratory-milford':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mini-wakan-shelter-ia':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pikes-point-shelter-ia':('', '2027-01-01', 'Nothing on Commons shows this place', 3),
+ 'pillsbury-point-overlook-ia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Pillsbury_Point_State_Park_overlook.jpg/960px-Pillsbury_Point_State_Park_overlook.jpg', 900, 600, 'TheCatalyst31', 'CC0', 'https://commons.wikimedia.org/wiki/File:Pillsbury_Point_State_Park_overlook.jpg', '2027-01-01', 'loose'),
+ 'spirit-lake-depot-museum':('', '2027-01-01', 'Nothing on Commons shows this place', 3),
+ 'trappers-bay-shelter-lake-park':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
