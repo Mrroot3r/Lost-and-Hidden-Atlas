@@ -3149,3 +3149,4 @@ ia:tama 20270101T004733 423a
 skip ia:13000069 20270101T005153 dce8 notwanted Farmers_Mutual_Reinsurance_building:_1951-57_modern,_post-war
 released 20270101T000907 dce8
 skip ia:98000482 20270101T010111 423a gone The_1890_truss_was_replaced:_the_federal_bridge_inventory_has_a_2017_bridge_at_the_spot_and_the_2025_aerial_shows_a_flat_deck
+ia:monroe 20270101T010301 c497
