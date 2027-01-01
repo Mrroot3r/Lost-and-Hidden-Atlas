@@ -3452,3 +3452,4 @@ tn:hardin 20270101T125248 98bb
 released 20270101T121154 a86b
 tn:white 20270101T130258 e1f9
 released 20270101T123258 f146
+skip tn:100001304 20270101T131130 7011 notwanted Radio_station_built_1947,_post-war,_later_than_the_year_line
