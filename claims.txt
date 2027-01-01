@@ -3593,3 +3593,4 @@ released 20270101T175736 f69f
 nc:guilford 20270101T184917 7d55
 released 20270101T180223 aa62
 skip tn:73001753 20270101T185224 bf5c gone Readyville_Mill_destroyed_by_the_April_1,_2023_tornado;_foundations_only_on_a_January_2026_aerial
+skip tn:100011548 20270101T185228 bf5c notwanted Hurdlow_School_built_1949,_plain_concrete_block
