@@ -3411,3 +3411,4 @@ skip tn:76001776 20270101T110957 f607 nosource Isaac_Gray_House:_the_form_did_no
 skip tn:100010260 20270101T111000 f607 nosource Townsend_School:_no_record_text_or_form_read
 skip tn:11000456 20270101T111024 f607 notwanted Asia_School:_a_1952_concrete_block_school,_later_than_the_year_line
 skip tn:100001465 20270101T111027 f607 notwanted Tims_Ford_dam_and_powerhouse,_1966_to_1970,_later_than_the_year_line
+released 20270101T104003 f607
