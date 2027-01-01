@@ -37,7 +37,7 @@ N('walker-mcginley-house-savannah','Walker-McGinley House','Savannah','tn','hous
   'A widow\'s walk over wraparound porches.',
   'A private home at 155 Williams Street. Look from the street.',
   [DIST1(),DIST2()],
-  stars=3,brick='?'),
+  stars=2,brick='?'),
 N('johnson-reynolds-house-savannah','Johnson-Reynolds House','Savannah','tn','house','standing',35.22914,-88.25247,'exact','view','walk','','1869',
   'A two-story frame house of 1869, built to replace a house destroyed in the Civil War. Its design is older than its date: the Register form says it kept the look and floor plan of the years before the war. Lon Story, once the county sheriff, lived here.',
   'A two-story portico, round-headed windows, a recessed front door and galleries along the rear wing with their own stairs. Private home.',
