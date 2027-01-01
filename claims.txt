@@ -3152,3 +3152,4 @@ skip ia:98000482 20270101T010111 423a gone The_1890_truss_was_replaced:_the_fede
 ia:monroe 20270101T010301 c497
 skip ia:98000796 20270101T011026 673a gone Beaver_Creek_Bridge:_removed_and_replaced_(Wikipedia_article)
 skip ia:100009671 20270101T011030 673a nosource St._Boniface,_Waukee:_no_form_digitized,_no_page_describes_the_listed_building
+skip ia:95000362 20270101T011040 375d onatlas pilot-knob-entrance-portals
