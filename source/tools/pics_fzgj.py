@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bank-of-dyersburg-building-dyersburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Dyer_bank.jpg/960px-Dyer_bank.jpg', 900, 600, 'GamblinMonkey', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Dyer_bank.jpg', '2027-01-01', 'pin+name'),
+ 'colcroft-house-dyersburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cole-boston-house-newbern':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dyer-county-courthouse-dyersburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Dyer_County_Courthouse_2022b.jpg/960px-Dyer_County_Courthouse_2022b.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dyer_County_Courthouse_2022b.jpg', '2027-01-01', 'pin+name'),
+ 'edward-moody-king-house-dyersburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Edward_Moody_King_House.jpg/960px-Edward_Moody_King_House.jpg', 900, 600, 'GamblinMonkey', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Edward_Moody_King_House.jpg', '2027-01-01', 'pin+name'),
+ 'first-citizens-bank-tower-dyersburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Dyersburg_TN_2022d.jpg/960px-Dyersburg_TN_2022d.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dyersburg_TN_2022d.jpg', '2027-01-01', 'pin'),
+ 'first-united-methodist-church-dyersburg':('', '2027-01-01', 'no photograph of this church on Commons', 3),
+ 'gouse-house-dyersburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'greyhound-bus-station-dyersburg':('', '2027-01-01', 'none of the candidates shows the station', 3),
+ 'john-nichols-house-dyersburg':('', '2027-01-01', "only an unrelated person's photo", 3),
+ 'john-r-long-house-dyersburg':('', '2027-01-01', 'only an unrelated book page', 3),
+ 'joseph-walker-house-dyersburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'latta-house-dyersburg':('', '2027-01-01', 'only a distant view of other houses on Troy Avenue', 3),
+ 'lenox-swing-bridge-lakewood':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'milton-hart-house-roellen':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'minnick-king-house-dyersburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'newbern-illinois-central-depot-newbern':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Dyer_Country_Newbern_Depot.jpg/960px-Dyer_Country_Newbern_Depot.jpg', 900, 600, 'GamblinMonkey', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Dyer_Country_Newbern_Depot.jpg', '2027-01-01', 'pin+name'),
+ 'old-city-hall-dyersburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Dyersburg_TN_2022c.jpg/960px-Dyersburg_TN_2022c.jpg', 900, 600, 'Antony-22', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dyersburg_TN_2022c.jpg', '2027-01-01', 'pin'),
+ 'old-tatumville-grocery-tatumville':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'roellen-cumberland-presbyterian-church-roellen':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'smith-house-troy-avenue-dyersburg':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'trimble-bank-building-trimble':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'trimble-methodist-church-trimble':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'westbrook-place-newbern':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
