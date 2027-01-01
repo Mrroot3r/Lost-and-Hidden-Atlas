@@ -3557,3 +3557,4 @@ tn:macon 20270101T171524 5d05
 skip tn:100005369 20270101T171700 f3a1 notwanted Brutalist_courthouse_completed_1975_(Tennessee_Historical_Commission_notes)
 released 20270101T164801 f149
 released 20270101T164636 dcb0
+skip tn:93000568 20270101T173433 5d05 onatlas district:_its_buildings_are_on_one_by_one_(courthouse,_old_Methodist_church,_Bank_of_Hartsville,_Hager_building,_Masonic_block)
