@@ -24,7 +24,6 @@ Not checked:
 | Dyas Hexagonal Barn | Bellevue, Jackson County; 42.24398, -90.41758 | Register 86001442, form read; 1921, 50 feet, eight-sided in spite of its name, one of four with a flat or nearly flat roof; stands but much altered, with sheds roofed into it | ready to write; left out for the limit of 32 |
 | Round Barn, Buckingham Township | north of Traer, Tama County; 42.28384, -92.47657 | Register 86001441, form read; 1920, clay tile, 50 feet, John Ames drew the plans, unusual roof of flat sections; round roof seen | ready to write; left out for the limit |
 | Burr Round Barn | 30648 Garber Road, Guttenberg; 42.78158, -91.20012 | round roof seen; Carl H. Ball, 1920s (Iowa Barn Foundation) or 1914 (Dale Travis list); red metal siding on a stone base | ready to write; left out for the limit |
-| Round barn near Pomeroy (Milton Hines) | 42.48755, -94.63753 | 1920 on the Dale Travis list; round roof seen | a fuller source |
 | Round barn near Mason City | 43.24280, -93.23317 | 1912 on the Dale Travis list; round roof seen beside the road | a fuller source |
 | Fairgrounds halls at West Union | 42.95217, -91.80862 and 42.95347, -91.80995 | a 16-sided brick building and a 14-sided Floral Hall of 1913, from the Dale Travis list | not looked at closely; not barns |
 | Octagon hall at Donnellson fairgrounds | 40.64605, -91.56373 | brick octagon on the Dale Travis list | not looked at |
