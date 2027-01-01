@@ -3196,3 +3196,4 @@ skip ia:77000501 20270101T023551 5347 gone The_1860_house_is_not_on_USDA_aerials
 skip ia:00001074 20270101T023555 5347 gone House_and_barn_seen_on_USDA_aerial_of_August_2021,_bare_field_on_September_2023_and_2025
 released 20270101T020041 5347
 released 20270101T015955 bcea
+skip ia:93000654 20270101T024104 b799 notwanted Dau_House,_Algona,_1937:_the_form_calls_it_Art_Moderne_and_International_Style,_a_flat-roofed_modern_house
