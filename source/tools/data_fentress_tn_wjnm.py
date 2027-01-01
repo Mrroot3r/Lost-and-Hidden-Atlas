@@ -177,7 +177,7 @@ PIN_NOTES={
 'james-beaty-store-grimsley':'Register point was in woods; set on the store at the address 5004 US 127.',
 'forbus-general-store':'OpenStreetMap "Forbus General Store" outline.',
 'cordell-hull-birthplace-byrdstown':'Set on the small cabin east of the museum on the winter aerial.',
-'pickett-ccc-park-historic-district':'Set on the L-shaped building by the lake and swimming beach, taken to be the recreation lodge from its shape and setting; not named on any map read.',
+'pickett-ccc-park-historic-district':'Set on the L-shaped recreation lodge on the south shore of the lake, matched to building 34 on the sketch map in the National Register nomination and seen on the state winter aerial.',
 'sand-branch-church-pickett':'OpenStreetMap church outline.',
 'cedar-grove-school-pickett':'State survey point on the schoolhouse roof.',
 }

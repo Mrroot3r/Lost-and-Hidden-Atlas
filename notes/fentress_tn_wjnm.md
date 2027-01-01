@@ -9,7 +9,7 @@ file: data_fentress_tn_wjnm.py
 Nineteen places in Fentress County (15) and Pickett County (4), from all 13 National Register gaps (tools/form.py), the state
 survey layer, HMdb markers and Brian Stansberry's Commons pictures. Pins were set on the state's winter aerial with OpenStreetMap
 building names. Nothing was visited on the ground. Opening hours, owners and parking were mostly not checked. The Pickett park pin
-is on a building taken to be the CCC lodge from its shape and setting; no map read names it. Eleven places have a picture.
+is on the CCC lodge, building 34 on the sketch map in the Register nomination. Eleven places have a picture.
 
 ## Leads
 | Place | Where | What is known | What is missing |
