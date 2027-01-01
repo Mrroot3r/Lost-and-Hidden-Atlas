@@ -3151,3 +3151,4 @@ released 20270101T000907 dce8
 skip ia:98000482 20270101T010111 423a gone The_1890_truss_was_replaced:_the_federal_bridge_inventory_has_a_2017_bridge_at_the_spot_and_the_2025_aerial_shows_a_flat_deck
 ia:monroe 20270101T010301 c497
 skip ia:98000796 20270101T011026 673a gone Beaver_Creek_Bridge:_removed_and_replaced_(Wikipedia_article)
+skip ia:100009671 20270101T011030 673a nosource St._Boniface,_Waukee:_no_form_digitized,_no_page_describes_the_listed_building
