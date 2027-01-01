@@ -8,7 +8,7 @@ Conservation park pages and Wikipedia. Standing checked on Esri pictures of Apri
 ## Not checked
 - Downtown Marshalltown details come from the 2002 nomination, written before the July 2018 tornado: the roofs show on 2025
   pictures, the fronts were not seen since.
-- Nine places have no picture. Interiors not checked. No hours found for the Grumme House or Watson's Grocery (hsmcia.org does
+- Ten places have no picture. Interiors not checked. No hours found for the Grumme House or Watson's Grocery (hsmcia.org does
   not answer the shell).
 - Whether the Quarry Bridge deck is open to walkers, and any path to the 1914 Le Grand Bridge.
 
