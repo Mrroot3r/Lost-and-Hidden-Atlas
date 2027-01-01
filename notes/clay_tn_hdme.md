@@ -6,7 +6,7 @@ places: 22
 file: data_clay_tn_hdme.py
 
 ## What this batch is
-Old buildings, two town squares and one roofless school ruin around Celina, Moss, Gainesboro, Granville and Whitleyville, 10 with a Commons picture. Read from the six Register forms the counties have (tools/form.py), the Flynn's Lick draft nomination on tn.gov, the state survey layer, the Clay Chamber driving tour and Granville's own site; pins checked on the state's leaf-off aerial. NOT checked: anything on the ground, interiors, present use and hours (except as the pages give them), how much of the McColgan house is old, which building on the square is the Shamrock, and which building at the law office site is the old one. The picture search stopped when Wikimedia began refusing.
+Old buildings, two town squares and one roofless school ruin around Celina, Moss, Gainesboro, Granville and Whitleyville, 10 with a Commons picture. Read from the six Register forms the counties have (tools/form.py), the Flynn's Lick draft nomination on tn.gov, the state survey layer, the Clay Chamber driving tour and Granville's own site; pins checked on the state's leaf-off aerial. NOT checked: anything on the ground, interiors, present use and hours (except as the pages give them), how much of the McColgan house is old. The picture search stopped when Wikimedia began refusing.
 
 ## Leads
 Places you read about and could not finish. One row each; delete the example row. Leave the table header.
