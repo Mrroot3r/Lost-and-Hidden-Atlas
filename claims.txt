@@ -3195,3 +3195,4 @@ skip ia:86001433 20270101T023443 8518 gone Octagon_barn_in_Richland_Township:_no
 skip ia:77000501 20270101T023551 5347 gone The_1860_house_is_not_on_USDA_aerials_of_September_2021_and_later;_a_new_building_stands_on_the_lot_(roof_seen_2015_to_2019)
 skip ia:00001074 20270101T023555 5347 gone House_and_barn_seen_on_USDA_aerial_of_August_2021,_bare_field_on_September_2023_and_2025
 released 20270101T020041 5347
+released 20270101T015955 bcea
