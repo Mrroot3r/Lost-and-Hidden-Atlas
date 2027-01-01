@@ -3429,3 +3429,4 @@ released 20270101T110252 b8ec
 released 20270101T112251 2400
 tn:obion 20270101T121154 a86b
 tn:tipton 20270101T121211 f9dd
+skip tn:88001431 20270101T121432 9985 gone H._L._Bruce_House:_the_Register_file_says_it_is_no_longer_there;_a_parking_lot_stands_at_the_site
