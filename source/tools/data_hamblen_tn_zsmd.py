@@ -82,7 +82,7 @@ N('riggs-house-morristown','Riggs House','Morristown','tn','house','standing',36
   'A weathered stage-road house of about 1820, being looked after again.',
   'Private property at 3496 Sulphur Springs Road; look from the road and stay off the grounds.',
   [L('Tennessee Historical Commission: National Register nomination draft (PDF)','https://www.tn.gov/content/dam/tn/historicalcommission/nr/state-review-board/september-2026/draft-nominations/thc_srb_riggs-house.pdf'),L('Tennessee Historical Commission: survey of historic resources','https://tnmap.tn.gov/historicalcommission/')],
-  stars=3,brick='?'),
+  stars=2,brick='?'),
 N('leeper-farm-white-pine','Leeper Farm','White Pine','tn','farm','standing',36.1241,-83.2524,'exact','view','drive','','1896',
   'A Nolichucky River farm whose present house was built in 1896, uphill from the spring where an earlier Jarnagin house stood, and updated in the 1920s in the Colonial Revival style.',
   'A two-story frame farmhouse with a central hall and rear gable, among barns and outbuildings on 154 acres near the headwaters of Douglas Lake. Interior not checked.',
