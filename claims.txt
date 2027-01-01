@@ -3463,3 +3463,4 @@ skip tn:91001578 20270101T133129 5b66 onatlas Boundary_change_of_the_Graham-Kive
 skip tn:72001231 20270101T133206 5b66 gone Graham-Parkey_House:_the_Claiborne_Progress_of_June_13,_2023_says_the_Parkey_home_is_no_longer_standing
 released 20270101T123014 d9bc
 skip tn:80003832 20270101T134133 98bb onatlas the_district's_notable_houses_are_on_the_Atlas_one_by_one
+skip tn:09000534 20270101T134138 98bb onatlas district_additions:_church_and_houses_on_the_Atlas_one_by_one
