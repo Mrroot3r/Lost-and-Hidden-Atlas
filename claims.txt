@@ -3185,3 +3185,4 @@ skip ia:86001432 20270101T020756 ddb3 gone Wikipedia's_county_list_marks_the_Fra
 skip ia:85001581 20270101T020801 ddb3 onatlas gallup-octagon-house-jefferson
 released 20270101T013152 ddb3
 ia:guthrie 20270101T021307 8518
+skip ia:79000947 20270101T021531 9891 gone Lot_cleared_with_debris_on_the_14_November_2025_aerial;_the_house_shows_on_the_earlier_releases
