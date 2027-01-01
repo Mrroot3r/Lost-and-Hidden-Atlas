@@ -2,11 +2,11 @@
 state: Iowa
 region: ia
 date: 2027-01-01
-places: 13
+places: 12
 file: data_pocahontas_ia_yvvc.py
 
 ## What this batch is
-Thirteen places: churches, two stone arch bridges, a bank, an old street in Laurens, a farmstead and the stone-studded
+Twelve places: churches, a stone arch bridge, a bank, an old street in Laurens, a farmstead and the stone-studded
 courthouse-site marker at Old Rolfe. Only one National Register listing was missing (Saints Peter and Paul), so the rest
 came from the Iowa site survey (INV_ID 76-), iagenweb.org/pocahontas church and history pages, the 1904 Pioneer History,
 discoverpoco.com and town pages. Standing checked on USDA aerials of August and September 2025 (Fonda Arts Center and
@@ -17,6 +17,7 @@ Dates not found: the Fonda bank, the Elfsborg brick church, the Old Rolfe marker
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
+| Cooper's Cove Keystone Bridge | Cooper's Cove County Park, 59415 330th Ave (park at 42.6243, -94.4641) | 1890s stone arch moved to the park in 1981; county tourism photos show it with a sign and rail fence (discoverpoco.com/attractions/coopers-cove-keystone-bridge/) | Its exact spot: trees hide it on the Sept 2025 and 2021 aerials; a phone position on the ground would do it |
 | Stone barn | near Rolfe, IA (42.86956, -94.46316) | State survey 76-00051, 1870, limestone | Which roof on the aerial is the barn; a picture |
 | Brick barn | near Rolfe, IA (42.74759, -94.50112) | State survey 76-00043, no year | Standing check; a source beyond the survey |
 | Stone arch | near Gilmore City, IA (42.71768, -94.46446) | State survey 76-00026, 1910 | Only culvert ends show from the air; a picture |
