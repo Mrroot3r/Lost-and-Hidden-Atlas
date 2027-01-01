@@ -3240,3 +3240,4 @@ skip ia:74000804 20270101T035507 4e28 onatlas Already_on_as_laurens-carnegie-lib
 released 20270101T030634 6e0a
 skip ia:73000724 20270101T035816 6f5e onatlas abbie-gardner-sharp-cabin
 skip ia:80001448 20270101T035819 6f5e onatlas spirit-lake-carnegie-library-ia
+skip ia:98000789 20270101T035822 6f5e gone no_span_visible_at_its_listed_crossing_on_the_May_2025_aerial_or_older_releases
