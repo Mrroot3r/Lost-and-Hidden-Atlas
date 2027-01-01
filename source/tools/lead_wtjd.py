@@ -1,0 +1,10 @@
+# What came of leads (tools/leadq.py writes this file; tools/leadrule.py holds the rules).
+# key: (outcome, place id or '', the lead's name, where, why)
+LEAD={
+ 'L6c1d5c7a2d':('later', '', 'Roofless brick shell', 'Quitman, behind the post office, 30.7855, -83.55667', 'What the shell was is still unknown. Commons photographs of the district answered HTTP 429 and the searches of vtext.valdosta.edu and dlg.usg.edu are closed by robots rules. USDA air pictures show the same roofless brick walls from September 2010 to October 2025.'),
+ 'L710e6a8ec2':('later', '', 'Lowther House complex', 'Lee Road 318, Smiths Station, 32.5430, -85.0540', 'The 2011 Commons photograph of the house answered HTTP 429 and encyclopediaofalabama.org asks AI tools to stay out. The roof on the 2010 to 2025 air pictures is far larger than the one-story house in the 1997-98 survey photographs, so a ground view is needed to say whether it is the same house.'),
+ 'L9493c1cf91':('later', '', 'Old brick bank', 'Ollie, IA', 'The only thing known is a 2010 Commons photograph (Ollie Iowa.jpg), which answered HTTP 429; no page found names a bank building there.'),
+ 'L9a95d6b8b0':('nosource', '', 'Elk Run (Haun) Mill', 'Hauntown (42.00087, -90.19795)', "The Sawmill Museum's blog, quoting a 1985 newspaper: William Haun's five-story mill of 1854 burned in July 1926 and a smaller one of two and a half stories was built on the spot, standing in 1985. Nothing read says it stands now, and the survey point (dated 1874) shows only a small roof."),
+ 'Lac71a326fd':('gone', '', 'Langlade County fair barn', '1633 Neva Road, Antigo', 'Lost 2012 demolished. The state record HI22053 describes an octagonal cattle barn with four wings at the fairgrounds. Langlade County Economic Development reported on July 27, 2012 that the decades-old wooden barn was being replaced by a new steel building with three wings, and yearly air pictures show the change between 2010 and 2013.'),
+ 'Lb145b8a6e5':('gone', '', 'Biggar Railway Station', 'Biggar, SK', 'Lost 2018 demolished. Wikipedia, Biggar station: the Grand Trunk Pacific station of 1909 was demolished in July 2018.'),
+}
