@@ -3413,3 +3413,4 @@ skip tn:11000456 20270101T111024 f607 notwanted Asia_School:_a_1952_concrete_blo
 skip tn:100001465 20270101T111027 f607 notwanted Tims_Ford_dam_and_powerhouse,_1966_to_1970,_later_than_the_year_line
 released 20270101T104003 f607
 tn:hardeman 20270101T112251 2400
+released 20270101T104805 5afc
