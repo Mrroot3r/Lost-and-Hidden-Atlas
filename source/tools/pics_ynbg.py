@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alfred-moore-carter-house-elizabethton':('', '2027-01-01', 'only a distant town view', 3),
+ 'bemberg-station-elizabethton':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'blevins-bridge-roan-mountain':('', '2027-01-01', 'nothing found', 3),
+ 'bonnie-kate-theatre-elizabethton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Bonnie_Kate_Theatre.jpg/960px-Bonnie_Kate_Theatre.jpg', 900, 600, 'Nathandyer', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bonnie_Kate_Theatre.jpg', '2027-01-01', 'pin'),
+ 'butler-house-hampton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Butler-Mansion-Hampton-tn1.jpg/960px-Butler-Mansion-Hampton-tn1.jpg', 900, 662, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Butler-Mansion-Hampton-tn1.jpg', '2027-01-01', 'name'),
+ 'carter-county-courthouse-elizabethton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Carter-county-courthouse-tn1.jpg/960px-Carter-county-courthouse-tn1.jpg', 900, 572, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Carter-county-courthouse-tn1.jpg', '2027-01-01', 'name'),
+ 'elizabethton-post-office':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Elizabethton-post-office-tn1.jpg/960px-Elizabethton-post-office-tn1.jpg', 900, 675, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Elizabethton-post-office-tn1.jpg', '2027-01-01', 'loose'),
+ 'elk-avenue-bridge-elizabethton':('', '2027-01-01', 'no photograph of this bridge', 3),
+ 'elk-avenue-storefronts-elizabethton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Elk-Avenue-Elizabethton-tn1.jpg/960px-Elk-Avenue-Elizabethton-tn1.jpg', 900, 672, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Elk-Avenue-Elizabethton-tn1.jpg', '2027-01-01', 'loose'),
+ 'etwnc-depot-elizabethton':('', '2027-01-01', 'no photograph of the depot building', 3),
+ 'first-methodist-church-elizabethton':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'folsom-house-elizabethton':('', '2027-01-01', 'only a distant town view', 3),
+ 'henson-hunt-house-johnson-city':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'horseshoe-bridge-elizabethton':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'miller-farmstead-roan-mountain':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Miller_Farmstead.jpg/960px-Miller_Farmstead.jpg', 900, 533, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Miller_Farmstead.jpg', '2027-01-01', 'name'),
+ 'renfro-allen-farm-elizabethton':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'rueben-brooks-house-elizabethton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Reuben-Brooks-Farm-tn1.jpg/960px-Reuben-Brooks-Farm-tn1.jpg', 900, 721, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Reuben-Brooks-Farm-tn1.jpg', '2027-01-01', 'loose'),
+ 'sabine-hill-elizabethton':('https://upload.wikimedia.org/wikipedia/commons/c/c4/Taylor_House_1936_-_Front.jpg', 900, 631, 'W. Jeter Eason, Deputy District Officer', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Taylor_House_1936_-_Front.jpg', '2027-01-01', 'name'),
+ 'singletary-memorial-church-elizabethton':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'smalling-bridge-watauga':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wilder-house-roan-mountain':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/John-Wilder-House-Roan-Mountain-tn1.jpg/960px-John-Wilder-House-Roan-Mountain-tn1.jpg', 900, 679, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:John-Wilder-House-Roan-Mountain-tn1.jpg', '2027-01-01', 'name'),
+}
