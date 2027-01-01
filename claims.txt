@@ -3203,3 +3203,4 @@ released 20270101T020237 b799
 released 20270101T020726 9891
 ia:winnebago 20270101T024930 5cea
 ia:emmet 20270101T025029 f06d
+skip ia:86001426 20270101T025617 f06d gone No_round_barn_on_USDA_aerials_of_2013_to_2025;_Wikipedia_says_no_longer_standing_as_of_2014
