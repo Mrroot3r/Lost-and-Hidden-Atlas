@@ -3327,3 +3327,4 @@ skip tn:76001794 20270101T064631 none notwanted Sanctuary_and_steeples_destroyed
 tn:greene 20270101T064936 c484
 released 20270101T053406 19c1
 tn:robertson 20270101T065148 56ce
+skip tn:09000948 20270101T065208 c484 gone Washed_away_by_Hurricane_Helene_in_September_2024_and_removed_from_the_Register_(Wikipedia,_Conway_Bridge)
