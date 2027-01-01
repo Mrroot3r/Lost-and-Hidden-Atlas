@@ -3227,3 +3227,4 @@ released 20270101T025940 e38b
 ia:shelby 20270101T033429 ce92
 skip ia:83000405 20270101T034332 80ad onatlas The_Carnegie_library_already_on_as_bedford-carnegie-library-ia;_the_Register's_coordinates_are_7_km_off
 released 20270101T031620 80ad
+skip ia:00000917 20270101T034936 6e0a gone 2016_Commons_photos_say_only_an_old_utility_pole_with_signs_remains,_and_the_2024_aerial_shows_no_house
