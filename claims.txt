@@ -3346,3 +3346,4 @@ tn:davidson 20270101T074026 c25e
 skip tn:95000450 20270101T074209 56ce onatlas woodard-hall-springfield
 skip tn:73001820 20270101T074214 56ce nosource a_house_stands_at_the_point,_but_the_state_survey_dates_it_1978,_so_it_may_not_be_the_listed_house;_no_picture_found
 released 20270101T065148 56ce
+released 20270101T065545 976a
