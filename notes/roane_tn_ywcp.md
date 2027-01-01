@@ -14,7 +14,7 @@ anything on the ground, interiors, museum hours in Oliver Springs, and current u
 
 ## Leads
 
-- The Princess Theater pin is on the theater: the state survey point for 421 Roane Street, checked against map building outlines.
+| Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Oak Ridge Turnpike Checking Station | Oak Ridge (35.98047, -84.33406) | Register 92000412: concrete-block gate house with a guard tower, about 1949 | Later than the year line; left out. A near miss if the owner wants it behind the switch |
 | Bethel Presbyterian Church | Kingston (35.87078, -84.51795) | State survey: 1858 frame church, moved across the street from the cemetery | The aerial shows a large modern church there; whether the old building survives inside it |
