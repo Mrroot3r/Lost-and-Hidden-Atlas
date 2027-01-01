@@ -3487,3 +3487,4 @@ skip ny:78001922 20270101T141246 41e4 onatlas cambridge-historic-district
 released 20270101T134845 9dc6
 tn:henderson 20270101T141757 b5a2
 released 20270101T134153 41e4
+skip tn:83003036 20270101T142717 5000 gone Morristown_College_district:_almost_all_demolished,_removed_from_the_Register_in_2017_(removal_file)
