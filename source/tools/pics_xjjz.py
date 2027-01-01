@@ -1,0 +1,23 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'big-springs-church-charlotte':('', '2027-01-01', 'Commons candidates show other places (looked at the preview sheet)', 3),
+ 'charlotte-city-hall':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Charlotte_Tennessee_City_Hall_09-04-2016.jpg/960px-Charlotte_Tennessee_City_Hall_09-04-2016.jpg', 900, 596, 'Ichabod', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Charlotte_Tennessee_City_Hall_09-04-2016.jpg', '2027-01-01', 'name'),
+ 'charlotte-cumberland-presbyterian-church':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dickson-post-office-old':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Dickson_Post_Office.jpg/960px-Dickson_Post_Office.jpg', 900, 675, 'Betty Cowart', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dickson_Post_Office.jpg', '2027-01-01', 'pin+name'),
+ 'dickson-war-memorial-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/War_Memorial_Building%2C_Dickson%2C_Tennessee.jpg/960px-War_Memorial_Building%2C_Dickson%2C_Tennessee.jpg', 900, 675, 'Betty Cowart', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:War_Memorial_Building,_Dickson,_Tennessee.jpg', '2027-01-01', 'pin+name'),
+ 'east-side-school-dickson-county':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'farmers-merchants-bank-white-bluff':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/F%26M_Bank_Building%2C_White_Bluff%2C_TN.jpg/960px-F%26M_Bank_Building%2C_White_Bluff%2C_TN.jpg', 900, 506, 'Just an image guy', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:F%26M_Bank_Building,_White_Bluff,_TN.jpg', '2027-01-01', 'name'),
+ 'first-national-bank-dickson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/First_National_Bank%2C_Dickson%2C_Tennessee.jpg/960px-First_National_Bank%2C_Dickson%2C_Tennessee.jpg', 900, 1200, 'Betty Cowart', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:First_National_Bank,_Dickson,_Tennessee.jpg', '2027-01-01', 'pin+name'),
+ 'halbrook-hotel-dickson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Hotel_Halbrook.jpg/960px-Hotel_Halbrook.jpg', 900, 675, 'travdir', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Hotel_Halbrook.jpg', '2027-01-01', 'pin+name'),
+ 'johnson-chapel-white-bluff':('', '2027-01-01', 'Commons candidates show other places (looked at the preview sheet)', 3),
+ 'leech-building-charlotte':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'leech-larkins-farm-charlotte':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lonesome-cabin-burns':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Lonesome3_NRHP_100006381_Dickson_County%2C_TN.jpg/960px-Lonesome3_NRHP_100006381_Dickson_County%2C_TN.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Lonesome3_NRHP_100006381_Dickson_County,_TN.jpg', '2027-01-01', 'pin'),
+ 'miller-family-farm-charlotte':('', '2027-01-01', 'Commons candidates show other places (looked at the preview sheet)', 3),
+ 'neblett-place-farm-charlotte':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'promise-land-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Promise_Land_Schoolhouse.JPG/960px-Promise_Land_Schoolhouse.JPG', 900, 602, 'Www78', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Promise_Land_Schoolhouse.JPG', '2027-01-01', 'pin'),
+ 'st-james-episcopal-church-cumberland-furnace':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Interior_St._James_Episcopal_Church.jpg/960px-Interior_St._James_Episcopal_Church.jpg', 900, 675, 'Bill.dockery', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Interior_St._James_Episcopal_Church.jpg', '2027-01-01', 'pin+name'),
+ 'st-pauls-church-charlotte':('', '2027-01-01', 'Commons candidates show other places (looked at the preview sheet)', 3),
+ 'voorhies-james-house-charlotte':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Voorhies-james-house-tn1.jpg/960px-Voorhies-james-house-tn1.jpg', 900, 537, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Voorhies-james-house-tn1.jpg', '2027-01-01', 'name'),
+}
