@@ -3322,3 +3322,4 @@ skip tn:97001108 20270101T064305 8f24 gone The_nomination_file_says_the_house_wa
 skip tn:97000245 20270101T064503 ddd7 onatlas hale-house-patterson-hotel-watertown
 skip tn:95001274 20270101T064506 ddd7 onatlas cedar-forest-lodge-cedars-of-lebanon
 released 20270101T060532 8f24
+released 20270101T054745 bfd0
