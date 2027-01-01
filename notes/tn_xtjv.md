@@ -8,7 +8,7 @@ file: data_tn_xtjv.py
 ## What this batch is
 Fourteen places: nine in Wayne County and five in Lewis County. Sources: the National Register records and forms
 (tools/form.py), the Hughes House nomination on tn.gov, the state historical survey layer, HMdb marker pages, National
-Park Service pages for the Natchez Trace, the county library page and Cinema Treasures for the Strand. Six have a
+Park Service pages for the Natchez Trace, the county library page and Cinema Treasures for the Strand. Five have a
 picture. Not checked: nothing was seen on the ground; owners and whether houses and churches open to visitors; hours
 except the Collinwood library's; whether the Strand still holds shows; how many Blackburn outbuildings are left. The
 Wayne County Courthouse (1975, Brutalist) was set aside.
