@@ -3295,3 +3295,4 @@ tn:maury 20270101T053619 98ca
 skip ia:86001438 20270101T054312 20ad nosource No_barn_showed_at_the_Register_point_on_the_USDA_aerials_of_2021,_2023_and_2025;_not_yet_looked_for_nearby_on_the_ground
 released 20270101T044810 5973
 skip ia:00001680 20270101T054447 a6a2 gone Highway_60_was_built_beside_it;_the_August_2025_aerial_shows_a_bare_field_at_the_farmstead
+skip ia:79000922 20270101T054450 a6a2 onatlas le-mars-carnegie-library-arts-ia
