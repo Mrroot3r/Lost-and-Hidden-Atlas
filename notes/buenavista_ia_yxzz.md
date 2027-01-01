@@ -10,7 +10,7 @@ Storm Lake, Newell, Alta, Albert City, Sioux Rapids, Linn Grove and Marathon: 14
 Sioux Theatre behind the switch (later than the year line). Sources: National Register records, Iowa's open survey of
 old buildings (numbers 11-), iagenweb.org/buenavista, the county's history page and Wikipedia. Standing was checked on
 2025 aerial pictures. Five places have a Wikimedia Commons photo. NOT checked: anything on the ground, current hours,
-who owns what, parking. The Albert City depot pin was moved onto the station after matching its roof to a 2021 photo.
+who owns what, parking. The Albert City depot and Allee Mansion pins were moved after a closer look: both had been on other buildings.
 Red brick is left unchecked for the Metcalf house, the 1915 Alta school and the Sioux Rapids opera house.
 
 ## Leads

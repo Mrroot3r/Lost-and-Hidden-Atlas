@@ -7,7 +7,7 @@ from data_ma import W          # W('Article title') makes a Wikipedia link; give
 def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
 BATCH={'key':'buenavista_ia_yxzz','label':'Iowa: Buena Vista County','added':'2027-01-01 04:20'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_buenavista_ia_yxzz
 PLACES=[
-N('allee-mansion-newell','Allee Mansion (Jesse J. and Mary Allee House)','Newell','ia','mansion','standing',42.58920,-95.01091,'exact','open','drive','','1891',
+N('allee-mansion-newell','Allee Mansion (Jesse J. and Mary Allee House)','Newell','ia','mansion','standing',42.58930,-95.00972,'exact','open','drive','','1891',
   'A Queen Anne house of 1891 with a three-story shingled turret under a cone-shaped roof, built for the family of Jesse J. Allee, a Civil War veteran who farmed near Newell. The National Register form says it may be a mail-order design by George F. Barber of Knoxville, which it closely resembles, but that no paper proves it. The Newell Historical Society leased the house in 1988 and restored it as a museum.',
   'The turret, patterned shingles, cut-away bay windows and spindle porch outside. The form lists stained glass, a carved stairway, pocket doors and tiled fireplaces inside, and says the woodwork is the work of two Newell men, J. F. Cheney and T. M. Richardson, who may also have built the house.',
   'The county\'s showpiece house, turret and all.',
@@ -113,7 +113,7 @@ N('linn-grove-main-street','Linn Grove Main Street','Linn Grove','ia','shop','st
   brick='yes',bcol='red',stars='2'),
 ]
 PIN_NOTES={
-'allee-mansion-newell':'The state inventory point, on the house roof on the May 2025 aerial.',
+'allee-mansion-newell':'On the roof of the house with the tower, September 2025 aerial.',
 'harker-house-storm-lake':'The address point of 328 Lake Avenue.',
 'metcalf-residence-storm-lake':'The address point of 226 Geneseo Street, which is also the Register map point; a large house there.',
 'old-storm-lake-high-school':'Put on the roof of the school on the September 2025 USDA aerial.',
