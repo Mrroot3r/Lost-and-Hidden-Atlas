@@ -3527,3 +3527,4 @@ released 20270101T150731 7a2e
 tn:rhea 20270101T155621 fb1d
 tn:crockett 20270101T155819 5535
 tn:grundy 20270101T161204 47cc
+skip tn:100012788 20270101T161545 fca7 notwanted Chester_County_Training_School:_the_listed_building_is_a_flat-roofed_modern_school_of_1949-50_(nomination_read)
