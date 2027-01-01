@@ -3558,3 +3558,4 @@ skip tn:100005369 20270101T171700 f3a1 notwanted Brutalist_courthouse_completed_
 released 20270101T164801 f149
 released 20270101T164636 dcb0
 skip tn:93000568 20270101T173433 5d05 onatlas district:_its_buildings_are_on_one_by_one_(courthouse,_old_Methodist_church,_Bank_of_Hartsville,_Hager_building,_Masonic_block)
+skip tn:100005367 20270101T173437 5d05 notwanted Ward_School,_Hartsville:_built_1948,_no_style_(nomination),_after_the_year_line
