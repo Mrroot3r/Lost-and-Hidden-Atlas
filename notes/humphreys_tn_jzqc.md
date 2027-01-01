@@ -13,6 +13,8 @@ pages. Pins were looked at on the state's leaf-off aerial, and on LiDAR for the 
 NOT checked: anything on the ground, opening hours (the two open-to-visitors sites give none), owners, parking, and
 the day of each aerial picture. Five places have a picture. Camden's old post office has a flat roof on the aerial
 and its cupola could not be made out, though the block and address match the nomination.
+William Thompson log house: two tin roofs stand at the spot. The pin is on the long one 20 m from the nomination's
+map point; the squarer one 90 m southwest is taken to be the barn. Seen only from the air.
 
 ## Leads
 Places read about and not finished.
