@@ -3435,3 +3435,4 @@ skip tn:100007125 20270101T121605 c4ca notwanted Lauderdale_High_School,_Ripley:
 skip tn:75001772 20270101T122402 a86b gone Dickey_Octagonal_Barbershop:_destroyed_in_a_2013_move_to_Discovery_Park,_the_one_there_is_a_replica
 skip tn:01000141 20270101T122406 a86b gone Central_Elementary_School_was_demolished_June_2014_(removal_request)
 skip tn:08000284 20270101T122409 a86b gone Colored_Hotel_was_demolished_September_2015_(removal_request)
+skip tn:99000718 20270101T122413 a86b notwanted Caldwell_Lustron_House:_a_post-war_steel_prefab_house
