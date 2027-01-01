@@ -3217,3 +3217,4 @@ skip ia:77000493 20270101T031653 e38b gone USDA_NAIP_shows_the_building_on_2021-
 ia:montgomery 20270101T031900 0406
 released 20270101T025029 f06d
 released 20270101T024419 c7d5
+skip ia:84001609 20270101T032039 5cea gone Forest_City_Public_Library_was_razed;_delisted_2016
