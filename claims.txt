@@ -3540,3 +3540,4 @@ released 20270101T155621 fb1d
 tn:fentress 20270101T164636 dcb0
 tn:pickett 20270101T164801 f149
 skip tn:100011616 20270101T165832 5535 notwanted Central_High_School,_Alamo:_a_1950_one-story_flat-roofed_school_in_the_Modern_style_(nomination),_after_the_year_line
+released 20270101T161204 47cc
