@@ -3274,3 +3274,4 @@ skip ia:86001435 20270101T050636 d4a1 gone July_2025_aerial_shows_no_twelve-side
 released 20270101T043648 e49b
 ia:plymouth 20270101T051346 a6a2
 ia:sioux 20270101T051452 1649
+skip ia:98000750 20270101T052333 f4cd gone replaced;_the_federal_bridge_inventory_shows_a_newer_bridge_at_the_spot
