@@ -3184,3 +3184,4 @@ ia:wayne 20270101T020726 9891
 skip ia:86001432 20270101T020756 ddb3 gone Wikipedia's_county_list_marks_the_Frantz_Round_Barn_demolished
 skip ia:85001581 20270101T020801 ddb3 onatlas gallup-octagon-house-jefferson
 released 20270101T013152 ddb3
+ia:guthrie 20270101T021307 8518
