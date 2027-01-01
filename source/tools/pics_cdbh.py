@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alsup-mill-lascassas':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bailey-bottle-house-lebanon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/HARRY_BAILEY_HOUSE%2C_LEBANON%2C_WILSON_COUNTY%2C_TN.jpg/960px-HARRY_BAILEY_HOUSE%2C_LEBANON%2C_WILSON_COUNTY%2C_TN.jpg', 900, 597, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:HARRY_BAILEY_HOUSE,_LEBANON,_WILSON_COUNTY,_TN.jpg', '2027-01-01', 'loose'),
+ 'campbell-ruck-house-horn-springs':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'caruthers-house-lebanon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Robert-caruthers-house-tn1.jpg/960px-Robert-caruthers-house-tn1.jpg', 900, 585, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Robert-caruthers-house-tn1.jpg', '2027-01-01', 'name'),
+ 'cedar-heights-farmhouse-mount-juliet':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'coles-ferry-galleried-house-oakland':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fite-fessenden-house-lebanon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fite-fessenden-house-tn1.jpg/960px-Fite-fessenden-house-tn1.jpg', 900, 520, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Fite-fessenden-house-tn1.jpg', '2027-01-01', 'pin+name'),
+ 'grannis-house-lebanon':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'greenvale-log-house':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'james-c-jones-house-lebanon':('', '2027-01-01', 'only a portrait of the governor', 3),
+ 'jennings-house-vine':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'ncstl-depot-lebanon':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Old_Railroad_Station_P9240414.jpg/960px-Old_Railroad_Station_P9240414.jpg', 900, 675, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_Railroad_Station_P9240414.jpg', '2027-01-01', 'pin+name'),
+ 'seay-house-flat-rock':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Seay-house-tn1.jpg/960px-Seay-house-tn1.jpg', 900, 590, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Seay-house-tn1.jpg', '2027-01-01', 'loose'),
+ 'smith-half-way-house-mount-juliet':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Warner_Price_Mumford_Smith_House_Mount_Juliet_Tennessee_8-24-2014.JPG/960px-Warner_Price_Mumford_Smith_House_Mount_Juliet_Tennessee_8-24-2014.JPG', 900, 675, 'Ichabod', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Warner_Price_Mumford_Smith_House_Mount_Juliet_Tennessee_8-24-2014.JPG', '2027-01-01', 'pin'),
+ 'spring-creek-presbyterian-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Spring_Creek_Presbyterian_Church_Wilson_County_Tennessee_8-9-2014.JPG/960px-Spring_Creek_Presbyterian_Church_Wilson_County_Tennessee_8-9-2014.JPG', 900, 596, 'Ichabod', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Spring_Creek_Presbyterian_Church_Wilson_County_Tennessee_8-9-2014.JPG', '2027-01-01', 'pin'),
+ 'tennessee-central-depot-lebanon':('', '2027-01-01', 'those photos show the other depot', 3),
+ 'turner-farm-old-murfreesboro-road':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'waters-house-watertown':('', '2027-01-01', 'only a portrait of Waters', 3),
+ 'watertown-commercial-district':('', '2027-01-01', 'only other towns named Watertown', 3),
+ 'william-sypert-house-lebanon':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'williamson-chapel-needmore':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Williamson_Chapel_CME_Church_Complex_Greenlawn_Tennessee_8-9-2014.JPG/960px-Williamson_Chapel_CME_Church_Complex_Greenlawn_Tennessee_8-9-2014.JPG', 900, 596, 'Ichabod', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Williamson_Chapel_CME_Church_Complex_Greenlawn_Tennessee_8-9-2014.JPG', '2027-01-01', 'far'),
+}
