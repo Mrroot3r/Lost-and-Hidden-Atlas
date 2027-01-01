@@ -3307,3 +3307,4 @@ skip ia:99000313 20270101T060404 438a gone no_crossing_or_bridge_at_either_point
 tn:washington 20270101T060532 8f24
 released 20270101T053003 438a
 tn:sullivan 20270101T061345 c131
+skip tn:88000315 20270101T062216 1cc8 gone Wikipedia's_county_list_marks_Liberty_Hill_School_demolished
