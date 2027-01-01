@@ -3331,3 +3331,4 @@ skip tn:09000948 20270101T065208 c484 gone Washed_away_by_Hurricane_Helene_in_Se
 tn:knox 20270101T065545 976a
 released 20270101T063030 416b
 skip tn:100001476 20270101T071329 c131 notwanted TVA_dam_of_1950-53,_later_than_the_year_line
+skip tn:100001477 20270101T071335 c131 notwanted TVA_dam_of_1950-53,_later_than_the_year_line
