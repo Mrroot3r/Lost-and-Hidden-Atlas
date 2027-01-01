@@ -3289,3 +3289,4 @@ released 20270101T045300 421d
 ia:pottawattamie 20270101T053406 19c1
 skip ia:98000798 20270101T053503 5973 gone National_Bridge_Inventory_shows_a_2016_culvert_at_the_spot
 skip ia:98000799 20270101T053506 5973 gone Bridge_Inventory_shows_a_2018_replacement;_2025_aerial_empty
+skip ia:98000797 20270101T053509 5973 gone Replaced:_Bridge_Inventory_shows_newer_spans_at_both_the_Register_and_survey_points
