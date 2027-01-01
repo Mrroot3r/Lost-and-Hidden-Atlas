@@ -3415,3 +3415,4 @@ released 20270101T104003 f607
 tn:hardeman 20270101T112251 2400
 released 20270101T104805 5afc
 skip tn:91001108 20270101T113905 3c20 gone Luther_Brannon_House_demolished_2021,_site_is_a_parking_lot
+skip tn:91001106 20270101T113908 3c20 notwanted Woodland-Scarboro_district_is_1949_to_1959_housing
