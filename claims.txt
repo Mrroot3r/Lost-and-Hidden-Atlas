@@ -3310,3 +3310,4 @@ tn:sullivan 20270101T061345 c131
 skip tn:88000315 20270101T062216 1cc8 gone Wikipedia's_county_list_marks_Liberty_Hill_School_demolished
 released 20270101T054821 1cc8
 skip tn:92000348 20270101T062740 b5aa gone Wikipedia_county_list:_burned_August_2021,_demolished_June_2023
+tn:rutherford 20270101T063030 416b
