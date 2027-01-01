@@ -3254,3 +3254,4 @@ skip ia:07001117 20270101T043120 db9c onatlas The_Tabor_Antislavery_district_is_
 released 20270101T035109 db9c
 skip ia:83000346 20270101T043510 93b6 onatlas storm-lake-carnegie-library-ia
 skip ia:90001300 20270101T043514 93b6 gone demolished_February_25,_2013;_NAIP_2015_shows_no_building
+skip ia:11000814 20270101T043517 93b6 gone torn_down_May_29,_2024;_bare_lot_on_NAIP_2025-09
