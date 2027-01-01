@@ -3330,3 +3330,4 @@ tn:robertson 20270101T065148 56ce
 skip tn:09000948 20270101T065208 c484 gone Washed_away_by_Hurricane_Helene_in_September_2024_and_removed_from_the_Register_(Wikipedia,_Conway_Bridge)
 tn:knox 20270101T065545 976a
 released 20270101T063030 416b
+skip tn:100001476 20270101T071329 c131 notwanted TVA_dam_of_1950-53,_later_than_the_year_line
