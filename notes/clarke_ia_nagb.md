@@ -1,8 +1,8 @@
 # clarke_ia_nagb (January 1, 2027): Clarke County, Iowa
 
 ## What this batch is
-Seventeen places: 15 in Osceola, St. Mary's Church in Woodburn and the Methodist church in Hopeville. Six are
-National Register listings, the downtown ones rest on the 2018 Osceola Commercial Historic District nomination,
+Seventeen places: 15 in Osceola, St. Mary's Church in Woodburn and the Methodist church in Hopeville. Five are
+their own National Register listings, eight downtown ones rest on the 2018 Osceola Commercial Historic District nomination,
 the rest on county genealogy pages and the city's museum notice. Seven have pictures.
 
 ## Not checked
