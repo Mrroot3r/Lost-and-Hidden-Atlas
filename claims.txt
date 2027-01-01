@@ -3473,3 +3473,4 @@ released 20270101T131856 5b66
 tn:mcnairy 20270101T134845 9dc6
 skip tn:73002244 20270101T135014 e1f9 gone Jesse_Lincoln_(Lincoln-Clark)_House_razed_1973_for_the_highway,_per_state_survey_WH-902
 skip tn:93001188 20270101T135019 e1f9 notwanted Oldham_Theater,_Sparta:_delisted_for_loss_of_integrity_in_renovation
+tn:cumberland 20270101T135035 83ca
