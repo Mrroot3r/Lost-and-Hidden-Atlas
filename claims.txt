@@ -3379,3 +3379,4 @@ tn:coffee 20270101T094806 b719
 released 20270101T091940 75ae
 skip tn:92000781 20270101T095726 b719 gone state_survey_CF-471:_Cumberland_Presbyterian_Church_non-extant;_THC_removal_draft_Sept_2021;_no_church_at_the_corner_on_the_bare-tree_aerial
 skip tn:100002748 20270101T095729 b719 notwanted mid-century_modern_building_of_1954
+skip tn:100001464 20270101T095732 b719 notwanted TVA_Normandy_Dam_of_1972-76
