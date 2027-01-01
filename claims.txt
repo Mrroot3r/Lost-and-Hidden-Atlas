@@ -3126,3 +3126,4 @@ ia:hardin 20270101T000531 b4f1
 skip ia:83000363 20270101T000734 b4f1 onatlas carnegie-ellsworth-library-iowa-falls-ia
 skip ia:83000364 20270101T000738 b4f1 onatlas eldora-carnegie-library-ia
 ia:poweshiek 20270101T000907 dce8
+skip ia:98000517 20270101T001942 b4f1 gone Alden_Bridge:_the_federal_bridge_inventory_has_a_2023_bridge_on_Main_St,_and_the_2025_aerial_shows_it
