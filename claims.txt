@@ -3529,3 +3529,4 @@ tn:crockett 20270101T155819 5535
 tn:grundy 20270101T161204 47cc
 skip tn:100012788 20270101T161545 fca7 notwanted Chester_County_Training_School:_the_listed_building_is_a_flat-roofed_modern_school_of_1949-50_(nomination_read)
 skip tn:100007964 20270101T161834 47cc notwanted Highlander_Folk_School_library_was_built_in_1949,_after_the_year_line_(NewsChannel_9,_2026)
+skip tn:87000540 20270101T161838 47cc gone Removal_file_on_the_Park_Service_site:_the_John_E._Patton_House_was_razed_before_2019
