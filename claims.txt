@@ -3586,3 +3586,4 @@ tn:moore 20270101T182059 bf5c
 tn:lake 20270101T182345 bd7a
 nc:wake 20270101T182635 92d7
 skip tn:82004027 20270101T183855 af0a gone MacPherson_House:_only_a_bare_field_at_its_point_on_the_state_leaf-off_aerial
+skip tn:82004019 20270101T183859 af0a gone Feezell_Barn:_pine_plantation_at_its_point_on_the_state_leaf-off_aerial
