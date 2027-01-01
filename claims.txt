@@ -3232,3 +3232,4 @@ released 20270101T032616 bb57
 skip ia:83000394 20270101T035049 0406 onatlas Already_on_as_red-oak-carnegie-library-ia
 skip ia:86001466 20270101T035053 0406 gone 2021_aerial_shows_only_a_circular_patch_of_debris_where_the_round_barn_stood
 skip ia:86001467 20270101T035056 0406 gone bare_field_on_the_2021_aerial
+skip ia:92001661 20270101T035059 0406 gone county_jail_torn_down_after_the_new_law_enforcement_center_was_built_(about_2010_to_2012)
