@@ -8,7 +8,7 @@ file: data_haywood_tn_qkwz.py
 ## What this batch is
 Sixteen places in Haywood County: Brownsville, Nutbush, Dancyville and Woodland. Sources were the Park Service's
 records and nomination forms (tools/form.py), the Tennessee Historical Commission's 2024 and 2025 nominations, the
-Commission's state survey, and county, museum and marker pages. Ten places have a Commons picture. Pins were set on
+Commission's state survey, and county, museum and marker pages. Eight places have a Commons picture. Pins were set on
 the State of Tennessee's aerial and each building was seen there or on the dated Esri picture of October 2025. Not
 checked: anything on the ground, interiors, and opening times (only College Hill Center has hours, from a tourism
 page; Flagg Grove's are unknown). The old post office has thin sources and no picture.
