@@ -6,7 +6,7 @@ places: 21
 file: data_montgomery_tn_vndk.py
 
 ## What this batch is
-First county batch for Montgomery County (Clarksville, Port Royal, Rossview): 21 places, mostly National Register listings, 19 with a picture.
+First county batch for Montgomery County (Clarksville, Port Royal, Rossview): 21 places, mostly National Register listings, 20 with a picture.
 Read with form.py (Park Service records and nominations), Wikipedia, the City of Clarksville's historic properties page, HMdb markers,
 the Customs House Museum's hours page and Clarksville Now. Pins checked on the 2025 aerial. Not checked: anything on the ground or inside,
 church service times, who owns the Old Post House, whether Cloverlands is still an event venue, downtown parking lots.
