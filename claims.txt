@@ -3488,3 +3488,4 @@ released 20270101T134845 9dc6
 tn:henderson 20270101T141757 b5a2
 released 20270101T134153 41e4
 skip tn:83003036 20270101T142717 5000 gone Morristown_College_district:_almost_all_demolished,_removed_from_the_Register_in_2017_(removal_file)
+skip tn:13000948 20270101T142724 5000 notwanted Crockett_Tavern_Museum:_a_1950s_reconstruction,_opened_1958
