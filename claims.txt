@@ -3460,3 +3460,4 @@ released 20270101T125042 7011
 tn:campbell 20270101T132621 4a87
 skip tn:79002419 20270101T133125 5b66 gone James_Wier_House:_moved_in_2007_to_a_private_farm_south_of_Tazewell,_removed_from_the_Register_2021_(Wikipedia_article);_courthouse_parking_
 skip tn:91001578 20270101T133129 5b66 onatlas Boundary_change_of_the_Graham-Kivett_House,_written_up_once_as_graham-kivett-house-tazewell
+skip tn:72001231 20270101T133206 5b66 gone Graham-Parkey_House:_the_Claiborne_Progress_of_June_13,_2023_says_the_Parkey_home_is_no_longer_standing
