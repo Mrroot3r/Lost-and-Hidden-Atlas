@@ -3119,3 +3119,4 @@ released 20261231T231131 aaa3
 skip ia:88002141 20270101T000034 none notwanted Robert_H._Sunday_House_is_a_1957-60_Frank_Lloyd_Wright_Usonian,_post-war_modern
 skip ia:79000902 20270101T000145 47c5 gone Zoar_church:_bare_pad_where_it_stood_on_2023_and_2025_aerials_(NAIP_2025-08-21)
 skip ia:94001255 20270101T000150 47c5 gone Byal_Orchard:_the_Park_Service_file_begins_with_its_removal_from_the_Register
+skip ia:100013063 20270101T000155 47c5 nosource Butters_House:_no_record_or_form_on_NPGallery,_empty_on_Wikipedia_list
