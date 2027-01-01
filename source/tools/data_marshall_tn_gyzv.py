@@ -137,7 +137,7 @@ N('dixie-theatre-lewisburg','Dixie Theatre','Lewisburg','tn','theatre','standing
   'A small-town movie house still open as a theatre.',
   'At 110 West Church Street. Open for shows; check the theatre for dates.',
   [H('194496','Dixie Theater'),L('Cinema Treasures: Dixie Theater','https://cinematreasures.org/theaters/11078')],
-  stars=3,brick='?',hours='?'),
+  stars=2,brick='?',hours='?'),
 N('lillards-mill-dam-milltown','Lillard\'s Mill Hydroelectric Station','Milltown','tn','industry','ruins',
   35.58670,-86.78450,'exact','view','drive','','1927–1928',
   'A small private hydroelectric plant built on the Duck River in 1927 and 1928, which supplied Lewisburg and a cotton mill village here. Freeland, Roberts and Co. were the engineers and Foster and Creighton the builders. The powerhouse building and its machines are gone.',
