@@ -3174,3 +3174,4 @@ skip ia:74000780 20270101T015358 676d gone Stringtown_House:_empty_grass_lot_at_
 skip ia:03000125 20270101T015403 676d notwanted Trimble-Parker_farm:_the_U-shaped_barn_it_was_listed_for_does_not_show_on_the_2023_aerial;_only_the_steel-sided_1914_house_and_the_south_bar
 released 20270101T011710 88fc
 skip ia:98000522 20270101T015617 ad2d gone The_1939_Hwy_3_bridge_was_replaced;_the_federal_bridge_inventory_shows_a_2010_bridge_at_the_spot.
+released 20270101T012042 676d
