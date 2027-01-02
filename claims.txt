@@ -4124,3 +4124,4 @@ skip ky:00000282 20270102T143148 c419 gone Richmond_Armory:_Wikipedia_county_lis
 skip ky:83003787 20270102T143153 c419 gone Taylor_House,_216_Water_St:_a_photograph_on_Commons_shows_the_site_as_a_car_park
 ky:logan 20270102T143357 d714
 skip ky:100000737 20270102T143732 b29f gone V.W._Bush_warehouse:_empty_lot_on_the_Oct_2025_aerial_and_leaf-off_imagery
+skip ky:79003567 20270102T143735 b29f gone Brock_House:_state_survey_marks_it_demolished
