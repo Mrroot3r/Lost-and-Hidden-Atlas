@@ -3665,3 +3665,4 @@ skip nc:02000987 20270102T023846 baad gone state_architectural_survey_marks_the_
 nc:buncombe 20270102T023916 da39
 nc:forsyth 20270102T024026 412f
 released 20270102T022806 02c5
+skip nc:07000887 20270102T025737 79de notwanted Wheless_House_is_a_1955_Miesian_Modernist_house_(nomination)
