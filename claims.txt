@@ -4200,3 +4200,4 @@ skip ky:85001292 20270102T162844 3241 gone Kentucky_survey_marks_GD39_demolished
 skip ky:85001286 20270102T162848 3241 gone Kentucky_survey_marks_GD49_demolished
 skip ky:85001304 20270102T162852 3241 gone Kentucky_survey_marks_GD56_demolished
 skip ky:85001301 20270102T162857 3241 gone Kentucky_survey_marks_GD57_demolished
+skip ky:77000620 20270102T162903 3241 nosource No_house_seen_at_the_survey_point:_Kentucky_leaf-off_aerial_shows_debris,_2023_satellite_trees_only
