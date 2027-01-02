@@ -3998,3 +3998,4 @@ skip sc:100005046 20270102T112418 c610 nosource Sun_Fun_Motel:_no_form_at_the_Pa
 skip sc:100005988 20270102T112424 c610 nosource Noel_Court_and_Apartments:_no_form_at_the_Park_Service
 sc:williamsburg 20270102T112456 0421
 released 20270102T102641 c610
+skip sc:100011212 20270102T113125 6a85 notwanted 1954_school_built_to_keep_schools_segregated;_after_the_1945_line_and_plain
