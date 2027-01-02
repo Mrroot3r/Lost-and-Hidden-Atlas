@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'auburn-presbyterian-church':('', '2027-01-02', "other states' churches", 3),
+ 'bibb-house-russellville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bibb_House_of_Seek_Museum%2C_Russellville_Kentucky.jpg/960px-Bibb_House_of_Seek_Museum%2C_Russellville_Kentucky.jpg', 900, 597, 'Rontodd1992', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bibb_House_of_Seek_Museum,_Russellville_Kentucky.jpg', '2027-01-02', 'name'),
+ 'brodnax-conn-house':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'caldwell-saddle-factory-russellville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cedar-grove-rosenwald-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cedar_Grove_Rosenwald_School.jpg/960px-Cedar_Grove_Rosenwald_School.jpg', 900, 546, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Cedar_Grove_Rosenwald_School.jpg', '2027-01-02', 'loose'),
+ 'confederate-monument-russellville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/CONFEDERATE_PARK_3_%2C_RUSSELLVILLE-KY_%28_2009_%29.jpg/960px-CONFEDERATE_PARK_3_%2C_RUSSELLVILLE-KY_%28_2009_%29.jpg', 900, 679, 'RANDY PRITCHETT', 'Public domain', 'https://commons.wikimedia.org/wiki/File:CONFEDERATE_PARK_3_,_RUSSELLVILLE-KY_(_2009_).jpg', '2027-01-02', 'loose'),
+ 'courts-house-russellville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'david-sawyer-house-chandlers-chapel':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/David_Sawyer_House.jpg/960px-David_Sawyer_House.jpg', 900, 712, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:David_Sawyer_House.jpg', '2027-01-02', 'loose'),
+ 'davidson-bank-house-auburn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/G.W._Davidson_House.jpg/960px-G.W._Davidson_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:G.W._Davidson_House.jpg', '2027-01-02', 'pin'),
+ 'first-baptist-russellville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-presbyterian-russellville':('', '2027-01-02', 'only Arkansas postcards', 3),
+ 'forst-clark-house-russellville':('', '2027-01-02', 'only a marker and other buildings', 3),
+ 'long-briggs-house-russellville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Long-Briggs_House.jpg/960px-Long-Briggs_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Long-Briggs_House.jpg', '2027-01-02', 'pin+name'),
+ 'mccutchen-meadows-auburn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/McCutcheon_Meadows_plantation_house.jpg/960px-McCutcheon_Meadows_plantation_house.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:McCutcheon_Meadows_plantation_house.jpg', '2027-01-02', 'pin'),
+ 'old-logan-county-jail-russellville':('', '2027-01-02', 'only other buildings nearby', 3),
+ 'pearce-memorial-methodist-auburn':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pleasant-run-methodist-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/PleasantRunMethodistChurchGrounds2.jpg/960px-PleasantRunMethodistChurchGrounds2.jpg', 900, 600, 'Starbug52', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:PleasantRunMethodistChurchGrounds2.jpg', '2027-01-02', 'pin'),
+ 'rhea-stadium-russellville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Rhea_Stadium_wall.jpg/960px-Rhea_Stadium_wall.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Rhea_Stadium_wall.jpg', '2027-01-02', 'pin+name'),
+ 'russellville-armory':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Russellville_Armory.jpg/960px-Russellville_Armory.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Russellville_Armory.jpg', '2027-01-02', 'pin+name'),
+ 'south-union-shaker-tavern':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'southern-bank-kentucky-russellville':('', '2027-01-02', 'only the armory photo came up', 3),
+ 'trinity-episcopal-russellville':('', '2027-01-02', "other towns' Trinity churches", 3),
+}
