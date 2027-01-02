@@ -3804,3 +3804,4 @@ released 20270102T060346 620e
 nc:transylvania 20270102T063557 e34e
 nc:mcdowell 20270102T063642 5071
 released 20270102T055928 4c85
+skip nc:100006459 20270102T063717 5e10 notwanted Pigeon_Street_School:_a_plain_school_built_in_1957,_after_the_year_line
