@@ -4288,3 +4288,4 @@ ky:floyd 20270102T182613 3f02
 ky:johnson 20270102T182709 db45
 released 20270102T174044 db6b
 ky:perry 20270102T185341 c653
+skip ky:87002446 20270102T185819 1213 gone KY_2541_Bridge:_a_newer_concrete_bridge_stands_at_the_crossing_on_the_2025_aerial_picture;_the_1884_truss_is_gone
