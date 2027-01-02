@@ -4073,3 +4073,4 @@ skip ky:79003526 20270102T132856 9ef2 gone Wikipedia_county_list:_demolished_c.2
 skip ky:79001036 20270102T132900 9ef2 gone Wikipedia_county_list:_destroyed_in_1982
 skip ky:97001346 20270102T132903 9ef2 gone Wikipedia_county_list:_Horse_Shoe_Camp_no_longer_extant
 skip ky:79001040 20270102T132907 9ef2 gone Wikipedia_county_list:_Perry_Snell_Hall_demolished_for_a_new_building
+skip ky:79003503 20270102T132910 9ef2 gone Wikipedia_county_list:_Garnett_Bryant_House_no_longer_stands
