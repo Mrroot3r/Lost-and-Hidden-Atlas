@@ -3993,3 +3993,4 @@ sc:berkeley 20270102T112305 99ba
 skip sc:96001221 20270102T112359 c610 gone Rainbow_Court:_the_October_2025_aerial_shows_a_cleared_building_site_at_405_Flagg_Street
 skip sc:08000759 20270102T112404 c610 onatlas kingston-presbyterian-church-conway
 skip sc:100003918 20270102T112409 c610 notwanted Tawana_Motel:_its_record_gives_International_and_Miesian_modernism
+skip sc:100001076 20270102T112413 c610 notwanted Waikiki_Village_Motel:_a_post-war_motel,_remodeled_in_the_late_1960s
