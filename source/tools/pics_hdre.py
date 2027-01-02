@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'batts-house-speed':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'blount-bridgers-house-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cedar-lane-leggett':('', '2027-01-02', 'only files from other places with like names, or of other buildings', 3),
+ 'coats-house-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'edgecombe-county-home-tarboro':('', '2027-01-02', 'nothing shown is this building', 3),
+ 'howell-homeplace-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lone-pine-farm-tarboro':('', '2027-01-02', 'only files from other places with like names, or of other buildings', 3),
+ 'nobles-house-mckendree-church-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'oakland-plantation-tarboro':('', '2027-01-02', 'only files from other places with like names, or of other buildings', 3),
+ 'old-town-plantation-battleboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'porter-houses-whitakers':('', '2027-01-02', 'nothing shown is this building', 3),
+ 'princeville-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Princeville_School.jpg/960px-Princeville_School.jpg', 900, 842, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Princeville_School.jpg', '2027-01-02', 'name'),
+ 'quigless-clinic-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'redmond-shackelford-house-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'savage-house-leggett':('', '2027-01-02', 'nothing shown is this building', 3),
+ 'st-johns-episcopal-church-battleboro':('', '2027-01-02', 'only files from other places with like names, or of other buildings', 3),
+ 'st-paul-baptist-church-tarboro':('', '2027-01-02', 'only files from other places with like names, or of other buildings', 3),
+ 'tarboro-town-common':('', '2027-01-02', 'only files from other places with like names, or of other buildings', 3),
+ 'the-barracks-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'vinedale-pinetops':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'walston-bulluck-house-tarboro':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wilkinson-dozier-house-conetoe':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'worsley-burnette-house-conetoe':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
