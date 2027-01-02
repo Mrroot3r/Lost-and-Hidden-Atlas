@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'auchmuty-hall-valle-crucis':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'blair-farm-boone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Blair_Farmhouse%2C_Boone.jpg/960px-Blair_Farmhouse%2C_Boone.jpg', 900, 473, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Blair_Farmhouse,_Boone.jpg', '2027-01-02', 'pin+name'),
+ 'church-of-the-holy-cross-valle-crucis':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Valle-Crucis-Church-of-the-Holy-Cross-nc1.jpg/960px-Valle-Crucis-Church-of-the-Holy-Cross-nc1.jpg', 900, 507, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Valle-Crucis-Church-of-the-Holy-Cross-nc1.jpg', '2027-01-02', 'name'),
+ 'cove-creek-school-sugar-grove':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/105covecreek16Jun15_2.jpg/960px-105covecreek16Jun15_2.jpg', 900, 599, 'Crimson henry', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:105covecreek16Jun15_2.jpg', '2027-01-02', 'pin'),
+ 'gragg-house-blowing-rock':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hard-taylor-house-valle-crucis':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Hard_Taylor_House.jpg/960px-Hard_Taylor_House.jpg', 900, 506, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Hard_Taylor_House.jpg', '2027-01-02', 'name'),
+ 'henson-chapel-amantha':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-smith-miller-house-boone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/John_Smith_Miller_House.jpg/960px-John_Smith_Miller_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_Smith_Miller_House.jpg', '2027-01-02', 'pin+name'),
+ 'jones-house-boone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Jones_House_02.JPG/960px-Jones_House_02.JPG', 900, 675, 'Karen D. Hoffman', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Jones_House_02.JPG', '2027-01-02', 'pin+name'),
+ 'mast-farm-valle-crucis':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mast-Farm-House-nc1.jpg/960px-Mast-Farm-House-nc1.jpg', 900, 737, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Mast-Farm-House-nc1.jpg', '2027-01-02', 'name'),
+ 'mast-general-store-valle-crucis':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Mast_General_Store-27527.jpg/960px-Mast_General_Store-27527.jpg', 900, 675, 'Ken Thomas', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Mast_General_Store-27527.jpg', '2027-01-02', 'pin+name'),
+ 'old-post-office-boone':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/US_Post_Office_in_Boone.jpg/960px-US_Post_Office_in_Boone.jpg', 900, 1097, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:US_Post_Office_in_Boone.jpg', '2027-01-02', 'name'),
+ 'randall-memorial-building-blowing-rock':('', '2027-01-02', 'no candidate shows the building', 3),
+ 'st-johns-chapel-watauga-river':('', '2027-01-02', 'only other chapels of the same name', 3),
+ 'st-mary-of-the-hills-blowing-rock':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'stone-gulf-station-blowing-rock':('', '2027-01-02', 'no picture of this building among the candidates', 3),
+ 'stone-ice-house-blowing-rock':('', '2027-01-02', 'no picture of this building among the candidates', 3),
+ 'tweetsie-locomotive-12-blowing-rock':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/East_Tennessee_and_Western_North_Carolina_Railroad_No._12_on_the_Tweetsie_Railroad_-_June_2008_-_1.jpg/960px-East_Tennessee_and_Western_North_Carolina_Railroad_No._12_on_the_Tweetsie_Railroad_-_June_2008_-_1.jpg', 900, 675, 'lashmitj', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:East_Tennessee_and_Western_North_Carolina_Railroad_No._12_on_the_Tweetsie_Railroad_-_June_2008_-_1.jpg', '2027-01-02', 'name'),
+ 'ward-family-house-sugar-grove':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/110covecreek16Jun15_2.jpg/960px-110covecreek16Jun15_2.jpg', 900, 600, 'Crimson henry', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:110covecreek16Jun15_2.jpg', '2027-01-02', 'category'),
+ 'westglow-blowing-rock':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Westglow_Historic_Place.tif/lossy-page1-960px-Westglow_Historic_Place.tif.jpg', 900, 595, 'Robert Thompson', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Westglow_Historic_Place.tif', '2027-01-02', 'name'),
+ 'wilson-vines-house-beaver-dam':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
