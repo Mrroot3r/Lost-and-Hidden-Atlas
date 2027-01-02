@@ -142,11 +142,11 @@ brick='?',stars=2),
 N('collins-depot-ms','Collins Depot (Gulf and Ship Island Railroad)','Collins','ms','rail','standing',31.64622,-89.55434,'exact','view','drive','','',
 'Collins began as Williamsburg Depot, the stop that drew the sawmills, the people and in 1906 the county seat away from old Williamsburg two miles west. The depot by '
 'the tracks was built by the Gulf and Ship Island Railroad and later belonged to the Illinois Central. By 1979 it was an auto parts store. When this building went '
-'up was not found.',
+'up was not found. The state\'s historic inventory lists a renovation in 2011.',
 look='A long, low building under a broad gabled roof beside the tracks. Photographs from 1979 show gray board-and-batten walls, a freight door and a projecting bay '
 'toward the rails. An aerial picture of August 2025 shows the long roof still there; the walls were not checked.',
 accn='Beside the railroad crossing in the middle of Collins. Look from the street and stay off the tracks. Who owns and uses it was not checked.',
-links=[L('Mississippi Rails: Collins (photographs of 1979)','https://msrailroads.com/Towns/Collins.htm'),HRI('6050')],
+links=[L('Mississippi Rails: Collins (photographs of 1979)','https://msrailroads.com/Towns/Collins.htm'),HRI('6050'),L('State historic resources inventory: Gulf and Ship Island Depot, Collins','https://www.apps.mdah.ms.gov/Public/prop.aspx?id=6050&view=architectural')],
 brick='no',bcol='none',stars=2),
 ]
 

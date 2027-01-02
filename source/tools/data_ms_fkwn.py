@@ -25,13 +25,13 @@ accn='The ruins sit south of the railroad on ground beside a working lumber yard
 links=[RAILS,TRACK],
 brick='?',stars=3),
 
-N('bude-depot-ms','Bude Railroad Depot','Bude','ms','rail','standing',31.46216,-90.84423,'exact','view','walk','','',
-'The Mississippi Central depot of a mill town. Bude was surveyed in June 1912 for the Homochitto Lumber Company\'s new mill, and a depot was among the buildings put up in the town\'s first nine months; whether this is that same building was not checked. '
+N('bude-depot-ms','Bude Railroad Depot','Bude','ms','rail','standing',31.46216,-90.84423,'exact','view','walk','','c. 1908',
+'The Mississippi Central depot of a mill town. Bude was surveyed in June 1912 for the Homochitto Lumber Company\'s new mill, and a depot was among the buildings put up in the town\'s first nine months; whether this is that same building was not checked. The state\'s historic inventory estimates that the depot was built in 1908, which is earlier than that survey. '
 'A photograph from the air in the 1920s shows the depot between the town and the mill.',
 look='A one-story tan and brown wooden depot with wide eaves, "BUDE" lettered on it, an old semaphore signal pole and an old baggage cart in photographs from 2013. It still has its roof on the 2025 aerial.',
 accn='Beside the tracks near Main Street. Trains still use this line: look from the street and stay off the rails. Whether you can go in was not checked.',
-links=[RAILS,TRACK,PIP,L('MDAH old postcard: Depot, Bude','https://da.mdah.ms.gov/series/cooper/detail/19063'),HRI],
-brick='no',stars=3),
+links=[RAILS,TRACK,PIP,L('MDAH old postcard: Depot, Bude','https://da.mdah.ms.gov/series/cooper/detail/19063'),L('State historic resources inventory: Bude Depot','https://www.apps.mdah.ms.gov/Public/prop.aspx?id=8082&view=architectural'),HRI],
+brick='no',stars=3,conf='mixed'),
 
 N('bude-main-street-ms','Old stores on Main Street, Bude','Bude','ms','town','standing',31.46279,-90.84321,'area','view','walk','','',
 'Bude went from nothing to more than 1,200 people within about a year of 1912, with a depot, a 40-room hotel and twelve stores, and later drug stores, a theatre, car dealers and a bowling alley. The mill closed in 1936. A few old store buildings are left on Main Street, just north of the tracks.',
