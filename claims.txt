@@ -3807,3 +3807,4 @@ released 20270102T055928 4c85
 skip nc:100006459 20270102T063717 5e10 notwanted Pigeon_Street_School:_a_plain_school_built_in_1957,_after_the_year_line
 nc:gates 20270102T063912 8e6e
 nc:washington 20270102T063930 3ea9
+skip nc:79001753 20270102T064018 e34e gone Morgan's_Mill_collapsed_under_snow_in_late_February_1998_and_was_dismantled_(Transylvania_County_Library)
