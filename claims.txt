@@ -4212,3 +4212,4 @@ ky:trigg 20270102T163329 8e3d
 ky:caldwell 20270102T163913 bcab
 skip ky:80001496 20270102T164121 cab3 gone Baker_House,_406_Highland:_empty_lot_on_the_2024_state_aerial_and_on_a_2025_satellite_picture
 released 20270102T154540 3241
+ky:hopkins 20270102T165341 da33
