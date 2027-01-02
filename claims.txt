@@ -3874,3 +3874,4 @@ nc:dare 20270102T075646 1262
 released 20270102T075624 726d
 nc:mitchell 20270102T075718 9e91
 skip nc:100008848 20270102T075733 0f1c notwanted Davis_School,_a_plain_1953_modern_school
+skip nc:92000078 20270102T075737 0f1c gone Replaced;_state_survey_TY0002_marks_the_1926_swing_bridge_gone_and_the_January_2024_aerial_shows_open_water
