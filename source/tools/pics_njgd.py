@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alexander-patterson-house-ten-mile':('', '2027-01-01', 'portraits of other people', 3),
+ 'burritt-college-gate-spencer':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Burritt-college-gate-tn1.jpg/960px-Burritt-college-gate-tn1.jpg', 900, 675, 'Brian Stansberry (photographer)', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Burritt-college-gate-tn1.jpg', '2027-01-01', 'name'),
+ 'crain-hill-school-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Crain-hill-church-school-tn1.jpg/960px-Crain-hill-church-school-tn1.jpg', 900, 691, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Crain-hill-church-school-tn1.jpg', '2027-01-01', 'loose'),
+ 'decatur-united-methodist-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Decatur_Methodist_Church_from_north.jpg/960px-Decatur_Methodist_Church_from_north.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Decatur_Methodist_Church_from_north.jpg', '2027-01-01', 'pin+name'),
+ 'eaves-house-breedenton':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'elisha-sharp-house-ten-mile':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'grubb-store-meigs':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Grubb-Store-tn1.jpg/960px-Grubb-Store-tn1.jpg', 900, 564, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Grubb-Store-tn1.jpg', '2027-01-01', 'loose'),
+ 'holloway-house-ten-mile':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'james-gettys-house-ten-mile':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'john-stewart-house-decatur':('', '2027-01-01', "other people's houses and portraits", 3),
+ 'johnson-stable-ten-mile':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/RH_Johnson_Stable_%281888%29_Ten_Mile_TN.jpg/960px-RH_Johnson_Stable_%281888%29_Ten_Mile_TN.jpg', 900, 600, 'Jennifveal', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:RH_Johnson_Stable_(1888)_Ten_Mile_TN.jpg', '2027-01-01', 'pin+name'),
+ 'kings-mill-bridge-decatur':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'meigs-county-bank-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Meigs-County-Bank-tn1.jpg/960px-Meigs-County-Bank-tn1.jpg', 900, 622, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Meigs-County-Bank-tn1.jpg', '2027-01-01', 'name'),
+ 'mount-zion-church-meigs':('', '2027-01-01', "other states' churches", 3),
+ 'oak-grove-methodist-church-peakland':('', '2027-01-01', 'the only candidate matches part of the name and has no position', 3),
+ 'old-highway-30-bridge-rocky-river':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'rice-marler-house-decatur':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'robert-smith-law-office-decatur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Robert-Smith-law-office-tn1.jpg/960px-Robert-Smith-law-office-tn1.jpg', 900, 678, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Robert-Smith-law-office-tn1.jpg', '2027-01-01', 'name'),
+ 'rymer-stone-barn-meigs':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bradford-Rymer-Barn-tn1.jpg/960px-Bradford-Rymer-Barn-tn1.jpg', 900, 614, 'Brian Stansberry', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Bradford-Rymer-Barn-tn1.jpg', '2027-01-01', 'name'),
+ 'sam-hutsell-house-ten-mile':('', '2027-01-01', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'van-buren-county-courthouse-spencer':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Spencer-Van-Buren-Courthouse-tn1.jpg/960px-Spencer-Van-Buren-Courthouse-tn1.jpg', 900, 741, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Spencer-Van-Buren-Courthouse-tn1.jpg', '2027-01-01', 'name'),
+}
