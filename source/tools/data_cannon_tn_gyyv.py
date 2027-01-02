@@ -8,7 +8,7 @@ def NR(n): return ['National Register record '+n,'https://npgallery.nps.gov/Asse
 NF='National Register nomination form'
 def SV(): return ['Tennessee Historical Commission: historical architecture survey','https://tnmap.tn.gov/historicalcommission/']
 TA='https://www.tn.gov/content/dam/tn/historicalcommission/archive/national-register/'
-BATCH={'key':'cannon_tn_gyyv','label':'Tennessee: Cannon and Moore Counties','added':'2027-01-01 18:52'}
+BATCH={'key':'cannon_tn_gyyv','label':'Tennessee: Cannon and Moore Counties','added':'2027-01-02 00:02'}
 PLACES=[
 N('adams-house-baptist-female-college-woodbury','Adams House (Baptist Female College dormitory)','Woodbury','tn','school','standing',35.82614,-86.07550,'exact','view','drive','','1859–1860',
   'The Baptist church of Woodbury called for a college for young women in 1857, and the town builder William Wharton put up this brick dormitory for it in 1859 and 1860. It later housed students of Woodbury College, which followed. Dr. Jesse F. Adams took the house in 1924 and made it a family home.',

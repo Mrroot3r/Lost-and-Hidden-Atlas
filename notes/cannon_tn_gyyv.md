@@ -1,5 +1,5 @@
 ## What this batch is
-Cannon and Moore Counties, Tennessee: 14 places (work in progress, paused January 1, 2027 before the pull request). Pins checked on aerial pictures; interiors not visited. Wikimedia answered "too many requests" once, so picture searching stopped there.
+Cannon and Moore Counties, Tennessee: 14 places. Pins checked on aerial pictures; interiors not visited. Wikimedia answered "too many requests" once, so picture searching stopped there.
 
 ## Leads
 | Place | Why not added |
