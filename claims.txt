@@ -4174,3 +4174,4 @@ released 20270102T144648 cf92
 ky:fleming 20270102T155239 1b14
 released 20270102T152146 ad88
 ky:nicholas 20270102T155556 0f41
+skip ky:88000895 20270102T160007 9263 gone the_2025_aerial_shows_an_empty_lot_where_the_school_stood
