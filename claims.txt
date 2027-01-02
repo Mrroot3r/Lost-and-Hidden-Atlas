@@ -3637,3 +3637,4 @@ skip nc:71000622 20270102T013618 4ddc onatlas st-johns-church-williamsboro_(the_
 nc:lenoir 20270102T013931 e9bb
 released 20270102T012702 ed08
 nc:davidson 20270102T020357 78b2
+skip nc:86003451 20270102T021421 2f3f gone state_architectural_survey_marks_Cooper_School_gone
