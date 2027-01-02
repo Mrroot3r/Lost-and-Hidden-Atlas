@@ -4193,3 +4193,4 @@ ky:oldham 20270102T161802 6128
 released 20270102T150305 d36c
 ky:simpson 20270102T162301 66a5
 skip ky:89001599 20270102T162538 0f41 onatlas Carlisle_district:_its_main_buildings_are_on_the_Atlas_one_by_one_(batch_nicholas_ky_armf)
+skip ky:74000876 20270102T162831 3241 gone ExploreKYHistory_item_755:_the_house_was_demolished_in_1985
