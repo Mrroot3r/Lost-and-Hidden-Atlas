@@ -4095,3 +4095,4 @@ ky:woodford 20270102T133936 6d7d
 ky:boyle 20270102T134010 ac58
 risouth 20270102T134112 535a
 skip ky:76000924 20270102T134506 b72a gone Valley_Pike_Covered_Bridge:_taken_down_after_the_April_2018_flood_(Wikipedia,_in_the_lead_row)
+released 20270102T122834 bc6e
