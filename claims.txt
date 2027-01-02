@@ -3764,3 +3764,4 @@ nc:onslow 20270102T053434 9a32
 nc:richmond 20270102T053731 0874
 skip nc:71000588 20270102T054054 f1e1 gone state_architectural_survey_marks_Hare_Plantation_House_gone_(status_NRD)
 skip nc:80002848 20270102T054058 f1e1 gone state_architectural_survey_marks_Mulberry_Grove_gone_(status_NRD)
+skip nc:83001891 20270102T054103 f1e1 gone state_architectural_survey_marks_Myrick-Yeates-Vaughan_House_gone_(status_NRD)
