@@ -4064,3 +4064,4 @@ skip sc:76001695 20270102T131649 722c nosource Zante:_only_plowed_fields_at_the_
 skip sc:77001229 20270102T131653 722c nosource Tanglewood:_nothing_visible_at_either_Register_point_on_May_2025_aerial
 skip sc:100008999 20270102T131656 722c nosource Culclasure-Geiger_Farmstead:_no_form_or_record_with_a_location
 ky:bourbon 20270102T132150 b872
+released 20270102T123019 71d2
