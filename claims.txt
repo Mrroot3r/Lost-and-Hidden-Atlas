@@ -4090,3 +4090,4 @@ released 20270102T130133 9ef2
 skip sc:100007773 20270102T133726 10bc notwanted 1950s_International_Style_equalization_school,_per_the_SC_2021-2022_African_American_historic_places_addendum
 skip sc:100009382 20270102T133730 10bc notwanted Sims_High_School:_the_state_survey_dates_it_1954-1956_and_1966,_after_the_year_line
 skip sc:100005047 20270102T133733 10bc nosource Clinton_Chapel_AME_Zion:_no_form,_only_the_survey_row,_which_calls_it_too_altered
+ky:madison 20270102T133915 c419
