@@ -16,7 +16,6 @@ Forty old courthouse buildings in South Carolina, in the order of the county nam
 | Pickens County Courthouse of 1891 | Pickens, SC | Gone, for the courthouse of 1959-60 (Courthouses.co) | Exact year it came down |
 | Richland County Courthouse of 1935 | Columbia, SC | By James B. Urquhart; gone, for the courthouse of 1978-80 (Courthouses.co) | Exact year it came down |
 | Kershaw County Courthouse of 1905-06 | Camden, SC | By Edwards and Walter; gone, for the courthouse of 1966-67 (Courthouses.co) | Exact year it came down |
-| Donald S. Russell Federal Building | Spartanburg, SC | Federal building of 1931 from the office of James A. Wetmore (Wikipedia) | Whether a plain federal building is wanted |
 | Marion County Records Building | Marion, SC | Small red brick building of about 1903 beside the courthouse, made to keep the county's records (the Marion Historic District form) | A pin, present use |
 | Winnsboro Town Clock | Winnsboro, SC | Two-story brick building authorized in 1833, its clock said to have run longer without a stop than any other in the country (the Winnsboro Historic District form); near the Fairfield County Courthouse | A pin, whether it opens |
 
