@@ -3861,3 +3861,4 @@ released 20270102T071001 4c69
 released 20270102T070820 ee7c
 released 20270102T070855 3a38
 skip nc:00001182 20270102T075358 7f2f gone Banner_Elk_Hotel:_state_survey_marks_it_gone;_townhouses_on_the_spot_on_the_February_2025_aerial
+skip nc:78001961 20270102T075400 8478 gone State_architectural_survey_marks_it_Gone
