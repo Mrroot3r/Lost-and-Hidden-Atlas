@@ -9,7 +9,7 @@ file: data_moore_nc_mbsk.py
 Twenty-four places in Moore County: Carthage, Aberdeen, Southern Pines, Pinehurst, Vass, Cameron and the country round
 them. Facts come from the State Historic Preservation Office's National Register nominations (downloaded from
 files.nc.gov and hpo.nc.gov, read with pdftotext), its survey layer, Park Service records, Wikipedia and the Town of
-Aberdeen. Pins are state survey points checked on the January 2025 state aerial. 15 places have a Commons picture.
+Aberdeen. Pins are state survey points checked on the January 2025 state aerial. 14 places have a Commons picture.
 Not checked: nothing on the ground, most opening hours, owners, interiors, parking except two lots. Several
 nominations are decades old, so a house's condition may have changed; only the roofs were seen.
 
