@@ -3895,3 +3895,4 @@ sc:charleston 20270102T081529 b494
 nc:clay 20270102T081613 94d9
 released 20270102T071830 6af0
 sc:georgetown 20270102T082455 6136
+skip nc:04001392 20270102T082606 1262 notwanted Sea_Foam_Motel,_built_1948:_later_than_the_1945_line
