@@ -4135,3 +4135,4 @@ skip ky:79003571 20270102T143801 b29f gone Henry_Calmes_House:_nothing_at_the_Re
 skip ky:79003588 20270102T143804 b29f gone Hollywood_Springs:_plowed_field_at_the_survey_point
 skip ky:80001500 20270102T143808 b29f gone Robert_Scobee_House:_bare_field_at_the_survey_point
 released 20270102T134010 ac58
+released 20270102T143759 f948
