@@ -36,9 +36,15 @@ function needAll(){ if(!PB||DET.have.size>=256) return Promise.resolve(); if(DET
   const run=()=>k<256?detFetch(('0'+(k++).toString(16)).slice(-2)).then(null,()=>{ DET.fail++; }).then(run):null;
   DET.all=Promise.all([0,1,2,3,4,5].map(run)).then(()=>{ DET.all=null; if(DET.fail){ DET.fail=0; throw new Error('some of the write-ups could not be fetched'); } }); return DET.all; }
 const VQ=D.v?'?v='+D.v:'';
-const topoImg=s=>{ if(!s||!s.tm) return null; if(HOSTED) return 'topo/'+s.id+'.webp'+(s.tm.v?'?'+s.tm.v:''); if(!TOPO){ try{TOPO=JSON.parse(document.getElementById('d-topo').textContent);}catch(e){TOPO={};} } return TOPO[s.id]?'data:image/webp;base64,'+TOPO[s.id]:null; };
+/* The old maps' shelves (January 2027; tools/topo_shelf.py says how a picture gets there). The pictures were two thirds of the published
+   site, which had passed the 1 GB GitHub allows, so they live in a few repositories of their own, each with a site. A place whose
+   picture a shelf holds carries the shelf's number (tm.s), and the page's data gives the shelves' address once (tsh, {n} for the
+   number). Any other place's picture is in the Atlas's own topo/ folder, as before. Test: tools/shelfpage_test.js. */
+const TSH=typeof D.tsh==='string'&&D.tsh.indexOf('{n}')>=0?D.tsh:'';
+const topoAt=s=>s&&s.tm&&s.tm.s&&TSH?TSH.replace('{n}',s.tm.s):'';      /* the address of the shelf that holds this place's old map; '' for the Atlas's own folder */
+const topoImg=s=>{ if(!s||!s.tm) return null; if(HOSTED) return topoAt(s)+'topo/'+s.id+'.webp'+(s.tm.v?'?'+s.tm.v:''); if(!TOPO){ try{TOPO=JSON.parse(document.getElementById('d-topo').textContent);}catch(e){TOPO={};} } return TOPO[s.id]?'data:image/webp;base64,'+TOPO[s.id]:null; };
 /* the address of a place's old map; in the app it is fetched once and then kept on the phone, so this is a promise */
-function topoSrc(s){ if(!s||!s.tm) return Promise.resolve(null); if(AT) return AT.topo(s.id,s.tm.v).catch(()=>null); return Promise.resolve(topoImg(s)); }
+function topoSrc(s){ if(!s||!s.tm) return Promise.resolve(null); if(AT) return AT.topo(s.id,s.tm.v,topoAt(s)).catch(()=>null); return Promise.resolve(topoImg(s)); }
 function topoWarm(list){ if(!HOSTED) return; list.forEach(x=>{ if(AT){ topoSrc(x); return; } const u=topoImg(x); if(u) fetch(u).catch(()=>{}); }); }
 
 /* The kinds of place. This line is the one list: tools/check.py and tools/export.py read the codes, names and colours from it.
@@ -1025,7 +1031,7 @@ function initMap(){
   map.on('contextmenu',onContext);
   map.on('mousemove',e=>{ const r=$('#readout'); r.hidden=false; r.textContent=e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)+' · z'+map.getZoom(); });
   window.addEventListener('resize',debounce(()=>map.invalidateSize(),150));
-  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={need:id=>need(byId(id)),all:()=>needAll(),whole:id=>whole(byId(id)),parts:()=>({pb:PB,have:DET.have.size,of:pbOf}),sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
+  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={need:id=>need(byId(id)),all:()=>needAll(),whole:id=>whole(byId(id)),parts:()=>({pb:PB,have:DET.have.size,of:pbOf}),shelves:()=>TSH,sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
   syncMarkers(); drawHome();
   map.on('dragstart',()=>{ dragging=true; }); map.on('dragend',()=>{ dragging=false; });
   if(U.last&&U.last.ll) placeDot(U.last.ll,false);
