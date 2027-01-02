@@ -3746,3 +3746,4 @@ skip nc:82003516 20270102T051730 0829 gone moved_from_Germanton_to_Chapel_Hill_i
 skip nc:00001425 20270102T051833 69c9 onatlas Covered:_battlefield_district;_oak-grove-house-godwin_is_on_the_Atlas_and_lebanon-plantation-house-dunn_is_added
 skip nc:15000182 20270102T051838 69c9 onatlas Covered:_Erwin_district_is_entered_as_bank-of-harnett-erwin
 released 20270102T040716 0829
+nc:columbus 20270102T052032 898c
