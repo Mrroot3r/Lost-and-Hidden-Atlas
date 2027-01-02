@@ -4242,3 +4242,4 @@ released 20270102T165341 da33
 skip ky:100011664 20270102T180038 2987 notwanted Bonnieville_Elementary:_a_plain_1948_one-story_school,_after_the_1945_line_(state_nomination)
 skip ky:100011665 20270102T180044 2987 notwanted Cub_Run_Elementary:_a_plain_1948_flat-roofed_school,_after_the_1945_line_(state_nomination)
 skip ky:80001546 20270102T180048 2987 nosource F._A._Smith_House,_204_N_Washington,_Munfordville:_Register,_survey_and_geocoder_points_disagree_and_no_picture_shows_which_house
+skip ky:05001317 20270102T180052 2987 nosource Pearce-Wheeler_Farm:_private_farm_at_the_end_of_a_lane,_location_held_back_on_the_Register_list;_a_lead
