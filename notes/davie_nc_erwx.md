@@ -11,7 +11,7 @@ National Register listings and the state's building survey (ArcGIS layer, County
 nomination forms at files.nc.gov (the survey's LinkPath addresses, read with pdftotext), one state marker page and a few venue
 and newspaper pages. Every pin was looked at on the state's bare-tree aerial (NC OneMap) or dated 2024 and 2025 satellite
 pictures. NOT checked: anything on the ground, parking, service times, who owns each building today, and what is left of the
-Cooleemee mill since the aerials. Several descriptions come from nominations decades old. Seven places have a picture.
+Cooleemee mill since the aerials. Several descriptions come from nominations decades old. Six places have a picture.
 
 ## Leads
 Places you read about and could not finish. One row each; delete the example row. Leave the table header.
