@@ -4021,3 +4021,4 @@ sc:dillon 20270102T115149 6a1f
 skip sc:82003893 20270102T115824 0166 gone razed_in_2017,_per_the_2019_historical_marker_(hmdb.org/m.asp?m=173167)
 skip sc:82003886 20270102T115828 0166 gone the_site_is_a_fast-food_lot_on_the_2023_aerial
 released 20270102T112456 0421
+skip sc:07000986 20270102T121716 2673 gone Grays_Consolidated_High_School:_Wikipedia's_Register_list_says_demolished_in_2013;_April_2024_aerial_shows_an_empty_field
