@@ -4071,3 +4071,4 @@ released 20270102T122537 9f99
 skip ky:79003518 20270102T132853 9ef2 gone Wikipedia_county_list:_Hines_House_burned_in_1995
 skip ky:79003526 20270102T132856 9ef2 gone Wikipedia_county_list:_demolished_c.2017
 skip ky:79001036 20270102T132900 9ef2 gone Wikipedia_county_list:_destroyed_in_1982
+skip ky:97001346 20270102T132903 9ef2 gone Wikipedia_county_list:_Horse_Shoe_Camp_no_longer_extant
