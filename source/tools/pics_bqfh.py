@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'alhambra-theatre-hopkinsville':('', '2027-01-02', "only a large-letter postcard of the town and other cities' Alhambras", 3),
+ 'attucks-high-school-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Attucks_High_School%2C_Hopkinsville.jpg/960px-Attucks_High_School%2C_Hopkinsville.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Attucks_High_School,_Hopkinsville.jpg', '2027-01-02', 'pin+name'),
+ 'blue-lantern-farm-hopkinsville':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'boatright-house-hopkinsville':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'campbell-house-gothic-hopkinsville':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'cedar-grove-windy-hill-oak-grove':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Cedar_Grove%2C_Oak_Grove%2C_KY.jpg/960px-Cedar_Grove%2C_Oak_Grove%2C_KY.jpg', 900, 507, 'Just an image guy', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Cedar_Grove,_Oak_Grove,_KY.jpg', '2027-01-02', 'name'),
+ 'central-fire-station-hopkinsville':('', '2027-01-02', "only a Nyttend street view from 140 m and other cities' fire stations", 3),
+ 'christian-county-courthouse-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Christian_County_courthouse_Kentucky.JPG/960px-Christian_County_courthouse_Kentucky.JPG', 900, 675, 'Bedford at en.wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Christian_County_courthouse_Kentucky.JPG', '2027-01-02', 'loose'),
+ 'elk-grove-farm-hopkinsville':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'fairelond-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Fairelond.jpg/960px-Fairelond.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Fairelond.jpg', '2027-01-02', 'pin+name'),
+ 'first-presbyterian-church-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Hopkinsville_First_Presbyterian.JPG/960px-Hopkinsville_First_Presbyterian.JPG', 900, 1055, 'Bedford at en.wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Hopkinsville_First_Presbyterian.JPG', '2027-01-02', 'name'),
+ 'freeman-chapel-cme-church-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Freeman_Chapel_CME.jpg/960px-Freeman_Chapel_CME.jpg', 900, 1200, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Freeman_Chapel_CME.jpg', '2027-01-02', 'pin+name'),
+ 'glen-burnie-hopkinsville':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'grace-episcopal-church-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Grace_Church_%28Hopkinsville%29.jpg/960px-Grace_Church_%28Hopkinsville%29.jpg', 900, 675, 'JaMikePA (talk) (Uploads)', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Grace_Church_(Hopkinsville).jpg', '2027-01-02', 'name'),
+ 'latham-confederate-monument-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Latham_Confederate_Monument.JPG/960px-Latham_Confederate_Monument.JPG', 900, 1200, 'Bedford at English Wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Latham_Confederate_Monument.JPG', '2027-01-02', 'pin+name'),
+ 'ln-depot-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Hopkinsville_L%26N_Depot.JPG/960px-Hopkinsville_L%26N_Depot.JPG', 900, 675, 'Bedford at English Wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Hopkinsville_L%26N_Depot.JPG', '2027-01-02', 'pin+name'),
+ 'lone-oak-crockett-house-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Judge_Joseph_Crockett_House.jpg/960px-Judge_Joseph_Crockett_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Judge_Joseph_Crockett_House.jpg', '2027-01-02', 'pin+name'),
+ 'monroe-dalton-house-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Monroe_Dalton_House.jpg/960px-Monroe_Dalton_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Monroe_Dalton_House.jpg', '2027-01-02', 'pin+name'),
+ 'oakland-henry-house-hopkinsville':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'pennyroyal-area-museum-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Hopkinsville_Museum.JPG/960px-Hopkinsville_Museum.JPG', 900, 675, 'Bedford at English Wikipedia', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Hopkinsville_Museum.JPG', '2027-01-02', 'name'),
+ 'simon-french-house-hensleytown':('', '2027-01-02', 'nothing on Commons shows this house', 3),
+ 'yost-house-hilltop-hopkinsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Yost_House_in_Hopkinsville.jpg/960px-Yost_House_in_Hopkinsville.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Yost_House_in_Hopkinsville.jpg', '2027-01-02', 'pin+name'),
+}
