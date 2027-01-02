@@ -3644,3 +3644,4 @@ skip nc:93001192 20270102T021436 2f3f gone state_architectural_survey_marks_A._L
 released 20270102T013327 2f3f
 nc:gaston 20270102T022523 baad
 skip nc:00001121 20270102T022550 78b2 gone Mitchell_House:_standing_on_aerials_to_late_2025,_bare_earth_on_the_March_2026_aerial
+skip nc:84002163 20270102T022553 78b2 gone Welborn_House:_state_survey_marks_it_gone;_parking_lot_there_on_the_2026_aerial
