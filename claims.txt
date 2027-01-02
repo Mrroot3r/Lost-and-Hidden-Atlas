@@ -4045,3 +4045,4 @@ released 20270102T123759 cfc0
 ky:pendleton 20270102T123903 edfc
 released 20270102T113817 9609
 skip ky:87001364 20270102T124131 4f0e gone Wikipedia_(Lexington_station):_largely_destroyed_by_fire_May_4,_1991,_demolished_that_October
+ky:franklin 20270102T124453 fbf8
