@@ -9,7 +9,7 @@ file: data_cherokee_nc_jnhq.py
 25 places: Murphy, Andrews, Brasstown and the Hiwassee River dams in Cherokee County; Stecoah, Robbinsville, the
 Cheoah River dams, Fontana and Tapoco in Graham County. Sources are the National Register nominations at
 files.nc.gov/ncdcr/nr/, the state survey's map layer, the road report ER 19-2538 and the owners' own pages where they
-could be read. 22 places have a picture. Pins were looked at on the state's and Esri's aerials. NOT checked: church
+could be read. 21 places have a picture. Pins were looked at on the state's and Esri's aerials. NOT checked: church
 service times, dam access and visiting hours (the TVA site refuses automated readers), owners of private homes,
 Walker's Inn visiting, Snowbird Mountain Lodge booking, present use of several Robbinsville buildings.
 
