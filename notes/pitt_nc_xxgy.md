@@ -8,7 +8,7 @@ file: data_pitt_nc_xxgy.py
 ## What this batch is
 Thirty standing places in Pitt County: Greenville, Farmville, Ayden, Winterville and the country round them. Facts come from the
 Register nominations at files.nc.gov (the survey layer's LinkPath, read as text with pdftotext); the Greene Street bridge rests on
-the survey record alone. Pins are the survey's points, checked on the state's January 2024 aerial. 17 have Commons pictures.
+the survey record alone. Pins are the survey's points, checked on the state's January 2024 aerial. 15 have Commons pictures.
 Not checked: anything on the ground, present use of most buildings (several accounts are from nominations 20 to 40 years old),
 opening hours, interiors, and how well the farm houses show from the road. No picture shows the Ayden town hall; its tower roof
 shows on the aerial.
