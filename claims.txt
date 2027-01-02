@@ -3868,3 +3868,4 @@ skip nc:76001304 20270102T075543 2e25 gone State_survey_marks_it_NRD_(Samuel_Cox
 skip nc:07001076 20270102T075547 2e25 onatlas District_buildings_added:_west-jefferson-depot,_first-baptist-church-west-jefferson,_parkway-theatre-west-jefferson
 skip nc:11000544 20270102T075551 2e25 onatlas District_building_added:_lansing-presbyterian-church
 skip nc:00000017 20270102T075554 2e25 onatlas District_building_added:_elkland-depot-todd
+nc:camden 20270102T075559 3e37
