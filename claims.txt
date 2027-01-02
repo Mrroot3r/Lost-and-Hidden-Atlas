@@ -4198,3 +4198,4 @@ skip ky:85001276 20270102T162836 3241 gone Kentucky_survey_marks_GD65_demolished
 skip ky:85001306 20270102T162840 3241 gone Kentucky_survey_marks_GD11_demolished
 skip ky:85001292 20270102T162844 3241 gone Kentucky_survey_marks_GD39_demolished
 skip ky:85001286 20270102T162848 3241 gone Kentucky_survey_marks_GD49_demolished
+skip ky:85001304 20270102T162852 3241 gone Kentucky_survey_marks_GD56_demolished
