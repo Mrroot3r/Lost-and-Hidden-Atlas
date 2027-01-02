@@ -3670,3 +3670,4 @@ skip nc:11001011 20270102T025741 79de notwanted Franklin_County_Training_School:
 skip nc:80002834 20270102T025744 79de gone Dr._J._A._Savage_House_demolished_1997;_state_survey_marks_it_gone
 nc:orange 20270102T025953 20d8
 released 20270102T022613 79de
+released 20270102T022701 ea78
