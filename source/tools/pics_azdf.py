@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'ap-terry-house-pittsboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/A.P._Terry_House.jpg/960px-A.P._Terry_House.jpg', 900, 599, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:A.P._Terry_House.jpg', '2027-01-02', 'pin+name'),
+ 'blair-hotel-pittsboro':('', '2027-01-02', 'no picture of this building among those found on Commons', 3),
+ 'bynum-bridge':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Bynum_Bridge_5.jpg/960px-Bynum_Bridge_5.jpg', 900, 626, 'Mx. Granger', 'CC0', 'https://commons.wikimedia.org/wiki/File:Bynum_Bridge_5.jpg', '2027-01-02', 'pin+name'),
+ 'cadmus-bray-house-siler-city':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'chatham-mills-pittsboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/PITTSBORO_HISTORIC_DISTRICT%2C_CHATHAM_COUNTY.jpg/960px-PITTSBORO_HISTORIC_DISTRICT%2C_CHATHAM_COUNTY.jpg', 900, 643, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:PITTSBORO_HISTORIC_DISTRICT,_CHATHAM_COUNTY.jpg', '2027-01-02', 'name'),
+ 'goldston-commercial-district':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'gregson-hadley-house-siler-city':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'hackneys-mill-siler-city':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'hadley-mill-hickory-mountain':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'hall-london-house-pittsboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/HALL-LONDON_HOUSE%3B_PITTSBORO%2C_CHATHAM_COUNTY.jpg/960px-HALL-LONDON_HOUSE%3B_PITTSBORO%2C_CHATHAM_COUNTY.jpg', 900, 597, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:HALL-LONDON_HOUSE;_PITTSBORO,_CHATHAM_COUNTY.jpg', '2027-01-02', 'name'),
+ 'haughton-mciver-house-gulf':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Haughton-McIver_House.jpg/960px-Haughton-McIver_House.jpg', 900, 675, 'Hippyum', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Haughton-McIver_House.jpg', '2027-01-02', 'pin'),
+ 'henry-a-london-house-pittsboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/HENRY_ADOLPHUS_LONDON_HOUSE%3B_CHATHAM_COUNTY.jpg/960px-HENRY_ADOLPHUS_LONDON_HOUSE%3B_CHATHAM_COUNTY.jpg', 900, 597, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:HENRY_ADOLPHUS_LONDON_HOUSE;_CHATHAM_COUNTY.jpg', '2027-01-02', 'name'),
+ 'joseph-b-stone-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Joseph_B_Stone_House_SR_1008_Farrington_Rd_Chatham_Co_NC_DSCN3319.jpg/960px-Joseph_B_Stone_House_SR_1008_Farrington_Rd_Chatham_Co_NC_DSCN3319.jpg', 900, 675, 'KimWrenn', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Joseph_B_Stone_House_SR_1008_Farrington_Rd_Chatham_Co_NC_DSCN3319.jpg', '2027-01-02', 'pin+name'),
+ 'lewis-freeman-house-pittsboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lewis_Freeman_House.jpg/960px-Lewis_Freeman_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Lewis_Freeman_House.jpg', '2027-01-02', 'pin+name'),
+ 'moore-manning-house-pittsboro':('', '2027-01-02', 'no picture of this building among those found on Commons', 3),
+ 'mount-vernon-springs-village':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'okellys-chapel-farrington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/OKelly_Chapel_01_by_GAbbey.jpg/960px-OKelly_Chapel_01_by_GAbbey.jpg', 900, 578, 'Glenn Abbey', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:OKelly_Chapel_01_by_GAbbey.jpg', '2027-01-02', 'category'),
+ 'paschal-womble-house-goldston':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+ 'reid-house-pittsboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Reid_House_on_Salisbury_Street.jpg/960px-Reid_House_on_Salisbury_Street.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Reid_House_on_Salisbury_Street.jpg', '2027-01-02', 'pin+name'),
+ 'siler-city-city-hall':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Siler_City_town_hall.jpg/960px-Siler_City_town_hall.jpg', 900, 598, 'Siler City Town Bored', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Siler_City_town_hall.jpg', '2027-01-02', 'name'),
+ 'siler-city-high-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Siler_City_High_School_%2822149201671%29.jpg/960px-Siler_City_High_School_%2822149201671%29.jpg', 900, 595, 'State Archives of North Carolina', 'No restrictions', 'https://commons.wikimedia.org/wiki/File:Siler_City_High_School_(22149201671).jpg', '2027-01-02', 'name'),
+ 'st-bartholomews-church-pittsboro':('', '2027-01-02', 'no picture of this building among those found on Commons', 3),
+ 'tarpin-slide-school':('', '2027-01-02', 'no picture of this place found on Commons', 3),
+}
