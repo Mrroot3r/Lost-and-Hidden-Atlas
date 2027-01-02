@@ -4060,3 +4060,4 @@ released 20270102T122456 2f52
 skip sc:04001087 20270102T131638 722c gone Bishopville_High_School_demolished_2016_(state_removal_letter_in_the_form)
 skip sc:73001679 20270102T131642 722c nosource Ulmer-Summers_House:_Register_point_is_an_open_lot,_house_not_identified_on_aerial
 skip sc:75001689 20270102T131646 722c nosource Oakland_Plantation:_rounded_Register_point_in_scrub_woods,_no_house_identifiable
+skip sc:76001695 20270102T131649 722c nosource Zante:_only_plowed_fields_at_the_Register_point_on_June_2025_aerial
