@@ -3697,3 +3697,4 @@ skip nc:78001970 20270102T033602 f3a7 gone Wikipedia_and_the_state_survey_(NRD)_
 nc:cumberland 20270102T033636 4c70
 skip nc:76001312 20270102T033745 d622 gone burned;_the_state_survey_marks_Longwood_gone
 skip nc:100002047 20270102T033748 d622 notwanted Caswell_County_Training_School:_the_listed_building_is_a_plain_flat-roofed_school_of_1949-1951
+skip nc:86003386 20270102T033834 6ad4 gone Wikipedia_says_demolished;_grass_lot_on_the_2025_aerial
