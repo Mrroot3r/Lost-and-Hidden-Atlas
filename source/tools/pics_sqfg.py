@@ -1,0 +1,11 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'elizaville-presbyterian-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Elizaville_Presbyterian_Church.jpg/960px-Elizaville_Presbyterian_Church.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Elizaville_Presbyterian_Church.jpg', '2027-01-02', 'pin+name'),
+ 'ewing-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ewing_School_NRHP_100013337_Fleming_County%2C_KY.jpg/960px-Ewing_School_NRHP_100013337_Fleming_County%2C_KY.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ewing_School_NRHP_100013337_Fleming_County,_KY.jpg', '2027-01-02', 'pin+name'),
+ 'first-presbyterian-church-flemingsburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Flemingsburg_First_Presbyterian_Church.jpg/960px-Flemingsburg_First_Presbyterian_Church.jpg', 900, 1354, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Flemingsburg_First_Presbyterian_Church.jpg', '2027-01-02', 'pin+name'),
+ 'fleming-county-courthouse-flemingsburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Fleming_County%2C_Kentucky_courthouse_2.jpg/960px-Fleming_County%2C_Kentucky_courthouse_2.jpg', 900, 675, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Fleming_County,_Kentucky_courthouse_2.jpg', '2027-01-02', 'pin+name'),
+ 'flemingsburg-christian-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gothic-cottage-east-main-flemingsburg':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'thomas-fleming-house-flemingsburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Thomas_W._Fleming_House_in_Flemingsburg.jpg/960px-Thomas_W._Fleming_House_in_Flemingsburg.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Thomas_W._Fleming_House_in_Flemingsburg.jpg', '2027-01-02', 'pin+name'),
+}
