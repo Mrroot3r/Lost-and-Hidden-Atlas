@@ -4069,3 +4069,4 @@ released 20270102T123603 b0a9
 released 20270102T122611 722c
 released 20270102T122537 9f99
 skip ky:79003518 20270102T132853 9ef2 gone Wikipedia_county_list:_Hines_House_burned_in_1995
+skip ky:79003526 20270102T132856 9ef2 gone Wikipedia_county_list:_demolished_c.2017
