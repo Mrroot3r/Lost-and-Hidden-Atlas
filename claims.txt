@@ -4197,3 +4197,4 @@ skip ky:74000876 20270102T162831 3241 gone ExploreKYHistory_item_755:_the_house_
 skip ky:85001276 20270102T162836 3241 gone Kentucky_survey_marks_GD65_demolished
 skip ky:85001306 20270102T162840 3241 gone Kentucky_survey_marks_GD11_demolished
 skip ky:85001292 20270102T162844 3241 gone Kentucky_survey_marks_GD39_demolished
+skip ky:85001286 20270102T162848 3241 gone Kentucky_survey_marks_GD49_demolished
