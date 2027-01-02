@@ -4214,3 +4214,4 @@ skip ky:80001496 20270102T164121 cab3 gone Baker_House,_406_Highland:_empty_lot_
 released 20270102T154540 3241
 ky:hopkins 20270102T165341 da33
 skip ky:83002874 20270102T165647 66a5 gone Franklin_downtown_boundary_increase_(Douglas_House,_Grainger_Apartments,_Southern_Kentucky_Sanatorium_and_annex):_bare_lot_on_the_2025_satel
+skip ky:79000966 20270102T165703 a4f6 gone Wikimedia_Commons_photo_is_titled_Bracken_County_Infirmary_site,_and_the_2025_aerial_shows_only_foundation_outlines
