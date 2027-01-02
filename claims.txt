@@ -4105,3 +4105,4 @@ skip ky:02000915 20270102T140042 none onatlas berry-mansion-frankfort
 released 20270102T134112 535a
 released 20270102T124453 fbf8
 ky:harrison 20270102T140325 d862
+ky:shelby 20270102T140904 3b38
