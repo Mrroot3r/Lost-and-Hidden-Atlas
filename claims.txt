@@ -3666,3 +3666,4 @@ nc:buncombe 20270102T023916 da39
 nc:forsyth 20270102T024026 412f
 released 20270102T022806 02c5
 skip nc:07000887 20270102T025737 79de notwanted Wheless_House_is_a_1955_Miesian_Modernist_house_(nomination)
+skip nc:11001011 20270102T025741 79de notwanted Franklin_County_Training_School:_the_listed_buildings_are_plain_ones_of_1951_to_1964
