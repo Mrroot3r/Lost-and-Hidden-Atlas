@@ -1,0 +1,18 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bellamys-mill-enfield-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/BellamyMill.jpg/960px-BellamyMill.jpg', 900, 506, 'BrendaByrneGreene', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:BellamyMill.jpg', '2027-01-02', 'pin'),
+ 'bellemonte-rocky-mount':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'bissette-cooley-house-nashville-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Bissette-Cooley_House.jpg/960px-Bissette-Cooley_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Bissette-Cooley_House.jpg', '2027-01-02', 'pin+name'),
+ 'castalia-school-castalia':('', '2027-01-02', 'the Castalia picture shows a two-story brick school, not this frame Rosenwald school', 3),
+ 'dortch-house-dortches':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dr-hassell-brantley-house-spring-hope':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'general-joseph-arrington-house-hilliardston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Arlington_House_in_Swift_Creek%2C_North_Carolina.jpg/960px-Arlington_House_in_Swift_Creek%2C_North_Carolina.jpg', 900, 598, 'Cspowellphoto', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Arlington_House_in_Swift_Creek,_North_Carolina.jpg', '2027-01-02', 'pin'),
+ 'imperial-centre-rocky-mount':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Imperial_CentreRM.jpg/960px-Imperial_CentreRM.jpg', 900, 599, 'Harris Walker', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Imperial_CentreRM.jpg', '2027-01-02', 'name'),
+ 'machaven-rocky-mount':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Machaven_front.jpg/960px-Machaven_front.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Machaven_front.jpg', '2027-01-02', 'pin+name'),
+ 'red-oak-community-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Red_Oak_Community_House.jpg/960px-Red_Oak_Community_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Red_Oak_Community_House.jpg', '2027-01-02', 'pin+name'),
+ 'rocky-mount-electric-power-plant':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rocky_Mount_Electric_Power_Plant.jpg/960px-Rocky_Mount_Electric_Power_Plant.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Rocky_Mount_Electric_Power_Plant.jpg', '2027-01-02', 'pin+name'),
+ 'rocky-mount-station':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rocky_Mount_Amtrak-ACL_Station%3B_Hammond_Street.JPG/960px-Rocky_Mount_Amtrak-ACL_Station%3B_Hammond_Street.JPG', 900, 675, 'DanTD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Rocky_Mount_Amtrak-ACL_Station;_Hammond_Street.JPG', '2027-01-02', 'name'),
+ 'rose-hill-nashville-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/RoseHillPlantationNC.jpg/960px-RoseHillPlantationNC.jpg', 900, 900, 'Willthacheerleader18', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:RoseHillPlantationNC.jpg', '2027-01-02', 'loose'),
+ 'stonewall-rocky-mount':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
