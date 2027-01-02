@@ -4160,3 +4160,4 @@ released 20270102T143357 d714
 ky:lincoln 20270102T152146 ad88
 ky:montgomery 20270102T152433 a8dd
 skip ky:89002007 20270102T153536 cf92 gone Ehlen_Livery:_demolished_and_replaced_by_a_post_office,_per_the_county_list_on_Wikipedia
+skip ky:98001496 20270102T153541 cf92 notwanted Stewart_House:_a_1951_Lustron_steel_ranch_house
