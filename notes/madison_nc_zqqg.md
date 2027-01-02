@@ -6,7 +6,7 @@ places: 20
 file: data_madison_nc_zqqg.py
 
 ## What this batch is
-Madison County (Marshall, Hot Springs, Mars Hill): 20 places, 17 with a Commons picture (mostly Warren LeMay, 2019). Facts
+Madison County (Marshall, Hot Springs, Mars Hill): 20 places, 16 with a Commons picture (mostly Warren LeMay, 2019). Facts
 come from the Register nominations at files.nc.gov/ncdcr/nr/MD####.pdf, the state survey layer and a few web pages linked on
 each place. Places by water were checked on an October 2025 USDA aerial or the state's February 2026 flight. NOT checked:
 anything on the ground, whether flooded buildings in Marshall and Hot Springs have reopened, owners, parking, service times.
