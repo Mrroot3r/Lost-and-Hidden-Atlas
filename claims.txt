@@ -4133,3 +4133,4 @@ skip ky:79003573 20270102T143753 b29f gone Couchman_House:_only_a_tree_in_a_fiel
 skip ky:79003575 20270102T143757 b29f gone Holliday_House:_nothing_standing_at_the_survey_point_on_either_aerial
 skip ky:79003571 20270102T143801 b29f gone Henry_Calmes_House:_nothing_at_the_Register_point_on_either_aerial
 skip ky:79003588 20270102T143804 b29f gone Hollywood_Springs:_plowed_field_at_the_survey_point
+skip ky:80001500 20270102T143808 b29f gone Robert_Scobee_House:_bare_field_at_the_survey_point
