@@ -4092,3 +4092,4 @@ skip sc:100009382 20270102T133730 10bc notwanted Sims_High_School:_the_state_sur
 skip sc:100005047 20270102T133733 10bc nosource Clinton_Chapel_AME_Zion:_no_form,_only_the_survey_row,_which_calls_it_too_altered
 ky:madison 20270102T133915 c419
 ky:woodford 20270102T133936 6d7d
+ky:boyle 20270102T134010 ac58
