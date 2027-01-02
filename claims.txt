@@ -3799,3 +3799,4 @@ skip nc:97001496 20270102T063439 617f gone Bald_Head_Creek_Boathouse:_the_state_
 skip nc:07000293 20270102T063443 617f notwanted Oak_Island_Lighthouse_is_a_1958_modern_concrete_tower
 skip nc:94000532 20270102T063448 617f notwanted the_T._B._McClintic_listing_is_a_vessel
 skip nc:80002801 20270102T063452 617f onatlas Southport_Historic_District:_its_main_buildings_are_now_single_places
+skip nc:13001025 20270102T063456 617f onatlas Fort_Caswell_Historic_District:_Fort_Caswell_is_now_a_place
