@@ -4057,3 +4057,4 @@ skip sc:100009699 20270102T130539 73bc nosource McCormick_County_Office_Building
 skip sc:100012507 20270102T130543 73bc nosource Bracknell's_Store_Complex,_Plum_Branch:_no_form_or_other_description_found_on_Jan_2,_2027;_buildings_show_on_the_2024_aerial
 released 20270102T122707 73bc
 released 20270102T122456 2f52
+skip sc:04001087 20270102T131638 722c gone Bishopville_High_School_demolished_2016_(state_removal_letter_in_the_form)
