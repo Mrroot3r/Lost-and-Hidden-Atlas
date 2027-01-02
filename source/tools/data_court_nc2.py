@@ -115,7 +115,7 @@ N('pamlico-county-courthouse-bayboro','Pamlico County Courthouse','Bayboro','nc'
   links=[CO('pamlico-county')],
   brick='yes', bcol='red', arch='Raymond Fuson', builder='William Milan', archw='Courthouses.co names both'),
 
-N('pasquotank-county-courthouse-elizabeth-city','Pasquotank County Courthouse','Elizabeth City','nc','gov','standing',36.30033,-76.22165,'exact','view','drive','','1882',
+N('pasquotank-county-courthouse-elizabeth-city','Pasquotank County Courthouse','Elizabeth City','nc','gov','standing',36.30036,-76.22246,'exact','view','drive','','1882',
   'For twenty years after its courthouse burned in the war, in 1862, Pasquotank County made do. When it built again it went to Albert L. West of Richmond, whose fee of $500 the local paper thought outrageous, and spent $50,000. A visiting critic in 1887 called it by far the handsomest building in town, with one great defect: Corinthian columns should be fluted, and these were left plain, as though "the building committee had exhausted their funds" before the end.',
   look='Red brick with a tall porch of four columns that starts at the second floor, standing on stone-faced piers behind an iron railing. Check the shafts: plain, under leafy capitals. Baltimore granite frames the round-arched doors and windows, and the wooden cupola is a clock stage with a bell stage on top. The courtroom keeps its coffered wood ceiling. The two big wings are copies of 1979 and 1980.',
   hook='A critic said the plain columns proved the money ran out.',
@@ -327,7 +327,7 @@ PIN_NOTES={
  'old-onslow-county-courthouse-jacksonville-nc':'Pin is on the old courthouse, the green hipped roof with the cupola; the big flat roof north of it is newer.',
  'dickerson-chapel-hillsborough-nc':'Pin is on the small church beside Churton Street, the only building at the street address.',
  'pamlico-county-courthouse-bayboro':'Pin is on the pale-roofed courthouse; the dark flat roof west of it is the annex.',
- 'pasquotank-county-courthouse-elizabeth-city':'Pin is on the courthouse roof, checked on the aerial picture.',
+ 'pasquotank-county-courthouse-elizabeth-city':'Pin is on the courthouse roof with the cupola; checked January 2027, it had been on the federal building next door.',
  'pender-county-courthouse-burgaw':'Pin is on the courthouse roof, checked on the aerial picture.',
  'perquimans-county-courthouse-hertford':'Pin is on the middle of the courthouse roof; the aerial does not show where the part of 1825 ends and the additions begin.',
  'person-county-courthouse-roxboro':'Pin is on the courthouse roof, checked on the aerial picture.',
