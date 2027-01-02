@@ -12,7 +12,7 @@ Twenty-five places in Cumberland County: churches in and around Fayetteville (so
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
 | Carvers Falls Mill | Fayetteville, NC (35.14942, -78.85709) | Frame grist mill of about 1927 (nomination CD0202) | Nothing visible at the pin in January 2025 |
-| Palestine Fire Lookout Tower | Near Linden side of the county (35.20997, -78.85062) | 60 ft steel tower of 1927 (CD1343; report ER 11-0210, page 51) | Not clearly visible on the aerial |
+| Palestine Fire Lookout Tower | North of Fayetteville (35.20997, -78.85062) | 60 ft steel tower of 1927 (CD1343; report ER 11-0210, page 51) | Not clearly visible on the aerial |
 | McCall House | Cumberland County | Survey record CD0184; Commons has a photo | Survey point shows only woods; may have moved |
 | McArthur-Council House | Cumberland County (34.89492, -78.93248) | Survey record CD0136 | Nothing visible at the point |
 | DeVane-MacQueen House | Cumberland County | Listed house | Unclear under trees |
@@ -24,4 +24,4 @@ Twenty-five places in Cumberland County: churches in and around Fayetteville (so
 - Nominations download by curl and have a text layer; the older ones read roughly. Fire towers in the survey link to review reports (ER 14-1475 addendum 4 has Cedar Creek).
 - fayettevillenc.gov answers 403 and was left alone.
 - Gerry Dincher's Commons photos cover many Fayetteville churches.
-- The survey shows as standing some that are gone: Carolina Theatre, Westlawn, Cool Springs, John Davis and Oates House original sites. The Fayetteville Ice plant looks gone on the aerial.
+- Not added because the state survey marks them gone: Carolina Theatre, Westlawn, Cool Springs, and the John Davis and Oates House original sites (the Oates House was moved). The Fayetteville Ice plant looks gone on the aerial.
