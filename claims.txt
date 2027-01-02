@@ -4204,3 +4204,4 @@ skip ky:77000620 20270102T162903 3241 nosource No_house_seen_at_the_survey_point
 released 20270102T155239 1b14
 skip ky:85001282 20270102T162912 3241 nosource No_house_seen_at_the_survey_point:_leaf-off_aerial_shows_debris_and_pipes,_2025_satellite_trees
 skip ky:83002780 20270102T162917 3241 nosource Survey_point_is_a_bare_verge_beside_US_27_on_the_2025_aerial;_no_house_seen
+skip ky:85001300 20270102T162922 3241 onatlas spring-garden-leavell-quarters
