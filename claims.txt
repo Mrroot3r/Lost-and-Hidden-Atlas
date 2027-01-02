@@ -3853,3 +3853,4 @@ skip nc:82001307 20270102T074117 6af0 gone Daniel_Boone_Hotel:_state_architectur
 skip nc:79001742 20270102T074741 4c69 gone Isaac_White_House:_the_state_survey_(PQ0010)_marks_this_the_original_site_of_a_moved_house;_not_seen_there
 skip nc:98001264 20270102T074746 4c69 onatlas district:_its_main_buildings_are_added_one_by_one_(data_perquimans_nc_rkct)
 skip nc:99000600 20270102T074751 4c69 onatlas district:_its_main_buildings_are_added_one_by_one_(data_perquimans_nc_rkct)
+skip nc:02001715 20270102T074756 4c69 onatlas district:_its_main_buildings_are_added_one_by_one_(data_perquimans_nc_rkct)
