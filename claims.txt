@@ -4148,3 +4148,4 @@ ky:mccracken 20270102T145837 9263
 released 20270102T140325 d862
 ky:hardin 20270102T150305 d36c
 skip ky:84002016 20270102T150524 3b38 gone Commons_picture_names_the_lot_as_the_old_St._John's_site;_KY_3-inch_leaf-off_imagery_shows_an_empty_lot
+skip ky:84002012 20270102T150527 3b38 gone Commons_picture_of_2026_names_it_the_Saffell_Funeral_Home_(site),_an_open_lot
