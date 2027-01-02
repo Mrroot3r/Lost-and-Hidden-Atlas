@@ -3660,3 +3660,4 @@ nc:rutherford 20270102T022806 02c5
 nc:cleveland 20270102T023133 0b85
 released 20270102T013931 e9bb
 released 20270102T020357 78b2
+skip nc:78001956 20270102T023843 baad gone state_architectural_survey_marks_the_building_gone_(status_NRD)
