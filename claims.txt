@@ -3873,3 +3873,4 @@ nc:currituck 20270102T075623 099f
 nc:dare 20270102T075646 1262
 released 20270102T075624 726d
 nc:mitchell 20270102T075718 9e91
+skip nc:100008848 20270102T075733 0f1c notwanted Davis_School,_a_plain_1953_modern_school
