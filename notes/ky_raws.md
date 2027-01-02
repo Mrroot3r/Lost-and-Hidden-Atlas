@@ -10,7 +10,7 @@ Seventeen places in Harrison County, mostly Cynthiana and the stone houses aroun
 National Register records and forms (form.py; the 1982 stone house forms are handwritten scans, read as page images), the
 parish history, Gardens to Gables, Cinema Treasures, LINK nky and Wikipedia. Pins start from the state survey points and
 address points, were moved onto roofs on the state's bare-tree aerial, and were checked for standing on the newest dated
-satellite pictures (2022 to October 2025). Eleven places have no picture. Not checked: anything on the ground, parking,
+satellite pictures (2022 to October 2025). Eight places have no picture. Not checked: anything on the ground, parking,
 hours apart from the church's Sunday service, present owners, and whether the inside or outbuildings the 1970s and 1980s
 forms describe survive. Wikipedia answered "too many requests" to the shell once, and its county list was read with the
 web fetch tool instead.
