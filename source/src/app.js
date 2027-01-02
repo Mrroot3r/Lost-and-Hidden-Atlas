@@ -4657,7 +4657,17 @@ if(pref('open')!=='last'&&LD[pref('open')]) U.ui.base=pref('open');
 if(window.L){ initMap(); buildBar(); resumeLog(); pushPrefs(); }
 else { $('#map').append(el('div',{class:'pad',style:'padding-block:40px;max-width:46ch;margin:auto',text:'The map library could not load, most likely because this device is offline. The list, place pages and links still work. Reload when you are back online.'})); $('#lbar').hidden=true; }
 setTimeout(()=>{ if(pref('wikiPhotos')&&navigator.onLine!==false) phxLoad(); },2500);      /* photo details, once things are quiet */
-if(HOSTED&&!AT&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* sw.js opens the page from the copy kept on the device and fetches a newer build behind it (see sw.js). When the newer one has
+     taken over, say so: the reader is looking at the build before it. version.json is asked of the site, not of the copy. */
+  if(HOSTED&&!AT&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){ navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&D.v&&String(j.v)>String(D.v)) siteNew(); }).catch(()=>{}); }); }
+  /* "Later" holds for three hours on this device, as the app's own update box does: the Atlas is rebuilt many times a day, and a
+     reader who has said Later is not asked again in every tab. */
+  const SITENEW={key:'atlas-sitenew-later',quiet:3*36e5};
+  function siteNew(){ try{ if(Date.now()-(+localStorage.getItem(SITENEW.key)||0)<SITENEW.quiet) return; }catch(e){}
+    let b=$('#sitenew'); if(!b){ b=el('div',{id:'sitenew',role:'status'}); document.body.append(b); }
+    b.replaceChildren(el('span',{text:'Newer places are in.'}),el('button',{class:'btn sm pri',id:'sitenew-go',type:'button',onclick:()=>location.reload()},'Reload'),el('button',{class:'btn sm',type:'button',onclick:()=>{ b.hidden=true; try{ localStorage.setItem(SITENEW.key,String(Date.now())); }catch(e){} }},'Later')); b.hidden=false; }
+  window.__atlasSiteNew=siteNew;
 /* the phone's Back button, in the app: close whatever is open; returning false lets Android put the app in the background */
 window.atlasBack=()=>{
   { const pb=$('#photobig'); if(pb&&!pb.hidden){ pb.hidden=true; PZ.pts.clear(); clearTimeout(PZ.tapT); return true; } }

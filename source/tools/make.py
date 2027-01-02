@@ -13,7 +13,7 @@ for s in S:
     if m and os.path.exists(p):
         raw=open(p,'rb').read()
         s['tm']={'y':m['y'],'q':m['q'],'sc':m['sc'],'b':m['b'],'v':hashlib.md5(raw).hexdigest()[:6]}
-        topo[s['id']]=base64.b64encode(raw).decode()
+        topo[s['id']]=1      # the places that have an old map; the maps themselves are copied to the hosted copy's topo/ below
 md=open(R+'src/catalogue.md').read()
 tk=[]
 for line in md.split('## Research toolkit')[1].split('**Five tells')[0].split('\n'):
@@ -89,7 +89,10 @@ def put(path,parts):
 REST=['<script type="application/json" id="d-sites">',js(data),'</script>\n',
  '<script type="application/json" id="d-base">',_raw('build/base.json'),'</script>\n',
  '<script type="application/json" id="d-lines">',_raw('build/lines.json'),'</script>\n',
- '<script type="application/json" id="d-topo">',js(topo),'</script>\n',
+ # The single-file copies carry no old survey maps since January 1, 2027. They held every one as text: with 24,000 maps that was
+ # 1 GB in each file and 2 GB more in memory, and the build passed the 3 GB it is held to (tools/make_test.py failed on main,
+ # and sessions were being killed for memory). Nothing published reads these two files; the hosted copy has each map as a file.
+ '<script type="application/json" id="d-topo">','{}','</script>\n',
  '<script type="application/json" id="d-leads">',_raw('build/leads.json'),'</script>\n',
  '<script>\n',app,'\n</script>\n']
 os.makedirs(R+'dist',exist_ok=True)
