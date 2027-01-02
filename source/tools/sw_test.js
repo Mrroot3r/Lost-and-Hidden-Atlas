@@ -12,14 +12,16 @@ const DIR = path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist', '
 const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' : 'FAIL ') + what + (cond || got === undefined ? '' : '  [' + got + ']')); if (!cond) fails.push(what); };
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: 'application/json', css: 'text/css', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
 (async () => {
-  const VJ = JSON.parse(fs.readFileSync(path.join(DIR, 'version.json'), 'utf8')), V1 = VJ.w || VJ.v, V2 = String(Number(V1) + 1);      // w: the build's stamp since the places went out in two parts (v stays '0' for older Android apps)
+  const VJ = JSON.parse(fs.readFileSync(path.join(DIR, 'version.json'), 'utf8')), V1 = VJ.w || VJ.v, V2 = String(Number(V1) + 1), V3 = String(Number(V1) + 2);      // w: the build's stamp since the places went out in two parts (v stays '0' for older Android apps)
   // what the site is doing: slow = ms it takes to hand over the page after saying it has one; v2 = a newer build is out; down = no answer at all
-  const site = { slow: 0, v2: false, down: false, pages: 0 };
-  let page2 = null; const stamp = s => s.split(V1).join(V2);
+  // v3 = the build after that is out; oldApp = how often the older build's app.js was asked of the site while a newer build was out
+  const site = { slow: 0, v2: false, v3: false, down: false, pages: 0, oldApp: 0 };
+  let page2 = null; const stamp = s => s.split(V1).join(site.v3 ? V3 : V2);
   const srv = http.createServer((q, r) => { if (site.down) { q.socket.destroy(); return; }
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(DIR, p);
     if (!f.startsWith(DIR) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end('no'); return; }
     const ext = f.split('.').pop(), isPage = /index\.html$/.test(f), small = isPage || /(sw\.js|version\.json)$/.test(f);
+    if (site.v2 && /app\.js$/.test(p) && q.url.indexOf('v=' + V1) >= 0) site.oldApp++;
     let body = fs.readFileSync(f); if (site.v2 && small) { if (isPage) { page2 = page2 || Buffer.from(stamp(body.toString('utf8'))); body = page2; } else body = Buffer.from(stamp(body.toString('utf8'))); }
     r.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': 'no-cache' });
     if (isPage) { site.pages++; r.flushHeaders(); setTimeout(() => r.end(body), site.slow); } else r.end(body); });
@@ -54,16 +56,23 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   ok('and it is the build that was kept', (await ver()) === V1, await ver());
 
   // ---- a newer build is out: it is fetched behind the page, and the page says so when it is in
-  site.slow = 0; site.v2 = true;
-  const C = await open(20000);
+  // The phone is made slow for this visit (its page, not the service worker): the newer build is then fetched and takes over before the
+  // page has finished starting. Until January 2, 2027 the page listened for that only at the end of its start-up, so on a slow phone
+  // with a quick connection it missed it and said nothing (the long test on GitHub failed on this once in three runs).
+  site.slow = 0; site.v2 = true; const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const C = await open(40000);
   ok('with a newer build out, the visit still opens at once from the kept copy (the older build)', C.shown && (await ver()) === V1, JSON.stringify([C, await ver()]));
   let said = ''; for (let i = 0; i < 80 && !said; i++) { said = await box(); if (!said) await p.waitForTimeout(500); }
-  ok('when the newer build is in, the page says so', /Newer places are in/.test(said) && /Reload/.test(said), said);
-  // the notice comes as the new script takes over, which is after it has the new page and just before it throws the old store away
+  ok('when the newer build is in, the page says so, even when it came in before the page had finished starting', /Newer places are in/.test(said) && /Reload/.test(said), said);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  // that page was still starting when the newer build took over: its own app.js must come from the device (the store of the build
+  // before is kept one more round), not the newer build's from the site, which would run new code on the older page's places
+  ok('the page that was still starting got its own build\'s app.js from the device, not the newer build\'s from the site', site.oldApp === 0 && (await ver()) === V1, JSON.stringify([site.oldApp, await ver()]));
+  // the notice comes when the new script has taken over, which is after it has the new page
   const shells = () => p.evaluate(async () => { const out = []; for (const k of await caches.keys()) { if (k.indexOf('atlas-shell-') === 0) out.push(k + ((await (await caches.open(k)).match('./')) ? ' (page)' : '')); } return out; });
-  const S1 = await shells(); let S2 = S1; for (let i = 0; i < 20 && S2.length > 1; i++) { await p.waitForTimeout(300); S2 = await shells(); }
+  const S1 = await shells(); await p.waitForTimeout(1500); const S2 = (await shells()).sort();
   ok('the newer build\'s page is already kept when the notice shows', S1.indexOf('atlas-shell-' + V2 + ' (page)') >= 0, JSON.stringify(S1));
-  ok('and the older copy is thrown away', S2.length === 1 && S2[0] === 'atlas-shell-' + V2 + ' (page)', JSON.stringify(S2));
+  ok('and the older copy is kept one more round', S2.join() === 'atlas-shell-' + V1 + ' (page),atlas-shell-' + V2 + ' (page)', JSON.stringify(S2));
   site.slow = 20000;      // Reload must not wait for the site either
   const t0 = Date.now(); await p.click('#sitenew-go');
   await p.waitForFunction(() => { const d = document.querySelector('#v-detail'); const s = [...document.scripts].find(x => /app\.js\?v=/.test(x.src)); return d && !d.hidden && !document.querySelector('#d-wait') && d.textContent.length > 400 && /Bannerman/.test(d.textContent) && s; }, null, { timeout: 12000 }).catch(() => {});
@@ -81,6 +90,12 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   await p.evaluate(() => { localStorage.setItem('atlas-sitenew-later', String(Date.now() - 4 * 36e5)); window.__atlasSiteNew(); }); await p.waitForTimeout(200);
   ok('after the three hours it is', /Newer places are in/.test(await box()), await box());
   await p.evaluate(() => { document.querySelector('#sitenew').hidden = true; });
+
+  // ---- the build after that: the newest two are kept, and the one before them goes
+  site.v2 = true; site.v3 = true; page2 = null; const F = await open(20000);
+  let S3 = []; for (let i = 0; i < 80; i++) { S3 = (await shells()).sort(); if (S3.length === 2 && S3[1].indexOf(V3) > 0) break; await p.waitForTimeout(500); }
+  ok('when the build after that is in, the newest two are kept and the one before them is thrown away', F.shown && S3.join() === 'atlas-shell-' + V2 + ' (page),atlas-shell-' + V3 + ' (page)', JSON.stringify(S3));
+  await p.evaluate(() => { const n = document.querySelector('#sitenew'); if (n) n.hidden = true; });
 
   // ---- no signal at all: the kept copy still opens, as it always did
   site.down = true;

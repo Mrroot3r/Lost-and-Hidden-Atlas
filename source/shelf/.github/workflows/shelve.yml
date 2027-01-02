@@ -1,8 +1,10 @@
 name: shelve
-# Every hour this shelf takes, from the Atlas's repository, the old-map pictures that belong to it and are new, keeps them,
+# On a schedule this shelf takes, from the Atlas's repository, the old-map pictures that belong to it and are new, keeps them,
 # and publishes itself (shelve.py says how). No password or key is involved: the Atlas's repository is public, and a shelf
 # writes only to itself. If a run fails, nothing is lost: the Atlas keeps its own copy of a picture until a shelf has shown it
-# for a day. Open the failed run and press "Re-run all jobs". GitHub switches a schedule off after 60 days in which the
+# for a day. Open the failed run and press "Re-run all jobs". The schedule says every hour, but GitHub starts a scheduled job
+# late, in these repositories often by hours; nothing depends on the hour. To fill the shelf now, press "Run workflow" on the
+# Actions tab. GitHub switches a schedule off after 60 days in which the
 # repository did not change, and says so by e-mail: press "Enable workflow" on the Actions tab.
 on:
   schedule:
