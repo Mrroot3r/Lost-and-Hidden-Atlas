@@ -4308,3 +4308,4 @@ released 20270102T181139 f8cc
 released 20270102T181936 871b
 released 20270102T182011 d6a4
 skip ky:88003161 20270102T191710 db45 gone Tobe_Wiley_House:_a_Commons_photo_titled_'Tobe_Wiley_House_site'_shows_lawn,_and_the_2025_aerial_has_no_house
+skip ky:88003163 20270102T191715 db45 gone Paintsville_High_School:_Wikipedia_list_says_formerly_on_the_site_of_the_current_elementary_school;_aerial_shows_the_newer_buildings
