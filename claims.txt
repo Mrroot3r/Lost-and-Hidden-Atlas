@@ -3984,3 +3984,4 @@ sc:colleton 20270102T105236 3225
 skip sc:09000365 20270102T111829 cfa6 notwanted Structural_Science_Building_at_Clemson,_Register_years_1957_to_1965:_after_the_year_line
 skip sc:89002138 20270102T111842 cfa6 onatlas tillman-hall-clemson
 skip sc:89002139 20270102T111847 cfa6 onatlas hardin-hall-clemson
+skip sc:89000478 20270102T111851 cfa6 onatlas gaines-lodge-table-rock
