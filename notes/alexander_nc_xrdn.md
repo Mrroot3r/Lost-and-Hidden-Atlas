@@ -1,3 +1,10 @@
+# alexander_nc_xrdn: North Carolina: Alexander County
+state: North Carolina
+region: nc
+date: 2027-01-02
+places: 22
+file: data_alexander_nc_xrdn.py
+
 ## What this batch is
 
 Alexander County, North Carolina (batch key `alexander_nc_xrdn`): 22 places in Taylorsville, Hiddenite, Stony Point and the countryside. The map had none before. Three come from the National Register (Lucas Mansion, the roller mill, the Downtown Taylorsville district), most of the rest from the 2023 Taylorsville architectural survey report and the 1987 county history (https://www.hpo.nc.gov/media/521/open). Four have pictures.
