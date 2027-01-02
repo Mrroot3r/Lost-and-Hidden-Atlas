@@ -3866,3 +3866,4 @@ skip nc:79001659 20270102T075406 7f2f onatlas Linville_Historic_District:_buildi
 skip nc:09000059 20270102T075410 7f2f onatlas Crossnore_School_district:_on_as_crossnore-weaving-room_and_garrett-memorial-hospital-crossnore
 skip nc:76001304 20270102T075543 2e25 gone State_survey_marks_it_NRD_(Samuel_Cox_House,_original_site);_February_2025_aerial_shows_an_empty_field
 skip nc:07001076 20270102T075547 2e25 onatlas District_buildings_added:_west-jefferson-depot,_first-baptist-church-west-jefferson,_parkway-theatre-west-jefferson
+skip nc:11000544 20270102T075551 2e25 onatlas District_building_added:_lansing-presbyterian-church
