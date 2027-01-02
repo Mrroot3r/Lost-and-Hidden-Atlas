@@ -3862,3 +3862,4 @@ released 20270102T070820 ee7c
 released 20270102T070855 3a38
 skip nc:00001182 20270102T075358 7f2f gone Banner_Elk_Hotel:_state_survey_marks_it_gone;_townhouses_on_the_spot_on_the_February_2025_aerial
 skip nc:78001961 20270102T075400 8478 gone State_architectural_survey_marks_it_Gone
+skip nc:79001659 20270102T075406 7f2f onatlas Linville_Historic_District:_buildings_on_as_all-saints-church-linville,_eseeola-lodge-linville,_linville-presbyterian-church
