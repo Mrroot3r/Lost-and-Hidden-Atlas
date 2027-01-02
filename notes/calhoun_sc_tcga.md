@@ -6,7 +6,7 @@ places: 26
 file: data_calhoun_sc_tcga.py
 
 ## What this batch is
-26 places in two thin counties, Calhoun (St. Matthews, Fort Motte, Cameron, Lone Star) and Lee (Bishopville, Lynchburg and the country around): houses, churches, two schools, a depot, a bank, downtown buildings and a roadside store. Most come from National Register forms (tools/form.py); the Red Store, Lone Star, dates and hours also from local pages and the state's survey map. 20 places have a photograph. Every pin was looked at on a dated aerial. Not checked: anything on the ground, present use of most buildings, interiors and owners. Midway (the Register point is in bare pine woods) is pinned on the one old-looking house 250 m south, which a photograph fits but does not prove. Lone Star is pinned on the row of buildings, not on one. The Red Store pin is on the nearer of two small roofs by the highway.
+26 places in two thin counties, Calhoun (St. Matthews, Fort Motte, Cameron, Lone Star) and Lee (Bishopville, Lynchburg and the country around): houses, churches, two schools, a depot, a bank, downtown buildings and a roadside store. Most come from National Register forms (tools/form.py); the Red Store, Lone Star, dates and hours also from local pages and the state's survey map. 19 places have a photograph. Every pin was looked at on a dated aerial. Not checked: anything on the ground, present use of most buildings, interiors and owners. Midway (the Register point is in bare pine woods) is pinned on the one old-looking house 250 m south, which a photograph fits but does not prove. Lone Star is pinned on the row of buildings, not on one. The Red Store pin is on the nearer of two small roofs by the highway.
 
 ## Leads
 | Place | Where | What is known | What is missing |
