@@ -23,7 +23,7 @@ const HOSTED=!document.getElementById('d-topo');   /* hosted copy: old maps, lin
    A page without D.pb (an older build, or a copy that still holds every place whole) works as before: nothing is in PART. */
 const PB=typeof D.pb==='string'&&D.pb.length===2048?D.pb:'';
 const PART=new WeakSet(PB?BASE:[]), BASEID=new Map(), DET={have:new Set(),wait:new Map(),all:null,fail:0,want:0,step:null};
-if(PB) BASE.forEach(s=>BASEID.set(s.id,s));
+BASE.forEach(s=>BASEID.set(s.id,s));      /* every place of the Atlas by its id: the write-ups are merged through it, and byId() looks a place up in it */
 function pbOf(id){ let h=0x811c9dc5; for(let i=0;i<id.length;i++){ h^=id.charCodeAt(i); h=Math.imul(h,0x01000193); } return ('0'+((h>>>0)&255).toString(16)).slice(-2); }
 const whole=s=>!s||!PART.has(s);
 function detMerge(j){ for(const id in j){ const s=BASEID.get(id); if(s&&PART.has(s)){ Object.assign(s,j[id]); PART.delete(s); HAY.delete(id); } } }
@@ -203,7 +203,10 @@ aliasMigrate();
 /* "Nothing to see": a place marked Nothing visible or Marker only. Under water is not counted: something can show at low water.
    Settings: quietGone (default on) keeps them from buzzing; hideGone (default off) takes them off the map, the lists and Near. */
 const nothingToSee=s=>!!s&&(s.st==='gone'||s.st==='marker');
-const byId=id=>sites().find(s=>s.id===id);
+/* A place by its id. One of the Atlas's own is looked up in a table; until January 2027 every call searched the whole list, 37,000
+   places by then, after building that list afresh. Only an id the table does not hold (a pin of the reader's own, a place outside
+   the rule) is searched for as before. Test: tools/sort_test.js. */
+const byId=id=>BASEID.get(id)||sites().find(s=>s.id===id);
 const pos=s=>{ const m=U.moved[s.id]; return m?{lat:m[0],lon:m[1]}:{lat:s.lat,lon:s.lon}; };
 /* every way of moving a pin comes through here, so the diary says how far each one went and how (hav and dlog are declared further down; this runs later) */
 function movePin(s,lat,lon,how){ const p=pos(s); dlog('move',s.id+' moved '+Math.round(hav(p.lat,p.lon,lat,lon)*1609.34)+' m '+how+(s.mv&&!U.moved[s.id]?', from where the camera stood':'')); U.moved[s.id]=[+(+lat).toFixed(6),+(+lon).toFixed(6)]; }
@@ -611,17 +614,33 @@ function buildFilters(){
 
 /* ---------- list ---------- */
 let visible=[], listAll=false, listKey=''; const LISTCAP=120;
+/* The list's order (January 2027). With 37,000 places one sort took 200 ms on a desk computer and most of a second on a phone, at
+   every drawing of the list: each pair of places was compared by name with localeCompare, half a million times, and by stars through
+   a function call. Now every place gets its sort values once, as numbers (sortBy), and a name's value is its rank among all the
+   names, worked out once and again only when a name turns up that was not there (a pin of the reader's own, added or renamed).
+   The order is the same as before: Intl.Collator() compares as localeCompare does, equal names have equal ranks, and places whose
+   values are all equal keep the order they came in. Test: tools/sort_test.js. */
+const COLL=new Intl.Collator();
+function ranks(names){ const arr=[...names].sort(COLL.compare), m=new Map(); let r=0; arr.forEach((n,i)=>{ if(i&&COLL.compare(arr[i-1],n)!==0) r++; m.set(n,r); }); return m; }
+let NRANK=new Map(), RRANK=null;
+function nameRank(a){ let all=true; for(let i=0;i<a.length;i++){ if(!NRANK.has(a[i].name)){ all=false; break; } } if(all) return NRANK;
+  const names=new Set(NRANK.keys()); sites().forEach(s=>names.add(s.name)); a.forEach(s=>names.add(s.name)); NRANK=ranks(names); return NRANK; }
+function regRank(s){ if(!RRANK) RRANK=ranks(new Set(Object.keys(REG).map(k=>REG[k]||'').concat(['']))); return RRANK.get(REG[s.reg]||''); }
+/* sorts a in place by the values the functions in keys give, first key first; a value that is not a number counts as a tie on that key */
+function sortBy(a,keys){ const n=a.length, K=keys.map(f=>{ const v=new Float64Array(n); for(let i=0;i<n;i++) v[i]=f(a[i]); return v; }), m=K.length, ix=new Array(n); for(let i=0;i<n;i++) ix[i]=i;
+  ix.sort((i,j)=>{ for(let q=0;q<m;q++){ const d=K[q][i]-K[q][j]; if(d) return d; } return i-j; });
+  const out=ix.map(i=>a[i]); for(let i=0;i<n;i++) a[i]=out[i]; return a; }
 function sortSites(a){
   const ok=fromOK(), k=!ok&&U.ui.sort==='time'?'reg':U.ui.sort;      /* 'stars' needs no start place: it falls back to the name inside one rating */      /* nowhere to count from yet: by region, then name */
-  const t=new Map(a.map(s=>[s.id,ok?dtl(s).min:0]));
   if(F.line){ a.sort((x,y)=>F.line.ord.get(x.id)-F.line.ord.get(y.id)); return a; }
-  if(k==='name') a.sort((x,y)=>x.name.localeCompare(y.name));
-  else if(k==='reg') a.sort((x,y)=>(REG[x.reg]||'').localeCompare(REG[y.reg]||'')||x.name.localeCompare(y.name));
-  else if(k==='bt'){ const h=s=>s.bd&&s.bd.hi!=null?s.bd.hi:1e9; a.sort((x,y)=>h(x)-h(y)||((x.bd&&x.bd.lo)||0)-((y.bd&&y.bd.lo)||0)||x.name.localeCompare(y.name)); }      /* build time, shortest first; places with none on record come last */
-  else if(k==='left') a.sort((x,y)=>STRANK[x.st]-STRANK[y.st]||t.get(x.id)-t.get(y.id)||x.name.localeCompare(y.name));
-  else if(k==='stars') a.sort((x,y)=>starN(y)-starN(x)||t.get(x.id)-t.get(y.id)||x.name.localeCompare(y.name));      /* most stars first; inside one rating the nearest, or by name with nowhere to count from */
-  else a.sort((x,y)=>t.get(x.id)-t.get(y.id));
-  if(F.q){ const tier=new Map(a.map(s=>[s.id,qTier(s)])); a.sort((x,y)=>tier.get(x.id)-tier.get(y.id)); }      /* the sort keeps the chosen order inside each tier */
+  const T=s=>ok?dtl(s).min:0, NR=nameRank(a), N=s=>NR.get(s.name);
+  if(k==='name') sortBy(a,[N]);
+  else if(k==='reg') sortBy(a,[regRank,N]);
+  else if(k==='bt') sortBy(a,[s=>s.bd&&s.bd.hi!=null?s.bd.hi:1e9,s=>(s.bd&&s.bd.lo)||0,N]);      /* build time, shortest first; places with none on record come last */
+  else if(k==='left') sortBy(a,[s=>STRANK[s.st],T,N]);
+  else if(k==='stars') sortBy(a,[s=>-starN(s),T,N]);      /* most stars first; inside one rating the nearest, or by name with nowhere to count from */
+  else sortBy(a,[T]);
+  if(F.q) sortBy(a,[qTier]);      /* the sort keeps the chosen order inside each tier */
   return a;
 }
 /* Shown at the head of the list, and in the trip builder, until there is a start place. */
@@ -1031,7 +1050,7 @@ function initMap(){
   map.on('contextmenu',onContext);
   map.on('mousemove',e=>{ const r=$('#readout'); r.hidden=false; r.textContent=e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)+' · z'+map.getZoom(); });
   window.addEventListener('resize',debounce(()=>map.invalidateSize(),150));
-  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={need:id=>need(byId(id)),all:()=>needAll(),whole:id=>whole(byId(id)),parts:()=>({pb:PB,have:DET.have.size,of:pbOf}),shelves:()=>TSH,sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
+  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={need:id=>need(byId(id)),all:()=>needAll(),whole:id=>whole(byId(id)),parts:()=>({pb:PB,have:DET.have.size,of:pbOf}),shelves:()=>TSH,byId:id=>byId(id),sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
   syncMarkers(); drawHome();
   map.on('dragstart',()=>{ dragging=true; }); map.on('dragend',()=>{ dragging=false; });
   if(U.last&&U.last.ll) placeDot(U.last.ll,false);
