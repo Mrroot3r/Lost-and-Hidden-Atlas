@@ -4271,3 +4271,4 @@ skip ky:90001979 20270102T180951 1517 gone Crop_field_at_the_Register_and_survey
 skip ky:66000066 20270102T180956 1517 onatlas lincoln-birthplace-memorial-building
 released 20270102T173750 88e7
 ky:pulaski 20270102T181013 c2a8
+ky:boyd 20270102T181139 f8cc
