@@ -9,7 +9,7 @@ file: data_spencer_ky_xcrr.py
 14 places in and around Taylorsville: eight National Register buildings, five more from the Taylorsville district
 nomination and one from the Camp Branch district nomination. Read with tools/form.py (all 14 missing listings had a
 readable Park Service form). The state's survey points were used only to find buildings. Pins set on Kentucky's 3-inch
-leaf-off imagery; Esri pictures of 2025 used to see what still stands. Nine places have a picture. NOT checked: anything
+leaf-off imagery; Esri pictures of 2025 used to see what still stands. Eight places have a picture. NOT checked: anything
 on the ground, interiors, owners, church service times, office hours, parking.
 
 ## Leads
