@@ -3832,3 +3832,4 @@ skip nc:78001983 20270102T070939 3ea9 onatlas st-davids-chapel-creswell-nc_and_b
 nc:perquimans 20270102T071001 4c69
 nc:ashe 20270102T071239 2e25
 released 20270102T063912 8e6e
+skip nc:03000269 20270102T071718 2e25 gone Hurricane_Helene_floodwater_lifted_it_about_50_feet_off_its_foundation_in_September_2024_(Wikipedia);_February_2025_state_aerial_shows_bare_
