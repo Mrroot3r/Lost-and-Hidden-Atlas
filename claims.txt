@@ -4208,3 +4208,4 @@ skip ky:85001300 20270102T162922 3241 onatlas spring-garden-leavell-quarters
 skip ky:85001281 20270102T162927 3241 onatlas paint-lick-commercial-district
 released 20270102T155556 0f41
 ky:todd 20270102T163208 eb3e
+ky:trigg 20270102T163329 8e3d
