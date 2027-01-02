@@ -4112,3 +4112,4 @@ released 20270102T133936 6d7d
 skip ky:83002793 20270102T141859 d862 gone Smith_House:_roof_seen_on_the_release_of_2025-01-30,_bare_ground_on_the_2025-07-04_satellite_picture
 released 20270102T133214 8470
 ky:washington 20270102T142359 6634
+skip ky:76000927 20270102T142515 970a gone Wikipedia_county_list:_destroyed_by_fire,_August_1982
