@@ -4025,3 +4025,4 @@ skip sc:07000986 20270102T121716 2673 gone Grays_Consolidated_High_School:_Wikip
 skip sc:78002517 20270102T121720 2673 onatlas hampton-county-courthouse-hampton
 released 20270102T113856 6e06
 skip sc:74001849 20270102T122351 fbb2 nosource Carroll_Place_/_Koger-Murray-Carroll_House:_no_building_seen_at_the_Register_point_on_aerials_or_2019_LiDAR,_and_no_other_source_gives_where
+sc:mccormick 20270102T122456 2f52
