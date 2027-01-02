@@ -3913,3 +3913,4 @@ skip nc:12000515 20270102T084022 064b notwanted Clingmans_Dome_tower:_1959_moder
 sc:greenville 20270102T084204 4ab6
 released 20270102T075623 099f
 released 20270102T075559 3e37
+sc:spartanburg 20270102T084936 2663
