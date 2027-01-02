@@ -4078,3 +4078,4 @@ skip ky:78001409 20270102T132913 9ef2 gone Aerial_of_2025-10-02_shows_a_commerci
 skip ky:09001313 20270102T132917 9ef2 notwanted Milliken_Building:_1963_International_Style
 ky:nelson 20270102T133214 8470
 skip ky:83002848 20270102T133251 edfc gone Charity's_House,_Falmouth:_empty_lot_on_the_June_2025_aerial
+skip ky:83002851 20270102T133256 edfc gone Elzey_Hughes_House,_Falmouth:_empty_lot_on_the_June_2025_aerial
