@@ -14,7 +14,7 @@ Kernersville Depot; whether the Hoehns and Beverly Jones houses can be seen from
 point (the mapped lot was a building). Hylehurst and the Beverly Jones House have no picture.
 
 ## Leads
-Places you read about and could not finish. One row each; delete the example row. Leave the table header.
+Places read about and not finished.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
