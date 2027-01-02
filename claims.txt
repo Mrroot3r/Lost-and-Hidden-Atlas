@@ -3682,3 +3682,4 @@ skip nc:100004799 20270102T031655 9d79 notwanted modernist_building_of_the_1950s
 skip nc:100004794 20270102T031700 9d79 notwanted modernist_building_of_the_1950s_or_later
 skip nc:100006464 20270102T031705 9d79 notwanted modernist_building_of_the_1950s_or_later
 released 20270102T023133 0b85
+nc:pitt 20270102T032244 a9b1
