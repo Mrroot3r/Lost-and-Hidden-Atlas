@@ -3675,3 +3675,4 @@ nc:caswell 20270102T030932 d622
 nc:nash 20270102T031007 dd9c
 released 20270102T022656 7bdd
 skip nc:77000992 20270102T031323 da39 gone burned_and_demolished;_state_survey_marks_it_gone
+skip nc:05000939 20270102T031327 da39 gone Wikipedia_county_list_says_demolished
