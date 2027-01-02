@@ -9,7 +9,7 @@ file: data_perquimans_nc_rkct.py
 24 places in Perquimans County: Hertford (courthouse town), Belvidere, Winfall and the farm necks. Nine of the county's
 Register listings as places of their own, then buildings from the Register district forms and the state survey (HPOWEB).
 Forms downloaded with curl from files.nc.gov/ncdcr/nr/PQ####.pdf; pins are survey points, looked at on the state aerial of
-January 18, 2024. Six have a picture from Wikimedia Commons. Not checked: anything on the ground, interiors, service times,
+January 18, 2024. Four have a picture from Wikimedia Commons. Not checked: anything on the ground, interiors, service times,
 current use of the Winfall store and the Nicholson store, which county home outbuilding is the plank jail. The White Store
 pin (317 Main St., Winfall) is on the only building at that address, which looks lower than the two stories the form gives.
 
