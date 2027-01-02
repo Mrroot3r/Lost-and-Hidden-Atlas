@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'allenhurst-georgetown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'audubon-farm-georgetown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cardome-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cardome3.JPG/960px-Cardome3.JPG', 900, 643, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Cardome3.JPG', '2027-01-02', 'pin+name'),
+ 'choctaw-academy-georgetown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'colonial-home-farm-georgetown':('', '2027-01-02', 'only unrelated farm pictures', 3),
+ 'garth-school-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Garth_School%3B_Scott_County%2C_Kentucky.jpg/960px-Garth_School%3B_Scott_County%2C_Kentucky.jpg', 900, 312, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Garth_School;_Scott_County,_Kentucky.jpg', '2027-01-02', 'pin+name'),
+ 'georgetown-post-office-1915':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Georgetown_%26_Scott_Co_Museum.jpg/960px-Georgetown_%26_Scott_Co_Museum.jpg', 900, 618, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Georgetown_%26_Scott_Co_Museum.jpg', '2027-01-02', 'pin'),
+ 'georgetown-presbyterian-church':('', '2027-01-02', 'no candidate shows it', 3),
+ 'giddings-hall-georgetown-college':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Giddings_Hall%2C_Georgetown_College%3B_view_from_Memorial_Drive.JPG/960px-Giddings_Hall%2C_Georgetown_College%3B_view_from_Memorial_Drive.JPG', 900, 464, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Giddings_Hall,_Georgetown_College;_view_from_Memorial_Drive.JPG', '2027-01-02', 'name'),
+ 'halley-place-georgetown':('', '2027-01-02', 'only comet pictures', 3),
+ 'john-branham-house-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Branham_House_%E2%80%94_Georgetown%2C_Kentucky.jpg/960px-Branham_House_%E2%80%94_Georgetown%2C_Kentucky.jpg', 900, 610, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Branham_House_%E2%80%94_Georgetown,_Kentucky.jpg', '2027-01-02', 'pin'),
+ 'john-w-hall-house-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/415_W._Main%2C_Georgetown.jpg/960px-415_W._Main%2C_Georgetown.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:415_W._Main,_Georgetown.jpg', '2027-01-02', 'pin'),
+ 'lindsay-trotter-house-georgetown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'newton-craig-farm-georgetown':('', '2027-01-02', 'only unrelated pictures', 3),
+ 'payne-desha-house-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Payne-Desha_House_2%3B_Georgetown%2C_Kentucky.JPG/960px-Payne-Desha_House_2%3B_Georgetown%2C_Kentucky.JPG', 900, 597, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Payne-Desha_House_2;_Georgetown,_Kentucky.JPG', '2027-01-02', 'pin+name'),
+ 'risk-hotel-sadieville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sadieville-Main-St-ky.jpg/960px-Sadieville-Main-St-ky.jpg', 900, 600, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Sadieville-Main-St-ky.jpg', '2027-01-02', 'name'),
+ 'sadieville-jail-city-hall':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'scott-county-jail-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/OldScottCoKYJail.jpg/960px-OldScottCoKYJail.jpg', 900, 527, 'FloNight (Sydney Poore) and Russell Poore', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:OldScottCoKYJail.jpg', '2027-01-02', 'name'),
+ 'shropshire-house-georgetown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Shropshire_House_%E2%80%94_Georgetown%2C_Kentucky.jpg/960px-Shropshire_House_%E2%80%94_Georgetown%2C_Kentucky.jpg', 900, 619, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Shropshire_House_%E2%80%94_Georgetown,_Kentucky.jpg', '2027-01-02', 'pin+name'),
+ 'st-francis-mission-white-sulphur':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/St._Francis_Mission_at_White_Sulphur.jpg/960px-St._Francis_Mission_at_White_Sulphur.jpg', 900, 1354, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._Francis_Mission_at_White_Sulphur.jpg', '2027-01-02', 'loose'),
+ 'weisenberger-mill-midway':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Weisnberger_Flour_Mill.jpg/960px-Weisnberger_Flour_Mill.jpg', 900, 1200, 'Nloder17', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Weisnberger_Flour_Mill.jpg', '2027-01-02', 'pin+name'),
+ 'wellington-block-georgetown':('', '2027-01-02', 'the downtown photograph carries a position 6 km off', 3),
+ 'william-addison-smith-house-georgetown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
