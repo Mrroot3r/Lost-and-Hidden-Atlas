@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'all-saints-episcopal-church-warrenton-nc':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'brick-store-warrenton':('', '2027-01-02', 'no candidate shows the outside of this building', 3),
+ 'chapel-of-the-good-shepherd-ridgeway':('', '2027-01-02', 'no candidate shows the outside of this building', 3),
+ 'cherry-hill-inez':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cherry_Hill_Plantation_%288635638182%29.jpg/960px-Cherry_Hill_Plantation_%288635638182%29.jpg', 900, 675, 'Government & Heritage Library, State Library of NC from Raleigh,…', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Cherry_Hill_Plantation_(8635638182).jpg', '2027-01-02', 'name'),
+ 'coleman-white-house-warrenton':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'dalkeith-arcola':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Dalkeith_detail_-_panoramio.jpg/960px-Dalkeith_detail_-_panoramio.jpg', 900, 675, 'James Roberts (Jampp…', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Dalkeith_detail_-_panoramio.jpg', '2027-01-02', 'pin'),
+ 'elgin-warrenton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Elgin_Plantation_Warrenton%2C_NC%2C_USA.jpg/960px-Elgin_Plantation_Warrenton%2C_NC%2C_USA.jpg', 900, 601, 'Minorhero', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Elgin_Plantation_Warrenton,_NC,_USA.jpg', '2027-01-02', 'name'),
+ 'emmanuel-episcopal-church-warrenton-nc':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'hebron-methodist-church-oakville':('https://upload.wikimedia.org/wikipedia/commons/4/4a/Hebron_Methodist_Church%2C_Warren_County%2C_NC.jpg', 900, 677, 'Ben Carro', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hebron_Methodist_Church,_Warren_County,_NC.jpg', '2027-01-02', 'pin'),
+ 'jacob-holt-house-warrenton':('', '2027-01-02', 'no candidate shows the outside of this building', 3),
+ 'john-watson-house-warrenton':('', '2027-01-02', 'no candidate shows the outside of this building', 3),
+ 'lake-o-woods-inez':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'liberia-school-warrenton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'little-manor-littleton':('', '2027-01-02', 'no candidate shows the outside of this building', 3),
+ 'oak-chapel-ame-church-warrenton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'shady-oaks-warrenton':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'sledge-hayley-house-warrenton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sledge-Hayley_House.jpg/960px-Sledge-Hayley_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sledge-Hayley_House.jpg', '2027-01-02', 'pin+name'),
+ 'tusculum-arcola':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'warren-county-jail-warrenton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'warrenton-presbyterian-church-warrenton-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'william-j-hawkins-house-ridgeway':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/William_J._Hawkins_House.jpg/960px-William_J._Hawkins_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_J._Hawkins_House.jpg', '2027-01-02', 'pin+name'),
+}
