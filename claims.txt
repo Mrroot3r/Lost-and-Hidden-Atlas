@@ -4098,3 +4098,4 @@ skip ky:76000924 20270102T134506 b72a gone Valley_Pike_Covered_Bridge:_taken_dow
 released 20270102T122834 bc6e
 released 20270102T122852 10bc
 released 20270102T123903 edfc
+released 20270102T130115 b72a
