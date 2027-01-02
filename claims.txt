@@ -3641,3 +3641,4 @@ skip nc:86003451 20270102T021421 2f3f gone state_architectural_survey_marks_Coop
 skip nc:10001055 20270102T021427 2f3f gone state_architectural_survey_marks_Glencoe_School_gone
 skip nc:84001924 20270102T021431 2f3f gone state_architectural_survey_marks_Moore-Holt-White_House_gone
 skip nc:93001192 20270102T021436 2f3f gone state_architectural_survey_marks_A._L._Spoon_House_gone
+released 20270102T013327 2f3f
