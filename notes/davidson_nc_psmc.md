@@ -9,7 +9,7 @@ file: data_davidson_nc_psmc.py
 Twenty-one places round Lexington, Thomasville, Denton, Welcome, Wallburg and the county roads. National Register
 listings first, read from the State Historic Preservation Office's nomination PDFs (files.nc.gov/ncdcr/nr/DV####.pdf;
 robots.txt there answers S3 "AccessDenied", its reply for a missing file). Points from the state survey layer, standing
-checked on aerials of 2024 to 2026. Eleven places have Commons pictures. NOT checked: nothing on the ground; present
+checked on aerials of 2024 to 2026. Ten places have Commons pictures. NOT checked: nothing on the ground; present
 owners and uses, except the Thomasville depot (visitors' center, hours from the Tourism Commission) and the children's
 home; church service times (hours='?'); whether the Tyro porch stones with carved names are still there; what took the
 roof off Church Street School, and when. Commons was refusing ("too many requests") by the end of the picture pass.
