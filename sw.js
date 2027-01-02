@@ -7,7 +7,7 @@
    Three stores: the page and its scripts (thrown away at each new build), old survey maps, and the old rail and canal lines.
    The lines come one state to a file (data/lines/), each address carrying a stamp of the file's content, so a state is
    fetched again only when its lines change, not at every build; the copy it replaces is dropped then. */
-const V='2701021703', SHELL='atlas-shell-'+V, KEEP='atlas-topo', LINES='atlas-lines', PLACES='atlas-places';
+const V='2701021721', SHELL='atlas-shell-'+V, KEEP='atlas-topo', LINES='atlas-lines', PLACES='atlas-places';
 self.addEventListener('install',e=>{ self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','app.js?v='+V,'leaflet.js?v=1.9.4'])).catch(()=>{})); });
 /* The build before this one is kept one more round (prev): a page of it that is still starting when this script takes over, which is
