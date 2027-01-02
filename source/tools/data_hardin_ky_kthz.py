@@ -36,11 +36,11 @@ N('christ-episcopal-church-elizabethtown','Christ Episcopal Church',E,'ky','wors
 
 N('first-presbyterian-church-elizabethtown','First Presbyterian Church',E,'ky','worship','standing',37.69414,-85.86043,'site','view','walk','','1835–1896',
   'The Presbyterians formed their congregation in 1829 and built the first part of this church in 1835. It split over slavery during the Civil War, and some members left to form the congregation whose church is now Embry Chapel. In 1896 the front was rebuilt in the Romanesque style with a square bell tower.',
-  'A brick church with round-arched doors and windows, buttresses and a tall tower with a pyramid roof in front of the older gabled hall, whose stained-glass windows have shutters. Additions of 1943 and 1962 stand behind. Interior not checked.',
+  'A brick church, painted white when photographed, with round-arched doors and windows, buttresses and a tall tower with a pyramid roof in front of the older gabled hall, whose stained-glass windows have shutters. Additions of 1943 and 1962 stand behind. Interior not checked.',
   'An 1835 church behind an 1896 tower front.',
   'At 212 West Dixie Avenue; look from the street. Service and visiting times not checked.',
   [W('First Presbyterian Church (Elizabethtown, Kentucky)'),R('88001802','First Presbyterian Church')],
-  th=[37.69390,-85.85704],thn='Parking lot off North Main Street (on the map; whether it is public was not checked)',stars=2,brick='?'),
+  th=[37.69390,-85.85704],thn='Parking lot off North Main Street (on the map; whether it is public was not checked)',stars=2,brick='no',bcol='painted'),
 
 N('embry-chapel-elizabethtown','Embry Chapel Church',E,'ky','worship','standing',37.69450,-85.85857,'site','view','walk','','1868–1891',
   'Members who left the First Presbyterian Church over the divisions of the Civil War built this Romanesque church in 1868. In 1891 they sold it to the local African Methodist Episcopal congregation, formed in 1865, which added the small bell tower about then. The Register form calls it one of the largest congregations serving Black residents in the twentieth century.',
