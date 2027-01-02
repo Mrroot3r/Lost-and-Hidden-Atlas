@@ -8,7 +8,7 @@ file: data_kershaw_sc_txzf.py
 ## What this batch is
 19 places in Kershaw County: 13 in and around Camden, 2 at Boykin, 2 at Liberty Hill, 1 each at Stoneboro and Cassatt. Sources:
 National Register forms, the Kershaw County Historical Society's guide to Camden's marked sites, the 2002 county survey report,
-the Jewish Historical Society of South Carolina, Roots and Recall, the Quaker Cemetery Association and Wikipedia. Seven have
+the Jewish Historical Society of South Carolina, Roots and Recall, the Quaker Cemetery Association and Wikipedia. Six have
 Wikimedia pictures (Cool Springs' is an old postcard). The Kershaw-Cornwallis House copy is not added. NOT checked: anything on
 the ground, church service times, whether Bloomsbury still takes guests, whether the Liberty Hill store trades, how much of
 Cool Springs and the private houses shows from the road, and the insides. Bloomsbury and the Douglas-Reed House pins were told
