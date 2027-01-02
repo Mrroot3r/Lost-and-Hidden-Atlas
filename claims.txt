@@ -3877,3 +3877,4 @@ skip nc:100008848 20270102T075733 0f1c notwanted Davis_School,_a_plain_1953_mode
 skip nc:92000078 20270102T075737 0f1c gone Replaced;_state_survey_TY0002_marks_the_1926_swing_bridge_gone_and_the_January_2024_aerial_shows_open_water
 skip nc:79001726 20270102T075740 0f1c onatlas old-hyde-county-courthouse-swan-quarter
 skip nc:85001448 20270102T075743 0f1c onatlas Fairfield_district:_its_main_buildings_are_now_single_places
+skip nc:86000786 20270102T075747 0f1c onatlas Lake_Landing_district:_its_main_buildings_are_now_single_places
