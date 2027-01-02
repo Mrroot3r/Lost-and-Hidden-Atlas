@@ -1,0 +1,24 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'amis-bragg-house-jackson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Amis-Bragg_House.jpg/960px-Amis-Bragg_House.jpg', 900, 667, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Amis-Bragg_House.jpg', '2027-01-02', 'pin+name'),
+ 'bank-of-northampton-jackson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bank_of_Northampton_2.jpg/960px-Bank_of_Northampton_2.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bank_of_Northampton_2.jpg', '2027-01-02', 'name'),
+ 'bethlehem-baptist-church-seaboard':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bethlehem_Baptist_Church_Seaboard_NC.jpg/960px-Bethlehem_Baptist_Church_Seaboard_NC.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bethlehem_Baptist_Church_Seaboard_NC.jpg', '2027-01-02', 'name'),
+ 'church-of-the-saviour-jackson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Church_of_the_Saviour.jpg/960px-Church_of_the_Saviour.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Church_of_the_Saviour.jpg', '2027-01-02', 'pin+name'),
+ 'edgewood-holoman-outland-house-rich-square':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Edgewood_Holoman-Outland_House.jpg/960px-Edgewood_Holoman-Outland_House.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Edgewood_Holoman-Outland_House.jpg', '2027-01-02', 'pin+name'),
+ 'francis-parker-house-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Francis_Parker_House.jpg/960px-Francis_Parker_House.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Francis_Parker_House.jpg', '2027-01-02', 'pin'),
+ 'garysburg-united-methodist-church-garysburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Garysburg_United_Methodist_Church.jpg/960px-Garysburg_United_Methodist_Church.jpg', 900, 1200, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Garysburg_United_Methodist_Church.jpg', '2027-01-02', 'pin+name'),
+ 'jackson-united-methodist-church-jackson':('', '2027-01-02', 'only a neighbouring building or nothing under this name on Commons', 3),
+ 'je-piland-house-margarettsville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/JE_Piland_House.jpg/960px-JE_Piland_House.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:JE_Piland_House.jpg', '2027-01-02', 'pin'),
+ 'jonesboro-rosenwald-school-seaboard':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mason-hardee-capel-house-garysburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Mason-Hardee-Capel_House.jpg/960px-Mason-Hardee-Capel_House.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mason-Hardee-Capel_House.jpg', '2027-01-02', 'pin'),
+ 'mowfield-jackson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mowfield.jpg/960px-Mowfield.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mowfield.jpg', '2027-01-02', 'pin'),
+ 'northampton-county-fire-tower-jackson':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'northampton-county-jail-jackson':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Northampton_County_Jail.jpg/960px-Northampton_County_Jail.jpg', 900, 1200, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Northampton_County_Jail.jpg', '2027-01-02', 'name'),
+ 'seaboard-school-seaboard':('', '2027-01-02', 'only a neighbouring building or nothing under this name on Commons', 3),
+ 'seaboard-united-methodist-church-seaboard':('', '2027-01-02', 'only a neighbouring building or nothing under this name on Commons', 3),
+ 'shoulars-hotel-rich-square':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'verona-jackson':('', '2027-01-02', 'only a neighbouring building or nothing under this name on Commons', 3),
+ 'warren-place-pendleton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'woodland-olney-school-woodland':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Woodland-Olney_School.jpg/960px-Woodland-Olney_School.jpg', 900, 675, 'Frank Womble', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Woodland-Olney_School.jpg', '2027-01-02', 'pin+name'),
+}
