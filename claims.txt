@@ -4195,3 +4195,4 @@ ky:simpson 20270102T162301 66a5
 skip ky:89001599 20270102T162538 0f41 onatlas Carlisle_district:_its_main_buildings_are_on_the_Atlas_one_by_one_(batch_nicholas_ky_armf)
 skip ky:74000876 20270102T162831 3241 gone ExploreKYHistory_item_755:_the_house_was_demolished_in_1985
 skip ky:85001276 20270102T162836 3241 gone Kentucky_survey_marks_GD65_demolished
+skip ky:85001306 20270102T162840 3241 gone Kentucky_survey_marks_GD11_demolished
