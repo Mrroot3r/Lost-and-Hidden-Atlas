@@ -4311,3 +4311,4 @@ skip ky:88003161 20270102T191710 db45 gone Tobe_Wiley_House:_a_Commons_photo_tit
 skip ky:88003163 20270102T191715 db45 gone Paintsville_High_School:_Wikipedia_list_says_formerly_on_the_site_of_the_current_elementary_school;_aerial_shows_the_newer_buildings
 skip ky:82002728 20270102T191720 db45 onatlas mountain-homeplace-staffordsville_(the_McKenzie_cabin_was_moved_there)
 released 20270102T182613 3f02
+ky:laurel 20270102T191904 755b
