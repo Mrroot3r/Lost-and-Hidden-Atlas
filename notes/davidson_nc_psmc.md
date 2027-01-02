@@ -15,7 +15,6 @@ home; church service times (hours='?'); whether the Tyro porch stones with carve
 roof off Church Street School, and when. Commons was refusing ("too many requests") by the end of the picture pass.
 
 ## Leads
-Places you read about and could not finish. One row each; delete the example row. Leave the table header.
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
