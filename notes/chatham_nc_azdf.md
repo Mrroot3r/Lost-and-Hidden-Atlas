@@ -8,7 +8,7 @@ file: data_chatham_nc_azdf.py
 ## What this batch is
 Twenty-three places in Pittsboro, Siler City, Bynum, Goldston, Gulf, Bonlee and around Farrington. Facts from the state's National
 Register nominations (files.nc.gov/ncdcr/nr/CH####.pdf), the state's survey layer, Wikipedia and the county visitors bureau. Pins are
-the survey's points, checked on the February 2025 state air photo. Thirteen have pictures. Nothing was visited; office and service
+the survey's points, checked on the February 2025 state air photo. Twelve have pictures. Nothing was visited; office and service
 hours were not checked. Deep River bridge, Ebenezer church and Hotel Hadley were already on the map (batch nc_bmrt).
 
 ## Leads
