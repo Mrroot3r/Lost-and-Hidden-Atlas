@@ -1,0 +1,12 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'butler-turpin-house-carrollton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Turpin_House_NRHP_77000606_Carroll_County%2C_KY.jpg/960px-Turpin_House_NRHP_77000606_Carroll_County%2C_KY.jpg', 900, 675, 'Jon Roanhaus', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Turpin_House_NRHP_77000606_Carroll_County,_KY.jpg', '2027-01-02', 'pin'),
+ 'george-fern-house-hunters-bottom':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/George_Fern_House_in_Hunter%27s_Bottom.jpg/960px-George_Fern_House_in_Hunter%27s_Bottom.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:George_Fern_House_in_Hunter%27s_Bottom.jpg', '2027-01-02', 'pin+name'),
+ 'giltner-house-highland-carrollton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'henry-ogburn-house-carrollton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Henry_Ogburn_House.jpg/960px-Henry_Ogburn_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Henry_Ogburn_House.jpg', '2027-01-02', 'pin+name'),
+ 'old-stone-jail-carrollton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Carroll_County_Jail_1879.jpg/960px-Carroll_County_Jail_1879.jpg', 900, 600, 'Geodave5280', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Carroll_County_Jail_1879.jpg', '2027-01-02', 'pin'),
+ 'richland-hotel-carrollton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'richlawn-farm-carrollton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Richlawn_Farm_at_Carrollton.jpg/960px-Richlawn_Farm_at_Carrollton.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Richlawn_Farm_at_Carrollton.jpg', '2027-01-02', 'pin+name'),
+ 'william-o-butler-house-carrollton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/William_O._Butler_House.jpg/960px-William_O._Butler_House.jpg', 900, 506, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_O._Butler_House.jpg', '2027-01-02', 'pin+name'),
+}
