@@ -3907,3 +3907,4 @@ sc:beaufort 20270102T083246 a326
 sc:richland 20270102T083511 6157
 released 20270102T075718 9e91
 skip nc:80002805 20270102T083837 099f gone Lamb-Ferebee_House:_the_state_architectural_survey_CM0004_marks_it_gone
+skip nc:80002816 20270102T083840 099f gone Currituck_Shooting_Club_burned_on_March_20,_2003_(county_Register_list);_state_survey_CK0009_marks_it_gone
