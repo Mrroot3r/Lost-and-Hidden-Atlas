@@ -33,6 +33,7 @@ jobs:
         id: build
         env:
           ATLAS_PHOTOS: '1'          # look up the Wikipedia picture of places written since the last build (source/tools/ci_build.sh)
+          ATLAS_SHELVES: '1'         # ask the old maps' shelves what they hold (source/tools/topo_shelf.py; GUIDE.md section 3)
         run: |
           set -o pipefail
           bash source/tools/retry.sh pip install --quiet requests Pillow numpy rasterio

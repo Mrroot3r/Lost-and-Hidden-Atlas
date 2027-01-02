@@ -1,3 +1,6 @@
+# A contact sheet of old-map pictures, for looking at many at once. It reads the pictures in build/topo/, which since January 2027
+# holds only those no shelf has yet and those of the places the tests use (tools/topo_shelf.py): a place whose picture is on a
+# shelf shows as a blank square here. Fetch it from its shelf first if it is wanted.
 import sys,json
 from PIL import Image, ImageDraw
 M=json.load(open('build/topo/meta.json'))

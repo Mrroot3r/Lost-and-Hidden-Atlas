@@ -243,7 +243,8 @@ if not SRC_ONLY:
         import factrule as _fr      # a place taken off the map (tools/off.py) is in its list and not in the site, and that is right
         err.extend(_fr.built_problems(ids,built,_offs()))
         for s in D['sites']:
-            if s.get('tm') and not os.path.exists(os.path.join(REPO,'topo',s['id']+'.webp')): err.append(f"topo/{s['id']}.webp is missing")
+            # a place whose old map is on a shelf (tm.s, tools/topo_shelf.py) need not have the picture here; any other must
+            if s.get('tm') and not s['tm'].get('s') and not os.path.exists(os.path.join(REPO,'topo',s['id']+'.webp')): err.append(f"topo/{s['id']}.webp is missing")
         v=D.get('v','')
         if f"const V='{v}'" not in rd('sw.js'): err.append('sw.js version does not match index.html (rebuild needed)')
         if f'app.js?v={v}' not in idx: err.append('index.html does not reference this build of app.js')

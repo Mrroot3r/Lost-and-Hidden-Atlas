@@ -14,4 +14,5 @@ cp "$W/build/base.json" "$W/build/hubs.json" "$W/build/padus.json" "$W/build/sta
 [ -f "$W/build/drive.json" ] && cp "$W/build/drive.json" source/build/drive.json
 cp "$W/build/topo/meta.json" source/build/topo-meta.json
 [ -f "$W/build/topo/none.json" ] && cp "$W/build/topo/none.json" source/build/topo-none.json
+[ -f "$W/build/topo/shelved.json" ] && cp "$W/build/topo/shelved.json" source/build/topo-shelved.json      # which old maps a shelf holds, and since when (tools/topo_shelf.py)
 cp "$W/cache/leaflet.min.css" source/build/leaflet.min.css

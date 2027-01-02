@@ -1,0 +1,63 @@
+name: shelve
+# Every hour this shelf takes, from the Atlas's repository, the old-map pictures that belong to it and are new, keeps them,
+# and publishes itself (shelve.py says how). No password or key is involved: the Atlas's repository is public, and a shelf
+# writes only to itself. If a run fails, nothing is lost: the Atlas keeps its own copy of a picture until a shelf has shown it
+# for a day. Open the failed run and press "Re-run all jobs". GitHub switches a schedule off after 60 days in which the
+# repository did not change, and says so by e-mail: press "Enable workflow" on the Actions tab.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['shelve.py', '.github/workflows/shelve.yml']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: shelve
+  cancel-in-progress: false
+jobs:
+  shelve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The Atlas's old-map folder
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/Mrroot3r/Lost-and-Hidden-Atlas.git "$RUNNER_TEMP/atlas"
+          git -C "$RUNNER_TEMP/atlas" sparse-checkout set topo source/src
+          ls "$RUNNER_TEMP/atlas/topo" | wc -l
+      - name: Take what belongs on this shelf
+        id: take
+        run: python3 shelve.py "$RUNNER_TEMP/atlas" .
+      - name: Keep it
+        if: steps.take.outputs.changed == 'yes'
+        run: |
+          git config user.name "atlas-shelf"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A topo index.json
+          git commit -q -m "Shelved ${{ steps.take.outputs.took }} old maps (holds ${{ steps.take.outputs.holds }})"
+          git push -q
+      - name: Is the published shelf behind?
+        id: behind
+        run: |
+          # published = what this repository's site shows now; when it already matches, there is nothing to publish
+          site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/index.json"
+          if curl -fsS --max-time 30 "$site" -o "$RUNNER_TEMP/live.json" && cmp -s "$RUNNER_TEMP/live.json" index.json; then echo "behind=no" >> "$GITHUB_OUTPUT"; else echo "behind=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Set up the site
+        if: steps.behind.outputs.behind == 'yes'
+        uses: actions/configure-pages@v5
+      - name: Pack the site
+        if: steps.behind.outputs.behind == 'yes'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Publish the site
+        if: steps.behind.outputs.behind == 'yes'
+        id: deploy
+        uses: actions/deploy-pages@v4

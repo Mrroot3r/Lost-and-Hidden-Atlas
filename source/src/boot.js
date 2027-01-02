@@ -46,10 +46,14 @@ function pockSync(c,b,fresh){ if(!fresh) return Promise.resolve();
     return next(); }); }).catch(function(){}); }
 
 /* one old survey map: fetched from the Atlas address the first time it is needed, then kept on the phone */
-A.topo=function(id,v){ var key=id+'?'+(v||''); if(urls[key]) return Promise.resolve(urls[key]);
-  var remote=A.base+'topo/'+id+'.webp'+(v?'?'+v:''), k='https://atlas.invalid/topo/'+encodeURIComponent(id)+'?'+(v||'');
-  return store(TOPO).then(function(c){ return c.match(k).then(function(hit){ return hit||get(remote).then(function(n){ return c.put(k,n.clone()).then(function(){ return n; },function(){ return n; }); }); }); })
-    .then(function(r){ return r.blob(); }).then(function(b){ urls[key]=URL.createObjectURL(b); return urls[key]; }); };
+/* at: the address of the shelf that holds the picture (app.js, "The old maps' shelves"), or nothing for the Atlas's own topo/ folder.
+   The picture is kept under the place and its stamp, wherever it came from. */
+var topoWait={};      /* a picture being fetched: the map and the place page ask for the same one at the same moment, and it is fetched once */
+A.topo=function(id,v,at){ var key=id+'?'+(v||''); if(urls[key]) return Promise.resolve(urls[key]); if(topoWait[key]) return topoWait[key];
+  var remote=(at||A.base)+'topo/'+id+'.webp'+(v?'?'+v:''), k='https://atlas.invalid/topo/'+encodeURIComponent(id)+'?'+(v||'');
+  var p=store(TOPO).then(function(c){ return c.match(k).then(function(hit){ return hit||get(remote).then(function(n){ return c.put(k,n.clone()).then(function(){ return n; },function(){ return n; }); }); }); })
+    .then(function(r){ return r.blob(); }).then(function(b){ urls[key]=URL.createObjectURL(b); delete topoWait[key]; return urls[key]; },function(e){ delete topoWait[key]; throw e; });
+  topoWait[key]=p; return p; };
 
 /* The places come in two parts since January 2027: the page's own data, and their write-ups in data/p/ (tools/make.py). Newer
    data is taken only whole: every file of data/p/ that the new data names and that is neither built into the app nor kept from

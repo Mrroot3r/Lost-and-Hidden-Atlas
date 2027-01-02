@@ -97,7 +97,10 @@ for s in S:
     if (a.max(axis=2)<8).mean()>0.5: none(s,'mostly empty'); continue
     im.save(f"build/topo/{s['id']}.webp",quality=52,method=6)
     quad=re.sub(r'^USGS 1:\d+-scale Quadrangle for ','',it['title'])
-    meta[s['id']]={'b':[round(v,6) for v in bb],'y':it['year'],'q':quad,'sc':it['scale']}
+    # v: the picture's stamp, the first six letters of its md5. The page asks for the picture under it, and the shelves the pictures
+    # move to are matched by it (tools/topo_shelf.py), so the record can answer for a picture the Atlas no longer keeps itself.
+    import hashlib
+    meta[s['id']]={'b':[round(v,6) for v in bb],'y':it['year'],'q':quad,'sc':it['scale'],'v':hashlib.md5(open(f"build/topo/{s['id']}.webp",'rb').read()).hexdigest()[:6]}
     print(s['id'],it['year'],quad,os.path.getsize(f"build/topo/{s['id']}.webp"))
 json.dump(meta,open('build/topo/meta.json','w'))
 json.dump(dict(sorted(NONE.items())),open(NF,'w'))

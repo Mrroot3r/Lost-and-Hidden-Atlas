@@ -1,6 +1,10 @@
-import json,re,base64,os,datetime,hashlib,shutil
+import json,re,base64,os,datetime,hashlib,shutil,sys
 R=os.environ.get('ATLAS','/home/claude/atlas').rstrip('/')+'/'
 S=json.load(open(R+'build/sites.json')); HUBS=json.load(open(R+'build/hubs.json')); TM=json.load(open(R+'build/topo/meta.json'))
+# The old maps' shelves (tools/topo_shelf.py, which holds the rule and says why): a place whose picture a shelf holds is marked
+# with the shelf's number (tm.s) and the page fetches it there; the Atlas keeps its own copy a day longer, then no more.
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import topo_shelf
+SHELF=topo_shelf.config(R); SHELVED=json.load(open(R+'build/topo/shelved.json')) if os.path.exists(R+'build/topo/shelved.json') else {}; SHELFDAY=topo_shelf.today()
 topo={}
 for s in S:
     s.pop('snap',None)
@@ -9,11 +13,13 @@ for s in S:
     if not s.get('now'): s.pop('now',None)
     if not s.get('links'): s.pop('links',None)
     if not s.get('tags'): s.pop('tags',None)
-    m=TM.get(s['id']); p=R+f"build/topo/{s['id']}.webp"
-    if m and os.path.exists(p):
-        raw=open(p,'rb').read()
-        s['tm']={'y':m['y'],'q':m['q'],'sc':m['sc'],'b':m['b'],'v':hashlib.md5(raw).hexdigest()[:6]}
-        topo[s['id']]=1      # the places that have an old map; the maps themselves are copied to the hosted copy's topo/ below
+    m=TM.get(s['id']); p=R+f"build/topo/{s['id']}.webp"; have=os.path.exists(p)
+    tv=(hashlib.md5(open(p,'rb').read()).hexdigest()[:6] if have else m.get('v')) if m else None      # the picture's stamp: from the picture when it is on file, else from the record
+    where=topo_shelf.plan(s['id'],tv,have,SHELVED,SHELF,SHELFDAY) if (m and tv) else None
+    if where:
+        s['tm']={'y':m['y'],'q':m['q'],'sc':m['sc'],'b':m['b'],'v':tv}
+        if where[0]: s['tm']['s']=where[0]      # on a shelf: the page fetches it from that shelf's site
+        topo[s['id']]=where[1]      # the places that have an old map; True: the picture is copied to the hosted copy's topo/ below (the Atlas still keeps it)
 md=open(R+'src/catalogue.md').read()
 tk=[]
 for line in md.split('## Research toolkit')[1].split('**Five tells')[0].split('\n'):
@@ -107,7 +113,8 @@ print(len(S),'sites',len(topo),'topo',len(tk),'toolkit',len(tells),len(rules),'b
 WEB=R+'dist/web/'
 for d in ('data','topo'):
     shutil.rmtree(WEB+d,ignore_errors=True); os.makedirs(WEB+d)
-for i in topo: shutil.copyfile(R+f'build/topo/{i}.webp',WEB+f'topo/{i}.webp')
+for i in topo:
+    if topo[i]: shutil.copyfile(R+f'build/topo/{i}.webp',WEB+f'topo/{i}.webp')
 # What each scheduled job still has waiting (tools/waiting.py), so a job can ask "is there anything for me?" from a bare clone,
 # before it sets up, and the owner's morning watch can say when a job has run dry (December 1, 2026). No date in it: the file
 # must stay the same when the places have not changed, or every build would look like a new version.
@@ -218,7 +225,7 @@ _parts={('%02x'%i):{} for i in range(256)}
 for s in data['sites']:
     if any(ord(c)>127 for c in s['id']): raise SystemExit('a place id with a letter outside ASCII: '+s['id']+' (pb_of and pbOf would not agree on it)')
     rest={k:s.pop(k) for k in HEAVY if k in s}
-    if 'tm' in s: rest['tm']=s['tm']; s['tm']={'v':s['tm']['v']}
+    if 'tm' in s: rest['tm']=s['tm']; s['tm']={k:s['tm'][k] for k in ('v','s') if k in s['tm']}      # the page keeps the picture's stamp and its shelf: enough to fetch it
     if 'bd' in s: rest['bd']=s['bd']; s['bd']={k:s['bd'][k] for k in BD_SHORT if k in s['bd']}
     _parts[pb_of(s['id'])][s['id']]=rest
 os.makedirs(WEB+'data/p'); _pb=''
@@ -227,6 +234,7 @@ for _b in sorted(_parts):
     open(WEB+f'data/p/{_b}-{_h}.json','w',encoding='utf-8').write(_txt); _pb+=_h
 del _txt
 data['pb']=_pb
+if SHELF['n']>0 and '{n}' in SHELF['url']: data['tsh']=SHELF['url']      # where the old maps' shelves are: {n} is a place's tm.s (tools/topo_shelf.py)
 web_scripts=('<script src="leaflet.js?v=1.9.4"></script>\n'
  '<script type="application/json" id="d-sites">'+js(data)+'</script>\n'
  '<script type="application/json" id="d-base">'+open(R+'build/base.json').read().replace('</','<\\/')+'</script>\n'

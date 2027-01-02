@@ -35,7 +35,7 @@ ok('no file of the site is over 50 MB (GitHub warns at 50 and refuses at 100)', 
 ok('the page has every place the build has', len(S) == len(built) and {s['id'] for s in S} == set(built), '%d and %d' % (len(S), len(built)))
 left = [s['id'] + ':' + k for s in S for k in HEAVY if k in s]
 ok('no place in the page carries its write-up, its sources or its pin note', not left, left[:3])
-ok('a place with an old map keeps the map\'s stamp in the page and nothing else of it', sum(1 for s in S if 'tm' in s) > 1000 and all(list(s['tm']) == ['v'] for s in S if 'tm' in s), [s['id'] for s in S if 'tm' in s and list(s['tm']) != ['v']][:3])
+ok('a place with an old map keeps in the page the map\'s stamp, and its shelf when it is on one (tools/topo_shelf.py), and nothing else of it', sum(1 for s in S if 'tm' in s) > 1000 and all(list(s['tm']) in (['v'], ['v', 's']) for s in S if 'tm' in s), [s['id'] for s in S if 'tm' in s and list(s['tm']) not in (['v'], ['v', 's'])][:3])
 bdk = {'t', 'lo', 'hi', 'q', 'i'}
 ok('a place with build dates keeps in the page what the filters, the sorting and a list row read', sum(1 for s in S if s.get('bd', {}).get('q')) > 100 and all(set(s['bd']) <= bdk for s in S if 'bd' in s), [s['id'] for s in S if 'bd' in s and not set(s['bd']) <= bdk][:3])
 pb = D.get('pb', '')

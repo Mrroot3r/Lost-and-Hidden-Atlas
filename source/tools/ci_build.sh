@@ -23,6 +23,10 @@ if [ "${ATLAS_PHOTOS:-}" = "1" ]; then
   [ -s src/photos.json ] && python3 -c "import json;json.load(open('src/photos.json'))" && cp src/photos.json "$REPO/source/src/photos.json"
 fi
 python3 tools/topo_all.py --missing || echo "WARNING: the old-map step failed; places added now have no old-map crop until the next build"
+# The old maps' shelves (tools/topo_shelf.py): every picture on file gets its stamp in the record, and the site build on main
+# (ATLAS_SHELVES=1, set in .github/workflows/site.yml) asks the shelves what they hold. Neither can stop a build.
+python3 tools/topo_shelf.py stamp || echo "WARNING: the old maps could not be stamped"
+if [ "${ATLAS_SHELVES:-}" = "1" ]; then (timeout 180 python3 tools/topo_shelf.py look) || echo "WARNING: the shelves were not asked; what was known of them is kept"; fi
 # First under the version the repository already has: if nothing comes out different, there is nothing to publish.
 # (The build's stamp is version.json's "w" since the places went out in two parts, January 2027; "v" is kept at 0 for Android
 # apps built before that, which would otherwise take a page without the write-ups. An older file has only "v".)
