@@ -1,6 +1,7 @@
 # Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
 # id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
 PICS={
+ 'brandenburg-methodist-church-brandenburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Brandenburg_United_Methodist_Church.jpg/960px-Brandenburg_United_Methodist_Church.jpg', 900, 675, 'Bedford', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Brandenburg_United_Methodist_Church.jpg', '2027-01-02', 'pin+name'),
  'clarkson-house-flaherty':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
  'confederate-monument-brandenburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Confederate_Monument_in_Brandenburg%2C_KY.jpg/960px-Confederate_Monument_in_Brandenburg%2C_KY.jpg', 900, 1200, 'Kintpuash', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Confederate_Monument_in_Brandenburg,_KY.jpg', '2027-01-02', 'category'),
  'county-clerk-office-rankin-house-brandenburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Meade_County_Clerk_Office-Rankin_House.jpg/960px-Meade_County_Clerk_Office-Rankin_House.jpg', 900, 675, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Meade_County_Clerk_Office-Rankin_House.jpg', '2027-01-02', 'pin+name'),
