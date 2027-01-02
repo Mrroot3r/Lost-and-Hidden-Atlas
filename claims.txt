@@ -3849,3 +3849,4 @@ released 20270102T064948 2d66
 nc:cherokee 20270102T073306 0556
 nc:graham 20270102T073422 e448
 skip nc:82004637 20270102T074113 6af0 gone Green_Park_Inn:_torn_down_in_2025_(WSOC-TV,_May_9,_2025);_the_February_2025_aerial_still_shows_it
+skip nc:82001307 20270102T074117 6af0 gone Daniel_Boone_Hotel:_state_architectural_survey_marks_it_gone_(status_NRD)
