@@ -72,7 +72,8 @@ A lead is not a checked place: it is a dot somebody mapped or a name from an old
 | `data/lines.json` | Every old railroad, trolley line and canal in one file; the Android app reads it |
 | `data/lines/` | The same lines cut up by state, fetched by the page as the map goes there |
 | `data/leads.json` | Unchecked leads from OpenStreetMap, loaded when the Leads layer is switched on |
-| `topo/` | One old USGS survey map per place, loaded when that place is opened |
+| `topo/` | Old USGS survey maps cut for the places, loaded when a place is opened. Only the newest are here: the rest are on four shelves of their own, the repositories `Lost-and-Hidden-Atlas-maps-1` to `-4` |
+| `source/shelf/` | What each of those shelves runs to take new maps from here |
 | `source/` | The files the site is built from |
 | `boot.js`, `version.json` | The Android app's start-up script, and the number of the newest build |
 | `android-app/` | The Android app |

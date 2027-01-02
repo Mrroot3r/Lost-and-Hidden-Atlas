@@ -36,6 +36,7 @@ py nom_test.py; py geo_test.py; py states_test.py; py ortho_test.py; py landunit
 py brick_test.py; py new_batch_test.py; py skips_test.py; py fact_test.py; py star_test.py; py waiting_test.py; py publish_test.py "$REPO"; py pinnote_test.py; py check_ws_test.py; py kind_test.py; py age_test.py; py off_test.py; py placepick_test.py; py spotlines_test.py; py videos_test.py
 py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; py arch_test.py; py stone_test.py; py builtrule_test.py; py steady_test.py
 py standing_test.py; sec year_test.js 3 node "$T/year_test.js"; sec sw_test.js 4 bash -c "cd '$REPO' && node '$T/sw_test.js' '$SITE'"; py parts_test.py; js parts_test.js
+py topo_shelf_test.py; py shelf_test.py "$REPO"; py topo_build_test.py; sec shelfpage_test.js 4 bash -c "cd '$REPO' && node '$T/shelfpage_test.js' $URL http://localhost:8772/"      # the old maps' shelves (GUIDE.md section 3)
 js pins_test.js; js starpins_test.js 3; js flight_test.js 3; js track_test.js; js debug_test.js; js logtab_test.js; js guide_test.js; js light_test.js; js sign_test.js; js try_test.js; js random_test.js; js search_test.js; js offplaces_test.js 3; js sendphoto_test.js; js sentstatus_test.js; js gallery_test.js; js receiver_test.js 3
 py docsize_test.py "$REPO"; sec smoke.js "${SMOKE_LINES:-12}" node "$T/smoke.js" $URL "${SMOKE_ID:-joliet-iron-works}"
 sec app_smoke.js 6 bash -c "cd '$REPO' && node '$T/app_smoke.js' http://localhost:8772/"

@@ -40,6 +40,7 @@ sf=os.path.join(REPO,'.github','workflows','site.yml')
 if os.path.exists(sf):
     st='\n'.join(x for x in open(sf,encoding='utf-8').read().split('\n') if not x.strip().startswith('#'))
     ok('site.yml: the built files are pushed by tools/site_push.sh, never by a bare push that gives up when main has moved','bash source/tools/site_push.sh' in st and 'git push origin HEAD:main' not in st)
+    ok('site.yml: the site build asks the old maps\' shelves what they hold (ATLAS_SHELVES, tools/topo_shelf.py); a pull request\'s build does not',"ATLAS_SHELVES: '1'" in st and 'ATLAS_SHELVES' not in open(os.path.join(REPO,'.github','workflows','check.yml')).read())
     ok('site.yml: the app is still built, and Pages asked, only when something was published',"steps.publish.outputs.pushed != 'no'" in st and 'pushed=no' in st and 'pushed=yes' in st)
 # 4. The check on a pull request builds the site, and three steps of that build ask outside services: drive times, land status and old-map
 #    crops. Each has a time budget; the old-map step had none until December 22, 2026, and on a day the Geological Survey's list of maps
