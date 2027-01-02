@@ -3744,3 +3744,4 @@ released 20270102T041331 2ea2
 skip nc:09000725 20270102T051455 fcf2 notwanted 1952_small_brick_library,_later_than_the_1945_line_and_not_in_an_old_style
 skip nc:82003516 20270102T051730 0829 gone moved_from_Germanton_to_Chapel_Hill_in_2012-2013;_the_2025_air_photo_shows_an_empty_lot_at_the_listed_spot
 skip nc:00001425 20270102T051833 69c9 onatlas Covered:_battlefield_district;_oak-grove-house-godwin_is_on_the_Atlas_and_lebanon-plantation-house-dunn_is_added
+skip nc:15000182 20270102T051838 69c9 onatlas Covered:_Erwin_district_is_entered_as_bank-of-harnett-erwin
