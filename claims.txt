@@ -4294,3 +4294,4 @@ skip ky:01000452 20270102T185828 1213 notwanted Russell_Railroad_YMCA:_built_194
 skip ky:87002441 20270102T185833 1213 onatlas West_Main_Street_District:_its_main_buildings_are_on_as_greenup-presbyterian-church-greenup,_paynter-house-greenup,_kuelborth-house-greenup_
 skip ky:87002443 20270102T185837 1213 onatlas district:_its_buildings_added_one_by_one,_see_kouns-womack-house-greenup_and_halbert-house-greenup
 skip ky:87002448 20270102T185841 1213 onatlas district:_its_buildings_added_one_by_one,_see_fannie-warnock-house-greenup,_kouns-octagon-house-greenup_and_st-lawrence-catholic-church-gree
+skip ky:100011679 20270102T190221 d6a4 gone Dunham_High_School:_the_school_building_burned_in_1969_and_was_removed;_only_a_c.1950_concrete_addition_stands_(state_nomination)
