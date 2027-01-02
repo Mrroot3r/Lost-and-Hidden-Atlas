@@ -11,10 +11,8 @@ Ten standing places in and round Paris, Bourbon County, taken from the Park Serv
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| Kiser Station | Paris, KY (38.27646, -84.27855) | NR 77000601, 1785-86 station; form text is only a photo sheet (log pens, stone smokehouse, later wing) | A readable description and whether the house is visible from a road |
 | Jacob Spears House and Distillery | Shawhan, KY (38.268, -84.307) | NR 83002572/3; form is a blank survey sheet | Any readable source |
 | McLeod Spring House, Miller's House at Ruddels Mills, Sandusky House and the other 1983 stone-building listings | Bourbon County | NR multiple listing "Early Stone Buildings of Central Kentucky" (Wooley); forms carry almost no text | A text source for each |
-| Paris Cemetery's Confederate Monument | Paris, KY (38.2030, -84.2653) | NR 97000719 | Not read |
 
 ## Tips
 - caneridge.org cannot be reached from the shell; the web search result gave only directory hours.

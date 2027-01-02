@@ -21,7 +21,6 @@ Where I hesitated: the Kansas City lead was six places in one row. Linwood Presb
 |---|---|---|---|
 | Marks and Garvey district | Kansas City, MO (east of Troost) | Named in an older lead row among 2004–2026 Register listings | Not in Wikipedia's Kansas City list; its real name, number and a source |
 | Medical Arts Building (1929 ANICO annex) | 21st and Mechanic, Galveston, TX | Andrew Fraser's Art Deco annex of the demolished 1913 ANICO building; in the Strand district (Waymarking page) | A first-hand source and a pin |
-| Kiser Station | off Peacock Road, near Paris, KY | 1785 stone house, Register 77000601, form read in full | Where the house is, and whether any public road gives a view of it |
 
 ## Tips
 - Kiser Station's Register form is at `https://npgallery.nps.gov/GetAsset/decf4003-a990-4c4d-9da4-bc70b7364a82`; the asset `form.py` reads (07f3e53e…) is only the photo sheet.
