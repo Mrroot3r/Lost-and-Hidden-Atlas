@@ -1,5 +1,5 @@
 """The base every state is built on: its name, regions, start cities and what is wired up for it.
-build_sites.py, drive.py, make.py and check.py all read this file, and the app gets it through index.html.
+build_sites.py, drive.py, make.py and check.py all read this file, and the app gets it with the list of places (data/sites.js on the hosted copy).
 To open a new area inside a listed state you only add places (GUIDE.md section 6).
 Region codes, once used by published places, should not be renamed."""
 STATES=[

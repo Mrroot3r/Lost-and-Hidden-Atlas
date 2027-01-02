@@ -9,7 +9,7 @@
    fetched again only when its lines change, not at every build; the copy it replaces is dropped then. */
 const V='__V__', SHELL='atlas-shell-'+V, KEEP='atlas-topo', LINES='atlas-lines', PLACES='atlas-places';
 self.addEventListener('install',e=>{ self.skipWaiting();
-  e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','app.js?v='+V,'leaflet.js?v=1.9.4'])).catch(()=>{})); });
+  e.waitUntil(caches.open(SHELL).then(c=>c.addAll(['./','app.js?v='+V,'leaflet.js?v=1.9.4','data/sites.js?v='+V])      /* the page, the app, the map library and the places (data/sites.js: tools/make.py), all or none */).catch(()=>{})); });
 /* The build before this one is kept one more round (prev): a page of it that is still starting when this script takes over, which is
    every visit on a slow phone with a quick connection, then gets its own app.js from the device and not this build's from the site. */
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>{ const old=ks.filter(k=>k.indexOf('atlas-shell-')===0&&k!==SHELL).sort(), prev=old[old.length-1];

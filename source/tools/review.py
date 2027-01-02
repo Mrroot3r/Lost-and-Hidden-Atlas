@@ -11,19 +11,25 @@ import sys,json,re,subprocess,os
 _a=sys.argv[1:]; built=None
 if '--built' in _a: i=_a.index('--built'); built=_a[i+1]; _a=_a[:i]+_a[i+2:]
 repo=_a[0] if len(_a)>0 else '.'; base=_a[1] if len(_a)>1 else 'origin/main'
-def sites(txt):
-    m=re.search(r'<script type="application/json" id="d-sites">(.*?)</script>',txt,re.S)
-    return {s['id']:s for s in json.loads(m.group(1).replace('<\\/','</'))['sites']} if m else {}
-old=sites(subprocess.run(['git','-C',repo,'show',base+':index.html'],capture_output=True,text=True).stdout)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sitesjs
+def sites(js,page):
+    # the places of one build: from data/sites.js, beside the page since January 2, 2027, or from the page of a build before that
+    try: txt=sitesjs.unwrap(js) if js else sitesjs.from_page(page)
+    except ValueError: txt=sitesjs.from_page(page)
+    return {s['id']:s for s in json.loads(txt)['sites']} if txt else {}
+def show_(path): return subprocess.run(['git','-C',repo,'show',base+':'+path],capture_output=True,text=True).stdout
+def read_(path): return open(path,encoding='utf-8').read() if os.path.exists(path) else ''
+old=sites(show_(sitesjs.FILE),show_('index.html'))
 src=repo+'/index.html'
 if built: src=built if built.endswith('.html') else os.path.join(built,'index.html')
-elif subprocess.run(['git','-C',repo,'diff','--quiet',base,'--','index.html']).returncode==0:
+elif subprocess.run(['git','-C',repo,'diff','--quiet',base,'--','index.html',sitesjs.FILE]).returncode==0:
     # the branch has no built list of its own: look for a workspace build
     ws=os.path.join(os.environ.get('ATLAS') or '/home/claude/atlas','dist','web','index.html')
     if os.path.exists(ws): src=ws; print('This branch carries sources only; reading the workspace build',ws,'\n(make sure it was built from THIS branch: setup.sh, then all.sh).')
     else:
         print('This branch carries sources only, so its index.html is the same as the base and there is nothing to compare.\nBuild it first:  bash source/tools/setup.sh   then   ATLAS=<workspace> bash <workspace>/tools/all.sh\nthen run this again, or name a build:  --built <workspace>/dist/web'); sys.exit(2)
-new=sites(open(src,encoding='utf-8').read())
+new=sites(read_(os.path.join(os.path.dirname(src),*sitesjs.FILE.split('/'))),read_(src))
 KEYS=('name','town','reg','cat','st','prec','acc','eff','lat','lon','years','story','look','accn','links','conf')
 added=[i for i in new if i not in old]; gone=[i for i in old if i not in new]
 changed=[i for i in new if i in old and any(new[i].get(k)!=old[i].get(k) for k in KEYS)]

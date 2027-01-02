@@ -21,8 +21,8 @@ def ok(what, cond, got=None):
     print(('ok   ' if cond else 'FAIL ') + what + ('' if cond or got is None else '  [%s]' % (str(got)[:400],)))
     if not cond: fails.append(what)
 WEB = R + 'dist/web/'; B = R + 'build/topo/'
-html = open(WEB + 'index.html', encoding='utf-8').read()
-D = json.loads(re.search(r'<script type="application/json" id="d-sites">([\s\S]*?)</script>', html).group(1))
+import sitesjs
+D = sitesjs.read(WEB)      # the built site's places: data/sites.js, beside the page
 cfg = TS.config(R); meta = json.load(open(B + 'meta.json')); shelved = json.load(open(B + 'shelved.json')) if os.path.exists(B + 'shelved.json') else {}
 import datetime
 built = json.load(open(WEB + 'version.json')).get('built', '')

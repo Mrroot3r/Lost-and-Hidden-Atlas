@@ -21,8 +21,8 @@ function serve(dir) { return new Promise(res => { const s = http.createServer((q
 /* a copy of the site that looks one version newer, in which only the first state's detail stamp changed */
 function newer(site) { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-newer-'));
   fs.mkdirSync(path.join(out, 'data', 'pock'), { recursive: true });
-  const vj = JSON.parse(fs.readFileSync(path.join(site, 'version.json'), 'utf8')), v = vj.w || vj.v, nv = String(+v + 1);      // w: the build's stamp since January 2027 (v is kept at '0' for apps built before the places went out in two parts)
-  for (const f of ['version.json', 'index.html']) fs.writeFileSync(path.join(out, f), fs.readFileSync(path.join(site, f), 'utf8').split(v).join(nv));
+  const v = require('./sitesjs.js').stamp(site), nv = String(+v + 1);      // the build's stamp: version.json's "stamp" since the places left the page for data/sites.js (January 2, 2027; v and w are kept at '0' for older apps)
+  for (const f of ['version.json', 'index.html', 'data/sites.js']) fs.writeFileSync(path.join(out, f), fs.readFileSync(path.join(site, f), 'utf8').split(v).join(nv));
   for (const f of ['data/lines.json', 'data/leads.json']) fs.copyFileSync(path.join(site, f), path.join(out, f));
   const j = JSON.parse(fs.readFileSync(path.join(site, 'data/pock/index.json'), 'utf8')), first = Object.keys(j.s)[0]; j.s[first].h = 'changed1';
   for (const f of fs.readdirSync(path.join(site, 'data/pock'))) fs.copyFileSync(path.join(site, 'data/pock', f), path.join(out, 'data/pock', f));

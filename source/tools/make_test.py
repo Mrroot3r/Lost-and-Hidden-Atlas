@@ -20,7 +20,7 @@ def ok(what, cond, got=None):
 env = dict(os.environ)
 try:
     v = json.load(open(os.path.join(W, 'dist', 'web', 'version.json')))
-    env['ATLAS_V'] = str(v.get('w') or v['v']); env['ATLAS_BUILT'] = str(v['built'])      # w: the build's stamp since the places went out in two parts (v is kept at '0' for older Android apps)      # the stamp the workspace has, so the built site does not change under other tests
+    env['ATLAS_V'] = str(v.get('stamp') or v.get('w') or v['v']); env['ATLAS_BUILT'] = str(v['built'])      # stamp: the build's stamp since the places left the page (v and w are kept at '0' for older Android apps)      # the stamp the workspace has, so the built site does not change under other tests
 except Exception: pass
 def cap(): resource.setrlimit(resource.RLIMIT_AS, (LIMIT_GB << 30, LIMIT_GB << 30))
 r = subprocess.run([sys.executable, MAKE], cwd=W, env=env, preexec_fn=cap, capture_output=True, text=True)
@@ -33,7 +33,8 @@ def stops(v):
 ok('the receiver\'s address is taken only when it is a Google Apps Script web app\'s', sendto.photo_to('') == '' and sendto.photo_to('https://script.google.com/macros/s/AKfycbx_0123456789abcdefghij/exec').endswith('/exec')
    and stops('http://script.google.com/macros/s/AKfycbx_0123456789abcdefghij/exec') and stops('https://example.com/macros/s/AKfycbx_0123456789abcdefghij/exec') and stops('https://script.google.com/macros/s/AKfycbx_0123456789abcdefghij/exec?x=1') and stops('soon'))
 if r.returncode == 0:
-    page = open(os.path.join(W, 'dist', 'web', 'index.html'), encoding='utf-8').read()
+    import sitesjs
+    page = sitesjs.text(os.path.join(W, 'dist', 'web'))      # the hosted copy's data: in data/sites.js, beside the page, since January 2, 2027
     got = re.search(r'"pto":\s*"([^"]*)"', page)
     ok('the built page carries the address the file holds, or none', (got.group(1) if got else '') == sendto.photo_to(), got.group(0)[:120] if got else 'no pto')
     # what came of the photographs people sent (source/inbox/photos_done.txt in the repository the workspace was set up from): the app

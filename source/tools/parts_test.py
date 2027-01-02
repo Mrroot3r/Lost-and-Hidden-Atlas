@@ -10,7 +10,8 @@ This reads the build and checks that nothing was lost or misfiled:
    - no place in the page still carries a write-up, and every place keeps what the filters read;
    - the 256 files are there under the names the page gives, each holds the places whose id sums to it, and between them
      they hold every place once, with the write-up the build had for it;
-   - version.json keeps v at '0' for Android apps built before this, and gives the build's stamp as w.
+   - version.json keeps v at '0' for Android apps built before this, and gives the build's stamp (as "w" then, as "stamp" since
+     the places left the page for data/sites.js on January 2, 2027: tools/sitesfile_test.py).
 Run it after changing how make.py writes the places, or pbOf in app.js (tools/parts_test.js checks that the page asks for the
 file this test says a place is in)."""
 import sys, os, re, json, hashlib
@@ -25,11 +26,13 @@ def pb_of(i):      # written out again here, not taken from make.py: the two mus
     h = 0x811c9dc5
     for ch in i.encode('utf-8'): h = ((h ^ ch) * 0x01000193) & 0xffffffff
     return '%02x' % (h & 255)
-page = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
-m = re.search(r'<script type="application/json" id="d-sites">(.*?)</script>', page, re.S)
-D = json.loads(m.group(1)); S = D['sites']; built = {s['id']: s for s in json.load(open(os.path.join(W, 'build', 'sites.json'), encoding='utf-8'))}
+# the short records: in the page until January 2, 2027, in data/sites.js beside it since (tools/sitesjs.py, tools/sitesfile_test.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sitesjs
+page = sitesjs.text(WEB)
+D = json.loads(page); S = D['sites']; built = {s['id']: s for s in json.load(open(os.path.join(W, 'build', 'sites.json'), encoding='utf-8'))}
 size = len(page.encode('utf-8'))
-ok('the page is under 25 MB (it was 62 MB with every write-up in it)', size < 25e6, '%.1f MB' % (size / 1e6))
+ok('the list of places is under 25 MB (it was 62 MB with every write-up in it)', size < 25e6, '%.1f MB' % (size / 1e6))
 big = max(((os.path.getsize(os.path.join(dp, f)), os.path.join(dp, f)) for dp, _, fs in os.walk(WEB) for f in fs))
 ok('no file of the site is over 50 MB (GitHub warns at 50 and refuses at 100)', big[0] < 50e6, '%.1f MB %s' % (big[0] / 1e6, big[1][len(WEB):]))
 ok('the page has every place the build has', len(S) == len(built) and {s['id'] for s in S} == set(built), '%d and %d' % (len(S), len(built)))
@@ -65,7 +68,7 @@ short = {s['id']: s for s in S}
 tmbad = [k for k, v in seen.items() if ('tm' in v) != ('tm' in short[k]) or ('tm' in v and v['tm'].get('v') != short[k]['tm'].get('v')) or ('bd' in v) != ('bd' in short[k]) or ('bd' in v and any(v['bd'].get(x) != y for x, y in short[k]['bd'].items()))]
 ok('the old map and the build dates in a file agree with what the page kept of them', not tmbad, tmbad[:3])
 ver = json.load(open(os.path.join(WEB, 'version.json')))
-ok('version.json keeps v at "0" for older Android apps and gives the build\'s stamp as w', ver.get('v') == '0' and ver.get('w') == D.get('v') and bool(D.get('v')), ver)
+ok('version.json keeps v at "0" for older Android apps and gives the build\'s stamp (as "stamp", since the places left the page)', ver.get('v') == '0' and ver.get('stamp') == D.get('v') and bool(D.get('v')), ver)
 one = open(os.path.join(W, 'dist', 'Lost-and-Hidden-Atlas.html'), encoding='utf-8').read(3000000)
 ok('the single-file copy still holds its places whole (it has no files beside it to fetch)', '"story":' in one and '"pb":' not in one[:200000])
 print('parts test: %d checks passed' % n if not bad else 'parts_test.py: %d checks passed, %d FAILED' % (n - bad, bad)); sys.exit(1 if bad else 0)

@@ -65,7 +65,7 @@ const { chromium } = require('playwright');
     s=await go(p,41.41,-75.66,11); ok('zoom 11 at Scranton, 60 km from New York: Pennsylvania alone is fetched',s.got.pa===2&&!s.got.ny&&asked.join()==='lines/wide.json,lines/pa.json',asked.join(' '));
     await c.close(); }
   // 4. a place page, every line switch off. The place: one outside New York within 150 m of an old line, found here from the built files.
-  const D=JSON.parse(/<script type="application\/json" id="d-sites">([\s\S]*?)<\/script>/.exec(await (await fetch(url)).text())[1]);
+  const D=JSON.parse(await require('./sitesjs.js').fetchText(url));      // the built site's places: data/sites.js, beside the page
   const regOf={}; D.states.forEach(st=>st.regions.forEach(r=>{ regOf[r[0]]=st.k; }));
   let pick=null;
   for(const k of Object.keys(D.lx.s)){ if(k==='ny'||pick) continue; const L=await (await fetch(base+'data/lines/'+k+'.json')).json();
