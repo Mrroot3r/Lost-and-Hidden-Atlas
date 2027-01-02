@@ -3704,3 +3704,4 @@ nc:person 20270102T035108 cc9f
 released 20270102T025953 20d8
 skip nc:80002889 20270102T035809 dd9c gone Taylor's_Mill,_Middlesex:_the_February_2025_state_aerial_shows_the_pond_and_dam_and_no_mill_building;_the_state_survey_marks_it_gone?
 nc:yadkin 20270102T040036 a2a1
+released 20270102T031640 406c
