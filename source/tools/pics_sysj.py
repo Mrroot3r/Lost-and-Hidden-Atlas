@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'ahoskie-school-ahoskie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ahoskie_High_School.jpg/960px-Ahoskie_High_School.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Ahoskie_High_School.jpg', '2027-01-02', 'pin+name'),
+ 'bethlehem-baptist-church-bethlehem':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'columns-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Chowan_College_Administration_Building%2C_Murfreesboro%2C_N._C._%285812043376%29.jpg/960px-Chowan_College_Administration_Building%2C_Murfreesboro%2C_N._C._%285812043376%29.jpg', 900, 568, 'Boston Public Library', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Chowan_College_Administration_Building,_Murfreesboro,_N._C._(5812043376).jpg', '2027-01-02', 'loose'),
+ 'cowper-thompson-house-murfreesboro':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'cs-brown-auditorium-winton':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'david-barnes-house-murfreesboro':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'deane-house-cofield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Deane_House_near.jpg/960px-Deane_House_near.jpg', 900, 675, 'DaveEM1004', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Deane_House_near.jpg', '2027-01-02', 'far'),
+ 'farmers-atlantic-bank-ahoskie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ahoskie%2C_NC_1.jpg/960px-Ahoskie%2C_NC_1.jpg', 900, 578, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Ahoskie,_NC_1.jpg', '2027-01-02', 'loose'),
+ 'garrett-hotel-ahoskie':('', '2027-01-02', 'Street views only; the hotel could not be told apart', 3),
+ 'gray-gables-winton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Gray_Gables_NW.jpg/960px-Gray_Gables_NW.jpg', 900, 675, 'DaveEM1004', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Gray_Gables_NW.jpg', '2027-01-02', 'far'),
+ 'harrellsville-methodist-church-harrellsville':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'hertford-academy-murfreesboro':('', '2027-01-02', 'Only views of other Murfreesboro buildings', 3),
+ 'jernigan-house-ahoskie':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Roberts_H._Jernigan_House.jpg/960px-Roberts_H._Jernigan_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Roberts_H._Jernigan_House.jpg', '2027-01-02', 'name'),
+ 'john-wheeler-house-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/John_Wheeler_House%2C_Murfreesboro%2C_NC.jpg/960px-John_Wheeler_House%2C_Murfreesboro%2C_NC.jpg', 900, 704, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:John_Wheeler_House,_Murfreesboro,_NC.jpg', '2027-01-02', 'name'),
+ 'melrose-murfreesboro':('', '2027-01-02', 'Only views of other Murfreesboro buildings', 3),
+ 'mill-neck-school-como':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'myrick-house-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Myrick_House_in_Murfreesboro.jpg/960px-Myrick_House_in_Murfreesboro.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Myrick_House_in_Murfreesboro.jpg', '2027-01-02', 'pin+name'),
+ 'pleasant-plains-school-pleasant-plains':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'riddick-house-como':('', '2027-01-02', 'No photograph of it among the candidates', 3),
+ 'roberts-vaughan-house-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Roberts-Vaughan_House.jpg/960px-Roberts-Vaughan_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Roberts-Vaughan_House.jpg', '2027-01-02', 'pin+name'),
+ 'the-cedars-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/NKIiBlJNQM%2B5z%2BiXNFtvNQ.jpg/960px-NKIiBlJNQM%2B5z%2BiXNFtvNQ.jpg', 900, 675, 'ClarenceCaryBrown1', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:NKIiBlJNQM%2B5z%2BiXNFtvNQ.jpg', '2027-01-02', 'pin'),
+ 'walter-reed-house-murfreesboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Walter_Reed%27s_Murfreesboro_Home.jpg/960px-Walter_Reed%27s_Murfreesboro_Home.jpg', 900, 720, 'Sheryl Long', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Walter_Reed%27s_Murfreesboro_Home.jpg', '2027-01-02', 'loose'),
+ 'william-rea-store-murfreesboro':('', '2027-01-02', 'Only views of other Murfreesboro buildings', 3),
+}

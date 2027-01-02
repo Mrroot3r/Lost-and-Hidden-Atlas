@@ -1,0 +1,27 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'ahoskie-school-ahoskie':{'built_as':('school', 'its National Register nomination'), 'material':('brick', 'its National Register nomination'), 'style':('Classical Revival', 'its National Register nomination')},
+ 'bethlehem-baptist-church-bethlehem':{'built_as':('church', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('church', 'its National Register nomination'), 'style':('Gothic Revival', 'its National Register nomination')},
+ 'columns-murfreesboro':{'built_as':('school', 'its National Register nomination'), 'material':('brick; stucco', 'its National Register nomination'), 'now':('university offices', 'its National Register nomination'), 'style':('Greek Revival', 'its National Register nomination')},
+ 'cowper-thompson-house-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('house', 'its National Register nomination'), 'style':('Georgian-Federal', 'its National Register nomination')},
+ 'cs-brown-auditorium-winton':{'built_as':('school auditorium', 'its National Register nomination'), 'material':('stucco; tile', 'its National Register nomination'), 'style':('Colonial Revival', 'its National Register nomination')},
+ 'david-barnes-house-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('house', 'its National Register nomination'), 'style':('Italianate', 'its National Register nomination')},
+ 'deane-house-cofield':{'built_as':('plantation house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'style':('Georgian; Federal', 'its National Register nomination')},
+ 'farmers-atlantic-bank-ahoskie':{'built_as':('bank', 'its National Register nomination'), 'fire':('? damaged', 'Ahoskie Historic District nomination: the original roof was destroyed by fire in the 1970s'), 'material':('brick; limestone', 'its National Register nomination')},
+ 'garrett-hotel-ahoskie':{'built_as':('hotel', 'its National Register nomination'), 'material':('brick', 'its National Register nomination')},
+ 'gray-gables-winton':{'built_as':('house', 'its National Register nomination'), 'floors':('3', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('house', 'its National Register nomination'), 'style':('Queen Anne', 'its National Register nomination')},
+ 'harrellsville-methodist-church-harrellsville':{'built_as':('church', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('church', 'its National Register nomination'), 'style':('Gothic', 'its National Register nomination')},
+ 'hertford-academy-murfreesboro':{'built_as':('academy', 'its National Register nomination'), 'material':('brick', 'its National Register nomination'), 'style':('Federal', 'its National Register nomination')},
+ 'jernigan-house-ahoskie':{'built_as':('house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination')},
+ 'john-wheeler-house-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('brick', 'its National Register nomination')},
+ 'melrose-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('brick', 'its National Register nomination'), 'style':('Federal; Greek Revival', 'its National Register nomination')},
+ 'mill-neck-school-como':{'built_as':('Rosenwald school', 'its National Register nomination'), 'material':('wood', 'its National Register nomination')},
+ 'myrick-house-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('brick', 'its National Register nomination'), 'style':('Federal', 'its National Register nomination')},
+ 'pleasant-plains-school-pleasant-plains':{'built_as':('Rosenwald school', 'its National Register nomination'), 'material':('wood', 'its National Register nomination')},
+ 'riddick-house-como':{'built_as':('plantation house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('house', 'its National Register nomination')},
+ 'roberts-vaughan-house-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('offices', 'its National Register nomination'), 'style':('Greek Revival', 'its National Register nomination')},
+ 'the-cedars-murfreesboro':{'built_as':('plantation house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination'), 'now':('house', 'its National Register nomination'), 'style':('Federal', 'its National Register nomination')},
+ 'walter-reed-house-murfreesboro':{'built_as':('house', 'its National Register nomination'), 'material':('wood', 'its National Register nomination')},
+ 'william-rea-store-murfreesboro':{'built_as':('store', 'its National Register nomination'), 'material':('brick', 'its National Register nomination'), 'now':('museum', 'its National Register nomination')},
+}
