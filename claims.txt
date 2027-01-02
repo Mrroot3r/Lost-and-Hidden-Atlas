@@ -3724,3 +3724,4 @@ released 20270102T035108 cc9f
 nc:martin 20270102T043322 241d
 released 20270102T040036 a2a1
 skip nc:12000215 20270102T043514 4828 notwanted Gaston_School:_a_flat-roofed_Modernist_school_of_about_1950_to_1968
+skip nc:86000769 20270102T043652 0536 gone Webb-Barron-Wells_House:_state_survey_marks_it_gone;_bare_field_edge_on_the_February_2025_state_air_photo
