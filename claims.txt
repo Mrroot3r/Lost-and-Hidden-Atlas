@@ -4304,3 +4304,4 @@ skip ky:89000396 20270102T190829 3f02 gone Town_Branch_Bridge:_demolished;_a_new
 skip ky:89000388 20270102T190834 3f02 gone Fitzpatrick-Harmon_House:_a_Commons_photo_shows_a_parking_lot_on_the_site
 skip ky:80001527 20270102T190839 3f02 onatlas district:_represented_by_wheelwright-community-church;_Community_Building,_clubhouse_and_company_office_are_gone_on_the_2025_aerial
 released 20270102T181529 1213
+released 20270102T181139 f8cc
