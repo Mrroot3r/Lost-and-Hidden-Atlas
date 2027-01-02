@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bank-of-johnston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Johnston_Historic_District.jpg/960px-Johnston_Historic_District.jpg', 900, 1132, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Johnston_Historic_District.jpg', '2027-01-02', 'pin'),
+ 'bettis-academy-trenton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Bettis_Academy_and_Junior_College.jpg/960px-Bettis_Academy_and_Junior_College.jpg', 900, 543, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bettis_Academy_and_Junior_College.jpg', '2027-01-02', 'pin'),
+ 'brooks-tompkins-house-edgefield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Brooks_House_-_Edgefield%2C_SC.jpg/960px-Brooks_House_-_Edgefield%2C_SC.jpg', 900, 675, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Brooks_House_-_Edgefield,_SC.jpg', '2027-01-02', 'loose'),
+ 'budwell-house-johnston':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cedar-grove-edgefield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/CedarGroveEdgefieldFront.jpg/960px-CedarGroveEdgefieldFront.jpg', 900, 600, 'LukeK1365', 'CC0', 'https://commons.wikimedia.org/wiki/File:CedarGroveEdgefieldFront.jpg', '2027-01-02', 'name'),
+ 'courthouse-square-stores-edgefield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Town_Square_2_-_Edgefield%2C_SC.jpg/960px-Town_Square_2_-_Edgefield%2C_SC.jpg', 900, 675, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Town_Square_2_-_Edgefield,_SC.jpg', '2027-01-02', 'loose'),
+ 'crouch-halford-house-johnston':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'darby-plantation-trenton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Darby_Plantation.jpg/960px-Darby_Plantation.jpg', 900, 1355, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Darby_Plantation.jpg', '2027-01-02', 'loose'),
+ 'edgefield-cotton-mill':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-baptist-church-edgefield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/ChurchEdited_7.jpg/960px-ChurchEdited_7.jpg', 900, 675, 'Astripp10', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:ChurchEdited_7.jpg', '2027-01-02', 'pin+name'),
+ 'halcyon-grove-edgefield':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'holmewood-edgefield':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'horn-creek-baptist-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Horn_Creek_Baptist_Church.jpg/960px-Horn_Creek_Baptist_Church.jpg', 900, 566, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Horn_Creek_Baptist_Church.jpg', '2027-01-02', 'pin+name'),
+ 'johnston-first-baptist-church':('', '2027-01-02', 'the candidates show other places', 3),
+ 'macedonia-baptist-church-edgefield':('', '2027-01-02', 'the candidates show other places', 3),
+ 'magnolia-dale-edgefield':('', '2027-01-02', 'the candidates show other places', 3),
+ 'marshfield-trenton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Marshfield_Home_Edgefield_County.jpg/960px-Marshfield_Home_Edgefield_County.jpg', 900, 489, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Marshfield_Home_Edgefield_County.jpg', '2027-01-02', 'pin+name'),
+ 'methodist-church-edgefield':('', '2027-01-02', 'the candidates show other places', 3),
+ 'oakley-park-edgefield':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'plantation-house-hotel-edgefield':('', '2027-01-02', 'the candidates show other places', 3),
+ 'saluda-house-johnston':('', '2027-01-02', 'the candidates show other places', 3),
+ 'st-marys-catholic-church-edgefield':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/St._Mary%27s_Catholic_Church_in_Edgefield%2C_South_Carolina.jpg/960px-St._Mary%27s_Catholic_Church_in_Edgefield%2C_South_Carolina.jpg', 900, 600, 'Carol M. Highsmith', 'Public domain', 'https://commons.wikimedia.org/wiki/File:St._Mary%27s_Catholic_Church_in_Edgefield,_South_Carolina.jpg', '2027-01-02', 'pin+name'),
+ 'trinity-episcopal-church-edgefield':('', '2027-01-02', 'the candidates show other places', 3),
+}
