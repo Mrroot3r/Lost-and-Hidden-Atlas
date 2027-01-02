@@ -12,17 +12,21 @@ const DIR = path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist', '
 const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' : 'FAIL ') + what + (cond || got === undefined ? '' : '  [' + got + ']')); if (!cond) fails.push(what); };
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: 'application/json', css: 'text/css', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
 (async () => {
-  const VJ = JSON.parse(fs.readFileSync(path.join(DIR, 'version.json'), 'utf8')), V1 = VJ.w || VJ.v, V2 = String(Number(V1) + 1), V3 = String(Number(V1) + 2);      // w: the build's stamp since the places went out in two parts (v stays '0' for older Android apps)
+  const V1 = require('./sitesjs.js').stamp(DIR), V2 = String(Number(V1) + 1), V3 = String(Number(V1) + 2);      // the build's stamp: version.json's "stamp" since the places left the page for data/sites.js (v and w stay '0' for older Android apps)
   // what the site is doing: slow = ms it takes to hand over the page after saying it has one; v2 = a newer build is out; down = no answer at all
-  // v3 = the build after that is out; oldApp = how often the older build's app.js was asked of the site while a newer build was out
-  const site = { slow: 0, v2: false, v3: false, down: false, pages: 0, oldApp: 0 };
-  let page2 = null; const stamp = s => s.split(V1).join(site.v3 ? V3 : V2);
+  // v3 = the build after that is out; oldApp, oldData = how often the older build's app.js, and its places (data/sites.js, the file
+  // beside the page that holds them since January 2, 2027), were asked of the site while a newer build was out
+  const site = { slow: 0, v2: false, v3: false, down: false, pages: 0, oldApp: 0, oldData: 0 };
+  let page2 = null; const data2 = {}; const stamp = s => s.split(V1).join(site.v3 ? V3 : V2);
   const srv = http.createServer((q, r) => { if (site.down) { q.socket.destroy(); return; }
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(DIR, p);
     if (!f.startsWith(DIR) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end('no'); return; }
     const ext = f.split('.').pop(), isPage = /index\.html$/.test(f), small = isPage || /(sw\.js|version\.json)$/.test(f);
     if (site.v2 && /app\.js$/.test(p) && q.url.indexOf('v=' + V1) >= 0) site.oldApp++;
-    let body = fs.readFileSync(f); if (site.v2 && small) { if (isPage) { page2 = page2 || Buffer.from(stamp(body.toString('utf8'))); body = page2; } else body = Buffer.from(stamp(body.toString('utf8'))); }
+    const isData = /data\/sites\.js$/.test(p); if (site.v2 && isData && q.url.indexOf('v=' + V1) >= 0) site.oldData++;
+    let body = fs.readFileSync(f);
+    if (site.v2 && isData) { const k = site.v3 ? V3 : V2; data2[k] = data2[k] || Buffer.from(stamp(body.toString('utf8'))); body = data2[k]; }      // the newer build's places carry its stamp, as its page does
+    if (site.v2 && small) { if (isPage) { page2 = page2 || Buffer.from(stamp(body.toString('utf8'))); body = page2; } else body = Buffer.from(stamp(body.toString('utf8'))); }
     r.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': 'no-cache' });
     if (isPage) { site.pages++; r.flushHeaders(); setTimeout(() => r.end(body), site.slow); } else r.end(body); });
   await new Promise(res => srv.listen(PORT, res));
@@ -68,6 +72,7 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   // that page was still starting when the newer build took over: its own app.js must come from the device (the store of the build
   // before is kept one more round), not the newer build's from the site, which would run new code on the older page's places
   ok('the page that was still starting got its own build\'s app.js from the device, not the newer build\'s from the site', site.oldApp === 0 && (await ver()) === V1, JSON.stringify([site.oldApp, await ver()]));
+  ok('and its own build\'s places likewise: the older page never ran on the newer build\'s list', site.oldData === 0 && (await p.evaluate(() => JSON.parse(document.getElementById('d-sites').textContent).v)) === V1, JSON.stringify([site.oldData, V1]));
   // the notice comes when the new script has taken over, which is after it has the new page
   const shells = () => p.evaluate(async () => { const out = []; for (const k of await caches.keys()) { if (k.indexOf('atlas-shell-') === 0) out.push(k + ((await (await caches.open(k)).match('./')) ? ' (page)' : '')); } return out; });
   const S1 = await shells(); await p.waitForTimeout(1500); const S2 = (await shells()).sort();

@@ -65,7 +65,8 @@ A lead is not a checked place: it is a dot somebody mapped or a name from an old
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page, with the place list built in |
+| `index.html` | The page |
+| `data/sites.js` | The list of places as the map, the list and the filters read them; fetched beside the page |
 | `data/p/` | The places' write-ups and sources, in 256 files; the page fetches one when a place is opened |
 | `app.js`, `leaflet.js` | The app and the map library |
 | `sw.js` | Keeps the Atlas on the phone so it opens with no signal |

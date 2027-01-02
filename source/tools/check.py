@@ -236,10 +236,17 @@ for f in sorted(glob.glob(os.path.join(T,'data_*.py'))):
 if not SRC_ONLY:
     # ---- built site matches the sources ----
     def rd(*p): return open(os.path.join(REPO,*p),encoding='utf-8').read()
-    idx=rd('index.html'); mm=re.search(r'<script type="application/json" id="d-sites">(.*?)</script>',idx,re.S)
-    if not mm: err.append('index.html has no d-sites block')
-    else:
-        D=json.loads(mm.group(1).replace('<\\/','</')); built={s['id'] for s in D['sites']}
+    # The places are in data/sites.js, beside the page, since January 2, 2027 (tools/make.py, tools/sitesjs.py): the page holds an
+    # empty d-sites block and the script that fills it.
+    import sitesjs as _sj
+    idx=rd('index.html'); mm=None
+    try: D=_sj.read(REPO); mm=bool(D.get('sites'))
+    except Exception: D={}
+    if not mm: err.append('the built site has no places: data/sites.js is missing or cannot be read (rebuild needed)')
+    elif '<script type="application/json" id="d-sites"></script>\n<script src="data/sites.js?v=%s"></script>'%D.get('v','') not in idx: err.append('index.html does not hold the empty d-sites block followed by this build of data/sites.js (rebuild needed)')
+    elif len(idx.encode('utf-8'))>1.5e6: err.append('index.html is %.1f MB: the places belong in data/sites.js, not in the page'%(len(idx.encode('utf-8'))/1e6))
+    if mm:
+        built={s['id'] for s in D['sites']}
         import factrule as _fr      # a place taken off the map (tools/off.py) is in its list and not in the site, and that is right
         err.extend(_fr.built_problems(ids,built,_offs()))
         for s in D['sites']:
@@ -253,7 +260,9 @@ if not SRC_ONLY:
     if os.path.exists(os.path.join(REPO,'source','src','boot.js')):
         if not os.path.exists(os.path.join(REPO,'boot.js')) or rd('boot.js')!=rd('source','src','boot.js'): err.append('boot.js in the root differs from source/src/boot.js (rebuild needed)')
         try:
-            if mm and (json.loads(rd('version.json')).get('w') or json.loads(rd('version.json')).get('v'))!=D.get('v'): err.append('version.json does not match index.html (rebuild needed); the Android app would never see the new places')
+            _vj=json.loads(rd('version.json'))
+            if mm and _vj.get('stamp')!=D.get('v'): err.append('version.json does not match data/sites.js (rebuild needed); the Android app would never see the new places')
+            if _vj.get('v')!='0' or _vj.get('w')!='0' or _vj.get('form')!=_sj.FORM: err.append('version.json must keep "v" and "w" at "0" and give "form" %d: an Android app built for another form of the data would take places it cannot read'%_sj.FORM)
         except Exception: err.append('version.json is missing or unreadable (rebuild needed)')
     for need in('data/lines.json','data/leads.json','data/pockets.json','leaflet.js','GUIDE.md','CLAUDE.md','source/build/states.json'):
         if not os.path.exists(os.path.join(REPO,need)): err.append('missing '+need)

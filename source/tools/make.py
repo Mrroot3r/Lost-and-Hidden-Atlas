@@ -235,20 +235,36 @@ for _b in sorted(_parts):
 del _txt
 data['pb']=_pb
 if SHELF['n']>0 and '{n}' in SHELF['url']: data['tsh']=SHELF['url']      # where the old maps' shelves are: {n} is a place's tm.s (tools/topo_shelf.py)
+# ---- The places leave the page (January 2, 2027; the owner, of a second sooner on a phone: "I think we should do that"). The page
+# was 15 MB, all but a quarter of a megabyte of it the list of places, and a browser could show nothing and fetch nothing else
+# until it had read its way through that. The list is now a file beside the page, data/sites.js: one statement that puts the
+# text into the page's d-sites block, which is empty in the page (tools/sitesjs.py says how it is written and read). It is
+# fetched while the page is read, at the same time as the app and the map library, and app.js reads the block as it always did.
+# Its address carries the build's stamp, as app.js's does: the file's name never changes, so a page a moment older than the
+# site still finds a file there. The single-file copies above keep their places in the block. Tests: tools/sitesfile_test.py
+# (the build), tools/sitesfile_test.js (the page), tools/app_parts.js (the Android app taking newer places from the file).
+import sitesjs
+open(WEB+'data/sites.js','w',encoding='utf-8').write(sitesjs.wrap(json.dumps(data,separators=(',',':'),ensure_ascii=False)))
 web_scripts=('<script src="leaflet.js?v=1.9.4"></script>\n'
- '<script type="application/json" id="d-sites">'+js(data)+'</script>\n'
+ '<script type="application/json" id="d-sites"></script>\n<script src="data/sites.js?v='+V+'"></script>\n'
  '<script type="application/json" id="d-base">'+open(R+'build/base.json').read().replace('</','<\\/')+'</script>\n'
  '<script src="app.js?v='+V+'"></script>\n')
 web=('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">\n<meta name="theme-color" content="#a33a24">\n'
+ # The three scripts are named at the end of the page, after a hundred kilobytes of styles and markup. On a phone's connection
+ # that much arrives over several round trips, and the browser would learn of the places' file only with the last of them. These
+ # lines ask for all three from the first packet; each address is the very one its script tag uses, so nothing is fetched twice.
+ '<link rel="preload" as="script" href="data/sites.js?v='+V+'"><link rel="preload" as="script" href="app.js?v='+V+'"><link rel="preload" as="script" href="leaflet.js?v=1.9.4">\n'
  '<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n'+head+'</head>\n<body>\n'+body+web_scripts+'</body>\n</html>\n')
 open(WEB+'index.html','w').write(web)
 open(WEB+'.nojekyll','w').write('')
 # for the Android app: its start-up script, and a small file it reads to see whether the places have changed
 open(WEB+'boot.js','w').write(open(R+'src/boot.js').read())
-# v is what an Android app built before the places went out in two parts compares: such an app reads its places out of the page
-# and would take the short records for whole ones, so v stays at '0', it sees nothing newer and keeps the places it has. w is
-# the build's stamp, which this build's boot.js and page read.
-open(WEB+'version.json','w').write(json.dumps({'v':'0','w':V,'places':len(S),'built':data['built']}))
+# stamp is the build's stamp, and form says which way this copy gives out its places (sitesjs.FORM): boot.js takes newer places
+# only from a site whose form is the one it was built for, so the next change of form needs no new name here. v and w are what
+# Android apps built before that compare, and both stay at '0' so that such an app sees nothing newer and keeps the places it
+# has: one built before the places went out in two parts (v) would take the short records for whole ones, and one built before
+# the places left the page (w, the first days of January 2027) would look for them in the page and find none.
+open(WEB+'version.json','w').write(json.dumps({'v':'0','w':'0','form':sitesjs.FORM,'stamp':V,'places':len(S),'built':data['built']}))
 open(WEB+'sw.js','w').write(open(R+'src/sw.js').read().replace('__V__',V))
 tot=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(WEB) for f in fs)
 print('hosted copy: index',len(web)//1024,'KB, app',len(app)//1024,'KB, lines',os.path.getsize(WEB+'data/lines.json')//1024,'KB in',len(LSTATE),'state files,',len(topo),'old maps; total',tot//1024,'KB; version',V)

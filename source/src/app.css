@@ -316,12 +316,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .phmove{border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 10px}
 #banner.warn{border-color:var(--warn);background:var(--warn-soft)}
 /* "A newer app is out" (the app only): a box at the top of the screen over whatever is open, until Update or Later */
-#appnew,#sitenew{position:fixed;z-index:4000;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(440px,calc(100% - 16px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:9px 12px;background:var(--panel);color:var(--ink);border:2px solid var(--accent);border-radius:10px;box-shadow:var(--shadow);font-size:13.5px;line-height:1.35;text-align:center}
+#appnew,#sitenew,#nodata{position:fixed;z-index:4000;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(440px,calc(100% - 16px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:9px 12px;background:var(--panel);color:var(--ink);border:2px solid var(--accent);border-radius:10px;box-shadow:var(--shadow);font-size:13.5px;line-height:1.35;text-align:center}
 #appnew[hidden],#sitenew[hidden]{display:none}
 /* a test build of the app says so in the top corner of every screen; it takes no taps */
 #apptest{position:fixed;z-index:3900;top:calc(3px + env(safe-area-inset-top,0px));right:calc(3px + env(safe-area-inset-right,0px));padding:0 6px;font:600 10.5px/1.6 var(--fm);letter-spacing:.03em;background:var(--warn);color:#fff;border-radius:4px;pointer-events:none;opacity:.94}
 #apptest~#appnew{top:calc(26px + env(safe-area-inset-top,0px))}      /* the box sits under the tag, not over it */
-#appnew .btn,#sitenew .btn{min-height:38px;display:inline-flex;align-items:center;text-decoration:none}      /* #sitenew: on the website, "Newer places are in" (siteNew in app.js) */
+#appnew .btn,#sitenew .btn,#nodata .btn{min-height:38px;display:inline-flex;align-items:center;text-decoration:none}      /* #sitenew: on the website, "Newer places are in" (siteNew in app.js); #nodata: the places did not arrive (the first lines of app.js) */
 #readout{left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));padding:4px 8px;font-size:11.5px;color:var(--mute)}
 #addbar{left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));padding:8px 12px;display:flex;gap:10px;align-items:center;border-color:var(--accent)}
 #swipe{position:absolute;top:0;bottom:0;width:0;z-index:1050;border-left:2px solid var(--accent);pointer-events:none}

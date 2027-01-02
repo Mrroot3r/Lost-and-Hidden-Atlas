@@ -1,7 +1,13 @@
 (function(){
 'use strict';
 /* ---------- data ---------- */
-const D=JSON.parse(document.getElementById('d-sites').textContent);
+/* The places: the text of the page's d-sites block. On the hosted copy the block is empty in the page and a file beside the page
+   fills it before this runs (data/sites.js: tools/make.py, tools/sitesjs.py; January 2, 2027). When that file did not arrive, which
+   a dropped connection on a first visit can do, there is nothing to show but the reason and a way to try again. */
+const D=(()=>{ const t=document.getElementById('d-sites').textContent; if(t) return JSON.parse(t);
+  const b=document.createElement('div'), say=document.createElement('span'), go=document.createElement('button'); b.id='nodata'; b.setAttribute('role','alert');
+  say.textContent='The places did not load. Check the connection, then try again.'; go.type='button'; go.className='btn sm pri'; go.textContent='Reload'; go.onclick=()=>location.reload();
+  b.append(say,go); document.body.append(b); throw new Error('The places did not load (data/sites.js).'); })();
 const BASE=D.sites, HUBS=D.hubs;
 let TOPO=null;
 /* AT is set by boot.js when this runs inside the Android app; NATIVE means the phone's recorder is available too */

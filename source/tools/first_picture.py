@@ -8,10 +8,11 @@ the picture with tools/shots.js when the map has passed another hundred places s
 seldom enough that the repository does not gain a picture with every merge. The count at the last picture is kept in
 docs/features/01-map.count. Test: tools/first_picture_test.py."""
 import sys,os,re,json
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sitesjs
 root=sys.argv[1]; what=sys.argv[2] if len(sys.argv)>2 else 'need'
 def count():
-    m=re.search(r'id="d-sites">(.*?)</script>',open(os.path.join(root,'index.html'),encoding='utf-8').read(),re.S)
-    d=json.loads(m.group(1)) if m else {}
+    d=sitesjs.read(root)      # the built site's places: data/sites.js, beside the page (or the page itself, for a build before January 2027)
     return len(d.get('sites',d) if isinstance(d,dict) else d)
 cf=os.path.join(root,'docs','features','01-map.count')
 n=count(); last=int(open(cf).read().strip() or 0) if os.path.exists(cf) else 0

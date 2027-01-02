@@ -69,14 +69,19 @@ function partsSync(c,b,j){ var pb=j&&typeof j.pb==='string'&&j.pb.length===2048?
     return Promise.all(ks.map(function(k){ var p=new URL(k.url).pathname.replace(/^\//,''); return (/^data\/p\//.test(p)&&!keep[p])?c.delete(k):null; })); }); }
 
 /* look for newer place data at the Atlas address; resolves {state:'same'|'updated'|'ready', v, places} or rejects when offline.
-   The build's stamp is version.json's w; its v is kept at '0' for apps built before the places went out in two parts. */
+   The places are in a file beside the page since January 2, 2027, data/sites.js: one statement that puts their text, written as a
+   string, into the page's d-sites block (tools/sitesjs.py). version.json says which way a site gives out its places (form) and
+   the build's stamp (stamp); a site with another form is left alone, as if it had nothing newer, so an app never takes data
+   it cannot read. (v and w, which older apps compare, are kept at '0' there for the same reason.) */
+var FORM=3;
 A.check=function(){ var b=A.base;
-  return get(b+'version.json').then(function(r){ return r.json(); }).then(function(ver){ ver.v=ver.w||ver.v;
+  return get(b+'version.json').then(function(r){ return r.json(); }).then(function(ver){ ver.v=(ver.form===FORM&&ver.stamp)?String(ver.stamp):'';
     A.checked=Date.now(); var out={state:'same',v:A.dataV,remote:ver.v};
     if(!ver.v||ver.v===A.dataV||!(ver.v>A.bundledV)) return out;
     if(ver.v===A.pending){ out.state='ready'; out.v=ver.v; return out; }
-    return Promise.all([get(b+'index.html').then(function(r){ return r.text(); }),get(b+'data/lines.json'),get(b+'data/leads.json'),get(b+'data/pock/index.json').then(function(r){ return r; },function(){ return null; }),get(b+'data/vanished/index.json').then(function(r){ return r; },function(){ return null; }),get(b+'data/mines/index.json').then(function(r){ return r; },function(){ return null; })]).then(function(rs){
-      var m=/<script type="application\/json" id="d-sites">([\s\S]*?)<\/script>/.exec(rs[0]); if(!m) throw new Error('That address does not hold an Atlas.');
+    return Promise.all([get(b+'data/sites.js?v='+encodeURIComponent(ver.v)).then(function(r){ return r.text(); }),get(b+'data/lines.json'),get(b+'data/leads.json'),get(b+'data/pock/index.json').then(function(r){ return r; },function(){ return null; }),get(b+'data/vanished/index.json').then(function(r){ return r; },function(){ return null; }),get(b+'data/mines/index.json').then(function(r){ return r; },function(){ return null; })]).then(function(rs){
+      var m=null; try{ var t=rs[0], a=t.indexOf('='), z=t.lastIndexOf(';'); if(t.indexOf('document.getElementById("d-sites").textContent=')===0&&z>a) m=[t,JSON.parse(t.slice(a+1,z))]; }catch(e){}
+      if(!m||typeof m[1]!=='string') throw new Error('That address does not hold an Atlas.');
       var j=JSON.parse(m[1]); if(!j||!j.sites||j.sites.length<50||j.v!==ver.v) throw new Error('The Atlas at that address is mid-update. Try again in a minute.');
       return store(DATA).then(function(c){ return partsSync(c,b,j).then(function(){ return pockSync(c,b,rs[3]); }).then(function(){ return c.put('data/lines.json',rs[1]); }).then(function(){ return c.put('data/leads.json',rs[2]); }).then(function(){ return rs[3]?c.put('data/pock/index.json',rs[3]):null; }).then(function(){ return rs[4]?c.put('data/vanished/index.json',rs[4]):null; }).then(function(){ return rs[5]?c.put('data/mines/index.json',rs[5]):null; })
         /* the places outside the Atlas's rule that go with this data (data/off/<stamp>.json): kept beside it, so the switch finds them without a signal; if they cannot be had now, A.fetch asks again when the switch is used */
