@@ -4119,3 +4119,4 @@ skip ky:84000368 20270102T142818 none gone Wikipedia_county_list:_Joseph_Fields_
 skip ky:80001485 20270102T142848 ac58 gone Wikipedia_county_list:_Judge_John_Boyle_House_demolished_in_2017
 skip ky:97001360 20270102T142853 ac58 gone Wikipedia_county_list:_McFerran_House_demolished_2001
 skip ky:100009524 20270102T142857 ac58 notwanted Norton_Center_for_the_Arts,_Centre_College:_a_modern_building
+skip ky:73000786 20270102T142928 b872 gone The_Grange:_Wikipedia_says_it_was_destroyed_by_fire_on_November_11,_2021;_no_house_seen_at_the_point_on_the_2025_aerial
