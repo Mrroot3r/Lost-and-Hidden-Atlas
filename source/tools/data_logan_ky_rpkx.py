@@ -114,7 +114,7 @@ N('davidson-bank-house-auburn','G. W. Davidson Bank and House','Auburn','ky','ba
   'A banker\'s whole working day within a few steps.',
   'Private property at Main Street and the public square in Auburn: look from the sidewalk.',
   [NR('82001570','G. W. Davidson House and Bank'),AD],
-  stars=2,brick='yes'),
+  stars=3,brick='yes'),
 
 N('mccutchen-meadows-auburn','McCutchen Meadows','Auburn','ky','mansion','standing',36.87300,-86.68100,'exact','view','drive','','c.1825–',
   'Land here was granted in 1798 to Elizabeth, widow of John McCutchen. The brick house was built by 1825 with four rooms, wide halls and a rear wing, and the family kept it some 150 years. It was enlarged in 1924.',
