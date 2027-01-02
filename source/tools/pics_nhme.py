@@ -1,0 +1,23 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bedon-lucas-house-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Walterboro_-_Bedon-Lucas_House.jpg/960px-Walterboro_-_Bedon-Lucas_House.jpg', 900, 724, 'P. Hughes', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Walterboro_-_Bedon-Lucas_House.jpg', '2027-01-02', 'name'),
+ 'church-of-the-atonement-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Church_of_the_Atonement%2C_Walterboro%2C_South_Carolina_03.jpg/960px-Church_of_the_Atonement%2C_Walterboro%2C_South_Carolina_03.jpg', 900, 1200, 'Dclemens1971', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Church_of_the_Atonement,_Walterboro,_South_Carolina_03.jpg', '2027-01-02', 'name'),
+ 'colleton-training-school-uso-walterboro':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'cross-swamp-methodist-church':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'elmore-henderson-house-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/HICKORY_VALLEY_HISTORIC_DISTRICT%2C_COLLETON_COUNTY%2C_SC.jpg/960px-HICKORY_VALLEY_HISTORIC_DISTRICT%2C_COLLETON_COUNTY%2C_SC.jpg', 900, 567, 'JERRYE & ROY KLOTZ. M.D.', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:HICKORY_VALLEY_HISTORIC_DISTRICT,_COLLETON_COUNTY,_SC.jpg', '2027-01-02', 'loose'),
+ 'hampton-street-elementary-walterboro':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'hotel-albert-block-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Hotel_Albert_Commercial_Block.jpg/960px-Hotel_Albert_Commercial_Block.jpg', 900, 640, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hotel_Albert_Commercial_Block.jpg', '2027-01-02', 'pin+name'),
+ 'klein-house-walterboro':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'old-post-office-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Walterboro_-_Old_Post_Office.jpg/960px-Walterboro_-_Old_Post_Office.jpg', 900, 616, 'P. Hughes', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Walterboro_-_Old_Post_Office.jpg', '2027-01-02', 'name'),
+ 'paul-hamilton-fripp-house-walterboro':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'ruffin-rosenwald-school':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'st-james-the-greater-mission-catholic-hill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/St._James_the_Greater_Catholic_Mission_with_Rectory.jpg/960px-St._James_the_Greater_Catholic_Mission_with_Rectory.jpg', 900, 600, 'Batterup55', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:St._James_the_Greater_Catholic_Mission_with_Rectory.jpg', '2027-01-02', 'category'),
+ 'st-johns-independent-methodist-walterboro':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'st-judes-church-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/St._Jude%27s_Anglican_Church%2C_Walterboro%2C_SC_-_front.jpg/960px-St._Jude%27s_Anglican_Church%2C_Walterboro%2C_SC_-_front.jpg', 900, 596, 'mogollon_1', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:St._Jude%27s_Anglican_Church,_Walterboro,_SC_-_front.jpg', '2027-01-02', 'name'),
+ 'st-peters-ame-church-walterboro':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Walterboro_-_St._Peter%27s_AME_Church.jpg/960px-Walterboro_-_St._Peter%27s_AME_Church.jpg', 900, 1419, 'P. Hughes', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Walterboro_-_St._Peter%27s_AME_Church.jpg', '2027-01-02', 'name'),
+ 'walterboro-city-hall':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Walterboro_City_Hall.jpg/960px-Walterboro_City_Hall.jpg', 900, 644, 'Cspires16', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Walterboro_City_Hall.jpg', '2027-01-02', 'name'),
+ 'walterboro-high-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Walterboro_-_Walterboro_High_School.jpg/960px-Walterboro_-_Walterboro_High_School.jpg', 900, 582, 'Curt Teich & Co.', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Walterboro_-_Walterboro_High_School.jpg', '2027-01-02', 'loose'),
+ 'walterboro-water-tower':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'wichman-twin-houses-walterboro':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+}
