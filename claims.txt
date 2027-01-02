@@ -3786,3 +3786,4 @@ skip nc:99000425 20270102T060757 366a onatlas the_Wadesboro_Downtown_district;_i
 released 20270102T052614 cbe6
 released 20270102T052500 366a
 nc:henderson 20270102T061400 c786
+skip nc:04000647 20270102T061510 aea4 notwanted Bertie_Memorial_Hospital:_International_Style_of_the_1950s
