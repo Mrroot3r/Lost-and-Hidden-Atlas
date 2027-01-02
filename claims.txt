@@ -3986,3 +3986,4 @@ skip sc:89002138 20270102T111842 cfa6 onatlas tillman-hall-clemson
 skip sc:89002139 20270102T111847 cfa6 onatlas hardin-hall-clemson
 skip sc:89000478 20270102T111851 cfa6 onatlas gaines-lodge-table-rock
 released 20270102T095049 2795
+released 20270102T103615 cfa6
