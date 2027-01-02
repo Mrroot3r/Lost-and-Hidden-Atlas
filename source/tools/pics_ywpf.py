@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bladen-county-training-school-elizabethtown':('', '2027-01-02', 'the one Commons picture shows the 1951 high school building, not the 1928 school', 3),
+ 'brown-marsh-presbyterian-church-clarkton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/North_Carolina_-_Brown_Marsh_Presbyterian_Church_-_20231015134846.jpg/960px-North_Carolina_-_Brown_Marsh_Presbyterian_Church_-_20231015134846.jpg', 900, 426, 'Fatcalico', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:North_Carolina_-_Brown_Marsh_Presbyterian_Church_-_20231015134846.jpg', '2027-01-02', 'category'),
+ 'cape-fear-lock-and-dam-1-east-arcadia':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/USACE_Lock_and_Dam_1_Cape_Fear_River.jpg/960px-USACE_Lock_and_Dam_1_Cape_Fear_River.jpg', 900, 600, 'Bud Davis, U.S. Army Corps of Engineers', 'Public domain', 'https://commons.wikimedia.org/wiki/File:USACE_Lock_and_Dam_1_Cape_Fear_River.jpg', '2027-01-02', 'pin+name'),
+ 'cape-fear-lock-and-dam-2-elizabethtown':('', '2027-01-02', 'the one candidate shows Lock 1', 3),
+ 'carvers-creek-methodist-church-council':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'carvers-creek-school-ruins-council':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'clarkton-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Clarkton_Depot_Aug_11.jpg/960px-Clarkton_Depot_Aug_11.jpg', 900, 538, 'Pubdog', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Clarkton_Depot_Aug_11.jpg', '2027-01-02', 'pin+name'),
+ 'd-l-smith-store-elizabethtown':('', '2027-01-02', 'the one nearby picture is another shop', 3),
+ 'desserette-white-oak':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'gilmore-patterson-farm-tar-heel':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'harmony-hall-white-oak':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Harmony_Hall_%2833751100956%29.jpg/960px-Harmony_Hall_%2833751100956%29.jpg', 900, 675, 'Gerry Dincher from Hope Mills, NC', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Harmony_Hall_(33751100956).jpg', '2027-01-02', 'pin+name'),
+ 'john-hector-clark-house-clarkton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/John_Hector_Clark_House_Aug_11.jpg/960px-John_Hector_Clark_House_Aug_11.jpg', 900, 424, 'Pubdog', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_Hector_Clark_House_Aug_11.jpg', '2027-01-02', 'pin+name'),
+ 'mount-horeb-presbyterian-church-elizabethtown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Mt_Horeb_Presbyterian_Church%2C_NC87%2C_National_Historic_Property%2C_photo_5.jpg/960px-Mt_Horeb_Presbyterian_Church%2C_NC87%2C_National_Historic_Property%2C_photo_5.jpg', 900, 600, 'Rcpate1308', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Mt_Horeb_Presbyterian_Church,_NC87,_National_Historic_Property,_photo_5.jpg', '2027-01-02', 'pin'),
+ 'oakland-plantation-carvers':('', '2027-01-02', 'only namesakes in Louisiana and Georgia', 3),
+ 'old-trinity-methodist-church-elizabethtown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Trinity_Methodist_Church%2C_Elizabethtown.jpg/960px-Trinity_Methodist_Church%2C_Elizabethtown.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Trinity_Methodist_Church,_Elizabethtown.jpg', '2027-01-02', 'pin+name'),
+ 'purdie-house-tar-heel':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'purdie-methodist-church-tar-heel':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'south-river-presbyterian-church-garland':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/South_River_Presbyterian_Church.jpg/960px-South_River_Presbyterian_Church.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:South_River_Presbyterian_Church.jpg', '2027-01-02', 'pin+name'),
+ 'spring-hill-robeson-stevens-house-council':('', '2027-01-02', 'only unrelated namesakes', 3),
+ 'walnut-grove-tar-heel':('', '2027-01-02', 'only namesakes elsewhere', 3),
+ 'white-plains-presbyterian-church-clarkton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'william-o-huske-lock-and-dam-tar-heel':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
