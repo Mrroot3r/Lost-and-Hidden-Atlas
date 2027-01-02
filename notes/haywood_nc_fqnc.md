@@ -1,7 +1,7 @@
 # haywood_nc_fqnc
 
 ## What this batch is
-Haywood County, North Carolina (Waynesville, Lake Junaluska, Canton, Clyde, Bethel, Cruso, Crabtree, Cataloochee): 27 places, 21 with pictures. Every pin was looked at on the February 2025 state aerial, after Hurricane Helene. Not checked: interiors, parking (none given), whether the Colonial Theater, Windover, the Smathers House and the Canton fronts are in use now, and visiting days at the Shook-Smathers House.
+Haywood County, North Carolina (Waynesville, Lake Junaluska, Canton, Clyde, Bethel, Cruso, Crabtree, Cataloochee): 27 places, 23 with pictures. Every pin was looked at on the February 2025 state aerial, after Hurricane Helene. Not checked: interiors, parking (none given), whether the Colonial Theater, Windover, the Smathers House and the Canton fronts are in use now, and visiting days at the Shook-Smathers House.
 
 ## Leads
 - Register listings left: Clyde H. Ray Sr. House (96001089), Charles and Annie Quinlan House (05000959), Waynesville Main Street district (05001414), Spread Out district (10001095), Green Hill Cemetery (100000897). Nominations for the first four are at files.nc.gov/ncdcr/nr/HW####.pdf.
