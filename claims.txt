@@ -3878,3 +3878,4 @@ skip nc:92000078 20270102T075737 0f1c gone Replaced;_state_survey_TY0002_marks_t
 skip nc:79001726 20270102T075740 0f1c onatlas old-hyde-county-courthouse-swan-quarter
 skip nc:85001448 20270102T075743 0f1c onatlas Fairfield_district:_its_main_buildings_are_now_single_places
 skip nc:86000786 20270102T075747 0f1c onatlas Lake_Landing_district:_its_main_buildings_are_now_single_places
+skip nc:90001465 20270102T075750 0f1c onatlas Ocracoke_district:_its_main_buildings_are_now_single_places
