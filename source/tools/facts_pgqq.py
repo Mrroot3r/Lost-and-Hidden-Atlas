@@ -1,0 +1,26 @@
+# Facts a source gives about a place (tools/facts.py set; the rules are in tools/factrule.py).
+# id: {key: (value, how it is known)}
+FACTS={
+ 'ashburn-hall-kittrell':{'material':('wood', 'National Register form: frame'), 'style':('Greek Revival', 'National Register form')},
+ 'barker-house-henderson':{'material':('wood', 'National Register form: heavy timber frame, weatherboard')},
+ 'belvidere-williamsboro':{'material':('wood', 'National Register form: frame'), 'style':('Greek Revival; Italianate', 'National Register form')},
+ 'first-baptist-church-henderson':{'material':('granite', 'district Register form: Mount Airy granite'), 'style':('Gothic Revival', 'district Register form')},
+ 'first-national-bank-henderson':{'built_as':('bank', 'National Register form'), 'floors':('3', 'National Register form: three-story'), 'material':('brick; limestone', 'National Register form: brick with a limestone front'), 'style':('Neoclassical', 'National Register form')},
+ 'first-united-methodist-church-henderson':{'style':('Gothic Revival', 'district Register form')},
+ 'henderson-institute-library-henderson':{'built_as':('school library and laboratory', 'National Register form'), 'material':('brick', 'National Register form: brick walls'), 'now':('museum', "museum's own page"), 'style':('Colonial Revival', 'National Register form')},
+ 'henderson-post-office-1911-henderson':{'built_as':('post office', 'National Register form'), 'material':('granite', 'National Register form: granite-faced'), 'style':('Neoclassical', 'National Register form')},
+ 'holy-innocents-church-henderson':{'material':('brick', 'district Register form: constructed of brick'), 'style':('English Gothic', 'district Register form')},
+ 'josiah-crudup-house-kittrell':{'material':('wood', 'National Register form: frame house'), 'style':('Federal', 'National Register form')},
+ 'lagrange-harris-crossroads':{'material':('wood', 'National Register form: frame house'), 'style':('Greek Revival; Italianate', 'National Register form')},
+ 'machpelah-townsville':{'material':('wood', 'National Register form: frame'), 'style':('Greek Revival; Queen Anne; Colonial Revival', 'National Register form')},
+ 'maria-parham-hospital-henderson':{'built_as':('hospital', 'National Register form'), 'material':('brick; limestone', 'National Register form: brick with limestone string course'), 'now':('apartments', 'National Register form: rehabilitated 1992-93 into apartments for seniors'), 'style':('Colonial Revival', 'National Register form')},
+ 'middleburg-community-house-middleburg':{'built_as':('community house', 'state survey'), 'material':('log', 'state survey: log house')},
+ 'mistletoe-villa-henderson':{'built_as':('house', 'National Register form'), 'material':('wood', 'National Register form: two-story frame on a stone basement'), 'style':('Queen Anne', 'National Register form')},
+ 'perry-memorial-library-henderson':{'built_as':('public library', 'district Register form'), 'material':('brick', 'district Register form'), 'style':('Classical Revival', 'district Register form')},
+ 'pleasant-hill-hawkins-house-middleburg':{'material':('wood', 'National Register form: large frame house'), 'style':('Georgian; Greek Revival', 'National Register form: eighteenth-century house remodeled Greek Revival')},
+ 'pool-rock-plantation-williamsboro':{'material':('wood', 'National Register form: frame double house'), 'style':('Federal; Italianate', 'National Register form')},
+ 'raleigh-gaston-bridge-piers-kittrell':{'built_as':('railroad bridge pier', 'state survey'), 'material':('granite', 'state survey: tapered granite pylon')},
+ 'thomas-a-morgan-farm-townsville':{'material':('log', 'National Register form: saddle-notched pine log main house'), 'style':('Rustic Revival', 'National Register form')},
+ 'thomas-capehart-house-kittrell':{'material':('wood', 'National Register form: board and batten frame'), 'style':('Gothic Revival', 'National Register form')},
+ 'weldons-mill-henderson':{'built_as':('grist mill', 'state survey'), 'material':('wood', 'state survey: two-story frame grist mill')},
+}
