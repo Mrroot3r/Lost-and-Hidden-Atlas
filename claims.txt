@@ -4252,3 +4252,4 @@ skip ky:100011306 20270102T180246 1334 notwanted band_camp_begun_1959-60,_later_
 skip ky:16000014 20270102T180413 df66 gone Stidger_House:_no_house_on_2025-09_Esri_picture_or_the_Kentucky_leaf-off_imagery,_only_bare_ground
 skip ky:92000297 20270102T180417 df66 gone Perry_Shelburne_House:_empty_lot_on_2025-09_Esri_picture
 skip ky:92000298 20270102T180421 df66 gone Shelburne-Cox_House:_empty_lot;_Commons_photo_is_titled_House_site
+skip ky:77000648 20270102T180424 df66 gone Bourne-Anderson_House:_Kentucky_survey_marks_it_burned_1985;_trees_only_at_the_point
