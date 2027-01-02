@@ -3934,3 +3934,4 @@ skip sc:76001711 20270102T091822 2663 gone Bon_Haven:_Wikipedia_county_list_says
 skip sc:96000405 20270102T091826 2663 gone Palmetto_Theater:_Wikipedia_county_list_says_demolished_2003
 skip sc:07000798 20270102T091830 2663 notwanted Mary_H._Wright_Elementary_School:_1951_International_Style
 skip sc:04000760 20270102T091833 2663 onatlas pacolet-mill-office
+skip sc:08001396 20270102T092403 6157 notwanted built_1949_to_1951_in_a_Moderne_and_International_Style_manner
