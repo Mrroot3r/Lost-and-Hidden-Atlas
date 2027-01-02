@@ -3638,3 +3638,4 @@ nc:lenoir 20270102T013931 e9bb
 released 20270102T012702 ed08
 nc:davidson 20270102T020357 78b2
 skip nc:86003451 20270102T021421 2f3f gone state_architectural_survey_marks_Cooper_School_gone
+skip nc:10001055 20270102T021427 2f3f gone state_architectural_survey_marks_Glencoe_School_gone
