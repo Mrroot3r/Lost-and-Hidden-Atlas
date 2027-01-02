@@ -3668,3 +3668,4 @@ released 20270102T022806 02c5
 skip nc:07000887 20270102T025737 79de notwanted Wheless_House_is_a_1955_Miesian_Modernist_house_(nomination)
 skip nc:11001011 20270102T025741 79de notwanted Franklin_County_Training_School:_the_listed_buildings_are_plain_ones_of_1951_to_1964
 skip nc:80002834 20270102T025744 79de gone Dr._J._A._Savage_House_demolished_1997;_state_survey_marks_it_gone
+nc:orange 20270102T025953 20d8
