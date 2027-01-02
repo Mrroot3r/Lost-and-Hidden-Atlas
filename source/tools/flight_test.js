@@ -32,7 +32,9 @@ const { chromium } = require('playwright');
 
   // ---- 1. as the owner did it: far out, find the Capitol in the list and tap it ----
   await view(42.9,-73.6,7);
-  await p.fill('#q','New York State Capitol'); await p.waitForTimeout(700); await watch();
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q','New York State Capitol'); await p.waitForTimeout(700); await watch();
   const hit=await p.evaluate(()=>{ const bt=document.querySelector('button.item[data-id="new-york-state-capitol"]'); if(bt) bt.click(); return !!bt; }); await p.waitForTimeout(3200);
   let s=await stop();
   ok('(the tap in the list flew the map from the 50-mile view to the Capitol at street level)',hit&&s.z===15&&Math.abs(s.at[0]-CAP[0])<0.01&&Math.abs(s.at[1]-CAP[1])<0.01&&s.mag>50,JSON.stringify([hit,s.z,s.at,s.mag]));

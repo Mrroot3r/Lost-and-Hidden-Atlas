@@ -72,11 +72,13 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   await p.waitForTimeout(1000);
   await p.click('#mapback'); await p.waitForTimeout(400);
   // After typing in the search box the test lets go of it, as a reader puts the keyboard away: on a phone the list has the whole screen while the box has the keyboard (searchStart in app.js), and the map cannot be touched.
-  await p.fill('#q', 'zzqqxxzzqq'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900);
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', 'zzqqxxzzqq'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900);
   const before = await open(); await p.click('#lb-rand'); await p.waitForTimeout(700);
   const none = { said: await banner(), open: await open(), page: await p.evaluate(() => !document.querySelector('#mapback').hidden) };
   ok('where the filters leave no place, it says so and opens nothing', /no place/i.test(none.said) && none.open === before && !none.page, JSON.stringify(none));
-  await p.fill('#q', ''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(600);
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', ''); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(600);
 
   // ---- Settings: how far it leans
   await p.click('#lb-opt'); await p.waitForTimeout(300); await p.click('#sheet-set'); await p.waitForTimeout(500);

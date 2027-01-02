@@ -27,7 +27,9 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
     return { on: q('#app').classList.contains('searching'), side: box('#side'), stage: box('#stage'), stageSeen: seen('#stage'), map: m.x + 'x' + m.y, filters: q('#filters').open, exp: q('#filt-btn').getAttribute('aria-expanded'),
       filt: seen('#filt-btn'), add: seen('#add-place'), done: seen('#q-done'), years: seen('#yrs-btn'), tabs: seen('.tabs'), qbox: box('#q'), rows: rows, focus: document.activeElement && document.activeElement.id, val: q('#q').value, H: innerHeight,
       hash: decodeURIComponent(location.hash.slice(1)), view: ['list', 'detail', 'near'].filter(k => !q('#v-' + k).hidden).join(','), note: q('#goto').textContent }; });
-  const type = async words => { await p.fill('#q', words); await p.waitForTimeout(450); };
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  const type = async words => { await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', words); await p.waitForTimeout(450); };
   const names = () => p.evaluate(() => window.__atlasNM.visible().map(s => s.name));
 
   // ---- before: the map above, the list below, and the first match far down the screen
@@ -83,7 +85,7 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   const E = await look();
   ok('Enter with matches asks nobody', asked.length === n0, asked.slice(n0).join(' '));
   ok('Enter ends it and keeps the matches', !E.on && E.focus !== 'q' && E.val === 'mount ida' && E.rows.length > 2 && E.rows[0].id === C.rows[0].id, JSON.stringify([E.on, E.focus, E.val, E.rows[0]]));
-  await p.tap('#q'); await p.waitForTimeout(250); await p.fill('#q', 'zzqx nowhere at all');      // Enter at once, before the list has caught up with the typing
+  await p.tap('#q'); await p.waitForTimeout(250); await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', 'zzqx nowhere at all');      // Enter at once, before the list has caught up with the typing
   const n1 = asked.length; await p.press('#q', 'Enter'); await p.waitForTimeout(700);
   const E2 = await look();
   ok('Enter with no match looks the words up as an address, once', asked.length === n1 + 1 && /Nothing found/.test(E2.note), (asked.length - n1) + ' ' + E2.note);
@@ -148,9 +150,9 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
     return { seen: r.width > 0 && r.height > 0, w: Math.round(r.width), h: Math.round(r.height), inside: r.left >= qr.left && r.right <= qr.right + 1 && r.top >= qr.top - 1 && r.bottom <= qr.bottom + 1, name: b.getAttribute('aria-label') || '',
       own: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /#q::-webkit-search-cancel-button/.test(r.selectorText || '') && r.style.display === 'none'); } catch (e) { return false; } }), n: window.__atlasNM.visible().length }; });
   const letgo = async () => { await p.evaluate(() => document.querySelector('#q').blur()); await p.waitForTimeout(450); };
-  await p.fill('#q', ''); await letgo(); const X0 = await xs(), all = X0.n;
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', ''); await letgo(); const X0 = await xs(), all = X0.n;
   ok('an empty box shows no x', !X0.seen, JSON.stringify(X0));
-  await p.fill('#q', 'mount ida'); await letgo(); const X1 = await xs(), L1 = await look();
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', 'mount ida'); await letgo(); const X1 = await xs(), L1 = await look();
   ok('a box with words shows the x, inside the box, big enough for a thumb, with a name', X1.seen && X1.inside && X1.w >= 36 && X1.h >= 36 && /clear/i.test(X1.name), JSON.stringify(X1));
   ok('the page tells the browser not to draw its own x as well', X1.own === true, String(X1.own));
   ok('(the words narrow the list, and the keyboard is away)', X1.n < all && !L1.on && L1.focus !== 'q', JSON.stringify([X1.n, all, L1.on, L1.focus]));
@@ -167,13 +169,13 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   ok('after a place is opened and closed the words are still in the box, and so is the x', L5.view === 'list' && L5.val === 'mount ida' && X5.seen, JSON.stringify([L5.view, L5.val, X5.seen]));
   await p.tap('#q-clear'); await p.waitForTimeout(300); const L6 = await look();
   ok('and it still empties the box in one tap, the keyboard staying away', L6.val === '' && !L6.on && L6.focus !== 'q', JSON.stringify([L6.val, L6.on, L6.focus]));
-  await p.fill('#q', 'mount ida'); await letgo(); await p.click('#fclear'); await p.waitForTimeout(300);
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', 'mount ida'); await letgo(); await p.click('#fclear'); await p.waitForTimeout(300);
   ok('"Clear" beside the count empties the box too, and the x goes', (await look()).val === '' && !(await xs()).seen, JSON.stringify([(await look()).val, (await xs()).seen]));
-  await p.fill('#q', 'mount ida'); await letgo();
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', 'mount ida'); await letgo();
 
   // ---- a wide screen has the list beside the map and no keyboard over it: nothing changes there
   const c2 = await b.newContext({ viewport: { width: 1280, height: 800 } }), p2 = await c2.newPage(); p2.on('pageerror', e => errs.push('wide: ' + String(e.message)));
-  await p2.goto(url); await ready(p2); await p2.waitForTimeout(700); await p2.click('#q'); await p2.waitForTimeout(300); await p2.fill('#q', 'mount ida'); await p2.waitForTimeout(450);
+  await p2.goto(url); await ready(p2); await p2.waitForTimeout(700); await p2.click('#q'); await p2.waitForTimeout(300); await p2.evaluate(()=>window.__atlasNM.all()); await p2.fill('#q', 'mount ida'); await p2.waitForTimeout(450);
   const W = await p2.evaluate(() => { const q = s => document.querySelector(s), seen = s => { const r = q(s).getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(q(s)).visibility !== 'hidden'; };
     return { on: q('#app').classList.contains('searching'), stage: seen('#stage'), filt: seen('#filt-btn'), done: seen('#q-done'), tabs: seen('.tabs') }; });
   ok('on a wide screen the search box changes nothing', !W.on && W.stage && W.filt && !W.done && W.tabs, JSON.stringify(W));

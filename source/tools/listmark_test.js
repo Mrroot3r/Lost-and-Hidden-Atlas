@@ -37,10 +37,12 @@ const { chromium } = require('playwright');
   ok('place page: each place under "Close by" has its icon in front',pg.near>=1&&pg.nearIcons===pg.near,pg.nearIcons+' of '+pg.near);
   // ---- a place of the reader's own ----
   await p.evaluate(()=>{ location.hash=''; }); await p.evaluate(()=>window.__atlasNM.addMine({id:'my-mark-test',name:'Aaaa my own spot',name2:'',town:'Nowhere',years:'',reg:'',st:'standing',cat:'house',lat:42.6,lon:-73.8,prec:'exact',acc:'view',eff:'drive',conf:'lead',tags:[],mine:true,story:'',look:'',hook:'',accn:'',links:[]})); await p.waitForTimeout(600);
-  await p.evaluate(()=>document.querySelector('#tab-list').click()); await p.fill('#q','Aaaa my own'); await p.waitForTimeout(700);
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  await p.evaluate(()=>document.querySelector('#tab-list').click()); await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q','Aaaa my own'); await p.waitForTimeout(700);
   const own=await p.evaluate(()=>{ const r=document.querySelector('#list li button[data-id="my-mark-test"]'); return r?{dia:!!r.querySelector('.dot.mine'),icon:!!r.querySelector('.gdot')}:null; });
   ok('a place of your own stays a diamond',!!own&&own.dia&&!own.icon,JSON.stringify(own));
-  await p.fill('#q',''); await p.waitForTimeout(500);
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q',''); await p.waitForTimeout(500);
   // ---- the old look ----
   await p.evaluate(()=>window.__atlasNM.setPref('pinLook','star')); await p.waitForTimeout(700); R=await rows();
   ok('with "Stars and dots" chosen in Settings, the list has its star, circle and ring back',R.length>=100&&R.every(x=>!x.icon&&/\bdot\b/.test(x.old))&&R.filter(x=>x.st==='standing'&&!x.mine).every(x=>/star/.test(x.old)),JSON.stringify(R.find(x=>x.icon)||R[0]));

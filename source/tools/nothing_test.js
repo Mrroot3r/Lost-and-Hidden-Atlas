@@ -77,10 +77,12 @@ const { chromium } = require('playwright');
   await p.evaluate(()=>{ [...document.querySelectorAll('#filters .chip')].find(b=>b.title==='Nothing visible').click(); }); await p.waitForTimeout(300);      /* the chip off again */
   await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&f.open) document.querySelector('#filt-btn').click(); });
   const gname=await p.evaluate(id=>window.__atlasNM.sites().find(x=>x.id===id).name,pick.gone);
-  await p.fill('#q',gname); await p.waitForTimeout(450);
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q',gname); await p.waitForTimeout(450);
   const srch=await p.evaluate(id=>({row:!!document.querySelector('#list li button[data-id="'+id+'"]'),note:(document.querySelector('#list .hidnote')||{}).textContent||''}),pick.gone);
   ok('searching for a hidden place by name: it is not listed, and the list says a place is hidden',!srch.row&&/with nothing to see (is|are) hidden/.test(srch.note),srch.note);
-  await p.fill('#q',''); await p.waitForTimeout(450);
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q',''); await p.waitForTimeout(450);
   await p.evaluate(()=>{ const m=document.querySelector('#list-more'); if(m) m.click(); }); await p.waitForTimeout(400);
   const note=await p.evaluate(()=>(document.querySelector('#list .hidnote')||{}).textContent||'');
   ok('the whole list ends by saying how many are hidden',note.indexOf((pick.n.gone+pick.n.marker)+' places with nothing to see are hidden')===0,note);
