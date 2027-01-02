@@ -3931,3 +3931,4 @@ skip sc:100001748 20270102T090853 6136 notwanted Parrish's_Motor_Court:_its_Regi
 released 20270102T082455 6136
 sc:edgefield 20270102T091723 465b
 skip sc:76001711 20270102T091822 2663 gone Bon_Haven:_Wikipedia_county_list_says_demolished_September_25,_2017
+skip sc:96000405 20270102T091826 2663 gone Palmetto_Theater:_Wikipedia_county_list_says_demolished_2003
