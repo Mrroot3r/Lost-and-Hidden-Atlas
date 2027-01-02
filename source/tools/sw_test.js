@@ -42,6 +42,10 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   ok('a copy of the page is kept on the device', k1 === 'atlas-shell-' + V1, k1);
   await p.waitForTimeout(1500);
   ok('a first visit is not told that newer places are in', (await box()) === '', await box());
+  // another file of the site, opened in the tab by its own address, is that file: only the page's own address is answered with the kept page
+  { await p.goto(URL0.replace(/[^/]*$/, 'version.json')); const t = await p.evaluate(() => document.body.innerText).catch(() => ''); let j = null; try { j = JSON.parse(t); } catch (e) {}
+    ok('another file of the site opened in the tab is that file, not the page', !!j && j.places > 100 && !(await p.$('#map')), t.slice(0, 80));
+    await p.goto('about:blank'); const D0 = await open(20000); ok('and the page still opens after it', D0.shown && (await kept()) === k1, JSON.stringify([D0, await kept()])); }
 
   // ---- the next visit does not wait for the site: the site takes 20 seconds to hand the page over, and the place is there long before
   site.slow = 20000; const n0 = site.pages;

@@ -13,7 +13,9 @@ self.addEventListener('install',e=>{ self.skipWaiting();
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==SHELL&&k!==KEEP&&k!==LINES).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{ const r=e.request; if(r.method!=='GET') return; const u=new URL(r.url); if(u.origin!==self.location.origin) return;
   const topo=u.pathname.indexOf('/topo/')>=0, lines=u.pathname.indexOf('/data/lines/')>=0||u.pathname.indexOf('/data/dt/')>=0,      /* a start city's drive times are kept like a state's lines: not thrown away at each build */ fixed=topo||lines||u.search.indexOf('v=')>=0;
-  const page=r.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname);      /* the page itself, kept as './' however it was asked for */
+  /* The page itself, kept as './' however it was asked for: this script's own folder, or index.html in it. Not every address opened
+     in a tab: version.json or an old map opened by its own address is that file (until January 2, 2027 the kept page was the answer). */
+  const home=self.location.pathname.replace(/[^/]*$/,''), page=u.pathname===home||u.pathname===home+'index.html';
   e.respondWith((async()=>{ const c=await caches.open(topo?KEEP:lines?LINES:SHELL);
     if(page){ const hit=await c.match('./',{ignoreSearch:true}); if(hit) return hit; const net=await fetch(r); if(net.ok) c.put('./',net.clone()); return net; }
     if(fixed){ const hit=await c.match(r); if(hit) return hit; const net=await fetch(r);
