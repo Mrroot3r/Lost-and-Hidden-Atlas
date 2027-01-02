@@ -25,7 +25,10 @@ cp "$REPO"/source/build/topo-meta.json "$W/build/topo/meta.json"
 [ -f "$REPO/source/build/drive.json" ] && cp "$REPO/source/build/drive.json" "$W/build/drive.json"               # drive times already worked out
 cp "$REPO"/source/build/leaflet.min.css "$W/cache/leaflet.min.css"
 cp "$REPO"/leaflet.js "$W/cache/leaflet.min.js"
-cp "$REPO"/topo/*.webp "$W/build/topo/"
+# The old-map pictures, a folder at a time and never as one command that names them all: on January 2, 2027 the folder held 26,000
+# for some hours, their names came to more than one command may be given in a cloud session (2 MB), cp answered "Argument list too
+# long", and every session that started from then on had no working folder (tools/setup_test.py).
+find "$REPO/topo" -maxdepth 1 -name '*.webp' -exec cp -t "$W/build/topo/" {} +
 cp "$REPO"/data/lines.json "$W/build/lines.json"
 cp "$REPO"/data/leads.json "$W/build/leads.json"
 # The leads' second file (Native American sites and leads on reservation land, which a reader must switch on): on the site it
