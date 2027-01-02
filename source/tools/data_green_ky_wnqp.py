@@ -1,0 +1,168 @@
+# January 2, 2027: Green County, Kentucky. The county's National Register listings (gaps.py), each read with form.py: the
+# one- and two-page Kentucky inventory forms of 1979 to 1984 and the nominations for the bank, the academy, the mud brick
+# house and the Montgomery-Sandidge House. Pins set from address points, Wikimedia Commons photo positions and Kentucky's
+# leaf-off aerial; the state survey's points only to find rural houses. Not visited on the ground.
+from data_b import N
+from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
+def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
+BATCH={'key':'green_ky_wnqp','label':'Kentucky: Green County','added':'2027-01-02 18:01'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_green_ky_wnqp
+def NP(n): return L('National Register record and form','https://npgallery.nps.gov/AssetDetail/NRIS/'+n)
+PLACES=[
+N('goose-creek-footbridge-greensburg','Goose Creek Foot Bridge','Greensburg','ky','bridge','standing',
+  37.26028,-85.50027,'exact','public','walk','','1928',
+  'A long, high footbridge over Goose Creek that joins the public square with the railroad depot across the valley. A contract to finish it for $4,500 was signed on December 17, 1928, and the state survey names the Champion Bridge Company as builder.',
+  look='A narrow walkway of planks and chain link, about 5 feet wide and 445 feet long, on thin metal trestle legs, 40 feet above the ground at its highest.',
+  hook='A walk in the treetops from the courthouse square to the old depot.',
+  accn='The 1984 state survey form gives the City of Greensburg as owner and marks it open to the public. The west end is behind East Court Street on the square and the east end is on Depot Street. Obey any posted closing.',
+  links=[NP('85000911')],stars=3,brick='no',builder='Champion Bridge Company',archw='The 1984 Kentucky inventory form names the Champion Bridge Co. as builder.'),
+
+N('mud-brick-house-greensburg','Mud Brick House','Greensburg','ky','house','standing',
+  37.26879,-85.49847,'exact','view','drive','','c. 1850',
+  'A two-room house built of unfired blocks of mud mixed with straw, a way of building its nomination found nowhere else in Kentucky. It is thought to have been built while Creed Langhorne owned the lot, and a brick mason of that family is a likely builder. In 2007 it came close to being torn down when a church cleared the lot; a local couple bought it in 2008 to save it.',
+  look='A small house about 18 by 32 feet with a central chimney, on a stone and fired-brick footing. The mud walls are covered by upright board siding, so from outside it looks like a little frame cottage. Interior not checked.',
+  hook='The only house of mud brick its nomination knew of in the whole state.',
+  accn='429 Campbellsville Road. Privately owned when listed in 2010: look from the street or the parking lot edge, and ask before going closer.',
+  links=[NP('09001307')],stars=3,brick='no'),
+
+N('allens-inn-and-bank-greensburg','Allen\'s Inn and the Old Bank Building','Greensburg','ky','tavern','standing',
+  37.26043,-85.50128,'exact','view','walk','','1806–1818',
+  'A stone inn built between 1806 and 1812 and, beside it, a stone bank building finished in 1818, joined by a frame stair hall and later put under one roof. The inn was a stop on the stage road from Lexington to Nashville, and its survey says Andrew Jackson visited in 1832. Three banks used the other half in turn. In 1861, with Confederate troops coming, the bank president Edward Hobson carried $140,000 out on horseback by night and took it by train to safety.',
+  look='Two stories of gray limestone facing East Court Street, opposite the old courthouse. The stone work on the inn\'s street side is especially fine, with keyed stone arches over the windows. The bank end has a gable with a fan window. The bank\'s inside was altered long ago. The inn\'s central chimney and fan doorway are gone.',
+  hook='Two of the four early stone buildings of Greensburg in one.',
+  accn='East Court Street on the public square. Private property in business use: look from the street.',
+  links=[L('National Register form, Greensburg Bank Building (PDF)','https://npgallery.nps.gov/AssetDetail/NRIS/79000991'),L('National Register record, James Allen\'s Inn','https://npgallery.nps.gov/AssetDetail/NRIS/87000206')],
+  stars=3,brick='no'),
+
+N('greensburg-depot','L&N Passenger Depot','Greensburg','ky','rail','standing',
+  37.26010,-85.49924,'exact','view','walk','','1913',
+  'The passenger station of 1913, which replaced an earlier one on the same spot. The railroad from Lebanon by way of Campbellsville reached Greensburg in the years after 1877 and stopped here. In 1984 the Green County Historical Society owned it and it was empty.',
+  look='A one-story frame station with a tile hip roof, dormers, wide eaves on deep brackets and upright board wainscot. A wing on the north end was taken off in the 1970s.',
+  accn='103 North Depot Street, at the east end of the Goose Creek footbridge. Look from the street; no hours for the inside were found.',
+  links=[NP('84001513')],stars=2,brick='no'),
+
+N('greensburg-academy','Greensburg Academy','Greensburg','ky','school','standing',
+  37.26139,-85.50500,'exact','view','walk','','c. 1794–1818',
+  'One of the earliest private academies in Kentucky and the first classical school in Green County. Mentor Graham, who later taught Abraham Lincoln in Illinois, taught here from 1818 to 1823. John Barrett bought the property in 1815, and it was a home for many years afterwards, with a lower brick addition of about 1840 to 1850.',
+  look='A narrow brick building two and a half stories tall set into Buckner\'s Hill, with walls about two feet thick and flat brick arches over the windows. Old limestone terrace walls step down the hillside, and a springhouse remains.',
+  hook='A one-room school stacked three floors high on a walled hillside.',
+  accn='Corner of West Second and West Court streets. A private home site: look from the street.',
+  links=[NP('76000891')],stars=2,brick='yes',bcol='red'),
+
+N('cumberland-presbyterian-church-greensburg','Greensburg Cumberland Presbyterian Church','Greensburg','ky','worship','standing',
+  37.26250,-85.50216,'exact','view','walk','','1876–1900',
+  'A brick Gothic church built for the Cumberland Presbyterians in the last quarter of the 1800s. The congregation moved north of town in the 1960s and sold it; by 1984 it was the Separate Baptist Church.',
+  look='Red pressed brick with a square entry tower on the corner under a pyramid roof, pointed windows and doors with brick hoods, and brickwork bands. The roof is white metal.',
+  accn='Corner of Hodgenville Avenue and North First Street. A church: look from the street.',
+  links=[NP('85000912')],stars=3,brick='yes',bcol='red'),
+
+N('barret-memorial-presbyterian-church-greensburg','Barret Memorial Presbyterian Church','Greensburg','ky','worship','standing',
+  37.26223,-85.50132,'exact','view','walk','','1890',
+  'A stone church of 1890, given by John G. Barret in memory of his parents, John and Mary Barret. The elder John Barret had been county court clerk for fifty years. The congregation first built on this spot in brick after getting the lot in 1829.',
+  look='Rough-cut stone in even courses with a square entrance tower under a pyramid roof. The doorway arch holds a finely carved panel of leaves with the words of dedication. Inside, the district form describes an unusual oval-vaulted ceiling.',
+  hook='Look up at the carving over the door.',
+  accn='119 North Main Street, at Hodgenville Avenue. A church: look from the street.',
+  links=[NP('02001466')],stars=3,brick='no'),
+
+N('jeremiah-abell-cabin-greensburg','Reverend Jeremiah Abell Cabin','Greensburg','ky','house','standing',
+  37.26209,-85.50132,'exact','view','walk','','c. 1796',
+  'A log house linked with the Reverend Jeremiah Abell, a Presbyterian minister who bought the lot in 1796. It was forgotten inside a later frame building until that was torn down in the 1970s and the logs came to light.',
+  look='A one-room-wide log house with a stone chimney beside the church. The logs, foundation and some side windows are original; the roof is new and the chimney largely rebuilt. The church was restoring it as a house museum when the district form was written; no hours were found.',
+  hook='A settlement cabin that hid in plain sight for generations.',
+  accn='119 North Main Street, beside Barret Memorial Presbyterian Church, which owns it. Look from the street.',
+  links=[NP('02001466')],stars=2,brick='no'),
+
+N('william-hobson-house-greensburg','William Hobson House','Greensburg','ky','house','standing',
+  37.25933,-85.49900,'exact','view','walk','','1823',
+  'A brick house of 1823 built by William Hobson. It was later the home of General Edward H. Hobson, who fought in the Mexican War, raised the 13th Kentucky Infantry for the Union, chased the Confederate raider John Hunt Morgan and was afterwards a merchant and railroad president in the town.',
+  look='A story-and-a-half white-painted brick house with a white columned portico, flat brick arches and an arcaded wing on the south side. The portico, cornice and wing are later additions.',
+  accn='102 South Depot Street. Private home: look from the street.',
+  links=[NP('85000914')],stars=3,brick='no',bcol='painted'),
+
+N('woodson-lewis-house-greensburg','Woodson Lewis House','Greensburg','ky','house','standing',
+  37.26266,-85.50124,'exact','view','walk','','1904',
+  'A large house of 1904 in the Colonial manner. The survey says an architect drew it from plans made by the first owner\'s wife, and it names Jim Marshall as builder.',
+  look='Two and a half stories of white weatherboard under a hip roof, with three-part windows in the dormers, a columned entry porch and a round porch on the south side.',
+  accn='Northwest corner of Main Street and Hodgenville Avenue. Private home: look from the street.',
+  links=[NP('85000915')],stars=3,brick='no',builder='Jim Marshall',archw='The 1984 Kentucky inventory form names Jim Marshall as builder.'),
+
+N('elijah-creel-house-greensburg','Elijah Creel House','Greensburg','ky','house','standing',
+  37.25781,-85.49912,'exact','view','walk','','1826–1850',
+  'A Federal brick house built for Elijah Creel, who is buried on the property. The survey says his son Reuben went to Mexico as United States consul in 1845 and stayed, and that Reuben\'s son was appointed an ambassador to the United States in 1909.',
+  look='Two stories and three bays of brick, with the ground-floor openings set in round-arched plastered panels and double and triple windows above. The portico and balcony are from the 1900s.',
+  accn='East Columbia Avenue. Private home: look from the street.',
+  links=[NP('85003589')],stars=3,brick='yes'),
+
+N('white-penick-house-greensburg','White-Penick House','Greensburg','ky','house','standing',
+  37.25880,-85.49923,'exact','view','walk','','c. 1840',
+  'A brick house built about 1840 for D. P. White, first a story and a half and later raised to two full stories. In 1904 Anna Hobson married B. W. Penick, and General Hobson bought them the house as a present.',
+  look='Five bays of brick under a hip roof, with fan-shaped arches over all the ground-floor openings, carved corner blocks and double front doors.',
+  accn='106 South Depot Street. Private home: look from the street.',
+  links=[NP('85000916')],stars=2,brick='yes'),
+
+N('federal-house-greensburg','Federal House','Greensburg','ky','house','standing',
+  37.25928,-85.50228,'exact','view','walk','','1826–1850',
+  'A brick house of the second quarter of the 1800s on a corner of one of the town\'s original lots. In 1984 a realty office used it.',
+  look='Two stories and five bays of brick, painted white, with a chimney in each end wall, flat brick arches and a double front door under a transom. The sashes have been changed.',
+  accn='Northeast corner of South Main Street and East Columbia Avenue. Private property: look from the street.',
+  links=[NP('85000910')],stars=2,brick='no',bcol='painted'),
+
+N('herndon-house-greensburg','William H. Herndon Birthplace','Greensburg','ky','house','standing',
+  37.25889,-85.50291,'exact','view','walk','','1800–1825',
+  'A brick house owned by William Herndon, whose grandson William H. Herndon, later Abraham Lincoln\'s law partner and biographer, was born on December 25, 1818. The state survey calls this house his possible birthplace. The family moved to Illinois in 1820.',
+  look='A two-story, five-bay brick house, painted dark red, behind a later porch and a low stone wall, with flat brick arches, built in two stages soon after one another, with a transom over each of two front doors.',
+  accn='203 South Main Street. Private property: look from the street.',
+  links=[NP('85000913')],stars=2,brick='no',bcol='painted',conf='mixed'),
+
+N('mount-gilead-church-haskingsville','Mt. Gilead Church','Haskingsville','ky','worship','standing',
+  37.17033,-85.38226,'exact','view','drive','','1804',
+  'A brick meeting house dated 1804 in its state survey, the only church of the early 1800s the survey knew of in the county. The ground is held to be where the Long Hunters under Colonel James Knox camped between 1768 and 1770, one of whom cut into a nearby beech: "2300 skins lost / Ruination by God".',
+  look='One story of brick with a gable roof, flat brick arches, paneled doors and nine-over-nine windows. The pulpit is on the west wall, so the east doors were probably the main entrance. There is a rear addition of the 1900s.',
+  hook='A frontier church on an old hunters\' camp.',
+  accn='KY 767 near Haskingsville, at Skinhouse Branch. A church: look from the road; no service times were found.',
+  links=[NP('84001519')],stars=2,brick='yes'),
+
+N('christie-house-haskingsville','Christopher Columbus Christie House','Haskingsville','ky','house','standing',
+  37.19049,-85.38806,'exact','view','drive','','1900–1902',
+  'A Queen Anne house begun about 1900 and finished in 1902, the first house built by Sam Wood and Grover Judd, on land that had been part of the Anderson property.',
+  look='A one-story white frame house with a small steep-roofed tower and an arcaded, shingled porch of round arches wrapping the front wing, with fish-scale shingles.',
+  hook='A porch of round arches out among the fields.',
+  accn='North side of KY 1913 at Haskingsville. Private home: look from the road.',
+  links=[NP('84001503')],stars=3,brick='no',builder='Sam Wood; Grover Judd',archw='The 1984 Kentucky inventory form: "the first house built by Sam Wood and Grover Judd".'),
+
+N('elmore-carter-house-summersville','Elmore-Carter House','Summersville','ky','house','standing',
+  37.32232,-85.50473,'exact','view','drive','','c. 1825–1830',
+  'A Federal brick house probably built for Warner Elmore. It passed to James Carter in 1869 and was sold to Catherine Hodges, whose family still had it in the 1980s.',
+  look='One story and three bays of brick, each bay filled by a three-part arched design with keystones, reeded pilasters and dentils. The survey called it the only Federal house left in the county using that repeated pattern. The dormer is later.',
+  accn='Beside Little Pitman Creek off KY 793, south of Summersville. Private home: look from the road.',
+  links=[NP('84001508')],stars=2,brick='yes'),
+
+N('brents-lisle-house-greensburg','Brents-Lisle House','Greensburg','ky','house','standing',
+  37.22924,-85.50459,'exact','view','drive','','1826–1850',
+  'A Greek Revival brick house, with an older log house beside it that the lawyer and state representative Samuel Brents may have built; Brents died in 1835 and is buried nearby. Thomas Waller Lisle, executor of his will, married his daughter and is the name on the brick house.',
+  look='Two stories and five bays of brick with flat stone lintels and a tall original portico. The log house has two stories and a stone chimney.',
+  accn='North side of US 68 east of the Russell Creek bridge. Private home: look from the road.',
+  links=[NP('84001501')],stars=2,brick='yes'),
+
+N('montgomery-sandidge-house-greensburg','Montgomery-Sandidge House','Greensburg','ky','house','standing',
+  37.23664,-85.49342,'exact','view','drive','','early 1800s',
+  'A log house on Clover Lick Creek built in two stages early in the 1800s and reworked in the 1940s, when dormers and a front gable were added. It stayed with the Montgomery family and their successors, the Sandidges.',
+  look='A weatherboarded house that hides two V-notched log pens. Its two chimneys face each other across the old dogtrot passage, an unusual arrangement. From the road it looks like a farmhouse of the 1940s.',
+  accn='1851 Columbia Highway. Private home: look from the road.',
+  links=[NP('100001421')],stars=2,brick='no'),
+
+N('creal-store','Creal Store','Creal','ky','shop','standing',
+  37.42803,-85.63682,'exact','view','drive','','1890s',
+  'A country general store of the 1890s, which the state survey called one of the best examples of its kind in the county.',
+  look='A one-story frame store with its gable end to the road behind a square false front, on stone piers. In the 1980s it still had its first storefront, a pressed tin ceiling, display cases and shelves. Interior not checked.',
+  accn='South side of KY 61 at Creal. Private property: look from the road.',
+  links=[NP('84001504')],stars=2,brick='no'),
+
+N('mears-house-greensburg','Mears House','Greensburg','ky','house','standing',
+  37.30167,-85.51576,'exact','ask','walk','','1800–1825',
+  'A Federal brick house built in three stages, linked to the early landowner David P. Mears and possibly built by the Barrett family. It had an unusual two-story block with a one-story passage at the side. Local stories say the large stone stile over the yard wall was used as a block for slave auctions. In 1984 it stood empty in fair condition.',
+  look='A brick house with a rusted metal roof in a grove of trees, as a 2024 aerial shows it. The 1984 form also records a stone fence and stile, a family cemetery about 100 yards south and the remains of a stone springhouse.',
+  hook='An empty brick house from the first years of the county.',
+  accn='On a private farm above Pitman Creek, east of KY 61 and out of sight of the highway. Ask the owner before going.',
+  links=[NP('84001517')],stars=2,brick='yes'),
+]
+PIN_NOTES={'barret-memorial-presbyterian-church-greensburg': 'The towered church at Main Street and Hodgenville Avenue, on the leaf-off aerial.', 'jeremiah-abell-cabin-greensburg': 'The small gable roof just south of the church, on the leaf-off aerial.', 'goose-creek-footbridge-greensburg': 'On the walkway at mid-valley, read from the Kentucky leaf-off aerial.', 'mud-brick-house-greensburg': 'The small house in the gravel lot at the Campbellsville Road address, on the leaf-off aerial.', 'allens-inn-and-bank-greensburg': "The long roof west of the clerk's office on East Court Street, as both forms place it.", 'greensburg-depot': 'The orange tile roof at the Depot Street address point.', 'greensburg-academy': 'The long brick block in the walled garden, matching a Commons photo position.', 'cumberland-presbyterian-church-greensburg': 'The corner building at Hodgenville Avenue and First Street, matching a Commons photo position.', 'william-hobson-house-greensburg': 'The large house with a south wing at the Depot Street address point.', 'woodson-lewis-house-greensburg': 'The large hip-roofed house at the northwest corner of Main and Hodgenville.', 'elijah-creel-house-greensburg': 'The house at the Columbia Avenue address point.', 'white-penick-house-greensburg': 'The house next south of the Hobson House on Depot Street.', 'federal-house-greensburg': 'The gabled building at the northeast corner of Main and Columbia.', 'herndon-house-greensburg': 'The house at the 203 South Main address point.', 'mount-gilead-church-haskingsville': 'The gable-roofed building in the bend of the road, on the 2024 aerial.', 'christie-house-haskingsville': 'The green-roofed house on the 2024 aerial, matching a Commons photo position.', 'elmore-carter-house-summersville': 'The L-shaped house on the 2025 aerial at the survey point.', 'brents-lisle-house-greensburg': 'The two-story house among trees on US 68, on the 2024 aerial.', 'montgomery-sandidge-house-greensburg': 'The house beside Columbia Highway at the address point.', 'creal-store': 'The gable-front building with the rusty roof on the south side of KY 61, across from the house, on the leaf-off aerial.', 'mears-house-greensburg': 'The rusted roof in the grove, on the 2024 leaf-off aerial.'}
