@@ -1,0 +1,26 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'antioch-church-sellers-sc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'brittons-neck-elementary-school-sc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'church-of-the-advent-marion-sc':('', '2027-01-02', 'only the high school nearby', 3),
+ 'davis-brothers-stores-centenary-sc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-united-methodist-church-marion-sc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Marion_-_Methodist_Church.jpg/960px-Marion_-_Methodist_Church.jpg', 900, 571, 'Unknown author', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Marion_-_Methodist_Church.jpg', '2027-01-02', 'loose'),
+ 'imperial-tobacco-redrying-plant-mullins':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Imperial_Tobacco_Company_Building.JPG/960px-Imperial_Tobacco_Company_Building.JPG', 900, 632, 'ProfReader', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building.JPG', '2027-01-02', 'pin'),
+ 'little-pee-dee-masonic-lodge-nichols':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'marion-county-museum-graded-school-sc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Marion_-_Marion_Graded_School.jpg/960px-Marion_-_Marion_Graded_School.jpg', 900, 579, 'Unknown author', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Marion_-_Marion_Graded_School.jpg', '2027-01-02', 'loose'),
+ 'marion-county-records-building-marion-sc':('', '2027-01-02', 'nothing found', 3),
+ 'marion-depot-sc':('', '2027-01-02', "only other states' depots", 3),
+ 'marion-high-school-sc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Marion_High_School%2C_SC.jpg/960px-Marion_High_School%2C_SC.jpg', 900, 600, 'Cat person', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Marion_High_School,_SC.jpg', '2027-01-02', 'pin+name'),
+ 'marion-masonic-hall-sc':('', '2027-01-02', 'no picture of the hall on Commons', 3),
+ 'marion-opera-house-town-hall':('', '2027-01-02', 'nothing of this building', 3),
+ 'marion-presbyterian-church-sc':('', '2027-01-02', 'nothing of this church', 3),
+ 'millers-methodist-church-nichols-sc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mt-olive-baptist-church-mullins':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Mt._Olive_Baptist_Church%2C_301_Church_St.%2C_Mullins%2C_South_Carolina.JPG/960px-Mt._Olive_Baptist_Church%2C_301_Church_St.%2C_Mullins%2C_South_Carolina.JPG', 900, 706, 'ProfReader', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mt._Olive_Baptist_Church,_301_Church_St.,_Mullins,_South_Carolina.JPG', '2027-01-02', 'pin+name'),
+ 'mullins-depot-tobacco-museum':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/100_N_Main_Street.JPG/960px-100_N_Main_Street.JPG', 900, 421, 'ProfReader', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:100_N_Main_Street.JPG', '2027-01-02', 'pin'),
+ 'neal-and-dixon-warehouse-mullins':('', '2027-01-02', 'only the neighbouring warehouse', 3),
+ 'old-ebenezer-church-latta-sc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-mullins-post-office':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Old_post_office%2C_James_and_N_Main_Streets%2C_Mullins%2C_South_Carolina.JPG/960px-Old_post_office%2C_James_and_N_Main_Streets%2C_Mullins%2C_South_Carolina.JPG', 900, 607, 'ProfReader', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_post_office,_James_and_N_Main_Streets,_Mullins,_South_Carolina.JPG', '2027-01-02', 'pin+name'),
+ 'rasor-and-clardy-building-mullins':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rasor_and_Clardy_Co.JPG/960px-Rasor_and_Clardy_Co.JPG', 900, 675, 'ProfReader', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Rasor_and_Clardy_Co.JPG', '2027-01-02', 'pin+name'),
+ 'the-grove-montgomery-house-marion-sc':('', '2027-01-02', 'no picture of the house on Commons', 3),
+}
