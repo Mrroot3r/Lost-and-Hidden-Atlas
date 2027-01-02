@@ -4154,3 +4154,4 @@ skip ky:88003390 20270102T151535 6634 gone S._F._Turner_mill:_not_at_the_survey_
 skip ky:88003425 20270102T151539 6634 gone Cartwright_Creek_Bridge:_leaf-off_imagery_shows_a_new_flat_deck_bridge,_no_truss
 skip ky:88003414 20270102T151543 6634 gone Long_Lick_Creek_bridge:_leaf-off_imagery_shows_a_new_flat_deck_bridge,_no_truss
 skip ky:88003429 20270102T151547 6634 gone Beech_Fork_Bridge,_Mackville_Road:_no_bridge_across_the_river_on_the_leaf-off_imagery
+released 20270102T140904 3b38
