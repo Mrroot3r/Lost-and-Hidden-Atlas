@@ -4116,3 +4116,4 @@ skip ky:76000927 20270102T142515 970a gone Wikipedia_county_list:_destroyed_by_f
 skip ky:73000819 20270102T142521 970a onatlas old-mud-meeting-house
 released 20270102T133340 970a
 skip ky:84000368 20270102T142818 none gone Wikipedia_county_list:_Joseph_Fields_Burgess_House_is_no_longer_extant
+skip ky:80001485 20270102T142848 ac58 gone Wikipedia_county_list:_Judge_John_Boyle_House_demolished_in_2017
