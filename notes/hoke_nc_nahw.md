@@ -8,7 +8,7 @@ file: data_hoke_nc_nahw.py
 ## What this batch is
 Nineteen places: 11 in Hoke County and 8 in Clay County, both thin in earlier batches. Found in the state survey layer (HPOWEB), the
 National Register forms at files.nc.gov, the 2025 Clay County comprehensive survey report (hpo.nc.gov), the News-Journal's 2011 Hoke
-centennial and Wikimedia Commons. Eight places have pictures. Every pin was looked at from the air. Not checked: anything from the ground,
+centennial and Wikimedia Commons. Seven places have pictures. Every pin was looked at from the air. Not checked: anything from the ground,
 interiors, owners, parking, how much of the private houses shows from the road, opening days of the Raeford-Hoke Museum, Tiger's Store and
 the Highlander Gallery. The Old Jail Museum's hours come from a visitor's blog and may be old. Left out as closed to the public: Long
 Street Church, Sandy Grove Church and other sites on Fort Bragg.
