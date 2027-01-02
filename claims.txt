@@ -3596,3 +3596,4 @@ skip tn:73001753 20270101T185224 bf5c gone Readyville_Mill_destroyed_by_the_Apri
 skip tn:100011548 20270101T185228 bf5c notwanted Hurdlow_School_built_1949,_plain_concrete_block
 nc:durham 20270101T185456 f14e
 released 20270101T182345 bd7a
+released 20270101T182059 bf5c
