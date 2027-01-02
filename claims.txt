@@ -4231,3 +4231,4 @@ skip ky:76000854 20270102T172304 bcab nosource Flournoy-Henry_House:_address_res
 skip ky:100005312 20270102T172308 bcab nosource State_Road-Hill_Cemetery_road_segment:_no_record_or_form_readable_from_the_cloud
 ky:spencer 20270102T172358 df66
 released 20270102T163329 8e3d
+ky:anderson 20270102T172553 cdc7
