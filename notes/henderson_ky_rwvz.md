@@ -8,7 +8,7 @@ file: data_henderson_ky_rwvz.py
 ## What this batch is
 A first pass on Henderson County, nearly all in the city of Henderson. The places come from National Register nominations
 (single listings and the Alves, North Main and South Main and South Elm district inventories), Wikipedia and a few church
-and museum pages. Pins were checked on Kentucky's leaf-off imagery or dated satellite pictures. 16 of 23 have a Commons
+and museum pages. Pins were checked on Kentucky's leaf-off imagery or dated satellite pictures. 15 of 23 have a Commons
 picture. NOT checked: anything on the ground, interiors, most present uses, church service times, and the year Holy Name
 church was built (left blank; its only source is the photo's own page). The county outside the city is barely covered.
 
