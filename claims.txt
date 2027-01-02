@@ -3747,3 +3747,4 @@ skip nc:00001425 20270102T051833 69c9 onatlas Covered:_battlefield_district;_oak
 skip nc:15000182 20270102T051838 69c9 onatlas Covered:_Erwin_district_is_entered_as_bank-of-harnett-erwin
 released 20270102T040716 0829
 nc:columbus 20270102T052032 898c
+skip nc:08001363 20270102T052132 69c9 onatlas harrington-dewar-house_(the_Register_map_point_is_wrong_or_a_district)
