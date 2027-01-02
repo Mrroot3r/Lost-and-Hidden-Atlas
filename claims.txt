@@ -3680,3 +3680,4 @@ skip nc:79001683 20270102T031330 da39 gone Wikipedia_county_list_says_destroyed
 nc:johnston 20270102T031640 406c
 skip nc:100004799 20270102T031655 9d79 notwanted modernist_building_of_the_1950s_or_later
 skip nc:100004794 20270102T031700 9d79 notwanted modernist_building_of_the_1950s_or_later
+skip nc:100006464 20270102T031705 9d79 notwanted modernist_building_of_the_1950s_or_later
