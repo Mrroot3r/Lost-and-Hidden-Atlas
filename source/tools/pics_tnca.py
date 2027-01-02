@@ -1,0 +1,19 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bridges-wilson-white-house-mount-sterling':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'chesapeake-and-ohio-depot-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Former_C%26O_depot%2C_Mount_Sterling.jpg/960px-Former_C%26O_depot%2C_Mount_Sterling.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Former_C%26O_depot,_Mount_Sterling.jpg', '2027-01-02', 'pin+name'),
+ 'church-of-the-ascension-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Church_of_the_Ascension_%E2%80%94_Mount_Sterling%2C_Kentucky.jpg/960px-Church_of_the_Ascension_%E2%80%94_Mount_Sterling%2C_Kentucky.jpg', 900, 602, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Church_of_the_Ascension_%E2%80%94_Mount_Sterling,_Kentucky.jpg', '2027-01-02', 'pin+name'),
+ 'enoch-smith-house-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Enoch_Smith_House.jpg/960px-Enoch_Smith_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Enoch_Smith_House.jpg', '2027-01-02', 'pin+name'),
+ 'eula-hanley-house-mount-sterling':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-christian-church-mount-sterling':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-presbyterian-church-mount-sterling':('', '2027-01-02', 'nothing shows this church', 3),
+ 'gateway-arts-center-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/South_Methodist_Episcopal_Church_%E2%80%94_Mount_Sterling%2C_Kentucky.jpg/960px-South_Methodist_Episcopal_Church_%E2%80%94_Mount_Sterling%2C_Kentucky.jpg', 900, 604, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:South_Methodist_Episcopal_Church_%E2%80%94_Mount_Sterling,_Kentucky.jpg', '2027-01-02', 'pin+name'),
+ 'keas-tabernacle-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/KEAS_Tabernacle.jpg/960px-KEAS_Tabernacle.jpg', 900, 1354, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:KEAS_Tabernacle.jpg', '2027-01-02', 'pin+name'),
+ 'monarch-milling-company-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Monarch_Milling_Company.jpg/960px-Monarch_Milling_Company.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Monarch_Milling_Company.jpg', '2027-01-02', 'pin+name'),
+ 'mount-sterling-main-street':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Downtown_Mount_Sterling%2C_Kentucky.JPG/960px-Downtown_Mount_Sterling%2C_Kentucky.JPG', 900, 675, 'Publichall', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Downtown_Mount_Sterling,_Kentucky.JPG', '2027-01-02', 'loose'),
+ 'old-fire-station-museum-mount-sterling':('', '2027-01-02', 'only the church next door and air views', 3),
+ 'ralph-morgan-stone-house-montgomery':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'west-high-tower-house-mount-sterling':('', '2027-01-02', 'the picture shows houses across the street, not this one', 3),
+ 'william-chiles-house-mount-sterling':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/William_Chiles_House.jpg/960px-William_Chiles_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:William_Chiles_House.jpg', '2027-01-02', 'pin+name'),
+}
