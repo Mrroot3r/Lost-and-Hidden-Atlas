@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'albertus-ledbetter-house-montford-cove':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'andrews-geyser-old-fort':('https://upload.wikimedia.org/wikipedia/commons/0/0e/Andrews_Geyser_-_Ice_and_Sun.JPG', 900, 675, 'Dwalter5', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:Andrews_Geyser_-_Ice_and_Sun.JPG', '2027-01-02', 'pin+name'),
+ 'arrowhead-monument-old-fort':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Old_Fort_Arrowhead_Monument.jpg/960px-Old_Fort_Arrowhead_Monument.jpg', 900, 1723, 'Ellerbea', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_Fort_Arrowhead_Monument.jpg', '2027-01-02', 'pin+name'),
+ 'bank-of-old-fort':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'buffaloe-building-marion':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'carson-house-marion':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'catawba-falls-dam-ruins':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'clinchfield-mill-no-2-marion':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'first-baptist-church-marion':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'first-presbyterian-church-marion':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/First_Presbyterian_Church%2C_Marion%2C_NC.jpg/960px-First_Presbyterian_Church%2C_Marion%2C_NC.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church,_Marion,_NC.jpg', '2027-01-02', 'pin+name'),
+ 'henry-brown-farmstead-north-cove':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'joseph-mcdowell-house-marion':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'linville-falls-tavern':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Linville_Falls_Tavern.jpg/960px-Linville_Falls_Tavern.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Linville_Falls_Tavern.jpg', '2027-01-02', 'pin+name'),
+ 'lone-beech-marion':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Lone_Beach-Marion.jpg/960px-Lone_Beach-Marion.jpg', 900, 433, 'rossograph', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Lone_Beach-Marion.jpg', '2027-01-02', 'loose'),
+ 'marion-community-building':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'mountain-gateway-museum-old-fort':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'nebo-methodist-church':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+ 'old-fort-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Old_Fort_Depot_%26_Arrowhead_Monument.jpg/960px-Old_Fort_Depot_%26_Arrowhead_Monument.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Old_Fort_Depot_%26_Arrowhead_Monument.jpg', '2027-01-02', 'loose'),
+ 'st-johns-episcopal-church-marion':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/St._Johns_Episcopal_Church%2C_Marion%2C_NC.jpg/960px-St._Johns_Episcopal_Church%2C_Marion%2C_NC.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:St._Johns_Episcopal_Church,_Marion,_NC.jpg', '2027-01-02', 'pin+name'),
+ 'st-matthews-lutheran-church-marion':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/St._Matthews_Lutheran_Church%2C_Marion%2C_NC.jpg/960px-St._Matthews_Lutheran_Church%2C_Marion%2C_NC.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:St._Matthews_Lutheran_Church,_Marion,_NC.jpg', '2027-01-02', 'pin+name'),
+ 'welsford-artz-house-old-fort':('', '2027-01-02', 'nothing on Commons shows this building', 3),
+}
