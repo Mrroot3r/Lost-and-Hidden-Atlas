@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'beechwold-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Beechwold_in_Bardstown.jpg/960px-Beechwold_in_Bardstown.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Beechwold_in_Bardstown.jpg', '2027-01-02', 'pin+name'),
+ 'bloomfield-historic-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Buildings_%E2%80%94_Bloomfield%2C_Kentucky.jpg/960px-Buildings_%E2%80%94_Bloomfield%2C_Kentucky.jpg', 900, 629, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Buildings_%E2%80%94_Bloomfield,_Kentucky.jpg', '2027-01-02', 'pin'),
+ 'bruntwood-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Bruntwood_%E2%80%94_Bardstown%2C_Kentucky.jpg/960px-Bruntwood_%E2%80%94_Bardstown%2C_Kentucky.jpg', 900, 600, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bruntwood_%E2%80%94_Bardstown,_Kentucky.jpg', '2027-01-02', 'pin+name'),
+ 'culpeper-doom-crozier-house-bardstown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'edgewood-ben-hardin-house-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Edgewood%2C_street_view.jpg/960px-Edgewood%2C_street_view.jpg', 900, 600, 'Kybluegrass', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Edgewood,_street_view.jpg', '2027-01-02', 'pin'),
+ 'john-s-kelley-house-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/John_S_Kelly_House.jpg/960px-John_S_Kelly_House.jpg', 900, 600, 'Kybluegrass', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:John_S_Kelly_House.jpg', '2027-01-02', 'pin'),
+ 'john-stone-house-bloomfield':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mattingly-house-bardstown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'merrifield-house-walnut-groves-bloomfield':('https://upload.wikimedia.org/wikipedia/commons/3/3b/Walnut_Groves_Bloomfield.jpg', 900, 638, 'Buck12341', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Walnut_Groves_Bloomfield.jpg', '2027-01-02', 'pin+name'),
+ 'nelson-county-courthouse-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/North_facade_19-10-19_950.jpg/960px-North_facade_19-10-19_950.jpg', 900, 795, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:North_facade_19-10-19_950.jpg', '2027-01-02', 'name'),
+ 'new-sherwood-hotel-new-haven':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Sherwood_Inn_19-10-18_796.jpg/960px-Sherwood_Inn_19-10-18_796.jpg', 900, 453, 'Chris Light', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Sherwood_Inn_19-10-18_796.jpg', '2027-01-02', 'name'),
+ 'newell-mcclaskey-house-bloomfield':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-l-and-n-station-bardstown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'old-nelson-county-jail-bardstown':('', '2027-01-02', 'only pictures of the tavern next door', 3),
+ 'silvester-johnson-house-new-haven':('', '2027-01-02', 'no picture of the house among the results', 3),
+ 'spalding-hall-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Spalding_Hall_Bardstown_KY.jpg/960px-Spalding_Hall_Bardstown_KY.jpg', 900, 600, 'Kenneth C. Zirkel', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Spalding_Hall_Bardstown_KY.jpg', '2027-01-02', 'pin+name'),
+ 'st-thomas-church-howard-flaget-house-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Saint_Thomas_Church_%28Bardstown%2C_Kentucky%29_Church_Exterior.jpg/960px-Saint_Thomas_Church_%28Bardstown%2C_Kentucky%29_Church_Exterior.jpg', 900, 1200, 'Maximilian775', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Saint_Thomas_Church_(Bardstown,_Kentucky)_Church_Exterior.jpg', '2027-01-02', 'pin+name'),
+ 'st-vincent-de-paul-church-nazareth':('', '2027-01-02', 'only other churches of the same name', 3),
+ 'stone-house-on-buffalo-creek-bardstown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'tw-samuels-distillery-deatsville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'wickland-bardstown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Wickland_%E2%80%94_Bardstown%2C_Kentucky.jpg/960px-Wickland_%E2%80%94_Bardstown%2C_Kentucky.jpg', 900, 600, 'Christopher L. Riley', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Wickland_%E2%80%94_Bardstown,_Kentucky.jpg', '2027-01-02', 'pin+name'),
+}
