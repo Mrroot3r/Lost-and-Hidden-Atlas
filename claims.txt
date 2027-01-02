@@ -3692,3 +3692,4 @@ released 20270102T022523 baad
 nc:beaufort 20270102T033133 b61a
 nc:randolph 20270102T033315 f3a7
 nc:rockingham 20270102T033400 6ad4
+skip nc:72000987 20270102T033558 f3a7 gone Wikipedia_says_the_bridge_has_been_demolished
