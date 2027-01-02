@@ -3647,3 +3647,4 @@ skip nc:00001121 20270102T022550 78b2 gone Mitchell_House:_standing_on_aerials_t
 skip nc:84002163 20270102T022553 78b2 gone Welborn_House:_state_survey_marks_it_gone;_parking_lot_there_on_the_2026_aerial
 skip nc:84001988 20270102T022557 78b2 gone Adderton-Badgett_House:_state_survey_marks_it_gone
 skip nc:84002000 20270102T022600 78b2 gone Hamilton_Everhart_Farm:_state_survey_marks_it_gone
+skip nc:84002008 20270102T022604 78b2 gone Grimes-Crotts_Mill:_state_survey_marks_it_gone
