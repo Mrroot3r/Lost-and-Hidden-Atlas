@@ -47,6 +47,7 @@ const { chromium } = require('playwright');
   const show=async(p,id)=>{ asked={wiki:0,commons:0,img:0,imgs:[]}; CUR=await p.evaluate(id=>{ const s=window.__atlasNM.sites().find(x=>x.id===id); return {id:s.id,lat:s.lat,lon:s.lon,name:s.name,town:(s.town||'').split(',')[0]}; },id); await p.evaluate(id=>{ location.hash='#'+id; },id); await p.waitForTimeout(700);
     return p.evaluate(()=>{ const f=document.querySelector('#v-detail .dphoto'); return {box:!!f,shown:!!f&&!f.hidden,img:f&&f.querySelector('img')?f.querySelector('img').getAttribute('src'):null,cap:f&&f.querySelector('figcaption')?f.querySelector('figcaption').textContent:'',link:f&&f.querySelector('figcaption a')?f.querySelector('figcaption a').href:''}; }); };
   let {c,p}=await open();
+  await p.evaluate(()=>window.__atlasNM.all());      // the page holds the places without their sources since January 2027: fetch them all, then choose by them
   const pick=await p.evaluate(()=>{ const S=window.__atlasNM.sites(), w=s=>(s.links||[]).map(l=>l[1]||'').filter(u=>/en\.wikipedia\.org\/wiki\//.test(u));
     const wiki=S.filter(s=>w(s).some(u=>!/\/wiki\/(List_of|Lists_of|National_Register_of_Historic_Places_listings)/i.test(u)&&!/\/wiki\/[^\/]*:/.test(decodeURIComponent(u.split('/wiki/')[1]||''))));
     const none=S.filter(s=>!w(s).length&&!s.mine), list=S.filter(s=>w(s).length&&w(s).every(u=>/\/wiki\/List_of/i.test(u)));

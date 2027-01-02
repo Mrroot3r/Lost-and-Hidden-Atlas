@@ -67,6 +67,7 @@ const { chromium, devices } = require('playwright');
   const type=async w=>{ await p.fill('#q',w); await p.waitForTimeout(450); return p.evaluate(()=>[...document.querySelectorAll('#list .item b')].map(n=>n.textContent)); };
   let names=await type('joliet'); ok('a place is found by its name',names.length>0&&/joliet/i.test(names[0]),names.slice(0,2).join(' | '));
   names=await type('JOLIÉT iron'); ok('capitals and accents do not matter',names.length>0&&/joliet iron/i.test(names[0]),names.slice(0,2).join(' | '));
+  await p.evaluate(()=>window.__atlasNM.all());      // the places that "only mention" a word have it in their write-ups, which the page fetches when a search begins (January 2027): have them in first
   names=await type('mill'); if(await shown('#list-more')){ await p.click('#list-more'); await p.waitForTimeout(250); names=await p.evaluate(()=>[...document.querySelectorAll('#list .item b')].map(n=>n.textContent)); }
   // A hit in a place's OTHER name is a hit in its name: the app ranks it so (hay() joins the two), and a row prints only the first.
   // On December 24, 2026 a new place, "Old Snow Hill Cemetery and the sunken road", other name "Clyde Miller Road", took its

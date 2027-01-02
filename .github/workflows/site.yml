@@ -70,7 +70,7 @@ jobs:
           git config user.name "atlas-build"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Site build $(python3 -c "import json;print(json.load(open('version.json'))['v'])") (from ${GITHUB_SHA::7})"
+          git commit -q -m "Site build $(python3 -c "import json;j=json.load(open('version.json'));print(j.get('w') or j['v'])") (from ${GITHUB_SHA::7})"
           # When main moved while this was building, site_push.sh puts the built files on top of the newer main and pushes
           # again: until December 22, 2026 such a run published nothing, and with research merging every few minutes the
           # site stood still for hours (source/tools/site_push_test.py). It ends red only when the push failed another way.

@@ -10,7 +10,8 @@ const { chromium, devices } = require('playwright'); const fs = require('fs');
   p.on('pageerror',e=>errs.push(e.message));
   const url=process.argv[2]||'http://localhost:8766/index.html';
   await p.goto(url); await p.waitForFunction(()=>window.__atlasMap); await p.waitForTimeout(800);
-  const made=await p.evaluate(()=>{ const D=JSON.parse(document.getElementById('d-sites').textContent), S=D.sites, R=6371000, rad=x=>x*Math.PI/180;
+  await p.evaluate(()=>window.__atlasNM.all());      // the page holds the places without their write-ups and sources since January 2027: fetch them all, then choose by them
+  const made=await p.evaluate(()=>{ const S=window.__atlasNM.sites().filter(s=>!s.mine), R=6371000, rad=x=>x*Math.PI/180;
     const dist=(a,b)=>{ const dl=rad(b.lat-a.lat), dn=rad(b.lon-a.lon), h=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
     const good=S.filter(s=>s.prec!=='area'&&Array.isArray(s.links)&&s.links.length&&s.lat>42&&s.lat<43.2&&s.lon>-74.6&&s.lon<-73.3); let A=null,B=null;
     for(const x of good){ for(const y of good){ if(x===y) continue; const d=dist(x,y); if(d>700&&d<1500&&!S.some(o=>o!==x&&o!==y&&(dist(o,x)<420||dist(o,y)<420))){ A=x; B=y; break; } } if(A) break; }

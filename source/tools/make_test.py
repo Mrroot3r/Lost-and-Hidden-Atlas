@@ -20,7 +20,7 @@ def ok(what, cond, got=None):
 env = dict(os.environ)
 try:
     v = json.load(open(os.path.join(W, 'dist', 'web', 'version.json')))
-    env['ATLAS_V'] = str(v['v']); env['ATLAS_BUILT'] = str(v['built'])      # the stamp the workspace has, so the built site does not change under other tests
+    env['ATLAS_V'] = str(v.get('w') or v['v']); env['ATLAS_BUILT'] = str(v['built'])      # w: the build's stamp since the places went out in two parts (v is kept at '0' for older Android apps)      # the stamp the workspace has, so the built site does not change under other tests
 except Exception: pass
 def cap(): resource.setrlimit(resource.RLIMIT_AS, (LIMIT_GB << 30, LIMIT_GB << 30))
 r = subprocess.run([sys.executable, MAKE], cwd=W, env=env, preexec_fn=cap, capture_output=True, text=True)

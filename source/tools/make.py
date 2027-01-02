@@ -198,6 +198,35 @@ for extra in ('vanished','mines'):
     open(WEB+f'data/{extra}.json','w',encoding='utf-8').write(json.dumps({'v':_d.get('v',1),'t':_d['t'],'p':_old,'s':{k:v for k,v in _d['s'].items() if k in XL_OLD}},separators=(',',':'),ensure_ascii=False))
 open(WEB+'app.js','w').write(app)
 open(WEB+'leaflet.js','w').write(open(R+'cache/leaflet.min.js').read())
+# ---- The places go out in two parts (January 2027). The page held every place whole and was 62 MB, fetched and read before
+# anything could show; at about 59,000 places it would also have passed the 100 MB GitHub allows one file. The page now
+# carries, for every place, what the map, the list, the filters and the sorting read. The write-up (story, look, hook, accn),
+# the sources (links), the pin note (pn) and the full records of its old map (tm) and its build dates (bd) are in data/p/, in
+# 256 files by a sum of the place's id (pb_of: the same sum as pbOf in app.js), each named with a stamp of its content, so a
+# file is fetched again only when one of its places changed. data['pb'] is the 256 stamps, eight letters each, in order.
+# Of tm the page keeps only its stamp (the "Old map" filter and the saving of every old map read it), of bd what the
+# filters, the sorting and a list row read. app.js puts a place together again when it is opened ("a place in two parts").
+HEAVY=('story','look','accn','hook','links','pn')
+BD_SHORT=('t','lo','hi','q','i')
+def pb_of(i):
+    h=0x811c9dc5
+    for ch in i.encode('utf-8'): h=((h^ch)*0x01000193)&0xffffffff
+    return '%02x'%(h&255)
+# The places are taken apart where they lie (nothing after this reads a write-up): a second copy of them all does not fit in
+# the 3 GB the build is held to (tools/make_test.py).
+_parts={('%02x'%i):{} for i in range(256)}
+for s in data['sites']:
+    if any(ord(c)>127 for c in s['id']): raise SystemExit('a place id with a letter outside ASCII: '+s['id']+' (pb_of and pbOf would not agree on it)')
+    rest={k:s.pop(k) for k in HEAVY if k in s}
+    if 'tm' in s: rest['tm']=s['tm']; s['tm']={'v':s['tm']['v']}
+    if 'bd' in s: rest['bd']=s['bd']; s['bd']={k:s['bd'][k] for k in BD_SHORT if k in s['bd']}
+    _parts[pb_of(s['id'])][s['id']]=rest
+os.makedirs(WEB+'data/p'); _pb=''
+for _b in sorted(_parts):
+    _txt=json.dumps(_parts.pop(_b),separators=(',',':'),ensure_ascii=False,sort_keys=True); _h=hashlib.md5(_txt.encode('utf-8')).hexdigest()[:8]
+    open(WEB+f'data/p/{_b}-{_h}.json','w',encoding='utf-8').write(_txt); _pb+=_h
+del _txt
+data['pb']=_pb
 web_scripts=('<script src="leaflet.js?v=1.9.4"></script>\n'
  '<script type="application/json" id="d-sites">'+js(data)+'</script>\n'
  '<script type="application/json" id="d-base">'+open(R+'build/base.json').read().replace('</','<\\/')+'</script>\n'
@@ -208,7 +237,10 @@ open(WEB+'index.html','w').write(web)
 open(WEB+'.nojekyll','w').write('')
 # for the Android app: its start-up script, and a small file it reads to see whether the places have changed
 open(WEB+'boot.js','w').write(open(R+'src/boot.js').read())
-open(WEB+'version.json','w').write(json.dumps({'v':V,'places':len(S),'built':data['built']}))
+# v is what an Android app built before the places went out in two parts compares: such an app reads its places out of the page
+# and would take the short records for whole ones, so v stays at '0', it sees nothing newer and keeps the places it has. w is
+# the build's stamp, which this build's boot.js and page read.
+open(WEB+'version.json','w').write(json.dumps({'v':'0','w':V,'places':len(S),'built':data['built']}))
 open(WEB+'sw.js','w').write(open(R+'src/sw.js').read().replace('__V__',V))
 tot=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(WEB) for f in fs)
 print('hosted copy: index',len(web)//1024,'KB, app',len(app)//1024,'KB, lines',os.path.getsize(WEB+'data/lines.json')//1024,'KB in',len(LSTATE),'state files,',len(topo),'old maps; total',tot//1024,'KB; version',V)
