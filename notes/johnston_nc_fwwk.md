@@ -11,7 +11,7 @@ listings the Atlas did not have and from the state architectural survey. Facts f
 hpo.nc.gov for the Wood-Rains gin), Wikipedia, JoCo Report, Great American Stations and the county housing list. Pins are survey
 points checked on the state aerial of February 14, 2025 and on the pin check's aerial sheets; the LiDAR sheets were not used, all
 places being buildings in the open. Not checked: anything on the ground, interiors, owners, present condition of most rural places.
-Parking is given for three places only. Nine places have no picture at all (Commons had none).
+Parking is given for three places only. Ten places have no picture (nothing usable on Commons).
 
 ## Leads
 | Place | Where | What is known | What is missing |
