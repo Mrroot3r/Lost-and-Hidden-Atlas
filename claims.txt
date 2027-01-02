@@ -3817,3 +3817,4 @@ skip nc:16000562 20270102T065153 17cc notwanted 1961_to_1970_Modernist_campus_(A
 skip nc:93000910 20270102T065422 63ae onatlas topsail-control-tower_(behind_the_switch)
 skip nc:93000909 20270102T065700 63ae onatlas added_in_data_pender_nc_xsdp_(Moores_Creek_or_the_Topsail_test_range_buildings)
 skip nc:93000911 20270102T065703 63ae onatlas added_in_data_pender_nc_xsdp_(Moores_Creek_or_the_Topsail_test_range_buildings)
+skip nc:86003649 20270102T065706 63ae onatlas added_in_data_pender_nc_xsdp_(Moores_Creek_or_the_Topsail_test_range_buildings)
