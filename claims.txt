@@ -3696,3 +3696,4 @@ skip nc:72000987 20270102T033558 f3a7 gone Wikipedia_says_the_bridge_has_been_de
 skip nc:78001970 20270102T033602 f3a7 gone Wikipedia_and_the_state_survey_(NRD)_say_the_mill_is_demolished;_a_powerhouse_may_remain,_kept_as_a_lead
 nc:cumberland 20270102T033636 4c70
 skip nc:76001312 20270102T033745 d622 gone burned;_the_state_survey_marks_Longwood_gone
+skip nc:100002047 20270102T033748 d622 notwanted Caswell_County_Training_School:_the_listed_building_is_a_plain_flat-roofed_school_of_1949-1951
