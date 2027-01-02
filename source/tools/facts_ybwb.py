@@ -9,5 +9,5 @@ FACTS={
  'old-presbyterian-church-iuka':{'material':('wood; stone', 'State inventory record and its 2009 photographs: a frame building on a stone base')},
  'reid-house-iuka':{'material':('wood', 'National Register form: a frame cottage')},
  'tishomingo-school-stone-buildings':{'material':('stone', 'State inventory records: stone buildings')},
- 'tishomingo-state-park-ccc':{'stars':('4', 'The state inventory, the National Register form and survey of the park, read December 27, 2026: a long zig-zag CCC footbridge over a rocky creek, among stone CCC buildings and sandstone outcrops.')},
+ 'tishomingo-state-park-ccc':{'stars':('2', 'the owner, on the rating page, 2027-01-01')},
 }
