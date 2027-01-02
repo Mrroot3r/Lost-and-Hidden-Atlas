@@ -3814,3 +3814,4 @@ nc:greene 20270102T064948 2d66
 nc:jones 20270102T065019 09b1
 nc:polk 20270102T065119 9268
 skip nc:16000562 20270102T065153 17cc notwanted 1961_to_1970_Modernist_campus_(A.G._Odell),_not_wanted
+skip nc:93000910 20270102T065422 63ae onatlas topsail-control-tower_(behind_the_switch)
