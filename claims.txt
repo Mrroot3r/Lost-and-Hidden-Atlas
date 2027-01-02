@@ -4107,3 +4107,4 @@ released 20270102T124453 fbf8
 ky:harrison 20270102T140325 d862
 ky:shelby 20270102T140904 3b38
 skip ky:74000881 20270102T141224 d862 gone Wikipedia:_Monticello_no_longer_exists,_only_its_carriage_house_survives
+skip ky:05001316 20270102T141229 d862 gone gardenstogables.com:_torn_down_in_2018;_Kentucky_leaf-off_aerial_shows_rubble_at_the_survey_point
