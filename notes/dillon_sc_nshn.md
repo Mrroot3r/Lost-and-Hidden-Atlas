@@ -2,16 +2,15 @@
 state: South Carolina
 region: sc
 date: 2027-01-02
-places: 18
+places: 19
 file: data_dillon_sc_nshn.py
 
 ## What this batch is
-Eighteen places in Dillon County (Dillon, Latta, Little Rock, Hamer, Oak Grove). Sources: National Register forms (tools/form.py), HMDB marker pages, the state tourism site's Dillon article, and the state survey layer to find points. Pins checked on the aerials; the cotton press also on the April 2023 and May 2025 USDA pictures. NOT checked: on the ground, interiors, most service and opening times, and current use of several downtown buildings. Catfish Creek's aerial is from 2020, and so are the Latta ones. The theatre pin is the street address point (prec site).
+Nineteen places in Dillon County (Dillon, Latta, Little Rock, Hamer, Oak Grove). Sources: National Register forms (tools/form.py), HMDB marker pages, the state tourism site's Dillon article, and the state survey layer to find points. Pins checked on the aerials; the cotton press also on the April 2023 and May 2025 USDA pictures. NOT checked: on the ground, interiors, most service and opening times, and current use of several downtown buildings. Catfish Creek's aerial is from 2020, and so are the Latta ones. The McMillan House is falling in from the back (April 2025 USDA picture) and is written up as a ruin; what is left today was not checked. The theatre pin is the street address point (prec site).
 
 ## Leads
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
-| McMillan House | 206 Marion St, Latta, SC (34.33707, -79.43466) | Register 84002042, Second Empire house of about 1890 | The April 2025 USDA picture shows the back of the house partly down with rubble; whether it still stands is not known |
 | Smith Barn | near Floydale, SC (34.34214, -79.25289) | Register 84000568, hewn-timber tobacco barn of 1942 by J. L. King | The map point is an open field on the 2023 picture |
 | Meekins Barn | west side of road 17-22 near SC 9, Floydale, SC (34.37355, -79.26730) | Register 84003815, five-room log tobacco barn, before 1935 | Could not tell it from the farm sheds on the aerial |
 | Joel Allen House | 1/4 mile east of the marker at Centerville Rd and Skillet Rd (34.41160, -79.49270) | Register 74001848, farmhouse of 1857 by Solomon Sanderson; HMDB marker 17839 | No house seen at the Register point or a quarter mile east |

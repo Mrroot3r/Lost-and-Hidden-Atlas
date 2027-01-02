@@ -4,7 +4,7 @@
 from data_b import N
 from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
 def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
-BATCH={'key':'dillon_sc_nshn','label':'South Carolina: Dillon County','added':'2027-01-02 12:44'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_dillon_sc_nshn
+BATCH={'key':'dillon_sc_nshn','label':'South Carolina: Dillon County','added':'2027-01-02 12:59'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_dillon_sc_nshn
 PLACES=[
 N('early-cotton-press-oak-grove','The Early Cotton Press','Oak Grove','sc',
   'farm','standing', 34.33807,-79.52363,'exact', 'view','drive', '','1798',
@@ -150,6 +150,14 @@ N('latta-downtown-latta','Latta Main Street','Latta','sc',
   'Public sidewalks; the buildings are private businesses. The descriptions date from the 1998 nomination.',
   [L('National Register record and nomination form','https://npgallery.nps.gov/AssetDetail/NRIS/98000555'), L('HMDB: Latta\'s Railroad Story marker','https://www.hmdb.org/m.asp?m=46255')],
   stars=2, brick='?'),
+N('mcmillan-house-latta','McMillan House','Latta','sc',
+  'house','ruins', 34.33702,-79.43458,'exact', 'view','drive', '','c. 1890',
+  'A Second Empire house built about 1890, the home of S. A. McMillan, one of the early businessmen of Latta. The Register form calls it the only example of the style in the town.',
+  'Two and a half stories of weatherboarded wood with a mansard roof over the front, dormers with round-arched windows and a porch with turned posts and spindle work. It is coming down: on the April 17, 2025 aerial picture the front roof was still up but the back of the house had fallen, with rubble in the yard. The photo on the Wikipedia page is older, from December 2012. What is left today is not known.',
+  'A mansard-roofed house of about 1890, falling in from the back.',
+  'A private property: look from the street only, and stay well away from the fallen part. It is on Marion Street.',
+  [W('McMillan House (Latta, South Carolina)'), L('National Register record and nomination form','https://npgallery.nps.gov/AssetDetail/NRIS/84002042')],
+  stars=2, brick='?'),
 ]
 PIN_NOTES={
  'early-cotton-press-oak-grove':'The pin is on the press, which shows with its two booms on the April 2023 and May 2025 aerial pictures; the county marker is a few yards off.',
@@ -170,4 +178,5 @@ PIN_NOTES={
  'latta-baptist-church-latta':'The address point, on the church whose cupola shows on the aerial.',
  'edwards-house-latta':'The pin is on the house beside the county museum, between it and Edwards Street.',
  'latta-downtown-latta':'The pin is on the East Main Street block near number 110.',
+ 'mcmillan-house-latta':'The pin is on the part of the roof still standing on the April 2025 aerial picture.',
 }
