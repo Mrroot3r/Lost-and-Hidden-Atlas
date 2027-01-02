@@ -19,7 +19,6 @@ Not checked: service times at Christ Church, Raleigh; opening days at Hayes, whi
 
 | Name | Town, State | What is known | What is missing |
 |---|---|---|---|
-| Hinton Rowan Helper House | Mocksville, North Carolina | Landmark of 1973 (Register 73001336): a house of a story and a half with a log core and later frame additions, set back on the north side of US 64 west of town, where the author of The Impending Crisis of the South spent his first twenty years; the state marker (35.90528, -80.60143) says he was born 150 yards north | Which roof it is. Two houses stand on the lane north of the marker, near 35.90704, -80.60186 and 35.90662, -80.60132, and the Landmark form's own point falls 270 m west, in a field. Needs a dated picture or somebody on US 64 |
 | Salem Tavern | Winston-Salem, North Carolina | A Landmark of its own; the Atlas has only its smokehouse foundation, and the new Old Salem entry names it | An entry of its own, if one is wanted |
 
 ## Tips
