@@ -4237,3 +4237,4 @@ ky:bullitt 20270102T173230 1334
 released 20270102T163208 eb3e
 ky:breckinridge 20270102T173750 88e7
 ky:meade 20270102T174044 db6b
+skip ky:80001539 20270102T174225 2987 gone Barrett_House:_Wikimedia_photo_by_Nyttend_shows_the_empty_lot_at_South_and_Caldwell_Streets
