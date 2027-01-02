@@ -3820,3 +3820,4 @@ skip nc:93000911 20270102T065703 63ae onatlas added_in_data_pender_nc_xsdp_(Moor
 skip nc:86003649 20270102T065706 63ae onatlas added_in_data_pender_nc_xsdp_(Moores_Creek_or_the_Topsail_test_range_buildings)
 released 20270102T061400 c786
 released 20270102T060300 17cc
+skip nc:84002310 20270102T070615 8e6e gone state_survey_GA0004_marks_it_gone_and_the_Register_list_says_a_tornado_destroyed_it_in_1984
