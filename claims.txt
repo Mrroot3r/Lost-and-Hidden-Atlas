@@ -4086,3 +4086,4 @@ skip ky:83002858 20270102T133312 edfc gone Seaman_Sisters'_House,_Falmouth:_a_20
 skip ky:83002859 20270102T133316 edfc gone Sheehan_House,_Falmouth:_listed_as_moved_or_demolished_by_2013;_no_building_identified
 released 20270102T123437 4f0e
 ky:mercer 20270102T133340 970a
+released 20270102T130133 9ef2
