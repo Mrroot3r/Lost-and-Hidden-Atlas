@@ -3767,3 +3767,4 @@ skip nc:80002848 20270102T054058 f1e1 gone state_architectural_survey_marks_Mulb
 skip nc:83001891 20270102T054103 f1e1 gone state_architectural_survey_marks_Myrick-Yeates-Vaughan_House_gone_(status_NRD)
 released 20270102T044920 f1e1
 nc:bladen 20270102T054527 71e4
+skip nc:100004323 20270102T054646 b49e notwanted Sanford_Tobacco_redrying_warehouse:_built_1947_to_1965,_an_ordinary_post-war_brick_warehouse
