@@ -40,7 +40,9 @@ jobs:
     # Ubuntu's own packages (actions/runner-images issue 15501), the test browser's fonts could not be installed, and a
     # finished pull request sat open. Move to a newer image on purpose, with a full run (source/tools/workflow_test.py).
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # 120 since January 2, 2027: the run had grown to 110 sections and about 70 minutes, and with a slow start (18 minutes before the
+    # first test, on a day the old-map step used its whole budget) it was cut off at 90 with nothing failing (pull request 3677).
+    timeout-minutes: 120
     permissions:
       contents: read
     steps:
