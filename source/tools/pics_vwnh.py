@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'burch-mathis-house-jonesville':('', '2027-01-02', 'only a river view from the bridge', 3),
+ 'butner-mill-east-bend':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cedar-hill-ame-zion-church-enon':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'charles-a-hall-house-smithtown':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'conrad-gladstone-house-enon':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'davis-brothers-store-east-bend':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Davis_Brothers_Store.jpg/960px-Davis_Brothers_Store.jpg', 900, 654, 'G Keith Hall', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Davis_Brothers_Store.jpg', '2027-01-02', 'pin'),
+ 'deep-creek-primitive-baptist-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'durrett-jarratt-house-enon':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'foot-laugenhour-steelman-house-footville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'frank-reece-house-center':('', '2027-01-02', 'only name matches from other places', 3),
+ 'glenwood-enon':('https://upload.wikimedia.org/wikipedia/commons/f/f7/Glenwood_%282%29.png', 900, 581, 'CRob2000', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Glenwood_(2).png', '2027-01-02', 'pin'),
+ 'holcomb-carter-house-yadkinville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'huntsville-methodist-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'james-a-smitherman-house-east-bend':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'macedonia-methodist-church-east-bend':('', '2027-01-02', 'only name matches from other places', 3),
+ 'miles-shore-house-marler':('', '2027-01-02', 'only name matches from other places', 3),
+ 'nebo-fire-lookout-tower':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'richmond-hill-law-school-east-bend':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Richmond_Hill_Law_School.jpg/960px-Richmond_Hill_Law_School.jpg', 900, 654, 'G Keith Hall', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Richmond_Hill_Law_School.jpg', '2027-01-02', 'pin'),
+ 'second-yadkin-county-jail-yadkinville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/2nd_Yadkin_County_Jail.jpg/960px-2nd_Yadkin_County_Jail.jpg', 900, 537, 'G Keith Hall', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:2nd_Yadkin_County_Jail.jpg', '2027-01-02', 'pin'),
+ 'the-white-house-huntsville':('', '2027-01-02', 'name matches are other places', 3),
+ 'windsors-crossroads-school':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
