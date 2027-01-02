@@ -14,5 +14,5 @@ python3 tools/padus.py                                # public-land status at ea
 python3 tools/leads.py | cut -c1-80                   # leads layer, if the raw download is present
 python3 tools/walls.py | cut -c1-110                  # the stone-walls layer, from lidar/walls/ (no network)
 python3 tools/make.py                                 # writes dist/web (the hosted site) and the single-file copy
-python3 tools/export.py                               # CSV and KML
+python3 tools/export.py                               # the places as files: CSV, KML and GeoJSON (tools/export_publish.py puts them on the "data" release)
 node -e "const fs=require('fs'); new Function(fs.readFileSync('src/app.js','utf8')); console.log('syntax ok')"

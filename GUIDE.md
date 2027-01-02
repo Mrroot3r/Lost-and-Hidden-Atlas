@@ -85,6 +85,14 @@ Map layers come from public services, chosen per state. `regionOf()` in `app.js`
 - **One host instead.** The page reads the shelves' address from `"url"`, so moving is a matter of copying every shelf's `topo/` folder to the new host, with an `index.json` as `shelve.py` writes it, and changing `"url"` and `"n"` (for one host: `"n"` at 1, with `{n}` kept somewhere in the address, such as a folder named `maps-1`). To bring the pictures home instead, copy them back into `topo/` and set `"n"` to 0.
 - An Android app built before this change asks the Atlas's own folder, so it will not find an old map that has moved, for a place it has not opened before. Updating the app fixes it.
 
+**The places as files (the "data" release).** The owner, January 2, 2027: "I want the data to be there forever ... I want to put that in a link in any video that I have that uses it ... Automatically publishing it is a great idea." Every build writes three files of every place on the map (`tools/export.py`, test `tools/export_test.py`): a spreadsheet (`.csv`), a map file (`.kml`) and GeoJSON, with a note about them. After a site build is published, `site.yml` runs `tools/export_publish.py`, which puts them on the release tagged `data`, so each has one address that never changes: `https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/download/data/lost-hidden-atlas-places.csv` (`.kml`, `.geojson`). They are not in the repository or on the published site: 210 MB more there would bring back the size limit the shelves were made for.
+
+- **The release is never GitHub's "latest" release.** The Android app asks GitHub for the latest release to learn whether a newer app is out; if that were the data release, nobody would be offered an update. It is made with `make_latest=false`, every change to it says so again, and each run ends by asking which release is the latest and making the newest app build the latest again if it is not. Never edit the release by hand with "Set as the latest release" ticked.
+- **A link does not break.** The new files go up under a second name; only when all three are up is each old one taken away and the new one given its name. A file that will not go up leaves the old three where they were.
+- **About once a day.** The files are replaced when the ones there are older than `ATLAS_EXPORT_HOURS` (20), not after each of a day's many builds. The step may fail without failing the build (`continue-on-error`); it then shows a warning on the run, and the next build tries again. Test: `tools/export_publish_test.py`, against a pretend GitHub.
+- **What is in them:** what the page's data holds about each place, in words (the spreadsheet) or as short keys with a legend (GeoJSON), and a link to the place. Not in them: places taken off the map, the unchecked leads, pictures, the day a reader sent a place in, and the drive times from four cities near Albany that the first spreadsheet carried. A new recorded fact is added in `props()` and `COLS` in `export.py`, with a line in the test.
+- A cloud session cannot make or change a release (GitHub answers 403 for this kind of session): only the workflow can.
+
 **If the push is refused.** A cloud session's built-in GitHub login is often read-only or expired, and `git push` fails with a 401 or 403 or "invalid credentials". Do not retry and do not look for another login. Attach the repository to the session with write access first (in Claude: the `add_repo` tool with `access: "push"`, then `register_repo_root`), then push again. If attaching is declined, stop and tell the owner; never paste a token into a file or a command.
 
 **Undoing a change.** Each merged pull request is one commit of sources; reverting it and letting the `site` workflow build again restores the previous site.
@@ -125,7 +133,7 @@ gh api repos/mrroot3r/Lost-and-Hidden-Atlas/pulls -f title="..." -f head=my-bran
 
 Needs Python 3 with `requests`; `Pillow` and `rasterio` for old-map crops and pin checks; `shapely` only for rebuilding lines; Node with Playwright for tests.
 
-What `all.sh` runs, in order: `build_sites.py` (merge place lists) → `drive.py` (drive times) → `padus.py` (public-land status per pin) → `leads.py` → `make.py` (assemble the site) → `export.py` (CSV and KML).
+What `all.sh` runs, in order: `build_sites.py` (merge place lists) → `drive.py` (drive times) → `padus.py` (public-land status per pin) → `leads.py` → `make.py` (assemble the site) → `export.py` (the places as files: CSV, KML and GeoJSON).
 
 Run only when needed:
 

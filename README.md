@@ -82,6 +82,16 @@ A lead is not a checked place: it is a dot somebody mapped or a name from an old
 
 Notes, progress, field logs and added places are saved in the visitor's own browser. Nothing is uploaded here.
 
+## Take the data
+
+Every place on the Atlas is also given away as three files, replaced about once a day at addresses that stay the same:
+
+- [Spreadsheet (CSV)](https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/download/data/lost-hidden-atlas-places.csv): one row for each place. Opens in Excel, Google Sheets, LibreOffice.
+- [Map file (KML)](https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/download/data/lost-hidden-atlas-places.kml): a pin for each place. Opens in Google Earth and most map apps.
+- [GeoJSON](https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/download/data/lost-hidden-atlas-places.geojson): the same facts for a program or a GIS.
+
+What is in them, and how many places, is on [the release page](https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/releases/tag/data). They are free to use with credit (see Licence below). Each place keeps its `Id` for good.
+
 ## Helping out
 
 New places, corrected pins and field reports are welcome. **You do not need to know GitHub:** in the Atlas, "I was here" on a place page and "+ Add" each end in a "Send to the public Atlas" button, and the [Suggest a place](https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/issues/new?template=lead.yml) and [Report a visit](https://github.com/Mrroot3r/Lost-and-Hidden-Atlas/issues/new?template=visit.yml) forms do the same from here. A name and a spot are enough; what you send is checked before the map changes, and it is public. `GUIDE.md` explains the place format and the research rules that keep the map trustworthy. Changes come in as pull requests; nothing is pushed straight to `main`, because merging publishes the site.
