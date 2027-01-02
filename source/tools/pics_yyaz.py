@@ -22,6 +22,7 @@ PICS={
  'shelby-cotton-mill':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Shelby_Cotton_Mill.jpg/960px-Shelby_Cotton_Mill.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Shelby_Cotton_Mill.jpg', '2027-01-02', 'pin+name'),
  'southern-railway-depot-kings-mountain':('', '2027-01-02', 'no candidate shows this building', 3),
  'southern-railway-freight-depot-shelby':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'stamey-company-store-fallston':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Fallston-Stamey-Company-Store-nc2.jpg/960px-Fallston-Stamey-Company-Store-nc2.jpg', 900, 600, 'Brian Stansberry', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Fallston-Stamey-Company-Store-nc2.jpg', '2027-01-02', 'name'),
  'summers-house-kings-mountain':('', '2027-01-02', 'no candidate shows this building', 3),
  'webbley-shelby':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Webbley_%28O._Max_Gardner_House%29_-_Shelby%2C_NC.jpg/960px-Webbley_%28O._Max_Gardner_House%29_-_Shelby%2C_NC.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Webbley_(O._Max_Gardner_House)_-_Shelby,_NC.jpg', '2027-01-02', 'pin+name'),
 }

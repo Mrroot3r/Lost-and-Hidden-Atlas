@@ -3,7 +3,7 @@
 from data_b import N
 from data_ma import W          # W('Article title') makes a Wikipedia link; give it the title as it is written
 def L(t,u): return [t,u]       # L('Whose page: what it is','https://...') makes any other link
-BATCH={'key':'cleveland_nc_yyaz','label':'North Carolina: Cleveland County','added':'2027-01-02 03:12'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_cleveland_nc_yyaz
+BATCH={'key':'cleveland_nc_yyaz','label':'North Carolina: Cleveland County','added':'2027-01-02 03:22'}      # added is UTC, from the clock. Before publishing:  python3 tools/new_batch.py --now data_cleveland_nc_yyaz
 PLACES=[
 N('bankers-house-shelby',
   'The Banker’s House','Shelby','nc',
@@ -299,8 +299,22 @@ N('george-sperling-house',
   [L('National Register of Historic Places: the record','https://npgallery.nps.gov/AssetDetail/NRIS/01001425'),
    L('North Carolina Historic Preservation Office: National Register nomination','https://files.nc.gov/ncdcr/nr/CL0510.pdf')],
   stars=3,brick='no',bcol='buff',builder='Augustus Branton',archw='The National Register nomination.'),
+N('stamey-company-store-fallston',
+  'Stamey Company Store','Fallston','nc',
+  'shop','standing',
+  35.42808,-81.50118,'exact',
+  'view','drive',
+  '','1927',
+  'Built in 1927 as the Stamey brothers’ store at the Fallston crossroads. The National Register nomination calls it the town’s most finely finished early store building.',
+  'A tall two-story brick store facing NC 18, with a stepped parapet, three wide upstairs windows, a painted sign reading “Stamey Stores Inc.” and long shop windows. The nomination describes a mezzanine and a grand central staircase inside.',
+  'A country department store with its name still across the front.',
+  'Private building at the southeast corner of NC 18 and NC 182. Look from the sidewalk; whether it is open was not checked.',
+  [L('National Register of Historic Places: the record','https://npgallery.nps.gov/AssetDetail/NRIS/100003294'),
+   L('North Carolina Historic Preservation Office: National Register nomination','https://files.nc.gov/ncdcr/nr/CL0390.pdf')],
+  stars=2,brick='yes'),
 ]
 PIN_NOTES={
+'stamey-company-store-fallston':'Set on the roof on the state’s aerial photograph, southeast of the crossroads. The state survey point lies west of the road, on a different property.',
 'bankers-house-shelby':'Set at the point in the North Carolina architectural survey and checked against aerial photographs.',
 'webbley-shelby':'Set at the point in the North Carolina architectural survey and checked against aerial photographs.',
 'mcbrayer-house-shelby':'Set at the point in the North Carolina architectural survey and checked against aerial photographs.',
