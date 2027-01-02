@@ -4261,3 +4261,4 @@ skip ky:84001502 20270102T180456 822b gone A_store_and_parking_lot_stand_at_the_
 skip ky:84001525 20270102T180500 822b gone Bare_field_at_the_survey_point_on_recent_aerial_pictures
 skip ky:84001496 20270102T180504 822b gone Pasture_on_recent_aerial_pictures
 skip ky:85000917 20270102T180509 822b gone Open_field_on_recent_aerial_pictures
+skip ky:84001506 20270102T180513 822b gone Not_standing_on_recent_aerial_pictures
