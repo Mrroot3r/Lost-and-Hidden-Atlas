@@ -1,0 +1,28 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bank-of-jones-county-trenton-nc':('', '2027-01-02', 'cannot tell which building in the street photo is the bank', 3),
+ 'benjamin-best-house-greene-county-nc':('', '2027-01-02', 'only book scans', 3),
+ 'brock-mill-trenton-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Brock_Mill%2C_Trenton%2C_North_Carolina.jpg/960px-Brock_Mill%2C_Trenton%2C_North_Carolina.jpg', 900, 675, 'Willthacheerleader18', 'CC0', 'https://commons.wikimedia.org/wiki/File:Brock_Mill,_Trenton,_North_Carolina.jpg', '2027-01-02', 'name'),
+ 'bryan-bell-farm-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bryan-Bell_Farm.JPG/960px-Bryan-Bell_Farm.JPG', 900, 600, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bryan-Bell_Farm.JPG', '2027-01-02', 'name'),
+ 'bryan-lavender-house-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Bryan_Lavender_House.JPG/960px-Bryan_Lavender_House.JPG', 900, 600, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bryan_Lavender_House.JPG', '2027-01-02', 'pin+name'),
+ 'calvary-methodist-church-snow-hill-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'comfort-fire-lookout-tower-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'eagle-nest-jones-county-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Eagle_Nest_Farm.JPG/960px-Eagle_Nest_Farm.JPG', 900, 599, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Eagle_Nest_Farm.JPG', '2027-01-02', 'pin+name'),
+ 'edward-coward-house-ormondsville-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'foscue-plantation-house-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Foscue_Plantation_House.JPG/960px-Foscue_Plantation_House.JPG', 900, 600, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Foscue_Plantation_House.JPG', '2027-01-02', 'pin+name'),
+ 'grace-episcopal-church-trenton-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Grace_Episcopal_Church-Trenton%2C_NC.jpg/960px-Grace_Episcopal_Church-Trenton%2C_NC.jpg', 900, 601, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Grace_Episcopal_Church-Trenton,_NC.jpg', '2027-01-02', 'pin+name'),
+ 'hardee-house-greene-county-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'josiah-exum-house-snow-hill-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'murphrey-morrill-house-snow-hill-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pollocksville-depot-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'sanderson-house-pollocksville-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Sanderson_Farm.JPG/960px-Sanderson_Farm.JPG', 900, 599, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Sanderson_Farm.JPG', '2027-01-02', 'pin'),
+ 'snow-hill-colored-high-school-nc':('', '2027-01-02', 'only tornado damage pictures', 3),
+ 'snow-hill-fire-lookout-tower-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'snow-hill-presbyterian-church-nc':('', '2027-01-02', 'Maryland church', 3),
+ 'speight-bynum-house-walstonburg-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'st-barnabas-episcopal-church-snow-hill-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/St._Barnabas_Episcopal_Church_in_Snow_Hill%2C_North_Carolina.jpg/960px-St._Barnabas_Episcopal_Church_in_Snow_Hill%2C_North_Carolina.jpg', 900, 1200, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:St._Barnabas_Episcopal_Church_in_Snow_Hill,_North_Carolina.jpg', '2027-01-02', 'name'),
+ 'titus-carr-house-walstonburg-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'trenton-united-methodist-church-nc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Trenton_Methodist_Church%2C_Trenton%2C_NC.jpg/960px-Trenton_Methodist_Church%2C_Trenton%2C_NC.jpg', 900, 1200, 'Gerry Dincher', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Trenton_Methodist_Church,_Trenton,_NC.jpg', '2027-01-02', 'pin+name'),
+ 'zachariah-school-greene-county-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+}
