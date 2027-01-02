@@ -4151,3 +4151,4 @@ skip ky:84002016 20270102T150524 3b38 gone Commons_picture_names_the_lot_as_the_
 skip ky:84002012 20270102T150527 3b38 gone Commons_picture_of_2026_names_it_the_Saffell_Funeral_Home_(site),_an_open_lot
 ky:jessamine 20270102T150816 0651
 skip ky:88003390 20270102T151535 6634 gone S._F._Turner_mill:_not_at_the_survey_point_on_the_2025_aerials,_and_a_Commons_photo_calls_the_spot_the_mill_site
+skip ky:88003425 20270102T151539 6634 gone Cartwright_Creek_Bridge:_leaf-off_imagery_shows_a_new_flat_deck_bridge,_no_truss
