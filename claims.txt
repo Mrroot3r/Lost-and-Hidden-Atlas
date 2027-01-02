@@ -4250,3 +4250,4 @@ skip ky:06001195 20270102T180153 ac37 nosource Part_of_the_1930s_school_was_demo
 skip ky:93000049 20270102T180240 1334 gone empty_cleared_lot_at_144_N_Bardstown_Rd_on_the_aerial_of_2026-02-13
 skip ky:100011306 20270102T180246 1334 notwanted band_camp_begun_1959-60,_later_than_the_line
 skip ky:16000014 20270102T180413 df66 gone Stidger_House:_no_house_on_2025-09_Esri_picture_or_the_Kentucky_leaf-off_imagery,_only_bare_ground
+skip ky:92000297 20270102T180417 df66 gone Perry_Shelburne_House:_empty_lot_on_2025-09_Esri_picture
