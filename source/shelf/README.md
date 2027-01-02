@@ -14,7 +14,7 @@ that holds it. This shelf's number is the end of its name.
 |---|---|
 | `topo/<place id>.webp` | The pictures |
 | `index.json` | Which pictures this shelf holds, with a stamp of each one's content. The Atlas's build reads it |
-| `shelve.py`, `.github/workflows/shelve.yml` | The shelf's whole work: every hour it looks at the Atlas's repository, takes the new pictures that belong here, and publishes itself. No password or key is involved |
+| `shelve.py`, `.github/workflows/shelve.yml` | The shelf's whole work: on a schedule (about every hour; GitHub often starts a scheduled job hours late, and nothing depends on the hour) it looks at the Atlas's repository, takes the new pictures that belong here, and publishes itself. No password or key is involved |
 
 Which shelf a picture belongs on is worked out from the place's id, so the shelves need no list and cannot disagree. A shelf
 never throws a picture away.

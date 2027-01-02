@@ -71,13 +71,15 @@ const { chromium } = require('playwright');
 
   // ---- 4. a search keeps its own order, and inside it the order chosen ----
   // After typing in the search box the test lets go of it, as a reader puts the keyboard away: on a phone the list has the whole screen while the box has the keyboard (searchStart in app.js), and the map cannot be touched.
-  await setF('#sort','stars','change'); await p.fill('#q','castle'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); v=await vis();
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  await setF('#sort','stars','change'); await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q','castle'); await p.evaluate(()=>document.querySelector('#q').blur()); await p.waitForTimeout(900); v=await vis();
   const hit=v.filter(x=>x.n.indexOf('castle')>=0), firstMiss=v.findIndex(x=>x.n.indexOf('castle')<0);
   ok('search: places with the word in their name still come before the others',hit.length>20&&(firstMiss<0||v.slice(firstMiss).every(x=>x.n.indexOf('castle')<0)),hit.length+' of '+v.length+', first other at '+firstMiss);
   // names with the word as a word come ahead of names that only hold it inside a longer word (qTier, December 30, 2026); the stars order each group
   { const starts=x=>x.n.split(/[^a-z0-9]+/).some(t=>t.indexOf('castle')===0), w0=hit.filter(starts), w1=hit.filter(x=>!starts(x)), desc=a=>a.every((x,i)=>i===0||x.sr<=a[i-1].sr);
     ok('search: and among them the most stars come first, the word as a word ahead of the word inside another',hit[0].sr>=4&&w0.length>20&&desc(w0)&&desc(w1)&&hit.slice(0,w0.length).every(starts),w0.length+' and '+w1.length+': '+hit.slice(0,5).map(x=>x.id+' '+x.sr).join(', ')); }
-  await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await setF('#sort','time','change'); await p.waitForTimeout(700);
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q',''); await p.evaluate(()=>document.querySelector('#q').blur()); await setF('#sort','time','change'); await p.waitForTimeout(700);
   await p.evaluate(()=>{ const f=document.querySelector('#filters'); if(f&&!f.open) document.querySelector('#filt-btn').click(); }); await p.waitForTimeout(300);      // typing in the search box shut the panel (searchStart): open it again for the checks below
 
   // ---- 5. the filter ----

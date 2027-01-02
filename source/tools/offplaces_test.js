@@ -63,7 +63,9 @@ const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' 
   ok('and so is the "Outside the rule" filter', !(await chip()));
   // a search does not find one while the switch is off
   const name = await p.evaluate(async h => { const r = await fetch('data/off/' + h + '.json'); const j = await r.json(); return (j.sites || j)[0].name; }, D.off.h);
-  await p.fill('#q', name); await p.waitForTimeout(900);
+  // Before a word is typed the places' write-ups are fetched (window.__atlasNM.all()): they come in behind a search since January 2027, and the
+  // list and the map grow as they do, so a count read while they were still coming did not match what was drawn a moment later.
+  await p.evaluate(()=>window.__atlasNM.all()); await p.fill('#q', name); await p.waitForTimeout(900);
   const found = await p.evaluate(nm => window.__atlasNM.visible().filter(x => x.name === nm).length, name);
   ok('with the switch off a search for one of them by name does not find it', found === 0, name + ': ' + found);
   // a reader who had planned a stop at a place that has since come off the map: the Trip tab lists what is on the map, and its count says the same
