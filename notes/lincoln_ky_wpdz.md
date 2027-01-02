@@ -12,6 +12,7 @@ file: data_lincoln_ky_wpdz.py
 
 | Place | Where | What is known | What is missing |
 |---|---|---|---|
+| Swope mill and dam ruins | Dix River by the Swope-Dudderar House, northeast of Stanford (37.55757, -84.601 is the house) | The 1979 nomination reports ruins of the mill and dam | Nothing seen on 2025 aerials or laser pictures; needs a look on the ground |
 | Arcadia | Lincoln County, KY | Register listing: 1836 portico house of Isaac Shelby Jr. | Only modern-looking buildings seen at its point |
 | Abraham Miller log house | Lincoln County, KY | Register listing | Woods at the point, no building seen |
 | Hoffman House | north of Stanford, KY | Stone house, c.1850; form puts it 3/10 mile east of US 27 on Gilberts Creek | The listing's point falls by a subdivision; house not found |
