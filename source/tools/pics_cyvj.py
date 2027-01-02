@@ -1,0 +1,24 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'cundiff-house-siloam':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dobbins-mill-surry':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'downtown-pilot-mountain':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Downtown_Pilot_Mountain%2C_North_Carolina.jpg/960px-Downtown_Pilot_Mountain%2C_North_Carolina.jpg', 900, 574, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Downtown_Pilot_Mountain,_North_Carolina.jpg', '2027-01-02', 'name'),
+ 'edgar-harvey-hennis-house-mount-airy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Edgar_Harvey_Hennis_House.jpg/960px-Edgar_Harvey_Hennis_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Edgar_Harvey_Hennis_House.jpg', '2027-01-02', 'pin+name'),
+ 'first-baptist-church-mount-airy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/First_Baptist_Church_714_North_Main_Street_downtown_Mount_Airy_NC.jpg/960px-First_Baptist_Church_714_North_Main_Street_downtown_Mount_Airy_NC.jpg', 900, 572, 'UNC Libraries Commons', 'CC0', 'https://commons.wikimedia.org/wiki/File:First_Baptist_Church_714_North_Main_Street_downtown_Mount_Airy_NC.jpg', '2027-01-02', 'name'),
+ 'first-presbyterian-church-mount-airy':('', '2027-01-02', 'only another house offered', 3),
+ 'friends-meeting-house-mount-airy':('', '2027-01-02', 'only another house offered', 3),
+ 'haystack-farm-mount-airy':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'horne-creek-farm-pinnacle':('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Hauser_Farmhouse_with_washhouse.jpg/960px-Hauser_Farmhouse_with_washhouse.jpg', 900, 603, 'Wilson59604', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Hauser_Farmhouse_with_washhouse.jpg', '2027-01-02', 'loose'),
+ 'hugh-chatham-memorial-hospital-elkin':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hugh_Chatham_Memorial_Hospital_%28former%29.jpg/960px-Hugh_Chatham_Memorial_Hospital_%28former%29.jpg', 900, 564, 'G Keith Hall', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Hugh_Chatham_Memorial_Hospital_(former).jpg', '2027-01-02', 'pin+name'),
+ 'joe-layne-mill-surry':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'marion-brothers-store-siloam':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Marion_Bros_Store_95a_10-2-14.jpg/960px-Marion_Bros_Store_95a_10-2-14.jpg', 900, 600, 'Kathryn Meyer', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Marion_Bros_Store_95a_10-2-14.jpg', '2027-01-02', 'far'),
+ 'merritt-building-mount-airy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Merritt_Building.jpg/960px-Merritt_Building.jpg', 900, 506, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Merritt_Building.jpg', '2027-01-02', 'name'),
+ 'passenger-station-mount-airy':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'post-office-mount-airy-1932':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/United_States_Post_Office_-_Mount_Airy.jpg/960px-United_States_Post_Office_-_Mount_Airy.jpg', 900, 506, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:United_States_Post_Office_-_Mount_Airy.jpg', '2027-01-02', 'name'),
+ 'samuel-josiah-atkinson-house-siloam':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Samuel_Josiah_Atkinson_House_01.jpg/960px-Samuel_Josiah_Atkinson_House_01.jpg', 900, 600, 'Kathryn Meyer', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Samuel_Josiah_Atkinson_House_01.jpg', '2027-01-02', 'category'),
+ 'wf-carter-house-mount-airy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/W.F._Carter_House_from_east.jpg/960px-W.F._Carter_House_from_east.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:W.F._Carter_House_from_east.jpg', '2027-01-02', 'pin+name'),
+ 'white-plains-baptist-church-mount-airy':('', '2027-01-02', 'only unrelated war memorial pictures', 3),
+ 'william-alfred-moore-house-mount-airy':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/William_Alfred_Moore_House.jpg/960px-William_Alfred_Moore_House.jpg', 900, 541, 'Dmw002', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:William_Alfred_Moore_House.jpg', '2027-01-02', 'pin+name'),
+ 'william-carter-house-mount-airy':('', '2027-01-02', 'only pictures of other people named Carter', 3),
+}
