@@ -134,17 +134,65 @@ def topo(env,old=None):
     try: r=subprocess.run([sys.executable,os.path.join(HERE,'topo_all.py'),'--missing'],cwd=T,env=e,capture_output=True,text=True,timeout=100); out=r.stdout+r.stderr; rc=r.returncode
     except subprocess.TimeoutExpired: out='STILL RUNNING AFTER 100 s'; rc=-1
     took=time.time()-t; rd=lambda f:json.load(open(T+'/build/topo/'+f)) if os.path.exists(T+'/build/topo/'+f) else None
+    topo.kept=sorted(os.listdir(T+'/cache/topo')) if os.path.isdir(T+'/cache/topo') else []      # the maps still on disk when the step ended
     m,n=rd('meta.json'),rd('none.json'); shutil.rmtree(T,ignore_errors=True); return rc,out,took,m,n
-rc,out,took,M,N=topo({'ATLAS_TNM_URL':DEAD+'/products','ATLAS_TOPO_BUDGET':'5'},old=['topo-place-0','topo-place-7'])
+# (The three cases below are about the map-list service, which since January 2027 is asked only when the Survey's own list file
+# cannot be had: ATLAS_HTMC_URL is left empty in them. The cases after them are about the list file.)
+rc,out,took,M,N=topo({'ATLAS_HTMC_URL':'','ATLAS_TNM_URL':DEAD+'/products','ATLAS_TOPO_BUDGET':'5'},old=['topo-place-0','topo-place-7'])
 ok('topo_all.py with a map list that never answers stops asking when its budget is spent, and ends well',rc==0 and took<40,'%.0f s, exit %s: %s'%(took,rc,out[-200:]))
 ok('it says how many places it did not get to, and that the next build asks again',bool(re.search(r'\b[1-6] place',out)) and 'next build' in out,out[-240:])
 ok('the crops already on file are all kept, the last place\'s too, though the step stopped before reaching it',M=={'topo-place-0':KEPT,'topo-place-7':KEPT},M)
 ok('nothing is remembered as "no old map" for a place whose question got no answer',not N,N)
-G.hits=0; rc,out,took,M,N=topo({'ATLAS_TNM_URL':LIST+'/gone','ATLAS_TOPO_BUDGET':'0'})
+G.hits=0; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':'','ATLAS_TNM_URL':LIST+'/gone','ATLAS_TOPO_BUDGET':'0'})
 ok('a list that answers 504 at once: after three places in a row it stops asking, budget or no budget',rc==0 and 0<G.hits<=12 and took<60,'%d questions in %.0f s, exit %s: %s'%(G.hits,took,rc,out[-160:]))
 ok('and says so','next build' in out and not N,out[-200:])
-G.hits=0; rc,out,took,M,N=topo({'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
+G.hits=0; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':'','ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
 ok('a list that answers, with no map for the spot: every place is asked about once and remembered, so it is not asked again',rc==0 and G.hits==8 and len(N or {})==8,'%d questions, %s remembered: %s'%(G.hits,len(N or {}),out[-120:]))
+
+# The Survey's own list of its historical maps, one file (historicaltopo.zip, 17 MB, renewed daily). On January 2, 2027 the map-list
+# service answered 504 after half a minute for most questions: a site build got about 12 old maps out of its ten minutes, 1,100 new
+# places were waiting, and every build took 15 to 20 minutes. topo_all.py now reads the list file once a run and finds a place's
+# maps in it by their corners; the service is asked only when the file cannot be had. A small list stands in for it here: two maps
+# that cover the first four places (1903 at 1:62,500 and 1950 at 1:24,000), one at 1:250,000 that covers them all and is too
+# coarse to use, and nothing else for the last four.
+import zipfile, csv as _csv, io as _io
+def listfile(rows):
+    d=tempfile.mkdtemp(); p=os.path.join(d,'historicaltopo.zip'); b=_io.StringIO(); w=_csv.writer(b)
+    w.writerow(['scan_id','map_name','primary_state','westbc','eastbc','northbc','southbc','date_on_map','map_scale','geotiff_url'])
+    for r in rows: w.writerow(r)
+    with zipfile.ZipFile(p,'w') as z: z.writestr('historicaltopo_readme.txt','about'); z.writestr('historicaltopo.csv',b.getvalue())
+    return 'file://'+p
+class H(BaseHTTPRequestHandler):
+    asked=[]
+    def log_message(self,*a): pass
+    def do_GET(self):
+        H.asked.append(self.path); b=b'not a map, only something to fetch'      # the step then cannot cut a picture from it and goes on: what is checked here is which map it asked for
+        self.send_response(200); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b)
+tif=HTTPServer(('127.0.0.1',0),H); threading.Thread(target=tif.serve_forever,daemon=True).start(); TIF='http://127.0.0.1:%d'%tif.server_address[1]
+ROWS=[['1','Troy','New York','-73.80','-73.70','42.75','42.60','1903','62500',TIF+'/GeoTIFF/NY/NY_Troy_129001_1903_62500_geo.tif'],
+      ['2','Troy South','New York','-73.80','-73.70','42.75','42.60','1950','24000',TIF+'/GeoTIFF/NY/NY_Troy%20South_129002_1950_24000_geo.tif'],
+      ['3','Albany','New York','-74.00','-72.00','43.00','42.00','1947','250000',TIF+'/GeoTIFF/NY/NY_Albany_129003_1947_250000_geo.tif'],
+      ['4','No Picture','New York','-73.80','-73.70','42.75','42.60','1899','62500','']]
+TP2=[dict(id='list-place-%d'%i,name='List place %d'%i,lat=42.65+i*0.02,lon=-73.75-i*0.02,st='standing',cat='industry',tags=[],prec='exact') for i in range(8)]      # the first three are inside the two maps' corners, the other five outside
+_TP=TP; TP=TP2
+G.hits=0; H.asked=[]; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':listfile(ROWS),'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
+ok('with the Survey\'s list file the map-list service is asked nothing',rc==0 and G.hits==0,'%d questions, exit %s: %s'%(G.hits,rc,out[-200:]))
+ok('a place\'s map is found in the list by its corners, and the rule picks the newest up to 1936: the 1903 sheet, not the 1950 one, and never the 1:250,000',H.asked and all('NY_Troy_129001_1903_62500_geo.tif' in a for a in H.asked),H.asked)
+ok('one map that several places share is fetched once',len(H.asked)==1,H.asked)
+ok('a place no map in the list covers is remembered as having none, and a place whose map could not be cut is not',sorted(N or {})==['list-place-%d'%i for i in range(3,8)],sorted(N or {}))
+ok('the whole step takes seconds, not a wait per place',took<30,'%.0f s'%took)
+G.hits=0; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':DEAD+'/historicaltopo.zip','ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
+ok('when the list file cannot be had, the map-list service is asked as before',rc==0 and G.hits==8 and len(N or {})==8 and took<60,'%d questions in %.0f s: %s'%(G.hits,took,out[-160:]))
+G.hits=0; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':listfile([['x','y']]),'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
+ok('a list file that cannot be read is not trusted: the service is asked, and nothing is remembered from the file',rc==0 and G.hits==8,'%d questions: %s'%(G.hits,out[-160:]))
+# The maps fetched are kept on disk for the other places of the same sheet, about 8 MB each. A build that catches up on a thousand
+# places would fill the disk, so past ATLAS_TOPO_CACHE_MB megabytes (2000 unless set) the oldest are thrown away.
+ROWS2=ROWS+[['5','Cohoes','New York','-73.90','-73.80','42.85','42.60','1898','62500',TIF+'/GeoTIFF/NY/NY_Cohoes_129005_1898_62500_geo.tif']]      # covers the places after the third
+H.asked=[]; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':listfile(ROWS2),'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60'})
+ok('two sheets were needed, and both are still on disk at the end',rc==0 and len(H.asked)==2 and len(topo.kept)==2,[H.asked,topo.kept])
+H.asked=[]; rc,out,took,M,N=topo({'ATLAS_HTMC_URL':listfile(ROWS2),'ATLAS_TNM_URL':LIST+'/products','ATLAS_TOPO_BUDGET':'60','ATLAS_TOPO_CACHE_MB':'0'})
+ok('with no room allowed for them, only the sheet in use is kept: the older one is thrown away',rc==0 and len(H.asked)==2 and topo.kept==['NY_Cohoes_129005_1898_62500_geo.tif'],[H.asked,topo.kept])
+TP=_TP
 
 # The state's Register list, which form.py's search by name sends for (a research pass, December 22, 2026: the search "fails or
 # hangs when mapservices.nps.gov answers 403", and "hangs for Alabama"). The downloader asked a refused page five times with

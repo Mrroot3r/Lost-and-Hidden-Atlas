@@ -1,0 +1,12 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'arp-church-chester':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Chester_-_Associate_Reformed_Presbyterian_Church.jpg/960px-Chester_-_Associate_Reformed_Presbyterian_Church.jpg', 900, 577, "Hamilton's Book Store", 'Public domain', 'https://commons.wikimedia.org/wiki/File:Chester_-_Associate_Reformed_Presbyterian_Church.jpg', '2027-01-02', 'name'),
+ 'bethel-methodist-church-chester':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Chester_-_Methodist_Church.jpg/960px-Chester_-_Methodist_Church.jpg', 900, 570, 'Curt Teich & Co.', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Chester_-_Methodist_Church.jpg', '2027-01-02', 'name'),
+ 'chester-city-hall-opera-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Chester_City_Hall_and_Opera_House.jpg/960px-Chester_City_Hall_and_Opera_House.jpg', 900, 676, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Chester_City_Hall_and_Opera_House.jpg', '2027-01-02', 'name'),
+ 'james-phinney-house-chester':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/James_Phinney_House_%28Cedarleaf%29.jpg/960px-James_Phinney_House_%28Cedarleaf%29.jpg', 900, 600, 'Itsbrandoyo', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:James_Phinney_House_(Cedarleaf).jpg', '2027-01-02', 'name'),
+ 'kumler-hall-brainerd-institute-chester':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Kumler_Hall.jpg/960px-Kumler_Hall.jpg', 900, 1029, 'Bill Fitzpatrick', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Kumler_Hall.jpg', '2027-01-02', 'pin'),
+ 'lando-school-lando':('', '2027-01-02', 'only an interior photograph under this name; the Wikipedia article has the outside', 3),
+ 'old-post-office-chester-sc':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Chester_-_Post_Office_01.jpg/960px-Chester_-_Post_Office_01.jpg', 900, 564, 'Asheville Post Card Co.', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Chester_-_Post_Office_01.jpg', '2027-01-02', 'loose'),
+ 'republic-mills-bank-building-great-falls':('', '2027-01-02', 'the district photograph shows a side street view, not this building', 3),
+}
