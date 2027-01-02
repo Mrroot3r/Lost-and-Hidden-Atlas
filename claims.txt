@@ -4257,3 +4257,4 @@ skip ky:93001596 20270102T180428 df66 gone Isaac_Miller_Farm:_no_farmhouse_on_20
 skip ky:92000296 20270102T180432 df66 onatlas district:_its_buildings_are_on_the_Atlas_one_by_one_(batch_spencer_ky_xcrr)
 skip ky:93001594 20270102T180435 df66 onatlas camp-branch-school-taylorsville
 skip ky:84001528 20270102T180452 822b gone A_mowed_lot_on_the_recent_leaf-off_and_satellite_pictures
+skip ky:84001502 20270102T180456 822b gone A_store_and_parking_lot_stand_at_the_site_on_recent_aerial_pictures
