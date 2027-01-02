@@ -3921,3 +3921,4 @@ sc:york 20270102T085524 8a1c
 released 20270102T080300 064b
 skip nc:76001297 20270102T085809 8e7b gone State_survey_record_AL0002_marks_the_William_Weaver_House_as_gone.
 skip nc:91001492 20270102T085814 8e7b gone State_survey_record_AL0006_says_the_Vogler_Cottage_was_demolished_in_2000.
+sc:sumter 20270102T085934 d1b7
