@@ -4130,3 +4130,4 @@ skip ky:79003599 20270102T143743 b29f gone Van_Meter_Distillery:_bare_paddock_on
 skip ky:79003577 20270102T143746 b29f gone Eubank_House:_open_pasture_at_the_survey_point_on_both_aerials
 skip ky:79003598 20270102T143749 b29f gone Tarleton_Chiles_House:_nothing_on_aerials;_Commons_has_a_photo_titled_house_site
 skip ky:79003573 20270102T143753 b29f gone Couchman_House:_only_a_tree_in_a_field_at_the_Register_point
+skip ky:79003575 20270102T143757 b29f gone Holliday_House:_nothing_standing_at_the_survey_point_on_either_aerial
