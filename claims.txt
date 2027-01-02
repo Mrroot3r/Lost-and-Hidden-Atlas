@@ -4218,3 +4218,4 @@ skip ky:79000966 20270102T165703 a4f6 gone Wikimedia_Commons_photo_is_titled_Bra
 skip ky:84001392 20270102T165708 a4f6 gone Wikimedia_Commons_photo_EvanGriffithGroceryLot.jpg_shows_an_empty_lot_where_the_grocery_stood
 released 20270102T161747 7e07
 released 20270102T161741 cab3
+ky:green 20270102T171232 822b
