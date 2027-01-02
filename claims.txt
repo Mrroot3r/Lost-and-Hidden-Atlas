@@ -3826,3 +3826,4 @@ released 20270102T061902 64ca
 nc:yancey 20270102T070820 ee7c
 skip nc:02001112 20270102T070827 3ea9 notwanted Creswell_district:_its_buildings_are_added_one_by_one_instead
 nc:pasquotank 20270102T070855 3a38
+skip nc:02001112 20270102T070933 3ea9 onatlas hopkins-hotel-creswell-nc_and_other_Creswell_places_from_the_district
