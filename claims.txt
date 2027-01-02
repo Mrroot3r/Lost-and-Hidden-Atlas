@@ -4093,3 +4093,4 @@ skip sc:100005047 20270102T133733 10bc nosource Clinton_Chapel_AME_Zion:_no_form
 ky:madison 20270102T133915 c419
 ky:woodford 20270102T133936 6d7d
 ky:boyle 20270102T134010 ac58
+risouth 20270102T134112 535a
