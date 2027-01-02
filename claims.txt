@@ -4163,3 +4163,4 @@ skip ky:89002007 20270102T153536 cf92 gone Ehlen_Livery:_demolished_and_replaced
 skip ky:98001496 20270102T153541 cf92 notwanted Stewart_House:_a_1951_Lustron_steel_ranch_house
 skip ky:02000928 20270102T153545 cf92 notwanted Henderson_Armory:_1950_poured_concrete
 ky:bath 20270102T153550 55e6
+skip ky:73000805 20270102T153714 d36c notwanted Lincoln_Heritage_House:_the_cabin_burned_in_2009_and_was_rebuilt_in_2010_(News-Enterprise_article_of_May_31,_2018,_on_touretown.com)
