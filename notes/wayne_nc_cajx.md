@@ -10,7 +10,7 @@ file: data_wayne_nc_cajx.py
 Register listings, read from the state's nomination PDFs (files.nc.gov/ncdcr/nr/WY####.pdf and
 hpo.nc.gov/nr-nominations//WY####/open); the rest are the former synagogue, St. Stephen's, City Hall, the Mount Olive
 Presbyterian Church and a Victorian Borden house. Pins are the state survey's points, checked on the February 2025 state
-aerial. 11 have a picture. Not checked: anything on the ground, interiors, present owners and uses, service times, how
+aerial. 9 have a picture. Not checked: anything on the ground, interiors, present owners and uses, service times, how
 far the Borden mill redevelopment has got, and whether Giddens still has its street clock. Which Borden owned the house at
 Walnut and George is not settled. The old Vernon plantation house is listed but demolished. The 219 MB scanned Goldsboro
 district form was not read.
