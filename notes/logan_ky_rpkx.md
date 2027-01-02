@@ -2,11 +2,11 @@
 state: Kentucky
 region: ky
 date: 2027-01-02
-places: 21
+places: 22
 file: data_logan_ky_rpkx.py
 
 ## What this batch is
-21 places in Logan County: Russellville (12), Auburn (4), South Union's 1869 Shaker Tavern, and five rural ones. Read with
+22 places in Logan County: Russellville (13), Auburn (4), South Union's 1869 Shaker Tavern, and five rural ones. Read with
 tools/form.py (the Register listings and the inventories inside the Russellville, Auburn and South Union district forms),
 Kentucky Historical Society markers, WNKY and KET pages. Survey points (`LO%`) were used for pins only, checked on the
 state's 3-inch leaf-off imagery. NOT checked: anything on the ground, interiors, whether the Southern Bank is still a
@@ -22,7 +22,6 @@ Places you read about and could not finish. One row each; delete the example row
 | Auburn Christian Church, 123 Viers St | Auburn, KY (36.86660, -86.71101) | District form: c. 1871 small frame church | Plain; left for a second batch |
 | Longview Farm House | Adairville, KY (36.72935, -86.83208) | Register form: c. 1851 I-house, 1886 porch, aluminum siding | Plain; left for a second batch |
 | Methodist Temple, First Christian Church, Governor Breathitt House, Crittenden House, Opera House | Russellville, KY | Russellville district form entries and survey points | Not written up; check the Opera House still stands (the block looks altered from the air) |
-| Confederate Monument (1910) | Russellville, KY courthouse square | Register listing 97000681 | Left out; add only if the owner wants old monuments here |
 
 ## Tips
 - The Rev. James McGready House (76000918) is gone (Wikipedia's county list), though it is still listed.

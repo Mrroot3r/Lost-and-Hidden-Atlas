@@ -114,7 +114,7 @@ N('davidson-bank-house-auburn','G. W. Davidson Bank and House','Auburn','ky','ba
   'A banker\'s whole working day within a few steps.',
   'Private property at Main Street and the public square in Auburn: look from the sidewalk.',
   [NR('82001570','G. W. Davidson House and Bank'),AD],
-  stars=3,brick='yes'),
+  stars=2,brick='yes'),
 
 N('mccutchen-meadows-auburn','McCutchen Meadows','Auburn','ky','mansion','standing',36.87300,-86.68100,'exact','view','drive','','c.1825–',
   'Land here was granted in 1798 to Elizabeth, widow of John McCutchen. The brick house was built by 1825 with four rooms, wide halls and a rear wing, and the family kept it some 150 years. It was enlarged in 1924.',
@@ -179,9 +179,17 @@ N('brodnax-conn-house','Brodnax-Conn House (Glen Auchry)','Adairville','ky','hou
   'A private home off KY 664 southeast of Schochoh: look only from the road.',
   [NR('92001339','Brodnax-Conn House')],
   stars=2,brick='yes'),
+N('confederate-monument-russellville','Confederate Monument on the Public Square','Russellville','ky','curio','standing',36.84515,-86.88761,'site','public','walk','','1910',
+  'The local camp of the United Confederate Veterans put this up in 1910 on the square where the county\'s old courthouse had stood. Kentucky\'s Confederate government had been voted into being a block away, at the Forst House, in 1861.',
+  'A limestone arch on a base of stone blocks, with a bronze soldier in a slouch hat holding a rifle standing inside it, a bronze eagle on top and the motto "Deo Vindice" on the back.',
+  'A bronze soldier framed in a stone arch under an eagle.',
+  'In the public square park in the middle of Russellville.',
+  [W('Confederate Monument in Russellville'),NR('97000681','Confederate Monument in Russellville')],
+  stars=3,brick='no'),
 ]
 
 PIN_NOTES={
+ 'confederate-monument-russellville':'In the park on the public square, on the state aerial.',
  'southern-bank-kentucky-russellville':'The Kentucky survey point, on the roof of the building at South Main and Sixth on the state aerial.',
  'bibb-house-russellville':'The survey point, on the house on the state aerial.',
  'caldwell-saddle-factory-russellville':'The survey point, on the long building at Fourth and Breathitt.',
