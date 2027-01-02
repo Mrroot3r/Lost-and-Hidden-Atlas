@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'american-legion-log-building-fair-bluff':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'black-rock-plantation-house-riegelwood':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Black_Rock_Plantation_House.jpg/960px-Black_Rock_Plantation_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Black_Rock_Plantation_House.jpg', '2027-01-02', 'pin+name'),
+ 'bruce-hall-country-store-hallsboro':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'brunswick-lumber-company-office':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'center-esso-station-whiteville':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'chadbourn-fire-tower':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Chadbourn_Tower_-_DPLA_-_ed308c2c96895d9e11895a8b57186c2e.jpg/960px-Chadbourn_Tower_-_DPLA_-_ed308c2c96895d9e11895a8b57186c2e.jpg', 900, 1544, 'Published by North Carolina Department of Conservation and Development', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Chadbourn_Tower_-_DPLA_-_ed308c2c96895d9e11895a8b57186c2e.jpg', '2027-01-02', 'loose'),
+ 'chadbourn-freight-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Carolina_Southern_Railroad_Depot_August_2013_-_panoramio.jpg/960px-Carolina_Southern_Railroad_Depot_August_2013_-_panoramio.jpg', 900, 672, 'Mikeiamunion21', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Carolina_Southern_Railroad_Depot_August_2013_-_panoramio.jpg', '2027-01-02', 'pin'),
+ 'chadbourn-railroad-station':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'columbus-county-home-whiteville':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'culbreth-house-whiteville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'delco-depot-riegelwood':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'edgewood-powell-sadler-house-whiteville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fair-bluff-baptist-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lake-waccamaw-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Lake_Waccamaw_-_Lake_Waccamaw_Depot_-_20231015131652.jpg/960px-Lake_Waccamaw_-_Lake_Waccamaw_Depot_-_20231015131652.jpg', 900, 426, 'Fatcalico', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Lake_Waccamaw_-_Lake_Waccamaw_Depot_-_20231015131652.jpg', '2027-01-02', 'category'),
+ 'nakina-fire-tower':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'new-columbus-hotel-whiteville':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Whiteville%2C_North_Carolina_courthouse_square_3.jpg/960px-Whiteville%2C_North_Carolina_courthouse_square_3.jpg', 900, 508, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Whiteville,_North_Carolina_courthouse_square_3.jpg', '2027-01-02', 'loose'),
+ 'reuben-brown-house-whiteville':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'smith-house-whiteville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'south-madison-street-whiteville':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'tabor-city-commercial-district':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Tabor_City_rail_line.jpg/960px-Tabor_City_rail_line.jpg', 900, 940, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Tabor_City_rail_line.jpg', '2027-01-02', 'name'),
+ 'trading-post-powell-house-fair-bluff':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'westminster-presbyterian-church-whiteville':('', '2027-01-02', 'looked at the sheet; none shows this building', 3),
+ 'whiteville-railroad-depot':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Carolina_Southern_Railroad_Whiteville_Depot_August_2013_-_panoramio_%284%29.jpg/960px-Carolina_Southern_Railroad_Whiteville_Depot_August_2013_-_panoramio_%284%29.jpg', 900, 672, 'Mikeiamunion21', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Carolina_Southern_Railroad_Whiteville_Depot_August_2013_-_panoramio_(4).jpg', '2027-01-02', 'pin'),
+}
