@@ -3772,3 +3772,4 @@ skip nc:100008183 20270102T054657 898c notwanted Westside_High_School,_Chadbourn
 released 20270102T052032 898c
 released 20270102T045554 b49e
 skip nc:83001906 20270102T055824 0874 gone State_survey_marks_Hannah_Pickett_Mill_No._1_gone_(RH0052_status_NRD)
+skip nc:83003981 20270102T055828 0874 onatlas Covered:_church-of-the-messiah-rockingham_is_in_the_Rockingham_Historic_District
