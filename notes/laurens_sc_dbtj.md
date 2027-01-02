@@ -1,7 +1,7 @@
 # laurens_sc_dbtj: South Carolina, Laurens County
 
 ## What this batch is
-21 places from the county's National Register listings (Laurens and Clinton, plus the Gray Court school and the Nickels-Milam house), 19 with a picture. Read: the Park Service records and nomination forms (tools/form.py) for 22 listings; two FOX Carolina stories on downtown Clinton; a local history page for the Dunklin House tour day. Pins were set on the dated aerial (2023 to 2025).
+21 places from the county's National Register listings (Laurens and Clinton, plus the Gray Court school and the Nickels-Milam house), 17 with a picture. Read: the Park Service records and nomination forms (tools/form.py) for 22 listings; two FOX Carolina stories on downtown Clinton; a local history page for the Dunklin House tour day. Pins were set on the dated aerial (2023 to 2025).
 Not checked: interiors; present use of the Gray Court school, the houses and the Nickels-Milam house; current hours of the James Dunklin House (the tour day is from a local history website, not its operator); the Charles Duckett House museum named on its sign; how much of Clinton's old blocks the 2024 fire and the December 2026 collapse took (no aerial newer than January 2023 there).
 
 ## Leads
