@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'aldridge-vann-house-franklinton':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'cascine-louisburg':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'concord-school-kittrell':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dr-harris-house-franklinton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Carolina_Manor_House.jpg/960px-Carolina_Manor_House.jpg', 900, 675, 'Mld74', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Carolina_Manor_House.jpg', '2027-01-02', 'pin'),
+ 'dr-samuel-perry-house-gupton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Dr_Samuel_Perry_House.JPG/960px-Dr_Samuel_Perry_House.JPG', 900, 675, 'PeterVAndrews', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Dr_Samuel_Perry_House.JPG', '2027-01-02', 'pin'),
+ 'franklin-male-academy-louisburg':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'franklinton-depot':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'fuller-house-louisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/FULLER_HOUSE%2C_FRANKLIN_COUNTY%2C_NC.jpg/960px-FULLER_HOUSE%2C_FRANKLIN_COUNTY%2C_NC.jpg', 900, 577, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:FULLER_HOUSE,_FRANKLIN_COUNTY,_NC.jpg', '2027-01-02', 'name'),
+ 'green-hill-house-louisburg':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'laurel-mill-gupton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Laurel_Mill.jpg/960px-Laurel_Mill.jpg', 900, 613, 'John Barrett', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Laurel_Mill.jpg', '2027-01-02', 'pin'),
+ 'louisburg-baptist-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'louisburg-college-main-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/MAIN_BUILDING%2C_LOUISBURG_COLLEGE%2C_FRANKLIN_COUNTY%2C_NC.jpg/960px-MAIN_BUILDING%2C_LOUISBURG_COLLEGE%2C_FRANKLIN_COUNTY%2C_NC.jpg', 900, 579, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:MAIN_BUILDING,_LOUISBURG_COLLEGE,_FRANKLIN_COUNTY,_NC.jpg', '2027-01-02', 'name'),
+ 'louisburg-united-methodist-church':('', '2027-01-02', 'no photograph of this building among the Commons candidates', 3),
+ 'massenburg-plantation-louisburg':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mcghee-house-franklinton':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/C.L._and_Bessie_G._McGhee_House.jpg/960px-C.L._and_Bessie_G._McGhee_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:C.L._and_Bessie_G._McGhee_House.jpg', '2027-01-02', 'pin'),
+ 'monreath-ingleside':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pearce-stallings-massey-house-pilot':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'person-place-louisburg':('', '2027-01-02', 'no photograph of this building among the Commons candidates', 3),
+ 'rose-hill-louisburg':('', '2027-01-02', 'no photograph of this building among the Commons candidates', 3),
+ 'st-pauls-church-louisburg':('', '2027-01-02', 'no photograph of this building among the Commons candidates', 3),
+ 'sterling-cotton-mill-franklinton':('', '2027-01-02', 'the one candidate is a vacant lot nearby', 3),
+ 'william-jeffreys-rock-tomb-youngsville':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'williamson-house-louisburg':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/WILLIAMSON_HOUSE%2C_FRANKLIN_COUNTY%2C_NC.jpg/960px-WILLIAMSON_HOUSE%2C_FRANKLIN_COUNTY%2C_NC.jpg', 900, 583, 'Jerrye & Roy Klotz, MD', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:WILLIAMSON_HOUSE,_FRANKLIN_COUNTY,_NC.jpg', '2027-01-02', 'name'),
+}
