@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bank-of-washington-west-end':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bank_of_Washington%2C_West_End_Branch.JPG/960px-Bank_of_Washington%2C_West_End_Branch.JPG', 900, 1350, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bank_of_Washington,_West_End_Branch.JPG', '2027-01-02', 'pin+name'),
+ 'bath-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bath_School%2C_Carteret_Street_side.jpg/960px-Bath_School%2C_Carteret_Street_side.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Bath_School,_Carteret_Street_side.jpg', '2027-01-02', 'pin+name'),
+ 'beebe-memorial-cme-washington':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'belhaven-city-hall':('https://upload.wikimedia.org/wikipedia/commons/8/86/Old_Belhaven_Town_Hall.JPG', 900, 675, 'Property Wizard', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Old_Belhaven_Town_Hall.JPG', '2027-01-02', 'name'),
+ 'bonner-house-bath':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Joseph_Bonner_House.JPG/960px-Joseph_Bonner_House.JPG', 900, 600, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Joseph_Bonner_House.JPG', '2027-01-02', 'pin+name'),
+ 'bowers-tripp-house':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Bowers-Tripp_House.JPG/960px-Bowers-Tripp_House.JPG', 900, 600, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bowers-Tripp_House.JPG', '2027-01-02', 'pin+name'),
+ 'church-of-the-holy-cross-aurora':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'elmwood-washington-nc':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'first-methodist-church-washington':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'first-presbyterian-church-washington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/First_Presbyterian_Church_of_Washington%2C_NC.JPG/960px-First_Presbyterian_Church_of_Washington%2C_NC.JPG', 900, 1351, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:First_Presbyterian_Church_of_Washington,_NC.JPG', '2027-01-02', 'pin+name'),
+ 'havens-warehouse-washington':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'latham-house-belhaven':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'metropolitan-ame-zion-washington':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'pantego-academy':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'pantego-school-no-2':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'river-forest-manor':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/River_forest_manor.jpg/960px-River_forest_manor.jpg', 900, 675, 'Bernstein613', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:River_forest_manor.jpg', '2027-01-02', 'name'),
+ 'st-peters-episcopal-washington':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'trinity-episcopal-church-chocowinity':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'ware-creek-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ware_Creek_School.JPG/960px-Ware_Creek_School.JPG', 900, 599, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Ware_Creek_School.JPG', '2027-01-02', 'pin'),
+ 'washington-federal-building':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Washington%2C_North_Carolina_municipal_building.jpg/960px-Washington%2C_North_Carolina_municipal_building.jpg', 900, 567, 'Indy beetle', 'CC0', 'https://commons.wikimedia.org/wiki/File:Washington,_North_Carolina_municipal_building.jpg', '2027-01-02', 'pin'),
+ 'washington-municipal-building':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'washington-railroad-station':('', '2027-01-02', 'no candidate shows this building', 3),
+ 'zion-episcopal-church-washington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Zion_Episcopal_Church_-_Washington%2C_NC.JPG/960px-Zion_Episcopal_Church_-_Washington%2C_NC.JPG', 900, 600, 'Tradewinds', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Zion_Episcopal_Church_-_Washington,_NC.JPG', '2027-01-02', 'pin+name'),
+}
