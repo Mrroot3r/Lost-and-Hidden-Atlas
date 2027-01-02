@@ -4206,3 +4206,4 @@ skip ky:85001282 20270102T162912 3241 nosource No_house_seen_at_the_survey_point
 skip ky:83002780 20270102T162917 3241 nosource Survey_point_is_a_bare_verge_beside_US_27_on_the_2025_aerial;_no_house_seen
 skip ky:85001300 20270102T162922 3241 onatlas spring-garden-leavell-quarters
 skip ky:85001281 20270102T162927 3241 onatlas paint-lick-commercial-district
+released 20270102T155556 0f41
