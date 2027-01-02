@@ -4058,3 +4058,4 @@ skip sc:100012507 20270102T130543 73bc nosource Bracknell's_Store_Complex,_Plum_
 released 20270102T122707 73bc
 released 20270102T122456 2f52
 skip sc:04001087 20270102T131638 722c gone Bishopville_High_School_demolished_2016_(state_removal_letter_in_the_form)
+skip sc:73001679 20270102T131642 722c nosource Ulmer-Summers_House:_Register_point_is_an_open_lot,_house_not_identified_on_aerial
