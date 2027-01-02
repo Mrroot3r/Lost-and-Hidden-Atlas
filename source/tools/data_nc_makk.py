@@ -5,7 +5,7 @@ from data_b import N
 from data_ma import W
 def L(t,u): return [t,u]
 def F(i): return L('State Historic Preservation Office: National Register form '+i,'https://files.nc.gov/ncdcr/nr/'+i+'.pdf')
-BATCH={'key':'nc_makk','label':'North Carolina: Wake County','added':'2027-01-01 18:33'}
+BATCH={'key':'nc_makk','label':'North Carolina: Wake County','added':'2027-01-02 00:21'}
 PLACES=[
 N('falls-of-neuse-mill-raleigh','Falls of the Neuse Mill','Raleigh','nc','mill','standing',35.94160,-78.57860,'site','view','drive','','1854–1855',
   'A paper mill of native granite built in 1854 and 1855 at the falls of the Neuse River. A fire in 1871 burned part of the works, and the owners who followed put the mill back to use; it made paper until 1896 and later cotton goods. Erwin Mills, the last operator, closed it in 1959.',
@@ -21,6 +21,13 @@ N('heck-andrews-house-raleigh','Heck-Andrews House','Raleigh','nc','mansion','st
   'Owned by the North Carolina Association of Realtors (NC Realtors page on the house). Look from Blount Street; visiting inside was not checked.',
   [W('Heck-Andrews House'),F('WA0020'),L('NC Realtors: Heck-Andrews House updates','https://www.ncrealtors.org/?p=1049')],
   stars=4,brick='no',arch='G. S. H. Appleget',builder='Wilson and Waddell',archw='Register form WA0020: plans by G. S. Appleget; contract of July 22, 1869 with Wilson and Waddell'),
+N('hawkins-hartness-house-raleigh','Hawkins-Hartness House','Raleigh','nc','mansion','standing',35.78423,-78.63594,'exact','view','walk','','1880s',
+  'Dr. Alexander B. Hawkins of Florida bought a house on this Blount Street corner in October 1881. Family tradition says he asked his brother to have it fixed up while he was away, and came back to find it replaced by a new house of his brother\'s design. The porch is said to have been added to soften its plain look. The state bought the house in 1969 and made it into offices.',
+  'A tall house of smooth pressed brick, two and a half stories, with a four-story tower over the front door, a patterned slate roof and an Eastlake porch. A brick garage and a brick servants\' house stand behind it.',
+  'A stern red brick house with a four-story tower.',
+  'State of North Carolina offices (the Lieutenant Governor\'s office). Look from the sidewalk on North Blount Street; inside was not checked.',
+  [F('WA0017')],
+  stars=3,brick='yes',bcol='red'),
 N('north-carolina-executive-mansion-raleigh','North Carolina Executive Mansion','Raleigh','nc','mansion','standing',35.78311,-78.63553,'exact','open','walk','','1883–1891',
   'The governor\'s house, built from 1883 to a design by Samuel Sloan of Philadelphia and his assistant Gustavus Adolphus Bauer; Bauer carried on after Sloan died in 1884. Much of the work was done by prison labor, with bricks made at the State Prison and sandstone trim quarried in Anson County. Governor Daniel G. Fowle moved in on January 5, 1891.',
   'A large Queen Anne house of fine brick with stone trim, corner quoins, deep porches with ornate posts, a patterned slate roof and tall decorated chimneys. Free tours of the house and gardens are booked through the Capitol Area Visitors Center.',
@@ -98,7 +105,7 @@ N('apex-town-hall-halle','Old Apex Town Hall (Halle Cultural Arts Center)','Apex
   'Town of Apex. The town\'s About page lists Monday to Friday 9 to 6 and Saturday 9 to 1; check there for shows.',
   [W('Apex Town Hall (historic)'),F('WA0185'),L('Town of Apex: The Halle, about us','https://apexnc.org/525/About-Us')],
   stars=2,brick='yes',hours='Mon–Fri 9–6, Sat 9–1'),
-N('lea-laboratory-wake-forest','Lea Laboratory','Wake Forest','nc','school','standing',35.98134,-78.51141,'exact','view','walk','','1888',
+N('lea-laboratory-wake-forest','Lea Laboratory (Broyhill Hall)','Wake Forest','nc','school','standing',35.98134,-78.51141,'exact','view','walk','','1888',
   'A chemistry building for Wake Forest College, finished in 1888 to a design by John Appleton Wilson of Baltimore. It is the oldest building left on the college\'s first campus, which Wake Forest University left for Winston-Salem; Southeastern Baptist Theological Seminary has the campus now.',
   'A brick building with a two-story pedimented middle and one-story wings, arched windows with stone keystones, a fanlight door and a marble cornerstone. Interior not checked.',
   'The oldest building on the old Wake Forest campus.',
@@ -121,11 +128,11 @@ N('st-paul-ame-church-raleigh','St. Paul A.M.E. Church','Raleigh','nc','worship'
   stars=3,brick='yes',bcol='red'),
 N('montfort-hall-raleigh','Montfort Hall (Heights House)','Raleigh','nc','mansion','standing',35.77661,-78.65108,'exact','open','walk','','1858',
   'An Italianate mansion built in 1858 for William Montford Boylan to plans by the architect William Percival, by the Raleigh builders Briggs and Dodd. The land around it later became the Boylan Heights neighborhood. It served as a church building for years and is now a small hotel called Heights House.',
-  'A square two-story red brick house with projecting middle sections, a bracketed cornice, arched windows, a cupola over the front hall and triple arched windows above the door. Interior not checked.',
+  'A square two-story brick house, painted dark gray in 2021 and 2024 pictures and red in others, with projecting middle sections, a bracketed cornice, arched windows, a cupola over the front hall and triple arched windows above the door. Interior not checked.',
   'One of the few grand houses left from Raleigh before the Civil War.',
   'Now the Heights House hotel at 308 Boylan Avenue, with parking on site (Visit Raleigh listing). See the front from the street; inside is for guests and events.',
   [W('Montfort Hall'),F('WA0033'),L('Visit Raleigh: Heights House Hotel','https://www.visitraleigh.com/listing/heights-house-hotel/74042/')],
-  stars=3,brick='yes',hours='?',arch='William Percival',builder='Briggs and Dodd',archw='Register form WA0033'),
+  stars=3,brick='no',bcol='painted',hours='?',arch='William Percival',builder='Briggs and Dodd',archw='Register form WA0033'),
 N('mordecai-house-raleigh','Mordecai House','Raleigh','nc','house','standing',35.79266,-78.63329,'exact','open','walk','','about 1785–1824',
   'The oldest part of the house was built about 1785 by Joel Lane on land he gave to his son. The family later added the Greek Revival front of 1824, designed by William Nichols. The Mordecai family lived there for generations, and the house now heads a city historic park with other old buildings moved there.',
   'A two-story white frame house with a columned Greek Revival front in front of the older wing. Guided house tours are given.',
@@ -133,9 +140,9 @@ N('mordecai-house-raleigh','Mordecai House','Raleigh','nc','house','standing',35
   'City of Raleigh. Park hours on the Visit Raleigh listing: Tuesday to Saturday 10 to 4, Sunday 1 to 4, closed Monday; guided tours cost $7 for adults. Free parking is on Mimosa Street.',
   [W('Mordecai House'),F('WA0034'),L('Visit Raleigh: Mordecai Historic Park','https://www.visitraleigh.com/listing/mordecai-historic-park/60206/')],
   stars=2,brick='no',hours='Tue–Sat 10–4, Sun 1–4; closed Mon',arch='William Nichols',archw='State survey WA0034 names William Nichols for the 1824 enlargement'),
-N('company-mill-ruins-umstead','Company Mill ruins','Raleigh','nc','mill','ruins',35.84420,-78.75570,'area','public','hike','','1810',
+N('company-mill-ruins-umstead','Company Mill ruins','Raleigh','nc','mill','ruins',35.84414,-78.75600,'area','public','hike','','1810',
   'The Page family built a mill on Crabtree Creek in 1810 that was later called Company Mill, part of a farm community that lay where William B. Umstead State Park is now. Maps of 1887 and 1911 show the millpond. One of its millstones was recovered from the creek in 1994.',
-  'Remains of the stone mill dam in the creek beside the trail, and the recovered millstone with a plaque next to it, about a mile down from the Reedy Creek entrance. The pin marks the stretch of creek; the exact spot of the wall was not confirmed from the air.',
+  'Remains of the stone mill dam in the creek beside the trail, and the recovered millstone with a plaque next to it, about a mile down from the Reedy Creek entrance. The pin marks the stretch of creek where 2009 photographs of the stones were taken; the wall could not be picked out from the air.',
   'A stone dam and millstone in the woods a mile up a popular trail.',
   'William B. Umstead State Park. Park at the Reedy Creek entrance off Interstate 40 and hike the Company Mill Trail (orange squares, 5.8-mile loop); cross the bridge and turn right. Take nothing, and check park hours before you go.',
   [L('WRAL: abandoned mills, homes and graves in Umstead Park','https://www.wral.com/abandoned-mills-homes-graves-hidden-in-woods-at-umstead-park-date-back-to-1800s/19029798/'),L('Midtown Magazine: the lost community of Crabtree Creek','https://www.midtownmag.com/the-lost-community-of-crabtree-creek/'),L('North Carolina State Parks: William B. Umstead trails','https://www.ncparks.gov/state-parks/william-b-umstead-state-park/trails')],
@@ -151,6 +158,7 @@ N('lassiter-mill-dam-raleigh','Lassiter Mill dam','Raleigh','nc','mill','ruins',
 PIN_NOTES={
 'falls-of-neuse-mill-raleigh':'State survey point WA0189; the long mill roof is under it on the February 2025 state aerial.',
 'heck-andrews-house-raleigh':'State survey point; on the house on the February 2025 aerial.',
+'hawkins-hartness-house-raleigh':'State survey point; on the house on the February 2025 aerial.',
 'north-carolina-executive-mansion-raleigh':'State survey point; on the mansion roof on the February 2025 aerial.',
 'century-post-office-raleigh':'State survey point; on the building roof on the February 2025 aerial.',
 'raleigh-water-tower':'State survey point; the tower roof shows on the February 2025 aerial.',
@@ -167,6 +175,6 @@ PIN_NOTES={
 'st-paul-ame-church-raleigh':'State survey point; on the church roof (in shadow) next to its tower.',
 'montfort-hall-raleigh':'State survey point; on the house on the February 2025 aerial.',
 'mordecai-house-raleigh':'State survey point; on the house on the February 2025 aerial.',
-'company-mill-ruins-umstead':'The pin is on rocks in Crabtree Creek just east of the trail bridge, where the trail accounts put the dam; the wall itself was not identified from the air.',
+'company-mill-ruins-umstead':'Set where the 2009 Wikimedia Commons photographs of the mill stones are geotagged, beside the trail bridge; the wall itself was not identified from the air.',
 'lassiter-mill-dam-raleigh':'On the dam, which shows with water over it on the February 2025 aerial.',
 }
