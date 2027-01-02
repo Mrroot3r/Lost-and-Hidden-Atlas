@@ -33,7 +33,7 @@ py lidar_test.py; py pincheck_test.py; py tidy_test.py; py lessons_test.py; py l
 sec retry_test.sh 2 bash "$T/retry_test.sh"
 py workflow_test.py "$REPO"; py site_push_test.py; py claim_test.py; py smoke_py_test.py
 py nom_test.py; py geo_test.py; py states_test.py; py ortho_test.py; py landunit_test.py; py osmnear_test.py; py gnis_test.py; py sheettext_test.py; py netsteps_test.py; py oldview_test.py; py gaps_test.py
-py brick_test.py; py new_batch_test.py; py skips_test.py; py fact_test.py; py star_test.py; py waiting_test.py; py publish_test.py "$REPO"; py pinnote_test.py; py check_ws_test.py; py kind_test.py; py age_test.py; py off_test.py; py placepick_test.py; py spotlines_test.py; py videos_test.py
+py brick_test.py; py new_batch_test.py; py skips_test.py; py fact_test.py; py star_test.py; py waiting_test.py; py publish_test.py "$REPO"; py setup_test.py; py pinnote_test.py; py check_ws_test.py; py kind_test.py; py age_test.py; py off_test.py; py placepick_test.py; py spotlines_test.py; py videos_test.py
 py plainwords_test.py; py safe_data_test.py; py dupes_test.py; py lego_test.py; py arch_test.py; py stone_test.py; py builtrule_test.py; py steady_test.py
 py standing_test.py; sec year_test.js 3 node "$T/year_test.js"; sec sw_test.js 4 bash -c "cd '$REPO' && node '$T/sw_test.js' '$SITE'"; py parts_test.py; js parts_test.js
 py topo_shelf_test.py; py shelf_test.py "$REPO"; py topo_build_test.py; sec shelfpage_test.js 4 bash -c "cd '$REPO' && node '$T/shelfpage_test.js' $URL http://localhost:8772/"      # the old maps' shelves (GUIDE.md section 3)

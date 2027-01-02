@@ -25,7 +25,7 @@ cp "$REPO"/source/build/topo-meta.json "$W/build/topo/meta.json"
 [ -f "$REPO/source/build/drive.json" ] && cp "$REPO/source/build/drive.json" "$W/build/drive.json"               # drive times already worked out
 cp "$REPO"/source/build/leaflet.min.css "$W/cache/leaflet.min.css"
 cp "$REPO"/leaflet.js "$W/cache/leaflet.min.js"
-cp "$REPO"/topo/*.webp "$W/build/topo/"
+find "$REPO/topo" -maxdepth 1 -name '*.webp' -exec sh -c 'cp "$@" "$0"' "$W/build/topo/" {} +   # in batches: one picture per place is more names than one command line holds ("Argument list too long", January 2, 2027)
 cp "$REPO"/data/lines.json "$W/build/lines.json"
 cp "$REPO"/data/leads.json "$W/build/leads.json"
 # The leads' second file (Native American sites and leads on reservation land, which a reader must switch on): on the site it
