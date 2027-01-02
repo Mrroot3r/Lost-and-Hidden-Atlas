@@ -4228,3 +4228,4 @@ ky:larue 20270102T172032 1517
 ky:hart 20270102T172107 2987
 skip ky:97001238 20270102T172259 bcab notwanted Knott_House,_Princeton:_a_1952_suburban_house
 skip ky:76000854 20270102T172304 bcab nosource Flournoy-Henry_House:_address_restricted,_no_form_to_read
+skip ky:100005312 20270102T172308 bcab nosource State_Road-Hill_Cemetery_road_segment:_no_record_or_form_readable_from_the_cloud
