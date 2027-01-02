@@ -10,7 +10,7 @@ Twenty-two places in Bladen County: all 14 National Register listings the Atlas 
 the house and the church), three Cape Fear River locks, the roofless Carvers Creek Rosenwald school, and four other
 places from the State Historic Preservation Office's architectural survey. Register nominations were read from
 files.nc.gov/ncdcr/nr/BL####.pdf; the training school's form from the Park Service. Pins were looked at on the state's
-February 2025 air photo. Six places have pictures. NOT checked: anything on the ground; present condition of Oakland,
+February 2025 air photo. Eight places have pictures. NOT checked: anything on the ground; present condition of Oakland,
 Purdie House and the other private houses; who owns the school ruin; opening times (none found beyond Harmony Hall's
 events); whether the Huske and No. 2 locks have changed hands since 2018. The D. L. Smith Store, White Plains church,
 Spring Hill and the school ruin rest on the survey record and the air photo alone.
