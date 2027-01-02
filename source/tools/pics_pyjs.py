@@ -1,0 +1,27 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'bank-of-harnett-erwin':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Erwin%2C_NC.JPG/960px-Erwin%2C_NC.JPG', 900, 675, 'Dincher', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Erwin,_NC.JPG', '2027-01-02', 'loose'),
+ 'barbecue-presbyterian-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'campbell-house-buies-creek':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'dunn-downtown':('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Dunn_North_Carolina_6-23-2014.jpg/960px-Dunn_North_Carolina_6-23-2014.jpg', 900, 471, 'Gerry Dincher from Hope Mills, NC', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Dunn_North_Carolina_6-23-2014.jpg', '2027-01-02', 'pin'),
+ 'first-baptist-church-dunn':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'harnett-county-training-school':('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Harnett_County_Training_School.jpg/960px-Harnett_County_Training_School.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Harnett_County_Training_School.jpg', '2027-01-02', 'pin+name'),
+ 'harrington-dewar-house':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'hood-memorial-church-dunn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hood_Memorial_Christian_Church%2C_Dunn.jpg/960px-Hood_Memorial_Christian_Church%2C_Dunn.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Hood_Memorial_Christian_Church,_Dunn.jpg', '2027-01-02', 'pin+name'),
+ 'howard-house-dunn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kenneth_L._Howard_House.jpg/960px-Kenneth_L._Howard_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Kenneth_L._Howard_House.jpg', '2027-01-02', 'pin+name'),
+ 'ivy-burne-linden':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'johnson-farm-kipling':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'kivett-hall-buies-creek':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Kivett_Hall_1902.png/960px-Kivett_Hall_1902.png', 900, 559, 'Unknown authorUnknown author', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Kivett_Hall_1902.png', '2027-01-02', 'loose'),
+ 'lebanon-plantation-house-dunn':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lillington-baptist-church':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'lillington-high-and-farm-school':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'magnolia-avenue-school-dunn':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'mckay-house-dunn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/John_A._McKay_House.jpg/960px-John_A._McKay_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:John_A._McKay_House.jpg', '2027-01-02', 'pin'),
+ 'melvin-house-linden':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'summer-villa-lillington':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Summer_Villa_Plantation_House-2.jpg/960px-Summer_Villa_Plantation_House-2.jpg', 900, 506, 'Gjm1761', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Summer_Villa_Plantation_House-2.jpg', '2027-01-02', 'pin'),
+ 'summerville-presbyterian-church':('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Summerville_Presbyterian_Church_and_Cemetery.jpg/960px-Summerville_Presbyterian_Church_and_Cemetery.jpg', 900, 506, 'Gjm1761', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Summerville_Presbyterian_Church_and_Cemetery.jpg', '2027-01-02', 'category'),
+ 'thorbiskope-bunnlevel':('', '2027-01-02', 'nothing on Commons near the pin, under its names or in a category of its own', 3),
+ 'william-c-lee-house-dunn':('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Gen._William_C._Lee_House.jpg/960px-Gen._William_C._Lee_House.jpg', 900, 598, 'Nyttend', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Gen._William_C._Lee_House.jpg', '2027-01-02', 'pin'),
+ 'williams-grove-school-angier':('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Williams_Grove_School.jpg/960px-Williams_Grove_School.jpg', 900, 506, 'Gjm1761', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Williams_Grove_School.jpg', '2027-01-02', 'pin+name'),
+}
