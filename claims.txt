@@ -4264,3 +4264,4 @@ skip ky:85000917 20270102T180509 822b gone Open_field_on_recent_aerial_pictures
 skip ky:84001506 20270102T180513 822b gone Not_standing_on_recent_aerial_pictures
 skip ky:84001507 20270102T180517 822b gone Not_standing_on_recent_aerial_pictures;_it_was_in_poor_condition_in_1979
 released 20270102T173230 1334
+released 20270102T172107 2987
