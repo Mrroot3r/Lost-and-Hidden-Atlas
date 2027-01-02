@@ -3792,3 +3792,4 @@ released 20270102T052454 aea4
 nc:haywood 20270102T061837 5e10
 nc:madison 20270102T061902 64ca
 nc:pender 20270102T061934 63ae
+skip nc:82003495 20270102T062412 63ae gone Belvidere_Plantation_House_moved_1996,_burned_2007_(state_survey_PD0007);_nothing_at_the_site_in_January_2024_aerial
