@@ -42,6 +42,8 @@ if os.path.exists(sf):
     ok('site.yml: the built files are pushed by tools/site_push.sh, never by a bare push that gives up when main has moved','bash source/tools/site_push.sh' in st and 'git push origin HEAD:main' not in st)
     ok('site.yml: the site build asks the old maps\' shelves what they hold (ATLAS_SHELVES, tools/topo_shelf.py); a pull request\'s build does not',"ATLAS_SHELVES: '1'" in st and 'ATLAS_SHELVES' not in open(os.path.join(REPO,'.github','workflows','check.yml')).read())
     ok('site.yml: the app is still built, and Pages asked, only when something was published',"steps.publish.outputs.pushed != 'no'" in st and 'pushed=no' in st and 'pushed=yes' in st)
+    _x=st.find('source/tools/export_publish.py'); _blk=st[st.rfind('      - name:',0,_x):_x] if _x>=0 else ''
+    ok('site.yml: the places\' files go on the "data" release (tools/export_publish.py) after the site is published, in a step that may fail without failing the build, and no pull request\'s check does it',_x>st.find('bash source/tools/site_push.sh')>0 and 'continue-on-error: true' in _blk and 'GH_TOKEN' in _blk and "steps.publish.outputs.pushed != 'no'" in _blk and 'success()' in _blk and not any('export_publish' in open(os.path.join(REPO,'.github','workflows',w),encoding='utf-8').read() for w in ('check.yml','full.yml')),_blk[-300:])
 # 4. The check on a pull request builds the site, and three steps of that build ask outside services: drive times, land status and old-map
 #    crops. Each has a time budget; the old-map step had none until December 22, 2026, and on a day the Geological Survey's list of maps
 #    answered 504 the check on #2556 (78 new places) ran into the job's 30 minutes. A check needs no crops (the site build after the merge
