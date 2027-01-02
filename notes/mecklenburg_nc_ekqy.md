@@ -12,7 +12,7 @@ Register records, Wikipedia, ncarchitects.lib.ncsu.edu and owners' and museums' 
 latta.mecknc.gov, www.mecknc.gov, ncpedia.org, wbtv.com, axios.com, backpacker.com and charlotteonthecheap.com refuse
 automated readers and were left alone. Nothing was checked on the ground. Every pin was looked at on a dated aerial
 (October 2025 to March 2026). No picture was found for the Jonas Federal Building, Victoria or St. Mark's.
-The Robinson Rock House ruin does not show from the air or on LiDAR, so its pin is the area.
+The Robinson Rock House ruin does not show from the air; its pin is on the walls found in the 2016 laser point cloud (roofless rectangle about 13 by 10 m, 35.26137,-80.70754). The state survey point is about 90 m off.
 
 ## Leads
 | Place | Where | What is known | What is missing |
@@ -28,6 +28,7 @@ The Robinson Rock House ruin does not show from the air or on LiDAR, so its pin 
 | Oak Row and Elm Row | Davidson, NC (35.50075, -80.84676) | 1836-37 brick dormitories, enslaved people's thumbprints in the bricks; Oak Row is a museum (davidson.edu) | Which roof is which on the aerial, hours |
 
 ## Tips
+- Ruins under trees: the 1 m ground model showed only a hollow; the raw 2016 points (Planetary Computer, collection 3dep-lidar-copc, partial reads) showed the walls in a 0.3 to 1 m height slice.
 - NC Register forms: form.py gets only the record; files.nc.gov answers robots.txt with 403, so leave it.
 - ncarchitects.lib.ncsu.edu/buildings?query=Mecklenburg lists every building on one page, with dates and architects.
 - Wikipedia's Register points here can be over 1 km off (Cedar Grove); the state survey's were right except Steele Creek.

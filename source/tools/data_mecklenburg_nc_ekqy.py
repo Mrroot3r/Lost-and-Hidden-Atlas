@@ -11,7 +11,7 @@ PLACES=[
 N('robinson-rock-house-ruin-charlotte',
   'Robinson Rock House ruin','Charlotte','nc',
   'house','ruins',
-  35.26191,-80.70679,'area',
+  35.26137,-80.70754,'exact',
   'public','hike',
   '','c. 1780–1810',
   'What is left of a stone dwelling that was probably built between 1780 and 1810 by the Robinson family, early settlers on this side of Mecklenburg County. One hiking account says the Robinsons bought the land in 1767. The city took the site in for a new park and nature preserve, and it was listed on the National Register in 2009 as a house ruin and plantation site.',
@@ -262,7 +262,7 @@ N('providence-presbyterian-church-matthews',
   stars=2,brick='no'),
 ]
 PIN_NOTES={
-'robinson-rock-house-ruin-charlotte':'State survey point (MK1890). Woods; nothing shows from the air under the trees, so the pin is the area. Parking at the Nature Center.',
+'robinson-rock-house-ruin-charlotte':'On the ruined walls, which the public laser survey of 2016 shows as a roofless rectangle about 13 by 10 m. Trees hide them from the air. Parking at the Nature Center.',
 'first-presbyterian-church-charlotte':'Survey point, on the roof of the church on the March 2026 aerial.',
 'liddell-mcninch-house-charlotte':'State survey point, looked at on the March 2026 aerial (Davidson: February 2026).',
 'vanlandingham-estate-charlotte':'State survey point, looked at on the March 2026 aerial (Davidson: February 2026).',
