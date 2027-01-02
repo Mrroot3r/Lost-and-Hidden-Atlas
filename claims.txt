@@ -3864,3 +3864,4 @@ skip nc:00001182 20270102T075358 7f2f gone Banner_Elk_Hotel:_state_survey_marks_
 skip nc:78001961 20270102T075400 8478 gone State_architectural_survey_marks_it_Gone
 skip nc:79001659 20270102T075406 7f2f onatlas Linville_Historic_District:_buildings_on_as_all-saints-church-linville,_eseeola-lodge-linville,_linville-presbyterian-church
 skip nc:09000059 20270102T075410 7f2f onatlas Crossnore_School_district:_on_as_crossnore-weaving-room_and_garrett-memorial-hospital-crossnore
+skip nc:76001304 20270102T075543 2e25 gone State_survey_marks_it_NRD_(Samuel_Cox_House,_original_site);_February_2025_aerial_shows_an_empty_field
