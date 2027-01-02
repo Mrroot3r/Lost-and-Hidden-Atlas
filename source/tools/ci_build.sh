@@ -24,10 +24,12 @@ if [ "${ATLAS_PHOTOS:-}" = "1" ]; then
 fi
 python3 tools/topo_all.py --missing || echo "WARNING: the old-map step failed; places added now have no old-map crop until the next build"
 # First under the version the repository already has: if nothing comes out different, there is nothing to publish.
-OLD=$(python3 -c "import json;j=json.load(open('$REPO/version.json'));print(j['v']+'|'+str(j.get('built','')))" 2>/dev/null || true)
+# (The build's stamp is version.json's "w" since the places went out in two parts, January 2027; "v" is kept at 0 for Android
+# apps built before that, which would otherwise take a page without the write-ups. An older file has only "v".)
+OLD=$(python3 -c "import json;j=json.load(open('$REPO/version.json'));print((j.get('w') or j['v'])+'|'+str(j.get('built','')))" 2>/dev/null || true)
 ATLAS_V="${OLD%%|*}" ATLAS_BUILT="${OLD#*|}" bash tools/all.sh
 bash tools/into_repo.sh "$W" "$REPO"
 if [ -n "$OLD" ] && [ -z "$(git -C "$REPO" status --porcelain)" ]; then echo "BUILD: nothing changed"; exit 0; fi
 # Something changed: the same build again under a new version, so phones and browsers know to fetch it.
 python3 tools/make.py > /dev/null; python3 tools/export.py > /dev/null; bash tools/into_repo.sh "$W" "$REPO"
-echo "BUILD: new version $(python3 -c "import json;print(json.load(open('$REPO/version.json'))['v'])")"
+echo "BUILD: new version $(python3 -c "import json;j=json.load(open('$REPO/version.json'));print(j.get('w') or j['v'])")"

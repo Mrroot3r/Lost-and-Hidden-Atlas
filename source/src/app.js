@@ -7,6 +7,34 @@ let TOPO=null;
 /* AT is set by boot.js when this runs inside the Android app; NATIVE means the phone's recorder is available too */
 const AT=window.ATLAS||null, NATIVE=!!(AT&&AT.native);
 const HOSTED=!document.getElementById('d-topo');   /* hosted copy: old maps, lines and leads are separate files fetched when needed */
+/* ---------- a place in two parts (January 2027) ----------
+   The page held every place whole and was 62 MB: a visit fetched and read all of it before anything showed (the owner, January 1,
+   2027: "if I'm clicking a link to a direct place, it should load really fast ... I want the first experience to be better too").
+   The page now carries, for every place, what the map, the list, the filters and the sorting read. The write-up (story, look,
+   hook, accn), the sources (links), the pin note (pn) and the full records of its old map (tm) and its build dates (bd) are in
+   data/p/, in 256 files by a sum of the place's id (pbOf, the same sum as pb_of in tools/make.py), each named with a stamp of
+   its content; D.pb is the 256 stamps, eight letters each. A place not yet whole is in PART.
+   - A place is fetched when it is opened: select() waits for need(s). Everything that shows a place page therefore sees it whole.
+   - Words typed in the search box are looked for in names and towns at once and in the write-ups as they come: the first words
+     typed start fetching all 256 files (wantAll), six at a time, and the list is drawn again as they arrive.
+   - The Android app has every file on the phone and reads them all a few seconds after it starts.
+   - Saving ground for offline fetches them all too, so the write-ups are kept with the maps (sw.js keeps data/p/).
+   - A place added by the reader, and a place outside the Atlas's rule (data/off/), was never split: it is whole.
+   A page without D.pb (an older build, or a copy that still holds every place whole) works as before: nothing is in PART. */
+const PB=typeof D.pb==='string'&&D.pb.length===2048?D.pb:'';
+const PART=new WeakSet(PB?BASE:[]), BASEID=new Map(), DET={have:new Set(),wait:new Map(),all:null,fail:0,want:0,step:null};
+if(PB) BASE.forEach(s=>BASEID.set(s.id,s));
+function pbOf(id){ let h=0x811c9dc5; for(let i=0;i<id.length;i++){ h^=id.charCodeAt(i); h=Math.imul(h,0x01000193); } return ('0'+((h>>>0)&255).toString(16)).slice(-2); }
+const whole=s=>!s||!PART.has(s);
+function detMerge(j){ for(const id in j){ const s=BASEID.get(id); if(s&&PART.has(s)){ Object.assign(s,j[id]); PART.delete(s); HAY.delete(id); } } }
+function detFetch(b){ if(DET.have.has(b)) return Promise.resolve(); let p=DET.wait.get(b); if(p) return p;
+  const path='data/p/'+b+'-'+PB.substr(parseInt(b,16)*8,8)+'.json';
+  p=(AT?AT.fetch(path):fetch(path)).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(j=>{ detMerge(j); DET.have.add(b); DET.wait.delete(b); if(DET.step) DET.step(); },e=>{ DET.wait.delete(b); throw e; });
+  DET.wait.set(b,p); return p; }
+function need(s){ return whole(s)?Promise.resolve(s):detFetch(pbOf(s.id)).then(()=>s); }
+function needAll(){ if(!PB||DET.have.size>=256) return Promise.resolve(); if(DET.all) return DET.all; let k=0;
+  const run=()=>k<256?detFetch(('0'+(k++).toString(16)).slice(-2)).then(null,()=>{ DET.fail++; }).then(run):null;
+  DET.all=Promise.all([0,1,2,3,4,5].map(run)).then(()=>{ DET.all=null; if(DET.fail){ DET.fail=0; throw new Error('some of the write-ups could not be fetched'); } }); return DET.all; }
 const VQ=D.v?'?v='+D.v:'';
 const topoImg=s=>{ if(!s||!s.tm) return null; if(HOSTED) return 'topo/'+s.id+'.webp'+(s.tm.v?'?'+s.tm.v:''); if(!TOPO){ try{TOPO=JSON.parse(document.getElementById('d-topo').textContent);}catch(e){TOPO={};} } return TOPO[s.id]?'data:image/webp;base64,'+TOPO[s.id]:null; };
 /* the address of a place's old map; in the app it is fetched once and then kept on the phone, so this is a promise */
@@ -874,6 +902,7 @@ function viewBox(){ const box=el('div',{id:'view-box'}); if(!map||schematic) ret
     if(saving){ if(saving.id===id) saving.cancel=true; else banner('Another area is still saving. Wait for it or stop it first.',true,5000); return; }
     const c=b.getCenter(), near=sites().map(s=>[hav(c.lat,c.lng,pos(s).lat,pos(s).lon),s]).sort((x,y)=>x[0]-y[0])[0], label='Map view '+(near&&near[0]<3?'near '+near[1].name:'at '+c.lat.toFixed(3)+', '+c.lng.toFixed(3));
     const t=saveArea(id,urls); saving.render=show; show(); const r=await t;
+    if(!r.cancel||r.done>0) needAll().catch(()=>{});      /* the write-ups are kept with the maps: sw.js keeps each file of data/p/ it is asked for */
     if(!r.cancel||r.done>0){ U.saved[id]={at:Date.now(),label:label,mb:mb(r.bytes),n:r.done-r.fail,miss:r.fail+(r.n-r.done),y:U.ui.year,pts:[[+c.lat.toFixed(5),+c.lng.toFixed(5)]]}; saveNow(); }
     show(); if(r.cancel) msg.textContent='Stopped. '+(r.done-r.fail)+' tiles kept.'; else if(r.fail) msg.textContent+=' Some tiles failed; try Save again on better wifi.'; });
   box.append(el('div',{class:'row'},btn),bar,msg); show(); return box; }
@@ -890,6 +919,7 @@ function offlineBox(id,pts,label,bare){
     if(saving){ if(saving.id===id) saving.cancel=true; else banner('Another area is still saving. Wait for it or stop it first.',true,5000); return; }
     topoWarm((id.indexOf('trip:')===0?id.slice(5).split(','):[id]).map(byId).filter(Boolean)); linesWarm(pts);
     const t=saveArea(id,urls); saving.render=show; show(); const r=await t;
+    if(!r.cancel||r.done>0) needAll().catch(()=>{});      /* the write-ups are kept with the maps: sw.js keeps each file of data/p/ it is asked for */
     if(!r.cancel||r.done>0){ U.saved[id]={at:Date.now(),label:label,mb:mb(r.bytes),n:r.done-r.fail,miss:r.fail+(r.n-r.done),y:U.ui.year,pts:pts.map(p=>[+p.lat.toFixed(5),+p.lon.toFixed(5)])}; save(); }
     show(); if(r.cancel) msg.textContent='Stopped. '+(r.done-r.fail)+' tiles kept.'; else if(r.fail) msg.textContent+=' Some tiles failed; try Save again on better wifi.'; });
   if(saving&&saving.id===id) saving.render=show;
@@ -995,7 +1025,7 @@ function initMap(){
   map.on('contextmenu',onContext);
   map.on('mousemove',e=>{ const r=$('#readout'); r.hidden=false; r.textContent=e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)+' · z'+map.getZoom(); });
   window.addEventListener('resize',debounce(()=>map.invalidateSize(),150));
-  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
+  setupSwipe(); setupSplit(); drawLines(); drawLand(); drawLots(); drawLeads(); drawPockets(); drawOdd(); Object.keys(XL).forEach(drawXL); drawWalls(); try{ window.__atlasMap=map; window.__atlasTiles=TQ; window.__atlasNM={need:id=>need(byId(id)),all:()=>needAll(),whole:id=>whole(byId(id)),parts:()=>({pb:PB,have:DET.have.size,of:pbOf}),sites:sites,custom:()=>U.custom,addMine:o=>{ U.custom.push(o); save(); refresh(); },nmGoal:nmGoal,setPref:setPref,nmFix:nmFix,nmCollect:nmCollect,nmBuzzes:nmBuzzes,NM:NM,XL:XL,xlLoad:xlLoad,xlNeed:xlNeed,syncMarkers:syncMarkers,visible:()=>visible,randWeight:randWeight,randPick:randPick,randPool:randPool}; window.__atlasLines=()=>({split:!!LX,got:Object.assign({},lineGot),wide:!!lineWide,wideWait:lineWideWait,n:(LINES||[]).length}); window.__atlasShare=(cfg,kind,f)=>{ const o=Object.assign({},SHARE); Object.assign(SHARE,cfg); try{ return shareLinks(kind,f); } finally{ Object.assign(SHARE,o); } }; }catch(e){}
   syncMarkers(); drawHome();
   map.on('dragstart',()=>{ dragging=true; }); map.on('dragend',()=>{ dragging=false; });
   if(U.last&&U.last.ll) placeDot(U.last.ll,false);
@@ -2620,6 +2650,7 @@ async function sendBlob(name,blob,btn){
   try{ const f=new File([blob],name,{type:blob.type}); if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/.test(navigator.userAgent)){ await navigator.share({files:[f],title:name}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   const a=el('a',{href:URL.createObjectURL(blob),download:name}); document.body.append(a); a.click(); a.remove(); }
 function kitPanel(l,fn){ const stops=kitStops(l), parts=kitParts(l,stops), ch=kitChapters(l,parts), nv=vids(l).length, box=el('div',{class:'kit'});
+  stops.forEach(o=>{ if(o&&o.s) need(o.s).catch(()=>{}); });      /* the description quotes each stop's write-up and sources: have them in by the time Copy is tapped */
   const plural=(n,w)=>n+' '+w+(n===1?'':'s'), B=(t,f)=>{ const b=el('button',{class:'btn sm',type:'button'},t); b.addEventListener('click',()=>f(b)); return b; };
   box.append(el('h4',{text:'Episode kit'}),el('p',{class:'snote',text:stops.length?'The walk came to '+plural(stops.length,'place')+' on the Atlas. Clips, photos and notes are grouped under each.':'This walk did not come within reach of any place on the Atlas, so there is nothing to group by place. The route map and the notes still work.'}));
   if(stops.length){ const ol=el('ol',{class:'kitstops'}); parts.filter(P=>P.k==='stop').forEach(P=>{ const li=el('li',{role:'button',tabindex:'0'},el('b',{text:P.name}),el('small',{text:['reached '+hms(P.t0-l.t0),Math.max(1,Math.round((P.t1-P.t0)/60))+' min',P.clips.length?plural(P.clips.length,'clip'):'',P.photos.length?plural(P.photos.length,'photo'):'',P.notes.length?plural(P.notes.length,'note'):''].filter(Boolean).join(' · ')}));
@@ -3296,7 +3327,19 @@ function showView(v){ if(v!==view){ dlog('view',v); searchEnd('view'); } view=v;
   nmCompass(v==='near'); if(v==='near'){ nmEnsure(true); renderNear(); if(NM.org==='me'&&geo.id===null&&U.last&&map) locate(); }
   if(v==='trip') renderTrip(); if(v==='guide') renderGuide(); if(v==='log') renderLog(); }
 function refresh(){ buildFilters(); renderList(); spotCard(); syncMarkers(); $('#trip-n').textContent=tripStops().length; if(view==='trip') renderTrip(); }      /* the count is of the stops the tab lists: a stop at a place that has left the map is kept, and not counted */
-function select(s,fly){ if(s&&(!sel||sel.id!==s.id)){ dlog('open',s.id); closeMedia(); }   /* another place was opened: the picture card would sit on top of its page */
+/* A place whose write-up is not here yet: fetch it, then open the place. It is a fraction of a second with a signal and no time
+   at all once the file is kept, so the page says nothing unless it takes longer than a quarter of a second; with no signal it
+   says so and offers to try again. SELW is the place being waited for: opening another, or going back, drops it. */
+let SELW=null;
+function selWait(s,fly){ SELW=s; const t=setTimeout(()=>{ if(SELW===s) selWaiting(s,false,fly); },250);
+  need(s).then(()=>{ clearTimeout(t); if(SELW===s){ SELW=null; select(s,fly); } },()=>{ clearTimeout(t); if(SELW===s) selWaiting(s,true,fly); }); }
+function selWaiting(s,failed,fly){ const v=$('#v-detail'); if(view!=='detail') cameFrom=view; v.textContent=''; v.scrollTop=0;
+  v.append(el('div',{class:'pad',id:'d-wait'},el('button',{class:'btn sm',type:'button',onclick:()=>{ SELW=null; deselect(); }},'\u2190 Back'),el('h2',{text:s.name,style:'margin:14px 0 4px'}),el('p',{class:'snote',text:[s.town,s.years].filter(Boolean).join(' \u00b7 ')}),
+    failed?el('p',{id:'d-wait-fail',text:'Its write-up could not be fetched: there seems to be no connection. Its pin is on the map.'}):el('p',{class:'snote',text:'Fetching its write-up\u2026'}),
+    failed?el('button',{class:'btn pri',type:'button',id:'d-wait-again',onclick:()=>selWait(s,fly)},'Try again'):null));
+  showView('detail'); }
+function select(s,fly){ if(s&&!whole(s)){ selWait(s,fly); return; } SELW=null;
+  if(s&&(!sel||sel.id!==s.id)){ dlog('open',s.id); closeMedia(); }   /* another place was opened: the picture card would sit on top of its page */
   if(view!=='detail') cameFrom=view;      /* Back goes back there (backFromPlace) */
   if(pickingHome&&pickingHome.id&&pickingHome.id!==s.id) tapStop();
   dropFormPin(); sel=s; renderDetail(s); showView('detail'); syncMarkers(); drawSel(); showHist();
@@ -3334,7 +3377,7 @@ function randGo(){ if(adding||pickingHome||spotting||asking) return;      /* the
   select(s,true); }
 /* Back on a place page: to the Near or Trip tab when the place was opened from there, otherwise to the Places list */
 function backFromPlace(){ const to=cameFrom; deselect(); if(to==='near'||to==='trip') showView(to); }
-function deselect(){ cameFrom='list'; sel=null; drawSel(); showHist(); syncMarkers(); showView('list'); renderList(); try{ history.replaceState(null,'','#'); }catch(e){} }
+function deselect(){ SELW=null; cameFrom='list'; sel=null; drawSel(); showHist(); syncMarkers(); showView('list'); renderList(); try{ history.replaceState(null,'','#'); }catch(e){} }
 
 /* ---- a photo at the top of a place page ----
    Taken when the page opens from the place's Wikipedia article: the picture Wikipedia itself chose for the article
@@ -4616,7 +4659,16 @@ vvNote();
 if(window.visualViewport) visualViewport.addEventListener('resize',searchVV); window.addEventListener('resize',searchVV);
 /* what is typed narrows the list a moment after the last key; Enter does it at once (qNow), so that it judges by what is in the box */
 let qT=0;
-function qNow(v){ clearTimeout(qT); const spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); if(SEARCH.on) $('#v-list').scrollTop=0; return spot; }
+function qNow(v){ clearTimeout(qT); const spot=goSync(v,true); F.q=spot?'':v; renderList(); syncMarkers(); syncFcount(); if(SEARCH.on) $('#v-list').scrollTop=0; if(F.q) wantAll(); qMore(); return spot; }
+/* Words are looked for in names and towns at once, and in the write-ups as they are fetched (see "a place in two parts"). The list
+   is drawn again when they are all in, and on the way only while the reader is still at the top of it. */
+function qMore(failed){ const n=$('#q-more'), f=$('.findbar .field'), left=PB&&F.q&&DET.have.size<256;
+  if(f) f.style.setProperty('--qp',left?Math.max(4,Math.round(DET.have.size/256*100))+'%':'0%');      /* a thin line under the box grows as the write-ups come in: it takes no room from the matches */
+  if(n){ n.hidden=failed!==true; if(failed===true) n.textContent='Not every write-up could be fetched (no connection?). These matches are by name and town, and by the write-ups already here.'; } }
+function wantAll(){ if(!PB||DET.have.size>=256||DET.want) return; DET.want=1; let last=Date.now();
+  const again=()=>{ if(F.q){ renderList(); syncMarkers(); } };
+  DET.step=()=>{ qMore(); if(Date.now()-last>2500&&$('#v-list').scrollTop<40){ last=Date.now(); again(); } };
+  needAll().then(()=>{ DET.want=0; DET.step=null; qMore(); again(); },()=>{ DET.want=0; DET.step=null; qMore(true); again(); }); }
 $('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>qNow(e.target.value.trim()),150); });
 $('#q').addEventListener('focus',searchStart);
 $('#q').addEventListener('blur',()=>{ if(SEARCH.on){ clearTimeout(SEARCH.t); SEARCH.t=setTimeout(()=>searchEnd('blur'),SEARCHWAIT); } });
@@ -4660,7 +4712,7 @@ setTimeout(()=>{ if(pref('wikiPhotos')&&navigator.onLine!==false) phxLoad(); },2
 /* sw.js opens the page from the copy kept on the device and fetches a newer build behind it (see sw.js). When the newer one has
      taken over, say so: the reader is looking at the build before it. version.json is asked of the site, not of the copy. */
   if(HOSTED&&!AT&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){ navigator.serviceWorker.register('sw.js').catch(()=>{});
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&D.v&&String(j.v)>String(D.v)) siteNew(); }).catch(()=>{}); }); }
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ const v=j&&(j.w||j.v); if(v&&D.v&&String(v)>String(D.v)) siteNew();      /* w: the build's stamp since the places went out in two parts (tools/make.py) */ }).catch(()=>{}); }); }
   /* "Later" holds for three hours on this device, as the app's own update box does: the Atlas is rebuilt many times a day, and a
      reader who has said Later is not asked again in every tab. */
   const SITENEW={key:'atlas-sitenew-later',quiet:3*36e5};
@@ -4668,6 +4720,7 @@ setTimeout(()=>{ if(pref('wikiPhotos')&&navigator.onLine!==false) phxLoad(); },2
     let b=$('#sitenew'); if(!b){ b=el('div',{id:'sitenew',role:'status'}); document.body.append(b); }
     b.replaceChildren(el('span',{text:'Newer places are in.'}),el('button',{class:'btn sm pri',id:'sitenew-go',type:'button',onclick:()=>location.reload()},'Reload'),el('button',{class:'btn sm',type:'button',onclick:()=>{ b.hidden=true; try{ localStorage.setItem(SITENEW.key,String(Date.now())); }catch(e){} }},'Later')); b.hidden=false; }
   window.__atlasSiteNew=siteNew;
+  if(AT&&PB) setTimeout(()=>{ needAll().catch(()=>{}); },4000);      /* in the app every file of data/p/ is on the phone: read them all, so the search and a day with no signal have every write-up */
 /* the phone's Back button, in the app: close whatever is open; returning false lets Android put the app in the background */
 window.atlasBack=()=>{
   { const pb=$('#photobig'); if(pb&&!pb.hidden){ pb.hidden=true; PZ.pts.clear(); clearTimeout(PZ.tapT); return true; } }

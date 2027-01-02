@@ -252,7 +252,7 @@ if not SRC_ONLY:
     if os.path.exists(os.path.join(REPO,'source','src','boot.js')):
         if not os.path.exists(os.path.join(REPO,'boot.js')) or rd('boot.js')!=rd('source','src','boot.js'): err.append('boot.js in the root differs from source/src/boot.js (rebuild needed)')
         try:
-            if mm and json.loads(rd('version.json')).get('v')!=D.get('v'): err.append('version.json does not match index.html (rebuild needed); the Android app would never see the new places')
+            if mm and (json.loads(rd('version.json')).get('w') or json.loads(rd('version.json')).get('v'))!=D.get('v'): err.append('version.json does not match index.html (rebuild needed); the Android app would never see the new places')
         except Exception: err.append('version.json is missing or unreadable (rebuild needed)')
     for need in('data/lines.json','data/leads.json','data/pockets.json','leaflet.js','GUIDE.md','CLAUDE.md','source/build/states.json'):
         if not os.path.exists(os.path.join(REPO,need)): err.append('missing '+need)

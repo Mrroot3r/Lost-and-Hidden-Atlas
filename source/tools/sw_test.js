@@ -12,7 +12,7 @@ const DIR = path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist', '
 const fails = []; const ok = (what, cond, got) => { console.log((cond ? 'ok   ' : 'FAIL ') + what + (cond || got === undefined ? '' : '  [' + got + ']')); if (!cond) fails.push(what); };
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: 'application/json', css: 'text/css', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
 (async () => {
-  const V1 = JSON.parse(fs.readFileSync(path.join(DIR, 'version.json'), 'utf8')).v, V2 = String(Number(V1) + 1);
+  const VJ = JSON.parse(fs.readFileSync(path.join(DIR, 'version.json'), 'utf8')), V1 = VJ.w || VJ.v, V2 = String(Number(V1) + 1);      // w: the build's stamp since the places went out in two parts (v stays '0' for older Android apps)
   // what the site is doing: slow = ms it takes to hand over the page after saying it has one; v2 = a newer build is out; down = no answer at all
   const site = { slow: 0, v2: false, down: false, pages: 0 };
   let page2 = null; const stamp = s => s.split(V1).join(V2);
@@ -28,8 +28,8 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   const errs = []; p.on('pageerror', e => errs.push(String(e.message)));
   // a visit: from an empty tab, so that it is a real load of the page and not a move within the one already open
   const open = async (limit) => { await p.goto('about:blank'); const t0 = Date.now(); await p.goto(URL0 + '#bannerman', { waitUntil: 'commit', timeout: 120000 });
-    await p.waitForFunction(() => { const d = document.querySelector('#v-detail'); return d && !d.hidden && /Bannerman/.test(d.textContent); }, null, { timeout: limit || 120000 }).catch(() => {});
-    const shown = await p.evaluate(() => { const d = document.querySelector('#v-detail'); return !!(d && !d.hidden && /Bannerman/.test(d.textContent)); }).catch(() => false); return { ms: Date.now() - t0, shown: shown }; };
+    await p.waitForFunction(() => { const d = document.querySelector('#v-detail'); return d && !d.hidden && !document.querySelector('#d-wait') && d.textContent.length > 400 && /Bannerman/.test(d.textContent); }, null, { timeout: limit || 120000 }).catch(() => {});
+    const shown = await p.evaluate(() => { const d = document.querySelector('#v-detail'); return !!(d && !d.hidden && !document.querySelector('#d-wait') && d.textContent.length > 400 && /Bannerman/.test(d.textContent)); }).catch(() => false); return { ms: Date.now() - t0, shown: shown }; };
   const ver = () => p.evaluate(() => { const s = [...document.scripts].find(x => /app\.js\?v=/.test(x.src)); return s ? s.src.split('v=')[1] : ''; });
   const box = () => p.evaluate(() => { const n = document.querySelector('#sitenew'); return n && !n.hidden ? n.textContent : ''; });
   const kept = () => p.evaluate(async () => { const ks = await caches.keys(); for (const k of ks) { if (k.indexOf('atlas-shell-') === 0 && await (await caches.open(k)).match('./')) return k; } return ''; });
@@ -66,7 +66,7 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   ok('and the older copy is thrown away', S2.length === 1 && S2[0] === 'atlas-shell-' + V2 + ' (page)', JSON.stringify(S2));
   site.slow = 20000;      // Reload must not wait for the site either
   const t0 = Date.now(); await p.click('#sitenew-go');
-  await p.waitForFunction(() => { const d = document.querySelector('#v-detail'); const s = [...document.scripts].find(x => /app\.js\?v=/.test(x.src)); return d && !d.hidden && /Bannerman/.test(d.textContent) && s; }, null, { timeout: 12000 }).catch(() => {});
+  await p.waitForFunction(() => { const d = document.querySelector('#v-detail'); const s = [...document.scripts].find(x => /app\.js\?v=/.test(x.src)); return d && !d.hidden && !document.querySelector('#d-wait') && d.textContent.length > 400 && /Bannerman/.test(d.textContent) && s; }, null, { timeout: 12000 }).catch(() => {});
   const D = { ms: Date.now() - t0, v: await ver(), box: await box() };
   ok('Reload opens the newer build at once, on the same place, and the notice is gone', D.v === V2 && D.ms < 10000 && D.box === '', JSON.stringify(D));
 
@@ -85,7 +85,9 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: '
   // ---- no signal at all: the kept copy still opens, as it always did
   site.down = true;
   const E = await open(20000);
-  ok('with the site not answering at all, the place still opens', E.shown, JSON.stringify(E));
+  ok('with the site not answering at all, the place still opens, write-up and all (its file of data/p/ was kept when it was first opened)', E.shown, JSON.stringify(E));
+  const kp = await p.evaluate(async () => (await (await caches.open('atlas-places')).keys()).map(r => r.url.split('/').pop()));
+  ok('the write-ups are kept in a store of their own, one copy of each file', kp.length >= 1 && new Set(kp.map(x => x.slice(0, 2))).size === kp.length, JSON.stringify(kp.slice(0, 4)));
 
   ok('no errors on the page', errs.length === 0, errs.join(' | '));
   console.log('\n' + (fails.length ? fails.length + ' FAILED' : 'sw test: all passed')); await b.close(); srv.close(); process.exit(fails.length ? 1 : 0);

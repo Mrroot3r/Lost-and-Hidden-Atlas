@@ -11,7 +11,7 @@ var base=DEF; try{ base=norm(localStorage.getItem('atlas-base'))||DEF; }catch(e)
 var tag=document.getElementById('d-sites'), bundled={}; try{ bundled=JSON.parse(tag.textContent); }catch(e){}
 var cap=window.Capacitor, native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.nativePromise);
 var DATA='atlas-data', TOPO='atlas-topo', SITES='atlas-sites.json', urls={}, started=false;
-var A=window.ATLAS={def:DEF,base:base,bundledV:bundled.v||'',dataV:bundled.v||'',fromCache:false,native:native,pending:'',checked:0};
+var A=window.ATLAS={def:DEF,base:base,pb:bundled.pb||'',pbBuilt:bundled.pb||'',bundledV:bundled.v||'',dataV:bundled.v||'',fromCache:false,native:native,pending:'',checked:0};
 function store(n){ return ('caches' in window)?caches.open(n):Promise.reject(new Error('no storage')); }
 function get(u){ return fetch(u,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r; }); }
 
@@ -27,7 +27,7 @@ A.call=function(method,options){ return native?cap.nativePromise('FieldLog',meth
    So is the leads' second file (data/leads/native-<stamp>.json), which the page asks for only when a reader switches it on.
    So are the places outside the Atlas's rule (data/off/<stamp>.json), built into the app with the data it was built with and fetched again with newer data.
    The stone-walls layer (data/walls.json and data/walls/<cell>.json) is always asked for at the Atlas address first. */
-A.fetch=function(path){ var p=path.split('?')[0], pock=/^data\/(pock|vanished|mines|leads|dt|off)\//.test(p), walls=/^data\/(walls|photos\.json$)/.test(p);      /* and the photo details (data/photos.json), which are not built in either */
+A.fetch=function(path){ var p=path.split('?')[0], pock=/^data\/(pock|vanished|mines|leads|dt|off|p)\//.test(p),      /* p: the write-ups of the places, 256 files each named with a stamp of its content (tools/make.py) */ walls=/^data\/(walls|photos\.json$)/.test(p);      /* and the photo details (data/photos.json), which are not built in either */
   function local(){ return fetch(p).then(function(r){ if(pock&&!r.ok) throw new Error('not built in'); return r; }); }
   function kept(){ return store(DATA).then(function(c){ return c.match(p); }).then(function(r){ if(!r) throw new Error('not kept'); return r; }); }
   function remote(){ return get(A.base+p).then(function(r){ return store(DATA).then(function(c){ return c.put(p,r.clone()); }).then(function(){ return r; },function(){ return r; }); }); }
@@ -51,16 +51,30 @@ A.topo=function(id,v){ var key=id+'?'+(v||''); if(urls[key]) return Promise.reso
   return store(TOPO).then(function(c){ return c.match(k).then(function(hit){ return hit||get(remote).then(function(n){ return c.put(k,n.clone()).then(function(){ return n; },function(){ return n; }); }); }); })
     .then(function(r){ return r.blob(); }).then(function(b){ urls[key]=URL.createObjectURL(b); return urls[key]; }); };
 
-/* look for newer place data at the Atlas address; resolves {state:'same'|'updated'|'ready', v, places} or rejects when offline */
+/* The places come in two parts since January 2027: the page's own data, and their write-ups in data/p/ (tools/make.py). Newer
+   data is taken only whole: every file of data/p/ that the new data names and that is neither built into the app nor kept from
+   before is fetched and kept first, six at a time, and one failure gives the whole update up (the files already fetched stay
+   and are not fetched again). Files that neither the data in use nor the new data names are thrown away. */
+function partName(pb,i){ var b=('0'+i.toString(16)).slice(-2); return 'data/p/'+b+'-'+pb.substr(i*8,8)+'.json'; }
+function partsSync(c,b,j){ var pb=j&&typeof j.pb==='string'&&j.pb.length===2048?j.pb:''; if(!pb) return Promise.resolve();
+  var i=0, keep={}, cur=A.pb||'', built={}, own=String(A.pbBuilt||'').length===2048?A.pbBuilt:'';      /* own: the files built into the app, known from its own page's table, so none is read just to see that it is there */
+  for(var n=0;n<256;n++){ keep[partName(pb,n)]=1; if(cur) keep[partName(cur,n)]=1; if(own) built[partName(own,n)]=1; }
+  function next(){ if(i>=256) return null; var p=partName(pb,i++); if(built[p]) return Promise.resolve().then(next);
+    return c.match(p).then(function(have){ return have?null:get(b+p).then(function(r){ return c.put(p,r); }); }).then(next); }
+  return Promise.all([next(),next(),next(),next(),next(),next()]).then(function(){ return c.keys(); }).then(function(ks){
+    return Promise.all(ks.map(function(k){ var p=new URL(k.url).pathname.replace(/^\//,''); return (/^data\/p\//.test(p)&&!keep[p])?c.delete(k):null; })); }); }
+
+/* look for newer place data at the Atlas address; resolves {state:'same'|'updated'|'ready', v, places} or rejects when offline.
+   The build's stamp is version.json's w; its v is kept at '0' for apps built before the places went out in two parts. */
 A.check=function(){ var b=A.base;
-  return get(b+'version.json').then(function(r){ return r.json(); }).then(function(ver){
+  return get(b+'version.json').then(function(r){ return r.json(); }).then(function(ver){ ver.v=ver.w||ver.v;
     A.checked=Date.now(); var out={state:'same',v:A.dataV,remote:ver.v};
     if(!ver.v||ver.v===A.dataV||!(ver.v>A.bundledV)) return out;
     if(ver.v===A.pending){ out.state='ready'; out.v=ver.v; return out; }
     return Promise.all([get(b+'index.html').then(function(r){ return r.text(); }),get(b+'data/lines.json'),get(b+'data/leads.json'),get(b+'data/pock/index.json').then(function(r){ return r; },function(){ return null; }),get(b+'data/vanished/index.json').then(function(r){ return r; },function(){ return null; }),get(b+'data/mines/index.json').then(function(r){ return r; },function(){ return null; })]).then(function(rs){
       var m=/<script type="application\/json" id="d-sites">([\s\S]*?)<\/script>/.exec(rs[0]); if(!m) throw new Error('That address does not hold an Atlas.');
       var j=JSON.parse(m[1]); if(!j||!j.sites||j.sites.length<50||j.v!==ver.v) throw new Error('The Atlas at that address is mid-update. Try again in a minute.');
-      return store(DATA).then(function(c){ return pockSync(c,b,rs[3]).then(function(){ return c.put('data/lines.json',rs[1]); }).then(function(){ return c.put('data/leads.json',rs[2]); }).then(function(){ return rs[3]?c.put('data/pock/index.json',rs[3]):null; }).then(function(){ return rs[4]?c.put('data/vanished/index.json',rs[4]):null; }).then(function(){ return rs[5]?c.put('data/mines/index.json',rs[5]):null; })
+      return store(DATA).then(function(c){ return partsSync(c,b,j).then(function(){ return pockSync(c,b,rs[3]); }).then(function(){ return c.put('data/lines.json',rs[1]); }).then(function(){ return c.put('data/leads.json',rs[2]); }).then(function(){ return rs[3]?c.put('data/pock/index.json',rs[3]):null; }).then(function(){ return rs[4]?c.put('data/vanished/index.json',rs[4]):null; }).then(function(){ return rs[5]?c.put('data/mines/index.json',rs[5]):null; })
         /* the places outside the Atlas's rule that go with this data (data/off/<stamp>.json): kept beside it, so the switch finds them without a signal; if they cannot be had now, A.fetch asks again when the switch is used */
         .then(function(){ var p=j.off&&j.off.h?'data/off/'+j.off.h+'.json':''; return p?get(b+p).then(function(r){ return c.put(p,r); }).then(null,function(){ return null; }):null; })
         .then(function(){ return c.put(SITES,new Response(m[1],{headers:{'content-type':'application/json'}})); }); })
@@ -73,6 +87,6 @@ function start(){ if(started) return; started=true; var s=document.createElement
 var guard=setTimeout(start,2500);
 store(DATA).then(function(c){ return c.match(SITES); }).then(function(r){ return r?r.text():null; }).then(function(txt){
   if(!txt||started) return; var j=JSON.parse(txt);
-  if(j&&j.sites&&j.v&&j.v>A.bundledV){ tag.textContent=txt; A.dataV=j.v; A.fromCache=true; }
+  if(j&&j.sites&&j.v&&j.v>A.bundledV){ tag.textContent=txt; A.dataV=j.v; A.fromCache=true; A.pb=j.pb||''; }
 }).catch(function(){}).then(function(){ clearTimeout(guard); start(); });
 })();

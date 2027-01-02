@@ -66,6 +66,7 @@ A lead is not a checked place: it is a dot somebody mapped or a name from an old
 | Path | What it is |
 |---|---|
 | `index.html` | The page, with the place list built in |
+| `data/p/` | The places' write-ups and sources, in 256 files; the page fetches one when a place is opened |
 | `app.js`, `leaflet.js` | The app and the map library |
 | `sw.js` | Keeps the Atlas on the phone so it opens with no signal |
 | `data/lines.json` | Every old railroad, trolley line and canal in one file; the Android app reads it |
@@ -73,7 +74,7 @@ A lead is not a checked place: it is a dot somebody mapped or a name from an old
 | `data/leads.json` | Unchecked leads from OpenStreetMap, loaded when the Leads layer is switched on |
 | `topo/` | One old USGS survey map per place, loaded when that place is opened |
 | `source/` | The files the site is built from |
-| `boot.js`, `version.json` | Read by the Android app only |
+| `boot.js`, `version.json` | The Android app's start-up script, and the number of the newest build |
 | `android-app/` | The Android app |
 | `GUIDE.md` | How the Atlas works and how to add places to it. Start here if you want to help |
 | `docs/features/` | The screenshots above, taken by `source/tools/shots.js` |
