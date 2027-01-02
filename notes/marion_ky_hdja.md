@@ -9,7 +9,7 @@ file: data_marion_ky_hdja.py
 Nineteen places in Marion County: the eleven National Register listings the Atlas did not have, then churches, Lebanon's
 Civil War markers and the national cemetery lodge. Register forms were read with tools/form.py; the other facts come from
 the pages linked on each place. The state survey was used only to find places. Pins were set on Kentucky's 3-inch leaf-off
-imagery and looked at on the satellite tiles. Twelve places have a Wikimedia Commons photograph. Not checked: anything on
+imagery and looked at on the satellite tiles. Eleven places have a Wikimedia Commons photograph. Not checked: anything on
 the ground, opening hours, present use of the Commissary Building, Myrtledene and Holy Cross Church, which of the St.
 Mary's College buildings survive, and the exact spot of the stores in Gravel Switch (its pin marks the village).
 
