@@ -4718,7 +4718,14 @@ setTimeout(()=>{ if(pref('wikiPhotos')&&navigator.onLine!==false) phxLoad(); },2
 /* sw.js opens the page from the copy kept on the device and fetches a newer build behind it (see sw.js). When the newer one has
      taken over, say so: the reader is looking at the build before it. version.json is asked of the site, not of the copy. */
   if(HOSTED&&!AT&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){ navigator.serviceWorker.register('sw.js').catch(()=>{});
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ const v=j&&(j.w||j.v); if(v&&D.v&&String(v)>String(D.v)) siteNew();      /* w: the build's stamp since the places went out in two parts (tools/make.py) */ }).catch(()=>{}); }); }
+    /* Is the copy kept on this device newer than the page on screen? The page asks the service worker that controls it which build
+       it holds (sw.js answers 'atlas-v'): when one has just taken over, and once now. Until January 2, 2027 the page only listened
+       for the takeover, from this line on, and asked the site's version.json then. On a slow phone with a quick connection the newer
+       build was in and in control before this line was reached, nothing was heard, and the page said nothing (the long test on
+       GitHub failed on it one run in three). Asking the worker needs no network and cannot be missed. */
+    const swAsk=()=>{ const c=navigator.serviceWorker.controller; if(c){ try{ c.postMessage('atlas-v'); }catch(e){} } };
+    navigator.serviceWorker.addEventListener('message',e=>{ const v=e.data&&e.data.atlasV; if(v&&D.v&&String(v)>String(D.v)) siteNew(); });
+    navigator.serviceWorker.addEventListener('controllerchange',swAsk); swAsk(); }
   /* "Later" holds for three hours on this device, as the app's own update box does: the Atlas is rebuilt many times a day, and a
      reader who has said Later is not asked again in every tab. */
   const SITENEW={key:'atlas-sitenew-later',quiet:3*36e5};
