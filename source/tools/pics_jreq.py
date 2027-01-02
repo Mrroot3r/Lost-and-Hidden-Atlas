@@ -1,0 +1,25 @@
+# Pictures found on Wikimedia Commons near a place's pin, chosen by looking (tools/photo_find.py). Data only.
+# id: (picture address, width, height, photographer, licence, the file's page on Commons, day chosen, how it was found)   or   ('', day, why none fits, which search)
+PICS={
+ 'adkins-ruark-house-southport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Adkins-Ruark_House.jpg/960px-Adkins-Ruark_House.jpg', 900, 506, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Adkins-Ruark_House.jpg', '2027-01-02', 'name'),
+ 'bolivia-fire-tower-brunswick':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'brunswick-inn-southport':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'ev-henwood-tar-kiln-winnabow':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'fort-caswell-caswell-beach':('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Fort_Caswell_ruins_%28Built_1827-1838%29.jpg/960px-Fort_Caswell_ruins_%28Built_1827-1838%29.jpg', 900, 675, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Fort_Caswell_ruins_(Built_1827-1838).jpg', '2027-01-02', 'loose'),
+ 'fort-johnston-officers-quarters-southport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fort_Johnston_%289269640689%29.jpg/960px-Fort_Johnston_%289269640689%29.jpg', 900, 675, 'Gerry Dincher from Hope Mills, NC', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Fort_Johnston_(9269640689).jpg', '2027-01-02', 'pin'),
+ 'gause-tomb-ocean-isle':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'maco-fire-tower-brunswick':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'masonic-lodge-southport':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'moores-chapel-ame-zion-winnabow':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'new-hope-presbyterian-church-winnabow':('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/New_Hope_Presbyterian_Church.JPG/960px-New_Hope_Presbyterian_Church.JPG', 900, 675, 'BSLRed', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:New_Hope_Presbyterian_Church.JPG', '2027-01-02', 'pin+name'),
+ 'new-inlet-dam-the-rocks':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'oak-island-life-saving-station-caswell-beach':('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Oak_Island_Life_Saving_Station_-_Built_1889.jpg/960px-Oak_Island_Life_Saving_Station_-_Built_1889.jpg', 900, 675, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Oak_Island_Life_Saving_Station_-_Built_1889.jpg', '2027-01-02', 'loose'),
+ 'old-smithville-burying-ground-southport':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'reaves-chapel-navassa':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'river-pilots-tower-southport':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'shallotte-fire-tower-brunswick':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'st-philips-chapel-southport':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'trinity-methodist-church-southport':('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Trinity_United_Methodist_Church%2C_Southport%2C_NC.jpg/960px-Trinity_United_Methodist_Church%2C_Southport%2C_NC.jpg', 900, 1600, 'Upstateherd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Trinity_United_Methodist_Church,_Southport,_NC.jpg', '2027-01-02', 'name'),
+ 'walker-pyke-house-southport':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+ 'winnabow-house-brunswick':('', '2027-01-02', 'no Commons picture found that is clearly this place (searched Jan 2, 2027)', 3),
+}
