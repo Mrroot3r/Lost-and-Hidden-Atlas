@@ -4178,3 +4178,4 @@ skip ky:88000895 20270102T160007 9263 gone the_2025_aerial_shows_an_empty_lot_wh
 skip ky:02001470 20270102T160013 9263 gone torn_down,_per_Wikipedia_as_already_recorded_in_the_leads
 skip ky:00000860 20270102T160019 9263 gone the_Kentucky_survey_marks_it_demolished_between_1998_and_2004
 skip ky:16000011 20270102T160024 9263 notwanted post-war_duplexes_of_1952
+skip ky:16000504 20270102T160029 9263 notwanted steam_power_plant_of_the_1950s
