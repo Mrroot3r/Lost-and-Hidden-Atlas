@@ -4259,3 +4259,4 @@ skip ky:93001594 20270102T180435 df66 onatlas camp-branch-school-taylorsville
 skip ky:84001528 20270102T180452 822b gone A_mowed_lot_on_the_recent_leaf-off_and_satellite_pictures
 skip ky:84001502 20270102T180456 822b gone A_store_and_parking_lot_stand_at_the_site_on_recent_aerial_pictures
 skip ky:84001525 20270102T180500 822b gone Bare_field_at_the_survey_point_on_recent_aerial_pictures
+skip ky:84001496 20270102T180504 822b gone Pasture_on_recent_aerial_pictures
