@@ -3613,3 +3613,4 @@ released 20270102T002049 5579
 nc:cabarrus 20270102T005109 41d7
 released 20270102T000817 34ab
 skip nc:74001347 20270102T005817 ea5a gone Mount_Prospect_burned_(Wikipedia_county_list;_empty_field_on_the_March_2025_state_aerial)
+skip nc:71000584 20270102T005821 ea5a gone Piney_Prospect:_only_an_empty_grove_and_a_small_shed_on_the_March_2025_state_aerial;_state_survey_marks_it_gone
