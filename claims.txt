@@ -3949,3 +3949,4 @@ skip sc:76001693 20270102T094059 a326 notwanted Auldbrass:_Frank_Lloyd_Wright's_
 released 20270102T083246 a326
 sc:marion 20270102T094817 0c1e
 sc:marlboro 20270102T095049 2795
+skip sc:80003716 20270102T095356 8a1c gone A_Commons_file_title_says_the_house_was_destroyed_by_fire_in_2019,_and_the_2025_county_aerial_shows_an_empty_clearing.
