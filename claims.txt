@@ -3619,3 +3619,4 @@ skip nc:80002828 20270102T005829 ea5a gone Edgecombe_Agricultural_Works:_bare_sl
 skip nc:80002827 20270102T005834 ea5a gone Eastern_Star_old_frame_church:_a_modern_church_and_lot_on_the_February_2025_aerial;_state_survey_marks_it_gone
 skip nc:100011659 20270102T005838 ea5a notwanted F._D._Wharton_House_is_a_1954_Minimal_Traditional_house_(state_survey)
 released 20270102T002105 ea5a
+skip nc:79003344 20270102T011012 7d0e gone State_survey_marks_Hotel_Charlotte_gone
