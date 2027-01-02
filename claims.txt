@@ -4167,3 +4167,4 @@ skip ky:73000805 20270102T153714 d36c notwanted Lincoln_Heritage_House:_the_cabi
 skip ky:88001744 20270102T153718 d36c gone Hazel_Hill:_Wikipedia_county_list_says_demolished_in_2025
 skip ky:02000921 20270102T153722 d36c notwanted Elizabethtown_Armory_was_built_in_1948,_after_the_year_line
 released 20270102T143842 e1bd
+skip ky:82004621 20270102T154048 cb76 gone Willow_Hill:_Esri_pictures_before_September_2024_show_the_long_old_house,_later_ones_a_different,_larger_house_on_the_spot
