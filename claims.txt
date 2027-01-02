@@ -4000,3 +4000,4 @@ sc:williamsburg 20270102T112456 0421
 released 20270102T102641 c610
 skip sc:100011212 20270102T113125 6a85 notwanted 1954_school_built_to_keep_schools_segregated;_after_the_1945_line_and_plain
 skip sc:16000715 20270102T113221 3831 notwanted 1956_courthouse_in_the_Modern_movement,_after_the_year_line
+skip sc:71000793 20270102T113225 3831 onatlas stumphouse-tunnel
