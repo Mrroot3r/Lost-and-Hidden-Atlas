@@ -3923,3 +3923,4 @@ skip nc:76001297 20270102T085809 8e7b gone State_survey_record_AL0002_marks_the_
 skip nc:91001492 20270102T085814 8e7b gone State_survey_record_AL0006_says_the_Vogler_Cottage_was_demolished_in_2000.
 sc:sumter 20270102T085934 d1b7
 released 20270102T081529 b494
+sc:kershaw 20270102T090144 8bf4
