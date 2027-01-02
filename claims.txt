@@ -3930,3 +3930,4 @@ sc:abbeville 20270102T090621 08c1
 skip sc:100001748 20270102T090853 6136 notwanted Parrish's_Motor_Court:_its_Register_form_says_it_opened_on_New_Year's_Day_1950,_a_post-war_motel
 released 20270102T082455 6136
 sc:edgefield 20270102T091723 465b
+skip sc:76001711 20270102T091822 2663 gone Bon_Haven:_Wikipedia_county_list_says_demolished_September_25,_2017
