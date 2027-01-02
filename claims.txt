@@ -4018,3 +4018,4 @@ sc:jasper 20270102T114023 2673
 released 20270102T105236 3225
 skip sc:71000742 20270102T114721 9609 onatlas woodlands-simms-estate-bamberg
 sc:dillon 20270102T115149 6a1f
+skip sc:82003893 20270102T115824 0166 gone razed_in_2017,_per_the_2019_historical_marker_(hmdb.org/m.asp?m=173167)
