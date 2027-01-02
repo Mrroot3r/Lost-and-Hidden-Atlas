@@ -4181,3 +4181,4 @@ skip ky:16000011 20270102T160024 9263 notwanted post-war_duplexes_of_1952
 skip ky:16000504 20270102T160029 9263 notwanted steam_power_plant_of_the_1950s
 ky:bracken 20270102T160150 a4f6
 released 20270102T144435 cb76
+skip ky:97000675 20270102T160741 a8dd onatlas machpelah-cemetery-mount-sterling
