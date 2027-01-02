@@ -3623,3 +3623,4 @@ skip nc:79003344 20270102T011012 7d0e gone State_survey_marks_Hotel_Charlotte_go
 skip nc:78001964 20270102T011017 7d0e gone State_survey_marks_the_Independence_Building_gone
 skip nc:84002344 20270102T011021 7d0e gone State_survey_marks_the_Merchants_and_Farmers_Bank_building_gone
 released 20270102T000550 7d0e
+skip nc:86000413 20270102T012005 41d7 gone state_architectural_survey_marks_Favoni-Harris_gone
