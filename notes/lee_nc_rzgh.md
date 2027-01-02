@@ -11,7 +11,7 @@ Farish-Lambeth House outside it. Sources: the state's National Register nominati
 and Hawkins Avenue districts), the state survey layer, the Park Service records, Wikipedia, and the pages of the Railroad House,
 the Temple Theatre and four churches. Each was looked at on the February 2025 state air photo. Not checked on the ground: inside
 any building, the post office restaurant's opening times, the arts center's times, whether the depot has reopened after its
-renovation, how much of the burned cotton mill still stands, and whether Euphronia church welcomes walk-ins. Six places have no
+renovation, how much of the burned cotton mill still stands, and whether Euphronia church welcomes walk-ins. Seven places have no
 picture. The Carbonton picture is from 1933.
 
 ## Leads
