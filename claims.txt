@@ -4267,3 +4267,4 @@ released 20270102T173230 1334
 released 20270102T172107 2987
 skip ky:90001966 20270102T180942 1517 gone Burned_or_wrecked:_a_roofless_shell_on_the_satellite_picture_released_January_2025,_gone_on_2025-09-08
 skip ky:90001981 20270102T180947 1517 gone Crop_field_at_the_survey_point_on_2025-09-08_and_on_leaf-off_imagery
+skip ky:90001979 20270102T180951 1517 gone Crop_field_at_the_Register_and_survey_point_on_2025-08-30
