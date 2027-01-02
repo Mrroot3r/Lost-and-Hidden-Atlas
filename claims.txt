@@ -3622,3 +3622,4 @@ released 20270102T002105 ea5a
 skip nc:79003344 20270102T011012 7d0e gone State_survey_marks_Hotel_Charlotte_gone
 skip nc:78001964 20270102T011017 7d0e gone State_survey_marks_the_Independence_Building_gone
 skip nc:84002344 20270102T011021 7d0e gone State_survey_marks_the_Merchants_and_Farmers_Bank_building_gone
+released 20270102T000550 7d0e
