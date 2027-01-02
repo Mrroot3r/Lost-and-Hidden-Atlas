@@ -3796,3 +3796,4 @@ skip nc:82003495 20270102T062412 63ae gone Belvidere_Plantation_House_moved_1996
 released 20270102T053434 9a32
 released 20270102T054527 71e4
 skip nc:97001496 20270102T063439 617f gone Bald_Head_Creek_Boathouse:_the_state_survey_marks_it_gone_and_nothing_shows_on_the_Jan_2024_state_aerial
+skip nc:07000293 20270102T063443 617f notwanted Oak_Island_Lighthouse_is_a_1958_modern_concrete_tower
