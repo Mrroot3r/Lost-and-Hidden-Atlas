@@ -4312,3 +4312,4 @@ skip ky:88003163 20270102T191715 db45 gone Paintsville_High_School:_Wikipedia_li
 skip ky:82002728 20270102T191720 db45 onatlas mountain-homeplace-staffordsville_(the_McKenzie_cabin_was_moved_there)
 released 20270102T182613 3f02
 ky:laurel 20270102T191904 755b
+ky:whitley 20270102T192137 5cf8
