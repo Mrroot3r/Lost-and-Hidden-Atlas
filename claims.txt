@@ -4245,3 +4245,4 @@ skip ky:80001546 20270102T180048 2987 nosource F._A._Smith_House,_204_N_Washingt
 skip ky:05001317 20270102T180052 2987 nosource Pearce-Wheeler_Farm:_private_farm_at_the_end_of_a_lane,_location_held_back_on_the_Register_list;_a_lead
 skip ky:97000866 20270102T180056 2987 onatlas fort-craig-munfordville
 skip ky:96000792 20270102T180144 ac37 gone A_new_house_stands_where_the_listed_house_was;_Wikipedia's_Register_list_says_it_is_no_longer_extant
+skip ky:77000649 20270102T180148 ac37 nosource No_house_seen_at_the_Register_or_survey_point_on_the_leaf-off_aerial,_only_a_debris_pit;_may_be_gone
