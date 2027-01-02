@@ -4083,3 +4083,4 @@ skip ky:83002860 20270102T133300 edfc gone Southgate_House,_Falmouth:_empty_lot_
 skip ky:83002857 20270102T133304 edfc gone Frederick_Reed_House,_Falmouth:_a_2013_photograph_shows_an_empty_lot
 skip ky:83002852 20270102T133308 edfc gone George_W._Jameson_House,_Falmouth:_a_2013_photograph_shows_a_greenhouse_on_the_site
 skip ky:83002858 20270102T133312 edfc gone Seaman_Sisters'_House,_Falmouth:_a_2013_photograph_shows_an_empty_lot
+skip ky:83002859 20270102T133316 edfc gone Sheehan_House,_Falmouth:_listed_as_moved_or_demolished_by_2013;_no_building_identified
