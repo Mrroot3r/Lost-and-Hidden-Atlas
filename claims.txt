@@ -3652,3 +3652,4 @@ skip nc:84002009 20270102T022607 78b2 gone Haden_Place:_state_survey_marks_it_go
 skip nc:84002148 20270102T022610 78b2 gone Henry_Shoaf_Farm:_state_survey_marks_it_gone
 nc:franklin 20270102T022613 79de
 nc:surry 20270102T022619 9d79
+nc:davie 20270102T022623 c67a
