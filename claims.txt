@@ -3955,3 +3955,4 @@ released 20270102T090440 863a
 sc:laurens 20270102T100144 6778
 sc:chester 20270102T100151 9017
 skip sc:100003917 20270102T101839 646c notwanted Woodlawn:_a_private_house_built_1960_to_1967_in_Neoclassical_style,_post-war
+skip sc:100003001 20270102T101843 646c notwanted Griffin_Motor_Company:_1951_Streamline_Moderne_car_dealership,_after_the_1945_line
