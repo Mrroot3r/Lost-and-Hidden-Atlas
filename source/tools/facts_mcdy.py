@@ -4,7 +4,7 @@ FACTS={
  'ahavath-rayim-synagogue-greenwood':{'built_as':('synagogue', 'The Mississippi historic resources inventory record'), 'style':('Neoclassical', 'The Mississippi historic resources inventory record')},
  'bank-of-itta-bena':{'built_as':('bank', 'National Register form, Itta Bena'), 'now':('city hall', 'National Register form, Itta Bena: named there as Bank of Itta Bena (City Hall)')},
  'ben-roys-service-station-money':{'built_as':('service station and store', 'Preservation in Mississippi'), 'material':('wood', 'Preservation in Mississippi: wood-frame building')},
- 'bryants-grocery-money':{'stars':('4', 'Rated by the Leflore County session: a vine-covered ruin of a store where the Emmett Till story began, worth a detour')},
+ 'bryants-grocery-money':{'stars':('2', 'the owner, on the rating page, 2027-01-01')},
  'confederate-memorial-building-greenwood':{'fire':('1992 damaged', 'The Mississippi historic resources inventory record: damaged by fire in 1992 and restored by 1995'), 'style':('Jacobethan Revival', 'The Mississippi historic resources inventory record')},
  'first-methodist-church-greenwood-ms':{'material':('brick', 'The Mississippi historic resources inventory record'), 'style':('Romanesque Revival', 'The Mississippi historic resources inventory record')},
  'greenwood-city-hall-fire-station-1930':{'built_as':('city hall and fire station', 'The Mississippi historic resources inventory record'), 'material':('brick', 'The Mississippi historic resources inventory record: yellow brick'), 'style':('Art Deco; Stripped Classic', 'The Mississippi historic resources inventory record')},
