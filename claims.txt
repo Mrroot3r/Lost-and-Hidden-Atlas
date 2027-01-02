@@ -4076,3 +4076,4 @@ skip ky:79001040 20270102T132907 9ef2 gone Wikipedia_county_list:_Perry_Snell_Ha
 skip ky:79003503 20270102T132910 9ef2 gone Wikipedia_county_list:_Garnett_Bryant_House_no_longer_stands
 skip ky:78001409 20270102T132913 9ef2 gone Aerial_of_2025-10-02_shows_a_commercial_lot_at_the_Register_point;_county_list_pictures_only_the_street_corner
 skip ky:09001313 20270102T132917 9ef2 notwanted Milliken_Building:_1963_International_Style
+ky:nelson 20270102T133214 8470
