@@ -30,4 +30,4 @@ Not checked: nothing was seen on the ground; who owns the Falls of Rough buildin
 ## Tips
 - Kentucky's 3-inch leaf-off imagery (kyraster.ky.gov, Ky_KYAPED_Phase3_3IN_WGS84WM, exportImage) shows roofs and bridge spans that leaf-on aerials hide.
 - form.py caches Register photo PDFs in research/forms; render them with pdftoppm to see dated pictures.
-- Breckinridge has only seven Register listings left to add, so a second batch would be small. The Hardinsburg courthouse is a plain 1958 building and was left out.
+- Breckinridge had only seven Register listings missing before this batch; only Oglesby-Conrad is still left, so a second batch would be small. The Hardinsburg courthouse is a plain 1958 building and was left out.
